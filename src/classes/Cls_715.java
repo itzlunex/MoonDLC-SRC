@@ -1,0 +1,13 @@
+package us.m0vy.moondlc.m0vyguard;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Cls_715 {
+    String name();
+
+    String description();
+
+    Cls_750 category();
+}

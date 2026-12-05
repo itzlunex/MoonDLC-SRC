@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "moondlc",
+  "version": "2.0-opensource",
+  "name": "Moondlc",
+  "description": "Moondlc open-sourced",
+  "authors": ["m0vy"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "us.m0vy.moondlc.m0vyguard.Cls_300"
+    ]
+  },
+  "mixins": [
+    "moondlc.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
