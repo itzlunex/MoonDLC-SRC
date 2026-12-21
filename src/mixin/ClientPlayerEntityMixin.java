@@ -7,10 +7,17 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import us.m0vy.moondlc.m0vyguard.Cls_772;
+import us.m0vy.moondlc.m0vyguard.Cls_802;
 import us.m0vy.moondlc.m0vyguard.FreeCamModule;
+import us.movy.moondlc.Moondlc;
 
 @Mixin(class_746.class)
 public abstract class ClientPlayerEntityMixin {
+    private float moondlc$savedYaw;
+    private float moondlc$savedPitch;
+    private boolean moondlc$spoofedRotation;
+
     @Inject(method = "method_5784", at = @At("HEAD"), cancellable = true)
     private void moondlc$onMove(class_1313 type, class_243 movement, CallbackInfo ci) {
         FreeCamModule fc = FreeCamModule.id_1990();
@@ -25,6 +32,29 @@ public abstract class ClientPlayerEntityMixin {
         FreeCamModule fc = FreeCamModule.id_1990();
         if (fc != null && fc.id_0007()) {
             ci.cancel();
+            return;
+        }
+        Cls_802 rotationHandler = Moondlc.INSTANCE.getRotationHandler();
+        if (rotationHandler != null) {
+            Cls_772 rot = rotationHandler.id_0505();
+            if (rot != null && rot != Cls_772.id_4832) {
+                class_746 self = (class_746) (Object) this;
+                this.moondlc$savedYaw = self.method_36454();
+                this.moondlc$savedPitch = self.method_36455();
+                self.method_36456(rot.id_0036());
+                self.method_36457(rot.id_0029());
+                this.moondlc$spoofedRotation = true;
+            }
+        }
+    }
+
+    @Inject(method = "method_3136", at = @At("TAIL"))
+    private void moondlc$onSendMovementPacketsTail(CallbackInfo ci) {
+        if (this.moondlc$spoofedRotation) {
+            class_746 self = (class_746) (Object) this;
+            self.method_36456(this.moondlc$savedYaw);
+            self.method_36457(this.moondlc$savedPitch);
+            this.moondlc$spoofedRotation = false;
         }
     }
 }

@@ -116,6 +116,7 @@ public class Cls_250 {
         id_5054(this, new SpiderModule());
         this.id_5045(new NoClipModule());
         id_5055(this, new TargetStrafeModule());
+        this.id_5045(new AuraModule());
         id_5056(this, new ElytraBoosterModule());
         this.id_5045(new ElytraHelperModule());
         id_5057(this, new ElytraMotionModule());

@@ -12,9 +12,9 @@ import java.util.SplittableRandom;
 import net.minecraft.class_3532;
 
 public final class Cls_638 {
-    private static final Cls_147 id_9632 = null;
-    private static final Cls_147 id_9633 = null;
-    private static final Cls_147 id_9634 = null;
+    private static final Cls_147 id_9632 = Cls_147.defaultConfig();
+    private static final Cls_147 id_9633 = Cls_147.defaultConfig();
+    private static final Cls_147 id_9634 = Cls_147.defaultConfig();
     private final SplittableRandom id_6454 = new SplittableRandom();
     private final Cls_147 id_0564;
     private final Cls_460 id_9635;

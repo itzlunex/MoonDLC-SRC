@@ -26,7 +26,12 @@ import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Aura", category = ModuleCategory.id_2772, desc = "Automatically attacks nearby entities")
 public class AuraModule extends ModuleBase {
-    private static final AuraModule id_7626 = null;
+    private static AuraModule id_7626;
+    private long moondlc$lastDebugLog;
+
+    public AuraModule() {
+        id_7626 = this;
+    }
     public final Cls_575 id_6227 = new Cls_016(this, this, "Rotation");
     public final Cls_743 id_7627 = new Cls_743(this.id_6227, "HolyWorld").id_1416();
     public final Cls_743 id_7628 = new Cls_743(this.id_6227, "Sloth");
@@ -1374,6 +1379,10 @@ public class AuraModule extends ModuleBase {
                 this.id_7639.id_1840()
             );
             this.id_0491 = this.id_4830.id_7741(var7);
+            if (System.currentTimeMillis() - this.moondlc$lastDebugLog > 2000L) {
+                this.moondlc$lastDebugLog = System.currentTimeMillis();
+                Moondlc.id_0872.info("[AuraDebug] target={}, range={}", this.id_0491 != null ? this.id_0491.method_5477().getString() : "null", this.id_7637.id_1840() + this.id_7638.id_1840());
+            }
             Cls_802 var8 = Moondlc.getInstance().getRotationHandler();
             Cls_772 var9 = var8.id_0505();
             class_1309 var10 = this.id_4407;

@@ -31,6 +31,14 @@ public final class Cls_147 {
     private static final int n52xg93yxy9y1 = 895701264;
     private static final int e18tfzaj = -1851663817;
 
+    public static Cls_147 defaultConfig() {
+        return new Cls_147(
+            3, 0.85F, 1.15F, 4, 12, 0.05F, 0.25F, 0.15F,
+            5.0F, 0.35, 0.6F, 0.4F, 0.2F, 0.25F, 0.12F,
+            0.1, 0.3F, 1.5F, 6.0F, 0.2F
+        );
+    }
+
     private Cls_147(
         int noiseSources,
         float minimumGain,
