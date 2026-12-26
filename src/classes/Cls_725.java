@@ -48,6 +48,9 @@ public class Cls_725 extends Cls_733 implements Cls_079 {
     }
 
     public void FakePlayerModule(float var1, int var2, int var3) {
+        if (this.id_7911 == null || this.id_7378 == null || this.id_4709 == null || this.id_10650 == null || this.id_10651 == null) {
+            return;
+        }
         this.id_7911.method_1251(var1);
         float var4 = var2 > 0 ? 1.0F / var2 : 0.0F;
         float var5 = var3 > 0 ? 1.0F / var3 : 0.0F;

@@ -36,6 +36,7 @@ public class CustomFogModule extends ModuleBase {
         .id_0156(1.0F)
         .id_0157(0.0F);
     private final Cls_214 Cls_003 = new Cls_214(this, "SpeedModule Sky Blur").id_0305(false);
+    private static CustomFogModule instance;
     private static final int id_7438 = -1321751108;
     private static final int id_7439 = -308587178;
     private static final int id_7440 = -306944688;
@@ -44,7 +45,12 @@ public class CustomFogModule extends ModuleBase {
     private static final int hlfzl7g4tm2s8 = 857317733;
 
     public CustomFogModule() {
+        instance = this;
         this.id_1612(false);
+    }
+
+    public static CustomFogModule getInstance() {
+        return instance;
     }
 
 

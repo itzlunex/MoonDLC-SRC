@@ -35,9 +35,8 @@ public abstract class WindowMixin {
     @Inject(method = "method_4491", at = @At("HEAD"), cancellable = true)
     private void moondlc$onSetIcon(class_3262 resourcePack, class_8518 iconSet, CallbackInfo ci) {
         String[] paths = {
-            "/assets/moondlc/textures/iconpack/logo_mark_256.png",
-            "/assets/moondlc/textures/iconpack/logo_mark.png",
-            "/assets/moondlc/icon.png"
+            "/assets/moondlc/image/mainmenu/icon.png",
+            "/assets/moondlc/textures/image/mainmenu/icon.png"
         };
 
         List<ByteBuffer> loaded = new ArrayList<>();

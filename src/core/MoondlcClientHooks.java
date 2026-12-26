@@ -6,10 +6,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import us.m0vy.moondlc.m0vyguard.Cls_021;
 import us.m0vy.moondlc.m0vyguard.Cls_024;
+import us.m0vy.moondlc.m0vyguard.Cls_097;
 import us.m0vy.moondlc.m0vyguard.Cls_563;
 import us.m0vy.moondlc.m0vyguard.Cls_657;
 import us.m0vy.moondlc.m0vyguard.Cls_721;
 import us.m0vy.moondlc.m0vyguard.Cls_832;
+import us.m0vy.moondlc.m0vyguard.CustomFogModule;
 
 public final class MoondlcClientHooks {
     private static volatile boolean initialized = false;
@@ -57,6 +59,23 @@ public final class MoondlcClientHooks {
                         context.tickCounter().method_60637(true)
                     )
                 );
+
+                CustomFogModule customFog = CustomFogModule.getInstance();
+                if (customFog != null && customFog.id_0007() && Cls_097.id_1955 != null) {
+                    float blurStrength = customFog.id_7446().id_0175();
+                    if (blurStrength > 0.0F) {
+                        float fogStart = customFog.id_7447().id_2246();
+                        float fogEnd = Math.max(fogStart + 1.0F, customFog.id_7447().id_2250());
+                        float blurOffset = customFog.id_7444().id_0175();
+                        float blurStart = Math.max(0.0F, fogStart + blurOffset);
+                        float blurEnd = Math.max(blurStart + 1.0F, fogEnd + blurOffset);
+                        float strength = Math.min(1.0F, blurStrength / 10.0F);
+                        int iterations = Math.max(1, Math.min(8, Math.round(blurStrength)));
+                        float kawaseOffset = Math.max(1.0F, blurStrength * 0.5F);
+                        boolean skipSky = customFog.Cls_761().id_0179();
+                        Cls_097.id_1955.id_4031(blurStart, blurEnd, strength, iterations, kawaseOffset, 0.0F, skipSky);
+                    }
+                }
             }
         });
     }

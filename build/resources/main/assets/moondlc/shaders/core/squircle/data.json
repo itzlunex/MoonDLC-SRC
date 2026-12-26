@@ -1,6 +1,6 @@
 {
-    "vertex": "rockstar:core/position_color",
-    "fragment": "rockstar:core/squircle/fragment",
+    "vertex": "moondlc:core/position_color",
+    "fragment": "moondlc:core/squircle/fragment",
     "samplers": [],
     "uniforms": [
         { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },

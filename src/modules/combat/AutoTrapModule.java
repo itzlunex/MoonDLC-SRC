@@ -472,7 +472,7 @@ public class AutoTrapModule extends Cls_672 {
             int var10000 = (1145315384 ^ var1) - -170392325;
         }
 
-        return var0.id_0007();
+        return var0 != null && var0.id_0007();
     }
 
     private static class_243 id_4658(class_746 var0) {

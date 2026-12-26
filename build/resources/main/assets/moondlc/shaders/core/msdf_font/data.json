@@ -1,6 +1,6 @@
 {
-    "vertex": "rockstar:core/msdf_font/vertex",
-    "fragment": "rockstar:core/msdf_font/fragment",
+    "vertex": "moondlc:core/msdf_font/vertex",
+    "fragment": "moondlc:core/msdf_font/fragment",
     "samplers": [
         { "name": "Sampler0" }
     ],

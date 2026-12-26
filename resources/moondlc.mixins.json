@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "AbstractClientPlayerEntityMixin",
+    "BackgroundRendererMixin",
     "CameraMixin",
     "CapeFeatureRendererMixin",
     "ClientPlayerEntityMixin",
@@ -23,6 +24,8 @@
     "PlayerEntityRendererMixin",
     "WindowMixin",
     "accessors.DrawContextAccessor",
+    "accessors.FramebufferAccessor",
+    "accessors.GameRendererAccessor",
     "accessors.MultiPhaseAccessor",
     "accessors.MultiPhaseParametersAccessor",
     "accessors.ShaderProgramAccessor",

@@ -1,6 +1,6 @@
 {
-    "vertex": "rockstar:core/blur/vertex",
-    "fragment": "rockstar:core/blur/fragment",
+    "vertex": "moondlc:core/blur/vertex",
+    "fragment": "moondlc:core/blur/fragment",
     "samplers": [
         { "name": "Sampler0" }
     ],

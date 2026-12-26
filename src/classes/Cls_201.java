@@ -25,6 +25,7 @@ public class Cls_201 implements Cls_412, Cls_079 {
     private final Cls_788 id_4022 = new Cls_788(false).setLinear();
     private final Cls_788 Cls_370 = new Cls_788(false).setDownscale(0.5F).setLinear();
     private final Cls_788 id_4023 = new Cls_788(false).setDownscale(0.5F).setLinear();
+    private final Cls_788 outputBuffer = new Cls_788(false).setLinear();
     private Cls_725 id_4024;
     private Cls_725 id_2096;
     private Cls_189 id_4025;
@@ -74,7 +75,8 @@ public class Cls_201 implements Cls_412, Cls_079 {
     }
 
     private void id_4029(class_276 var1, int var2, int var3, float var4, float var5, float var6, float var7, float var8, boolean var9) {
-        var1.method_1235(true);
+        this.outputBuffer.setDownscale(1.0F).setLinear();
+        this.Cls_062(this.outputBuffer);
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableBlend();
@@ -87,6 +89,16 @@ public class Cls_201 implements Cls_412, Cls_079 {
         RenderSystem.setShaderTexture(0, 0);
         RenderSystem.setShaderTexture(1, 0);
         RenderSystem.setShaderTexture(2, 0);
+        this.outputBuffer.stop();
+
+        var1.method_1235(true);
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.disableBlend();
+        RenderSystem.setShader(class_10142.field_53880);
+        RenderSystem.setShaderTexture(0, this.outputBuffer.method_30277());
+        this.id_4028();
+        RenderSystem.setShaderTexture(0, 0);
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
     }
@@ -128,6 +140,7 @@ public class Cls_201 implements Cls_412, Cls_079 {
             this.id_4022.setFixedSize(this.id_4026, this.id_4027);
             this.Cls_370.setFixedSize(this.id_4026, this.id_4027);
             this.id_4023.setFixedSize(this.id_4026, this.id_4027);
+            this.outputBuffer.setFixedSize(this.id_4026, this.id_4027);
             RenderSystem.backupProjectionMatrix();
             Matrix4fStack var10 = RenderSystem.getModelViewStack();
             var10.pushMatrix();

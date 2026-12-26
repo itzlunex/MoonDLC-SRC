@@ -103,6 +103,8 @@ public class SkyShaderModule extends ModuleBase {
     private static final int l0gtl3h = 732038226;
     private static final int ynwskf8bs4 = 1678697368;
 
+    private final Cls_255<Cls_657> onRender3D = e -> this.id_2562();
+
     public SkyShaderModule() {
         id_2498 = this;
     }

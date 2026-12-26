@@ -716,7 +716,7 @@ public class AutoWebModule extends Cls_178 {
             int var10000 = Integer.rotateRight(152537858 ^ var0, 4) + 506950777;
         }
 
-        return id_9804.id_0007() && id_9804.id_4317;
+        return id_9804 != null && id_9804.id_0007() && id_9804.id_4317;
     }
 
     private boolean Cls_646() {

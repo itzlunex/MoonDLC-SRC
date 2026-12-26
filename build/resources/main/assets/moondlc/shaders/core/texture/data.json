@@ -1,6 +1,6 @@
 {
-    "vertex": "rockstar:core/position_texture_color",
-    "fragment": "rockstar:core/texture/fragment",
+    "vertex": "moondlc:core/position_texture_color",
+    "fragment": "moondlc:core/texture/fragment",
     "samplers": [
         { "name": "Sampler0" }
     ],

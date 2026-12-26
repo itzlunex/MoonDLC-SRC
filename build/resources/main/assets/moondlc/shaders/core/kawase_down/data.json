@@ -1,6 +1,6 @@
 {
-  "vertex": "rockstar:core/kawase_down/vertex",
-  "fragment": "rockstar:core/kawase_down/fragment",
+  "vertex": "moondlc:core/kawase_down/vertex",
+  "fragment": "moondlc:core/kawase_down/fragment",
   "samplers": [
     {
       "name": "Sampler0"

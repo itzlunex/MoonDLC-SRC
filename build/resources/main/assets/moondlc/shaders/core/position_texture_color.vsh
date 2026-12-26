@@ -1,6 +1,6 @@
 #version 150
 
-#moj_import <rockstar:common.glsl>
+#moj_import <moondlc:common.glsl>
 
 in vec3 Position; // POSITION_TEXTURE_COLOR vertex attributes
 in vec2 UV0;
