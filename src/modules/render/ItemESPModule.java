@@ -27,162 +27,162 @@ import net.minecraft.world.RaycastContext.ShapeType;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 
-@ModuleInfo(name = "Item ESP", category = ModuleCategory.Cls_213, desc = "Renders compact item labels and falling paths")
+@ModuleInfo(name = "Item ESP", category = ModuleCategory.RENDER, desc = "Renders compact item labels and falling paths")
 public final class ItemESPModule extends ModuleBase {
-    private final Cls_214 id_2043 = new Cls_214(this, "Labels").id_0305(true);
-    private final Cls_214 id_2044 = new Cls_214(this, "Falling Trajectories").id_0305(true);
-    private final Cls_214 Cls_089 = new Cls_214(this, "Theme Trajectory Color").id_0305(true);
-    private final Cls_366 id_2045 = new Cls_366(this, "Range")
-        .id_0154(8.0F)
-        .id_0155(192.0F)
-        .id_0156(2.0F)
-        .id_0157(64.0F);
-    private final Cls_366 id_2046 = new Cls_366(this, "Max Labels")
-        .id_0154(1.0F)
-        .id_0155(80.0F)
-        .id_0156(1.0F)
-        .id_0157(36.0F);
-    private final Cls_366 id_2047 = new Cls_366(this, "Label Scale")
-        .id_0154(0.55F)
-        .id_0155(1.8F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    private final Cls_366 id_2048 = new Cls_366(this, "Max Trajectories")
-        .id_0154(1.0F)
-        .id_0155(16.0F)
-        .id_0156(1.0F)
-        .id_0157(8.0F);
-    private final Cls_366 id_2049 = new Cls_366(this, "Trajectory Length")
-        .id_0154(12.0F)
-        .id_0155(180.0F)
-        .id_0156(1.0F)
-        .id_0157(80.0F);
-    private final Cls_366 id_2050 = new Cls_366(this, "Trajectory Width")
-        .id_0154(0.5F)
-        .id_0155(3.0F)
-        .id_0156(0.1F)
-        .id_0157(1.2F);
-    private final Cls_366 id_2051 = new Cls_366(this, "Trajectory Glow")
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.65F);
-    private final Cls_208 id_2052 = new Cls_208(this, "Tag Background")
-        .id_0303(
-            new Cls_349(
+    private final BooleanSetting labels = new BooleanSetting(this, "Labels").defaultValue(true);
+    private final BooleanSetting fallingTrajectories = new BooleanSetting(this, "Falling Trajectories").defaultValue(true);
+    private final BooleanSetting themeTrajectoryColor = new BooleanSetting(this, "Theme Trajectory Color").defaultValue(true);
+    private final SliderSetting range = new SliderSetting(this, "Range")
+        .min(8.0F)
+        .max(192.0F)
+        .step(2.0F)
+        .defaultValue(64.0F);
+    private final SliderSetting maxLabels = new SliderSetting(this, "Max Labels")
+        .min(1.0F)
+        .max(80.0F)
+        .step(1.0F)
+        .defaultValue(36.0F);
+    private final SliderSetting labelScale = new SliderSetting(this, "Label Scale")
+        .min(0.55F)
+        .max(1.8F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    private final SliderSetting maxTrajectories = new SliderSetting(this, "Max Trajectories")
+        .min(1.0F)
+        .max(16.0F)
+        .step(1.0F)
+        .defaultValue(8.0F);
+    private final SliderSetting trajectoryLength = new SliderSetting(this, "Trajectory Length")
+        .min(12.0F)
+        .max(180.0F)
+        .step(1.0F)
+        .defaultValue(80.0F);
+    private final SliderSetting trajectoryWidth = new SliderSetting(this, "Trajectory Width")
+        .min(0.5F)
+        .max(3.0F)
+        .step(0.1F)
+        .defaultValue(1.2F);
+    private final SliderSetting trajectoryGlow = new SliderSetting(this, "Trajectory Glow")
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.65F);
+    private final ColorSetting tagBackground = new ColorSetting(this, "Tag Background")
+        .defaultColor(
+            new ClientColor(
                 8.0F,
                 10.0F,
                 15.0F,
                 225.0F
             )
         );
-    private final Cls_208 id_2053 = new Cls_208(this, "Trajectory Color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting trajectoryColor = new ColorSetting(this, "Trajectory Color")
+        .defaultColor(
+            new ClientColor(
                 118.0F,
                 102.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final ItemEntity[] id_2054 = new ItemEntity[80];
-    private final double[] id_2055 = new double[80];
-    private final ItemEntity[] id_2056 = new ItemEntity[16];
-    private final double[] id_2057 = new double[16];
-    private final Cls_690[] id_2058 = new Cls_690[16];
-    private final Cls_255<Cls_021> id_2059 = this::id_2060;
-    private final Cls_255<Cls_657> id_2061 = this::id_2062;
+    private final ItemEntity[] itemEntities = new ItemEntity[80];
+    private final double[] values = new double[80];
+    private final ItemEntity[] itemEntities2 = new ItemEntity[16];
+    private final double[] values2 = new double[16];
+    private final ItemPositionBuffer[] itemPositionBuffers = new ItemPositionBuffer[16];
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_2063 = -597350251;
     private static final int id_2064 = 1375803597;
 
     public ItemESPModule() {
-        for (int var1 = 0; var1 < this.id_2058.length; var1++) {
-            this.id_2058[var1] = new Cls_690(96);
+        for (int i = 0; i < this.itemPositionBuffers.length; i++) {
+            this.itemPositionBuffers[i] = new ItemPositionBuffer(96);
         }
     }
 
-    private boolean id_2071(Cls_690 var1, ItemEntity var2, float var3, Vec3d var4, int var5) {
-        var1.id_1765();
-        Vec3d var6 = new Vec3d(
-            MathHelper.lerp(var3, var2.prevX, var2.getX()),
-            MathHelper.lerp(var3, var2.prevY, var2.getY()),
-            MathHelper.lerp(var3, var2.prevZ, var2.getZ())
+    private boolean isTouchingWater(ItemPositionBuffer itemPositionBuffer, ItemEntity entity, float delta, Vec3d vec, int trajectoryLength) {
+        itemPositionBuffer.updateSize();
+        Vec3d position = new Vec3d(
+            MathHelper.lerp(delta, entity.prevX, entity.getX()),
+            MathHelper.lerp(delta, entity.prevY, entity.getY()),
+            MathHelper.lerp(delta, entity.prevZ, entity.getZ())
         );
-        Vec3d var7 = var2.getVelocity();
-        var1.id_2072(var6.subtract(var4));
+        Vec3d velocity = entity.getVelocity();
+        itemPositionBuffer.add(position.subtract(vec));
 
-        for (int var8 = 0; var8 < var5; var8++) {
-            Vec3d var9 = var6.add(var7);
-            BlockHitResult var10 = mc.world.raycast(new RaycastContext(var6, var9, ShapeType.COLLIDER, FluidHandling.NONE, var2));
-            if (var10.getType() != Type.MISS) {
-                var1.id_2072(var10.getPos().subtract(var4));
-                return var1.id_2073() > 1;
+        for (int i = 0; i < trajectoryLength; i++) {
+            Vec3d end = position.add(velocity);
+            BlockHitResult blockHitResult = mc.world.raycast(new RaycastContext(position, end, ShapeType.COLLIDER, FluidHandling.NONE, entity));
+            if (blockHitResult.getType() != Type.MISS) {
+                itemPositionBuffer.add(blockHitResult.getPos().subtract(vec));
+                return itemPositionBuffer.getSize() > 1;
             }
 
-            var1.id_2072(var9.subtract(var4));
-            var6 = var9;
-            var7 = var7.multiply(var2.isTouchingWater() ? 0.8 : 0.99).add(0.0, -var2.getFinalGravity(), 0.0);
-            if (var6.y < mc.world.getBottomY() - 2.0 || var7.lengthSquared() < 1.0E-6) {
+            itemPositionBuffer.add(end.subtract(vec));
+            position = end;
+            velocity = velocity.multiply(entity.isTouchingWater() ? 0.8 : 0.99).add(0.0, -entity.getFinalGravity(), 0.0);
+            if (position.y < mc.world.getBottomY() - 2.0 || velocity.lengthSquared() < 1.0E-6) {
                 break;
             }
         }
 
-        return var1.id_2073() > 1;
+        return itemPositionBuffer.getSize() > 1;
     }
 
-    private void id_2074(DrawContext var1, ItemStack var2, Cls_664 var3) {
-        String var4 = var2.getName().getString();
-        if (!var4.isBlank()) {
-            String var5 = var2.getCount() > 1 ? " x" + var2.getCount() : "";
-            float var6 = this.id_2047.id_0175();
-            float var7 = Cls_121.id_1890.id_1795(var4, 6.5F);
-            float var8 = Cls_121.id_1890.id_1795(var5, 6.5F);
-            float var9 = 13.0F + var7 + var8 + 3.0F;
-            float var10 = (var3.id_2075 + var3.id_2076 - var9 * var6) * 0.5F;
-            float var11 = var3.id_2077 - 14.5F * var6;
-            MatrixStack var12 = var1.getMatrices();
-            var12.push();
-            var12.translate(var10, var11, 0.0F);
-            var12.scale(var6, var6, 1.0F);
-            Cls_097.id_1970(var12, 0.0F, 0.0F, var9, 12.0F, Cls_691.all(1.5F), Cls_349.id_1261(this.id_2052.id_0337().Cls_623()));
-            var12.push();
-            var12.translate(3.0F, 2.0F, 0.0F);
-            var12.scale(0.5F, 0.5F, 1.0F);
-            var1.drawItem(var2, 0, 0);
-            var12.pop();
-            float var13 = 13.0F;
-            float var14 = 2.45F;
-            Cls_121.id_1890.id_1789(var12, var4, var13, var14, 6.5F, this.id_2078(var2), 0.0F);
-            if (!var5.isEmpty()) {
-                Cls_121.id_1890.id_1789(var12, var5, var13 + var7, var14, 6.5F, new Color(158, 162, 174), 0.0F);
+    private void drawStack(DrawContext context, ItemStack item, ItemScreenBounds itemScreenBounds) {
+        String text = item.getName().getString();
+        if (!text.isBlank()) {
+            String text2 = item.getCount() > 1 ? " x" + item.getCount() : "";
+            float labelScale = this.labelScale.getValue();
+            float width = Fonts.PRODUCT_SANS_MEDIUM.getWidth(text, 6.5F);
+            float width2 = Fonts.PRODUCT_SANS_MEDIUM.getWidth(text2, 6.5F);
+            float width3 = 13.0F + width + width2 + 3.0F;
+            float x = (itemScreenBounds.minX + itemScreenBounds.maxX - width3 * labelScale) * 0.5F;
+            float y = itemScreenBounds.minY - 14.5F * labelScale;
+            MatrixStack matrices = context.getMatrices();
+            matrices.push();
+            matrices.translate(x, y, 0.0F);
+            matrices.scale(labelScale, labelScale, 1.0F);
+            RenderUtil.drawRoundedRect(matrices, 0.0F, 0.0F, width3, 12.0F, BorderRadius.all(1.5F), ClientColor.fromArgb(this.tagBackground.getColor().toArgb()));
+            matrices.push();
+            matrices.translate(3.0F, 2.0F, 0.0F);
+            matrices.scale(0.5F, 0.5F, 1.0F);
+            context.drawItem(item, 0, 0);
+            matrices.pop();
+            float x2 = 13.0F;
+            float y2 = 2.45F;
+            Fonts.PRODUCT_SANS_MEDIUM.draw(matrices, text, x2, y2, 6.5F, this.computeColor(item), 0.0F);
+            if (!text2.isEmpty()) {
+                Fonts.PRODUCT_SANS_MEDIUM.draw(matrices, text2, x2 + width, y2, 6.5F, new Color(158, 162, 174), 0.0F);
             }
 
-            var12.pop();
+            matrices.pop();
         }
     }
 
-    private void id_2079(Matrix4f var1, int var2, Color var3, float var4, float var5) {
-        for (int var6 = 0; var6 < var2; var6++) {
-            Cls_690 var7 = this.id_2058[var6];
-            int var8 = var7.id_2073();
-            if (var8 >= 2) {
-                BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+    private void id_2079(Matrix4f matrix, int var2, Color color, float var4, float var5) {
+        for (int i = 0; i < var2; i++) {
+            ItemPositionBuffer itemPositionBuffer = this.itemPositionBuffers[i];
+            int size = itemPositionBuffer.getSize();
+            if (size >= 2) {
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
 
-                for (int var10 = 0; var10 < var8; var10++) {
-                    float var11 = (float)var10 / (var8 - 1);
+                for (int j = 0; j < size; j++) {
+                    float var11 = (float)j / (size - 1);
                     float var12 = (float)Math.pow(1.0F - var11, 1.350000023841858);
                     float var13 = var12 * var5;
-                    int var14 = MathHelper.clamp(Math.round(var3.getAlpha() * var13), 0, 255);
-                    int var15 = id_2080(var3, var14);
+                    int value = MathHelper.clamp(Math.round(color.getAlpha() * var13), 0, 255);
+                    int argb = id_2080(color, value);
                     float var16 = var4 * (0.22F + var12 * 0.78F);
-                    int var17 = Math.max(0, var10 - 1);
-                    int var18 = Math.min(var8 - 1, var10 + 1);
-                    double var19 = var7.id_2081(var18) - var7.id_2081(var17);
-                    double var21 = var7.id_2082(var18) - var7.id_2082(var17);
-                    double var23 = var7.id_2083(var18) - var7.id_2083(var17);
-                    double var25 = -var7.id_2081(var10);
-                    double var27 = -var7.id_2082(var10);
-                    double var29 = -var7.id_2083(var10);
+                    int j3 = Math.max(0, j - 1);
+                    int j2 = Math.min(size - 1, j + 1);
+                    double var19 = itemPositionBuffer.getX(j2) - itemPositionBuffer.getX(j3);
+                    double var21 = itemPositionBuffer.getY(j2) - itemPositionBuffer.getY(j3);
+                    double var23 = itemPositionBuffer.getZ(j2) - itemPositionBuffer.getZ(j3);
+                    double var25 = -itemPositionBuffer.getX(j);
+                    double var27 = -itemPositionBuffer.getY(j);
+                    double var29 = -itemPositionBuffer.getZ(j);
                     double var31 = var21 * var29 - var23 * var27;
                     double var33 = var23 * var25 - var19 * var29;
                     double var35 = var19 * var27 - var21 * var25;
@@ -198,157 +198,157 @@ public final class ItemESPModule extends ModuleBase {
                     var31 *= var39;
                     var33 *= var39;
                     var35 *= var39;
-                    double var41 = var7.id_2081(var10);
-                    double var43 = var7.id_2082(var10);
-                    double var45 = var7.id_2083(var10);
-                    var9.vertex(var1, (float)(var41 + var31), (float)(var43 + var33), (float)(var45 + var35)).color(var15);
-                    var9.vertex(var1, (float)(var41 - var31), (float)(var43 - var33), (float)(var45 - var35)).color(var15);
+                    double x = itemPositionBuffer.getX(j);
+                    double y = itemPositionBuffer.getY(j);
+                    double z = itemPositionBuffer.getZ(j);
+                    buffer.vertex(matrix, (float)(x + var31), (float)(y + var33), (float)(z + var35)).color(argb);
+                    buffer.vertex(matrix, (float)(x - var31), (float)(y - var33), (float)(z - var35)).color(argb);
                 }
 
-                BufferRenderer.drawWithGlobalProgram(var9.end());
+                BufferRenderer.drawWithGlobalProgram(buffer.end());
             }
         }
     }
 
-    private void id_2060(Cls_021 var1) {
-        if (this.id_2043.id_0179() && mc.player != null && mc.world != null && !mc.options.hudHidden) {
-            int var2 = this.id_2086(this.id_2054, this.id_2055, Math.round(this.id_2046.id_0175()), false);
+    private void onRender2D(Render2DEvent event) {
+        if (this.labels.isEnabled() && mc.player != null && mc.world != null && !mc.options.hudHidden) {
+            int var2 = this.id_2086(this.itemEntities, this.values, Math.round(this.maxLabels.getValue()), false);
             if (var2 != 0) {
-                Cls_047.id_0648();
+                WorldToScreen.begin();
 
                 try {
-                    Cls_721 var3 = var1.id_0821();
-                    float var4 = var1.Cls_077();
+                    ClientDrawContext context = event.getContext();
+                    float delta = event.getTickDelta();
 
-                    for (int var5 = 0; var5 < var2; var5++) {
-                        ItemEntity var6 = this.id_2054[var5];
-                        this.id_2054[var5] = null;
-                        if (var6 != null) {
-                            Cls_664 var7 = this.id_2087(var6, var4);
-                            if (var7 != null) {
-                                this.id_2074(var3, var6.getStack(), var7);
+                    for (int i = 0; i < var2; i++) {
+                        ItemEntity itemEntity = this.itemEntities[i];
+                        this.itemEntities[i] = null;
+                        if (itemEntity != null) {
+                            ItemScreenBounds itemScreenBounds = this.findItemScreenBounds(itemEntity, delta);
+                            if (itemScreenBounds != null) {
+                                this.drawStack(context, itemEntity.getStack(), itemScreenBounds);
                             }
                         }
                     }
                 } finally {
-                    Cls_047.id_0657();
+                    WorldToScreen.end();
                 }
             }
         }
     }
 
-    private Color id_2078(ItemStack var1) {
-        TextColor var2 = var1.getName().getStyle().getColor();
-        if (var2 != null) {
-            return new Color(var2.getRgb());
+    private Color computeColor(ItemStack item) {
+        TextColor color = item.getName().getStyle().getColor();
+        if (color != null) {
+            return new Color(color.getRgb());
         }
 
-        Integer var3 = var1.getRarity().getFormatting().getColorValue();
-        return var3 == null ? Color.WHITE : new Color(var3);
+        Integer colorValue = item.getRarity().getFormatting().getColorValue();
+        return colorValue == null ? Color.WHITE : new Color(colorValue);
     }
 
-    private boolean Cls_015(ItemEntity var1) {
-        if (!var1.isOnGround() && !var1.isTouchingWater() && !var1.isSubmergedInWater()) {
-            Vec3d var2 = var1.getVelocity();
-            return var2.y < -0.0025
-                && var2.lengthSquared() >= 3.9999998989515007E-4;
+    private boolean Cls_015(ItemEntity entity) {
+        if (!entity.isOnGround() && !entity.isTouchingWater() && !entity.isSubmergedInWater()) {
+            Vec3d velocity = entity.getVelocity();
+            return velocity.y < -0.0025
+                && velocity.lengthSquared() >= 3.9999998989515007E-4;
         } else {
             return false;
         }
     }
 
-    private Cls_664 id_2087(ItemEntity var1, float var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private ItemScreenBounds findItemScreenBounds(ItemEntity itemEntity, float delta) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        double var3 = MathHelper.lerp(var2, var1.prevX, var1.getX());
-        double var5 = MathHelper.lerp(var2, var1.prevY, var1.getY());
-        double var7 = MathHelper.lerp((double)var2, var1.prevZ, var1.getZ());
-        Box var9 = var1.getBoundingBox().offset(var3 - var1.getX(), var5 - var1.getY(), var7 - var1.getZ());
-        float var10 = 3.4028235E38F;
-        float var11 = 3.4028235E38F;
-        float var12 = -3.4028235E38F;
-        float var13 = -3.4028235E38F;
+        double var3 = MathHelper.lerp(delta, itemEntity.prevX, itemEntity.getX());
+        double var5 = MathHelper.lerp(delta, itemEntity.prevY, itemEntity.getY());
+        double var7 = MathHelper.lerp((double)delta, itemEntity.prevZ, itemEntity.getZ());
+        Box box = itemEntity.getBoundingBox().offset(var3 - itemEntity.getX(), var5 - itemEntity.getY(), var7 - itemEntity.getZ());
+        float minX = 3.4028235E38F;
+        float minY = 3.4028235E38F;
+        float maxX = -3.4028235E38F;
+        float maxY = -3.4028235E38F;
         boolean var14 = false;
 
-        for (int var15 = 0; var15 < 8; var15++) {
-            double var16 = (var15 & 1) == 0 ? var9.minX : var9.maxX;
-            double var18 = (var15 & 2) == 0 ? var9.minY : var9.maxY;
-            double var20 = (var15 & 4) == 0 ? var9.minZ : var9.maxZ;
-            Vector2f var22 = Cls_047.id_0701(var16, var18, var20);
-            if (var22.x != 3.4028235E38F && var22.y != 3.4028235E38F) {
+        for (int i = 0; i < 8; i++) {
+            double x = (i & 1) == 0 ? box.minX : box.maxX;
+            double y = (i & 2) == 0 ? box.minY : box.maxY;
+            double z = (i & 4) == 0 ? box.minZ : box.maxZ;
+            Vector2f vector2f = WorldToScreen.computeVector2f(x, y, z);
+            if (vector2f.x != 3.4028235E38F && vector2f.y != 3.4028235E38F) {
                 var14 = true;
-                var10 = Math.min(var10, var22.x);
-                var11 = Math.min(var11, var22.y);
-                var12 = Math.max(var12, var22.x);
-                var13 = Math.max(var13, var22.y);
+                minX = Math.min(minX, vector2f.x);
+                minY = Math.min(minY, vector2f.y);
+                maxX = Math.max(maxX, vector2f.x);
+                maxY = Math.max(maxY, vector2f.y);
             }
         }
 
-        return var14 ? new Cls_664(var10, var11, var12, var13) : null;
+        return var14 ? new ItemScreenBounds(minX, minY, maxX, maxY) : null;
     }
 
-    private void id_2062(Cls_657 var1) {
-        if (Cls_834.id_0025()) {
+    private void onRender3D(Render3DEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (this.id_2044.id_0179() && mc.player != null && mc.world != null) {
-            int var2 = this.id_2086(this.id_2056, this.id_2057, Math.round(this.id_2048.id_0175()), true);
+        if (this.fallingTrajectories.isEnabled() && mc.player != null && mc.world != null) {
+            int var2 = this.id_2086(this.itemEntities2, this.values2, Math.round(this.maxTrajectories.getValue()), true);
             if (var2 != 0) {
-                Vec3d var3 = var1.id_2095().getPos();
+                Vec3d pos = event.getCamera().getPos();
                 int var4 = 0;
-                int var5 = Math.round(this.id_2049.id_0175());
+                int trajectoryLength = Math.round(this.trajectoryLength.getValue());
 
-                for (int var6 = 0; var6 < var2; var6++) {
-                    ItemEntity var7 = this.id_2056[var6];
-                    this.id_2056[var6] = null;
-                    if (var7 != null) {
-                        Cls_690 var8 = this.id_2058[var4];
-                        if (this.id_2071(var8, var7, var1.id_0333(), var3, var5)) {
+                for (int i = 0; i < var2; i++) {
+                    ItemEntity entity = this.itemEntities2[i];
+                    this.itemEntities2[i] = null;
+                    if (entity != null) {
+                        ItemPositionBuffer itemPositionBuffer = this.itemPositionBuffers[var4];
+                        if (this.isTouchingWater(itemPositionBuffer, entity, event.getTickDelta(), pos, trajectoryLength)) {
                             var4++;
                         }
                     }
                 }
 
                 if (var4 > 0) {
-                    this.Cls_238(var1.id_0335(), var4);
+                    this.Cls_238(event.getMatrices(), var4);
                 }
             }
         }
     }
 
-    private int id_2086(ItemEntity[] var1, double[] var2, int var3, boolean var4) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private int id_2086(ItemEntity[] itemEntities, double[] values, int maxLabels, boolean var4) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        int var5 = Math.min(var1.length, Math.max(1, var3));
+        int var5 = Math.min(itemEntities.length, Math.max(1, maxLabels));
         int var6 = 0;
-        double var7 = this.id_2045.id_0175() * this.id_2045.id_0175();
+        double var7 = this.range.getValue() * this.range.getValue();
 
-        for (Entity var10 : mc.world.getEntities()) {
-            if (var10 instanceof ItemEntity var11 && !var11.isRemoved() && !var11.getStack().isEmpty() && (!var4 || this.Cls_015(var11))) {
-                double var12 = mc.player.squaredDistanceTo(var11);
+        for (Entity entity2 : mc.world.getEntities()) {
+            if (entity2 instanceof ItemEntity entity && !entity.isRemoved() && !entity.getStack().isEmpty() && (!var4 || this.Cls_015(entity))) {
+                double var12 = mc.player.squaredDistanceTo(entity);
                 if (!(var12 > var7)) {
                     if (var6 < var5) {
-                        var1[var6] = var11;
-                        var2[var6] = var12;
+                        itemEntities[var6] = entity;
+                        values[var6] = var12;
                         var6++;
                     } else {
-                        int var14 = 0;
+                        int i2 = 0;
 
-                        for (int var15 = 1; var15 < var6; var15++) {
-                            if (var2[var15] > var2[var14]) {
-                                var14 = var15;
+                        for (int i = 1; i < var6; i++) {
+                            if (values[i] > values[i2]) {
+                                i2 = i;
                             }
                         }
 
-                        if (var12 < var2[var14]) {
-                            var1[var14] = var11;
-                            var2[var14] = var12;
+                        if (var12 < values[i2]) {
+                            itemEntities[i2] = entity;
+                            values[i2] = var12;
                         }
                     }
                 }
@@ -358,28 +358,28 @@ public final class ItemESPModule extends ModuleBase {
         return var6;
     }
 
-    private static int id_2080(Color var0, int var1) {
-        return MathHelper.clamp(var1, 0, 255) << 24
-            | var0.getRGB() & (16777215);
+    private static int id_2080(Color color, int value) {
+        return MathHelper.clamp(value, 0, 255) << 24
+            | color.getRGB() & (16777215);
     }
 
-    private void Cls_238(MatrixStack var1, int var2) {
-        Color var3 = this.Cls_089.id_0179() ? new Color(Cls_217.id_1905().getRGB(), true) : new Color(this.id_2053.id_0337().Cls_623(), true);
-        float var4 = 0.06F + this.id_2050.id_0175() * 0.07F;
-        float var5 = this.id_2051.id_0175();
-        Matrix4f var6 = var1.peek().getPositionMatrix();
+    private void Cls_238(MatrixStack matrices, int var2) {
+        Color color = this.themeTrajectoryColor.isEnabled() ? new Color(ThemeColorUtil.getThemeColor().getRGB(), true) : new Color(this.trajectoryColor.getColor().toArgb(), true);
+        float var4 = 0.06F + this.trajectoryWidth.getValue() * 0.07F;
+        float trajectoryGlow = this.trajectoryGlow.getValue();
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         RenderSystem.disableCull();
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-        if (var5 > 0.0F) {
-            this.id_2079(var6, var2, var3, var4 * 3.3F, 0.18F * var5);
-            this.id_2079(var6, var2, var3, var4 * 1.8F, 0.34F * var5);
+        if (trajectoryGlow > 0.0F) {
+            this.id_2079(positionMatrix, var2, color, var4 * 3.3F, 0.18F * trajectoryGlow);
+            this.id_2079(positionMatrix, var2, color, var4 * 1.8F, 0.34F * trajectoryGlow);
         }
 
-        this.id_2079(var6, var2, var3, var4, 0.86F);
+        this.id_2079(positionMatrix, var2, color, var4, 0.86F);
         RenderSystem.depthMask(true);
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();

@@ -4,106 +4,106 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 
-@ModuleInfo(name = "XRay", category = ModuleCategory.Cls_213, desc = "Allows you to see ores through walls")
+@ModuleInfo(name = "XRay", category = ModuleCategory.RENDER, desc = "Allows you to see ores through walls")
 public class XRayModule extends ModuleBase {
-    private static XRayModule id_10452;
-    private final Cls_350 Cls_711 = new Cls_350(this, "Blocks");
-    private final Cls_214 id_10453 = new Cls_214(this, "Cave Air").id_0305(true);
-    private final Cls_366 id_3436 = new Cls_366(this, "Refresh")
-        .id_0154(250.0F)
-        .id_0155(5000.0F)
-        .id_0156(250.0F)
-        .id_0157(1000.0F);
-    private long id_10454;
+    private static XRayModule instance;
+    private final BlockListSetting blocks = new BlockListSetting(this, "Blocks");
+    private final BooleanSetting caveAir = new BooleanSetting(this, "Cave Air").defaultValue(true);
+    private final SliderSetting refresh = new SliderSetting(this, "Refresh")
+        .min(250.0F)
+        .max(5000.0F)
+        .step(250.0F)
+        .defaultValue(1000.0F);
+    private long lastTime;
     private boolean id_7693;
-    private final Cls_255<Cls_832> Cls_119 = this::id_10455;
+    private final EventListener<WorldChangeEvent> worldChangeListener = this::onWorldChange;
     private static final int id_10456 = 217340925;
     private static final int id_9464 = -1270234396;
 
     public XRayModule() {
-        id_10452 = this;
-        Cls_350 var10000 = this.Cls_711;
-        Block[] var10001 = new Block[21];
-        var10001[0] = Blocks.DIAMOND_ORE;
-        var10001[1] = Blocks.DEEPSLATE_DIAMOND_ORE;
-        var10001[2] = Blocks.ANCIENT_DEBRIS;
-        var10001[3] = Blocks.EMERALD_ORE;
-        var10001[4] = Blocks.DEEPSLATE_EMERALD_ORE;
-        var10001[5] = Blocks.GOLD_ORE;
-        var10001[6] = Blocks.DEEPSLATE_GOLD_ORE;
-        var10001[7] = Blocks.IRON_ORE;
-        var10001[8] = Blocks.DEEPSLATE_IRON_ORE;
-        var10001[9] = Blocks.LAPIS_ORE;
-        var10001[10] = Blocks.DEEPSLATE_LAPIS_ORE;
-        var10001[11] = Blocks.REDSTONE_ORE;
-        var10001[12] = Blocks.DEEPSLATE_REDSTONE_ORE;
-        var10001[13] = Blocks.COAL_ORE;
-        var10001[14] = Blocks.DEEPSLATE_COAL_ORE;
-        var10001[15] = Blocks.COPPER_ORE;
-        var10001[16] = Blocks.DEEPSLATE_COPPER_ORE;
-        var10001[17] = Blocks.SPAWNER;
-        var10001[18] = Blocks.CHEST;
-        var10001[19] = Blocks.ENDER_CHEST;
-        var10001[20] = Blocks.TRAPPED_CHEST;
-        var10000.id_3436(var10001);
+        instance = this;
+        BlockListSetting blocks = this.blocks;
+        Block[] blocks2 = new Block[21];
+        blocks2[0] = Blocks.DIAMOND_ORE;
+        blocks2[1] = Blocks.DEEPSLATE_DIAMOND_ORE;
+        blocks2[2] = Blocks.ANCIENT_DEBRIS;
+        blocks2[3] = Blocks.EMERALD_ORE;
+        blocks2[4] = Blocks.DEEPSLATE_EMERALD_ORE;
+        blocks2[5] = Blocks.GOLD_ORE;
+        blocks2[6] = Blocks.DEEPSLATE_GOLD_ORE;
+        blocks2[7] = Blocks.IRON_ORE;
+        blocks2[8] = Blocks.DEEPSLATE_IRON_ORE;
+        blocks2[9] = Blocks.LAPIS_ORE;
+        blocks2[10] = Blocks.DEEPSLATE_LAPIS_ORE;
+        blocks2[11] = Blocks.REDSTONE_ORE;
+        blocks2[12] = Blocks.DEEPSLATE_REDSTONE_ORE;
+        blocks2[13] = Blocks.COAL_ORE;
+        blocks2[14] = Blocks.DEEPSLATE_COAL_ORE;
+        blocks2[15] = Blocks.COPPER_ORE;
+        blocks2[16] = Blocks.DEEPSLATE_COPPER_ORE;
+        blocks2[17] = Blocks.SPAWNER;
+        blocks2[18] = Blocks.CHEST;
+        blocks2[19] = Blocks.ENDER_CHEST;
+        blocks2[20] = Blocks.TRAPPED_CHEST;
+        blocks.findBlockListSetting(blocks2);
     }
 
     @Override
-    public void nt() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onEnable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         this.id_7693 = true;
-        this.id_10454 = 0L;
+        this.lastTime = 0L;
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0021()) {
+    public void onDisable() {
+        if (LauncherSession.isVerified()) {
             this.id_7693 = true;
-            this.id_10458();
+            this.reloadChunks();
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
-    public static XRayModule id_10460() {
-        return id_10452;
+    public static XRayModule getInstance() {
+        return instance;
     }
 
     public boolean id_8391() {
-        return this.id_0007();
+        return this.isEnabled();
     }
 
-    public boolean id_10461(BlockState var1) {
-        if (!this.id_0007() || var1 == null) {
+    public boolean id_10461(BlockState state) {
+        if (!this.isEnabled() || state == null) {
             return true;
         } else {
-            return var1.isAir() ? this.id_10453.id_0179() : this.Cls_711.id_5811(var1.getBlock());
+            return state.isAir() ? this.caveAir.isEnabled() : this.blocks.contains(state.getBlock());
         }
     }
 
-    private void id_10455(Cls_832 var1) {
+    private void onWorldChange(WorldChangeEvent event) {
         if (!this.id_7693) {
-            if ((float)(System.currentTimeMillis() - this.id_10454) < this.id_3436.id_0175()) {
+            if ((float)(System.currentTimeMillis() - this.lastTime) < this.refresh.getValue()) {
                 return;
             }
         }
 
-        this.id_10458();
+        this.reloadChunks();
     }
 
-    private void id_10458() {
-        if (!Cls_834.id_0025()) {
+    private void reloadChunks() {
+        if (!LauncherSession.isTampered()) {
             if (mc.worldRenderer != null) {
                 mc.worldRenderer.reload();
             }
 
             this.id_7693 = false;
-            this.id_10454 = System.currentTimeMillis();
+            this.lastTime = System.currentTimeMillis();
             return;
         }
 

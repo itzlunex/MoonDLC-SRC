@@ -2,78 +2,78 @@ package us.m0vy.moondlc.m0vyguard;
 
 import net.minecraft.util.Identifier;
 
-@ModuleInfo(name = "Ambience", category = ModuleCategory.Cls_213, desc = "Custom world time, weather and fog")
+@ModuleInfo(name = "Ambience", category = ModuleCategory.RENDER, desc = "Custom world time, weather and fog")
 public class AmbienceModule extends ModuleBase {
-    private static AmbienceModule id_10302;
-    public final Cls_575 id_3494 = new Cls_575(this, "Time");
-    public final Cls_575 id_10303 = new Cls_575(this, "Weather");
+    private static AmbienceModule instance;
+    public final ModeSetting time = new ModeSetting(this, "Time");
+    public final ModeSetting weather = new ModeSetting(this, "Weather");
     private static final int id_10304 = -739243463;
     private static final int id_10305 = 814690548;
 
     public AmbienceModule() {
-        id_10302 = this;
+        instance = this;
 
-        for (Cls_823 var4 : Cls_823.values()) {
-            new Cls_743(this.id_3494, var4.getName());
+        for (TimeOfDay timeOfDay : TimeOfDay.values()) {
+            new ModeOption(this.time, timeOfDay.getName());
         }
 
-        for (Cls_425 var8 : Cls_425.values()) {
-            new Cls_743(this.id_10303, var8.getName());
+        for (WeatherType weatherType : WeatherType.values()) {
+            new ModeOption(this.weather, weatherType.getName());
         }
 
-        this.id_3494.id_1215((Cls_743)this.id_3494.id_1202().get(1));
-        this.id_10303.id_1215((Cls_743)this.id_10303.id_1202().get(1));
+        this.time.select((ModeOption)this.time.getOptions().get(1));
+        this.weather.select((ModeOption)this.weather.getOptions().get(1));
     }
 
     public float Cls_452() {
         return 0.0F;
     }
 
-    public long id_7649(long var1) {
-        long var3 = 0L;
+    public long id_7649(long returnValue) {
+        long returnValue2 = 0L;
 
         block1: {
             if (mc.world != null) {
-                if (this.id_0007()) {
-                    if (this.id_3494.id_1907("Dawn")) {
-                        var3 = 23041L;
+                if (this.isEnabled()) {
+                    if (this.time.isSelected("Dawn")) {
+                        returnValue2 = 23041L;
                         break block1;
                     }
 
-                    if (!this.id_3494.id_1907("Day")) {
-                        if (this.id_3494.id_1907("Noon")) {
-                            var3 = 6000L;
+                    if (!this.time.isSelected("Day")) {
+                        if (this.time.isSelected("Noon")) {
+                            returnValue2 = 6000L;
                             break block1;
                         }
 
-                        if (this.id_3494.id_1907("Dusk")) {
-                            var3 = 12610L;
+                        if (this.time.isSelected("Dusk")) {
+                            returnValue2 = 12610L;
                             break block1;
                         }
 
-                        if (!this.id_3494.id_1907("Night")) {
-                            if (this.id_3494.id_1907("Mid Night")) {
-                                var3 = 18000L;
+                        if (!this.time.isSelected("Night")) {
+                            if (this.time.isSelected("Mid Night")) {
+                                returnValue2 = 18000L;
                                 break block1;
                             }
 
-                            var3 = var1;
+                            returnValue2 = returnValue;
                             break block1;
                         }
 
-                        var3 = 13000L;
+                        returnValue2 = 13000L;
                         break block1;
                     }
 
-                    var3 = 1000L;
+                    returnValue2 = 1000L;
                     break block1;
                 }
             }
 
-            var3 = var1;
+            returnValue2 = returnValue;
         }
 
-        return var3;
+        return returnValue2;
     }
 
     public boolean id_10309() {
@@ -84,11 +84,11 @@ public class AmbienceModule extends ModuleBase {
         return false;
     }
 
-    public Cls_349 id_3897() {
-        return Cls_349.Cls_121;
+    public ClientColor getBlack() {
+        return ClientColor.BLACK;
     }
 
-    public Identifier id_0194() {
+    public Identifier getIdentifier() {
         return null;
     }
 
@@ -108,23 +108,23 @@ public class AmbienceModule extends ModuleBase {
         return false;
     }
 
-    public Cls_683 id_1138() {
+    public AmbientSkyShader getAmbientSkyShader() {
         return null;
     }
 
-    public Cls_349 id_10312() {
-        return Cls_349.Cls_121;
+    public ClientColor getColor() {
+        return ClientColor.BLACK;
     }
 
-    public static AmbienceModule id_10313() {
-        return id_10302;
+    public static AmbienceModule getInstance() {
+        return instance;
     }
 
     public boolean id_7114() {
         return false;
     }
 
-    public Cls_349 id_9049() {
-        return Cls_349.Cls_121;
+    public ClientColor id_9049() {
+        return ClientColor.BLACK;
     }
 }

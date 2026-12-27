@@ -23,83 +23,83 @@ import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Tracers", category = ModuleCategory.Cls_213, desc = "Draws lines to tracked entities")
+@ModuleInfo(name = "Tracers", category = ModuleCategory.RENDER, desc = "Draws lines to tracked entities")
 public class TracersModule extends ModuleBase {
-    private final Cls_214 id_6433 = new Cls_214(this, "Players").id_0305(true);
-    private final Cls_214 id_6434 = new Cls_214(this, "Mobs").id_0305(false);
-    private final Cls_214 id_5339 = new Cls_214(this, "Show Friends").id_0305(true);
-    private final Cls_366 id_6435 = new Cls_366(this, "Max Distance")
-        .id_0154(8.0F)
-        .id_0155(256.0F)
-        .id_0156(4.0F)
-        .id_0157(64.0F);
-    private final Cls_366 id_6436 = new Cls_366(this, "Line Width")
-        .id_0154(0.0F)
-        .id_0155(6.0F)
-        .id_0156(0.1F)
-        .id_0157(1.5F);
-    private final Cls_575 Cls_537 = new Cls_575(this, "Target Point");
-    private final Cls_743 id_0485 = new Cls_743(this.Cls_537, "Head");
-    private final Cls_743 Cls_802 = new Cls_743(this.Cls_537, "Body").id_1416();
-    private final Cls_743 id_6437 = new Cls_743(this.Cls_537, "Legs");
-    private final Cls_208 id_4983 = new Cls_208(this, "Player Color")
-        .id_0303(
-            new Cls_349(
+    private final BooleanSetting players = new BooleanSetting(this, "Players").defaultValue(true);
+    private final BooleanSetting mobs = new BooleanSetting(this, "Mobs").defaultValue(false);
+    private final BooleanSetting showFriends = new BooleanSetting(this, "Show Friends").defaultValue(true);
+    private final SliderSetting maxDistance = new SliderSetting(this, "Max Distance")
+        .min(8.0F)
+        .max(256.0F)
+        .step(4.0F)
+        .defaultValue(64.0F);
+    private final SliderSetting lineWidth = new SliderSetting(this, "Line Width")
+        .min(0.0F)
+        .max(6.0F)
+        .step(0.1F)
+        .defaultValue(1.5F);
+    private final ModeSetting targetPoint = new ModeSetting(this, "Target Point");
+    private final ModeOption head = new ModeOption(this.targetPoint, "Head");
+    private final ModeOption body = new ModeOption(this.targetPoint, "Body").select();
+    private final ModeOption legs = new ModeOption(this.targetPoint, "Legs");
+    private final ColorSetting playerColor = new ColorSetting(this, "Player Color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_6438 = new Cls_208(this, "Friend Color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting friendColor = new ColorSetting(this, "Friend Color")
+        .defaultColor(
+            new ClientColor(
                 0.0F,
                 195.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_5927 = new Cls_208(this, "Mob Color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting mobColor = new ColorSetting(this, "Mob Color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 181.0F,
                 71.0F,
                 255.0F
             )
         );
-    private final Cls_255<Cls_657> id_6439 = this::id_6440;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_6441 = -576449624;
     private static final int id_6442 = 712854276;
 
     @Override
-    public void nt() {
+    public void onEnable() {
     }
 
     @Override
-    public void nc() {
+    public void onDisable() {
     }
 
-    private boolean id_6449(LivingEntity var1) {
-        if (var1 instanceof PlayerEntity var2) {
-            if (!this.id_6433.id_0179()) {
+    private boolean id_6449(LivingEntity entity) {
+        if (entity instanceof PlayerEntity player) {
+            if (!this.players.isEnabled()) {
                 return false;
             } else {
-                return Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString()) && !this.id_5339.id_0179() ? false : !var2.isSpectator();
+                return Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString()) && !this.showFriends.isEnabled() ? false : !player.isSpectator();
             }
         } else {
-            return this.id_6434.id_0179() && var1 instanceof MobEntity;
+            return this.mobs.isEnabled() && entity instanceof MobEntity;
         }
     }
 
-    private void id_6453(MatrixStack var1, float var2) {
+    private void render(MatrixStack matrices, float delta) {
         if (!mc.options.hudHidden && mc.player != null && mc.world != null) {
-            if (!(this.id_6436.id_0175() <= 0.0F)) {
-                Vec3d var3 = mc.gameRenderer.getCamera().getPos();
-                Vec3d var4 = Vec3d.fromPolar(mc.player.getPitch(var2), mc.player.getYaw(var2));
-                Vec3d var5 = var4.multiply(0.1);
-                Entry var6 = var1.peek();
+            if (!(this.lineWidth.getValue() <= 0.0F)) {
+                Vec3d pos = mc.gameRenderer.getCamera().getPos();
+                Vec3d position = Vec3d.fromPolar(mc.player.getPitch(delta), mc.player.getYaw(delta));
+                Vec3d position2 = position.multiply(0.1);
+                Entry matrix = matrices.peek();
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 RenderSystem.disableCull();
@@ -107,32 +107,32 @@ public class TracersModule extends ModuleBase {
                 GL11.glEnable(2848);
                 GL11.glHint(3154, 4354);
                 RenderSystem.setShader(ShaderProgramKeys.RENDERTYPE_LINES);
-                RenderSystem.lineWidth(this.id_6436.id_0175());
-                BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
+                RenderSystem.lineWidth(this.lineWidth.getValue());
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
                 boolean var8 = false;
 
-                for (Entity var10 : mc.world.getEntities()) {
-                    if (var10 instanceof LivingEntity var11 && var11 != mc.player && var11.isAlive() && this.id_6449(var11)) {
-                        double var12 = mc.player.distanceTo(var11);
-                        if (!(var12 > this.id_6435.id_0175())) {
-                            Vec3d var14;
-                            if (this.Cls_537.id_1907("Head")) {
-                                var14 = var11.getLerpedPos(var2).add(0.0, var11.getEyeHeight(var11.getPose()), 0.0);
-                            } else if (this.Cls_537.id_1907("Body")) {
-                                var14 = var11.getLerpedPos(var2).add(0.0, var11.getHeight() / 2.0, 0.0);
+                for (Entity entity2 : mc.world.getEntities()) {
+                    if (entity2 instanceof LivingEntity entity && entity != mc.player && entity.isAlive() && this.id_6449(entity)) {
+                        double var12 = mc.player.distanceTo(entity);
+                        if (!(var12 > this.maxDistance.getValue())) {
+                            Vec3d lerpedPos;
+                            if (this.targetPoint.isSelected("Head")) {
+                                lerpedPos = entity.getLerpedPos(delta).add(0.0, entity.getEyeHeight(entity.getPose()), 0.0);
+                            } else if (this.targetPoint.isSelected("Body")) {
+                                lerpedPos = entity.getLerpedPos(delta).add(0.0, entity.getHeight() / 2.0, 0.0);
                             } else {
-                                var14 = var11.getLerpedPos(var2);
+                                lerpedPos = entity.getLerpedPos(delta);
                             }
 
-                            Color var15 = this.id_6454(var11);
-                            this.id_6455(var7, var6, var5, var14.subtract(var3), var15);
+                            Color color = this.computeColor(entity);
+                            this.addLine(buffer, matrix, position2, lerpedPos.subtract(pos), color);
                             var8 = true;
                         }
                     }
                 }
 
                 if (var8) {
-                    BufferRenderer.drawWithGlobalProgram(var7.end());
+                    BufferRenderer.drawWithGlobalProgram(buffer.end());
                 }
 
                 GL11.glDisable(2848);
@@ -144,44 +144,44 @@ public class TracersModule extends ModuleBase {
         }
     }
 
-    private void id_6455(BufferBuilder var1, Entry var2, Vec3d var3, Vec3d var4, Color var5) {
-        Vector3f var6 = this.id_6456(
-            (float)(var4.x - var3.x), (float)(var4.y - var3.y), (float)(var4.z - var3.z)
+    private void addLine(BufferBuilder buffer, Entry matrix, Vec3d position, Vec3d position2, Color color) {
+        Vector3f vector3f = this.computeVector3f(
+            (float)(position2.x - position.x), (float)(position2.y - position.y), (float)(position2.z - position.z)
         );
-        var1.vertex(var2.getPositionMatrix(), (float)var3.x, (float)var3.y, (float)var3.z)
-            .color(var5.getRed(), var5.getGreen(), var5.getBlue(), var5.getAlpha())
-            .normal(var2, var6.x, var6.y, var6.z);
-        var1.vertex(var2.getPositionMatrix(), (float)var4.x, (float)var4.y, (float)var4.z)
-            .color(var5.getRed(), var5.getGreen(), var5.getBlue(), var5.getAlpha())
-            .normal(var2, var6.x, var6.y, var6.z);
+        buffer.vertex(matrix.getPositionMatrix(), (float)position.x, (float)position.y, (float)position.z)
+            .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
+            .normal(matrix, vector3f.x, vector3f.y, vector3f.z);
+        buffer.vertex(matrix.getPositionMatrix(), (float)position2.x, (float)position2.y, (float)position2.z)
+            .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha())
+            .normal(matrix, vector3f.x, vector3f.y, vector3f.z);
     }
 
-    private Color id_6454(LivingEntity var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private Color computeColor(LivingEntity entity) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return var1 instanceof PlayerEntity var2
-                ? new Color((Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString()) ? this.id_6438.id_0337() : this.id_4983.id_0337()).Cls_623(), true)
-                : new Color(this.id_5927.id_0337().Cls_623(), true);
+            return entity instanceof PlayerEntity player
+                ? new Color((Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString()) ? this.friendColor.getColor() : this.playerColor.getColor()).toArgb(), true)
+                : new Color(this.mobColor.getColor().toArgb(), true);
         }
     }
 
-    private void id_6440(Cls_657 var1) {
-        this.id_6453(var1.id_0335(), var1.id_0333());
+    private void onRender3D(Render3DEvent event) {
+        this.render(event.getMatrices(), event.getTickDelta());
     }
 
-    private Vector3f id_6456(float var1, float var2, float var3) {
+    private Vector3f computeVector3f(float var1, float var2, float var3) {
         float var4 = 0.0F;
-        Vector3f var5 = null;
+        Vector3f vector3f = null;
 
         var4 = MathHelper.sqrt(var1 * var1 + var2 * var2 + var3 * var3);
         if (var4 <= 1.0E-4F) {
-            var5 = new Vector3f(0.0F, 1.0F, 0.0F);
+            vector3f = new Vector3f(0.0F, 1.0F, 0.0F);
         } else {
-            var5 = new Vector3f(var1 / var4, var2 / var4, var3 / var4);
+            vector3f = new Vector3f(var1 / var4, var2 / var4, var3 / var4);
         }
 
-        return var5;
+        return vector3f;
     }
 }

@@ -11,187 +11,187 @@ import net.minecraft.util.Identifier;
 import net.minecraft.client.render.DefaultFramebufferSet;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Outlines", category = ModuleCategory.Cls_213, desc = "Player outlines and shader glow ESP effects")
+@ModuleInfo(name = "Outlines", category = ModuleCategory.RENDER, desc = "Player outlines and shader glow ESP effects")
 public class OutlinesModule extends ModuleBase {
-    private static OutlinesModule id_5771;
-    private static Identifier id_7335 = Identifier.of("entity_outline");
+    private static OutlinesModule instance;
+    private static Identifier entityOutlineTexture = Identifier.of("entity_outline");
     private static final float id_7336 = 0.2F;
-    private final Cls_575 id_7337 = new Cls_575(this, "Mode");
-    private final Cls_743 id_4995 = new Cls_743(this.id_7337, "Outline");
-    private final Cls_743 id_0770 = new Cls_743(this.id_7337, "Glow");
-    private final Cls_214 id_7338 = new Cls_214(this, "Show Friends").id_0305(true);
-    private final Cls_366 id_7339 = new Cls_366(this, "Max Distance")
-        .id_0154(16.0F)
-        .id_0155(256.0F)
-        .id_0156(8.0F)
-        .id_0157(128.0F);
-    private final Cls_208 id_7340 = new Cls_208(this, "Outline Color", this::id_7341)
-        .id_0303(
-            new Cls_349(
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    private final ModeOption outline = new ModeOption(this.mode, "Outline");
+    private final ModeOption glow = new ModeOption(this.mode, "Glow");
+    private final BooleanSetting showFriends = new BooleanSetting(this, "Show Friends").defaultValue(true);
+    private final SliderSetting maxDistance = new SliderSetting(this, "Max Distance")
+        .min(16.0F)
+        .max(256.0F)
+        .step(8.0F)
+        .defaultValue(128.0F);
+    private final ColorSetting outlineColor = new ColorSetting(this, "Outline Color", this::id_7341)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_366 id_0430 = new Cls_366(this, "Glow Radius", this::id_0865)
-        .id_0154(0.1F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 id_7342 = new Cls_366(this, "Glow Intensity", this::id_7037)
-        .id_0154(0.0F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(2.2F);
-    private final Cls_366 Cls_784 = new Cls_366(this, "Outline Sharpness", this::id_6737)
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.1F);
-    private final Cls_366 Cls_662 = new Cls_366(this, "Blur Radius", this::id_7343)
-        .id_0154(1.0F)
-        .id_0155(6.0F)
-        .id_0156(1.0F)
-        .id_0157(4.0F);
-    private final Cls_366 id_7344 = new Cls_366(this, "Brightness", this::id_7345)
-        .id_0154(0.5F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(2.0F);
-    private final Cls_366 id_7346 = new Cls_366(this, "Saturation", this::id_7336).id_0154(0.0F).id_0155(2.0F).id_0156(0.1F).id_0157(1.0F);
-    private final Cls_214 id_7347 = new Cls_214(this, "Auto Color", this::id_3826).id_0305(true);
-    private final Cls_214 id_7348 = new Cls_214(this, "Render Self", this::id_7349).id_0305(false);
-    private final Cls_208 id_6483 = new Cls_208(this, "Color 1", this::id_3611).id_0303(Cls_349.id_2386("#8A98FFFF"));
-    private final Cls_208 id_6372 = new Cls_208(this, "Color 2", this::id_7350).id_0303(Cls_349.id_2386("#FF6BACFF"));
-    private final Cls_214 id_5898 = new Cls_214(this, "Rainbow", this::id_7351).id_0305(false);
-    private final Cls_366 id_4609 = new Cls_366(this, "Rainbow Speed", this::Cls_796)
-        .id_0154(0.1F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 id_5512 = new Cls_366(this, "Rainbow Scale", this::id_7352)
-        .id_0154(0.1F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_214 id_7353 = new Cls_214(this, "Outline", this::id_3428).id_0305(false);
-    private final Cls_366 id_7354 = new Cls_366(this, "Outline Width", this::id_7355)
-        .id_0154(0.5F)
-        .id_0155(3.0F)
-        .id_0156(0.5F)
-        .id_0157(1.0F);
-    private final Cls_208 id_7356 = new Cls_208(this, "Outline Color (Glow)", this::id_7357).id_0303(Cls_349.id_2386("#8A98FFFF"));
-    private final Set id_7358 = new HashSet();
+    private final SliderSetting glowRadius = new SliderSetting(this, "Glow Radius", this::id_0865)
+        .min(0.1F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting glowIntensity = new SliderSetting(this, "Glow Intensity", this::id_7037)
+        .min(0.0F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(2.2F);
+    private final SliderSetting outlineSharpness = new SliderSetting(this, "Outline Sharpness", this::id_6737)
+        .min(0.0F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.1F);
+    private final SliderSetting blurRadius = new SliderSetting(this, "Blur Radius", this::id_7343)
+        .min(1.0F)
+        .max(6.0F)
+        .step(1.0F)
+        .defaultValue(4.0F);
+    private final SliderSetting brightness = new SliderSetting(this, "Brightness", this::id_7345)
+        .min(0.5F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(2.0F);
+    private final SliderSetting saturation = new SliderSetting(this, "Saturation", this::id_7336).min(0.0F).max(2.0F).step(0.1F).defaultValue(1.0F);
+    private final BooleanSetting autoColor = new BooleanSetting(this, "Auto Color", this::id_3826).defaultValue(true);
+    private final BooleanSetting renderSelf = new BooleanSetting(this, "Render Self", this::id_7349).defaultValue(false);
+    private final ColorSetting color1 = new ColorSetting(this, "Color 1", this::id_3611).defaultColor(ClientColor.fromHex("#8A98FFFF"));
+    private final ColorSetting color2 = new ColorSetting(this, "Color 2", this::id_7350).defaultColor(ClientColor.fromHex("#FF6BACFF"));
+    private final BooleanSetting rainbow = new BooleanSetting(this, "Rainbow", this::id_7351).defaultValue(false);
+    private final SliderSetting rainbowSpeed = new SliderSetting(this, "Rainbow Speed", this::Cls_796)
+        .min(0.1F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting rainbowScale = new SliderSetting(this, "Rainbow Scale", this::id_7352)
+        .min(0.1F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final BooleanSetting outlineEnabled = new BooleanSetting(this, "Outline", this::id_3428).defaultValue(false);
+    private final SliderSetting outlineWidth = new SliderSetting(this, "Outline Width", this::id_7355)
+        .min(0.5F)
+        .max(3.0F)
+        .step(0.5F)
+        .defaultValue(1.0F);
+    private final ColorSetting outlineColorGlow = new ColorSetting(this, "Outline Color (Glow)", this::id_7357).defaultColor(ClientColor.fromHex("#8A98FFFF"));
+    private final Set set = new HashSet();
     private boolean id_7359;
-    private final Cls_255<Cls_832> id_7360 = this::id_7361;
-    private final Cls_255<Cls_657> id_7362 = this::id_1140;
-    private final Cls_255<Cls_166> id_7363 = this::Cls_064;
+    private final EventListener<WorldChangeEvent> worldChangeListener = this::onWorldChange;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
+    private final EventListener<OutlineRenderEvent> outlineRenderListener = this::onOutlineRender;
     private static final int id_7364 = -1440514868;
     private static final int id_7365 = 726397884;
 
     public OutlinesModule() {
-        id_5771 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        if (Cls_834.id_0025()) {
+    public void onEnable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_7358.clear();
+        this.set.clear();
         this.id_7359 = false;
         if (mc.world != null && mc.player != null) {
-            if (this.id_7337.id_0343() == this.id_4995) {
-                this.id_7370();
+            if (this.mode.getSelected() == this.outline) {
+                this.applyGlow();
             } else {
-                this.id_7367();
+                this.resetOutline();
             }
         }
     }
 
     @Override
-    public void nc() {
-        this.id_7358.clear();
+    public void onDisable() {
+        this.set.clear();
         this.id_7359 = false;
         if (mc.world != null) {
             if (mc.player != null) {
-                this.id_7367();
+                this.resetOutline();
             }
         }
 
-        us.m0vy.moondlc.m0vyguard.id_1358.id_7368().id_7369();
+        us.m0vy.moondlc.m0vyguard.id_1358.getInstance().id_7369();
     }
 
-    private void id_7361(Cls_832 var1) {
-        if (Cls_834.id_0021()) {
-            if (this.id_7337.id_0343() != this.id_4995) {
-                if (!this.id_7358.isEmpty()) {
-                    this.id_7358.clear();
-                    this.id_7367();
+    private void onWorldChange(WorldChangeEvent event) {
+        if (LauncherSession.isVerified()) {
+            if (this.mode.getSelected() != this.outline) {
+                if (!this.set.isEmpty()) {
+                    this.set.clear();
+                    this.resetOutline();
                 }
             } else {
                 this.id_6928();
-                this.id_7370();
+                this.applyGlow();
             }
 
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
     private boolean id_3428() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return this.id_7337.id_0343() != this.id_0770;
+        return this.mode.getSelected() != this.glow;
     }
 
-    public Cls_214 id_7371() {
-        return this.id_5898;
+    public BooleanSetting getRainbow() {
+        return this.rainbow;
     }
 
-    private void id_1140(Cls_657 var1) {
-        if (this.id_7337.id_0343() == this.id_0770) {
-            us.m0vy.moondlc.m0vyguard.id_1358.id_7368().Cls_343(this, var1.id_0335(), var1.id_0333());
+    private void onRender3D(Render3DEvent event) {
+        if (this.mode.getSelected() == this.glow) {
+            us.m0vy.moondlc.m0vyguard.id_1358.getInstance().Cls_343(this, event.getMatrices(), event.getTickDelta());
         }
     }
 
-    public static OutlinesModule id_7373() {
-        return id_5771;
+    public static OutlinesModule getInstance() {
+        return instance;
     }
 
-    public boolean id_7374(Entity var1) {
-        return this.id_0007() && this.id_7337.id_0343() == this.id_4995 && var1 != null && this.id_7358.contains(var1.getId());
+    public boolean id_7374(Entity entity) {
+        return this.isEnabled() && this.mode.getSelected() == this.outline && entity != null && this.set.contains(entity.getId());
     }
 
     private boolean id_0865() {
-        return this.id_7337.id_0343() != this.id_4995;
+        return this.mode.getSelected() != this.outline;
     }
 
     private boolean id_3611() {
-        return this.id_7337.id_0343() != this.id_0770 || this.id_7347.id_0179();
+        return this.mode.getSelected() != this.glow || this.autoColor.isEnabled();
     }
 
     private boolean id_7336() {
-        return this.id_7337.id_0343() != this.id_0770;
+        return this.mode.getSelected() != this.glow;
     }
 
     private boolean id_7037() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_7337.id_0343() != this.id_4995;
+            return this.mode.getSelected() != this.outline;
         }
     }
 
     private boolean id_7341() {
-        int var5 = this.id_7337.id_0343() != this.id_4995 ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = this.mode.getSelected() != this.outline ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 54694;
         }
 
@@ -199,8 +199,8 @@ public class OutlinesModule extends ModuleBase {
     }
 
     private boolean id_7343() {
-        int var4 = this.id_7337.id_0343() != this.id_0770 ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = this.mode.getSelected() != this.glow ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 19210;
         }
 
@@ -208,24 +208,24 @@ public class OutlinesModule extends ModuleBase {
     }
 
     private boolean id_3826() {
-        return this.id_7337.id_0343() != this.id_0770;
+        return this.mode.getSelected() != this.glow;
     }
 
     private boolean id_7350() {
-        return this.id_7337.id_0343() != this.id_0770 || this.id_7347.id_0179();
+        return this.mode.getSelected() != this.glow || this.autoColor.isEnabled();
     }
 
     private boolean id_7349() {
-        return this.id_7337.id_0343() != this.id_0770;
+        return this.mode.getSelected() != this.glow;
     }
 
     private boolean id_6737() {
-        return this.id_7337.id_0343() != this.id_4995;
+        return this.mode.getSelected() != this.outline;
     }
 
     private boolean id_7345() {
-        int var5 = this.id_7337.id_0343() != this.id_0770 ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = this.mode.getSelected() != this.glow ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 33869;
         }
 
@@ -233,199 +233,199 @@ public class OutlinesModule extends ModuleBase {
     }
 
     private boolean id_7352() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_7337.id_0343() != this.id_0770 || this.id_7347.id_0179() || !this.id_5898.id_0179();
+            return this.mode.getSelected() != this.glow || this.autoColor.isEnabled() || !this.rainbow.isEnabled();
         }
     }
 
     private boolean id_7351() {
-        return this.id_7337.id_0343() != this.id_0770 || this.id_7347.id_0179();
+        return this.mode.getSelected() != this.glow || this.autoColor.isEnabled();
     }
 
     private boolean id_7355() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_7337.id_0343() != this.id_0770 || !this.id_7353.id_0179();
+            return this.mode.getSelected() != this.glow || !this.outlineEnabled.isEnabled();
         }
     }
 
     private boolean id_7357() {
-        int var6 = this.id_7337.id_0343() == this.id_0770 && this.id_7353.id_0179() && !this.id_7347.id_0179() ? 0 : 1;
-        if (Cls_834.id_0661() == 0) {
+        int var6 = this.mode.getSelected() == this.glow && this.outlineEnabled.isEnabled() && !this.autoColor.isEnabled() ? 0 : 1;
+        if (LauncherSession.getStateCode() == 0) {
             var6 ^= 36805;
         }
 
         return var6 != 0;
     }
 
-    private void Cls_064(Cls_166 var1) {
-        if (this.id_7337.id_0343() == this.id_0770) {
-            us.m0vy.moondlc.m0vyguard.id_1358.id_7368().id_2525(this);
+    private void onOutlineRender(OutlineRenderEvent event) {
+        if (this.mode.getSelected() == this.glow) {
+            us.m0vy.moondlc.m0vyguard.id_1358.getInstance().id_2525(this);
         }
     }
 
     private boolean Cls_796() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return this.id_7337.id_0343() != this.id_0770 || this.id_7347.id_0179() || !this.id_5898.id_0179();
+        return this.mode.getSelected() != this.glow || this.autoColor.isEnabled() || !this.rainbow.isEnabled();
     }
 
-    public Cls_349 id_7380() {
-        return this.id_7340.id_0337();
+    public ClientColor getColor() {
+        return this.outlineColor.getColor();
     }
 
     private void id_6928() {
         if (mc.world != null && mc.player != null) {
-            HashSet var1 = new HashSet();
-            boolean var2 = mc.options.getPerspective().isFirstPerson();
-            double var3 = this.id_7339.id_0175() * this.id_7339.id_0175();
+            HashSet set = new HashSet();
+            boolean firstPerson = mc.options.getPerspective().isFirstPerson();
+            double var3 = this.maxDistance.getValue() * this.maxDistance.getValue();
 
-            for (PlayerEntity var6 : mc.world.getPlayers()) {
-                if (this.id_7381(var6, var2, var3)) {
-                    var1.add(var6.getId());
+            for (PlayerEntity entity : mc.world.getPlayers()) {
+                if (this.isFriend(entity, firstPerson, var3)) {
+                    set.add(entity.getId());
                 }
             }
 
-            this.id_7358.clear();
-            this.id_7358.addAll(var1);
+            this.set.clear();
+            this.set.addAll(set);
         } else {
-            this.id_7358.clear();
+            this.set.clear();
         }
     }
 
-    private void id_7370() {
+    private void applyGlow() {
         if (mc.world != null && mc.player != null && !this.id_7359) {
-            this.id_7382(2.0F * this.id_0430.id_0175(), this.id_7342.id_0175() / 10.0F, this.Cls_784.id_0175());
+            this.setOutlineUniforms(2.0F * this.glowRadius.getValue(), this.glowIntensity.getValue() / 10.0F, this.outlineSharpness.getValue());
         }
     }
 
-    private void id_7382(float var1, float var2, float var3) {
+    private void setOutlineUniforms(float var1, float var2, float outlineSharpness) {
         if (mc.world != null && mc.player != null && mc.getShaderLoader() != null) {
             try {
-                PostEffectProcessor var4 = mc.getShaderLoader().loadPostEffect(id_7335, DefaultFramebufferSet.MAIN_AND_ENTITY_OUTLINE);
-                if (var4 == null) {
+                PostEffectProcessor postEffect = mc.getShaderLoader().loadPostEffect(entityOutlineTexture, DefaultFramebufferSet.MAIN_AND_ENTITY_OUTLINE);
+                if (postEffect == null) {
                     return;
                 }
 
                 try {
-                    var4.setUniforms("uRadius", Math.max(0.1F, var1));
-                } catch (Exception var12) {
+                    postEffect.setUniforms("uRadius", Math.max(0.1F, var1));
+                } catch (Exception exception) {
                 }
 
                 try {
-                    var4.setUniforms("uIntensity", Math.max(0.0F, var2));
-                } catch (Exception var11) {
+                    postEffect.setUniforms("uIntensity", Math.max(0.0F, var2));
+                } catch (Exception exception) {
                 }
 
                 try {
-                    var4.setUniforms("uSharpness", Math.max(0.0F, var3));
-                } catch (Exception var10) {
+                    postEffect.setUniforms("uSharpness", Math.max(0.0F, outlineSharpness));
+                } catch (Exception exception) {
                 }
 
                 try {
-                    var4.setUniforms("GlowIntensity", Math.max(0.0F, var2 * 10.0F));
-                } catch (Exception var9) {
+                    postEffect.setUniforms("GlowIntensity", Math.max(0.0F, var2 * 10.0F));
+                } catch (Exception exception) {
                 }
 
                 try {
-                    var4.setUniforms("OriginalIntensity", Math.max(0.0F, var3));
-                } catch (Exception var8) {
+                    postEffect.setUniforms("OriginalIntensity", Math.max(0.0F, outlineSharpness));
+                } catch (Exception exception) {
                 }
-            } catch (Exception var13) {
-                System.err.println("[Outlines] Failed to load outline post effect: " + var13.getMessage());
-                var13.printStackTrace();
+            } catch (Exception exception) {
+                System.err.println("[Outlines] Failed to load outline post effect: " + exception.getMessage());
+                exception.printStackTrace();
                 this.id_7359 = true;
             }
         }
     }
 
-    private void id_7367() {
-        this.id_7382(2.0F, 0.2F, 1.0F);
+    private void resetOutline() {
+        this.setOutlineUniforms(2.0F, 0.2F, 1.0F);
     }
 
-    public Cls_743 id_6775() {
-        return this.id_0770;
+    public ModeOption getGlow() {
+        return this.glow;
     }
 
-    public Cls_575 id_7387() {
-        return this.id_7337;
+    public ModeSetting getMode() {
+        return this.mode;
     }
 
-    public Cls_743 id_7388() {
-        return this.id_4995;
+    public ModeOption getOutline() {
+        return this.outline;
     }
 
-    private boolean id_7381(PlayerEntity var1, boolean var2, double var3) {
-        if (var1 == null || !var1.isAlive()) {
+    private boolean isFriend(PlayerEntity entity, boolean firstPerson, double var3) {
+        if (entity == null || !entity.isAlive()) {
             return false;
         }
 
-        if (var1 == mc.player && var2) {
+        if (entity == mc.player && firstPerson) {
             return false;
         }
 
-        boolean var5 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
-        return var5 && !this.id_7338.id_0179() ? false : mc.player.squaredDistanceTo(var1) <= var3;
+        boolean friend = Moondlc.getInstance().getFriendManager().isFriend(entity.getName().getString());
+        return friend && !this.showFriends.isEnabled() ? false : mc.player.squaredDistanceTo(entity) <= var3;
     }
 
-    public Cls_366 id_7391() {
-        return this.id_5512;
+    public SliderSetting getRainbowScale() {
+        return this.rainbowScale;
     }
 
-    public Cls_214 id_0925() {
-        return this.id_7348;
+    public BooleanSetting getRenderSelf() {
+        return this.renderSelf;
     }
 
-    public Cls_214 id_7392() {
-        return this.id_7347;
+    public BooleanSetting getAutoColor() {
+        return this.autoColor;
     }
 
-    public Cls_208 id_5782() {
-        return this.id_6372;
+    public ColorSetting getColor2() {
+        return this.color2;
     }
 
-    public Cls_208 id_7393() {
-        return this.id_6483;
+    public ColorSetting getColor1() {
+        return this.color1;
     }
 
-    public Cls_214 id_7395() {
-        return this.id_7353;
+    public BooleanSetting getOutlineEnabled() {
+        return this.outlineEnabled;
     }
 
-    public Cls_366 id_7396() {
-        return this.id_7339;
+    public SliderSetting getMaxDistance() {
+        return this.maxDistance;
     }
 
-    public Cls_208 id_7397() {
-        return this.id_7356;
+    public ColorSetting getOutlineColorGlow() {
+        return this.outlineColorGlow;
     }
 
-    public Cls_366 id_7398() {
-        return this.id_7354;
+    public SliderSetting getOutlineWidth() {
+        return this.outlineWidth;
     }
 
-    public Cls_366 id_7399() {
-        return this.Cls_662;
+    public SliderSetting getBlurRadius() {
+        return this.blurRadius;
     }
 
-    public Cls_366 id_7400() {
-        return this.id_4609;
+    public SliderSetting getRainbowSpeed() {
+        return this.rainbowSpeed;
     }
 
-    public Cls_366 id_7401() {
-        return this.id_7346;
+    public SliderSetting getSaturation() {
+        return this.saturation;
     }
 
-    public Cls_366 id_3818() {
-        return this.id_7344;
+    public SliderSetting getBrightness() {
+        return this.brightness;
     }
 
-    public Cls_214 id_7402() {
-        return this.id_7338;
+    public BooleanSetting getShowFriends() {
+        return this.showFriends;
     }
 }

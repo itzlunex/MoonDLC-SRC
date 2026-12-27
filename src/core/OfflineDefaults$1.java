@@ -10,20 +10,20 @@ import java.util.List;
 class OfflineDefaults$1 extends ProxySelector {
     private final ProxySelector val$previous;
 
-    OfflineDefaults$1(ProxySelector var1) {
-        this.val$previous = var1;
+    OfflineDefaults$1(ProxySelector val$previous) {
+        this.val$previous = val$previous;
     }
 
     @Override
-    public List<Proxy> select(URI var1) {
-        OfflineDefaults.check(var1);
-        return this.val$previous == null ? List.of(Proxy.NO_PROXY) : this.val$previous.select(var1);
+    public List<Proxy> select(URI uri) {
+        OfflineDefaults.check(uri);
+        return this.val$previous == null ? List.of(Proxy.NO_PROXY) : this.val$previous.select(uri);
     }
 
     @Override
-    public void connectFailed(URI var1, SocketAddress var2, IOException var3) {
+    public void connectFailed(URI uri, SocketAddress socketAddress, IOException exception) {
         if (this.val$previous != null) {
-            this.val$previous.connectFailed(var1, var2, var3);
+            this.val$previous.connectFailed(uri, socketAddress, exception);
         }
     }
 }

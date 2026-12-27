@@ -1,92 +1,92 @@
 package us.m0vy.moondlc.m0vyguard;
 
-public interface IModule extends Cls_527, Cls_412, Cls_341, Cls_570 {
+public interface IModule extends Toggleable, ClientAccess, ScreenSizeAccess, SettingContainer {
     String getName();
 
-    default void Cls_368(boolean var1) {
-        this.id_1384(var1, true);
+    default void setEnabledSilently(boolean enabled) {
+        this.setEnabled(enabled, true);
     }
 
     void ncK();
 
-    void id_2790();
+    void disable();
 
-    void Cls_149();
+    void enable();
 
-    void id_1384(boolean var1, boolean var2);
+    void setEnabled(boolean enabled, boolean silent);
 
-    boolean id_0007();
+    boolean isEnabled();
 
-    default boolean id_1799() {
-        return this.id_2791() != -1 && this.id_2791() != 0;
+    default boolean hasKey() {
+        return this.getKey() != -1 && this.getKey() != 0;
     }
 
-    default int id_1407() {
-        return this.id_2791();
+    default int getKeyCode() {
+        return this.getKey();
     }
 
-    default String id_0624() {
-        String var1 = "modules.descriptions.%s".formatted(this.getName().toLowerCase().replace(" ", "_"));
-        String var2 = Cls_681.id_1398(var1);
-        if (!var1.equals(var2) && !var2.isBlank()) {
-            return var2;
+    default String getDescription() {
+        String key = "modules.descriptions.%s".formatted(this.getName().toLowerCase().replace(" ", "_"));
+        String text = Localization.translate(key);
+        if (!key.equals(text) && !text.isBlank()) {
+            return text;
         }
 
-        ModuleInfo var3 = this.id_2792();
-        return var3 != null && !id_2793(var3.desc()).isBlank() ? id_2793(var3.desc()) : "No description available";
+        ModuleInfo info = this.getInfo();
+        return info != null && !decodeText(info.desc()).isBlank() ? decodeText(info.desc()) : "No description available";
     }
 
-    ModuleInfo id_2792();
+    ModuleInfo getInfo();
 
     boolean id_2794();
 
-    int id_2791();
+    int getKey();
 
-    Cls_740 id_2795();
+    Animation getToggleAnimation();
 
-    void id_0942(int var1);
+    void setKey(int key);
 
-    ModuleCategory id_2796();
+    ModuleCategory getCategory();
 
     default boolean id_1408() {
         return false;
     }
 
-    static String id_2793(String var0) {
-        if (var0 == null) {
-            return var0;
+    static String decodeText(String text) {
+        if (text == null) {
+            return text;
         }
 
-        if (var0.length() < 2) {
-            return var0;
+        if (text.length() < 2) {
+            return text;
         }
 
-        if (var0.charAt(0) != 8291) {
-            return var0;
+        if (text.charAt(0) != 8291) {
+            return text;
         }
 
-        int var1 = var0.charAt(1) - '\ue200';
+        int var1 = text.charAt(1) - '\ue200';
         if (var1 >= 0 && var1 <= 255) {
-            int var2 = var0.length() - 2;
+            int var2 = text.length() - 2;
             if ((var2 & 1) != 0) {
-                return var0;
+                return text;
             }
 
             int var3 = var2 >> 1;
-            char[] var4 = new char[var3];
+            char[] chars = new char[var3];
 
-            for (int var5 = 0; var5 < var3; var5++) {
-                int var6 = 2 + (var5 << 1);
-                int var7 = var0.charAt(var6) - '\ue000';
-                int var8 = var0.charAt(var6 + 1) - '\ue100';
+            for (int i = 0; i < var3; i++) {
+                int var6 = 2 + (i << 1);
+                int var7 = text.charAt(var6) - '\ue000';
+                int var8 = text.charAt(var6 + 1) - '\ue100';
                 int var9 = (var7 & 0xFF) << 8 | var8 & 0xFF;
-                int var10 = (var1 * 131 ^ var5 * 17 ^ 24301) & 65535;
-                var4[var5] = (char)(var9 ^ var10);
+                int var10 = (var1 * 131 ^ i * 17 ^ 24301) & 65535;
+                chars[i] = (char)(var9 ^ var10);
             }
 
-            return new String(var4);
+            return new String(chars);
         } else {
-            return var0;
+            return text;
         }
     }
 

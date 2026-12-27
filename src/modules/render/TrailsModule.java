@@ -40,286 +40,286 @@ import org.joml.Vector2f;
 import org.lwjgl.opengl.GL30;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Trails", category = ModuleCategory.Cls_213, desc = "Draws particle and ribbon trails")
+@ModuleInfo(name = "Trails", category = ModuleCategory.RENDER, desc = "Draws particle and ribbon trails")
 public class TrailsModule extends ModuleBase {
-    private static final List<String> id_0544 = List.of();
-    private static List id_0551 = new java.util.concurrent.CopyOnWriteArrayList<>();
-    public static Cls_733 id_0552 = new Cls_733(us.movy.moondlc.Moondlc.id("ribbon/blur"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey id_0553 = id_0552.id_10025;
-    public static Cls_733 id_0554 = new Cls_733(us.movy.moondlc.Moondlc.id("ribbon/chroma"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey id_0555 = id_0554.id_10025;
-    public static Cls_733 id_0556 = new Cls_733(us.movy.moondlc.Moondlc.id("ribbon/mirror"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey id_0557 = id_0556.id_10025;
-    private static TrailsModule ToggleSoundsModule;
-    private final Cls_214 id_0558 = new Cls_214(this, "Particles").id_0305(true);
-    private final Cls_214 id_0559 = new Cls_214(this, "Ribbon").id_0305(false);
-    private final Cls_214 id_0560 = new Cls_214(this, "Target Self", this::Cls_084).id_0305(true);
-    private final Cls_214 id_0561 = new Cls_214(this, "Target Friends", this::id_0562).id_0305(true);
-    private final Cls_214 id_0563 = new Cls_214(this, "Target Players", this::id_0564).id_0305(false);
-    private final Cls_214 id_0565 = new Cls_214(this, "Only Self", this::id_0566).id_0305(false);
-    private final Cls_214 id_0567 = new Cls_214(this, "In First Person", this::id_0568).id_0305(true);
-    private final Cls_575 id_0569 = new Cls_575(this, "Color Mode");
-    private final Cls_743 id_0570 = new Cls_743(this.id_0569, "Client");
-    private final Cls_743 id_0571 = new Cls_743(this.id_0569, "Rainbow");
-    private final Cls_743 id_0572 = new Cls_743(this.id_0569, "Custom");
-    private final Cls_208 id_0573 = new Cls_208(this, "Custom Color", this::id_0574)
-        .id_0303(
-            new Cls_349(
+    private static final List<String> STRINGS = List.of();
+    private static List list = new java.util.concurrent.CopyOnWriteArrayList<>();
+    public static ShaderProgramHandle blurShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("ribbon/blur"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey = blurShader.programKey;
+    public static ShaderProgramHandle chromaShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("ribbon/chroma"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey2 = chromaShader.programKey;
+    public static ShaderProgramHandle mirrorShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("ribbon/mirror"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey3 = mirrorShader.programKey;
+    private static TrailsModule instance;
+    private final BooleanSetting particles = new BooleanSetting(this, "Particles").defaultValue(true);
+    private final BooleanSetting ribbon = new BooleanSetting(this, "Ribbon").defaultValue(false);
+    private final BooleanSetting targetSelf = new BooleanSetting(this, "Target Self", this::Cls_084).defaultValue(true);
+    private final BooleanSetting targetFriends = new BooleanSetting(this, "Target Friends", this::id_0562).defaultValue(true);
+    private final BooleanSetting targetPlayers = new BooleanSetting(this, "Target Players", this::id_0564).defaultValue(false);
+    private final BooleanSetting onlySelf = new BooleanSetting(this, "Only Self", this::id_0566).defaultValue(false);
+    private final BooleanSetting inFirstPerson = new BooleanSetting(this, "In First Person", this::id_0568).defaultValue(true);
+    private final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    private final ModeOption client = new ModeOption(this.colorMode, "Client");
+    private final ModeOption rainbow = new ModeOption(this.colorMode, "Rainbow");
+    private final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    private final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_0574)
+        .defaultColor(
+            new ClientColor(
                 151.0F,
                 71.0F,
                 255.0F
             )
         );
-    private final Cls_019 BacktrackModule = new Cls_019(this, "Particle Types", this::id_0575).id_0528(true);
-    private final Cls_658 id_0576 = new Cls_658(this.BacktrackModule, "Glow").id_0577();
-    private final Cls_658 id_0578 = new Cls_658(this.BacktrackModule, "Star");
-    private final Cls_658 id_0579 = new Cls_658(this.BacktrackModule, "Spark");
-    private final Cls_658 id_0580 = new Cls_658(this.BacktrackModule, "Bloom");
-    private final Cls_658 id_0581 = new Cls_658(this.BacktrackModule, "Snowflake");
-    private final Cls_658 id_0582 = new Cls_658(this.BacktrackModule, "Heart");
-    private final Cls_658 id_0583 = new Cls_658(this.BacktrackModule, "Rhombus");
-    private final Cls_214 id_0584 = new Cls_214(this, "Physics", this::id_0585).id_0305(true);
-    private final Cls_366 id_0586 = new Cls_366(this, "Length", this::id_0587)
-        .id_0154(500.0F)
-        .id_0155(3000.0F)
-        .id_0156(100.0F)
-        .id_0157(1500.0F);
-    private final Cls_366 id_0588 = new Cls_366(this, "Size", this::id_0589)
-        .id_0154(0.05F)
-        .id_0155(0.5F)
-        .id_0156(0.01F)
-        .id_0157(0.2F);
-    private final Cls_366 id_0590 = new Cls_366(this, "Fade Time", this::id_0591)
-        .id_0154(100.0F)
-        .id_0155(1000.0F)
-        .id_0156(50.0F)
-        .id_0157(250.0F);
-    private final Cls_366 id_0592 = new Cls_366(this, "Amount", this::id_0593)
-        .id_0154(1.0F)
-        .id_0155(5.0F)
-        .id_0156(1.0F)
-        .id_0157(1.0F);
-    private final Cls_575 id_0331 = new Cls_575(this, "Ribbon Style", this::id_0594);
-    private final Cls_743 id_0595 = new Cls_743(this.id_0331, "Classic");
-    private final Cls_743 id_0596 = new Cls_743(this.id_0331, "Blur");
-    private final Cls_743 id_0597 = new Cls_743(this.id_0331, "Chroma");
-    private final Cls_743 id_0598 = new Cls_743(this.id_0331, "Pulse");
-    private final Cls_743 id_0599 = new Cls_743(this.id_0331, "Mirror");
-    private final Cls_366 id_0600 = new Cls_366(this, "Ribbon Length", this::id_0601)
-        .id_0154(0.5F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(2.5F);
-    private final Cls_366 id_0602 = new Cls_366(this, "Ribbon Fade In", this::Cls_400)
-        .id_0154(0.0F)
-        .id_0155(500.0F)
-        .id_0156(10.0F)
-        .id_0157(180.0F);
-    private final Cls_366 id_0603 = new Cls_366(this, "Ribbon Softness", this::id_0604)
-        .id_0154(0.1F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.65F);
-    private final Cls_575 id_0605 = new Cls_575(this, "Color Style", this::id_0606);
-    private final Cls_743 id_0607 = new Cls_743(this.id_0605, "Classic");
-    private final Cls_743 id_0608 = new Cls_743(this.id_0605, "Down");
-    private final Cls_366 id_0609 = new Cls_366(this, "Color Opacity", this::id_0610)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.5F);
-    private final Identifier id_0611 = Identifier.of("moondlc", "images/particles/glow.png");
-    private final Identifier id_0612 = Identifier.of("moondlc", "images/particles/star.png");
-    private final Identifier id_0613 = Identifier.of("moondlc", "images/particles/spark.png");
-    private final Identifier id_0038 = Identifier.of("moondlc", "images/particles/bloom.png");
-    private final Identifier id_0614 = Identifier.of("moondlc", "images/particles/snowflake.png");
-    private final Identifier id_0615 = Identifier.of("moondlc", "images/particles/heart.png");
-    private final Identifier id_0616 = Identifier.of("moondlc", "images/particles/rhombus.png");
-    private final List<Cls_577> id_0617 = new ArrayList<>(360);
-    private final Map<Integer, List<Cls_438>> id_0618 = new HashMap<>();
-    private final Map Cls_794 = new HashMap();
-    private final List id_0619;
-    private final Matrix4f id_0261;
-    private final Quaternionf id_0620;
-    private final Quaternionf Cls_155;
-    private final Random Cls_818;
-    private Framebuffer id_0621;
+    private final MultiSelectSetting particleTypes = new MultiSelectSetting(this, "Particle Types", this::id_0575).id_0528(true);
+    private final MultiSelectOption glow = new MultiSelectOption(this.particleTypes, "Glow").select();
+    private final MultiSelectOption star = new MultiSelectOption(this.particleTypes, "Star");
+    private final MultiSelectOption spark = new MultiSelectOption(this.particleTypes, "Spark");
+    private final MultiSelectOption bloom = new MultiSelectOption(this.particleTypes, "Bloom");
+    private final MultiSelectOption snowflake = new MultiSelectOption(this.particleTypes, "Snowflake");
+    private final MultiSelectOption heart = new MultiSelectOption(this.particleTypes, "Heart");
+    private final MultiSelectOption rhombus = new MultiSelectOption(this.particleTypes, "Rhombus");
+    private final BooleanSetting physics = new BooleanSetting(this, "Physics", this::id_0585).defaultValue(true);
+    private final SliderSetting length = new SliderSetting(this, "Length", this::id_0587)
+        .min(500.0F)
+        .max(3000.0F)
+        .step(100.0F)
+        .defaultValue(1500.0F);
+    private final SliderSetting size = new SliderSetting(this, "Size", this::id_0589)
+        .min(0.05F)
+        .max(0.5F)
+        .step(0.01F)
+        .defaultValue(0.2F);
+    private final SliderSetting fadeTime = new SliderSetting(this, "Fade Time", this::id_0591)
+        .min(100.0F)
+        .max(1000.0F)
+        .step(50.0F)
+        .defaultValue(250.0F);
+    private final SliderSetting amount = new SliderSetting(this, "Amount", this::id_0593)
+        .min(1.0F)
+        .max(5.0F)
+        .step(1.0F)
+        .defaultValue(1.0F);
+    private final ModeSetting ribbonStyle = new ModeSetting(this, "Ribbon Style", this::id_0594);
+    private final ModeOption classic = new ModeOption(this.ribbonStyle, "Classic");
+    private final ModeOption blur = new ModeOption(this.ribbonStyle, "Blur");
+    private final ModeOption chroma = new ModeOption(this.ribbonStyle, "Chroma");
+    private final ModeOption pulse = new ModeOption(this.ribbonStyle, "Pulse");
+    private final ModeOption mirror = new ModeOption(this.ribbonStyle, "Mirror");
+    private final SliderSetting ribbonLength = new SliderSetting(this, "Ribbon Length", this::id_0601)
+        .min(0.5F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(2.5F);
+    private final SliderSetting ribbonFadeIn = new SliderSetting(this, "Ribbon Fade In", this::Cls_400)
+        .min(0.0F)
+        .max(500.0F)
+        .step(10.0F)
+        .defaultValue(180.0F);
+    private final SliderSetting ribbonSoftness = new SliderSetting(this, "Ribbon Softness", this::id_0604)
+        .min(0.1F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.65F);
+    private final ModeSetting colorStyle = new ModeSetting(this, "Color Style", this::id_0606);
+    private final ModeOption classicOption = new ModeOption(this.colorStyle, "Classic");
+    private final ModeOption down = new ModeOption(this.colorStyle, "Down");
+    private final SliderSetting colorOpacity = new SliderSetting(this, "Color Opacity", this::id_0610)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.5F);
+    private final Identifier glowTexture = Identifier.of("moondlc", "images/particles/glow.png");
+    private final Identifier starTexture = Identifier.of("moondlc", "images/particles/star.png");
+    private final Identifier sparkTexture = Identifier.of("moondlc", "images/particles/spark.png");
+    private final Identifier bloomTexture = Identifier.of("moondlc", "images/particles/bloom.png");
+    private final Identifier snowflakeTexture = Identifier.of("moondlc", "images/particles/snowflake.png");
+    private final Identifier heartTexture = Identifier.of("moondlc", "images/particles/heart.png");
+    private final Identifier rhombusTexture = Identifier.of("moondlc", "images/particles/rhombus.png");
+    private final List<WorldTextParticle> worldTextParticles = new ArrayList<>(360);
+    private final Map<Integer, List<TrailPoint>> trailPointsMap = new HashMap<>();
+    private final Map map = new HashMap();
+    private final List list2;
+    private final Matrix4f matrix;
+    private final Quaternionf quaternionf;
+    private final Quaternionf quaternionf2;
+    private final Random random;
+    private Framebuffer simpleFramebuffer;
     private int id_0622;
-    private final Cls_255<Cls_024> id_0623;
-    private final Cls_255<Cls_657> MouseTweaksModule;
+    private final EventListener<TickEvent> tickListener;
+    private final EventListener<Render3DEvent> render3DListener;
     private static final int id_0624 = -549360843;
     private static final int id_0625 = 1104185596;
 
     public TrailsModule() {
-        this.id_0619 = new ArrayList(id_0544.size());
-        this.id_0261 = new Matrix4f();
-        this.id_0620 = new Quaternionf();
-        this.Cls_155 = new Quaternionf();
-        this.Cls_818 = new Random();
+        this.list2 = new ArrayList(STRINGS.size());
+        this.matrix = new Matrix4f();
+        this.quaternionf = new Quaternionf();
+        this.quaternionf2 = new Quaternionf();
+        this.random = new Random();
         this.id_0622 = 0;
-        this.id_0623 = this::id_0628;
-        this.MouseTweaksModule = this::id_0629;
-        ToggleSoundsModule = this;
+        this.tickListener = this::onTick;
+        this.render3DListener = this::onRender3D;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        this.id_0617.clear();
-        this.id_0618.clear();
-        this.Cls_794.clear();
+    public void onEnable() {
+        this.worldTextParticles.clear();
+        this.trailPointsMap.clear();
+        this.map.clear();
         this.id_0622 = 0;
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0025()) {
+    public void onDisable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_0617.clear();
-        this.id_0618.clear();
-        this.Cls_794.clear();
-        if (this.id_0621 != null) {
-            this.id_0621.delete();
-            this.id_0621 = null;
+        this.worldTextParticles.clear();
+        this.trailPointsMap.clear();
+        this.map.clear();
+        if (this.simpleFramebuffer != null) {
+            this.simpleFramebuffer.delete();
+            this.simpleFramebuffer = null;
         }
     }
 
-    private static boolean id_0630(long var0, long var2, Cls_438 var4) {
-        return var0 - var4.id_0631 > var2;
+    private static boolean id_0630(long now, long var2, TrailPoint trailPoint) {
+        return now - trailPoint.lastTime > var2;
     }
 
-    private double id_0632(Cls_438 var1, int var2, long var3, float var5) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private double id_0632(TrailPoint map2, int id, long now, float var5) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
             return Math.abs(var5) <= 1.0E-4F
                 ? 0.0
                 : Math.sin(
-                        (var3 + var1.id_0631 * 2L + var2 * 97L)
+                        (now + map2.lastTime * 2L + id * 97L)
                             / 145.0
                     )
                     * var5;
         }
     }
 
-    private boolean id_0634(Entity var1) {
-        if (Cls_834.id_0025()) {
+    private boolean shouldTrail(Entity entity) {
+        if (LauncherSession.isTampered()) {
             throw null;
-        } else if (!(var1 instanceof PlayerEntity var2 && var1.isAlive() && !var1.isInvisible())) {
+        } else if (!(entity instanceof PlayerEntity player && entity.isAlive() && !entity.isInvisible())) {
             return false;
         } else {
-            if (var1 == mc.player) {
-                return this.id_0560.id_0179();
+            if (entity == mc.player) {
+                return this.targetSelf.isEnabled();
             }
 
-            boolean var3 = Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString());
-            return var3 ? this.id_0561.id_0179() : this.id_0563.id_0179();
+            boolean friend = Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString());
+            return friend ? this.targetFriends.isEnabled() : this.targetPlayers.isEnabled();
         }
     }
 
     private boolean id_0610() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_0559.id_0179() || this.id_0331.id_0343() != this.id_0596 && this.id_0331.id_0343() != this.id_0599;
+            return !this.ribbon.isEnabled() || this.ribbonStyle.getSelected() != this.blur && this.ribbonStyle.getSelected() != this.mirror;
         }
     }
 
-    private void id_0643() {
-        int var1 = 0;
-        int var2 = 0;
+    private void updateSimpleFramebuffer() {
+        int width = 0;
+        int height = 0;
 
         block1: {
-            var1 = mc.getWindow().getFramebufferWidth();
-            var2 = mc.getWindow().getFramebufferHeight();
-            if (this.id_0621 == null) {
-                this.id_0621 = new SimpleFramebuffer(var1, var2, false);
+            width = mc.getWindow().getFramebufferWidth();
+            height = mc.getWindow().getFramebufferHeight();
+            if (this.simpleFramebuffer == null) {
+                this.simpleFramebuffer = new SimpleFramebuffer(width, height, false);
             } else {
-                if (this.id_0621.textureWidth == var1) {
-                    if (this.id_0621.textureHeight == var2) {
+                if (this.simpleFramebuffer.textureWidth == width) {
+                    if (this.simpleFramebuffer.textureHeight == height) {
                         break block1;
                     }
                 }
 
-                this.id_0621.resize(var1, var2);
+                this.simpleFramebuffer.resize(width, height);
             }
         }
     }
 
     private boolean Cls_400() {
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
-    private void id_0647(MatrixStack var1, float var2) {
-        if (!this.id_0618.isEmpty()) {
-            Cls_047.id_0648();
+    private void id_0647(MatrixStack matrices, float delta) {
+        if (!this.trailPointsMap.isEmpty()) {
+            WorldToScreen.begin();
 
             try {
-                this.id_0649(var2);
-                Vec3d var3 = mc.getEntityRenderDispatcher().camera.getPos();
-                Matrix4f var4 = var1.peek().getPositionMatrix();
-                long var5 = System.currentTimeMillis();
-                long var7 = Math.round(this.id_0600.id_0175() * 1000.0F);
-                float var9 = this.id_0603.id_0175();
+                this.id_0649(delta);
+                Vec3d pos = mc.getEntityRenderDispatcher().camera.getPos();
+                Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+                long now = System.currentTimeMillis();
+                long var7 = Math.round(this.ribbonLength.getValue() * 1000.0F);
+                float ribbonSoftness = this.ribbonSoftness.getValue();
                 RenderSystem.enableBlend();
                 RenderSystem.disableCull();
                 RenderSystem.enableDepthTest();
                 RenderSystem.depthMask(false);
                 RenderSystem.defaultBlendFunc();
                 RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-                if (this.id_0331.id_0343() == this.id_0596) {
+                if (this.ribbonStyle.getSelected() == this.blur) {
                     RenderSystem.disableDepthTest();
                     this.Cls_545();
-                    this.id_0650(var4, var3, var5, var7, 0.0F, 1.0F, 0.0F, -0.06F * var9, 0.0F, 0.6F, Cls_240.id_0651);
-                    this.id_0650(var4, var3, var5, var7, 0.0F, 1.0F, 0.0F, 0.06F * var9, 0.0F, 0.6F, Cls_240.id_0651);
-                    this.id_0650(var4, var3, var5, var7, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.95F, Cls_240.id_0651);
+                    this.id_0650(positionMatrix, pos, now, var7, 0.0F, 1.0F, 0.0F, -0.06F * ribbonSoftness, 0.0F, 0.6F, TrailSlashStyle.id_0651);
+                    this.id_0650(positionMatrix, pos, now, var7, 0.0F, 1.0F, 0.0F, 0.06F * ribbonSoftness, 0.0F, 0.6F, TrailSlashStyle.id_0651);
+                    this.id_0650(positionMatrix, pos, now, var7, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.95F, TrailSlashStyle.id_0651);
                     RenderSystem.enableDepthTest();
-                } else if (this.id_0331.id_0343() == this.id_0597) {
+                } else if (this.ribbonStyle.getSelected() == this.chroma) {
                     this.Cls_545();
-                    this.id_0650(var4, var3, var5, var7, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.88F, Cls_240.id_0652);
-                } else if (this.id_0331.id_0343() == this.id_0599) {
+                    this.id_0650(positionMatrix, pos, now, var7, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.88F, TrailSlashStyle.id_0652);
+                } else if (this.ribbonStyle.getSelected() == this.mirror) {
                     this.Cls_545();
-                    this.id_0650(var4, var3, var5, var7, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.92F, Cls_240.id_0653);
-                } else if (this.id_0331.id_0343() == this.id_0598) {
-                    this.id_0654(var4, var3, var5, var7, -0.1F, 1.2F, 0.0F, 0.18F * var9, 0.14F * var9, false, false, true, 0.0F, 0.115F * var9, Cls_663.id_0655);
-                    this.id_0654(var4, var3, var5, var7, 0.02F, 0.96F, 0.0F, 0.62F, 0.48F, false, false, true, -0.065F * var9, 0.085F * var9, Cls_663.id_0655);
-                    this.id_0654(var4, var3, var5, var7, 0.02F, 0.96F, 0.0F, 0.62F, 0.48F, false, false, true, 0.065F * var9, -0.085F * var9, Cls_663.id_0655);
+                    this.id_0650(positionMatrix, pos, now, var7, 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.92F, TrailSlashStyle.id_0653);
+                } else if (this.ribbonStyle.getSelected() == this.pulse) {
+                    this.id_0654(positionMatrix, pos, now, var7, -0.1F, 1.2F, 0.0F, 0.18F * ribbonSoftness, 0.14F * ribbonSoftness, false, false, true, 0.0F, 0.115F * ribbonSoftness, TrailRibbonStyle.id_0655);
+                    this.id_0654(positionMatrix, pos, now, var7, 0.02F, 0.96F, 0.0F, 0.62F, 0.48F, false, false, true, -0.065F * ribbonSoftness, 0.085F * ribbonSoftness, TrailRibbonStyle.id_0655);
+                    this.id_0654(positionMatrix, pos, now, var7, 0.02F, 0.96F, 0.0F, 0.62F, 0.48F, false, false, true, 0.065F * ribbonSoftness, -0.085F * ribbonSoftness, TrailRibbonStyle.id_0655);
                 } else {
-                    this.id_0654(var4, var3, var5, var7, 0.0F, 1.0F, 0.0F, 0.76F, 0.62F, false, false, false, 0.0F, 0.0F, Cls_663.id_0656);
+                    this.id_0654(positionMatrix, pos, now, var7, 0.0F, 1.0F, 0.0F, 0.76F, 0.62F, false, false, false, 0.0F, 0.0F, TrailRibbonStyle.id_0656);
                 }
 
                 RenderSystem.depthMask(true);
                 RenderSystem.disableBlend();
                 RenderSystem.enableCull();
             } finally {
-                Cls_047.id_0657();
+                WorldToScreen.end();
             }
         }
     }
 
-    private Vec3d id_0658(Cls_438 var1, Cls_438 var2) {
+    private Vec3d computePosition(TrailPoint map2, TrailPoint map3) {
         double var3 = 0.0;
         double var5 = 0.0;
         double var7 = 0.0;
-        Vec3d var9 = null;
+        Vec3d position = null;
 
-        var3 = var2.id_0659 - var1.id_0659;
-        var5 = var2.id_0660 - var1.id_0660;
+        var3 = map3.x - map2.x;
+        var5 = map3.z - map2.z;
         var7 = Math.sqrt(var3 * var3 + var5 * var5);
         if (var7 <= 1.0E-4) {
-            var9 = new Vec3d(0.0, 0.0, 0.0);
+            position = new Vec3d(0.0, 0.0, 0.0);
         } else {
-            var9 = new Vec3d(-var5 / var7, 0.0, var3 / var7);
+            position = new Vec3d(-var5 / var7, 0.0, var3 / var7);
         }
 
-        return var9;
+        return position;
     }
 
     private boolean id_0566() {
-        int var4 = !this.id_0558.id_0179() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.particles.isEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 15864;
         }
 
@@ -327,16 +327,16 @@ public class TrailsModule extends ModuleBase {
     }
 
     private boolean id_0564() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
     private boolean id_0587() {
-        int var4 = !this.id_0558.id_0179() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.particles.isEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 65455;
         }
 
@@ -344,36 +344,36 @@ public class TrailsModule extends ModuleBase {
     }
 
     private boolean id_0589() {
-        return !this.id_0558.id_0179();
+        return !this.particles.isEnabled();
     }
 
     private boolean id_0574() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_0569.id_0343() != this.id_0572;
+            return this.colorMode.getSelected() != this.custom;
         }
     }
 
     private boolean id_0585() {
-        return !this.id_0558.id_0179();
+        return !this.particles.isEnabled();
     }
 
     private boolean id_0568() {
-        return !this.id_0558.id_0179() && !this.id_0559.id_0179();
+        return !this.particles.isEnabled() && !this.ribbon.isEnabled();
     }
 
     private boolean id_0575() {
-        return !this.id_0558.id_0179();
+        return !this.particles.isEnabled();
     }
 
     private boolean id_0591() {
-        return !this.id_0558.id_0179();
+        return !this.particles.isEnabled();
     }
 
     private boolean id_0593() {
-        int var6 = !this.id_0558.id_0179() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var6 = !this.particles.isEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var6 ^= 45529;
         }
 
@@ -381,20 +381,20 @@ public class TrailsModule extends ModuleBase {
     }
 
     private boolean id_0601() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
     private boolean id_0594() {
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
     private boolean id_0604() {
-        int var6 = this.id_0559.id_0179() && this.id_0331.id_0343() != this.id_0595 ? 0 : 1;
-        if (Cls_834.id_0661() == 0) {
+        int var6 = this.ribbon.isEnabled() && this.ribbonStyle.getSelected() != this.classic ? 0 : 1;
+        if (LauncherSession.getStateCode() == 0) {
             var6 ^= 56273;
         }
 
@@ -402,160 +402,160 @@ public class TrailsModule extends ModuleBase {
     }
 
     private boolean id_0606() {
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
-    private void id_0628(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.world != null) {
             this.id_0622++;
-            if (!this.id_0558.id_0179()) {
-                this.id_0617.clear();
+            if (!this.particles.isEnabled()) {
+                this.worldTextParticles.clear();
             } else {
                 this.id_0665();
             }
 
-            if (this.id_0559.id_0179()) {
+            if (this.ribbon.isEnabled()) {
                 this.id_0664();
             } else {
-                this.id_0618.clear();
-                this.Cls_794.clear();
+                this.trailPointsMap.clear();
+                this.map.clear();
             }
 
             return;
         }
 
-        this.id_0617.clear();
-        this.id_0618.clear();
-        this.Cls_794.clear();
+        this.worldTextParticles.clear();
+        this.trailPointsMap.clear();
+        this.map.clear();
     }
 
-    private void id_0629(Cls_657 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onRender3D(Render3DEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (this.id_0558.id_0179()) {
-            this.id_0666(var1.id_0335());
+        if (this.particles.isEnabled()) {
+            this.addQuad(event.getMatrices());
         }
 
-        if (this.id_0559.id_0179()) {
-            this.id_0647(var1.id_0335(), var1.id_0333());
+        if (this.ribbon.isEnabled()) {
+            this.id_0647(event.getMatrices(), event.getTickDelta());
         }
     }
 
     private void id_0665() {
         if (mc.player == null) {
-            this.id_0617.clear();
+            this.worldTextParticles.clear();
         } else {
-            this.id_0617.removeIf(this::Cls_052);
-            List var1 = this.id_0667();
+            this.worldTextParticles.removeIf(this::Cls_052);
+            List list = this.id_0667();
 
-            for (PlayerEntity var3 : mc.world.getPlayers()) {
-                if (var3 == mc.player || !this.id_0565.id_0179()) {
-                    double var4 = var3.getX() - var3.prevX;
-                    double var6 = var3.getZ() - var3.prevZ;
-                    boolean var8 = var3.getVelocity().horizontalLengthSquared() > 1.0E-5 || var4 * var4 + var6 * var6 > 1.0E-5;
-                    if (var8 && id_0668(var3)) {
-                        this.id_0669(var3, var1);
+            for (PlayerEntity player : mc.world.getPlayers()) {
+                if (player == mc.player || !this.onlySelf.isEnabled()) {
+                    double var4 = player.getX() - player.prevX;
+                    double var6 = player.getZ() - player.prevZ;
+                    boolean var8 = player.getVelocity().horizontalLengthSquared() > 1.0E-5 || var4 * var4 + var6 * var6 > 1.0E-5;
+                    if (var8 && isOnGround(player)) {
+                        this.id_0669(player, list);
                     }
                 }
             }
         }
     }
 
-    private void id_0669(PlayerEntity var1, List var2) {
-        int var3 = 0;
-        float var4 = 0.0F;
+    private void id_0669(PlayerEntity player, List list) {
+        int amount = 0;
+        float size = 0.0F;
         float var5 = 0.0F;
         int var6 = 0;
-        double var7 = 0.0;
-        double var9 = 0.0;
-        double var11 = 0.0;
+        double x = 0.0;
+        double z = 0.0;
+        double minY = 0.0;
         double var13 = 0.0;
-        double var15 = 0.0;
+        double y = 0.0;
 
-        var3 = (int)this.id_0592.id_0175();
-        var4 = this.id_0588.id_0175();
-        var5 = var4 + 0.02F;
+        amount = (int)this.amount.getValue();
+        size = this.size.getValue();
+        var5 = size + 0.02F;
         var6 = 0;
-        while (!(var6 >= var3)) {
-            var7 = var1.getX()
-                + this.id_0670(-0.4F, 0.4F);
-            var9 = var1.getZ() + this.id_0670(-0.4F, 0.4F);
-            var11 = id_0671(var7, var1.getBoundingBox().minY + 0.2, var9, 5);
-            if (Double.isNaN(var11)) {
-                var11 = var1.getBoundingBox().minY;
+        while (!(var6 >= amount)) {
+            x = player.getX()
+                + this.randomBetween(-0.4F, 0.4F);
+            z = player.getZ() + this.randomBetween(-0.4F, 0.4F);
+            minY = id_0671(x, player.getBoundingBox().minY + 0.2, z, 5);
+            if (Double.isNaN(minY)) {
+                minY = player.getBoundingBox().minY;
             }
 
-            var13 = var11 - var1.getY() + var5;
-            var15 = var1.getY() + var13 + this.id_0670(0.0F, 0.05F);
-            String var17 = (String)var2.get(this.Cls_818.nextInt(var2.size()));
-            this.id_0617.add(new Cls_577(var7, var15, var9, this.id_0617.size(), var17));
+            var13 = minY - player.getY() + var5;
+            y = player.getY() + var13 + this.randomBetween(0.0F, 0.05F);
+            String text = (String)list.get(this.random.nextInt(list.size()));
+            this.worldTextParticles.add(new WorldTextParticle(x, y, z, this.worldTextParticles.size(), text));
             var6++;
         }
     }
 
-    private boolean Cls_052(Cls_577 var1) {
-        return var1.id_0674((int)this.id_0586.id_0175());
+    private boolean Cls_052(WorldTextParticle worldTextParticle) {
+        return worldTextParticle.id_0674((int)this.length.getValue());
     }
 
-    private void id_0666(MatrixStack var1) {
-        if (!this.id_0617.isEmpty()) {
+    private void addQuad(MatrixStack matrices) {
+        if (!this.worldTextParticles.isEmpty()) {
             RenderSystem.enableBlend();
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-            Camera var2 = mc.gameRenderer.getCamera();
-            Vec3d var3 = var2.getPos();
-            float var4 = this.id_0588.id_0175();
-            Matrix4f var5 = var1.peek().getPositionMatrix();
-            this.id_0620.rotationY((float)Math.toRadians(180.0F - var2.getYaw()));
-            this.Cls_155.rotationX((float)Math.toRadians(-var2.getPitch()));
+            Camera camera = mc.gameRenderer.getCamera();
+            Vec3d pos = camera.getPos();
+            float y = this.size.getValue();
+            Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+            this.quaternionf.rotationY((float)Math.toRadians(180.0F - camera.getYaw()));
+            this.quaternionf2.rotationX((float)Math.toRadians(-camera.getPitch()));
 
-            for (Cls_577 var7 : this.id_0617) {
-                var7.id_0675(this.id_0584.id_0179(), var4);
-                var7.id_0676((int)this.id_0590.id_0175(), (int)this.id_0586.id_0175());
+            for (WorldTextParticle worldTextParticle : this.worldTextParticles) {
+                worldTextParticle.id_0675(this.physics.isEnabled(), y);
+                worldTextParticle.id_0676((int)this.fadeTime.getValue(), (int)this.length.getValue());
             }
 
             int var14 = 0;
 
-            for (String var8 : id_0544) {
-                BufferBuilder var9 = null;
+            for (String text : STRINGS) {
+                BufferBuilder buffer = null;
 
-                for (Cls_577 var11 : this.id_0617) {
-                    if (var8.equals(var11.id_0677())) {
+                for (WorldTextParticle worldTextParticle : this.worldTextParticles) {
+                    if (text.equals(worldTextParticle.getText())) {
                         if (var14 >= 360) {
                             break;
                         }
 
-                        float var12 = var11.id_0678();
-                        if (!(var12 <= 0.0F)) {
-                            if (var9 == null) {
-                                RenderSystem.setShaderTexture(0, this.id_0679(var8));
-                                var9 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                        float value = worldTextParticle.id_0678();
+                        if (!(value <= 0.0F)) {
+                            if (buffer == null) {
+                                RenderSystem.setShaderTexture(0, this.computeIdentifier(text));
+                                buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                             }
 
-                            this.id_0261
-                                .set(var5)
+                            this.matrix
+                                .set(positionMatrix)
                                 .translate(
-                                    (float)(var11.id_0680() - var3.x), (float)(var11.id_0681() - var3.y), (float)(var11.id_0682() - var3.z)
+                                    (float)(worldTextParticle.getX() - pos.x), (float)(worldTextParticle.getY() - pos.y), (float)(worldTextParticle.getZ() - pos.z)
                                 )
-                                .rotate(this.id_0620)
-                                .rotate(this.Cls_155);
-                            int var13 = id_0683(this.id_0684(var11.id_0685()).Cls_623(), var12);
-                            var9.vertex(this.id_0261, -var4, -var4, 0.0F).texture(0.0F, 0.0F).color(var13);
-                            var9.vertex(this.id_0261, -var4, var4, 0.0F).texture(0.0F, 1.0F).color(var13);
-                            var9.vertex(this.id_0261, var4, var4, 0.0F).texture(1.0F, 1.0F).color(var13);
-                            var9.vertex(this.id_0261, var4, -var4, 0.0F).texture(1.0F, 0.0F).color(var13);
+                                .rotate(this.quaternionf)
+                                .rotate(this.quaternionf2);
+                            int argb = id_0683(this.computeColor(worldTextParticle.getWorldTextParticleCount()).toArgb(), value);
+                            buffer.vertex(this.matrix, -y, -y, 0.0F).texture(0.0F, 0.0F).color(argb);
+                            buffer.vertex(this.matrix, -y, y, 0.0F).texture(0.0F, 1.0F).color(argb);
+                            buffer.vertex(this.matrix, y, y, 0.0F).texture(1.0F, 1.0F).color(argb);
+                            buffer.vertex(this.matrix, y, -y, 0.0F).texture(1.0F, 0.0F).color(argb);
                             var14++;
                         }
                     }
                 }
 
-                if (var9 != null) {
-                    BufferRenderer.drawWithGlobalProgram(var9.end());
+                if (buffer != null) {
+                    BufferRenderer.drawWithGlobalProgram(buffer.end());
                 }
 
                 if (var14 >= 360) {
@@ -571,120 +571,120 @@ public class TrailsModule extends ModuleBase {
         }
     }
 
-    private Cls_349 id_0684(int var1) {
-        float var2 = 0.0F;
-        Cls_349 var3 = null;
+    private ClientColor computeColor(int worldTextParticleCount) {
+        float progress = 0.0F;
+        ClientColor color = null;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (this.id_0569.id_0343() != this.id_0571) {
-            if (this.id_0569.id_0343() == this.id_0572) {
-                var3 = this.id_0573.id_0337();
+        if (this.colorMode.getSelected() != this.rainbow) {
+            if (this.colorMode.getSelected() == this.custom) {
+                color = this.customColor.getColor();
             } else {
-                Cls_349 var12 = Cls_312.AutoToolModule();
-                var3 = var12;
+                ClientColor color2 = ThemeColorSetting.AutoToolModule();
+                color = color2;
             }
         } else {
-            var2 = ((float)System.currentTimeMillis() / 18.0F + var1)
+            progress = ((float)System.currentTimeMillis() / 18.0F + worldTextParticleCount)
                 % 360.0F
                 / 360.0F;
-            var3 = Cls_349.id_0686(var2, 0.8F, 1.0F);
+            color = ClientColor.create(progress, 0.8F, 1.0F);
         }
 
-        return var3;
+        return color;
     }
 
-    private void id_0649(float var1) {
-        this.Cls_794.clear();
-        long var2 = System.currentTimeMillis();
+    private void id_0649(float delta) {
+        this.map.clear();
+        long now = System.currentTimeMillis();
 
-        for (Entry var5 : this.id_0618.entrySet()) {
-            if ((mc.world != null ? mc.world.getEntityById((Integer)var5.getKey()) : null) instanceof LivingEntity var7 && this.id_0634(var7)) {
-                List var8 = (List)var5.getValue();
-                if (!var8.isEmpty()) {
-                    ArrayList var9 = new ArrayList(var8.size() + 2);
-                    var9.addAll(var8);
-                    double var10 = MathHelper.lerp(var1, var7.prevX, var7.getX());
-                    double var12 = MathHelper.lerp(var1, var7.prevY, var7.getY()) + 0.06 - (var7.isGliding() ? 0.15 : 0.0);
-                    double var14 = MathHelper.lerp(var1, var7.prevZ, var7.getZ());
-                    float var16 = var7.getHeight() * (var7.isInSneakingPose() ? 0.8F : 1.0F);
-                    Cls_438 var17 = (Cls_438)var9.get(var9.size() - 1);
-                    double var18 = var17.id_0689(var10, var12, var14);
+        for (Entry entry : this.trailPointsMap.entrySet()) {
+            if ((mc.world != null ? mc.world.getEntityById((Integer)entry.getKey()) : null) instanceof LivingEntity entity && this.shouldTrail(entity)) {
+                List list3 = (List)entry.getValue();
+                if (!list3.isEmpty()) {
+                    ArrayList list = new ArrayList(list3.size() + 2);
+                    list.addAll(list3);
+                    double x = MathHelper.lerp(delta, entity.prevX, entity.getX());
+                    double y = MathHelper.lerp(delta, entity.prevY, entity.getY()) + 0.06 - (entity.isGliding() ? 0.15 : 0.0);
+                    double z = MathHelper.lerp(delta, entity.prevZ, entity.getZ());
+                    float height = entity.getHeight() * (entity.isInSneakingPose() ? 0.8F : 1.0F);
+                    TrailPoint list2 = (TrailPoint)list.get(list.size() - 1);
+                    double var18 = list2.distanceTo(x, y, z);
                     if (var18 > 0.005 && var18 < 4.0) {
-                        var9.add(new Cls_438(var10, var12, var14, var16, var2));
+                        list.add(new TrailPoint(x, y, z, height, now));
                     }
 
-                    this.Cls_794.put((Integer)var5.getKey(), this.id_0690(var9));
+                    this.map.put((Integer)entry.getKey(), this.id_0690(list));
                 }
             }
         }
     }
 
-    private static int id_0683(int var0, float var1) {
-        int var2 = Math.round(MathHelper.clamp(var1, 0.0F, 255.0F));
-        return var0 & 16777215 | var2 << 24;
+    private static int id_0683(int color, float value) {
+        int value2 = Math.round(MathHelper.clamp(value, 0.0F, 255.0F));
+        return color & 16777215 | value2 << 24;
     }
 
-    private static List<Cls_438> id_0691(Integer var0) {
+    private static List<TrailPoint> createTrailPoints(Integer var0) {
         return new ArrayList();
     }
 
-    private Identifier id_0679(String var1) {
-        if ("Star".equals(var1)) return this.id_0612;
-        if ("Spark".equals(var1)) return this.id_0613;
-        if ("Bloom".equals(var1)) return this.id_0038;
-        if ("Snowflake".equals(var1)) return this.id_0614;
-        if ("Heart".equals(var1)) return this.id_0615;
-        if ("Rhombus".equals(var1)) return this.id_0616;
-        return this.id_0611;
+    private Identifier computeIdentifier(String text) {
+        if ("Star".equals(text)) return this.starTexture;
+        if ("Spark".equals(text)) return this.sparkTexture;
+        if ("Bloom".equals(text)) return this.bloomTexture;
+        if ("Snowflake".equals(text)) return this.snowflakeTexture;
+        if ("Heart".equals(text)) return this.heartTexture;
+        if ("Rhombus".equals(text)) return this.rhombusTexture;
+        return this.glowTexture;
     }
 
     private void id_0664() {
-        long var1 = System.currentTimeMillis();
-        long var3 = Math.round(this.id_0600.id_0175() * 1000.0F);
-        ArrayList<Entity> var5 = new ArrayList<>(mc.world.getPlayers());
-        if (!var5.contains(mc.player)) {
-            var5.add(mc.player);
+        long now = System.currentTimeMillis();
+        long var3 = Math.round(this.ribbonLength.getValue() * 1000.0F);
+        ArrayList<Entity> entities = new ArrayList<>(mc.world.getPlayers());
+        if (!entities.contains(mc.player)) {
+            entities.add(mc.player);
         }
 
-        for (Entity var7 : var5) {
-            if (this.id_0634(var7) && (var7 != mc.player || !mc.options.getPerspective().isFirstPerson() || this.id_0567.id_0179()) && var7 instanceof LivingEntity var8) {
-                List<Cls_438> var9 = this.id_0618.computeIfAbsent(var8.getId(), TrailsModule::id_0691);
-                double var10 = var8.getX();
-                double var12 = var8.getY() + 0.06 - (var8.isGliding() ? 0.15 : 0.0);
-                double var14 = var8.getZ();
-                float var16 = var8.getHeight() * (var8.isInSneakingPose() ? 0.8F : 1.0F);
-                if (var9.isEmpty()) {
-                    var9.add(new Cls_438(var10, var12, var14, var16, var1));
+        for (Entity entity : entities) {
+            if (this.shouldTrail(entity) && (entity != mc.player || !mc.options.getPerspective().isFirstPerson() || this.inFirstPerson.isEnabled()) && entity instanceof LivingEntity entity2) {
+                List<TrailPoint> trailPoints = this.trailPointsMap.computeIfAbsent(entity2.getId(), TrailsModule::createTrailPoints);
+                double x = entity2.getX();
+                double y = entity2.getY() + 0.06 - (entity2.isGliding() ? 0.15 : 0.0);
+                double z = entity2.getZ();
+                float height = entity2.getHeight() * (entity2.isInSneakingPose() ? 0.8F : 1.0F);
+                if (trailPoints.isEmpty()) {
+                    trailPoints.add(new TrailPoint(x, y, z, height, now));
                 } else {
-                    Cls_438 var17 = (Cls_438)var9.get(var9.size() - 1);
-                    double var18 = var17.id_0689(var10, var12, var14);
+                    TrailPoint trailPoint = (TrailPoint)trailPoints.get(trailPoints.size() - 1);
+                    double var18 = trailPoint.distanceTo(x, y, z);
                     if (var18 > 4.0) {
-                        var9.clear();
-                        var9.add(new Cls_438(var10, var12, var14, var16, var1));
+                        trailPoints.clear();
+                        trailPoints.add(new TrailPoint(x, y, z, height, now));
                     } else if (var18 > 0.02) {
-                        var9.add(new Cls_438(var10, var12, var14, var16, var1));
+                        trailPoints.add(new TrailPoint(x, y, z, height, now));
                     }
                 }
 
-                var9.removeIf(var -> id_0630(var1, var3, var));
+                trailPoints.removeIf(var -> id_0630(now, var3, var));
             }
         }
 
-        this.id_0618.entrySet().removeIf(this::id_0694);
+        this.trailPointsMap.entrySet().removeIf(this::shouldTrail);
     }
 
     private void Cls_545() {
-        this.id_0643();
+        this.updateSimpleFramebuffer();
         this.id_0696();
     }
 
     private boolean id_0654(
-        Matrix4f var1,
-        Vec3d var2,
-        long var3,
+        Matrix4f matrix,
+        Vec3d pos,
+        long now,
         long var5,
         float var7,
         float var8,
@@ -696,98 +696,98 @@ public class TrailsModule extends ModuleBase {
         boolean var14,
         float var15,
         float var16,
-        Cls_663 var17
+        TrailRibbonStyle trailRibbonStyle
     ) {
-        BufferBuilder var18 = null;
+        BufferBuilder buffer = null;
         boolean var19 = false;
 
-        for (Entry var21 : this.id_0618.entrySet()) {
-            Entity var22 = mc.world.getEntityById((Integer)var21.getKey());
-            if (var22 instanceof LivingEntity var23
-                && this.id_0634(var23)
-                && (var22 != mc.player || !mc.options.getPerspective().isFirstPerson() || this.id_0567.id_0179())) {
-                List var24 = (List)this.Cls_794.get(var21.getKey());
-                if (var24 != null) {
-                    for (int var25 = 1; var25 < var24.size(); var25++) {
-                        Cls_438 var26 = (Cls_438)var24.get(var25 - 1);
-                        Cls_438 var27 = (Cls_438)var24.get(var25);
-                        if (var3 - var26.id_0631 <= var5 || var3 - var27.id_0631 <= var5) {
-                            float var28 = this.id_0697(var26, var3, var5);
-                            float var29 = this.id_0697(var27, var3, var5);
+        for (Entry entry : this.trailPointsMap.entrySet()) {
+            Entity entityById = mc.world.getEntityById((Integer)entry.getKey());
+            if (entityById instanceof LivingEntity entity
+                && this.shouldTrail(entity)
+                && (entityById != mc.player || !mc.options.getPerspective().isFirstPerson() || this.inFirstPerson.isEnabled())) {
+                List map = (List)this.map.get(entry.getKey());
+                if (map != null) {
+                    for (int i = 1; i < map.size(); i++) {
+                        TrailPoint map2 = (TrailPoint)map.get(i - 1);
+                        TrailPoint map3 = (TrailPoint)map.get(i);
+                        if (now - map2.lastTime <= var5 || now - map3.lastTime <= var5) {
+                            float var28 = this.id_0697(map2, now, var5);
+                            float var29 = this.id_0697(map3, now, var5);
                             if (!(var28 <= 0.001F) || !(var29 <= 0.001F)) {
-                                if (var18 == null) {
-                                    var18 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+                                if (buffer == null) {
+                                    buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                                 }
 
-                                int var30 = this.id_0698(var23, var26, var3, var28, var10, var13, var14, var17);
-                                int var31 = this.id_0698(var23, var26, var3, var28, var11, var13, var14, var17);
-                                int var32 = this.id_0698(var23, var27, var3, var29, var10, var13, var14, var17);
-                                int var33 = this.id_0698(var23, var27, var3, var29, var11, var13, var14, var17);
-                                double var34 = this.id_0699(var26, var7, var8, var9, var12, var3);
-                                double var36 = this.Cls_282(var26, var7, var8, var9, var12, var3);
-                                double var38 = this.id_0699(var27, var7, var8, var9, var12, var3);
-                                double var40 = this.Cls_282(var27, var7, var8, var9, var12, var3);
-                                Vec3d var42 = this.id_0658(var26, var27);
-                                double var43 = var15 + this.id_0632(var26, var23.getId(), var3, var16);
-                                double var45 = var15 + this.id_0632(var27, var23.getId(), var3, var16);
-                                double var47 = var26.id_0659 + var42.x * var43;
-                                double var49 = var26.id_0660 + var42.z * var43;
-                                double var51 = var27.id_0659 + var42.x * var45;
-                                double var53 = var27.id_0660 + var42.z * var45;
-                                if (this.id_0605.id_0343() == this.id_0608) {
+                                int argb = this.id_0698(entity, map2, now, var28, var10, var13, var14, trailRibbonStyle);
+                                int argb5 = this.id_0698(entity, map2, now, var28, var11, var13, var14, trailRibbonStyle);
+                                int argb4 = this.id_0698(entity, map3, now, var29, var10, var13, var14, trailRibbonStyle);
+                                int argb6 = this.id_0698(entity, map3, now, var29, var11, var13, var14, trailRibbonStyle);
+                                double var34 = this.id_0699(map2, var7, var8, var9, var12, now);
+                                double var36 = this.Cls_282(map2, var7, var8, var9, var12, now);
+                                double var38 = this.id_0699(map3, var7, var8, var9, var12, now);
+                                double var40 = this.Cls_282(map3, var7, var8, var9, var12, now);
+                                Vec3d position = this.computePosition(map2, map3);
+                                double var43 = var15 + this.id_0632(map2, entity.getId(), now, var16);
+                                double var45 = var15 + this.id_0632(map3, entity.getId(), now, var16);
+                                double var47 = map2.x + position.x * var43;
+                                double var49 = map2.z + position.z * var43;
+                                double var51 = map3.x + position.x * var45;
+                                double var53 = map3.z + position.z * var45;
+                                if (this.colorStyle.getSelected() == this.down) {
                                     double var55 = (var34 + var36) * 0.5;
                                     double var57 = (var38 + var40) * 0.5;
-                                    int var59 = this.id_0698(var23, var26, var3, var28, 0.0F, var13, var14, var17);
-                                    int var60 = this.id_0698(var23, var27, var3, var29, 0.0F, var13, var14, var17);
-                                    var18.vertex(
-                                            var1, (float)(var47 - var2.x), (float)(var34 - var2.y), (float)(var49 - var2.z)
+                                    int argb2 = this.id_0698(entity, map2, now, var28, 0.0F, var13, var14, trailRibbonStyle);
+                                    int argb3 = this.id_0698(entity, map3, now, var29, 0.0F, var13, var14, trailRibbonStyle);
+                                    buffer.vertex(
+                                            matrix, (float)(var47 - pos.x), (float)(var34 - pos.y), (float)(var49 - pos.z)
                                         )
-                                        .color(var30);
-                                    var18.vertex(
-                                            var1, (float)(var47 - var2.x), (float)(var55 - var2.y), (float)(var49 - var2.z)
+                                        .color(argb);
+                                    buffer.vertex(
+                                            matrix, (float)(var47 - pos.x), (float)(var55 - pos.y), (float)(var49 - pos.z)
                                         )
-                                        .color(var59);
-                                    var18.vertex(
-                                            var1, (float)(var51 - var2.x), (float)(var57 - var2.y), (float)(var53 - var2.z)
+                                        .color(argb2);
+                                    buffer.vertex(
+                                            matrix, (float)(var51 - pos.x), (float)(var57 - pos.y), (float)(var53 - pos.z)
                                         )
-                                        .color(var60);
-                                    var18.vertex(
-                                            var1, (float)(var51 - var2.x), (float)(var38 - var2.y), (float)(var53 - var2.z)
+                                        .color(argb3);
+                                    buffer.vertex(
+                                            matrix, (float)(var51 - pos.x), (float)(var38 - pos.y), (float)(var53 - pos.z)
                                         )
-                                        .color(var32);
-                                    var18.vertex(
-                                            var1, (float)(var47 - var2.x), (float)(var55 - var2.y), (float)(var49 - var2.z)
+                                        .color(argb4);
+                                    buffer.vertex(
+                                            matrix, (float)(var47 - pos.x), (float)(var55 - pos.y), (float)(var49 - pos.z)
                                         )
-                                        .color(var59);
-                                    var18.vertex(
-                                            var1, (float)(var47 - var2.x), (float)(var36 - var2.y), (float)(var49 - var2.z)
+                                        .color(argb2);
+                                    buffer.vertex(
+                                            matrix, (float)(var47 - pos.x), (float)(var36 - pos.y), (float)(var49 - pos.z)
                                         )
-                                        .color(var31);
-                                    var18.vertex(
-                                            var1, (float)(var51 - var2.x), (float)(var40 - var2.y), (float)(var53 - var2.z)
+                                        .color(argb5);
+                                    buffer.vertex(
+                                            matrix, (float)(var51 - pos.x), (float)(var40 - pos.y), (float)(var53 - pos.z)
                                         )
-                                        .color(var33);
-                                    var18.vertex(
-                                            var1, (float)(var51 - var2.x), (float)(var57 - var2.y), (float)(var53 - var2.z)
+                                        .color(argb6);
+                                    buffer.vertex(
+                                            matrix, (float)(var51 - pos.x), (float)(var57 - pos.y), (float)(var53 - pos.z)
                                         )
-                                        .color(var60);
+                                        .color(argb3);
                                 } else {
-                                    var18.vertex(
-                                            var1, (float)(var47 - var2.x), (float)(var34 - var2.y), (float)(var49 - var2.z)
+                                    buffer.vertex(
+                                            matrix, (float)(var47 - pos.x), (float)(var34 - pos.y), (float)(var49 - pos.z)
                                         )
-                                        .color(var30);
-                                    var18.vertex(
-                                            var1, (float)(var47 - var2.x), (float)(var36 - var2.y), (float)(var49 - var2.z)
+                                        .color(argb);
+                                    buffer.vertex(
+                                            matrix, (float)(var47 - pos.x), (float)(var36 - pos.y), (float)(var49 - pos.z)
                                         )
-                                        .color(var31);
-                                    var18.vertex(
-                                            var1, (float)(var51 - var2.x), (float)(var40 - var2.y), (float)(var53 - var2.z)
+                                        .color(argb5);
+                                    buffer.vertex(
+                                            matrix, (float)(var51 - pos.x), (float)(var40 - pos.y), (float)(var53 - pos.z)
                                         )
-                                        .color(var33);
-                                    var18.vertex(
-                                            var1, (float)(var51 - var2.x), (float)(var38 - var2.y), (float)(var53 - var2.z)
+                                        .color(argb6);
+                                    buffer.vertex(
+                                            matrix, (float)(var51 - pos.x), (float)(var38 - pos.y), (float)(var53 - pos.z)
                                         )
-                                        .color(var32);
+                                        .color(argb4);
                                 }
 
                                 var19 = true;
@@ -798,134 +798,134 @@ public class TrailsModule extends ModuleBase {
             }
         }
 
-        if (var19 && var18 != null) {
-            BufferRenderer.drawWithGlobalProgram(var18.end());
+        if (var19 && buffer != null) {
+            BufferRenderer.drawWithGlobalProgram(buffer.end());
         }
 
         return var19;
     }
 
     private boolean id_0650(
-        Matrix4f var1, Vec3d var2, long var3, long var5, float var7, float var8, float var9, float var10, float var11, float var12, Cls_240 var13
+        Matrix4f matrix, Vec3d pos, long now, long var5, float var7, float var8, float var9, float var10, float var11, float var12, TrailSlashStyle trailSlashStyle
     ) {
-        if (this.id_0621 == null) {
+        if (this.simpleFramebuffer == null) {
             return false;
         }
 
-        RenderSystem.setShaderTexture(0, this.id_0621.getColorAttachment());
-        this.id_0700(var13);
-        BufferBuilder var14 = null;
+        RenderSystem.setShaderTexture(0, this.simpleFramebuffer.getColorAttachment());
+        this.id_0700(trailSlashStyle);
+        BufferBuilder buffer = null;
         boolean var15 = false;
 
-        for (Entry var17 : this.id_0618.entrySet()) {
-            Entity var18 = mc.world.getEntityById((Integer)var17.getKey());
-            if (var18 instanceof LivingEntity var19
-                && this.id_0634(var19)
-                && (var18 != mc.player || !mc.options.getPerspective().isFirstPerson() || this.id_0567.id_0179())) {
-                List var20 = (List)this.Cls_794.get(var17.getKey());
-                if (var20 != null) {
-                    for (int var21 = 1; var21 < var20.size(); var21++) {
-                        Cls_438 var22 = (Cls_438)var20.get(var21 - 1);
-                        Cls_438 var23 = (Cls_438)var20.get(var21);
-                        if (var3 - var22.id_0631 <= var5 || var3 - var23.id_0631 <= var5) {
-                            float var24 = this.id_0697(var22, var3, var5);
-                            float var25 = this.id_0697(var23, var3, var5);
+        for (Entry entry : this.trailPointsMap.entrySet()) {
+            Entity entityById = mc.world.getEntityById((Integer)entry.getKey());
+            if (entityById instanceof LivingEntity entity
+                && this.shouldTrail(entity)
+                && (entityById != mc.player || !mc.options.getPerspective().isFirstPerson() || this.inFirstPerson.isEnabled())) {
+                List map = (List)this.map.get(entry.getKey());
+                if (map != null) {
+                    for (int i = 1; i < map.size(); i++) {
+                        TrailPoint map2 = (TrailPoint)map.get(i - 1);
+                        TrailPoint map3 = (TrailPoint)map.get(i);
+                        if (now - map2.lastTime <= var5 || now - map3.lastTime <= var5) {
+                            float var24 = this.id_0697(map2, now, var5);
+                            float var25 = this.id_0697(map3, now, var5);
                             if (!(var24 <= 0.001F) || !(var25 <= 0.001F)) {
-                                Cls_349 var26 = this.id_0684(var19.getId() + (int)Math.max(0L, var3 - var22.id_0631));
-                                Cls_349 var27 = this.id_0684(var19.getId() + (int)Math.max(0L, var3 - var23.id_0631));
-                                int var28 = var26.id_0249(var24 * var12 * 255.0F).Cls_623();
-                                int var29 = var27.id_0249(var25 * var12 * 255.0F).Cls_623();
-                                int var30 = var28;
-                                int var31 = var29;
-                                double var32 = this.id_0699(var22, var7, var8, var9, false, var3);
-                                double var34 = this.Cls_282(var22, var7, var8, var9, false, var3);
-                                double var36 = this.id_0699(var23, var7, var8, var9, false, var3);
-                                double var38 = this.Cls_282(var23, var7, var8, var9, false, var3);
-                                Vec3d var40 = this.id_0658(var22, var23);
-                                double var41 = var10 + this.id_0632(var22, var19.getId(), var3, var11);
-                                double var43 = var10 + this.id_0632(var23, var19.getId(), var3, var11);
-                                double var45 = var22.id_0659 + var40.x * var41;
-                                double var47 = var22.id_0660 + var40.z * var41;
-                                double var49 = var23.id_0659 + var40.x * var43;
-                                double var51 = var23.id_0660 + var40.z * var43;
-                                boolean var53 = this.id_0605.id_0343() == this.id_0608;
-                                double var54 = (var32 + var34) * 0.5;
-                                double var56 = (var36 + var38) * 0.5;
-                                Vector2f var58 = Cls_047.id_0701(var45, var32, var47);
-                                Vector2f var59 = Cls_047.id_0701(var45, var34, var47);
-                                Vector2f var60 = Cls_047.id_0701(var49, var38, var51);
-                                Vector2f var61 = Cls_047.id_0701(var49, var36, var51);
-                                Vector2f var62 = var53 ? Cls_047.id_0701(var45, var54, var47) : null;
-                                Vector2f var63 = var53 ? Cls_047.id_0701(var49, var56, var51) : null;
-                                if (this.id_0702(var58) && this.id_0702(var59) && this.id_0702(var60) && this.id_0702(var61) && (!var53 || this.id_0702(var62) && this.id_0702(var63))) {
-                                    if (var14 == null) {
-                                        var14 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                                ClientColor color = this.computeColor(entity.getId() + (int)Math.max(0L, now - map2.lastTime));
+                                ClientColor color2 = this.computeColor(entity.getId() + (int)Math.max(0L, now - map3.lastTime));
+                                int argb = color.withAlpha(var24 * var12 * 255.0F).toArgb();
+                                int argb4 = color2.withAlpha(var25 * var12 * 255.0F).toArgb();
+                                int argb5 = argb;
+                                int argb6 = argb4;
+                                double y = this.id_0699(map2, var7, var8, var9, false, now);
+                                double y2 = this.Cls_282(map2, var7, var8, var9, false, now);
+                                double y4 = this.id_0699(map3, var7, var8, var9, false, now);
+                                double y3 = this.Cls_282(map3, var7, var8, var9, false, now);
+                                Vec3d position = this.computePosition(map2, map3);
+                                double var41 = var10 + this.id_0632(map2, entity.getId(), now, var11);
+                                double var43 = var10 + this.id_0632(map3, entity.getId(), now, var11);
+                                double x = map2.x + position.x * var41;
+                                double z = map2.z + position.z * var41;
+                                double x2 = map3.x + position.x * var43;
+                                double z2 = map3.z + position.z * var43;
+                                boolean var53 = this.colorStyle.getSelected() == this.down;
+                                double y5 = (y + y2) * 0.5;
+                                double y6 = (y4 + y3) * 0.5;
+                                Vector2f vector2f = WorldToScreen.computeVector2f(x, y, z);
+                                Vector2f vector2f2 = WorldToScreen.computeVector2f(x, y2, z);
+                                Vector2f vector2f3 = WorldToScreen.computeVector2f(x2, y3, z2);
+                                Vector2f vector2f4 = WorldToScreen.computeVector2f(x2, y4, z2);
+                                Vector2f vector2f5 = var53 ? WorldToScreen.computeVector2f(x, y5, z) : null;
+                                Vector2f vector2f6 = var53 ? WorldToScreen.computeVector2f(x2, y6, z2) : null;
+                                if (this.isOnScreen(vector2f) && this.isOnScreen(vector2f2) && this.isOnScreen(vector2f3) && this.isOnScreen(vector2f4) && (!var53 || this.isOnScreen(vector2f5) && this.isOnScreen(vector2f6))) {
+                                    if (buffer == null) {
+                                        buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                                     }
 
                                     if (var53) {
-                                        int var64 = var26.id_0249(0.0F).Cls_623();
-                                        int var65 = var27.id_0249(0.0F).Cls_623();
-                                        var14.vertex(
-                                                var1, (float)(var45 - var2.x), (float)(var32 - var2.y), (float)(var47 - var2.z)
+                                        int argb2 = color.withAlpha(0.0F).toArgb();
+                                        int argb3 = color2.withAlpha(0.0F).toArgb();
+                                        buffer.vertex(
+                                                matrix, (float)(x - pos.x), (float)(y - pos.y), (float)(z - pos.z)
                                             )
-                                            .texture(this.id_0703(var58), this.id_0704(var58))
-                                            .color(var28);
-                                        var14.vertex(
-                                                var1, (float)(var45 - var2.x), (float)(var54 - var2.y), (float)(var47 - var2.z)
+                                            .texture(this.toTextureU(vector2f), this.toTextureV(vector2f))
+                                            .color(argb);
+                                        buffer.vertex(
+                                                matrix, (float)(x - pos.x), (float)(y5 - pos.y), (float)(z - pos.z)
                                             )
-                                            .texture(this.id_0703(var62), this.id_0704(var62))
-                                            .color(var64);
-                                        var14.vertex(
-                                                var1, (float)(var49 - var2.x), (float)(var56 - var2.y), (float)(var51 - var2.z)
+                                            .texture(this.toTextureU(vector2f5), this.toTextureV(vector2f5))
+                                            .color(argb2);
+                                        buffer.vertex(
+                                                matrix, (float)(x2 - pos.x), (float)(y6 - pos.y), (float)(z2 - pos.z)
                                             )
-                                            .texture(this.id_0703(var63), this.id_0704(var63))
-                                            .color(var65);
-                                        var14.vertex(
-                                                var1, (float)(var49 - var2.x), (float)(var36 - var2.y), (float)(var51 - var2.z)
+                                            .texture(this.toTextureU(vector2f6), this.toTextureV(vector2f6))
+                                            .color(argb3);
+                                        buffer.vertex(
+                                                matrix, (float)(x2 - pos.x), (float)(y4 - pos.y), (float)(z2 - pos.z)
                                             )
-                                            .texture(this.id_0703(var61), this.id_0704(var61))
-                                            .color(var29);
-                                        var14.vertex(
-                                                var1, (float)(var45 - var2.x), (float)(var54 - var2.y), (float)(var47 - var2.z)
+                                            .texture(this.toTextureU(vector2f4), this.toTextureV(vector2f4))
+                                            .color(argb4);
+                                        buffer.vertex(
+                                                matrix, (float)(x - pos.x), (float)(y5 - pos.y), (float)(z - pos.z)
                                             )
-                                            .texture(this.id_0703(var62), this.id_0704(var62))
-                                            .color(var64);
-                                        var14.vertex(
-                                                var1, (float)(var45 - var2.x), (float)(var34 - var2.y), (float)(var47 - var2.z)
+                                            .texture(this.toTextureU(vector2f5), this.toTextureV(vector2f5))
+                                            .color(argb2);
+                                        buffer.vertex(
+                                                matrix, (float)(x - pos.x), (float)(y2 - pos.y), (float)(z - pos.z)
                                             )
-                                            .texture(this.id_0703(var59), this.id_0704(var59))
-                                            .color(var30);
-                                        var14.vertex(
-                                                var1, (float)(var49 - var2.x), (float)(var38 - var2.y), (float)(var51 - var2.z)
+                                            .texture(this.toTextureU(vector2f2), this.toTextureV(vector2f2))
+                                            .color(argb5);
+                                        buffer.vertex(
+                                                matrix, (float)(x2 - pos.x), (float)(y3 - pos.y), (float)(z2 - pos.z)
                                             )
-                                            .texture(this.id_0703(var60), this.id_0704(var60))
-                                            .color(var31);
-                                        var14.vertex(
-                                                var1, (float)(var49 - var2.x), (float)(var56 - var2.y), (float)(var51 - var2.z)
+                                            .texture(this.toTextureU(vector2f3), this.toTextureV(vector2f3))
+                                            .color(argb6);
+                                        buffer.vertex(
+                                                matrix, (float)(x2 - pos.x), (float)(y6 - pos.y), (float)(z2 - pos.z)
                                             )
-                                            .texture(this.id_0703(var63), this.id_0704(var63))
-                                            .color(var65);
+                                            .texture(this.toTextureU(vector2f6), this.toTextureV(vector2f6))
+                                            .color(argb3);
                                     } else {
-                                        var14.vertex(
-                                                var1, (float)(var45 - var2.x), (float)(var32 - var2.y), (float)(var47 - var2.z)
+                                        buffer.vertex(
+                                                matrix, (float)(x - pos.x), (float)(y - pos.y), (float)(z - pos.z)
                                             )
-                                            .texture(this.id_0703(var58), this.id_0704(var58))
-                                            .color(var28);
-                                        var14.vertex(
-                                                var1, (float)(var45 - var2.x), (float)(var34 - var2.y), (float)(var47 - var2.z)
+                                            .texture(this.toTextureU(vector2f), this.toTextureV(vector2f))
+                                            .color(argb);
+                                        buffer.vertex(
+                                                matrix, (float)(x - pos.x), (float)(y2 - pos.y), (float)(z - pos.z)
                                             )
-                                            .texture(this.id_0703(var59), this.id_0704(var59))
-                                            .color(var30);
-                                        var14.vertex(
-                                                var1, (float)(var49 - var2.x), (float)(var38 - var2.y), (float)(var51 - var2.z)
+                                            .texture(this.toTextureU(vector2f2), this.toTextureV(vector2f2))
+                                            .color(argb5);
+                                        buffer.vertex(
+                                                matrix, (float)(x2 - pos.x), (float)(y3 - pos.y), (float)(z2 - pos.z)
                                             )
-                                            .texture(this.id_0703(var60), this.id_0704(var60))
-                                            .color(var31);
-                                        var14.vertex(
-                                                var1, (float)(var49 - var2.x), (float)(var36 - var2.y), (float)(var51 - var2.z)
+                                            .texture(this.toTextureU(vector2f3), this.toTextureV(vector2f3))
+                                            .color(argb6);
+                                        buffer.vertex(
+                                                matrix, (float)(x2 - pos.x), (float)(y4 - pos.y), (float)(z2 - pos.z)
                                             )
-                                            .texture(this.id_0703(var61), this.id_0704(var61))
-                                            .color(var29);
+                                            .texture(this.toTextureU(vector2f4), this.toTextureV(vector2f4))
+                                            .color(argb4);
                                     }
 
                                     var15 = true;
@@ -937,147 +937,147 @@ public class TrailsModule extends ModuleBase {
             }
         }
 
-        if (var15 && var14 != null) {
-            BufferRenderer.drawWithGlobalProgram(var14.end());
+        if (var15 && buffer != null) {
+            BufferRenderer.drawWithGlobalProgram(buffer.end());
         }
 
         return var15;
     }
 
-    private boolean id_0694(Entry var1) {
-        return !(!((List)var1.getValue()).isEmpty() && mc.world.getEntityById((Integer)var1.getKey()) instanceof LivingEntity var3) || !this.id_0634(var3);
+    private boolean shouldTrail(Entry entry) {
+        return !(!((List)entry.getValue()).isEmpty() && mc.world.getEntityById((Integer)entry.getKey()) instanceof LivingEntity entity) || !this.shouldTrail(entity);
     }
 
     private void id_0696() {
-        Framebuffer var1 = mc.getFramebuffer();
-        this.id_0621.beginWrite(false);
-        GL30.glBindFramebuffer(36008, var1.fbo);
+        Framebuffer framebuffer = mc.getFramebuffer();
+        this.simpleFramebuffer.beginWrite(false);
+        GL30.glBindFramebuffer(36008, framebuffer.fbo);
         GL30.glBlitFramebuffer(
-            0, 0, var1.textureWidth, var1.textureHeight, 0, 0, this.id_0621.textureWidth, this.id_0621.textureHeight, 16384, 9729
+            0, 0, framebuffer.textureWidth, framebuffer.textureHeight, 0, 0, this.simpleFramebuffer.textureWidth, this.simpleFramebuffer.textureHeight, 16384, 9729
         );
-        var1.beginWrite(false);
+        framebuffer.beginWrite(false);
     }
 
     private List id_0667() {
-        this.id_0619.clear();
-        if (this.id_0576.id_0525()) {
-            this.id_0619.add("Glow");
+        this.list2.clear();
+        if (this.glow.isSelected()) {
+            this.list2.add("Glow");
         }
 
-        if (this.id_0578.id_0525()) {
-            this.id_0619.add("Star");
+        if (this.star.isSelected()) {
+            this.list2.add("Star");
         }
 
-        if (this.id_0579.id_0525()) {
-            this.id_0619.add("Spark");
+        if (this.spark.isSelected()) {
+            this.list2.add("Spark");
         }
 
-        if (this.id_0580.id_0525()) {
-            this.id_0619.add("Bloom");
+        if (this.bloom.isSelected()) {
+            this.list2.add("Bloom");
         }
 
-        if (this.id_0581.id_0525()) {
-            this.id_0619.add("Snowflake");
+        if (this.snowflake.isSelected()) {
+            this.list2.add("Snowflake");
         }
 
-        if (this.id_0582.id_0525()) {
-            this.id_0619.add("Heart");
+        if (this.heart.isSelected()) {
+            this.list2.add("Heart");
         }
 
-        if (this.id_0583.id_0525()) {
-            this.id_0619.add("Rhombus");
+        if (this.rhombus.isSelected()) {
+            this.list2.add("Rhombus");
         }
 
-        return this.id_0619.isEmpty() ? id_0551 : this.id_0619;
+        return this.list2.isEmpty() ? list : this.list2;
     }
 
-    private void id_0700(Cls_240 var1) {
-        switch (var1.ordinal()) {
+    private void id_0700(TrailSlashStyle trailSlashStyle) {
+        switch (trailSlashStyle.ordinal()) {
             case 0:
-                RenderSystem.setShader(id_0553);
+                RenderSystem.setShader(programKey);
                 break;
             case 1:
-                RenderSystem.setShader(id_0555);
+                RenderSystem.setShader(programKey2);
                 break;
             case 2:
-                RenderSystem.setShader(id_0557);
+                RenderSystem.setShader(programKey3);
         }
 
-        if (var1 == Cls_240.id_0651 || var1 == Cls_240.id_0653) {
-            ShaderProgram var2 = RenderSystem.getShader();
-            if (var2 != null
-                && var2.getUniform("ColorOpacity")
+        if (trailSlashStyle == TrailSlashStyle.id_0651 || trailSlashStyle == TrailSlashStyle.id_0653) {
+            ShaderProgram shader = RenderSystem.getShader();
+            if (shader != null
+                && shader.getUniform("ColorOpacity")
                     != null) {
-                var2.getUniform("ColorOpacity").set(this.id_0609.id_0175());
+                shader.getUniform("ColorOpacity").set(this.colorOpacity.getValue());
             }
         }
     }
 
-    private Cls_438 id_0711(Cls_438 var1, Cls_438 var2, Cls_438 var3, Cls_438 var4, float var5) {
-        double var6 = var5 * var5;
-        double var8 = var6 * var5;
-        long var10 = var2.id_0631 + Math.round((float)(var3.id_0631 - var2.id_0631) * var5);
-        float var12 = MathHelper.lerp(var5, var2.id_0713, var3.id_0713);
-        return new Cls_438(
-            this.id_0715(var1.id_0659, var2.id_0659, var3.id_0659, var4.id_0659, var5, var6, var8),
-            this.id_0715(var1.id_0587, var2.id_0587, var3.id_0587, var4.id_0587, var5, var6, var8),
-            this.id_0715(var1.id_0660, var2.id_0660, var3.id_0660, var4.id_0660, var5, var6, var8),
-            var12,
-            var10
+    private TrailPoint computeTrailPoint(TrailPoint list22, TrailPoint list23, TrailPoint list24, TrailPoint list25, float delta) {
+        double var6 = delta * delta;
+        double var8 = var6 * delta;
+        long now = list23.lastTime + Math.round((float)(list24.lastTime - list23.lastTime) * delta);
+        float height = MathHelper.lerp(delta, list23.height, list24.height);
+        return new TrailPoint(
+            this.catmullRom(list22.x, list23.x, list24.x, list25.x, delta, var6, var8),
+            this.catmullRom(list22.y, list23.y, list24.y, list25.y, delta, var6, var8),
+            this.catmullRom(list22.z, list23.z, list24.z, list25.z, delta, var6, var8),
+            height,
+            now
         );
     }
 
-    private List id_0690(List var1) {
-        if (var1.size() < 3) {
-            return var1;
+    private List id_0690(List list2) {
+        if (list2.size() < 3) {
+            return list2;
         }
 
-        ArrayList var2 = new ArrayList(var1.size() * 3);
-        var2.add((Cls_438)var1.get(0));
+        ArrayList list = new ArrayList(list2.size() * 3);
+        list.add((TrailPoint)list2.get(0));
 
-        for (int var3 = 0; var3 < var1.size() - 1; var3++) {
-            Cls_438 var4 = (Cls_438)var1.get(Math.max(0, var3 - 1));
-            Cls_438 var5 = (Cls_438)var1.get(var3);
-            Cls_438 var6 = (Cls_438)var1.get(var3 + 1);
-            Cls_438 var7 = (Cls_438)var1.get(Math.min(var1.size() - 1, var3 + 2));
-            int var8 = MathHelper.clamp((int)Math.ceil(var5.id_0689(var6.id_0659, var6.id_0587, var6.id_0660) / 0.075), 2, 5);
+        for (int i = 0; i < list2.size() - 1; i++) {
+            TrailPoint list22 = (TrailPoint)list2.get(Math.max(0, i - 1));
+            TrailPoint list23 = (TrailPoint)list2.get(i);
+            TrailPoint list24 = (TrailPoint)list2.get(i + 1);
+            TrailPoint list25 = (TrailPoint)list2.get(Math.min(list2.size() - 1, i + 2));
+            int var8 = MathHelper.clamp((int)Math.ceil(list23.distanceTo(list24.x, list24.y, list24.z) / 0.075), 2, 5);
 
-            for (int var9 = 1; var9 <= var8; var9++) {
-                var2.add(this.id_0711(var4, var5, var6, var7, (float)var9 / var8));
+            for (int j = 1; j <= var8; j++) {
+                list.add(this.computeTrailPoint(list22, list23, list24, list25, (float)j / var8));
             }
         }
 
-        return var2;
+        return list;
     }
 
-    private double id_0715(double var1, double var3, double var5, double var7, float var9, double var10, double var12) {
+    private double catmullRom(double x, double x2, double x3, double x4, float delta, double var10, double var12) {
         return 0.5
             * (
-                2.0 * var3
-                    + (-var1 + var5) * var9
+                2.0 * x2
+                    + (-x + x3) * delta
                     + (
-                            2.0 * var1
-                                - 5.0 * var3
-                                + 4.0 * var5
-                                - var7
+                            2.0 * x
+                                - 5.0 * x2
+                                + 4.0 * x3
+                                - x4
                         )
                         * var10
                     + (
-                            -var1
-                                + 3.0 * var3
-                                - 3.0 * var5
-                                + var7
+                            -x
+                                + 3.0 * x2
+                                - 3.0 * x3
+                                + x4
                         )
                         * var12
             );
     }
 
-    private int id_0698(LivingEntity var1, Cls_438 var2, long var3, float var5, float var6, boolean var7, boolean var8, Cls_663 var9) {
-        long var10 = Math.max(0L, var3 - var2.id_0631);
-        Cls_349 var12 = this.id_0684(var1.getId() + (int)var10);
-        var12 = this.id_0717(var12, var9, var1.getId(), var2, var3);
+    private int id_0698(LivingEntity entity, TrailPoint map2, long now, float var5, float var6, boolean var7, boolean var8, TrailRibbonStyle trailRibbonStyle) {
+        long var10 = Math.max(0L, now - map2.lastTime);
+        ClientColor color = this.computeColor(entity.getId() + (int)var10);
+        color = this.computeColor(color, trailRibbonStyle, entity.getId(), map2, now);
         if (var7) {
-            var12 = var12.id_0248(Cls_349.Cls_121, 0.58F);
+            color = color.interpolate(ClientColor.BLACK, 0.58F);
         }
 
         float var13 = var5 * var6;
@@ -1085,23 +1085,23 @@ public class TrailsModule extends ModuleBase {
             var13 *= 0.74F
                 + 0.26F
                     * (float)Math.sin(
-                        (var3 + var1.getId() * 73L + var2.id_0631)
+                        (now + entity.getId() * 73L + map2.lastTime)
                             / 130.0
                     );
         }
 
-        return var12.id_0249(
+        return color.withAlpha(
                 MathHelper.clamp(
                     var13 * 255.0F, 0.0F, 255.0F
                 )
             )
-            .Cls_623();
+            .toArgb();
     }
 
-    private float id_0697(Cls_438 var1, long var2, long var4) {
+    private float id_0697(TrailPoint map2, long now, long var4) {
         long var6 = 0L;
         float var8 = 0.0F;
-        float var9 = 0.0F;
+        float ribbonFadeIn = 0.0F;
         float var10 = 0.0F;
         float var11 = 0.0F;
         float var12 = 0.0F;
@@ -1109,11 +1109,11 @@ public class TrailsModule extends ModuleBase {
         if (var4 <= 0L) {
             var12 = 0.0F;
         } else {
-            var6 = Math.max(0L, var2 - var1.id_0631);
+            var6 = Math.max(0L, now - map2.lastTime);
             var8 = 1.0F - MathHelper.clamp((float)var6 / (float)var4, 0.0F, 1.0F);
             var8 *= var8;
-            var9 = Math.max(120.0F, this.id_0602.id_0175());
-            var10 = MathHelper.clamp((float)var6 / var9, 0.0F, 1.0F);
+            ribbonFadeIn = Math.max(120.0F, this.ribbonFadeIn.getValue());
+            var10 = MathHelper.clamp((float)var6 / ribbonFadeIn, 0.0F, 1.0F);
             var11 = var10 * var10 * (3.0F - 2.0F * var10);
             var12 = var8 * var11;
         }
@@ -1121,93 +1121,93 @@ public class TrailsModule extends ModuleBase {
         return var12;
     }
 
-    private double id_0699(Cls_438 var1, float var2, float var3, float var4, boolean var5, long var6) {
+    private double id_0699(TrailPoint map2, float var2, float var3, float var4, boolean var5, long now) {
         double var8 = 0.0;
 
         if (var5) {
-            var8 = var1.id_0587 + var1.id_0713 * (1.08F - var2 - var3) + var4;
+            var8 = map2.y + map2.height * (1.08F - var2 - var3) + var4;
         } else {
-            var8 = var1.id_0587 + var1.id_0713 * var2 + var4;
+            var8 = map2.y + map2.height * var2 + var4;
         }
 
         return var8;
     }
 
-    private double Cls_282(Cls_438 var1, float var2, float var3, float var4, boolean var5, long var6) {
+    private double Cls_282(TrailPoint map2, float var2, float var3, float var4, boolean var5, long now) {
         double var8 = 0.0;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (var5) {
-            var8 = var1.id_0587 + var1.id_0713 * (1.08F - var2) + var4;
+            var8 = map2.y + map2.height * (1.08F - var2) + var4;
         } else {
-            var8 = var1.id_0587 + var1.id_0713 * (var2 + var3) + var4;
+            var8 = map2.y + map2.height * (var2 + var3) + var4;
         }
 
         return var8;
     }
 
     private boolean id_0562() {
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
-    private float id_0703(Vector2f var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private float toTextureU(Vector2f vector2f) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            float var2 = Math.max(1.0F, mc.getWindow().getScaledWidth());
-            return MathHelper.clamp(var1.x / var2, 0.0F, 1.0F);
+            float scaledWidth = Math.max(1.0F, mc.getWindow().getScaledWidth());
+            return MathHelper.clamp(vector2f.x / scaledWidth, 0.0F, 1.0F);
         }
     }
 
     private boolean Cls_084() {
-        return !this.id_0559.id_0179();
+        return !this.ribbon.isEnabled();
     }
 
-    private Cls_349 id_0717(Cls_349 var1, Cls_663 var2, int var3, Cls_438 var4, long var5) {
-        return switch (var2.ordinal()) {
+    private ClientColor computeColor(ClientColor color, TrailRibbonStyle trailRibbonStyle, int id, TrailPoint map2, long now) {
+        return switch (trailRibbonStyle.ordinal()) {
             case 1 -> {
                 float var7 = 0.5F
                     + 0.5F
                         * (float)Math.sin(
-                            (var5 + var4.id_0631 + var3 * 31L)
+                            (now + map2.lastTime + id * 31L)
                                 / 95.0
                         );
-                yield var1.id_0248(
-                    Cls_349.Cls_121, 0.18F + var7 * 0.32F
+                yield color.interpolate(
+                    ClientColor.BLACK, 0.18F + var7 * 0.32F
                 );
             }
-            case 2 -> Cls_349.Cls_121.id_0249(var1.id_0326());
-            default -> var1;
+            case 2 -> ClientColor.BLACK.withAlpha(color.getAlpha());
+            default -> color;
         };
     }
 
-    private float id_0704(Vector2f var1) {
-        float var2 = Math.max(1.0F, mc.getWindow().getScaledHeight());
-        return MathHelper.clamp(1.0F - var1.y / var2, 0.0F, 1.0F);
+    private float toTextureV(Vector2f vector2f) {
+        float scaledHeight = Math.max(1.0F, mc.getWindow().getScaledHeight());
+        return MathHelper.clamp(1.0F - vector2f.y / scaledHeight, 0.0F, 1.0F);
     }
 
-    private boolean id_0702(Vector2f var1) {
-        return var1.x != 3.4028235E38F
-            && var1.y != 3.4028235E38F
-            && !Float.isNaN(var1.x)
-            && !Float.isNaN(var1.y);
+    private boolean isOnScreen(Vector2f vector2f) {
+        return vector2f.x != 3.4028235E38F
+            && vector2f.y != 3.4028235E38F
+            && !Float.isNaN(vector2f.x)
+            && !Float.isNaN(vector2f.y);
     }
 
-    public static TrailsModule id_0721() {
-        return ToggleSoundsModule;
+    public static TrailsModule getInstance() {
+        return instance;
     }
 
-    private float id_0670(float var1, float var2) {
-        return var1 + this.Cls_818.nextFloat() * (var2 - var1);
+    private float randomBetween(float var1, float var2) {
+        return var1 + this.random.nextFloat() * (var2 - var1);
     }
 
-    public static double id_0671(double var0, double var2, double var4, int var6) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public static double id_0671(double x, double value, double z, int var6) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
@@ -1215,34 +1215,34 @@ public class TrailsModule extends ModuleBase {
             return Double.longBitsToDouble(9221120237041090560L);
         }
 
-        int var7 = MathHelper.floor(var2);
-        int var8 = var7 - Math.max(0, var6);
+        int y2 = MathHelper.floor(value);
+        int var8 = y2 - Math.max(0, var6);
 
-        for (int var9 = var7; var9 >= var8; var9--) {
-            BlockPos var10 = BlockPos.ofFloored(var0, var9, var4);
-            BlockState var11 = mc.world.getBlockState(var10);
-            VoxelShape var12 = var11.getCollisionShape(mc.world, var10);
-            if (!var12.isEmpty()) {
-                return var10.getY() + var12.getMax(Axis.Y);
+        for (int y = y2; y >= var8; y--) {
+            BlockPos pos = BlockPos.ofFloored(x, y, z);
+            BlockState blockState = mc.world.getBlockState(pos);
+            VoxelShape collisionShape = blockState.getCollisionShape(mc.world, pos);
+            if (!collisionShape.isEmpty()) {
+                return pos.getY() + collisionShape.getMax(Axis.Y);
             }
         }
 
         return Double.longBitsToDouble(9221120237041090560L);
     }
 
-    private static boolean id_0668(PlayerEntity var0) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private static boolean isOnGround(PlayerEntity player) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (var0.isOnGround()) {
+        if (player.isOnGround()) {
             return true;
         }
 
         double var1 = id_0671(
-            var0.getX(), var0.getBoundingBox().minY + 0.25, var0.getZ(), 2
+            player.getX(), player.getBoundingBox().minY + 0.25, player.getZ(), 2
         );
-        return !Double.isNaN(var1) && Math.abs(var0.getBoundingBox().minY - var1) <= 0.35;
+        return !Double.isNaN(var1) && Math.abs(player.getBoundingBox().minY - var1) <= 0.35;
     }
 }

@@ -17,113 +17,113 @@ import net.minecraft.util.hit.HitResult.Type;
 import net.minecraft.world.RaycastContext.FluidHandling;
 import net.minecraft.world.RaycastContext.ShapeType;
 
-public class Cls_613 implements Cls_595 {
-    private static boolean id_9475(Predicate var0, Entity var1) {
-        return var1.canHit() && var1.isAlive() && !var1.isSpectator() && var0.test(var1);
+public class Cls_613 implements ClientHolder {
+    private static boolean id_9475(Predicate filter, Entity x) {
+        return x.canHit() && x.isAlive() && !x.isSpectator() && filter.test(x);
     }
 
-    private static boolean id_9476(Entity var0) {
+    private static boolean id_9476(Entity x) {
         return true;
     }
 
-    public static BlockHitResult id_9477(double var0, boolean var2, Vec3d var3, Vec3d var4, Entity var5) {
-        Vec3d var6 = var3.add(var4.x * var0, var4.y * var0, var4.z * var0);
-        return mc.world.raycast(new RaycastContext(var3, var6, ShapeType.OUTLINE, var2 ? FluidHandling.ANY : FluidHandling.NONE, var5));
+    public static BlockHitResult computeBlockHitResult(double var0, boolean var2, Vec3d start, Vec3d vector, Entity entity) {
+        Vec3d end = start.add(vector.x * var0, vector.y * var0, vector.z * var0);
+        return mc.world.raycast(new RaycastContext(start, end, ShapeType.OUTLINE, var2 ? FluidHandling.ANY : FluidHandling.NONE, entity));
     }
 
-    public static BlockHitResult id_2413(Cls_356 var0, double var1, boolean var3, float var4) {
-        return id_9477(var1, var3, mc.player.getCameraPosVec(var4), var0.id_6265(), mc.cameraEntity);
+    public static BlockHitResult computeBlockHitResult(Rotation rotation, double var1, boolean var3, float tickDelta) {
+        return computeBlockHitResult(var1, var3, mc.player.getCameraPosVec(tickDelta), rotation.toVector(), mc.cameraEntity);
     }
 
-    private static boolean id_9481(Entity var0) {
+    private static boolean id_9481(Entity x) {
         return true;
     }
 
-    private static boolean id_9483(Vec3d var0, Vec3d var1, BlockHitResult var2) {
-        if (var2 == null || var2.getType() != Type.BLOCK) {
+    private static boolean id_9483(Vec3d vec, Vec3d end, BlockHitResult blockHitResult) {
+        if (blockHitResult == null || blockHitResult.getType() != Type.BLOCK) {
             return false;
         } else if (mc.world == null) {
             return false;
         } else {
-            BlockState var3 = mc.world.getBlockState(var2.getBlockPos());
-            if (var3 == null) {
+            BlockState blockState = mc.world.getBlockState(blockHitResult.getBlockPos());
+            if (blockState == null) {
                 return false;
-            } else if (!var3.getCollisionShape(mc.world, var2.getBlockPos()).isEmpty()) {
-                Vec3d var4 = var2.getPos();
-                return var4.squaredDistanceTo(var0) < var1.squaredDistanceTo(var0);
+            } else if (!blockState.getCollisionShape(mc.world, blockHitResult.getBlockPos()).isEmpty()) {
+                Vec3d pos = blockHitResult.getPos();
+                return pos.squaredDistanceTo(vec) < end.squaredDistanceTo(vec);
             } else {
                 return false;
             }
         }
     }
 
-    private static boolean Cls_409(Predicate var0, Entity var1) {
-        return var1.canHit() && var1.isAlive() && !var1.isSpectator() && var0.test(var1);
+    private static boolean Cls_409(Predicate filter, Entity x) {
+        return x.canHit() && x.isAlive() && !x.isSpectator() && filter.test(x);
     }
 
-    public static EntityHitResult id_9486(double var0, Cls_356 var2, boolean var3, float var4) {
-        return id_9487(var0, var2, var3, x -> Cls_613.id_9481((Entity)x), var4);
+    public static EntityHitResult computeEntityHitResult(double value, Rotation rotation, boolean var3, float var4) {
+        return computeEntityHitResult(value, rotation, var3, x -> Cls_613.id_9481((Entity)x), var4);
     }
 
-    private static EntityHitResult id_9488(Entity var0, Vec3d var1, Vec3d var2, Box var3, Predicate var4, float var5, double var6) {
-        EntityHitResult var8 = null;
+    private static EntityHitResult findEntityHitResult(Entity cameraEntity, Vec3d pos, Vec3d to, Box box, Predicate filter, float var5, double var6) {
+        EntityHitResult entityHitResult = null;
         double var9 = var6;
 
-        for (Entity var12 : mc.world.getOtherEntities(var0, var3, x -> Cls_613.id_9475(var4, x))) {
-            Box var13 = var12.getBoundingBox().expand(var12.getTargetingMargin() + var5);
+        for (Entity entity : mc.world.getOtherEntities(cameraEntity, box, x -> Cls_613.id_9475(filter, x))) {
+            Box box2 = entity.getBoundingBox().expand(entity.getTargetingMargin() + var5);
             double var14;
-            Vec3d var16;
-            if (var13.contains(var1)) {
+            Vec3d vec;
+            if (box2.contains(pos)) {
                 var14 = 0.0;
-                var16 = var1;
+                vec = pos;
             } else {
-                Optional var17 = var13.raycast(var1, var2);
-                if (var17.isEmpty()) {
+                Optional optional = box2.raycast(pos, to);
+                if (optional.isEmpty()) {
                     continue;
                 }
 
-                var16 = (Vec3d)var17.get();
-                var14 = var1.squaredDistanceTo(var16);
+                vec = (Vec3d)optional.get();
+                var14 = pos.squaredDistanceTo(vec);
             }
 
             if (var14 < var9) {
                 var9 = var14;
-                var8 = new EntityHitResult(var12, var16);
+                entityHitResult = new EntityHitResult(entity, vec);
             }
         }
 
-        return var8;
+        return entityHitResult;
     }
 
-    public static EntityHitResult id_9487(double var0, Cls_356 var2, boolean var3, Predicate var4, float var5) {
-        Entity var6 = mc.getCameraEntity();
-        if (var6 == null) {
+    public static EntityHitResult computeEntityHitResult(double value, Rotation rotation, boolean var3, Predicate filter, float var5) {
+        Entity cameraEntity = mc.getCameraEntity();
+        if (cameraEntity == null) {
             return null;
         }
 
-        Vec3d var7 = var6.getEyePos();
-        Vec3d var8 = var2.id_6265();
-        Vec3d var9 = var7.add(var8.x * var0, var8.y * var0, var8.z * var0);
-        Box var10 = var6.getBoundingBox().stretch(var8.multiply(var0)).expand(1.0, 1.0, 1.0);
-        EntityHitResult var11 = var5 <= 0.0F
-            ? ProjectileUtil.raycast(var6, var7, var9, var10, x -> Cls_613.Cls_409(var4, x), var0 * var0)
-            : id_9488(var6, var7, var9, var10, var4, var5, var0 * var0);
-        if (var11 == null) {
+        Vec3d eyePos = cameraEntity.getEyePos();
+        Vec3d vector = rotation.toVector();
+        Vec3d max = eyePos.add(vector.x * value, vector.y * value, vector.z * value);
+        Box box = cameraEntity.getBoundingBox().stretch(vector.multiply(value)).expand(1.0, 1.0, 1.0);
+        EntityHitResult entityHitResult = var5 <= 0.0F
+            ? ProjectileUtil.raycast(cameraEntity, eyePos, max, box, x -> Cls_613.Cls_409(filter, x), value * value)
+            : findEntityHitResult(cameraEntity, eyePos, max, box, filter, var5, value * value);
+        if (entityHitResult == null) {
             return null;
         }
 
         if (var3) {
-            return var11;
+            return entityHitResult;
         }
 
-        Vec3d var12 = var11.getEntity().getBoundingBox().raycast(var7, var9).orElse(var11.getEntity().getPos());
-        BlockHitResult var13 = mc.world != null
-            ? mc.world.raycast(new RaycastContext(var7, var12, ShapeType.COLLIDER, FluidHandling.ANY, mc.player))
+        Vec3d end = entityHitResult.getEntity().getBoundingBox().raycast(eyePos, max).orElse(entityHitResult.getEntity().getPos());
+        BlockHitResult blockHitResult = mc.world != null
+            ? mc.world.raycast(new RaycastContext(eyePos, end, ShapeType.COLLIDER, FluidHandling.ANY, mc.player))
             : null;
-        return id_9483(var7, var12, var13) ? null : var11;
+        return id_9483(eyePos, end, blockHitResult) ? null : entityHitResult;
     }
 
-    public static EntityHitResult id_9489(double var0, Cls_356 var2, boolean var3) {
-        return id_9487(var0, var2, var3, x -> Cls_613.id_9476((Entity)x), 0.0F);
+    public static EntityHitResult computeEntityHitResult(double value, Rotation rotation, boolean var3) {
+        return computeEntityHitResult(value, rotation, var3, x -> Cls_613.id_9476((Entity)x), 0.0F);
     }
 }

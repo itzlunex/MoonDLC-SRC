@@ -26,154 +26,154 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Pearl Particles", category = ModuleCategory.id_2772, desc = "Creates a particle trail behind ender pearls")
+@ModuleInfo(name = "Pearl Particles", category = ModuleCategory.COMBAT, desc = "Creates a particle trail behind ender pearls")
 public class PearlParticlesModule extends ModuleBase {
-    private final Cls_208 id_1013 = new Cls_208(this, "Color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting color = new ColorSetting(this, "Color")
+        .defaultColor(
+            new ClientColor(
                 120.0F,
                 179.0F,
                 255.0F,
                 255.0F
             )
         )
-        .id_1014(false);
-    private final Cls_366 id_1015 = new Cls_366(this, "Spawn Rate")
-        .id_0154(1.0F)
-        .id_0155(10.0F)
-        .id_0156(1.0F)
-        .id_0157(10.0F);
-    private final Cls_366 id_1016 = new Cls_366(this, "Size")
-        .id_0154(0.05F)
-        .id_0155(0.5F)
-        .id_0156(0.01F)
-        .id_0157(0.3F);
-    public final Cls_366 id_1017 = new Cls_366(this, "Lifetime")
-        .id_0154(0.5F)
-        .id_0155(3.0F)
-        .id_0156(0.1F)
-        .id_0157(0.5F);
-    private final Cls_366 id_1018 = new Cls_366(this, "Spread")
-        .id_0154(0.01F)
-        .id_0155(0.2F)
-        .id_0156(0.01F)
-        .id_0157(0.2F);
-    private final Cls_366 id_1019 = new Cls_366(this, "Gravity")
-        .id_0154(0.0F)
-        .id_0155(0.03F)
-        .id_0156(0.001F)
-        .id_0157(0.008F);
-    private final Cls_366 id_1020 = new Cls_366(this, "Fade Speed")
-        .id_0154(0.3F)
-        .id_0155(2.0F)
-        .id_0156(0.1F)
-        .id_0157(2.0F);
-    private final Cls_214 id_1021 = new Cls_214(this, "Color Animation").id_0305(false);
-    private final Map<Object, Object> id_1022 = new HashMap<>();
-    private final List<Cls_233> id_1023 = new ArrayList<>();
-    private final Identifier id_1024 = Moondlc.id("images/particles/bloom.png");
-    private final Cls_255<Cls_024> id_1025 = this::id_1026;
-    private final Cls_255<Cls_657> id_1027 = this::id_1028;
+        .computeColorSetting(false);
+    private final SliderSetting spawnRate = new SliderSetting(this, "Spawn Rate")
+        .min(1.0F)
+        .max(10.0F)
+        .step(1.0F)
+        .defaultValue(10.0F);
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.05F)
+        .max(0.5F)
+        .step(0.01F)
+        .defaultValue(0.3F);
+    public final SliderSetting lifetime = new SliderSetting(this, "Lifetime")
+        .min(0.5F)
+        .max(3.0F)
+        .step(0.1F)
+        .defaultValue(0.5F);
+    private final SliderSetting spread = new SliderSetting(this, "Spread")
+        .min(0.01F)
+        .max(0.2F)
+        .step(0.01F)
+        .defaultValue(0.2F);
+    private final SliderSetting gravity = new SliderSetting(this, "Gravity")
+        .min(0.0F)
+        .max(0.03F)
+        .step(0.001F)
+        .defaultValue(0.008F);
+    private final SliderSetting fadeSpeed = new SliderSetting(this, "Fade Speed")
+        .min(0.3F)
+        .max(2.0F)
+        .step(0.1F)
+        .defaultValue(2.0F);
+    private final BooleanSetting colorAnimation = new BooleanSetting(this, "Color Animation").defaultValue(false);
+    private final Map<Object, Object> map = new HashMap<>();
+    private final List<PearlParticle> pearlParticles = new ArrayList<>();
+    private final Identifier bloomTexture = Moondlc.id("images/particles/bloom.png");
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_1029 = -1867075831;
     private static final int id_1030 = 1067595100;
 
     @Override
-    public void nt() {
-        this.id_1022.clear();
-        this.id_1023.clear();
+    public void onEnable() {
+        this.map.clear();
+        this.pearlParticles.clear();
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        this.id_1022.clear();
-        this.id_1023.clear();
+        this.map.clear();
+        this.pearlParticles.clear();
     }
 
-    private void id_1035(Vec3d var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void id_1035(Vec3d pos) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        ThreadLocalRandom var2 = ThreadLocalRandom.current();
-        int var3 = Math.round(this.id_1015.id_0175());
-        float var4 = this.id_1018.id_0175();
-        float var5 = this.id_1019.id_0175();
+        ThreadLocalRandom current = ThreadLocalRandom.current();
+        int spawnRate = Math.round(this.spawnRate.getValue());
+        float spread = this.spread.getValue();
+        float gravity = this.gravity.getValue();
 
-        for (int var6 = 0; var6 < var3; var6++) {
-            this.id_1023
+        for (int i = 0; i < spawnRate; i++) {
+            this.pearlParticles
                 .add(
-                    new Cls_233(
+                    new PearlParticle(
                         this,
-                        var1,
-                        var2.nextFloat(-var4, var4),
-                        var2.nextFloat(
-                            -var4 * 0.25F, var4 * 0.25F
+                        pos,
+                        current.nextFloat(-spread, spread),
+                        current.nextFloat(
+                            -spread * 0.25F, spread * 0.25F
                         ),
-                        var2.nextFloat(-var4, var4),
-                        var5,
-                        this.id_1023.size()
+                        current.nextFloat(-spread, spread),
+                        gravity,
+                        this.pearlParticles.size()
                     )
                 );
         }
     }
 
-    private void id_1026(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         this.id_1039();
     }
 
     private void id_1039() {
         if (mc.player != null && mc.world != null) {
-            this.id_1022.entrySet().removeIf(PearlParticlesModule::Cls_396);
+            this.map.entrySet().removeIf(PearlParticlesModule::Cls_396);
 
-            for (Entity var2 : mc.world.getEntities()) {
-                if (var2 instanceof EnderPearlEntity var3) {
-                    Vec3d var4 = var3.getPos();
-                    if (this.id_1022.containsKey(var3.getId())) {
-                        this.id_1035(var4);
+            for (Entity entity : mc.world.getEntities()) {
+                if (entity instanceof EnderPearlEntity enderPearlEntity) {
+                    Vec3d pos = enderPearlEntity.getPos();
+                    if (this.map.containsKey(enderPearlEntity.getId())) {
+                        this.id_1035(pos);
                     }
 
-                    this.id_1022.put(var3.getId(), var4);
+                    this.map.put(enderPearlEntity.getId(), pos);
                 }
             }
 
-            Iterator var5 = this.id_1023.iterator();
+            Iterator iterator = this.pearlParticles.iterator();
 
-            while (var5.hasNext()) {
-                if (((Cls_233)var5.next()).Cls_449()) {
-                    var5.remove();
+            while (iterator.hasNext()) {
+                if (((PearlParticle)iterator.next()).Cls_449()) {
+                    iterator.remove();
                 }
             }
         } else {
-            this.id_1022.clear();
-            this.id_1023.clear();
+            this.map.clear();
+            this.pearlParticles.clear();
         }
     }
 
-    private void id_1028(Cls_657 var1) {
-        this.id_1040(var1);
+    private void onRender3D(Render3DEvent event) {
+        this.drawPearlParticle(event);
     }
 
-    private void id_1040(Cls_657 var1) {
-        if (!this.id_1023.isEmpty()) {
-            Vec3d var2 = mc.gameRenderer.getCamera().getPos();
-            float var3 = var1.id_0333();
+    private void drawPearlParticle(Render3DEvent event) {
+        if (!this.pearlParticles.isEmpty()) {
+            Vec3d pos = mc.gameRenderer.getCamera().getPos();
+            float tickDelta = event.getTickDelta();
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
             RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-            RenderSystem.setShaderTexture(0, this.id_1024);
+            RenderSystem.setShaderTexture(0, this.bloomTexture);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
             try {
-                for (Cls_233 var5 : this.id_1023) {
-                    this.id_1041(var1.id_0335(), var5, var2, var3);
+                for (PearlParticle pearlParticle : this.pearlParticles) {
+                    this.drawPearlParticle(event.getMatrices(), pearlParticle, pos, tickDelta);
                 }
             } finally {
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -187,59 +187,59 @@ public class PearlParticlesModule extends ModuleBase {
         }
     }
 
-    private double id_1042(double var1, double var3, float var5) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private double id_1042(double x, double x2, float tickDelta) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return var1 + (var3 - var1) * var5;
+            return x + (x2 - x) * tickDelta;
         }
     }
 
-    private void id_1041(MatrixStack var1, Cls_233 var2, Vec3d var3, float var4) {
-        double var5 = this.id_1042(var2.id_1043, var2.id_1044, var4) - var3.x;
-        double var7 = this.id_1042(var2.id_1045, var2.id_1046, var4) - var3.y;
-        double var9 = this.id_1042(var2.id_1047, var2.id_1048, var4) - var3.z;
-        float var11 = var2.id_1049();
-        float var12 = (float)Math.pow(Math.max(0.0, 1.0 - var11), this.id_1020.id_0175());
+    private void drawPearlParticle(MatrixStack matrices, PearlParticle pearlParticle, Vec3d pos, float tickDelta) {
+        double x = this.id_1042(pearlParticle.x, pearlParticle.x2, tickDelta) - pos.x;
+        double y = this.id_1042(pearlParticle.y, pearlParticle.y2, tickDelta) - pos.y;
+        double z = this.id_1042(pearlParticle.z, pearlParticle.z2, tickDelta) - pos.z;
+        float var11 = pearlParticle.id_1049();
+        float var12 = (float)Math.pow(Math.max(0.0, 1.0 - var11), this.fadeSpeed.getValue());
         if (!(var12 <= 0.001F)) {
-            Color var13 = this.id_1050(var2.id_1051, var12);
-            float var14 = this.id_1016.id_0175();
-            float var15 = var14 / 2.0F;
-            var1.push();
-            var1.translate(var5, var7, var9);
-            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
-            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
-            Matrix4f var16 = var1.peek().getPositionMatrix();
-            BufferBuilder var17 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-            var17.vertex(var16, -var15, var15, 0.0F)
+            Color color = this.computeColor(pearlParticle.pearlParticleCount, var12);
+            float size = this.size.getValue();
+            float y2 = size / 2.0F;
+            matrices.push();
+            matrices.translate(x, y, z);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+            Matrix4f matrix = matrices.peek().getPositionMatrix();
+            BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            buffer.vertex(matrix, -y2, y2, 0.0F)
                 .texture(0.0F, 1.0F)
-                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            var17.vertex(var16, var15, var15, 0.0F)
+                .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
+            buffer.vertex(matrix, y2, y2, 0.0F)
                 .texture(1.0F, 1.0F)
-                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            var17.vertex(var16, var15, -var15, 0.0F)
+                .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
+            buffer.vertex(matrix, y2, -y2, 0.0F)
                 .texture(1.0F, 0.0F)
-                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            var17.vertex(var16, -var15, -var15, 0.0F)
+                .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
+            buffer.vertex(matrix, -y2, -y2, 0.0F)
                 .texture(0.0F, 0.0F)
-                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            BufferRenderer.drawWithGlobalProgram(var17.end());
-            var1.pop();
+                .color(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
+            BufferRenderer.drawWithGlobalProgram(buffer.end());
+            matrices.pop();
         }
     }
 
-    private Color id_1050(int var1, float var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private Color computeColor(int pearlParticleCount, float var2) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        Color var3;
-        if (this.id_1021.id_0179()) {
-            var3 = Color.getHSBColor(
+        Color hsbColor;
+        if (this.colorAnimation.isEnabled()) {
+            hsbColor = Color.getHSBColor(
                 (float)(
-                        (System.currentTimeMillis() / 12L + var1 * 16L)
+                        (System.currentTimeMillis() / 12L + pearlParticleCount * 16L)
                             % 360L
                     )
                     / 360.0F,
@@ -247,14 +247,14 @@ public class PearlParticlesModule extends ModuleBase {
                 1.0F
             );
         } else {
-            Cls_349 var4 = this.id_1013.id_0337();
-            var3 = new Color(Math.round(var4.id_0349()), Math.round(var4.id_0325()), Math.round(var4.id_0352()), Math.round(var4.id_0326()));
+            ClientColor color = this.color.getColor();
+            hsbColor = new Color(Math.round(color.getRed()), Math.round(color.getGreen()), Math.round(color.getBlue()), Math.round(color.getAlpha()));
         }
 
-        return new Color(var3.getRed(), var3.getGreen(), var3.getBlue(), Math.max(0, Math.min(255, Math.round(var3.getAlpha() * var2))));
+        return new Color(hsbColor.getRed(), hsbColor.getGreen(), hsbColor.getBlue(), Math.max(0, Math.min(255, Math.round(hsbColor.getAlpha() * var2))));
     }
 
-    private static boolean Cls_396(Entry var0) {
-        return !(mc.world.getEntityById((Integer)var0.getKey()) instanceof EnderPearlEntity);
+    private static boolean Cls_396(Entry entry) {
+        return !(mc.world.getEntityById((Integer)entry.getKey()) instanceof EnderPearlEntity);
     }
 }

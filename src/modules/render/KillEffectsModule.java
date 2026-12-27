@@ -22,207 +22,207 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-@ModuleInfo(name = "Kill Effects", category = ModuleCategory.Cls_213, desc = "Displays lightning, particle bursts, or a 3D voxel Soul assembling from particles when targets die")
+@ModuleInfo(name = "Kill Effects", category = ModuleCategory.RENDER, desc = "Displays lightning, particle bursts, or a 3D voxel Soul assembling from particles when targets die")
 public class KillEffectsModule extends ModuleBase {
-    private static Random id_7073 = new Random();
-    private static Identifier id_7074 = us.movy.moondlc.Moondlc.id("images/bloom.png");
-    private static Identifier id_7075 = us.movy.moondlc.Moondlc.id("images/star.png");
-    private static Identifier id_3281 = us.movy.moondlc.Moondlc.id("textures/images/particles/lightning.png");
-    public final Cls_575 id_7076 = new Cls_575(this, "Mode");
-    public final Cls_743 id_7077 = new Cls_743(this.id_7076, "Particles");
-    public final Cls_743 id_7078 = new Cls_743(this.id_7076, "Lightning");
-    public final Cls_743 id_7079 = new Cls_743(this.id_7076, "Soul").id_1416();
-    public final Cls_214 id_7080 = new Cls_214(this, "Trigger on Hit").id_0305(false);
-    public final Cls_208 id_3191 = new Cls_208(this, "Color 1")
-        .id_0303(
-            new Cls_349(
+    private static Random random = new Random();
+    private static Identifier bloomTexture = us.movy.moondlc.Moondlc.id("images/bloom.png");
+    private static Identifier starTexture = us.movy.moondlc.Moondlc.id("images/star.png");
+    private static Identifier lightningTexture = us.movy.moondlc.Moondlc.id("textures/images/particles/lightning.png");
+    public final ModeSetting mode = new ModeSetting(this, "Mode");
+    public final ModeOption particles = new ModeOption(this.mode, "Particles");
+    public final ModeOption lightning = new ModeOption(this.mode, "Lightning");
+    public final ModeOption soul = new ModeOption(this.mode, "Soul").select();
+    public final BooleanSetting triggerOnHit = new BooleanSetting(this, "Trigger on Hit").defaultValue(false);
+    public final ColorSetting color1 = new ColorSetting(this, "Color 1")
+        .defaultColor(
+            new ClientColor(
                 120.0F,
                 180.0F,
                 255.0F,
                 255.0F
             )
         );
-    public final Cls_208 id_7081 = new Cls_208(this, "Color 2", this::id_7082)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting color2 = new ColorSetting(this, "Color 2", this::id_7082)
+        .defaultColor(
+            new ClientColor(
                 220.0F,
                 130.0F,
                 255.0F,
                 255.0F
             )
         );
-    public final Cls_366 id_7083 = new Cls_366(this, "Particle Size", this::id_7084)
-        .id_0154(0.01F)
-        .id_0155(0.25F)
-        .id_0156(0.005F)
-        .id_0157(0.06F);
-    public final Cls_366 Cls_717 = new Cls_366(this, "Count", this::id_6014)
-        .id_0154(40.0F)
-        .id_0155(800.0F)
-        .id_0156(20.0F)
-        .id_0157(280.0F);
-    public final Cls_366 Cls_610 = new Cls_366(this, "Lifetime", this::id_7085)
-        .id_0154(800.0F)
-        .id_0155(6000.0F)
-        .id_0156(100.0F)
-        .id_0157(2600.0F);
-    public final Cls_366 id_7086 = new Cls_366(this, "Flight Duration", this::id_7087)
-        .id_0154(0.15F)
-        .id_0155(0.65F)
-        .id_0156(0.05F)
-        .id_0157(0.3F);
-    public final Cls_366 id_7088 = new Cls_366(this, "Spread / Burst", this::id_7089)
-        .id_0154(0.02F)
-        .id_0155(0.25F)
-        .id_0156(0.01F)
-        .id_0157(0.08F);
-    public final Cls_366 id_7090 = new Cls_366(this, "Soul Float Speed", this::id_2058)
-        .id_0154(0.0F)
-        .id_0155(2.5F)
-        .id_0156(0.05F)
-        .id_0157(0.45F);
-    public final Cls_366 id_4931 = new Cls_366(this, "Glow Intensity", this::id_6999)
-        .id_0154(0.1F)
-        .id_0155(2.0F)
-        .id_0156(0.1F)
-        .id_0157(0.6F);
-    public final Cls_214 id_2395 = new Cls_214(this, "Gravity", this::id_7091).id_0305(true);
-    private final List<id_6582> id_6207 = new CopyOnWriteArrayList<>();
-    private final List<id_3908> id_7092 = new CopyOnWriteArrayList<>();
-    private final List<id_7114> id_0253 = new CopyOnWriteArrayList<>();
-    private final Cls_813 Cls_481;
-    private final Cls_813 id_7093;
-    private final Cls_813 id_7094;
-    private final Int2LongOpenHashMap id_7095;
-    private final Cls_255<Cls_048> id_6268;
-    private final Cls_255<Cls_235> id_6354;
-    private final Cls_255<Cls_261> id_7096;
-    private final Cls_255<Cls_024> id_7097;
-    private final Cls_255<Cls_657> Cls_253;
+    public final SliderSetting particleSize = new SliderSetting(this, "Particle Size", this::isMode)
+        .min(0.01F)
+        .max(0.25F)
+        .step(0.005F)
+        .defaultValue(0.06F);
+    public final SliderSetting count = new SliderSetting(this, "Count", this::id_6014)
+        .min(40.0F)
+        .max(800.0F)
+        .step(20.0F)
+        .defaultValue(280.0F);
+    public final SliderSetting lifetime = new SliderSetting(this, "Lifetime", this::id_7085)
+        .min(800.0F)
+        .max(6000.0F)
+        .step(100.0F)
+        .defaultValue(2600.0F);
+    public final SliderSetting flightDuration = new SliderSetting(this, "Flight Duration", this::id_7087)
+        .min(0.15F)
+        .max(0.65F)
+        .step(0.05F)
+        .defaultValue(0.3F);
+    public final SliderSetting spreadBurst = new SliderSetting(this, "Spread / Burst", this::id_7089)
+        .min(0.02F)
+        .max(0.25F)
+        .step(0.01F)
+        .defaultValue(0.08F);
+    public final SliderSetting soulFloatSpeed = new SliderSetting(this, "Soul Float Speed", this::id_2058)
+        .min(0.0F)
+        .max(2.5F)
+        .step(0.05F)
+        .defaultValue(0.45F);
+    public final SliderSetting glowIntensity = new SliderSetting(this, "Glow Intensity", this::id_6999)
+        .min(0.1F)
+        .max(2.0F)
+        .step(0.1F)
+        .defaultValue(0.6F);
+    public final BooleanSetting gravity = new BooleanSetting(this, "Gravity", this::id_7091).defaultValue(true);
+    private final List<KillParticle> killParticles = new CopyOnWriteArrayList<>();
+    private final List<KillShockwave> killShockwaves = new CopyOnWriteArrayList<>();
+    private final List<KillShard> killShards = new CopyOnWriteArrayList<>();
+    private final BillboardBatch r;
+    private final BillboardBatch r2;
+    private final BillboardBatch billboardBatch;
+    private final Int2LongOpenHashMap map;
+    private final EventListener<AttackEntityEvent> attackEntityListener;
+    private final EventListener<EntityDeathEvent> entityDeathListener;
+    private final EventListener<PacketReceiveEvent> packetReceiveListener;
+    private final EventListener<TickEvent> tickListener;
+    private final EventListener<Render3DEvent> render3DListener;
     private static final int Cls_190 = 345006385;
     private static final int id_7098 = 1378776290;
 
     public KillEffectsModule() {
-        this.Cls_481 = new Cls_813(id_7074);
-        this.id_7093 = new Cls_813(id_7075);
-        this.id_7094 = new Cls_813(id_3281);
-        this.id_7095 = new Int2LongOpenHashMap();
-        this.id_6268 = this::id_7100;
-        this.id_6354 = this::id_7101;
-        this.id_7096 = this::Cls_780;
-        this.id_7097 = this::id_2720;
-        this.Cls_253 = this::id_7102;
+        this.r = new BillboardBatch(bloomTexture);
+        this.r2 = new BillboardBatch(starTexture);
+        this.billboardBatch = new BillboardBatch(lightningTexture);
+        this.map = new Int2LongOpenHashMap();
+        this.attackEntityListener = this::onAttackEntity;
+        this.entityDeathListener = this::onEntityDeath;
+        this.packetReceiveListener = this::onPacketReceive;
+        this.tickListener = this::onTick;
+        this.render3DListener = this::onRender3D;
     }
 
     @Override
-    public void nc() {
-        this.id_6207.clear();
-        this.id_7092.clear();
-        this.id_0253.clear();
-        this.id_7095.clear();
+    public void onDisable() {
+        this.killParticles.clear();
+        this.killShockwaves.clear();
+        this.killShards.clear();
+        this.map.clear();
     }
 
-    private void id_7107(Vec3d var1, float var2, int var3, Cls_349 var4, long var5, boolean var7, boolean var8) {
-        for (int var9 = 0; var9 < var3; var9++) {
-            double var10 = id_7073.nextDouble()
+    private void spawnRing(Vec3d pos, float var2, int var3, ClientColor color, long lifetime, boolean b, boolean var8) {
+        for (int i = 0; i < var3; i++) {
+            double var10 = random.nextDouble()
                 * 3.141592653589793
                 * 2.0;
-            double var12 = Math.acos(2.0 * id_7073.nextDouble() - 1.0);
-            double var14 = var2 * Math.cbrt(id_7073.nextDouble());
-            double var16 = var14 * Math.sin(var12) * Math.cos(var10);
-            double var18 = var14 * Math.cos(var12);
-            double var20 = var14 * Math.sin(var12) * Math.sin(var10);
+            double var12 = Math.acos(2.0 * random.nextDouble() - 1.0);
+            double var14 = var2 * Math.cbrt(random.nextDouble());
+            double x = var14 * Math.sin(var12) * Math.cos(var10);
+            double y = var14 * Math.cos(var12);
+            double z = var14 * Math.sin(var12) * Math.sin(var10);
             double var22 = var8
                 ? 0.032
                 : (
-                    var7
+                    b
                         ? 0.046
                         : 0.024
                 );
-            double var24 = (id_7073.nextDouble() - 0.5) * var22;
-            double var26 = var8
+            double vx = (random.nextDouble() - 0.5) * var22;
+            double vy = var8
                 ? 0.012
-                    + id_7073.nextDouble() * 0.018
+                    + random.nextDouble() * 0.018
                 : (
-                    var7
+                    b
                         ? 0.026
-                            + id_7073.nextDouble() * 0.04
-                        : (id_7073.nextDouble() - 0.5)
+                            + random.nextDouble() * 0.04
+                        : (random.nextDouble() - 0.5)
                             * 0.02
                 );
-            double var28 = (id_7073.nextDouble() - 0.5) * var22;
-            this.id_7108(var1, var16, var18, var20, var24, var26, var28, var4, var5, var7, var8);
+            double vz = (random.nextDouble() - 0.5) * var22;
+            this.spawnParticle(pos, x, y, z, vx, vy, vz, color, lifetime, b, var8);
         }
     }
 
-    private void Cls_780(Cls_261 var1) {
-        if (Cls_834.id_0025()) {
+    private void onPacketReceive(PacketReceiveEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null && mc.world != null) {
-            if (var1.id_1704() instanceof EntityStatusS2CPacket var2
-                && var2.getStatus() == 3
-                && var2.getEntity(mc.world) instanceof LivingEntity var4
-                && var4 != mc.player) {
-                this.id_6619(var4);
+            if (event.getPacket() instanceof EntityStatusS2CPacket packet
+                && packet.getStatus() == 3
+                && packet.getEntity(mc.world) instanceof LivingEntity entity
+                && entity != mc.player) {
+                this.onEntityDeath(entity);
             }
         }
     }
 
-    private boolean id_7084() {
-        return this.id_7076.id_0172(this.id_7078);
+    private boolean isMode() {
+        return this.mode.isSelected(this.lightning);
     }
 
-    private void id_7100(Cls_048 var1) {
-        if (Cls_834.id_0025()) {
+    private void onAttackEntity(AttackEntityEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (this.id_7080.id_0179()) {
-            if (var1.id_0453() instanceof LivingEntity var2 && var2 != mc.player) {
-                this.id_6619(var2);
+        if (this.triggerOnHit.isEnabled()) {
+            if (event.getTarget() instanceof LivingEntity entity && entity != mc.player) {
+                this.onEntityDeath(entity);
             }
         }
     }
 
-    private void id_1728(LivingEntity var1, Cls_349 var2) {
-        Vec3d var3 = var1.getPos();
-        float var4 = var1 instanceof PlayerEntity ? 0.6F : var1.getWidth();
-        float var5 = var1 instanceof PlayerEntity ? 1.8F : var1.getHeight();
-        int var6 = Math.max(12, Math.round(this.Cls_717.id_0175()));
-        long var7 = Math.max(200L, Math.round(this.Cls_610.id_0175()));
-        boolean var9 = this.id_2395.id_0179();
-        this.id_7107(
-            var3.add(0.0, var5 - 0.18F, 0.0),
+    private void id_1728(LivingEntity entity, ClientColor color) {
+        Vec3d pos = entity.getPos();
+        float var4 = entity instanceof PlayerEntity ? 0.6F : entity.getWidth();
+        float var5 = entity instanceof PlayerEntity ? 1.8F : entity.getHeight();
+        int count = Math.max(12, Math.round(this.count.getValue()));
+        long lifetime = Math.max(200L, Math.round(this.lifetime.getValue()));
+        boolean gravity = this.gravity.isEnabled();
+        this.spawnRing(
+            pos.add(0.0, var5 - 0.18F, 0.0),
             var4 * 0.36F,
-            var6 / 7,
-            var2,
-            var7,
-            var9,
+            count / 7,
+            color,
+            lifetime,
+            gravity,
             false
         );
         this.id_7109(
-            var3,
+            pos,
             var4 * 0.48F,
             var5 * 0.9F,
-            var6 / 2,
-            var2,
-            var7,
-            var9
+            count / 2,
+            color,
+            lifetime,
+            gravity
         );
-        this.id_7110(
-            var3,
+        this.spawnBeam(
+            pos,
             new Vec3d(var4 * 0.44F, var5 * 0.75F, 0.0),
             var4 * 0.18F,
             var5 * 0.32F,
-            var6 / 8,
-            var2,
-            var7,
-            var9
+            count / 8,
+            color,
+            lifetime,
+            gravity
         );
-        this.id_7110(
-            var3,
+        this.spawnBeam(
+            pos,
             new Vec3d(
                 -var4 * 0.44F,
                 var5 * 0.75F,
@@ -230,13 +230,13 @@ public class KillEffectsModule extends ModuleBase {
             ),
             var4 * 0.18F,
             var5 * 0.32F,
-            var6 / 8,
-            var2,
-            var7,
-            var9
+            count / 8,
+            color,
+            lifetime,
+            gravity
         );
-        this.id_7110(
-            var3,
+        this.spawnBeam(
+            pos,
             new Vec3d(
                 var4 * 0.16F,
                 var5 * 0.42F,
@@ -244,296 +244,296 @@ public class KillEffectsModule extends ModuleBase {
             ),
             var4 * 0.16F,
             var5 * 0.42F,
-            var6 / 7,
-            var2,
-            var7,
-            var9
+            count / 7,
+            color,
+            lifetime,
+            gravity
         );
-        this.id_7110(
-            var3,
+        this.spawnBeam(
+            pos,
             new Vec3d(-var4 * 0.16F, var5 * 0.42F, 0.0),
             var4 * 0.16F,
             var5 * 0.42F,
-            var6 / 7,
-            var2,
-            var7,
-            var9
+            count / 7,
+            color,
+            lifetime,
+            gravity
         );
-        this.id_7107(
-            var3.add(0.0, var5 * 0.58F, 0.0),
+        this.spawnRing(
+            pos.add(0.0, var5 * 0.58F, 0.0),
             var4 * 0.42F,
-            var6 / 6,
-            var2,
-            Math.round((float)var7 * 0.8F),
+            count / 6,
+            color,
+            Math.round((float)lifetime * 0.8F),
             false,
             true
         );
     }
 
-    private void id_6996(LivingEntity var1, Cls_349 var2, Cls_349 var3) {
-        Vec3d var4 = var1.getPos();
-        float var5 = var1 instanceof PlayerEntity ? 0.6F : var1.getWidth();
-        float var6 = var1 instanceof PlayerEntity ? 1.8F : var1.getHeight();
-        float var7 = var1.bodyYaw != 0.0F ? var1.bodyYaw : var1.getYaw();
-        int var8 = Math.max(30, Math.round(this.Cls_717.id_0175()));
-        long var9 = Math.max(800L, Math.round(this.Cls_610.id_0175()));
-        float var11 = this.id_7083.id_0175();
-        float var12 = this.id_7088.id_0175();
-        boolean var13 = this.id_2395.id_0179();
-        List<id_1523> var14 = id_7111(var1);
+    private void id_6996(LivingEntity entity, ClientColor c, ClientColor c2) {
+        Vec3d center = entity.getPos();
+        float var5 = entity instanceof PlayerEntity ? 0.6F : entity.getWidth();
+        float var6 = entity instanceof PlayerEntity ? 1.8F : entity.getHeight();
+        float var7 = entity.bodyYaw != 0.0F ? entity.bodyYaw : entity.getYaw();
+        int count = Math.max(30, Math.round(this.count.getValue()));
+        long lifetime = Math.max(800L, Math.round(this.lifetime.getValue()));
+        float size = this.particleSize.getValue();
+        float spreadBurst = this.spreadBurst.getValue();
+        boolean b = this.gravity.isEnabled();
+        List<WeightedModelBox> weightedModelBoxes = computeWeightedModelBoxes(entity);
         float var15 = 0.0F;
 
-        for (id_1523 var17 : var14) {
-            var15 += var17.id_7112;
+        for (WeightedModelBox weightedModelBox : weightedModelBoxes) {
+            var15 += weightedModelBox.weight;
         }
 
-        float var47 = (float)Math.toRadians(var7);
-        float var48 = MathHelper.sin(var47);
-        float var18 = MathHelper.cos(var47);
+        float value = (float)Math.toRadians(var7);
+        float var48 = MathHelper.sin(value);
+        float var18 = MathHelper.cos(value);
 
-        for (int var19 = 0; var19 < var8; var19++) {
-            float var20 = (float)var19 / var8;
-            float var21 = id_7073.nextFloat() * var15;
-            id_1523 var22 = (id_1523)var14.get(0);
+        for (int i = 0; i < count; i++) {
+            float t = (float)i / count;
+            float var21 = random.nextFloat() * var15;
+            WeightedModelBox weightedModelBox = (WeightedModelBox)weightedModelBoxes.get(0);
             float var23 = 0.0F;
 
-            for (id_1523 var25 : var14) {
-                var23 += var25.id_7112;
+            for (WeightedModelBox weightedModelBox2 : weightedModelBoxes) {
+                var23 += weightedModelBox2.weight;
                 if (var21 <= var23) {
-                    var22 = var25;
+                    weightedModelBox = weightedModelBox2;
                     break;
                 }
             }
 
-            Vec3d var49 = var22.id_7113();
-            float var50 = (float)(var49.x * var18 - var49.z * var48);
-            float var26 = (float)var49.y;
-            float var27 = (float)(var49.x * var48 + var49.z * var18);
-            double var28 = var12
+            Vec3d position = weightedModelBox.createPosition();
+            float dx = (float)(position.x * var18 - position.z * var48);
+            float dy = (float)position.y;
+            float dz = (float)(position.x * var48 + position.z * var18);
+            double var28 = spreadBurst
                 * (
                     0.6000000238418579
-                        + id_7073.nextDouble() * 0.800000011920929
+                        + random.nextDouble() * 0.800000011920929
                 );
-            double var30 = (id_7073.nextDouble() - 0.5)
+            double vx = (random.nextDouble() - 0.5)
                 * var28
                 * 2.0;
-            double var32 = var13
+            double vy = b
                 ? 0.035
-                    + id_7073.nextDouble() * 0.055
-                : (id_7073.nextDouble() - 0.5)
+                    + random.nextDouble() * 0.055
+                : (random.nextDouble() - 0.5)
                     * var28
                     * 1.5;
-            double var34 = (id_7073.nextDouble() - 0.5)
+            double vz = (random.nextDouble() - 0.5)
                 * var28
                 * 2.0;
-            double var36 = var4.x
-                + (id_7073.nextDouble() - 0.5)
+            double x = center.x
+                + (random.nextDouble() - 0.5)
                     * var5
                     * 0.7;
-            double var38 = var4.y + id_7073.nextDouble() * var6;
-            double var40 = var4.z
-                + (id_7073.nextDouble() - 0.5)
+            double y = center.y + random.nextDouble() * var6;
+            double z = center.z
+                + (random.nextDouble() - 0.5)
                     * var5
                     * 0.7;
-            Identifier var42 = var19 % 3 == 0 ? id_7074 : id_7075;
-            long var43 = var9 + id_7073.nextInt(300);
-            this.id_0253.add(new id_7114(this, var4, var36, var38, var40, var50, var26, var27, var30, var32, var34, var2, var3, var20, var13, var43, var11, var42));
+            Identifier tex = i % 3 == 0 ? bloomTexture : starTexture;
+            long life = lifetime + random.nextInt(300);
+            this.killShards.add(new KillShard(this, center, x, y, z, dx, dy, dz, vx, vy, vz, c, c2, t, b, life, size, tex));
         }
     }
 
-    private void id_7109(Vec3d var1, float var2, float var3, int var4, Cls_349 var5, long var6, boolean var8) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void id_7109(Vec3d pos, float var2, float var3, int var4, ClientColor color, long lifetime, boolean b) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        for (int var9 = 0; var9 < var4; var9++) {
-            double var10 = (id_7073.nextDouble() - 0.5)
+        for (int i = 0; i < var4; i++) {
+            double x = (random.nextDouble() - 0.5)
                 * var2
                 * 2.0;
-            double var12 = id_7073.nextDouble() * var3;
-            double var14 = (id_7073.nextDouble() - 0.5)
+            double y = random.nextDouble() * var3;
+            double z = (random.nextDouble() - 0.5)
                 * var2
                 * 1.4;
-            double var16 = (id_7073.nextDouble() - 0.5)
+            double vx = (random.nextDouble() - 0.5)
                 * (
-                    var8
+                    b
                         ? 0.04
                         : 0.022
                 );
-            double var18 = var8
+            double vy = b
                 ? 0.024
-                    + id_7073.nextDouble() * 0.036
-                : (id_7073.nextDouble() - 0.5)
+                    + random.nextDouble() * 0.036
+                : (random.nextDouble() - 0.5)
                     * 0.02;
-            double var20 = (id_7073.nextDouble() - 0.5)
+            double vz = (random.nextDouble() - 0.5)
                 * (
-                    var8
+                    b
                         ? 0.04
                         : 0.022
                 );
-            this.id_7108(var1, var10, var12, var14, var16, var18, var20, var5, var6, var8, false);
+            this.spawnParticle(pos, x, y, z, vx, vy, vz, color, lifetime, b, false);
         }
     }
 
-    private void id_7110(Vec3d var1, Vec3d var2, float var3, float var4, int var5, Cls_349 var6, long var7, boolean var9) {
-        if (Cls_834.id_0025()) {
+    private void spawnBeam(Vec3d pos, Vec3d vec, float var3, float var4, int var5, ClientColor color, long lifetime, boolean b) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        Vec3d var10 = var1.add(var2);
+        Vec3d pos2 = pos.add(vec);
 
-        for (int var11 = 0; var11 < var5; var11++) {
-            double var12 = (id_7073.nextDouble() - 0.5)
+        for (int i = 0; i < var5; i++) {
+            double x = (random.nextDouble() - 0.5)
                 * var3
                 * 2.0;
-            double var14 = -id_7073.nextDouble() * var4;
-            double var16 = (id_7073.nextDouble() - 0.5)
+            double y = -random.nextDouble() * var4;
+            double z = (random.nextDouble() - 0.5)
                 * var3
                 * 2.0;
-            double var18 = (id_7073.nextDouble() - 0.5)
+            double vx = (random.nextDouble() - 0.5)
                 * (
-                    var9
+                    b
                         ? 0.032
                         : 0.018
                 );
-            double var20 = var9
+            double vy = b
                 ? 0.018
-                    + id_7073.nextDouble() * 0.028
-                : (id_7073.nextDouble() - 0.5)
+                    + random.nextDouble() * 0.028
+                : (random.nextDouble() - 0.5)
                     * 0.016;
-            double var22 = (id_7073.nextDouble() - 0.5)
+            double vz = (random.nextDouble() - 0.5)
                 * (
-                    var9
+                    b
                         ? 0.032
                         : 0.018
                 );
-            this.id_7108(var10, var12, var14, var16, var18, var20, var22, var6, var7, var9, false);
+            this.spawnParticle(pos2, x, y, z, vx, vy, vz, color, lifetime, b, false);
         }
     }
 
-    private void id_7108(
-        Vec3d var1, double var2, double var4, double var6, double var8, double var10, double var12, Cls_349 var14, long var15, boolean var17, boolean var18
+    private void spawnParticle(
+        Vec3d pos, double x, double y, double z, double vx, double vy, double vz, ClientColor color, long lifetime, boolean b, boolean var18
     ) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        Identifier var19 = !var18 && !id_7073.nextBoolean() ? id_7075 : id_7074;
-        float var20 = this.id_7083.id_0175();
-        float var21 = (var18 ? 1.15F : 0.95F)
-            * var20
-            * (0.85F + id_7073.nextFloat() * 0.3F);
-        this.id_6207
+        Identifier tex = !var18 && !random.nextBoolean() ? starTexture : bloomTexture;
+        float particleSize = this.particleSize.getValue();
+        float size = (var18 ? 1.15F : 0.95F)
+            * particleSize
+            * (0.85F + random.nextFloat() * 0.3F);
+        this.killParticles
             .add(
-                new id_6582(
+                new KillParticle(
                     this,
-                    var1.add(var2, var4, var6),
-                    var8,
-                    var10,
-                    var12,
-                    var14.id_0249(var18 ? 180.0F : 255.0F),
-                    var17,
-                    var15 + id_7073.nextInt(350),
-                    var21,
-                    var19
+                    pos.add(x, y, z),
+                    vx,
+                    vy,
+                    vz,
+                    color.withAlpha(var18 ? 180.0F : 255.0F),
+                    b,
+                    lifetime + random.nextInt(350),
+                    size,
+                    tex
                 )
             );
     }
 
     private boolean id_7082() {
-        return this.id_7076.id_0172(this.id_7078);
+        return this.mode.isSelected(this.lightning);
     }
 
-    private void Cls_253(LivingEntity var1, Cls_349 var2) {
-        Vec3d var3 = var1.getPos().add(0.0, 0.1, 0.0);
-        float var4 = var1 instanceof PlayerEntity ? 1.8F : var1.getHeight();
-        float var5 = var1 instanceof PlayerEntity ? 0.6F : var1.getWidth();
-        this.id_7092.add(new id_3908(this, var3, var4, var2));
-        int var6 = Math.max(18, Math.round(this.Cls_717.id_0175() * 0.3F));
-        this.id_7107(
-            var3.add(0.0, var4 * 0.7F, 0.0),
+    private void Cls_253(LivingEntity entity, ClientColor color) {
+        Vec3d pos = entity.getPos().add(0.0, 0.1, 0.0);
+        float height = entity instanceof PlayerEntity ? 1.8F : entity.getHeight();
+        float var5 = entity instanceof PlayerEntity ? 0.6F : entity.getWidth();
+        this.killShockwaves.add(new KillShockwave(this, pos, height, color));
+        int var6 = Math.max(18, Math.round(this.count.getValue() * 0.3F));
+        this.spawnRing(
+            pos.add(0.0, height * 0.7F, 0.0),
             var5 * 0.5F,
             var6,
-            var2,
-            Math.round(this.Cls_610.id_0175() * 0.55F),
+            color,
+            Math.round(this.lifetime.getValue() * 0.55F),
             false,
             true
         );
     }
 
     private boolean id_6014() {
-        return this.id_7076.id_0172(this.id_7078);
+        return this.mode.isSelected(this.lightning);
     }
 
     private boolean id_7085() {
-        return this.id_7076.id_0172(this.id_7078);
+        return this.mode.isSelected(this.lightning);
     }
 
     private boolean id_7087() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_7076.id_0172(this.id_7079);
+            return !this.mode.isSelected(this.soul);
         }
     }
 
     private boolean id_7089() {
-        return !this.id_7076.id_0172(this.id_7079);
+        return !this.mode.isSelected(this.soul);
     }
 
     private boolean id_2058() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_7076.id_0172(this.id_7079);
+            return !this.mode.isSelected(this.soul);
         }
     }
 
-    private void id_7102(Cls_657 var1) {
-        if (!this.id_6207.isEmpty() || !this.id_7092.isEmpty() || !this.id_0253.isEmpty()) {
-            MatrixStack var2 = var1.id_0335();
-            Camera var3 = mc.gameRenderer.getCamera();
-            float var4 = var1.id_0333();
-            float var5 = this.id_7090.id_0175();
-            float var6 = this.id_7086.id_0175();
-            float var7 = this.id_4931.id_0175();
-            this.Cls_481.Cls_834();
-            this.id_7093.Cls_834();
-            this.id_7094.Cls_834();
+    private void onRender3D(Render3DEvent event) {
+        if (!this.killParticles.isEmpty() || !this.killShockwaves.isEmpty() || !this.killShards.isEmpty()) {
+            MatrixStack matrices = event.getMatrices();
+            Camera cam = mc.gameRenderer.getCamera();
+            float tickDelta = event.getTickDelta();
+            float a = this.soulFloatSpeed.getValue();
+            float b = this.flightDuration.getValue();
+            float c = this.glowIntensity.getValue();
+            this.r.reset();
+            this.r2.reset();
+            this.billboardBatch.reset();
 
-            for (id_3908 var9 : this.id_7092) {
-                var9.id_2801(var3, var4, this.Cls_481, this.id_7093, this.id_7094);
+            for (KillShockwave killShockwave : this.killShockwaves) {
+                killShockwave.id_2801(cam, tickDelta, this.r, this.r2, this.billboardBatch);
             }
 
-            this.id_7092.removeIf(id_3908::id_7143);
+            this.killShockwaves.removeIf(KillShockwave::id_7143);
 
-            for (id_6582 var17 : this.id_6207) {
-                var17.id_7144();
-                var17.id_7145(var3, var4, this.Cls_481, this.id_7093);
+            for (KillParticle killParticle : this.killParticles) {
+                killParticle.id_7144();
+                killParticle.id_7145(cam, tickDelta, this.r, this.r2);
             }
 
-            this.id_6207.removeIf(id_6582::id_7146);
+            this.killParticles.removeIf(KillParticle::id_7146);
 
-            for (id_7114 var18 : this.id_0253) {
-                var18.id_7147(var5, var6);
-                var18.id_5712(var3, var4, var5, var6, var7, this.Cls_481, this.id_7093);
+            for (KillShard killShard : this.killShards) {
+                killShard.id_7147(a, b);
+                killShard.id_5712(cam, tickDelta, a, b, c, this.r, this.r2);
             }
 
-            this.id_0253.removeIf(id_7114::id_7148);
+            this.killShards.removeIf(KillShard::id_7148);
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA);
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
-            Quaternionf var16 = var3.getRotation();
-            Vector3f var19 = new Vector3f(1.0F, 0.0F, 0.0F).rotate(var16);
-            Vector3f var10 = new Vector3f(0.0F, 1.0F, 0.0F).rotate(var16);
-            Matrix4f var11 = var2.peek().getPositionMatrix();
-            this.Cls_481.id_7149(var11, var19, var10);
-            this.id_7093.id_7149(var11, var19, var10);
-            this.id_7094.id_7149(var11, var19, var10);
+            Quaternionf rotation = cam.getRotation();
+            Vector3f vector3f = new Vector3f(1.0F, 0.0F, 0.0F).rotate(rotation);
+            Vector3f vector3f2 = new Vector3f(0.0F, 1.0F, 0.0F).rotate(rotation);
+            Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+            this.r.flush(positionMatrix, vector3f, vector3f2);
+            this.r2.flush(positionMatrix, vector3f, vector3f2);
+            this.billboardBatch.flush(positionMatrix, vector3f, vector3f2);
             RenderSystem.depthMask(true);
             RenderSystem.defaultBlendFunc();
             RenderSystem.enableCull();
@@ -541,257 +541,257 @@ public class KillEffectsModule extends ModuleBase {
         }
     }
 
-    private static List<id_1523> id_7111(LivingEntity var0) {
-        ArrayList var1 = new ArrayList();
-        String var2 = var0.getType().toString().toLowerCase();
-        float var3 = var0.getHeight();
-        float var4 = var0.getWidth();
-        if (!(var0 instanceof PlayerEntity) && !var2.contains("player")) {
-            float var18 = Math.max(0.35F, var3 / 1.95F);
-            if (var2.contains("zombie") || var2.contains("drowned") || var2.contains("husk")) {
+    private static List<WeightedModelBox> computeWeightedModelBoxes(LivingEntity entity) {
+        ArrayList list = new ArrayList();
+        String type = entity.getType().toString().toLowerCase();
+        float maxY = entity.getHeight();
+        float width = entity.getWidth();
+        if (!(entity instanceof PlayerEntity) && !type.contains("player")) {
+            float var18 = Math.max(0.35F, maxY / 1.95F);
+            if (type.contains("zombie") || type.contains("drowned") || type.contains("husk")) {
                 float var25 = 0.5F * var18;
                 float var31 = 0.5F * var18;
                 float var37 = 0.75F * var18;
                 float var42 = 0.25F * var18;
                 float var47 = 0.22F * var18;
-                float var52 = 0.55F * var18;
-                float var57 = 0.75F * var18;
-                float var61 = var57;
-                float var63 = var61 + var37;
-                float var15 = var63 + var25;
-                var1.add(
-                    new id_1523(
-                        -var25 / 2.0F, var63, -var25 / 2.0F, var25 / 2.0F, var15, var25 / 2.0F, 25.0F
+                float maxZ = 0.55F * var18;
+                float maxY42 = 0.75F * var18;
+                float maxY4 = maxY42;
+                float maxY2 = maxY4 + var37;
+                float maxY3 = maxY2 + var25;
+                list.add(
+                    new WeightedModelBox(
+                        -var25 / 2.0F, maxY2, -var25 / 2.0F, var25 / 2.0F, maxY3, var25 / 2.0F, 25.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -var31 / 2.0F,
-                        var61,
+                        maxY4,
                         -var42 / 2.0F,
                         var31 / 2.0F,
-                        var63,
+                        maxY2,
                         var42 / 2.0F,
                         30.0F
                     )
                 );
-                var1.add(
-                    new id_1523(var31 / 2.0F, var63 - var47, -var42 / 2.0F, var31 / 2.0F + var47, var63, var52, 18.0F)
+                list.add(
+                    new WeightedModelBox(var31 / 2.0F, maxY2 - var47, -var42 / 2.0F, var31 / 2.0F + var47, maxY2, maxZ, 18.0F)
                 );
-                var1.add(
-                    new id_1523(-var31 / 2.0F - var47, var63 - var47, -var42 / 2.0F, -var31 / 2.0F, var63, var52, 18.0F)
+                list.add(
+                    new WeightedModelBox(-var31 / 2.0F - var47, maxY2 - var47, -var42 / 2.0F, -var31 / 2.0F, maxY2, maxZ, 18.0F)
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         0.005F,
                         0.0F,
                         -var42 / 2.0F,
                         var31 / 2.0F,
-                        var61,
+                        maxY4,
                         var42 / 2.0F,
                         14.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
-                        -var31 / 2.0F, 0.0F, -var42 / 2.0F, -0.005F, var61, var42 / 2.0F, 14.0F
+                list.add(
+                    new WeightedModelBox(
+                        -var31 / 2.0F, 0.0F, -var42 / 2.0F, -0.005F, maxY4, var42 / 2.0F, 14.0F
                     )
                 );
-            } else if (var2.contains("enderman")) {
+            } else if (type.contains("enderman")) {
                 float var19 = 0.5F;
-                float var26 = 1.45F;
+                float maxY2 = 1.45F;
                 float var32 = 0.95F;
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -var19 / 2.0F,
-                        var3 - var19,
+                        maxY - var19,
                         -var19 / 2.0F,
                         var19 / 2.0F,
-                        var3,
+                        maxY,
                         var19 / 2.0F,
                         20.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.25F,
-                        var26,
+                        maxY2,
                         -0.125F,
                         0.25F,
-                        var26 + var32,
+                        maxY2 + var32,
                         0.125F,
                         25.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         0.25F,
                         0.35F,
                         -0.1F,
                         0.38F,
-                        var26 + var32,
+                        maxY2 + var32,
                         0.1F,
                         18.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.38F,
                         0.35F,
                         -0.1F,
                         -0.25F,
-                        var26 + var32,
+                        maxY2 + var32,
                         0.1F,
                         18.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         0.04F,
                         0.0F,
                         -0.1F,
                         0.2F,
-                        var26,
+                        maxY2,
                         0.1F,
                         15.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.2F,
                         0.0F,
                         -0.1F,
                         -0.04F,
-                        var26,
+                        maxY2,
                         0.1F,
                         15.0F
                     )
                 );
-            } else if (var2.contains("creeper")) {
+            } else if (type.contains("creeper")) {
                 float var20 = 0.5F * var18;
                 float var27 = 0.5F * var18;
                 float var33 = 0.75F * var18;
                 float var38 = 0.25F * var18;
-                float var43 = 0.38F * var18;
+                float maxY3 = 0.38F * var18;
                 float var48 = 0.25F * var18;
-                float var53 = var43 + var33;
-                float var58 = var53 + var20;
-                var1.add(new id_1523(-var20 / 2.0F, var53, -var20 / 2.0F, var20 / 2.0F, var58, var20 / 2.0F, 30.0F));
-                var1.add(new id_1523(-var27 / 2.0F, var43, -var38 / 2.0F, var27 / 2.0F, var53, var38 / 2.0F, 35.0F));
-                var1.add(
-                    new id_1523(
+                float minY = maxY3 + var33;
+                float maxY2 = minY + var20;
+                list.add(new WeightedModelBox(-var20 / 2.0F, minY, -var20 / 2.0F, var20 / 2.0F, maxY2, var20 / 2.0F, 30.0F));
+                list.add(new WeightedModelBox(-var27 / 2.0F, maxY3, -var38 / 2.0F, var27 / 2.0F, minY, var38 / 2.0F, 35.0F));
+                list.add(
+                    new WeightedModelBox(
                         0.05F * var18,
                         0.0F,
                         0.125F * var18,
                         0.05F * var18 + var48,
-                        var43,
+                        maxY3,
                         0.125F * var18 + var48,
                         10.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.05F * var18 - var48,
                         0.0F,
                         0.125F * var18,
                         -0.05F * var18,
-                        var43,
+                        maxY3,
                         0.125F * var18 + var48,
                         10.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         0.05F * var18,
                         0.0F,
                         -0.125F * var18 - var48,
                         0.05F * var18 + var48,
-                        var43,
+                        maxY3,
                         -0.125F * var18,
                         10.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.05F * var18 - var48,
                         0.0F,
                         -0.125F * var18 - var48,
                         -0.05F * var18,
-                        var43,
+                        maxY3,
                         -0.125F * var18,
                         10.0F
                     )
                 );
-            } else if (var2.contains("spider") || var2.contains("silverfish") || var2.contains("endermite")) {
-                float var24 = Math.max(0.4F, var4 / 1.4F);
-                float var30 = 0.38F * var24;
+            } else if (type.contains("spider") || type.contains("silverfish") || type.contains("endermite")) {
+                float var24 = Math.max(0.4F, width / 1.4F);
+                float minY = 0.38F * var24;
                 float var36 = 0.5F * var24;
                 float var41 = 0.38F * var24;
                 float var46 = 0.75F * var24;
                 float var51 = 0.5F * var24;
                 float var56 = 0.75F * var24;
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -var36 / 2.0F,
-                        var30,
+                        minY,
                         0.18F * var24,
                         var36 / 2.0F,
-                        var30 + var36,
+                        minY + var36,
                         0.18F * var24 + var36,
                         20.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -var41 / 2.0F,
-                        var30,
+                        minY,
                         -0.18F * var24,
                         var41 / 2.0F,
-                        var30 + var41,
+                        minY + var41,
                         0.18F * var24,
                         15.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -var46 / 2.0F,
-                        var30,
+                        minY,
                         -0.18F * var24 - var56,
                         var46 / 2.0F,
-                        var30 + var51,
+                        minY + var51,
                         -0.18F * var24,
                         35.0F
                     )
                 );
 
-                for (int var60 = 0; var60 < 4; var60++) {
-                    float var62 = (0.2F - var60 * 0.15F) * var24;
-                    var1.add(
-                        new id_1523(
+                for (int i = 0; i < 4; i++) {
+                    float var62 = (0.2F - i * 0.15F) * var24;
+                    list.add(
+                        new WeightedModelBox(
                             var41 / 2.0F,
                             0.0F,
                             var62 - 0.05F,
                             var41 / 2.0F + 0.55F * var24,
-                            var30 + 0.15F * var24,
+                            minY + 0.15F * var24,
                             var62 + 0.05F,
                             8.0F
                         )
                     );
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             -var41 / 2.0F - 0.55F * var24,
                             0.0F,
                             var62 - 0.05F,
                             -var41 / 2.0F,
-                            var30 + 0.15F * var24,
+                            minY + 0.15F * var24,
                             var62 + 0.05F,
                             8.0F
                         )
                     );
                 }
-            } else if (var2.contains("iron_golem") || var2.contains("warden") || var2.contains("ravager")) {
-                var1.add(
-                    new id_1523(
+            } else if (type.contains("iron_golem") || type.contains("warden") || type.contains("ravager")) {
+                list.add(
+                    new WeightedModelBox(
                         -0.25F,
                         2.1F,
                         -0.25F,
@@ -801,8 +801,8 @@ public class KillEffectsModule extends ModuleBase {
                         20.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.5625F,
                         1.35F,
                         -0.3125F,
@@ -812,8 +812,8 @@ public class KillEffectsModule extends ModuleBase {
                         40.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         0.5625F,
                         0.2F,
                         -0.2F,
@@ -823,8 +823,8 @@ public class KillEffectsModule extends ModuleBase {
                         22.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.85F,
                         0.2F,
                         -0.2F,
@@ -834,8 +834,8 @@ public class KillEffectsModule extends ModuleBase {
                         22.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         0.06F,
                         0.0F,
                         -0.2F,
@@ -845,8 +845,8 @@ public class KillEffectsModule extends ModuleBase {
                         15.0F
                     )
                 );
-                var1.add(
-                    new id_1523(
+                list.add(
+                    new WeightedModelBox(
                         -0.38F,
                         0.0F,
                         -0.2F,
@@ -856,317 +856,317 @@ public class KillEffectsModule extends ModuleBase {
                         15.0F
                     )
                 );
-            } else if (!var2.contains("slime") && !var2.contains("magma_cube")) {
-                if (!var2.contains("cow")
-                    && !var2.contains("pig")
-                    && !var2.contains("sheep")
-                    && !var2.contains("horse")
-                    && !var2.contains("wolf")
-                    && !var2.contains("cat")
-                    && !var2.contains("fox")
-                    && !var2.contains("llama")
-                    && !var2.contains("hoglin")
-                    && !var2.contains("camel")
-                    && !var2.contains("sniffer")
-                    && !var2.contains("panda")
-                    && !var2.contains("polar_bear")
-                    && !var2.contains("goat")
-                    && !var2.contains("rabbit")
-                    && !var2.contains("donkey")
-                    && !var2.contains("mule")
-                    && !var2.contains("strider")
-                    && (!(var3 < var4 * 1.3F) || var2.contains("player"))) {
-                    if (!var2.contains("bat")
-                        && !var2.contains("phantom")
-                        && !var2.contains("ghast")
-                        && !var2.contains("blaze")
-                        && !var2.contains("bee")
-                        && !var2.contains("dragon")
-                        && !var2.contains("allay")
-                        && !var2.contains("vex")
-                        && !var2.contains("parrot")) {
+            } else if (!type.contains("slime") && !type.contains("magma_cube")) {
+                if (!type.contains("cow")
+                    && !type.contains("pig")
+                    && !type.contains("sheep")
+                    && !type.contains("horse")
+                    && !type.contains("wolf")
+                    && !type.contains("cat")
+                    && !type.contains("fox")
+                    && !type.contains("llama")
+                    && !type.contains("hoglin")
+                    && !type.contains("camel")
+                    && !type.contains("sniffer")
+                    && !type.contains("panda")
+                    && !type.contains("polar_bear")
+                    && !type.contains("goat")
+                    && !type.contains("rabbit")
+                    && !type.contains("donkey")
+                    && !type.contains("mule")
+                    && !type.contains("strider")
+                    && (!(maxY < width * 1.3F) || type.contains("player"))) {
+                    if (!type.contains("bat")
+                        && !type.contains("phantom")
+                        && !type.contains("ghast")
+                        && !type.contains("blaze")
+                        && !type.contains("bee")
+                        && !type.contains("dragon")
+                        && !type.contains("allay")
+                        && !type.contains("vex")
+                        && !type.contains("parrot")) {
                         float var23 = 0.5F * var18;
                         float var29 = 0.5F * var18;
                         float var35 = 0.75F * var18;
                         float var40 = 0.25F * var18;
                         float var45 = 0.25F * var18;
-                        float var50 = 0.75F * var18;
-                        float var55 = var50;
-                        float var59 = var55 + var35;
-                        float var14 = var59 + var23;
-                        var1.add(
-                            new id_1523(
+                        float minY2 = 0.75F * var18;
+                        float minY = minY2;
+                        float maxY2 = minY + var35;
+                        float maxY3 = maxY2 + var23;
+                        list.add(
+                            new WeightedModelBox(
                                 -var23 / 2.0F,
-                                var59,
+                                maxY2,
                                 -var23 / 2.0F,
                                 var23 / 2.0F,
-                                var14,
+                                maxY3,
                                 var23 / 2.0F,
                                 25.0F
                             )
                         );
-                        var1.add(new id_1523(-var29 / 2.0F, var55, -var40 / 2.0F, var29 / 2.0F, var59, var40 / 2.0F, 30.0F));
-                        var1.add(
-                            new id_1523(
+                        list.add(new WeightedModelBox(-var29 / 2.0F, minY, -var40 / 2.0F, var29 / 2.0F, maxY2, var40 / 2.0F, 30.0F));
+                        list.add(
+                            new WeightedModelBox(
                                 var29 / 2.0F,
-                                var55,
+                                minY,
                                 -var40 / 2.0F,
                                 var29 / 2.0F + var45,
-                                var59,
+                                maxY2,
                                 var40 / 2.0F,
                                 16.0F
                             )
                         );
-                        var1.add(
-                            new id_1523(
-                                -var29 / 2.0F - var45, var55, -var40 / 2.0F, -var29 / 2.0F, var59, var40 / 2.0F, 16.0F
+                        list.add(
+                            new WeightedModelBox(
+                                -var29 / 2.0F - var45, minY, -var40 / 2.0F, -var29 / 2.0F, maxY2, var40 / 2.0F, 16.0F
                             )
                         );
-                        var1.add(
-                            new id_1523(
+                        list.add(
+                            new WeightedModelBox(
                                 0.005F,
                                 0.0F,
                                 -var40 / 2.0F,
                                 var29 / 2.0F,
-                                var55,
+                                minY,
                                 var40 / 2.0F,
                                 14.0F
                             )
                         );
-                        var1.add(
-                            new id_1523(
+                        list.add(
+                            new WeightedModelBox(
                                 -var29 / 2.0F,
                                 0.0F,
                                 -var40 / 2.0F,
                                 -0.005F,
-                                var55,
+                                minY,
                                 var40 / 2.0F,
                                 14.0F
                             )
                         );
                     } else {
-                        var1.add(
-                            new id_1523(
-                                -var4 * 0.25F,
-                                var3 * 0.25F,
-                                -var4 * 0.25F,
-                                var4 * 0.25F,
-                                var3 * 0.75F,
-                                var4 * 0.25F,
+                        list.add(
+                            new WeightedModelBox(
+                                -width * 0.25F,
+                                maxY * 0.25F,
+                                -width * 0.25F,
+                                width * 0.25F,
+                                maxY * 0.75F,
+                                width * 0.25F,
                                 35.0F
                             )
                         );
-                        var1.add(
-                            new id_1523(
-                                var4 * 0.25F,
-                                var3 * 0.4F,
-                                -var4 * 0.2F,
-                                var4 * 0.75F,
-                                var3 * 0.65F,
-                                var4 * 0.2F,
+                        list.add(
+                            new WeightedModelBox(
+                                width * 0.25F,
+                                maxY * 0.4F,
+                                -width * 0.2F,
+                                width * 0.75F,
+                                maxY * 0.65F,
+                                width * 0.2F,
                                 30.0F
                             )
                         );
-                        var1.add(
-                            new id_1523(
-                                -var4 * 0.75F,
-                                var3 * 0.4F,
-                                -var4 * 0.2F,
-                                -var4 * 0.25F,
-                                var3 * 0.65F,
-                                var4 * 0.2F,
+                        list.add(
+                            new WeightedModelBox(
+                                -width * 0.75F,
+                                maxY * 0.4F,
+                                -width * 0.2F,
+                                -width * 0.25F,
+                                maxY * 0.65F,
+                                width * 0.2F,
                                 30.0F
                             )
                         );
                     }
                 } else {
-                    float var22 = Math.max(0.4F, var3 / 1.4F);
+                    float var22 = Math.max(0.4F, maxY / 1.4F);
                     float var28 = 0.625F * var22;
                     float var34 = 0.625F * var22;
                     float var39 = 1.0F * var22;
-                    float var44 = 0.625F * var22;
+                    float maxY2 = 0.625F * var22;
                     float var49 = 0.5F * var22;
                     float var54 = 0.25F * var22;
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             -var28 / 2.0F,
-                            var44,
+                            maxY2,
                             -var39 / 2.0F,
                             var28 / 2.0F,
-                            var44 + var34,
+                            maxY2 + var34,
                             var39 / 2.0F,
                             40.0F
                         )
                     );
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             -var49 / 2.0F,
-                            var44 + var34 * 0.5F,
+                            maxY2 + var34 * 0.5F,
                             var39 / 2.0F - 0.1F * var22,
                             var49 / 2.0F,
-                            var44 + var34 * 0.5F + var49,
+                            maxY2 + var34 * 0.5F + var49,
                             var39 / 2.0F - 0.1F * var22 + var49,
                             25.0F
                         )
                     );
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             var28 / 2.0F - var54,
                             0.0F,
                             var39 / 2.0F - var54,
                             var28 / 2.0F,
-                            var44,
+                            maxY2,
                             var39 / 2.0F,
                             12.0F
                         )
                     );
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             -var28 / 2.0F,
                             0.0F,
                             var39 / 2.0F - var54,
                             -var28 / 2.0F + var54,
-                            var44,
+                            maxY2,
                             var39 / 2.0F,
                             12.0F
                         )
                     );
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             var28 / 2.0F - var54,
                             0.0F,
                             -var39 / 2.0F,
                             var28 / 2.0F,
-                            var44,
+                            maxY2,
                             -var39 / 2.0F + var54,
                             12.0F
                         )
                     );
-                    var1.add(
-                        new id_1523(
+                    list.add(
+                        new WeightedModelBox(
                             -var28 / 2.0F,
                             0.0F,
                             -var39 / 2.0F,
                             -var28 / 2.0F + var54,
-                            var44,
+                            maxY2,
                             -var39 / 2.0F + var54,
                             12.0F
                         )
                     );
                 }
             } else {
-                float var21 = var4 * 0.5F;
-                var1.add(new id_1523(-var21, 0.0F, -var21, var21, var3, var21, 70.0F));
-                var1.add(
-                    new id_1523(
-                        -var21 * 0.5F,
-                        var3 * 0.25F,
-                        -var21 * 0.5F,
-                        var21 * 0.5F,
-                        var3 * 0.75F,
-                        var21 * 0.5F,
+                float maxX = width * 0.5F;
+                list.add(new WeightedModelBox(-maxX, 0.0F, -maxX, maxX, maxY, maxX, 70.0F));
+                list.add(
+                    new WeightedModelBox(
+                        -maxX * 0.5F,
+                        maxY * 0.25F,
+                        -maxX * 0.5F,
+                        maxX * 0.5F,
+                        maxY * 0.75F,
+                        maxX * 0.5F,
                         30.0F
                     )
                 );
             }
 
-            return var1;
+            return list;
         } else {
             float var5 = 0.5F;
             float var6 = 0.5F;
             float var7 = 0.75F;
             float var8 = 0.25F;
             float var9 = 0.25F;
-            float var10 = 0.75F;
-            float var11 = var10;
-            float var12 = var11 + var7;
-            float var13 = var12 + var5;
-            var1.add(
-                new id_1523(
-                    -var5 / 2.0F, var12, -var5 / 2.0F, var5 / 2.0F, var13, var5 / 2.0F, 25.0F
+            float minY2 = 0.75F;
+            float minY = minY2;
+            float maxY2 = minY + var7;
+            float maxY3 = maxY2 + var5;
+            list.add(
+                new WeightedModelBox(
+                    -var5 / 2.0F, maxY2, -var5 / 2.0F, var5 / 2.0F, maxY3, var5 / 2.0F, 25.0F
                 )
             );
-            var1.add(
-                new id_1523(-var6 / 2.0F, var11, -var8 / 2.0F, var6 / 2.0F, var12, var8 / 2.0F, 30.0F)
+            list.add(
+                new WeightedModelBox(-var6 / 2.0F, minY, -var8 / 2.0F, var6 / 2.0F, maxY2, var8 / 2.0F, 30.0F)
             );
-            var1.add(new id_1523(var6 / 2.0F, var11, -var8 / 2.0F, var6 / 2.0F + var9, var12, var8 / 2.0F, 16.0F));
-            var1.add(new id_1523(-var6 / 2.0F - var9, var11, -var8 / 2.0F, -var6 / 2.0F, var12, var8 / 2.0F, 16.0F));
-            var1.add(
-                new id_1523(
+            list.add(new WeightedModelBox(var6 / 2.0F, minY, -var8 / 2.0F, var6 / 2.0F + var9, maxY2, var8 / 2.0F, 16.0F));
+            list.add(new WeightedModelBox(-var6 / 2.0F - var9, minY, -var8 / 2.0F, -var6 / 2.0F, maxY2, var8 / 2.0F, 16.0F));
+            list.add(
+                new WeightedModelBox(
                     0.005F,
                     0.0F,
                     -var8 / 2.0F,
                     var6 / 2.0F,
-                    var11,
+                    minY,
                     var8 / 2.0F,
                     14.0F
                 )
             );
-            var1.add(
-                new id_1523(
+            list.add(
+                new WeightedModelBox(
                     -var6 / 2.0F,
                     0.0F,
                     -var8 / 2.0F,
                     -0.005F,
-                    var11,
+                    minY,
                     var8 / 2.0F,
                     14.0F
                 )
             );
-            return var1;
+            return list;
         }
     }
 
-    private void id_2720(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
-            for (Entity var3 : mc.world.getEntities()) {
-                if (var3 instanceof LivingEntity var4 && var4 != mc.player && (var4.getHealth() <= 0.0F || var4.deathTime > 0)) {
-                    this.id_6619(var4);
+            for (Entity entity : mc.world.getEntities()) {
+                if (entity instanceof LivingEntity entity2 && entity2 != mc.player && (entity2.getHealth() <= 0.0F || entity2.deathTime > 0)) {
+                    this.onEntityDeath(entity2);
                 }
             }
         }
     }
 
-    private void id_6619(LivingEntity var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onEntityDeath(LivingEntity entity) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (var1 != null && var1 != mc.player) {
-            long var2 = System.currentTimeMillis();
-            int var4 = var1.getId();
-            if (var2 - this.id_7095.getOrDefault(var4, 0L) >= 2000L) {
-                this.id_7095.put(var4, var2);
-                Cls_349 var5 = this.id_3191.id_0337();
-                Cls_349 var6 = this.id_7081.id_0337();
-                if (this.id_7076.id_0172(this.id_7079)) {
-                    this.id_6996(var1, var5, var6);
-                } else if (this.id_7076.id_0172(this.id_7077)) {
-                    this.id_1728(var1, var5);
-                } else if (this.id_7076.id_0172(this.id_7078)) {
-                    this.Cls_253(var1, var5);
+        if (entity != null && entity != mc.player) {
+            long now = System.currentTimeMillis();
+            int id = entity.getId();
+            if (now - this.map.getOrDefault(id, 0L) >= 2000L) {
+                this.map.put(id, now);
+                ClientColor color = this.color1.getColor();
+                ClientColor color2 = this.color2.getColor();
+                if (this.mode.isSelected(this.soul)) {
+                    this.id_6996(entity, color, color2);
+                } else if (this.mode.isSelected(this.particles)) {
+                    this.id_1728(entity, color);
+                } else if (this.mode.isSelected(this.lightning)) {
+                    this.Cls_253(entity, color);
                 }
             }
         }
     }
 
     private boolean id_6999() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_7076.id_0172(this.id_7079);
+            return !this.mode.isSelected(this.soul);
         }
     }
 
     private boolean id_7091() {
-        return this.id_7076.id_0172(this.id_7078);
+        return this.mode.isSelected(this.lightning);
     }
 
-    private void id_7101(Cls_235 var1) {
-        LivingEntity var2 = var1.id_4797();
-        if (var2 != null && var2 != mc.player) {
-            this.id_6619(var2);
+    private void onEntityDeath(EntityDeathEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity != null && entity != mc.player) {
+            this.onEntityDeath(entity);
         }
     }
 }

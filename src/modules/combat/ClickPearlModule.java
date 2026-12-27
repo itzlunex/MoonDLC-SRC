@@ -11,125 +11,125 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.Moondlc;
 import us.movy.moondlc.mixin.accessors.ClientPlayerInteractionManagerAccessor;
 
-@ModuleInfo(name = "Click Pearl", category = ModuleCategory.id_2772, desc = "Throws an ender pearl instantly from a bind")
+@ModuleInfo(name = "Click Pearl", category = ModuleCategory.COMBAT, desc = "Throws an ender pearl instantly from a bind")
 public class ClickPearlModule extends ModuleBase {
-    private final Cls_095 id_10663 = new Cls_095(this, "Throw Key");
-    private final Cls_214 id_11192 = new Cls_214(this, "Legit").id_0305(false);
-    private Cls_809 id_5926 = Cls_809.id_11193;
+    private final KeyBindSetting throwKey = new KeyBindSetting(this, "Throw Key");
+    private final BooleanSetting legit = new BooleanSetting(this, "Legit").defaultValue(false);
+    private ClickPearlState idle = ClickPearlState.IDLE;
     private boolean Cls_406;
     private boolean id_6121;
-    private int id_5856 = -1;
-    private int id_6446 = -1;
-    private int id_1069 = -1;
-    private final Cls_255<Cls_024> id_10223 = this::id_9696;
-    private final Cls_255<Cls_055> id_11194 = this::id_0656;
+    private int selectedSlot = -1;
+    private int slot = -1;
+    private int slot2 = -1;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<PreTickEvent> preTickListener = this::onPreTick;
     private static final int id_4360 = -1395775532;
     private static final int id_9935 = 1777760156;
 
     @Override
-    public void nt() {
+    public void onEnable() {
         this.Cls_406 = false;
-        this.id_5396();
+        this.reset();
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        this.id_11196();
+        this.cancel();
         this.Cls_406 = false;
     }
 
-    private void id_9696(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null && mc.interactionManager != null) {
-            boolean var2 = this.id_10663.id_1934() != -1 && Cls_119.id_0080(this.id_10663.id_1934());
-            if (var2 && !this.Cls_406 && this.id_5926 == Cls_809.id_11193 && mc.currentScreen == null) {
+            boolean var2 = this.throwKey.getKey() != -1 && KeyNameUtil.isPressed(this.throwKey.getKey());
+            if (var2 && !this.Cls_406 && this.idle == ClickPearlState.IDLE && mc.currentScreen == null) {
                 this.id_10230();
             }
 
             this.Cls_406 = var2;
         } else {
-            this.id_11196();
+            this.cancel();
         }
     }
 
-    private void id_0656(Cls_055 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onPreTick(PreTickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (this.id_5926 != Cls_809.id_11193) {
+        if (this.idle != ClickPearlState.IDLE) {
             if (mc.player != null && mc.world != null && mc.interactionManager != null) {
-                switch (this.id_5926) {
-                    case id_11199:
-                        id_3873.id_5955(this.id_1069, this.id_6446);
+                switch (this.idle) {
+                    case SWAP_ITEM:
+                        SlotActions.swap(this.slot2, this.slot);
                         this.id_6121 = true;
-                        this.id_5926 = Cls_809.id_9399;
+                        this.idle = ClickPearlState.SELECT_SLOT;
                         break;
-                    case id_9399:
+                    case SELECT_SLOT:
                         this.id_9147();
-                        if (this.id_11192.id_0179()) {
-                            this.id_5926 = Cls_809.id_11200;
+                        if (this.legit.isEnabled()) {
+                            this.idle = ClickPearlState.THROW;
                         } else {
-                            this.id_11201();
+                            this.updateIdle();
                         }
                         break;
-                    case id_11200:
-                        this.id_11201();
+                    case THROW:
+                        this.updateIdle();
                         break;
-                    case id_0460:
-                        this.id_7090();
-                        this.id_5926 = this.id_6121 ? Cls_809.id_8053 : Cls_809.id_11193;
-                        if (this.id_5926 == Cls_809.id_11193) {
-                            this.id_5396();
+                    case RESTORE_SLOT:
+                        this.restoreSlot();
+                        this.idle = this.id_6121 ? ClickPearlState.RESTORE_ITEM : ClickPearlState.IDLE;
+                        if (this.idle == ClickPearlState.IDLE) {
+                            this.reset();
                         }
                         break;
-                    case id_8053:
-                        id_3873.id_5955(this.id_1069, this.id_6446);
-                        this.id_5396();
+                    case RESTORE_ITEM:
+                        SlotActions.swap(this.slot2, this.slot);
+                        this.reset();
                         break;
                     default:
-                        this.id_5396();
+                        this.reset();
                 }
             } else {
-                this.id_11196();
+                this.cancel();
             }
         }
     }
 
     private void id_10230() {
-        int var1 = this.id_0380();
-        if (var1 != -1) {
-            this.id_5856 = mc.player.getInventory().selectedSlot;
-            if (var1 == 45) {
-                this.id_6446 = 45;
-                this.id_5926 = Cls_809.id_11200;
-            } else if (var1 < 9) {
-                this.id_6446 = var1;
-                this.id_5926 = var1 == this.id_5856 ? Cls_809.id_11200 : Cls_809.id_9399;
+        int slot = this.id_0380();
+        if (slot != -1) {
+            this.selectedSlot = mc.player.getInventory().selectedSlot;
+            if (slot == 45) {
+                this.slot = 45;
+                this.idle = ClickPearlState.THROW;
+            } else if (slot < 9) {
+                this.slot = slot;
+                this.idle = slot == this.selectedSlot ? ClickPearlState.THROW : ClickPearlState.SELECT_SLOT;
             } else {
-                int var2 = this.id_11209();
-                if (var2 == -1) {
-                    this.id_5396();
+                int slot2 = this.id_11209();
+                if (slot2 == -1) {
+                    this.reset();
                 } else {
-                    this.id_1069 = var1;
-                    this.id_6446 = var2;
-                    this.id_5926 = Cls_809.id_11199;
+                    this.slot2 = slot;
+                    this.slot = slot2;
+                    this.idle = ClickPearlState.SWAP_ITEM;
                 }
             }
         }
     }
 
     private void id_9147() {
-        if (this.id_6446 >= 0) {
-            if (this.id_6446 <= 8) {
-                if (this.id_6446 != this.id_5856) {
-                    if (this.id_11192.id_0179()) {
-                        id_0432.id_3491(this.id_6446);
+        if (this.slot >= 0) {
+            if (this.slot <= 8) {
+                if (this.slot != this.selectedSlot) {
+                    if (this.legit.isEnabled()) {
+                        InventoryUtil.selectSlot(this.slot);
                     } else {
-                        id_11204(this.id_6446);
+                        id_11204(this.slot);
                     }
 
                     return;
@@ -138,51 +138,51 @@ public class ClickPearlModule extends ModuleBase {
         }
     }
 
-    private void id_11201() {
-        Hand var1 = this.id_6446 == 45 ? Hand.OFF_HAND : Hand.MAIN_HAND;
-        if (!this.id_11205(var1)) {
-            this.id_11196();
+    private void updateIdle() {
+        Hand hand = this.slot == 45 ? Hand.OFF_HAND : Hand.MAIN_HAND;
+        if (!this.isOf(hand)) {
+            this.cancel();
         } else {
-            Cls_772 var2 = Moondlc.getInstance().getRotationHandler().Cls_820();
-            float var3 = var2.id_0036();
-            float var4 = var2.id_0029();
-            boolean var5 = Cls_768.id_4385;
-            Cls_768.id_4385 = true;
+            RotationAngles zero = Moondlc.getInstance().getRotationHandler().getZero();
+            float yaw = zero.getYaw();
+            float pitch = zero.getPitch();
+            boolean var5 = ModuleFlags.id_4385;
+            ModuleFlags.id_4385 = true;
 
             try {
-                ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, varSeq -> ClickPearlModule.id_4103(var1, var3, var4, varSeq));
-                mc.player.swingHand(var1);
+                ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, varSeq -> ClickPearlModule.createPacket(hand, yaw, pitch, varSeq));
+                mc.player.swingHand(hand);
             } finally {
-                Cls_768.id_4385 = var5;
+                ModuleFlags.id_4385 = var5;
             }
 
-            if (this.id_6446 != 45 && this.id_6446 != this.id_5856) {
-                this.id_5926 = Cls_809.id_0460;
+            if (this.slot != 45 && this.slot != this.selectedSlot) {
+                this.idle = ClickPearlState.RESTORE_SLOT;
             } else if (this.id_6121) {
-                this.id_5926 = Cls_809.id_8053;
+                this.idle = ClickPearlState.RESTORE_ITEM;
             } else {
-                this.id_5396();
+                this.reset();
             }
         }
     }
 
-    private boolean id_11205(Hand var1) {
-        if (var1 == Hand.OFF_HAND) {
+    private boolean isOf(Hand hand) {
+        if (hand == Hand.OFF_HAND) {
             int var6 = mc.player.getOffHandStack().isOf(Items.ENDER_PEARL) ? 1 : 0;
-            if (Cls_834.id_0661() == 0) {
+            if (LauncherSession.getStateCode() == 0) {
                 var6 ^= 3492;
             }
 
             return var6 != 0;
         } else {
-            return this.id_6446 >= 0
-                && this.id_6446 < 9
-                && mc.player.getInventory().getStack(this.id_6446).isOf(Items.ENDER_PEARL);
+            return this.slot >= 0
+                && this.slot < 9
+                && mc.player.getInventory().getStack(this.slot).isOf(Items.ENDER_PEARL);
         }
     }
 
-    private static Packet id_4103(Hand var0, float var1, float var2, int var3) {
-        return new PlayerInteractItemC2SPacket(var0, var3, var1, var2);
+    private static Packet createPacket(Hand hand, float yaw, float pitch, int sequence) {
+        return new PlayerInteractItemC2SPacket(hand, sequence, yaw, pitch);
     }
 
     private int id_0380() {
@@ -210,46 +210,46 @@ public class ClickPearlModule extends ModuleBase {
     }
 
     private int id_11209() {
-        for (int var1 = 0; var1 < 9; var1++) {
-            if (mc.player.getInventory().getStack(var1).isEmpty()) {
-                return var1;
+        for (int i = 0; i < 9; i++) {
+            if (mc.player.getInventory().getStack(i).isEmpty()) {
+                return i;
             }
         }
 
-        for (int var5 = 0; var5 < 9; var5++) {
-            if (var5 != this.id_5856) {
-                return var5;
+        for (int i = 0; i < 9; i++) {
+            if (i != this.selectedSlot) {
+                return i;
             }
         }
 
-        return this.id_5856;
+        return this.selectedSlot;
     }
 
-    private void id_7090() {
-        if (this.id_5856 >= 0 && this.id_5856 <= 8 && mc.player != null) {
-            if (this.id_11192.id_0179()) {
-                id_7496(this.id_5856);
+    private void restoreSlot() {
+        if (this.selectedSlot >= 0 && this.selectedSlot <= 8 && mc.player != null) {
+            if (this.legit.isEnabled()) {
+                id_7496(this.selectedSlot);
             } else {
-                id_7766(this.id_5856);
+                id_7766(this.selectedSlot);
             }
         }
     }
 
-    private void id_11196() {
-        if (this.id_5926 == Cls_809.id_11193) {
-            this.id_5396();
+    private void cancel() {
+        if (this.idle == ClickPearlState.IDLE) {
+            this.reset();
             return;
         }
 
         if (mc.player != null) {
             if (mc.interactionManager != null) {
-                this.id_7090();
+                this.restoreSlot();
                 if (this.id_6121) {
-                    if (this.id_1069 >= 9) {
-                        if (this.id_1069 < 36) {
-                            if (this.id_6446 >= 0) {
-                                if (!(this.id_6446 >= 9)) {
-                                    id_3873.id_5955(this.id_1069, this.id_6446);
+                    if (this.slot2 >= 9) {
+                        if (this.slot2 < 36) {
+                            if (this.slot >= 0) {
+                                if (!(this.slot >= 9)) {
+                                    SlotActions.swap(this.slot2, this.slot);
                                 }
                             }
                         }
@@ -258,23 +258,23 @@ public class ClickPearlModule extends ModuleBase {
             }
         }
 
-        this.id_5396();
+        this.reset();
     }
 
-    private static void id_7496(int var0) {
+    private static void id_7496(int selectedSlot) {
     }
 
-    private static void id_7766(int var0) {
+    private static void id_7766(int selectedSlot) {
     }
 
-    private void id_5396() {
-        this.id_5926 = Cls_809.id_11193;
+    private void reset() {
+        this.idle = ClickPearlState.IDLE;
         this.id_6121 = false;
-        this.id_5856 = -1;
-        this.id_6446 = -1;
-        this.id_1069 = -1;
+        this.selectedSlot = -1;
+        this.slot = -1;
+        this.slot2 = -1;
     }
 
-    private static void id_11204(int var0) {
+    private static void id_11204(int slot) {
     }
 }

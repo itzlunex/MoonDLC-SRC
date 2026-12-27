@@ -1,82 +1,82 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "HUD", category = us.m0vy.moondlc.m0vyguard.ModuleCategory.Cls_213, enabledByDefault = true, desc = "Displays and configures HUD widgets")
+@ModuleInfo(name = "HUD", category = us.m0vy.moondlc.m0vyguard.ModuleCategory.RENDER, enabledByDefault = true, desc = "Displays and configures HUD widgets")
 public class HUDModule extends ModuleBase {
-    private static HUDModule id_4075;
-    public final Cls_019 id_4076 = new Cls_019(this, "Widgets").id_0528(true);
-    public final Cls_658 id_4077 = new Cls_658(this.id_4076, "Watermark").id_0577();
-    public final Cls_658 id_4078 = new Cls_658(this.id_4076, "Keybinds").id_0577();
-    public final Cls_658 id_4079 = new Cls_658(this.id_4076, "Potions").id_0577();
-    public final Cls_658 Cls_767 = new Cls_658(this.id_4076, "Cooldowns").id_0577();
-    public final Cls_658 ModuleCategory = new Cls_658(this.id_4076, "Staffs").id_0577();
-    public final Cls_658 id_0453 = new Cls_658(this.id_4076, "Target Info").id_0577();
-    public final Cls_658 id_4080 = new Cls_658(this.id_4076, "Armor").id_0577();
-    public final Cls_658 id_0782 = new Cls_658(this.id_4076, "Inventory").id_0577();
-    public final Cls_658 id_4081 = new Cls_658(this.id_4076, "Radar");
-    public final Cls_658 id_4082 = new Cls_658(this.id_4076, "Speed Graph");
-    public final Cls_658 id_4083 = new Cls_658(this.id_4076, "XYZ").id_0577();
-    public final Cls_658 id_0906 = new Cls_658(this.id_4076, "MusicBar");
-    public final Cls_658 id_4084 = new Cls_658(this.id_4076, "Notifications").id_0577();
-    public final Cls_214 Cls_643 = new Cls_214(this, "MoonDLC Armor Bar", this::id_3499).id_0305(true);
-    public final Cls_214 Cls_600 = new Cls_214(this, "TargetHUD Tracking", this::id_4085).id_0305(true);
-    public final Cls_575 id_4086 = new Cls_575(this, "HotBar");
-    public final Cls_743 id_4087 = new Cls_743(this.id_4086, "Vanilla");
-    public final Cls_743 id_4088 = new Cls_743(this.id_4086, "Modern");
-    public final Cls_575 id_1906 = new Cls_575(this, "Status Bars Mode", this::id_4089);
-    public final Cls_743 id_4090 = new Cls_743(this.id_1906, "Bars").id_1416();
-    public final Cls_743 id_4091 = new Cls_743(this.id_1906, "Default");
-    public final Cls_214 id_1695 = new Cls_214(this, "Show Binds", this::id_4092).id_0305(false);
-    public final Cls_214 id_1876 = new Cls_214(this, "Bars Glow", this::id_4093).id_0305(true);
-    public final Cls_214 id_1878 = new Cls_214(this, "Bars Text", this::id_4094).id_0305(true);
-    public final Cls_214 id_1896 = new Cls_214(this, "Custom XP Bar", this::PhysicsAuditorModule).id_0305(true);
-    public final Cls_019 id_1795 = new Cls_019(this, "Watermark Elements", this::id_4095);
-    public final Cls_658 id_4096 = new Cls_658(this.id_1795, "Name").id_0577();
-    public final Cls_658 id_4097 = new Cls_658(this.id_1795, "User").id_0577();
-    public final Cls_658 id_4098 = new Cls_658(this.id_1795, "IP").id_0577();
-    public final Cls_658 id_4099 = new Cls_658(this.id_1795, "FPS").id_0577();
-    public final Cls_658 id_4100 = new Cls_658(this.id_1795, "Time").id_0577();
-    public final Cls_658 id_4101 = new Cls_658(this.id_1795, "Lyrics").id_0577();
-    public final Cls_366 ModuleBase = new Cls_366(this, "Scale")
-        .id_0157(0.9F)
-        .id_0154(0.6F)
-        .id_0155(1.5F)
-        .id_0156(0.05F);
-    public final Cls_366 id_0432 = new Cls_366(this, "Glassy")
-        .id_0157(0.4F)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.1F);
-    public final Cls_366 id_4102 = new Cls_366(this, "Darkness")
-        .id_0157(20.0F)
-        .id_0154(0.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F);
-    public final Cls_575 id_4103 = new Cls_575(this, "Widget Style");
-    public final Cls_743 id_4104 = new Cls_743(this.id_4103, "Liquid Glass");
-    public final Cls_743 id_4105 = new Cls_743(this.id_4103, "Classic");
-    public final Cls_743 id_2684 = new Cls_743(this.id_4103, "Transparent").id_1416();
-    public final Cls_366 LogoutSpotModule = new Cls_366(this, "Passes")
-        .id_0157(3.0F)
-        .id_0154(1.0F)
-        .id_0155(5.0F)
-        .id_0156(1.0F);
-    public final Cls_366 id_4106 = new Cls_366(this, "Offset")
-        .id_0157(12.0F)
-        .id_0154(5.0F)
-        .id_0155(25.0F)
-        .id_0156(1.0F);
+    private static HUDModule instance;
+    public final MultiSelectSetting widgets = new MultiSelectSetting(this, "Widgets").id_0528(true);
+    public final MultiSelectOption watermark = new MultiSelectOption(this.widgets, "Watermark").select();
+    public final MultiSelectOption keybinds = new MultiSelectOption(this.widgets, "Keybinds").select();
+    public final MultiSelectOption potions = new MultiSelectOption(this.widgets, "Potions").select();
+    public final MultiSelectOption cooldowns = new MultiSelectOption(this.widgets, "Cooldowns").select();
+    public final MultiSelectOption ModuleCategory = new MultiSelectOption(this.widgets, "Staffs").select();
+    public final MultiSelectOption targetInfo = new MultiSelectOption(this.widgets, "Target Info").select();
+    public final MultiSelectOption armor = new MultiSelectOption(this.widgets, "Armor").select();
+    public final MultiSelectOption inventory = new MultiSelectOption(this.widgets, "Inventory").select();
+    public final MultiSelectOption radar = new MultiSelectOption(this.widgets, "Radar");
+    public final MultiSelectOption speedGraph = new MultiSelectOption(this.widgets, "Speed Graph");
+    public final MultiSelectOption xyz = new MultiSelectOption(this.widgets, "XYZ").select();
+    public final MultiSelectOption musicBar = new MultiSelectOption(this.widgets, "MusicBar");
+    public final MultiSelectOption notifications = new MultiSelectOption(this.widgets, "Notifications").select();
+    public final BooleanSetting moonDLCArmorBar = new BooleanSetting(this, "MoonDLC Armor Bar", this::id_3499).defaultValue(true);
+    public final BooleanSetting targetHUDTracking = new BooleanSetting(this, "TargetHUD Tracking", this::id_4085).defaultValue(true);
+    public final ModeSetting hotBar = new ModeSetting(this, "HotBar");
+    public final ModeOption vanilla = new ModeOption(this.hotBar, "Vanilla");
+    public final ModeOption modern = new ModeOption(this.hotBar, "Modern");
+    public final ModeSetting statusBarsMode = new ModeSetting(this, "Status Bars Mode", this::id_4089);
+    public final ModeOption bars = new ModeOption(this.statusBarsMode, "Bars").select();
+    public final ModeOption defaultValue = new ModeOption(this.statusBarsMode, "Default");
+    public final BooleanSetting showBinds = new BooleanSetting(this, "Show Binds", this::id_4092).defaultValue(false);
+    public final BooleanSetting barsGlow = new BooleanSetting(this, "Bars Glow", this::id_4093).defaultValue(true);
+    public final BooleanSetting barsText = new BooleanSetting(this, "Bars Text", this::id_4094).defaultValue(true);
+    public final BooleanSetting customXpBar = new BooleanSetting(this, "Custom XP Bar", this::PhysicsAuditorModule).defaultValue(true);
+    public final MultiSelectSetting watermarkElements = new MultiSelectSetting(this, "Watermark Elements", this::id_4095);
+    public final MultiSelectOption nameOption = new MultiSelectOption(this.watermarkElements, "Name").select();
+    public final MultiSelectOption user = new MultiSelectOption(this.watermarkElements, "User").select();
+    public final MultiSelectOption ip = new MultiSelectOption(this.watermarkElements, "IP").select();
+    public final MultiSelectOption fps = new MultiSelectOption(this.watermarkElements, "FPS").select();
+    public final MultiSelectOption time = new MultiSelectOption(this.watermarkElements, "Time").select();
+    public final MultiSelectOption lyrics = new MultiSelectOption(this.watermarkElements, "Lyrics").select();
+    public final SliderSetting ModuleBase = new SliderSetting(this, "Scale")
+        .defaultValue(0.9F)
+        .min(0.6F)
+        .max(1.5F)
+        .step(0.05F);
+    public final SliderSetting glassy = new SliderSetting(this, "Glassy")
+        .defaultValue(0.4F)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.1F);
+    public final SliderSetting darkness = new SliderSetting(this, "Darkness")
+        .defaultValue(20.0F)
+        .min(0.0F)
+        .max(100.0F)
+        .step(1.0F);
+    public final ModeSetting widgetStyle = new ModeSetting(this, "Widget Style");
+    public final ModeOption liquidGlass = new ModeOption(this.widgetStyle, "Liquid Glass");
+    public final ModeOption classic = new ModeOption(this.widgetStyle, "Classic");
+    public final ModeOption transparent = new ModeOption(this.widgetStyle, "Transparent").select();
+    public final SliderSetting passes = new SliderSetting(this, "Passes")
+        .defaultValue(3.0F)
+        .min(1.0F)
+        .max(5.0F)
+        .step(1.0F);
+    public final SliderSetting offset = new SliderSetting(this, "Offset")
+        .defaultValue(12.0F)
+        .min(5.0F)
+        .max(25.0F)
+        .step(1.0F);
     private static final int id_4107 = 1292676695;
     private static final int EchoHandModule = -799309418;
 
     public HUDModule() {
-        id_4075 = this;
+        instance = this;
     }
 
     private boolean id_3499() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_4076.id_0524("Target Info");
+            return !this.widgets.isSelected("Target Info");
         }
     }
 
@@ -85,119 +85,119 @@ public class HUDModule extends ModuleBase {
     }
 
     public boolean id_1662() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_0007()
-                && this.id_4086
-                    .id_0343()
+            return this.isEnabled()
+                && this.hotBar
+                    .getSelected()
                     .getName()
                     .equals("Modern");
         }
     }
 
     private boolean PhysicsAuditorModule() {
-        return !this.id_4086.id_1907("Modern") || !this.id_1906.id_1907("Bars");
+        return !this.hotBar.isSelected("Modern") || !this.statusBarsMode.isSelected("Bars");
     }
 
-    public static float id_4115() {
-        return id_1874().id_4102.id_1840();
+    public static float getCurrentValue() {
+        return getInstance().darkness.getCurrentValue();
     }
 
-    public static HUDModule id_1874() {
-        return id_4075;
+    public static HUDModule getInstance() {
+        return instance;
     }
 
     private boolean id_4093() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_4086.id_1907("Modern") || !this.id_1906.id_1907("Bars");
+            return !this.hotBar.isSelected("Modern") || !this.statusBarsMode.isSelected("Bars");
         }
     }
 
     private boolean id_4094() {
-        return !this.id_4086.id_1907("Modern") || !this.id_1906.id_1907("Bars");
+        return !this.hotBar.isSelected("Modern") || !this.statusBarsMode.isSelected("Bars");
     }
 
     private boolean id_4085() {
-        return !this.id_4076.id_0524("Target Info");
+        return !this.widgets.isSelected("Target Info");
     }
 
     private boolean id_4089() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_4086.id_1907("Modern");
+        return !this.hotBar.isSelected("Modern");
     }
 
     private boolean id_4092() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_4086.id_1907("Modern");
+        return !this.hotBar.isSelected("Modern");
     }
 
     private boolean id_4095() {
-        return !this.id_4076.id_0524("Watermark");
+        return !this.widgets.isSelected("Watermark");
     }
 
     public void id_4119() {
     }
 
-    public static float id_4120() {
-        return 1.0F - id_1874().id_0432.id_1840();
+    public static float getGlassOpacity() {
+        return 1.0F - getInstance().glassy.getCurrentValue();
     }
 
-    public static boolean id_1887() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public static boolean isClassicStyle() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return id_1874() != null && id_1874().id_0007() && id_1874().id_4103.id_1907("Classic");
+            return getInstance() != null && getInstance().isEnabled() && getInstance().widgetStyle.isSelected("Classic");
         }
     }
 
     public static boolean id_4123() {
-        return id_1874() != null
-            && id_1874().id_0007()
-            && id_1874().id_4103.id_1907("Transparent");
+        return getInstance() != null
+            && getInstance().isEnabled()
+            && getInstance().widgetStyle.isSelected("Transparent");
     }
 
     public static float id_4127() {
-        return id_4115();
+        return getCurrentValue();
     }
 
-    public static float id_4128() {
-        return id_1874().ModuleBase.id_1840();
+    public static float getModuleBase() {
+        return getInstance().ModuleBase.getCurrentValue();
     }
 
-    public static boolean id_1884() {
-        return id_1874() != null
-            && id_1874().id_0007()
-            && id_1874().id_4103.id_1907("Liquid Glass");
+    public static boolean isLiquidGlassEnabled() {
+        return getInstance() != null
+            && getInstance().isEnabled()
+            && getInstance().widgetStyle.isSelected("Liquid Glass");
     }
 
-    public static int Cls_777() {
-        return (int)id_1874().LogoutSpotModule.id_1840();
+    public static int getPasses() {
+        return (int)getInstance().passes.getCurrentValue();
     }
 
-    public static float id_4131() {
-        return id_1874().id_4106.id_1840();
+    public static float getOffset() {
+        return getInstance().offset.getCurrentValue();
     }
 
     public static String id_4132() {
-        String var0 = null;
+        String text = null;
 
-        if (Cls_834.id_0021()) {
-            var0 = "Modern";
-            return var0;
+        if (LauncherSession.isVerified()) {
+            text = "Modern";
+            return text;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 

@@ -6,108 +6,108 @@ import net.minecraft.text.Text;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-@ModuleInfo(name = "Vehicle Control", category = ModuleCategory.id_2773, desc = "Control your vehicle with increased speed and glide options")
+@ModuleInfo(name = "Vehicle Control", category = ModuleCategory.MOVEMENT, desc = "Control your vehicle with increased speed and glide options")
 public class VehicleControlModule extends ModuleBase {
-    public final Cls_366 Cls_212 = new Cls_366(this, "Base Horizontal")
-        .id_0154(0.1F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(0.5F);
-    public final Cls_366 id_10625 = new Cls_366(this, "Base Vertical")
-        .id_0154(0.1F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(0.35F);
-    public final Cls_214 Cls_535 = new Cls_214(this, "Sprint Speed").id_0305(true);
-    public final Cls_366 id_10626 = new Cls_366(this, "Sprint Horizontal", this::id_3616)
-        .id_0154(0.1F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(5.0F);
-    public final Cls_366 id_5495 = new Cls_366(this, "Sprint Vertical", this::id_10627)
-        .id_0154(0.1F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(2.0F);
-    public final Cls_366 Cls_057 = new Cls_366(this, "Glide")
-        .id_0154(-0.3F)
-        .id_0155(0.3F)
-        .id_0156(0.01F)
-        .id_0157(-0.15F);
-    public final Cls_214 id_8733 = new Cls_214(this, "Mouse Control").id_0305(false);
-    public final Cls_214 id_10628 = new Cls_214(this, "No Glide On Sprint").id_0305(false);
-    public final Cls_214 Cls_372 = new Cls_214(this, "Rehook").id_0305(false);
-    public final Cls_366 Cls_676 = new Cls_366(this, "Unhook After", this::id_10629)
-        .id_0154(1.0F)
-        .id_0155(10.0F)
-        .id_0156(1.0F)
-        .id_0157(4.0F);
-    public final Cls_366 id_5668 = new Cls_366(this, "Hook After", this::id_10630)
-        .id_0154(1.0F)
-        .id_0155(10.0F)
-        .id_0156(1.0F)
-        .id_0157(2.0F);
+    public final SliderSetting baseHorizontal = new SliderSetting(this, "Base Horizontal")
+        .min(0.1F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(0.5F);
+    public final SliderSetting baseVertical = new SliderSetting(this, "Base Vertical")
+        .min(0.1F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(0.35F);
+    public final BooleanSetting sprintSpeed = new BooleanSetting(this, "Sprint Speed").defaultValue(true);
+    public final SliderSetting sprintHorizontal = new SliderSetting(this, "Sprint Horizontal", this::id_3616)
+        .min(0.1F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(5.0F);
+    public final SliderSetting sprintVertical = new SliderSetting(this, "Sprint Vertical", this::id_10627)
+        .min(0.1F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(2.0F);
+    public final SliderSetting glide = new SliderSetting(this, "Glide")
+        .min(-0.3F)
+        .max(0.3F)
+        .step(0.01F)
+        .defaultValue(-0.15F);
+    public final BooleanSetting mouseControl = new BooleanSetting(this, "Mouse Control").defaultValue(false);
+    public final BooleanSetting noGlideOnSprint = new BooleanSetting(this, "No Glide On Sprint").defaultValue(false);
+    public final BooleanSetting rehook = new BooleanSetting(this, "Rehook").defaultValue(false);
+    public final SliderSetting unhookAfter = new SliderSetting(this, "Unhook After", this::id_10629)
+        .min(1.0F)
+        .max(10.0F)
+        .step(1.0F)
+        .defaultValue(4.0F);
+    public final SliderSetting hookAfter = new SliderSetting(this, "Hook After", this::id_10630)
+        .min(1.0F)
+        .max(10.0F)
+        .step(1.0F)
+        .defaultValue(2.0F);
     private boolean id_10488 = false;
-    private int id_7953 = -1;
+    private int id = -1;
     private boolean id_10631 = false;
     private int id_4000 = 0;
     private int id_10632 = 0;
-    private final Cls_255<Cls_024> Cls_684 = this::id_10633;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_2310 = 281561645;
     private static final int id_10634 = 580829122;
 
     public VehicleControlModule() {
-        Cls_508.id_8485().id_2266(new Cls_775<Cls_270>(1, this::id_9365));
+        PlayerInputHandlers.getInstance().computeHandlerSubscription(new PrioritizedHandler<MovementInputEvent>(1, this::updateId));
     }
 
     @Override
-    public void nt() {
-        id_0847.id_0848(
+    public void onEnable() {
+        ChatUtil.sendMessage(
             Text.of(
                 "§e[VehicleControl] Use Shift Key to go down, Jump Key to go up."
             )
         );
         this.id_10488 = false;
-        this.id_7953 = -1;
+        this.id = -1;
         this.id_4000 = 0;
         this.id_10632 = 0;
         this.id_10631 = false;
-        super.nt();
+        super.onEnable();
     }
 
     @Override
-    public void nc() {
-        this.id_7953 = -1;
-        super.nc();
+    public void onDisable() {
+        this.id = -1;
+        super.onDisable();
     }
 
     private boolean id_3616() {
-        return !this.Cls_535.id_0179();
+        return !this.sprintSpeed.isEnabled();
     }
 
     private boolean id_10627() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.Cls_535.id_0179();
+            return !this.sprintSpeed.isEnabled();
         }
     }
 
-    private void id_9365(Cls_270 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void updateId(MovementInputEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (this.id_0007()) {
-            MinecraftClient var2 = MinecraftClient.getInstance();
-            if (var2.player != null) {
-                Entity var3 = var2.player.getVehicle();
-                if (var3 != null || this.id_7953 >= 0) {
-                    boolean var4 = var3 != null && (var3.isOnGround() || var3.isTouchingWater());
-                    var1.id_1468(var1.id_5287() && var4);
-                    if (var1.id_5287()) {
-                        this.id_7953 = -1;
+        if (this.isEnabled()) {
+            MinecraftClient client = MinecraftClient.getInstance();
+            if (client.player != null) {
+                Entity vehicle = client.player.getVehicle();
+                if (vehicle != null || this.id >= 0) {
+                    boolean var4 = vehicle != null && (vehicle.isOnGround() || vehicle.isTouchingWater());
+                    event.id_1468(event.id_5287() && var4);
+                    if (event.id_5287()) {
+                        this.id = -1;
                     }
                 }
             }
@@ -115,128 +115,128 @@ public class VehicleControlModule extends ModuleBase {
     }
 
     private boolean id_10630() {
-        return !this.Cls_372.id_0179();
+        return !this.rehook.isEnabled();
     }
 
     private boolean id_10629() {
-        return !this.Cls_372.id_0179();
+        return !this.rehook.isEnabled();
     }
 
-    private void id_10633(Cls_024 var1) {
-        if (Cls_834.id_0025()) {
+    private void onTick(TickEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null && mc.world != null) {
-            Entity var2 = mc.player.getVehicle();
-            if (var2 == null) {
+            Entity vehicle = mc.player.getVehicle();
+            if (vehicle == null) {
                 this.id_10488 = false;
-                this.Cls_381();
+                this.tickRehook();
             } else {
                 if (!this.id_10488) {
                     this.id_10488 = true;
-                    id_0847.id_0848(Text.of("§e[VehicleControl] Controlling vehicle: " + var2.getType().getName().getString()));
+                    ChatUtil.sendMessage(Text.of("§e[VehicleControl] Controlling vehicle: " + vehicle.getType().getName().getString()));
                 }
 
-                boolean var3 = mc.options.sprintKey.isPressed() && this.Cls_535.id_0179();
-                double var4 = var3 ? this.id_10626.id_0175() : this.Cls_212.id_0175();
-                double var6 = var3 ? this.id_5495.id_0175() : this.id_10625.id_0175();
+                boolean var3 = mc.options.sprintKey.isPressed() && this.sprintSpeed.isEnabled();
+                double var4 = var3 ? this.sprintHorizontal.getValue() : this.baseHorizontal.getValue();
+                double y2 = var3 ? this.sprintVertical.getValue() : this.baseVertical.getValue();
                 double var8 = mc.player.forwardSpeed == 0.0F && mc.player.sidewaysSpeed == 0.0F ? 0.0 : var4;
-                if (this.id_8733.id_0179()) {
-                    var2.setYaw(mc.player.getYaw());
+                if (this.mouseControl.isEnabled()) {
+                    vehicle.setYaw(mc.player.getYaw());
                 }
 
                 boolean var10 = mc.options.sneakKey.isPressed()
-                    || Cls_119.id_0080(341)
-                    || Cls_119.id_0080(345);
-                double var11 = 0.0;
+                    || KeyNameUtil.isPressed(341)
+                    || KeyNameUtil.isPressed(345);
+                double y = 0.0;
                 if (mc.options.jumpKey.isPressed()) {
-                    var11 = var6;
+                    y = y2;
                 } else if (var10) {
-                    var11 = -var6;
-                } else if (!var2.isTouchingWater() && (!var3 || !this.id_10628.id_0179())) {
-                    var11 = this.Cls_057.id_0175();
+                    y = -y2;
+                } else if (!vehicle.isTouchingWater() && (!var3 || !this.noGlideOnSprint.isEnabled())) {
+                    y = this.glide.getValue();
                 }
 
-                float var13 = mc.player.input.movementForward;
-                float var14 = mc.player.input.movementSideways;
-                float var15 = this.id_8733.id_0179() ? mc.player.getYaw() : var2.getYaw();
-                if (var13 == 0.0F && var14 == 0.0F) {
-                    var2.setVelocity(0.0, var11, 0.0);
+                float movementForward = mc.player.input.movementForward;
+                float movementSideways = mc.player.input.movementSideways;
+                float var15 = this.mouseControl.isEnabled() ? mc.player.getYaw() : vehicle.getYaw();
+                if (movementForward == 0.0F && movementSideways == 0.0F) {
+                    vehicle.setVelocity(0.0, y, 0.0);
                 } else {
-                    if (var13 != 0.0F) {
-                        if (var14 > 0.0F) {
-                            var15 += var13 > 0.0F
+                    if (movementForward != 0.0F) {
+                        if (movementSideways > 0.0F) {
+                            var15 += movementForward > 0.0F
                                 ? -45.0F
                                 : 45.0F;
-                        } else if (var14 < 0.0F) {
-                            var15 += var13 > 0.0F
+                        } else if (movementSideways < 0.0F) {
+                            var15 += movementForward > 0.0F
                                 ? 45.0F
                                 : -45.0F;
                         }
 
-                        var14 = 0.0F;
-                        var13 = var13 > 0.0F ? 1.0F : -1.0F;
+                        movementSideways = 0.0F;
+                        movementForward = movementForward > 0.0F ? 1.0F : -1.0F;
                     }
 
                     double var16 = Math.sin(Math.toRadians(var15 + 90.0F));
                     double var18 = Math.cos(Math.toRadians(var15 + 90.0F));
-                    double var20 = var13 * var8 * var18 + var14 * var8 * var16;
-                    double var22 = var13 * var8 * var16 - var14 * var8 * var18;
-                    var2.setVelocity(var20, var11, var22);
+                    double x = movementForward * var8 * var18 + movementSideways * var8 * var16;
+                    double z = movementForward * var8 * var16 - movementSideways * var8 * var18;
+                    vehicle.setVelocity(x, y, z);
                 }
 
-                this.Cls_381();
+                this.tickRehook();
             }
         } else {
             this.id_10488 = false;
         }
     }
 
-    private void Cls_381() {
-        if (!this.Cls_372.id_0179()) {
+    private void tickRehook() {
+        if (!this.rehook.isEnabled()) {
             this.id_4000 = 0;
             this.id_10632 = 0;
-            this.id_7953 = -1;
+            this.id = -1;
             this.id_10631 = false;
         } else {
-            MinecraftClient var1 = MinecraftClient.getInstance();
-            if (var1.player != null && var1.world != null) {
-                Entity var2 = var1.player.getVehicle();
-                if (var2 != null) {
+            MinecraftClient client = MinecraftClient.getInstance();
+            if (client.player != null && client.world != null) {
+                Entity vehicle = client.player.getVehicle();
+                if (vehicle != null) {
                     this.id_4000++;
                     this.id_10632 = 0;
                     this.id_10631 = false;
-                    if (this.id_4000 >= (int)this.Cls_676.id_0175()) {
-                        this.id_7953 = var2.getId();
-                        var1.player.stopRiding();
+                    if (this.id_4000 >= (int)this.unhookAfter.getValue()) {
+                        this.id = vehicle.getId();
+                        client.player.stopRiding();
                         this.id_4000 = 0;
                     }
-                } else if (this.id_7953 != -1) {
+                } else if (this.id != -1) {
                     this.id_10632++;
                     this.id_4000 = 0;
-                    if (this.id_10632 >= (int)this.id_5668.id_0175()) {
-                        Entity var3 = var1.world.getEntityById(this.id_7953);
-                        if (var3 != null && !var3.isRemoved()) {
-                            double var4 = var1.player.squaredDistanceTo(var3);
-                            double var6 = var1.player.getEntityInteractionRange();
-                            if (var4 <= var6 * var6) {
+                    if (this.id_10632 >= (int)this.hookAfter.getValue()) {
+                        Entity entity = client.world.getEntityById(this.id);
+                        if (entity != null && !entity.isRemoved()) {
+                            double var4 = client.player.squaredDistanceTo(entity);
+                            double entityInteractionRange = client.player.getEntityInteractionRange();
+                            if (var4 <= entityInteractionRange * entityInteractionRange) {
                                 if (!this.id_10631) {
-                                    var1.interactionManager.interactEntity(var1.player, var3, Hand.MAIN_HAND);
+                                    client.interactionManager.interactEntity(client.player, entity, Hand.MAIN_HAND);
                                     this.id_10631 = true;
                                 } else {
-                                    var1.player.startRiding(var3, true);
-                                    this.id_7953 = -1;
+                                    client.player.startRiding(entity, true);
+                                    this.id = -1;
                                 }
                             } else {
-                                id_0847.id_0848(
+                                ChatUtil.sendMessage(
                                     Text.of("§c[VehicleControl] Rehook failed: Vehicle too far away.")
                                 );
-                                this.id_7953 = -1;
+                                this.id = -1;
                             }
                         } else {
-                            id_0847.id_0848(Text.of("§c[VehicleControl] Rehook failed: Vehicle is gone."));
-                            this.id_7953 = -1;
+                            ChatUtil.sendMessage(Text.of("§c[VehicleControl] Rehook failed: Vehicle is gone."));
+                            this.id = -1;
                         }
                     }
                 } else {

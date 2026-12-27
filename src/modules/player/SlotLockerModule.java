@@ -1,42 +1,42 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "Slot Locker", category = ModuleCategory.id_2774, desc = "Prevents dropping items from protected hotbar slots")
+@ModuleInfo(name = "Slot Locker", category = ModuleCategory.PLAYER, desc = "Prevents dropping items from protected hotbar slots")
 public class SlotLockerModule extends ModuleBase {
-    private final Cls_019 id_7416 = new Cls_019(this, "Protected Hotbar Slots").id_0528(true);
-    private final Cls_658 id_7417 = new Cls_658(this.id_7416, "Slot 1");
-    private final Cls_658 id_7418 = new Cls_658(this.id_7416, "Slot 2");
-    private final Cls_658 id_7419 = new Cls_658(this.id_7416, "Slot 3");
-    private final Cls_658 id_2794 = new Cls_658(this.id_7416, "Slot 4");
-    private final Cls_658 id_7420 = new Cls_658(this.id_7416, "Slot 5");
-    private final Cls_658 id_6041 = new Cls_658(this.id_7416, "Slot 6");
-    private final Cls_658 id_7421 = new Cls_658(this.id_7416, "Slot 7");
-    private final Cls_658 id_7422 = new Cls_658(this.id_7416, "Slot 8");
-    private final Cls_658 id_7423 = new Cls_658(this.id_7416, "Slot 9");
-    private final Cls_658[] id_3749;
-    private static SlotLockerModule id_5670;
+    private final MultiSelectSetting protectedHotbarSlots = new MultiSelectSetting(this, "Protected Hotbar Slots").id_0528(true);
+    private final MultiSelectOption slot1 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 1");
+    private final MultiSelectOption slot2 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 2");
+    private final MultiSelectOption slot3 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 3");
+    private final MultiSelectOption slot4 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 4");
+    private final MultiSelectOption slot5 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 5");
+    private final MultiSelectOption slot6 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 6");
+    private final MultiSelectOption slot7 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 7");
+    private final MultiSelectOption slot8 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 8");
+    private final MultiSelectOption slot9 = new MultiSelectOption(this.protectedHotbarSlots, "Slot 9");
+    private final MultiSelectOption[] multiSelectOptions;
+    private static SlotLockerModule instance;
     private static final int id_7424 = 2022779027;
     private static final int id_1007 = -1475679206;
 
     public SlotLockerModule() {
-        Cls_658[] var10001 = new Cls_658[9];
-        var10001[0] = this.id_7417;
-        var10001[1] = this.id_7418;
-        var10001[2] = this.id_7419;
-        var10001[3] = this.id_2794;
-        var10001[4] = this.id_7420;
-        var10001[5] = this.id_6041;
-        var10001[6] = this.id_7421;
-        var10001[7] = this.id_7422;
-        var10001[8] = this.id_7423;
-        this.id_3749 = var10001;
-        id_5670 = this;
+        MultiSelectOption[] multiSelectOptions = new MultiSelectOption[9];
+        multiSelectOptions[0] = this.slot1;
+        multiSelectOptions[1] = this.slot2;
+        multiSelectOptions[2] = this.slot3;
+        multiSelectOptions[3] = this.slot4;
+        multiSelectOptions[4] = this.slot5;
+        multiSelectOptions[5] = this.slot6;
+        multiSelectOptions[6] = this.slot7;
+        multiSelectOptions[7] = this.slot8;
+        multiSelectOptions[8] = this.slot9;
+        this.multiSelectOptions = multiSelectOptions;
+        instance = this;
     }
 
     public boolean id_7425(int var1) {
-        return this.id_0007() && var1 >= 0 && var1 < this.id_3749.length && this.id_3749[var1].id_0525();
+        return this.isEnabled() && var1 >= 0 && var1 < this.multiSelectOptions.length && this.multiSelectOptions[var1].isSelected();
     }
 
-    public static SlotLockerModule id_7430() {
-        return id_5670;
+    public static SlotLockerModule getInstance() {
+        return instance;
     }
 }

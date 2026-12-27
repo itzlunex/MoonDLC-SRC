@@ -25,83 +25,83 @@ import net.minecraft.client.network.OtherClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity.RemovalReason;
 
-@ModuleInfo(name = "Fake Player", category = ModuleCategory.id_2775, desc = "Spawns a fake player for testing")
+@ModuleInfo(name = "Fake Player", category = ModuleCategory.MISC, desc = "Spawns a fake player for testing")
 public class FakePlayerModule extends ModuleBase {
     private static final int id_4800 = 100;
-    private final Cls_214 id_4801 = new Cls_214(this, "Copy Inventory").id_0305(false);
-    private final Cls_214 id_1455 = new Cls_214(this, "Record").id_0305(false);
-    private final Cls_214 id_4802 = new Cls_214(this, "Play").id_0305(false);
-    private final Cls_214 id_4803 = new Cls_214(this, "Auto Totem").id_0305(false);
-    private final Cls_366 id_1594 = new Cls_366(this, "Totems", this::id_4804)
-        .id_0154(0.0F)
-        .id_0155(64.0F)
-        .id_0156(1.0F)
-        .id_0157(8.0F);
-    public static OtherClientPlayerEntity id_4805;
-    private final List id_4806 = new ArrayList();
+    private final BooleanSetting copyInventory = new BooleanSetting(this, "Copy Inventory").defaultValue(false);
+    private final BooleanSetting recordValue = new BooleanSetting(this, "Record").defaultValue(false);
+    private final BooleanSetting play = new BooleanSetting(this, "Play").defaultValue(false);
+    private final BooleanSetting autoTotem = new BooleanSetting(this, "Auto Totem").defaultValue(false);
+    private final SliderSetting totems = new SliderSetting(this, "Totems", this::id_4804)
+        .min(0.0F)
+        .max(64.0F)
+        .step(1.0F)
+        .defaultValue(8.0F);
+    public static OtherClientPlayerEntity fakePlayer;
+    private final List list = new ArrayList();
     private int id_4807;
     private int id_4808;
     private int id_4809;
     private int id_4810;
-    private final Cls_255<Cls_048> id_1095 = this::id_4427;
-    private final Cls_255<Cls_024> Cls_548 = this::id_4811;
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_4812 = 272153087;
     private static final int id_4197 = 217885394;
 
     @Override
-    public void nt() {
+    public void onEnable() {
         if (mc != null && mc.world != null && mc.player != null) {
-            GameProfile var1 = new GameProfile(UUID.randomUUID(), mc.player.getGameProfile().getName());
-            var1.getProperties().putAll(mc.player.getGameProfile().getProperties());
-            id_4805 = new OtherClientPlayerEntity(mc.world, var1);
-            id_4805.copyFrom(mc.player);
-            id_4805.setHealth(mc.player.getHealth());
-            id_4805.setAbsorptionAmount(mc.player.getAbsorptionAmount());
-            id_4805.hurtTime = 0;
-            id_4805.maxHurtTime = 10;
-            id_4805.setCustomName(id_4805.getName());
-            id_4805.setCustomNameVisible(true);
-            if (this.id_4801.id_0179()) {
-                id_4805.setStackInHand(Hand.MAIN_HAND, mc.player.getMainHandStack().copy());
-                id_4805.setStackInHand(Hand.OFF_HAND, mc.player.getOffHandStack().copy());
-                id_4805.getInventory().setStack(36, mc.player.getInventory().getStack(36).copy());
-                id_4805.getInventory().setStack(37, mc.player.getInventory().getStack(37).copy());
-                id_4805.getInventory().setStack(38, mc.player.getInventory().getStack(38).copy());
-                id_4805.getInventory().setStack(39, mc.player.getInventory().getStack(39).copy());
+            GameProfile gameProfile = new GameProfile(UUID.randomUUID(), mc.player.getGameProfile().getName());
+            gameProfile.getProperties().putAll(mc.player.getGameProfile().getProperties());
+            fakePlayer = new OtherClientPlayerEntity(mc.world, gameProfile);
+            fakePlayer.copyFrom(mc.player);
+            fakePlayer.setHealth(mc.player.getHealth());
+            fakePlayer.setAbsorptionAmount(mc.player.getAbsorptionAmount());
+            fakePlayer.hurtTime = 0;
+            fakePlayer.maxHurtTime = 10;
+            fakePlayer.setCustomName(fakePlayer.getName());
+            fakePlayer.setCustomNameVisible(true);
+            if (this.copyInventory.isEnabled()) {
+                fakePlayer.setStackInHand(Hand.MAIN_HAND, mc.player.getMainHandStack().copy());
+                fakePlayer.setStackInHand(Hand.OFF_HAND, mc.player.getOffHandStack().copy());
+                fakePlayer.getInventory().setStack(36, mc.player.getInventory().getStack(36).copy());
+                fakePlayer.getInventory().setStack(37, mc.player.getInventory().getStack(37).copy());
+                fakePlayer.getInventory().setStack(38, mc.player.getInventory().getStack(38).copy());
+                fakePlayer.getInventory().setStack(39, mc.player.getInventory().getStack(39).copy());
             }
 
-            mc.world.addEntity(id_4805);
-            this.id_4809 = this.id_4803.id_0179() ? Math.round(this.id_1594.id_0175()) : 0;
+            mc.world.addEntity(fakePlayer);
+            this.id_4809 = this.autoTotem.isEnabled() ? Math.round(this.totems.getValue()) : 0;
             this.id_4810 = 0;
-            this.id_4831();
+            this.updateTotem();
         } else {
-            this.id_2790();
+            this.disable();
         }
     }
 
     @Override
-    public void nc() {
-        if (id_4805 != null) {
-            id_4805.setRemoved(RemovalReason.KILLED);
-            id_4805.onRemoved();
-            id_4805 = null;
+    public void onDisable() {
+        if (fakePlayer != null) {
+            fakePlayer.setRemoved(RemovalReason.KILLED);
+            fakePlayer.onRemoved();
+            fakePlayer = null;
         }
 
-        this.id_4806.clear();
+        this.list.clear();
         this.id_4808 = 0;
         this.id_4807 = 0;
         this.id_4809 = 0;
         this.id_4810 = 0;
     }
 
-    private void id_4427(Cls_048 var1) {
+    private void onAttackEntity(AttackEntityEvent event) {
         float var2 = 0.0F;
 
         if (mc.player != null) {
-            if (id_4805 != null) {
-                if (var1.id_0453() == id_4805) {
+            if (fakePlayer != null) {
+                if (event.getTarget() == fakePlayer) {
                     var2 = this.id_4835(mc.player, false);
-                    this.id_4836(var2, this.id_4837(mc.player));
+                    this.damage(var2, this.id_4837(mc.player));
                     mc.player.resetLastAttackedTicks();
                     return;
                 }
@@ -109,16 +109,16 @@ public class FakePlayerModule extends ModuleBase {
         }
     }
 
-    private void id_4811(Cls_024 var1) {
-        if (Cls_834.id_0025()) {
+    private void onTick(TickEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (mc.player != null && mc.world != null && id_4805 != null) {
-            if (this.id_1455.id_0179()) {
-                this.id_4806
+        if (mc.player != null && mc.world != null && fakePlayer != null) {
+            if (this.recordValue.isEnabled()) {
+                this.list
                     .add(
-                        new id_0301(
+                        new FakePlayerPosition(
                             mc.player.getX(),
                             mc.player.getY(),
                             mc.player.getZ(),
@@ -127,27 +127,27 @@ public class FakePlayerModule extends ModuleBase {
                         )
                     );
             } else {
-                if (this.id_4802.id_0179() && !this.id_4806.isEmpty()) {
+                if (this.play.isEnabled() && !this.list.isEmpty()) {
                     this.id_4807++;
-                    if (this.id_4807 >= this.id_4806.size()) {
+                    if (this.id_4807 >= this.list.size()) {
                         this.id_4807 = 0;
                         return;
                     }
 
-                    id_0301 var2 = (id_0301)this.id_4806.get(this.id_4807);
-                    id_4805.setYaw(var2.yaw());
-                    id_4805.setPitch(var2.pitch());
-                    id_4805.setBodyYaw(var2.yaw());
-                    id_4805.setPosition(var2.x(), var2.y(), var2.z());
+                    FakePlayerPosition list = (FakePlayerPosition)this.list.get(this.id_4807);
+                    fakePlayer.setYaw(list.yaw());
+                    fakePlayer.setPitch(list.pitch());
+                    fakePlayer.setBodyYaw(list.yaw());
+                    fakePlayer.setPosition(list.x(), list.y(), list.z());
                 } else {
                     this.id_4807 = 0;
                 }
 
-                this.id_4831();
-                if (id_4805.isDead()) {
+                this.updateTotem();
+                if (fakePlayer.isDead()) {
                     this.id_4808++;
                     if (this.id_4808 > 10) {
-                        this.id_2790();
+                        this.disable();
                     }
                 } else {
                     this.id_4808 = 0;
@@ -157,19 +157,19 @@ public class FakePlayerModule extends ModuleBase {
     }
 
     private boolean id_4804() {
-        return !this.id_4803.id_0179();
+        return !this.autoTotem.isEnabled();
     }
 
-    private float id_4835(PlayerEntity var1, boolean var2) {
-        float var3 = 0.0F;
-        float var4 = 0.0F;
+    private float id_4835(PlayerEntity player, boolean var2) {
+        float attackCooldownProgress = 0.0F;
+        float attributeValue = 0.0F;
         float var5 = 0.0F;
 
-        var3 = var1.getAttackCooldownProgress(0.5F);
-        var4 = Math.max(1.0F, (float)var1.getAttributeValue(EntityAttributes.ATTACK_DAMAGE));
-        var5 = var4 * (0.2F + var3 * var3 * 0.8F);
+        attackCooldownProgress = player.getAttackCooldownProgress(0.5F);
+        attributeValue = Math.max(1.0F, (float)player.getAttributeValue(EntityAttributes.ATTACK_DAMAGE));
+        var5 = attributeValue * (0.2F + attackCooldownProgress * attackCooldownProgress * 0.8F);
         if (var2) {
-            if (var3 > 0.85F) {
+            if (attackCooldownProgress > 0.85F) {
                 var5 *= 1.5F;
             }
         }
@@ -177,102 +177,102 @@ public class FakePlayerModule extends ModuleBase {
         return Math.max(0.1F, this.id_4849(var5));
     }
 
-    private boolean id_4837(PlayerEntity var1) {
-        return var1.fallDistance > 0.0F
-            && !var1.isOnGround()
-            && !var1.isClimbing()
-            && !var1.isTouchingWater()
-            && !var1.isSubmergedInWater()
-            && !var1.isInLava()
-            && !var1.hasStatusEffect(StatusEffects.BLINDNESS)
-            && !var1.hasVehicle()
-            && !var1.isSprinting()
-            && !var1.getAbilities().flying;
+    private boolean id_4837(PlayerEntity player) {
+        return player.fallDistance > 0.0F
+            && !player.isOnGround()
+            && !player.isClimbing()
+            && !player.isTouchingWater()
+            && !player.isSubmergedInWater()
+            && !player.isInLava()
+            && !player.hasStatusEffect(StatusEffects.BLINDNESS)
+            && !player.hasVehicle()
+            && !player.isSprinting()
+            && !player.getAbilities().flying;
     }
 
-    private void id_4836(float var1, boolean var2) {
-        float var3 = 0.0F;
+    private void damage(float var1, boolean var2) {
+        float absorptionAmount = 0.0F;
         float var4 = 0.0F;
         float var5 = 0.0F;
 
-        if (id_4805 != null) {
-            id_4805.hurtTime = 10;
-            id_4805.maxHurtTime = 10;
-            id_4805.timeUntilRegen = 10;
-            this.id_4845(var2);
+        if (fakePlayer != null) {
+            fakePlayer.hurtTime = 10;
+            fakePlayer.maxHurtTime = 10;
+            fakePlayer.timeUntilRegen = 10;
+            this.playHitSound(var2);
             this.id_4852();
-            var3 = id_4805.getAbsorptionAmount();
-            var4 = Math.min(var3, var1);
-            id_4805.setAbsorptionAmount(Math.max(0.0F, var3 - var4));
+            absorptionAmount = fakePlayer.getAbsorptionAmount();
+            var4 = Math.min(absorptionAmount, var1);
+            fakePlayer.setAbsorptionAmount(Math.max(0.0F, absorptionAmount - var4));
             var1 -= var4;
-            var5 = id_4805.getHealth() - var1;
+            var5 = fakePlayer.getHealth() - var1;
             if (var5 <= 0.0F) {
-                if (this.id_4803.id_0179()) {
+                if (this.autoTotem.isEnabled()) {
                     if (!(this.id_4809 <= 0)) {
-                        this.id_4848();
+                        this.popTotem();
                         return;
                     }
                 }
             }
 
-            id_4805.setHealth(Math.max(0.0F, var5));
+            fakePlayer.setHealth(Math.max(0.0F, var5));
             return;
         }
     }
 
     private float id_4849(float var1) {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (id_4805 == null) {
+        if (fakePlayer == null) {
             return var1;
         }
 
-        float var2 = id_4805.getArmor();
-        float var3 = (float)id_4805.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS);
-        float var4 = 2.0F + var3 / 4.0F;
+        float armor = fakePlayer.getArmor();
+        float attributeValue = (float)fakePlayer.getAttributeValue(EntityAttributes.ARMOR_TOUGHNESS);
+        float var4 = 2.0F + attributeValue / 4.0F;
         float var5 = MathHelper.clamp(
-            var2 - var1 / var4,
-            var2 * 0.2F,
+            armor - var1 / var4,
+            armor * 0.2F,
             20.0F
         );
         var1 *= 1.0F - var5 / 25.0F;
-        StatusEffectInstance var6 = id_4805.getStatusEffect(StatusEffects.RESISTANCE);
-        if (var6 != null) {
-            var1 *= Math.max(0.0F, 1.0F - (var6.getAmplifier() + 1) * 0.2F);
+        StatusEffectInstance statusEffect = fakePlayer.getStatusEffect(StatusEffects.RESISTANCE);
+        if (statusEffect != null) {
+            var1 *= Math.max(0.0F, 1.0F - (statusEffect.getAmplifier() + 1) * 0.2F);
         }
 
         return var1;
     }
 
-    private void id_4848() {
-        if (id_4805 != null) {
+    private void popTotem() {
+        if (fakePlayer != null) {
             if (mc.world != null) {
-                if (!id_4805.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
-                    id_4805.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                if (!fakePlayer.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
+                    fakePlayer.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
                 }
 
                 this.id_4809 = Math.max(0, this.id_4809 - 1);
-                id_4805.setStackInHand(Hand.OFF_HAND, ItemStack.EMPTY);
-                id_4805.clearStatusEffects();
-                id_4805.setHealth(1.0F);
-                id_4805.setAbsorptionAmount(8.0F);
-                id_4805.handleStatus((byte)35);
+                fakePlayer.setStackInHand(Hand.OFF_HAND, ItemStack.EMPTY);
+                fakePlayer.clearStatusEffects();
+                fakePlayer.setHealth(1.0F);
+                fakePlayer.setAbsorptionAmount(8.0F);
+                fakePlayer.handleStatus((byte)35);
                 mc.world
                     .playSound(
                         mc.player,
-                        id_4805.getX(),
-                        id_4805.getY(),
-                        id_4805.getZ(),
+                        fakePlayer.getX(),
+                        fakePlayer.getY(),
+                        fakePlayer.getZ(),
                         SoundEvents.ITEM_TOTEM_USE,
                         SoundCategory.PLAYERS,
                         1.0F,
                         1.0F
                     );
-                id_4805.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 900, 1));
-                id_4805.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 100, 1));
-                id_4805.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 800, 0));
+                fakePlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 900, 1));
+                fakePlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, 100, 1));
+                fakePlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.FIRE_RESISTANCE, 800, 0));
                 this.id_4808 = 0;
                 this.id_4810 = 1;
                 return;
@@ -280,55 +280,55 @@ public class FakePlayerModule extends ModuleBase {
         }
     }
 
-    private void id_4831() {
-        if (Cls_834.id_0025()) {
+    private void updateTotem() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (id_4805 != null && this.id_4803.id_0179() && !id_4805.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING) && this.id_4809 > 0) {
+        if (fakePlayer != null && this.autoTotem.isEnabled() && !fakePlayer.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING) && this.id_4809 > 0) {
             if (this.id_4810 > 0) {
                 this.id_4810--;
             } else {
-                id_4805.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                fakePlayer.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
             }
         }
     }
 
     private void id_4852() {
-        if (id_4805 != null && mc.player != null) {
-            Vec3d var1 = id_4805.getPos().subtract(mc.player.getPos());
-            if (var1.lengthSquared() < 1.0E-4) {
-                var1 = mc.player.getRotationVec(1.0F);
+        if (fakePlayer != null && mc.player != null) {
+            Vec3d rotationVec = fakePlayer.getPos().subtract(mc.player.getPos());
+            if (rotationVec.lengthSquared() < 1.0E-4) {
+                rotationVec = mc.player.getRotationVec(1.0F);
             }
 
-            Vec3d var2 = new Vec3d(var1.x, 0.0, var1.z);
-            if (!(var2.lengthSquared() < 1.0E-4)) {
-                Vec3d var3 = var2.normalize().multiply(0.34);
-                id_4805.setVelocity(var3.x, 0.18, var3.z);
-                id_4805.velocityModified = true;
+            Vec3d position = new Vec3d(rotationVec.x, 0.0, rotationVec.z);
+            if (!(position.lengthSquared() < 1.0E-4)) {
+                Vec3d position2 = position.normalize().multiply(0.34);
+                fakePlayer.setVelocity(position2.x, 0.18, position2.z);
+                fakePlayer.velocityModified = true;
             }
         }
     }
 
-    private void id_4845(boolean var1) {
-        if (Cls_834.id_0025()) {
+    private void playHitSound(boolean var1) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (mc.world != null && mc.player != null && id_4805 != null) {
+        if (mc.world != null && mc.player != null && fakePlayer != null) {
             mc.world
                 .playSound(
                     mc.player,
-                    id_4805.getX(),
-                    id_4805.getY(),
-                    id_4805.getZ(),
+                    fakePlayer.getX(),
+                    fakePlayer.getY(),
+                    fakePlayer.getZ(),
                     var1 ? SoundEvents.ENTITY_PLAYER_ATTACK_CRIT : SoundEvents.ENTITY_PLAYER_HURT,
                     SoundCategory.PLAYERS,
                     var1 ? 1.0F : 0.75F,
                     var1 ? 1.0F : 1.12F
                 );
             if (var1) {
-                mc.player.addCritParticles(id_4805);
+                mc.player.addCritParticles(fakePlayer);
             }
         }
     }

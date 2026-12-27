@@ -11,8 +11,8 @@ import us.m0vy.moondlc.m0vyguard.AmbienceModule;
 public abstract class ClientWorldMixin {
     @Inject(method = "getTimeOfDay", at = @At("RETURN"), cancellable = true)
     private void moondlc$onGetTimeOfDay(CallbackInfoReturnable<Long> cir) {
-        AmbienceModule amb = AmbienceModule.id_10313();
-        if (amb != null && amb.id_0007()) {
+        AmbienceModule amb = AmbienceModule.getInstance();
+        if (amb != null && amb.isEnabled()) {
             cir.setReturnValue(amb.id_7649(cir.getReturnValue()));
         }
     }

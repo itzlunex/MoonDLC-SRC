@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import us.m0vy.moondlc.m0vyguard.Cls_301;
+import us.m0vy.moondlc.m0vyguard.BlockCollisionShapeEvent;
 import us.movy.moondlc.MoondlcClientHooks;
 
 @Mixin(AbstractBlock.AbstractBlockState.class)
@@ -32,12 +32,12 @@ public abstract class BlockStateMixin {
         if (client == null || client.player == null || entityContext.getEntity() != client.player) {
             return;
         }
-        Cls_301 event = new Cls_301((BlockState)(Object)this, pos, cir.getReturnValue());
+        BlockCollisionShapeEvent event = new BlockCollisionShapeEvent((BlockState)(Object)this, pos, cir.getReturnValue());
         MoondlcClientHooks.post(event);
-        if (event.id_4319()) {
+        if (event.isCancelled()) {
             cir.setReturnValue(VoxelShapes.empty());
-        } else if (event.id_2914() != cir.getReturnValue()) {
-            cir.setReturnValue(event.id_2914());
+        } else if (event.getVoxelShape() != cir.getReturnValue()) {
+            cir.setReturnValue(event.getVoxelShape());
         }
     }
 }

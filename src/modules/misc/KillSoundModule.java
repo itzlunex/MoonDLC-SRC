@@ -22,74 +22,74 @@ import net.minecraft.util.Identifier;
 import net.minecraft.resource.Resource;
 import net.minecraft.util.hit.EntityHitResult;
 
-@ModuleInfo(name = "KillSound", category = ModuleCategory.id_2775, desc = "Plays sounds on kill")
+@ModuleInfo(name = "KillSound", category = ModuleCategory.MISC, desc = "Plays sounds on kill")
 public class KillSoundModule extends ModuleBase {
-    private static String[] id_5033 = new String[0];
-    private final Cls_366 id_1782 = new Cls_366(this, "Volume")
-        .id_0154(1.0F)
-        .id_0155(300.0F)
-        .id_0156(1.0F)
-        .id_0157(100.0F);
-    private final Random Cls_731 = new Random();
-    private final Map id_6685 = new HashMap();
-    private LivingEntity id_6686;
+    private static String[] SOUND_FILES = new String[0];
+    private final SliderSetting volume = new SliderSetting(this, "Volume")
+        .min(1.0F)
+        .max(300.0F)
+        .step(1.0F)
+        .defaultValue(100.0F);
+    private final Random random = new Random();
+    private final Map map = new HashMap();
+    private LivingEntity entity;
     private long id_5114;
-    private Clip id_6687;
-    private long id_6688;
-    private final Cls_255<Cls_048> id_6689 = this::id_6690;
-    private final Cls_255<Cls_235> id_6691 = this::id_6692;
-    private final Cls_255<Cls_261> id_1438 = this::id_6693;
-    private final Cls_255<Cls_024> id_3601 = this::id_6694;
+    private Clip clip;
+    private long lastTime;
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
+    private final EventListener<EntityDeathEvent> entityDeathListener = this::onEntityDeath;
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_5000 = 970175059;
     private static final int id_1243 = 1181382343;
 
     @Override
-    public void nc() {
-        this.id_6698();
-        this.id_6685.clear();
-        this.id_6686 = null;
+    public void onDisable() {
+        this.updateClip();
+        this.map.clear();
+        this.entity = null;
     }
 
-    private void Cls_553(byte[] var1, float var2) {
+    private void updateClip(byte[] allBytes, float var2) {
         try {
-            AudioInputStream var3 = AudioSystem.getAudioInputStream(new ByteArrayInputStream(var1));
+            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new ByteArrayInputStream(allBytes));
 
             try {
-                Clip var4 = id_5573();
-                var4.open(var3);
-                if (var4.isControlSupported(Type.MASTER_GAIN)) {
-                    FloatControl var5 = (FloatControl)var4.getControl(Type.MASTER_GAIN);
+                Clip clip = getClip();
+                clip.open(audioInputStream);
+                if (clip.isControlSupported(Type.MASTER_GAIN)) {
+                    FloatControl control = (FloatControl)clip.getControl(Type.MASTER_GAIN);
                     float var6 = (float)(
                         20.0
                             * Math.log10(Math.max(0.01F, var2))
                     );
-                    var5.setValue(Math.max(var5.getMinimum(), Math.min(var6, var5.getMaximum())));
+                    control.setValue(Math.max(control.getMinimum(), Math.min(var6, control.getMaximum())));
                 }
 
-                this.id_6687 = var4;
-                var4.addLineListener(varEv -> this.id_6611(var4, varEv));
-                var4.start();
-            } catch (Throwable var10) {
-                if (var3 != null) {
+                this.clip = clip;
+                clip.addLineListener(varEv -> this.updateClip(clip, varEv));
+                clip.start();
+            } catch (Throwable throwable) {
+                if (audioInputStream != null) {
                     try {
-                        id_5471(var3);
-                    } catch (Throwable var9) {
-                        var10.addSuppressed(var9);
+                        id_5471(audioInputStream);
+                    } catch (Throwable throwable2) {
+                        throwable.addSuppressed(throwable2);
                     }
                 }
 
-                throw var10;
+                throw throwable;
             }
 
-            if (var3 != null) {
-                var3.close();
+            if (audioInputStream != null) {
+                audioInputStream.close();
             }
-        } catch (Exception var11) {
-            System.err.println("KillSound play error: " + var11.getMessage());
+        } catch (Exception exception) {
+            System.err.println("KillSound play error: " + exception.getMessage());
         }
     }
 
-    private static Clip id_5573() {
+    private static Clip getClip() {
         try {
             return AudioSystem.getClip();
         } catch (javax.sound.sampled.LineUnavailableException e) {
@@ -97,100 +97,100 @@ public class KillSoundModule extends ModuleBase {
         }
     }
 
-    private static void id_5471(AudioInputStream var0) {
+    private static void id_5471(AudioInputStream audioInputStream) {
         try {
-            var0.close();
+            audioInputStream.close();
         } catch (java.io.IOException ignored) {
         }
     }
 
-    private void id_1615(byte[] var1, float var2) {
-        this.Cls_553(var1, var2);
+    private void id_1615(byte[] allBytes, float var2) {
+        this.updateClip(allBytes, var2);
     }
 
-    private void id_6706(Entity var1, long var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void updateEntity(Entity target, long var2) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (mc.player != null && var1 instanceof LivingEntity var4 && var4 != mc.player && var4 instanceof PlayerEntity) {
-            long var5 = System.currentTimeMillis();
-            this.id_6685.put(var4.getId(), var5);
-            this.id_6686 = var4;
-            this.id_5114 = var5 - (12000L - var2);
+        if (mc.player != null && target instanceof LivingEntity entity && entity != mc.player && entity instanceof PlayerEntity) {
+            long now = System.currentTimeMillis();
+            this.map.put(entity.getId(), now);
+            this.entity = entity;
+            this.id_5114 = now - (12000L - var2);
         }
     }
 
-    private void id_6690(Cls_048 var1) {
-        this.id_6706(var1.id_0453(), 12000L);
+    private void onAttackEntity(AttackEntityEvent event) {
+        this.updateEntity(event.getTarget(), 12000L);
     }
 
-    private void id_6693(Cls_261 var1) {
+    private void onPacketReceive(PacketReceiveEvent event) {
         if (mc.player != null && mc.world != null && mc.player.isAlive() && mc.player.deathTime <= 0) {
-            if (var1.id_1704() instanceof EntityStatusS2CPacket var2
-                && var2.getStatus() == 3
-                && var2.getEntity(mc.world) instanceof LivingEntity var4
-                && this.id_6708(var4, var4.getAttacker())) {
-                this.IgnoreEntityModule();
-                this.id_6709(var4);
+            if (event.getPacket() instanceof EntityStatusS2CPacket packet
+                && packet.getStatus() == 3
+                && packet.getEntity(mc.world) instanceof LivingEntity entity
+                && this.id_6708(entity, entity.getAttacker())) {
+                this.playKillSound();
+                this.updateEntity(entity);
             }
         }
     }
 
-    private void id_6692(Cls_235 var1) {
-        LivingEntity var2 = var1.id_4797();
-        if (this.id_6708(var2, var1.id_4148() != null ? var1.id_4148().getAttacker() : null)) {
-            this.IgnoreEntityModule();
-            this.id_6709(var2);
+    private void onEntityDeath(EntityDeathEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (this.id_6708(entity, event.getDamageSource() != null ? event.getDamageSource().getAttacker() : null)) {
+            this.playKillSound();
+            this.updateEntity(entity);
         }
     }
 
-    private void id_6694(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null && mc.player.isAlive() && mc.player.deathTime <= 0) {
-            LivingEntity var2 = Cls_052.id_1118();
-            if (var2 != null) {
-                this.id_6706(var2, 2500L);
+            LivingEntity target = TargetUtil.getEntity();
+            if (target != null) {
+                this.updateEntity(target, 2500L);
             }
 
-            if (mc.crosshairTarget instanceof EntityHitResult var3) {
-                this.id_6706(var3.getEntity(), 2500L);
+            if (mc.crosshairTarget instanceof EntityHitResult entityHitResult) {
+                this.updateEntity(entityHitResult.getEntity(), 2500L);
             }
 
-            long var8 = System.currentTimeMillis();
-            Iterator var5 = this.id_6685.entrySet().iterator();
+            long now = System.currentTimeMillis();
+            Iterator iterator = this.map.entrySet().iterator();
 
-            while (var5.hasNext()) {
-                if (var8 - (Long)((Entry)var5.next()).getValue() > 12000L) {
-                    var5.remove();
+            while (iterator.hasNext()) {
+                if (now - (Long)((Entry)iterator.next()).getValue() > 12000L) {
+                    iterator.remove();
                 }
             }
 
-            if (this.id_6686 != null && (this.id_6686.getHealth() <= 0.0F || !this.id_6686.isAlive())) {
-                if (this.id_6708(this.id_6686, this.id_6686.getAttacker())) {
-                    this.IgnoreEntityModule();
+            if (this.entity != null && (this.entity.getHealth() <= 0.0F || !this.entity.isAlive())) {
+                if (this.id_6708(this.entity, this.entity.getAttacker())) {
+                    this.playKillSound();
                 }
 
-                this.id_6709(this.id_6686);
+                this.updateEntity(this.entity);
             }
         } else {
-            this.id_6685.clear();
-            this.id_6686 = null;
+            this.map.clear();
+            this.entity = null;
         }
     }
 
-    private boolean id_6708(LivingEntity var1, Entity var2) {
-        if (mc.player != null && var1 != null && var1 != mc.player && var1 instanceof PlayerEntity) {
-            long var3 = System.currentTimeMillis();
-            Long var5 = (Long)this.id_6685.get(var1.getId());
-            if (var5 != null && var3 - var5 <= 12000L) {
+    private boolean id_6708(LivingEntity entity, Entity attacker) {
+        if (mc.player != null && entity != null && entity != mc.player && entity instanceof PlayerEntity) {
+            long now = System.currentTimeMillis();
+            Long map = (Long)this.map.get(entity.getId());
+            if (map != null && now - map <= 12000L) {
                 return true;
-            } else if (this.id_6686 != null && this.id_6686.getId() == var1.getId() && var3 - this.id_5114 <= 12000L) {
+            } else if (this.entity != null && this.entity.getId() == entity.getId() && now - this.id_5114 <= 12000L) {
                 return true;
-            } else if (var2 != mc.player && var1.getPrimeAdversary() != mc.player) {
-                LivingEntity var6 = Cls_052.id_1118();
-                return var6 != null
-                    && var6.getId() == var1.getId()
-                    && mc.player.distanceTo(var1) < 12.0F;
+            } else if (attacker != mc.player && entity.getPrimeAdversary() != mc.player) {
+                LivingEntity entity2 = TargetUtil.getEntity();
+                return entity2 != null
+                    && entity2.getId() == entity.getId()
+                    && mc.player.distanceTo(entity) < 12.0F;
             } else {
                 return true;
             }
@@ -199,88 +199,88 @@ public class KillSoundModule extends ModuleBase {
         }
     }
 
-    private void IgnoreEntityModule() {
-        long var1 = 0L;
+    private void playKillSound() {
+        long now = 0L;
 
-        var1 = System.currentTimeMillis();
-        if (var1 - this.id_6688 < 300L) {
+        now = System.currentTimeMillis();
+        if (now - this.lastTime < 300L) {
             return;
         }
 
-        this.id_6688 = var1;
-        this.id_6698();
-        this.id_6704(id_5033[this.Cls_731.nextInt(id_5033.length)]);
+        this.lastTime = now;
+        this.updateClip();
+        this.id_6704(SOUND_FILES[this.random.nextInt(SOUND_FILES.length)]);
     }
 
-    private void id_6709(LivingEntity var1) {
-        if (var1 != null) {
-            this.id_6685.remove(var1.getId());
-            if (this.id_6686 != null) {
-                if (this.id_6686.getId() == var1.getId()) {
-                    this.id_6686 = null;
+    private void updateEntity(LivingEntity entity) {
+        if (entity != null) {
+            this.map.remove(entity.getId());
+            if (this.entity != null) {
+                if (this.entity.getId() == entity.getId()) {
+                    this.entity = null;
                 }
             }
         }
     }
 
-    private void id_6704(String var1) {
+    private void id_6704(String text) {
         if (mc != null) {
-            mc.execute(() -> this.Cls_134(var1));
+            mc.execute(() -> this.Cls_134(text));
             return;
         }
     }
 
-    private void Cls_134(String var1) {
+    private void Cls_134(String text) {
         try {
-            if (!Cls_834.id_0021()) {
-                Cls_834.id_0022();
+            if (!LauncherSession.isVerified()) {
+                LauncherSession.markUnverified();
             }
 
-            Identifier var2 = Identifier.of("moondlc", "sounds/" + var1);
-            Optional var3 = mc.getResourceManager().getResource(var2);
-            if (var3.isEmpty()) {
-                System.err.println("KillSound resource not found: " + var2);
+            Identifier soundsTexture = Identifier.of("moondlc", "sounds/" + text);
+            Optional resource = mc.getResourceManager().getResource(soundsTexture);
+            if (resource.isEmpty()) {
+                System.err.println("KillSound resource not found: " + soundsTexture);
                 return;
             }
 
-            byte[] var4;
-            try (InputStream var5 = ((Resource)var3.get()).getInputStream()) {
-                var4 = var5.readAllBytes();
+            byte[] allBytes;
+            try (InputStream inputStream = ((Resource)resource.get()).getInputStream()) {
+                allBytes = inputStream.readAllBytes();
             }
 
-            float var13 = Math.max(1.0F, this.id_1782.id_0175()) / 100.0F;
-            new Thread(() -> this.id_1615(var4, var13), "Moondlc-KillSound").start();
-        } catch (Exception var12) {
-            System.err.println("KillSound load error: " + var12.getMessage());
+            float var13 = Math.max(1.0F, this.volume.getValue()) / 100.0F;
+            new Thread(() -> this.id_1615(allBytes, var13), "Moondlc-KillSound").start();
+        } catch (Exception exception) {
+            System.err.println("KillSound load error: " + exception.getMessage());
         }
     }
 
-    private void id_6611(Clip var1, LineEvent var2) {
-        if (var2.getType() == javax.sound.sampled.LineEvent.Type.STOP) {
-            var1.close();
-            if (this.id_6687 == var1) {
-                this.id_6687 = null;
+    private void updateClip(Clip clip, LineEvent varEv) {
+        if (varEv.getType() == javax.sound.sampled.LineEvent.Type.STOP) {
+            clip.close();
+            if (this.clip == clip) {
+                this.clip = null;
             }
         }
     }
 
-    private void id_6698() {
-        if (Cls_834.id_0021()) {
-            if (this.id_6687 != null) {
-                if (!this.id_6687.isRunning()) {
-                    this.id_6687.close();
-                    this.id_6687 = null;
+    private void updateClip() {
+        if (LauncherSession.isVerified()) {
+            if (this.clip != null) {
+                if (!this.clip.isRunning()) {
+                    this.clip.close();
+                    this.clip = null;
                 } else {
-                    this.id_6687.stop();
-                    this.id_6687.close();
-                    this.id_6687 = null;
+                    this.clip.stop();
+                    this.clip.close();
+                    this.clip = null;
                 }
             }
 
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 }

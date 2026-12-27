@@ -4,19 +4,19 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.LivingEntity;
 
 public class Cls_428 {
-    private final LivingEntity id_7280;
-    private final DamageSource id_7281;
+    private final LivingEntity entity;
+    private final DamageSource damageSource;
 
-    public Cls_428(LivingEntity var1, DamageSource var2) {
-        this.id_7280 = var1;
-        this.id_7281 = var2;
+    public Cls_428(LivingEntity entity, DamageSource damageSource) {
+        this.entity = entity;
+        this.damageSource = damageSource;
     }
 
-    public DamageSource id_1745() {
-        return this.id_7281;
+    public DamageSource getDamageSource() {
+        return this.damageSource;
     }
 
-    public LivingEntity id_7284() {
-        return this.id_7280;
+    public LivingEntity getEntity() {
+        return this.entity;
     }
 }

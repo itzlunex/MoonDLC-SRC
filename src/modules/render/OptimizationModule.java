@@ -5,59 +5,59 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.block.entity.BlockEntity;
 
-@ModuleInfo(name = "Optimization", category = ModuleCategory.Cls_213, desc = "Reduces expensive client rendering work")
+@ModuleInfo(name = "Optimization", category = ModuleCategory.RENDER, desc = "Reduces expensive client rendering work")
 public class OptimizationModule extends ModuleBase {
-    private final Cls_214 id_6919 = new Cls_214(this, "Disable Particles").id_0305(false);
-    private final Cls_214 Cls_763 = new Cls_214(this, "Particle Budget").id_0305(true);
-    private final Cls_366 id_6920 = new Cls_366(this, "Particles Per Tick", this::id_6921)
-        .id_0154(16.0F)
-        .id_0155(1024.0F)
-        .id_0156(16.0F)
-        .id_0157(256.0F);
-    private final Cls_214 id_6815 = new Cls_214(this, "Disable Block Entities").id_0305(false);
-    private final Cls_214 id_6922 = new Cls_214(this, "Block Entity Distance").id_0305(true);
-    private final Cls_366 id_6923 = new Cls_366(this, "Block Entity Range", this::id_6924)
-        .id_0154(8.0F)
-        .id_0155(128.0F)
-        .id_0156(4.0F)
-        .id_0157(64.0F);
-    private final Cls_214 id_6925 = new Cls_214(this, "Entity Distance").id_0305(false);
-    private final Cls_366 id_6926 = new Cls_366(this, "Entity Range", this::id_2337)
-        .id_0154(16.0F)
-        .id_0155(256.0F)
-        .id_0156(8.0F)
-        .id_0157(128.0F);
-    private final Cls_214 id_6927 = new Cls_214(this, "Cull Invisible Entities").id_0305(false);
-    private final Cls_214 id_6928 = new Cls_214(this, "Disable Weather").id_0305(false);
-    private final Cls_214 id_6929 = new Cls_214(this, "Disable Clouds").id_0305(false);
-    private final Cls_214 id_6930 = new Cls_214(this, "Disable Enchant Glint").id_0305(false);
-    private final Cls_214 id_6931 = new Cls_214(this, "Disable Nausea").id_0305(true);
+    private final BooleanSetting disableParticles = new BooleanSetting(this, "Disable Particles").defaultValue(false);
+    private final BooleanSetting particleBudget = new BooleanSetting(this, "Particle Budget").defaultValue(true);
+    private final SliderSetting particlesPerTick = new SliderSetting(this, "Particles Per Tick", this::id_6921)
+        .min(16.0F)
+        .max(1024.0F)
+        .step(16.0F)
+        .defaultValue(256.0F);
+    private final BooleanSetting disableBlockEntities = new BooleanSetting(this, "Disable Block Entities").defaultValue(false);
+    private final BooleanSetting blockEntityDistance = new BooleanSetting(this, "Block Entity Distance").defaultValue(true);
+    private final SliderSetting blockEntityRange = new SliderSetting(this, "Block Entity Range", this::id_6924)
+        .min(8.0F)
+        .max(128.0F)
+        .step(4.0F)
+        .defaultValue(64.0F);
+    private final BooleanSetting entityDistance = new BooleanSetting(this, "Entity Distance").defaultValue(false);
+    private final SliderSetting entityRange = new SliderSetting(this, "Entity Range", this::id_2337)
+        .min(16.0F)
+        .max(256.0F)
+        .step(8.0F)
+        .defaultValue(128.0F);
+    private final BooleanSetting cullInvisibleEntities = new BooleanSetting(this, "Cull Invisible Entities").defaultValue(false);
+    private final BooleanSetting disableWeather = new BooleanSetting(this, "Disable Weather").defaultValue(false);
+    private final BooleanSetting disableClouds = new BooleanSetting(this, "Disable Clouds").defaultValue(false);
+    private final BooleanSetting disableEnchantGlint = new BooleanSetting(this, "Disable Enchant Glint").defaultValue(false);
+    private final BooleanSetting disableNausea = new BooleanSetting(this, "Disable Nausea").defaultValue(true);
     private int id_4129;
-    private static OptimizationModule id_6932;
-    private final Cls_255<Cls_024> id_6933 = this::id_6934;
+    private static OptimizationModule instance;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_1399 = 11398020;
     private static final int id_6935 = 948421357;
 
     public OptimizationModule() {
-        id_6932 = this;
+        instance = this;
     }
 
     public boolean id_6937() {
-        return this.id_0007() && this.id_6930.id_0179();
+        return this.isEnabled() && this.disableEnchantGlint.isEnabled();
     }
 
-    public static OptimizationModule id_6938() {
-        return id_6932;
+    public static OptimizationModule getInstance() {
+        return instance;
     }
 
-    public boolean id_6939(ParticleEffect var1) {
+    public boolean id_6939(ParticleEffect particleEffect) {
         boolean var2 = false;
 
-        if (this.id_0007()) {
-            if (!this.id_6919.id_0179()) {
-                if (!this.Cls_763.id_0179()) {
+        if (this.isEnabled()) {
+            if (!this.disableParticles.isEnabled()) {
+                if (!this.particleBudget.isEnabled()) {
                     var2 = true;
-                } else if (this.id_4129 < Math.round(this.id_6920.id_1840())) {
+                } else if (this.id_4129 < Math.round(this.particlesPerTick.getCurrentValue())) {
                     this.id_4129++;
                     var2 = true;
                 } else {
@@ -74,69 +74,69 @@ public class OptimizationModule extends ModuleBase {
     }
 
     public boolean id_6941() {
-        return this.id_0007() && this.id_6919.id_0179();
+        return this.isEnabled() && this.disableParticles.isEnabled();
     }
 
     private boolean id_6921() {
-        int var5 = this.Cls_763.id_0179() && !this.id_6919.id_0179() ? 0 : 1;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = this.particleBudget.isEnabled() && !this.disableParticles.isEnabled() ? 0 : 1;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 2773;
         }
 
         return var5 != 0;
     }
 
-    private void id_6934(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         this.id_4129 = 0;
     }
 
     private boolean id_2337() {
-        return !this.id_6925.id_0179();
+        return !this.entityDistance.isEnabled();
     }
 
     private boolean id_6924() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_6922.id_0179() || this.id_6815.id_0179();
+            return !this.blockEntityDistance.isEnabled() || this.disableBlockEntities.isEnabled();
         }
     }
 
-    public boolean id_6943(BlockEntity var1) {
-        if (!this.id_0007() || var1 == null) {
+    public boolean id_6943(BlockEntity blockEntity) {
+        if (!this.isEnabled() || blockEntity == null) {
             return true;
-        } else if (this.id_6815.id_0179()) {
+        } else if (this.disableBlockEntities.isEnabled()) {
             return false;
-        } else if (this.id_6922.id_0179() && mc.player != null) {
-            double var2 = this.id_6923.id_1840();
-            return mc.player.squaredDistanceTo(var1.getPos().toCenterPos()) <= var2 * var2;
+        } else if (this.blockEntityDistance.isEnabled() && mc.player != null) {
+            double blockEntityRange = this.blockEntityRange.getCurrentValue();
+            return mc.player.squaredDistanceTo(blockEntity.getPos().toCenterPos()) <= blockEntityRange * blockEntityRange;
         } else {
             return true;
         }
     }
 
-    public boolean id_6944(Entity var1) {
-        if (!this.id_0007() || var1 == null || var1 == mc.player || var1 instanceof PlayerEntity) {
+    public boolean isInvisible(Entity entity) {
+        if (!this.isEnabled() || entity == null || entity == mc.player || entity instanceof PlayerEntity) {
             return true;
-        } else if (this.id_6927.id_0179() && var1.isInvisible()) {
+        } else if (this.cullInvisibleEntities.isEnabled() && entity.isInvisible()) {
             return false;
-        } else if (this.id_6925.id_0179() && mc.player != null) {
-            double var2 = this.id_6926.id_1840();
-            return mc.player.squaredDistanceTo(var1) <= var2 * var2;
+        } else if (this.entityDistance.isEnabled() && mc.player != null) {
+            double entityRange = this.entityRange.getCurrentValue();
+            return mc.player.squaredDistanceTo(entity) <= entityRange * entityRange;
         } else {
             return true;
         }
     }
 
     public boolean id_6945() {
-        return this.id_0007() && this.id_6931.id_0179();
+        return this.isEnabled() && this.disableNausea.isEnabled();
     }
 
     public boolean id_6946() {
-        return this.id_0007() && this.id_6928.id_0179();
+        return this.isEnabled() && this.disableWeather.isEnabled();
     }
 
     public boolean id_6948() {
-        return this.id_0007() && this.id_6929.id_0179();
+        return this.isEnabled() && this.disableClouds.isEnabled();
     }
 }

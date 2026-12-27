@@ -8,11 +8,11 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 public interface ILivingEntityRendererAccessor<S extends LivingEntityRenderState, M extends EntityModel<? super S>> {
     @Invoker("addFeature")
-    boolean callAddFeature(FeatureRenderer<S, M> var1);
+    boolean callAddFeature(FeatureRenderer<S, M> featureRenderer);
 
     @Invoker("setupTransforms")
-    void callSetupTransforms(LivingEntityRenderState var1, MatrixStack var2, float var3, float var4);
+    void callSetupTransforms(LivingEntityRenderState livingEntityRenderState, MatrixStack matrices, float var3, float var4);
 
     @Invoker("scale")
-    void callScale(LivingEntityRenderState var1, MatrixStack var2);
+    void callScale(LivingEntityRenderState livingEntityRenderState, MatrixStack matrices);
 }

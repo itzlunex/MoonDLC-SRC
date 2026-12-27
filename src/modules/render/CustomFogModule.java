@@ -1,34 +1,34 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "CustomFog", category = ModuleCategory.Cls_213, desc = "Customizes game fog distances and colors")
+@ModuleInfo(name = "CustomFog", category = ModuleCategory.RENDER, desc = "Customizes game fog distances and colors")
 public class CustomFogModule extends ModuleBase {
-    private final Cls_528 id_7436 = new Cls_528(this, "Distance")
-        .id_1019(-10.0F)
-        .id_4258(500.0F)
-        .id_4259(1.0F)
-        .id_4260(10.0F)
-        .id_4261(50.0F);
-    private final Cls_214 id_5729 = new Cls_214(this, "Custom Color").id_0305(false);
-    private final Cls_208 id_5645 = new Cls_208(this, "Color", this::id_4309)
-        .id_0303(
-            new Cls_349(
+    private final RangeSetting distance = new RangeSetting(this, "Distance")
+        .computeRangeSetting(-10.0F)
+        .max(500.0F)
+        .step(1.0F)
+        .defaultLower(10.0F)
+        .defaultUpper(50.0F);
+    private final BooleanSetting customColor = new BooleanSetting(this, "Custom Color").defaultValue(false);
+    private final ColorSetting color = new ColorSetting(this, "Color", this::id_4309)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_366 Cls_234 = new Cls_366(this, "Blur Strength")
-        .id_0154(0.0F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 id_7437 = new Cls_366(this, "Blur Offset")
-        .id_0154(-100.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F)
-        .id_0157(0.0F);
-    private final Cls_214 Cls_003 = new Cls_214(this, "No Sky Blur").id_0305(false);
+    private final SliderSetting blurStrength = new SliderSetting(this, "Blur Strength")
+        .min(0.0F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting blurOffset = new SliderSetting(this, "Blur Offset")
+        .min(-100.0F)
+        .max(100.0F)
+        .step(1.0F)
+        .defaultValue(0.0F);
+    private final BooleanSetting noSkyBlur = new BooleanSetting(this, "No Sky Blur").defaultValue(false);
     private static CustomFogModule instance;
     private static final int id_7438 = -1321751108;
     private static final int id_7439 = -308587178;
@@ -42,39 +42,39 @@ public class CustomFogModule extends ModuleBase {
         return instance;
     }
 
-    public boolean id_2784(Object var1) {
-        return this.id_0007();
+    public boolean id_2784(Object object) {
+        return this.isEnabled();
     }
 
     private boolean id_4309() {
-        return !this.id_5729.id_0179();
+        return !this.customColor.isEnabled();
     }
 
-    public Cls_349 id_7442() {
-        return this.id_5645.id_0337();
+    public ClientColor getColor() {
+        return this.color.getColor();
     }
 
-    public Cls_366 id_7444() {
-        return this.id_7437;
+    public SliderSetting getBlurOffset() {
+        return this.blurOffset;
     }
 
-    public boolean id_6101(Object var1) {
-        return this.id_0007();
+    public boolean id_6101(Object object) {
+        return this.isEnabled();
     }
 
-    public Cls_214 Cls_761() {
-        return this.Cls_003;
+    public BooleanSetting getNoSkyBlur() {
+        return this.noSkyBlur;
     }
 
-    public Cls_214 id_7445() {
-        return this.id_5729;
+    public BooleanSetting getCustomColor() {
+        return this.customColor;
     }
 
-    public Cls_366 id_7446() {
-        return this.Cls_234;
+    public SliderSetting getBlurStrength() {
+        return this.blurStrength;
     }
 
-    public Cls_528 id_7447() {
-        return this.id_7436;
+    public RangeSetting getDistance() {
+        return this.distance;
     }
 }

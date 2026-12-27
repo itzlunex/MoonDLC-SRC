@@ -4,31 +4,31 @@ import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
 import net.minecraft.network.packet.s2c.play.UpdateSelectedSlotS2CPacket;
 import us.movy.moondlc.mixin.accessors.PlayerPositionAccessor;
 
-@ModuleInfo(name = "No Desync", category = ModuleCategory.id_2773, desc = "Prevents client-server desynchronization")
+@ModuleInfo(name = "No Desync", category = ModuleCategory.MOVEMENT, desc = "Prevents client-server desynchronization")
 public class NoDesyncModule extends ModuleBase {
-    private final Cls_214 id_8109 = new Cls_214(this, "No Rotate").id_0305(true);
-    private final Cls_255<Cls_261> id_2570 = this::id_8966;
+    private final BooleanSetting noRotate = new BooleanSetting(this, "No Rotate").defaultValue(true);
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
     private static final int id_6813 = -29511760;
     private static final int id_6744 = 295350290;
 
-    private void id_8966(Cls_261 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onPacketReceive(PacketReceiveEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
         if (mc.player != null) {
-            if (var1.id_1704() instanceof UpdateSelectedSlotS2CPacket) {
-                var1.id_4322();
-                id_3873.id_7150(mc.player.getInventory().selectedSlot);
+            if (event.getPacket() instanceof UpdateSelectedSlotS2CPacket) {
+                event.cancel();
+                SlotActions.id_7150(mc.player.getInventory().selectedSlot);
             }
 
-            if (this.id_8109.id_0179() && var1.id_1704() instanceof PlayerPositionLookS2CPacket) {
-                PlayerPositionLookS2CPacket var2 = (PlayerPositionLookS2CPacket)var1.id_1704();
-                if (var2.change() != null) {
-                    PlayerPositionAccessor var3 = (PlayerPositionAccessor)(Object)var2.change();
-                    var3.setYaw(mc.player.getYaw());
-                    var3.setPitch(mc.player.getPitch());
+            if (this.noRotate.isEnabled() && event.getPacket() instanceof PlayerPositionLookS2CPacket) {
+                PlayerPositionLookS2CPacket packet = (PlayerPositionLookS2CPacket)event.getPacket();
+                if (packet.change() != null) {
+                    PlayerPositionAccessor change = (PlayerPositionAccessor)(Object)packet.change();
+                    change.setYaw(mc.player.getYaw());
+                    change.setPitch(mc.player.getPitch());
                 }
             }
         }

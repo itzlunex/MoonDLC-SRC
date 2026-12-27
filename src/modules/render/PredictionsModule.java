@@ -32,85 +32,85 @@ import net.minecraft.world.RaycastContext.ShapeType;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Predictions", category = ModuleCategory.Cls_213, desc = "Predicts projectile trajectories")
+@ModuleInfo(name = "Predictions", category = ModuleCategory.RENDER, desc = "Predicts projectile trajectories")
 public class PredictionsModule extends ModuleBase {
-    private final Cls_214 id_9272 = new Cls_214(this, "Ender Pearl").id_0305(true);
-    private final Cls_214 id_4523 = new Cls_214(this, "Trident").id_0305(false);
-    private final Cls_214 Cls_266 = new Cls_214(this, "Arrow").id_0305(false);
-    private final Cls_214 id_10467 = new Cls_214(this, "Through walls").id_0305(true);
-    private final Cls_214 id_11691 = new Cls_214(this, "Friendly indicator").id_0305(false);
-    private final Cls_208 id_4839 = new Cls_208(this, "Friend Color", this::id_11692)
-        .id_0303(new Cls_349(0.0F, 255.0F, 0.0F, 255.0F));
-    private final Cls_214 id_11693 = new Cls_214(this, "Show Thrower").id_0305(true);
-    private final Cls_208 id_7757 = new Cls_208(this, "Panel Color")
-        .id_0303(
-            new Cls_349(
+    private final BooleanSetting enderPearl = new BooleanSetting(this, "Ender Pearl").defaultValue(true);
+    private final BooleanSetting trident = new BooleanSetting(this, "Trident").defaultValue(false);
+    private final BooleanSetting arrow = new BooleanSetting(this, "Arrow").defaultValue(false);
+    private final BooleanSetting throughWalls = new BooleanSetting(this, "Through walls").defaultValue(true);
+    private final BooleanSetting friendlyIndicator = new BooleanSetting(this, "Friendly indicator").defaultValue(false);
+    private final ColorSetting friendColor = new ColorSetting(this, "Friend Color", this::id_11692)
+        .defaultColor(new ClientColor(0.0F, 255.0F, 0.0F, 255.0F));
+    private final BooleanSetting showThrower = new BooleanSetting(this, "Show Thrower").defaultValue(true);
+    private final ColorSetting panelColor = new ColorSetting(this, "Panel Color")
+        .defaultColor(
+            new ClientColor(
                 18.0F,
                 19.0F,
                 24.0F,
                 142.0F
             )
         );
-    private final Cls_214 id_11161 = new Cls_214(this, "Liquid").id_0305(false);
-    private final List<id_11693> id_3908 = new ArrayList<>();
-    private final Cls_255<Cls_657> id_6447 = this::id_9638;
-    private final Cls_255<Cls_021> id_11030 = this::id_11191;
+    private final BooleanSetting liquid = new BooleanSetting(this, "Liquid").defaultValue(false);
+    private final List<PredictedImpact> predictedImpacts = new ArrayList<>();
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_6185 = -510387573;
     private static final int Cls_031 = -1398970839;
 
-    private void id_11191(Cls_021 var1) {
-        this.id_11694(var1);
+    private void onRender2D(Render2DEvent event) {
+        this.render(event);
     }
 
-    private Vec3d id_11217(Entity var1, Vec3d var2) {
-        Vec3d var3 = var2;
-        var3 = var1.isTouchingWater()
-            ? var3.multiply(0.8)
-            : var3.multiply(0.99);
-        if (!var1.hasNoGravity()) {
-            var3 = var3.subtract(0.0, 0.03, 0.0);
+    private Vec3d computePosition(Entity entity, Vec3d velocity) {
+        Vec3d velocity2 = velocity;
+        velocity2 = entity.isTouchingWater()
+            ? velocity2.multiply(0.8)
+            : velocity2.multiply(0.99);
+        if (!entity.hasNoGravity()) {
+            velocity2 = velocity2.subtract(0.0, 0.03, 0.0);
         }
 
-        return var3;
+        return velocity2;
     }
 
-    private void id_11696(Cls_657 var1) {
-        MatrixStack var2 = var1.id_0335();
-        this.id_3908.clear();
+    private void drawStack(Render3DEvent event) {
+        MatrixStack matrices = event.getMatrices();
+        this.predictedImpacts.clear();
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA, SrcFactor.ONE, DstFactor.ZERO);
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
-        for (Entity var4 : mc.world.getEntities()) {
-            boolean var5 = var4 instanceof EnderPearlEntity;
-            boolean var6 = var4 instanceof TridentEntity var7 && !var7.isNoClip() && !var7.groundCollision;
-            boolean var14 = var4 instanceof ArrowEntity;
-            if ((var5 && this.id_9272.id_0179() || var6 && this.id_4523.id_0179() || var14 && this.Cls_266.id_0179())
-                && (!var14 && !var6 || !(var4.getVelocity().lengthSquared() < 0.001))) {
-                UUID var8 = ((ProjectileEntity)var4).getOwner() != null ? ((ProjectileEntity)var4).getOwner().getUuid() : null;
-                PlayerEntity var9 = var8 != null ? mc.world.getPlayerByUuid(var8) : null;
-                boolean var10 = false;
-                String var11 = "Unknown";
-                if (var9 != null) {
-                    String var12 = var9.getName().getString();
-                    var10 = Moondlc.getInstance().getFriendManager().id_0177(var12) || var12.equals(mc.getSession().getUsername());
-                    var11 = mc.getSession().getUsername().equals(var12) ? "You" : var12;
+        for (Entity entity : mc.world.getEntities()) {
+            boolean var5 = entity instanceof EnderPearlEntity;
+            boolean var6 = entity instanceof TridentEntity tridentEntity && !tridentEntity.isNoClip() && !tridentEntity.groundCollision;
+            boolean var14 = entity instanceof ArrowEntity;
+            if ((var5 && this.enderPearl.isEnabled() || var6 && this.trident.isEnabled() || var14 && this.arrow.isEnabled())
+                && (!var14 && !var6 || !(entity.getVelocity().lengthSquared() < 0.001))) {
+                UUID uuid = ((ProjectileEntity)entity).getOwner() != null ? ((ProjectileEntity)entity).getOwner().getUuid() : null;
+                PlayerEntity player = uuid != null ? mc.world.getPlayerByUuid(uuid) : null;
+                boolean isFriend = false;
+                String thrower = "Unknown";
+                if (player != null) {
+                    String name = player.getName().getString();
+                    isFriend = Moondlc.getInstance().getFriendManager().isFriend(name) || name.equals(mc.getSession().getUsername());
+                    thrower = mc.getSession().getUsername().equals(name) ? "You" : name;
                 }
 
-                ItemStack var15;
-                if (var4 instanceof ThrownItemEntity var13) {
-                    var15 = var13.getStack();
-                } else if (var4 instanceof TridentEntity) {
-                    var15 = new ItemStack(Items.TRIDENT);
-                } else if (var4 instanceof ArrowEntity) {
-                    var15 = new ItemStack(Items.ARROW);
+                ItemStack stack;
+                if (entity instanceof ThrownItemEntity thrownItemEntity) {
+                    stack = thrownItemEntity.getStack();
+                } else if (entity instanceof TridentEntity) {
+                    stack = new ItemStack(Items.TRIDENT);
+                } else if (entity instanceof ArrowEntity) {
+                    stack = new ItemStack(Items.ARROW);
                 } else {
-                    var15 = new ItemStack(Items.ENDER_PEARL);
+                    stack = new ItemStack(Items.ENDER_PEARL);
                 }
 
-                this.id_10521(var4, var10, var15, var11, var2);
+                this.drawStack(entity, isFriend, stack, thrower, matrices);
             }
         }
 
@@ -119,94 +119,94 @@ public class PredictionsModule extends ModuleBase {
         RenderSystem.disableBlend();
     }
 
-    private void id_11694(Cls_021 var1) {
-        Cls_721 var2 = var1.id_0821();
-        MatrixStack var3 = var2.getMatrices();
-        Cls_481 var4 = Cls_295.id_2372.id_1295(7.0F);
+    private void render(Render2DEvent event) {
+        ClientDrawContext context = event.getContext();
+        MatrixStack matrices = context.getMatrices();
+        SizedFont font = MsdfFonts.SEMIBOLD.withSize(7.0F);
 
-        for (id_11693 var6 : this.id_3908) {
-            Vec2f var7 = Cls_027.id_0878(new Vec3d(var6.id_1297.x, var6.id_1297.y, var6.id_1297.z));
-            if (var7 != null) {
+        for (PredictedImpact predictedImpact : this.predictedImpacts) {
+            Vec2f vec2f = ProjectionUtil.computeVec2f(new Vec3d(predictedImpact.pos.x, predictedImpact.pos.y, predictedImpact.pos.z));
+            if (vec2f != null) {
                 float var8 = 4.0F;
                 float var9 = 4.0F;
-                float var10 = 1.0F;
-                float var11 = 16.0F * var10;
-                String var12 = String.format("%.1fs", var6.id_7160 * 50 / 1000.0);
-                float var13 = var4.id_0234(var12);
-                float var14 = Math.max(var11, var13) + var8 * 2.0F;
-                float var15 = var9 * 2.0F + var11 + 2.0F + var4.id_8276();
-                float var16 = var7.x - var14 / 2.0F;
-                float var17 = var7.y;
-                if (this.id_11161.id_0179()) {
-                    var2.drawLiquidGlass(var16, var17, var14, var15, 1.0F, Cls_691.all(2.0F), this.id_7757.id_0337(), true);
+                float x3 = 1.0F;
+                float var11 = 16.0F * x3;
+                String text = String.format("%.1fs", predictedImpact.ticks * 50 / 1000.0);
+                float width = font.getWidth(text);
+                float width3 = Math.max(var11, width) + var8 * 2.0F;
+                float height = var9 * 2.0F + var11 + 2.0F + font.getSize();
+                float x = vec2f.x - width3 / 2.0F;
+                float y = vec2f.y;
+                if (this.liquid.isEnabled()) {
+                    context.drawLiquidGlass(x, y, width3, height, 1.0F, BorderRadius.all(2.0F), this.panelColor.getColor(), true);
                 } else {
-                    var2.drawRoundedRect(var16, var17, var14, var15, Cls_691.all(2.0F), this.id_7757.id_0337());
+                    context.drawRoundedRect(x, y, width3, height, BorderRadius.all(2.0F), this.panelColor.getColor());
                 }
 
-                float var18 = var16 + (var14 - var11) / 2.0F;
-                float var19 = var17 + var9;
-                var2.drawItem(var6.id_5052, var18, var19, var10);
-                float var20 = var16 + (var14 - var13) / 2.0F;
-                float var21 = var17 + var9 + var11 + 2.0F;
-                var2.drawText(var4, var12, var20, var21, Cls_312.id_2373());
-                if (this.id_11693.id_0179() && !var6.id_10953.contains("Unknown")) {
-                    float var22 = var4.id_0234(var6.id_10953);
-                    float var23 = var7.x - var22 / 2.0F;
-                    float var24 = var17 + var15 + 2.0F;
-                    Cls_349 var25 = var6.id_8994 && this.id_11691.id_0179() ? this.id_4839.id_0337() : Cls_312.id_2373();
-                    var2.drawText(var4, var6.id_10953, var23, var24, var25);
+                float x2 = x + (width3 - var11) / 2.0F;
+                float y2 = y + var9;
+                context.drawItem(predictedImpact.stack, x2, y2, x3);
+                float x4 = x + (width3 - width) / 2.0F;
+                float y3 = y + var9 + var11 + 2.0F;
+                context.drawText(font, text, x4, y3, ThemeColorSetting.computeColor());
+                if (this.showThrower.isEnabled() && !predictedImpact.thrower.contains("Unknown")) {
+                    float width2 = font.getWidth(predictedImpact.thrower);
+                    float x5 = vec2f.x - width2 / 2.0F;
+                    float y4 = y + height + 2.0F;
+                    ClientColor black = predictedImpact.isFriend && this.friendlyIndicator.isEnabled() ? this.friendColor.getColor() : ThemeColorSetting.computeColor();
+                    context.drawText(font, predictedImpact.thrower, x5, y4, black);
                 }
             }
         }
     }
 
-    private void id_9638(Cls_657 var1) {
-        this.id_11696(var1);
+    private void onRender3D(Render3DEvent event) {
+        this.drawStack(event);
     }
 
     private boolean id_11692() {
-        return !this.id_11691.id_0179();
+        return !this.friendlyIndicator.isEnabled();
     }
 
-    private void id_10521(Entity var1, boolean var2, ItemStack var3, String var4, MatrixStack var5) {
-        Cls_349 var6 = var2 && this.id_11691.id_0179() ? this.id_4839.id_0337() : Cls_312.AutoToolModule();
-        Vec3d var7 = var1.getVelocity();
-        Vec3d var8 = var1.getPos();
-        int var10 = 0;
-        float var11 = var6.id_0349() / 255.0F;
-        float var12 = var6.id_0325() / 255.0F;
-        float var13 = var6.id_0352() / 255.0F;
-        float var14 = var6.id_0326() / 255.0F;
+    private void drawStack(Entity entity, boolean isFriend, ItemStack stack, String thrower, MatrixStack matrices) {
+        ClientColor color = isFriend && this.friendlyIndicator.isEnabled() ? this.friendColor.getColor() : ThemeColorSetting.AutoToolModule();
+        Vec3d velocity = entity.getVelocity();
+        Vec3d pos = entity.getPos();
+        int ticks = 0;
+        float red = color.getRed() / 255.0F;
+        float green = color.getGreen() / 255.0F;
+        float blue = color.getBlue() / 255.0F;
+        float alpha = color.getAlpha() / 255.0F;
 
-        for (int var15 = 0; var15 <= 149; var15++) {
-            Vec3d var9 = var8;
-            var8 = var8.add(var7);
-            var7 = this.id_11217(var1, var7);
-            boolean var16 = this.id_10467.id_0179();
-            Matrix4f var17 = var5.peek().getPositionMatrix();
-            BufferBuilder var18 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-            if (var16) {
-                var18.vertex(var17, (float)var9.x, (float)var9.y, (float)var9.z).color(var11, var12, var13, var14);
+        for (int i = 0; i <= 149; i++) {
+            Vec3d start = pos;
+            pos = pos.add(velocity);
+            velocity = this.computePosition(entity, velocity);
+            boolean throughWalls = this.throughWalls.isEnabled();
+            Matrix4f matrix = matrices.peek().getPositionMatrix();
+            BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+            if (throughWalls) {
+                buffer.vertex(matrix, (float)start.x, (float)start.y, (float)start.z).color(red, green, blue, alpha);
             }
 
-            BlockHitResult var19 = mc.world.raycast(new RaycastContext(var9, var8, ShapeType.COLLIDER, FluidHandling.NONE, var1));
-            if (var19.getType() == Type.BLOCK) {
-                var8 = var19.getPos();
+            BlockHitResult blockHitResult = mc.world.raycast(new RaycastContext(start, pos, ShapeType.COLLIDER, FluidHandling.NONE, entity));
+            if (blockHitResult.getType() == Type.BLOCK) {
+                pos = blockHitResult.getPos();
             }
 
-            if (var16) {
-                var18.vertex(var17, (float)var8.x, (float)var8.y, (float)var8.z).color(var11, var12, var13, var14);
-                BufferRenderer.drawWithGlobalProgram(var18.end());
+            if (throughWalls) {
+                buffer.vertex(matrix, (float)pos.x, (float)pos.y, (float)pos.z).color(red, green, blue, alpha);
+                BufferRenderer.drawWithGlobalProgram(buffer.end());
             } else {
-                var18.end();
+                buffer.end();
             }
 
-            if (var19.getType() == Type.BLOCK || var8.y < -128.0) {
-                this.id_3908.add(new id_11693(var8, var10, var2, var3, var4));
+            if (blockHitResult.getType() == Type.BLOCK || pos.y < -128.0) {
+                this.predictedImpacts.add(new PredictedImpact(pos, ticks, isFriend, stack, thrower));
                 break;
             }
 
-            var10++;
+            ticks++;
         }
     }
 }

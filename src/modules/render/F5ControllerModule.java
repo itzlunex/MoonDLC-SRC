@@ -3,75 +3,75 @@ package us.m0vy.moondlc.m0vyguard;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-@ModuleInfo(name = "F5 Controller", category = ModuleCategory.Cls_213, desc = "Smooth third-person camera")
+@ModuleInfo(name = "F5 Controller", category = ModuleCategory.RENDER, desc = "Smooth third-person camera")
 public class F5ControllerModule extends ModuleBase {
-    private static F5ControllerModule id_1413;
-    private final Cls_575 id_1414 = new Cls_575(this, "Animation Type");
-    private final Cls_743 id_1415 = new Cls_743(this.id_1414, "Smooth").id_1416();
-    private final Cls_743 id_1417 = new Cls_743(this.id_1414, "Bounce");
-    private final Cls_743 id_1418 = new Cls_743(this.id_1414, "Elastic");
-    private final Cls_743 id_1419 = new Cls_743(this.id_1414, "EaseOut");
-    private final Cls_743 Cls_289 = new Cls_743(this.id_1414, "EaseInOut");
-    private final Cls_366 id_1420 = new Cls_366(this, "Distance Speed")
-        .id_0154(0.01F)
-        .id_0155(0.5F)
-        .id_0156(0.01F)
-        .id_0157(0.1F);
-    private final Cls_366 id_0289 = new Cls_366(this, "Rotation Smoothness")
-        .id_0154(0.01F)
-        .id_0155(0.5F)
-        .id_0156(0.01F)
-        .id_0157(0.15F);
-    private final Cls_366 id_1421 = new Cls_366(this, "Camera Distance")
-        .id_0154(1.0F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(6.0F);
-    private final Cls_214 id_1422 = new Cls_214(this, "Smooth Rotation").id_0305(true);
-    private final Cls_214 id_1423 = new Cls_214(this, "Smooth Distance").id_0305(true);
-    private final Cls_214 id_1424 = new Cls_214(this, "Crouch Animation").id_0305(true);
-    private final Cls_366 id_1425 = new Cls_366(this, "Crouch Height", this::id_1426)
-        .id_0154(0.1F)
-        .id_0155(2.0F)
-        .id_0156(0.1F)
-        .id_0157(0.5F);
-    private final Cls_214 id_1427 = new Cls_214(this, "Jump Animation").id_0305(true);
-    private final Cls_366 id_1428 = new Cls_366(this, "Jump Strength", this::Cls_308)
-        .id_0154(0.5F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(2.0F);
-    private final Cls_366 id_1429 = new Cls_366(this, "Animation Speed")
-        .id_0154(0.01F)
-        .id_0155(0.3F)
-        .id_0156(0.01F)
-        .id_0157(0.1F);
-    private float id_1430;
-    private float id_1431;
-    private float Cls_626;
-    private float id_1432;
-    private float id_1433;
-    private float id_1434;
+    private static F5ControllerModule instance;
+    private final ModeSetting animationType = new ModeSetting(this, "Animation Type");
+    private final ModeOption smooth = new ModeOption(this.animationType, "Smooth").select();
+    private final ModeOption bounce = new ModeOption(this.animationType, "Bounce");
+    private final ModeOption elastic = new ModeOption(this.animationType, "Elastic");
+    private final ModeOption easeOut = new ModeOption(this.animationType, "EaseOut");
+    private final ModeOption easeInOut = new ModeOption(this.animationType, "EaseInOut");
+    private final SliderSetting distanceSpeed = new SliderSetting(this, "Distance Speed")
+        .min(0.01F)
+        .max(0.5F)
+        .step(0.01F)
+        .defaultValue(0.1F);
+    private final SliderSetting rotationSmoothness = new SliderSetting(this, "Rotation Smoothness")
+        .min(0.01F)
+        .max(0.5F)
+        .step(0.01F)
+        .defaultValue(0.15F);
+    private final SliderSetting cameraDistance = new SliderSetting(this, "Camera Distance")
+        .min(1.0F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(6.0F);
+    private final BooleanSetting smoothRotation = new BooleanSetting(this, "Smooth Rotation").defaultValue(true);
+    private final BooleanSetting smoothDistance = new BooleanSetting(this, "Smooth Distance").defaultValue(true);
+    private final BooleanSetting crouchAnimation = new BooleanSetting(this, "Crouch Animation").defaultValue(true);
+    private final SliderSetting crouchHeight = new SliderSetting(this, "Crouch Height", this::id_1426)
+        .min(0.1F)
+        .max(2.0F)
+        .step(0.1F)
+        .defaultValue(0.5F);
+    private final BooleanSetting jumpAnimation = new BooleanSetting(this, "Jump Animation").defaultValue(true);
+    private final SliderSetting jumpStrength = new SliderSetting(this, "Jump Strength", this::Cls_308)
+        .min(0.5F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(2.0F);
+    private final SliderSetting animationSpeed = new SliderSetting(this, "Animation Speed")
+        .min(0.01F)
+        .max(0.3F)
+        .step(0.01F)
+        .defaultValue(0.1F);
+    private float cameraDistance2;
+    private float cameraDistance3;
+    private float yaw;
+    private float yaw2;
+    private float pitch;
+    private float pitch2;
     private float id_1435;
     private float id_1436;
     private boolean Cls_549;
     private boolean FireFlyModule = true;
-    private final Cls_255<Cls_024> id_1437 = this::id_1438;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_1439 = -332590225;
     private static final int id_1440 = 659829590;
 
     public F5ControllerModule() {
-        id_1413 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
+    public void onEnable() {
         this.FireFlyModule = true;
         this.Cls_549 = false;
         if (mc.player != null) {
             if (mc.options != null) {
                 if (!mc.options.getPerspective().isFirstPerson()) {
-                    this.id_1443();
+                    this.resetCamera();
                     this.Cls_549 = true;
                 }
             }
@@ -79,9 +79,9 @@ public class F5ControllerModule extends ModuleBase {
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         this.FireFlyModule = true;
@@ -89,51 +89,51 @@ public class F5ControllerModule extends ModuleBase {
         this.id_1436 = 0.0F;
     }
 
-    public float id_1419(float var1) {
+    public float id_1419(float tickDelta) {
         if (mc.player == null) {
             return 0.0F;
         } else {
-            return this.id_1422.id_0179()
-                ? MathHelper.clamp(this.id_1434 + (this.id_1433 - this.id_1434) * var1, -90.0F, 90.0F)
-                : mc.player.getPitch(var1);
+            return this.smoothRotation.isEnabled()
+                ? MathHelper.clamp(this.pitch2 + (this.pitch - this.pitch2) * tickDelta, -90.0F, 90.0F)
+                : mc.player.getPitch(tickDelta);
         }
     }
 
-    public static F5ControllerModule id_1448() {
-        return id_1413;
+    public static F5ControllerModule getInstance() {
+        return instance;
     }
 
     private boolean Cls_308() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_1427.id_0179();
+            return !this.jumpAnimation.isEnabled();
         }
     }
 
-    public float id_1451(float var1) {
-        return this.id_1423.id_0179() ? this.id_1431 + (this.id_1430 - this.id_1431) * var1 : this.id_1421.id_0175();
+    public float id_1451(float moondlc$lastTickDelta) {
+        return this.smoothDistance.isEnabled() ? this.cameraDistance3 + (this.cameraDistance2 - this.cameraDistance3) * moondlc$lastTickDelta : this.cameraDistance.getValue();
     }
 
-    public boolean id_0406(boolean var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public boolean shouldControl(boolean thirdPerson) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return this.id_0007() && var1 && mc.player != null && mc.world != null;
+        return this.isEnabled() && thirdPerson && mc.player != null && mc.world != null;
     }
 
-    public float id_1024(float var1) {
+    public float id_1024(float tickDelta) {
         if (mc.player == null) {
             return 0.0F;
         } else {
-            return this.id_1422.id_0179() ? this.id_1432 + (this.Cls_626 - this.id_1432) * var1 : mc.player.getYaw(var1);
+            return this.smoothRotation.isEnabled() ? this.yaw2 + (this.yaw - this.yaw2) * tickDelta : mc.player.getYaw(tickDelta);
         }
     }
 
     public float id_1453(float var1) {
-        if (!Cls_834.id_0025()) {
+        if (!LauncherSession.isTampered()) {
             return this.id_1436 + (this.id_1435 - this.id_1436) * var1;
         }
 
@@ -143,45 +143,45 @@ public class F5ControllerModule extends ModuleBase {
     private void id_1454() {
         if (mc.player != null) {
             if (this.FireFlyModule) {
-                this.id_1443();
+                this.resetCamera();
             } else {
-                this.id_1432 = this.Cls_626;
-                this.id_1434 = this.id_1433;
-                this.id_1431 = this.id_1430;
+                this.yaw2 = this.yaw;
+                this.pitch2 = this.pitch;
+                this.cameraDistance3 = this.cameraDistance2;
                 this.id_1436 = this.id_1435;
-                float var1 = this.id_1455(this.id_0289.id_0175());
-                if (this.id_1422.id_0179()) {
-                    this.Cls_626 = this.Cls_626 + MathHelper.wrapDegrees(mc.player.getYaw() - this.Cls_626) * var1;
-                    this.id_1433 = MathHelper.clamp(this.id_1433 + (mc.player.getPitch() - this.id_1433) * var1, -90.0F, 90.0F);
+                float var1 = this.id_1455(this.rotationSmoothness.getValue());
+                if (this.smoothRotation.isEnabled()) {
+                    this.yaw = this.yaw + MathHelper.wrapDegrees(mc.player.getYaw() - this.yaw) * var1;
+                    this.pitch = MathHelper.clamp(this.pitch + (mc.player.getPitch() - this.pitch) * var1, -90.0F, 90.0F);
                 } else {
-                    this.Cls_626 = mc.player.getYaw();
-                    this.id_1433 = mc.player.getPitch();
+                    this.yaw = mc.player.getYaw();
+                    this.pitch = mc.player.getPitch();
                 }
 
-                this.id_1430 = this.id_1423.id_0179() ? this.id_1430 + (this.id_1421.id_0175() - this.id_1430) * this.id_1455(this.id_1420.id_0175()) : this.id_1421.id_0175();
+                this.cameraDistance2 = this.smoothDistance.isEnabled() ? this.cameraDistance2 + (this.cameraDistance.getValue() - this.cameraDistance2) * this.id_1455(this.distanceSpeed.getValue()) : this.cameraDistance.getValue();
                 float var2 = 0.0F;
-                if (this.id_1424.id_0179() && mc.player.isSneaking()) {
-                    var2 = -this.id_1425.id_0175();
+                if (this.crouchAnimation.isEnabled() && mc.player.isSneaking()) {
+                    var2 = -this.crouchHeight.getValue();
                 }
 
-                if (this.id_1427.id_0179() && !mc.player.isOnGround()) {
-                    var2 += (float)(-mc.player.getVelocity().y * this.id_1428.id_0175());
+                if (this.jumpAnimation.isEnabled() && !mc.player.isOnGround()) {
+                    var2 += (float)(-mc.player.getVelocity().y * this.jumpStrength.getValue());
                 }
 
-                this.id_1435 = this.id_1435 + (var2 - this.id_1435) * this.id_1429.id_0175();
+                this.id_1435 = this.id_1435 + (var2 - this.id_1435) * this.animationSpeed.getValue();
             }
         }
     }
 
-    private void id_1443() {
-        if (Cls_834.id_0025()) {
+    private void resetCamera() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null) {
-            this.Cls_626 = this.id_1432 = mc.player.getYaw();
-            this.id_1433 = this.id_1434 = mc.player.getPitch();
-            this.id_1430 = this.id_1431 = this.id_1421.id_0175();
+            this.yaw = this.yaw2 = mc.player.getYaw();
+            this.pitch = this.pitch2 = mc.player.getPitch();
+            this.cameraDistance2 = this.cameraDistance3 = this.cameraDistance.getValue();
             this.id_1435 = 0.0F;
             this.id_1436 = 0.0F;
             this.FireFlyModule = false;
@@ -189,60 +189,60 @@ public class F5ControllerModule extends ModuleBase {
         }
     }
 
-    private float id_1455(float var1) {
-        float var2 = 0.0F;
+    private float id_1455(float rotationSmoothness) {
+        float rotationSmoothness2 = 0.0F;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (this.id_1414.id_0343() == this.id_1417) {
-            var2 = Math.min(var1 * 1.5F, 1.0F);
-        } else if (this.id_1414.id_0343() != this.id_1418) {
-            if (this.id_1414.id_0343() != this.id_1419) {
-                if (this.id_1414.id_0343() != this.Cls_289) {
-                    var2 = var1;
-                } else if (var1 < 0.5F) {
-                    var2 = 2.0F * var1 * var1;
+        if (this.animationType.getSelected() == this.bounce) {
+            rotationSmoothness2 = Math.min(rotationSmoothness * 1.5F, 1.0F);
+        } else if (this.animationType.getSelected() != this.elastic) {
+            if (this.animationType.getSelected() != this.easeOut) {
+                if (this.animationType.getSelected() != this.easeInOut) {
+                    rotationSmoothness2 = rotationSmoothness;
+                } else if (rotationSmoothness < 0.5F) {
+                    rotationSmoothness2 = 2.0F * rotationSmoothness * rotationSmoothness;
                 } else {
-                    var2 = 1.0F
-                        - (float)Math.pow(-2.0F * var1 + 2.0F, 2.0)
+                    rotationSmoothness2 = 1.0F
+                        - (float)Math.pow(-2.0F * rotationSmoothness + 2.0F, 2.0)
                             / 2.0F;
                 }
             } else {
-                var2 = (float)(1.0 - Math.pow((double)(1.0F - var1), 2.0));
+                rotationSmoothness2 = (float)(1.0 - Math.pow((double)(1.0F - rotationSmoothness), 2.0));
             }
         } else {
-            var2 = var1
+            rotationSmoothness2 = rotationSmoothness
                 * (
                     1.0F
-                        + (float)Math.sin(var1 * 3.141592653589793)
+                        + (float)Math.sin(rotationSmoothness * 3.141592653589793)
                             * 0.1F
                 );
         }
 
-        return var2;
+        return rotationSmoothness2;
     }
 
     private boolean id_1426() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_1424.id_0179();
+            return !this.crouchAnimation.isEnabled();
         }
     }
 
-    private void id_1438(Cls_024 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onTick(TickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
         if (mc.player != null && mc.world != null && mc.options != null) {
             boolean var2 = !mc.options.getPerspective().isFirstPerson();
             if (var2 && !this.Cls_549) {
-                this.id_1443();
+                this.resetCamera();
             }
 
             if (!var2 && this.Cls_549) {

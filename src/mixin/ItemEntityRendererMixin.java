@@ -40,15 +40,15 @@ public abstract class ItemEntityRendererMixin extends EntityRenderer<net.minecra
         int light,
         CallbackInfo ci
     ) {
-        ItemPhysicModule ip = ItemPhysicModule.id_4931();
-        if (ip == null || !ip.id_0007() || state.itemRenderState.isEmpty()) {
+        ItemPhysicModule ip = ItemPhysicModule.getInstance();
+        if (ip == null || !ip.isEnabled() || state.itemRenderState.isEmpty()) {
             return;
         }
 
         matrices.push();
         float scaleY = state.itemRenderState.getTransformation().scale.y();
 
-        if (ip.id_3796()) {
+        if (ip.isOption2d()) {
             // 2D mode: billboard facing camera
             matrices.translate(0.0F, 0.25F * scaleY, 0.0F);
             MinecraftClient mc = MinecraftClient.getInstance();

@@ -6,7 +6,7 @@ public final class id_8217 {
     public static void id_4097(int key, Object val) {
     }
 
-    public static int id_0733(int seed) {
+    public static int computeSeed(int seed) {
         return seed;
     }
 }

@@ -11,40 +11,40 @@ import net.minecraft.block.BlockState;
 import net.minecraft.util.hit.BlockHitResult;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Scaffold", category = ModuleCategory.id_2773, desc = "Places blocks under you while moving")
+@ModuleInfo(name = "Scaffold", category = ModuleCategory.MOVEMENT, desc = "Places blocks under you while moving")
 public class ScaffoldModule extends ModuleBase {
     private static final double REACH_SQUARED = 4.5 * 4.5;
 
-    private final Cls_214 rotate = new Cls_214(this, "Rotate").id_0305(true);
-    private final Cls_214 autoSwitch = new Cls_214(this, "Auto Switch").id_0305(true);
-    private final Cls_214 switchBack = new Cls_214(this, "Switch Back").id_0305(true);
-    private final Cls_214 tower = new Cls_214(this, "Tower").id_0305(true);
-    private final Cls_214 swing = new Cls_214(this, "Swing").id_0305(true);
-    private final Cls_366 delay = new Cls_366(this, "Delay")
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(1.0F)
-        .id_0157(0.0F);
-    private final Cls_255<Cls_024> onTick = this::handleTick;
+    private final BooleanSetting rotate = new BooleanSetting(this, "Rotate").defaultValue(true);
+    private final BooleanSetting autoSwitch = new BooleanSetting(this, "Auto Switch").defaultValue(true);
+    private final BooleanSetting switchBack = new BooleanSetting(this, "Switch Back").defaultValue(true);
+    private final BooleanSetting tower = new BooleanSetting(this, "Tower").defaultValue(true);
+    private final BooleanSetting swing = new BooleanSetting(this, "Swing").defaultValue(true);
+    private final SliderSetting delay = new SliderSetting(this, "Delay")
+        .min(0.0F)
+        .max(5.0F)
+        .step(1.0F)
+        .defaultValue(0.0F);
+    private final EventListener<TickEvent> onTick = this::handleTick;
 
     private int cooldown;
     private int floorY;
 
     @Override
-    public void nt() {
+    public void onEnable() {
         this.cooldown = 0;
         if (mc.player != null) {
             this.floorY = mc.player.getBlockY() - 1;
         }
     }
 
-    private void handleTick(Cls_024 event) {
+    private void handleTick(TickEvent event) {
         if (mc.player == null || mc.world == null || mc.interactionManager == null || mc.currentScreen != null) {
             return;
         }
 
         int below = mc.player.getBlockY() - 1;
-        boolean towering = this.tower.id_0179() && mc.options.jumpKey.isPressed() && !this.isMoving();
+        boolean towering = this.tower.isEnabled() && mc.options.jumpKey.isPressed() && !this.isMoving();
         if (mc.player.isOnGround() || towering || below < this.floorY) {
             this.floorY = below;
         }
@@ -67,26 +67,26 @@ public class ScaffoldModule extends ModuleBase {
     }
 
     private void place(BlockHitResult hit, int slot) {
-        if (this.rotate.id_0179()) {
+        if (this.rotate.isEnabled()) {
             Vec3d delta = hit.getPos().subtract(mc.player.getEyePos());
             double horizontal = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
             float yaw = (float)Math.toDegrees(Math.atan2(delta.z, delta.x)) - 90.0F;
             float pitch = (float)-Math.toDegrees(Math.atan2(delta.y, horizontal));
             Moondlc.getInstance()
                 .getRotationHandler()
-                .id_3495(new Cls_772(yaw, pitch), Cls_299.id_3496, 180.0F, 180.0F, 180.0F, Cls_294.id_3497);
+                .rotate(new RotationAngles(yaw, pitch), MovementCorrection.SILENT, 180.0F, 180.0F, 180.0F, TaskPriority.VERY_HIGH);
         }
 
         int previous = mc.player.getInventory().selectedSlot;
         mc.player.getInventory().selectedSlot = slot;
         boolean placed = mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, hit).isAccepted();
         if (placed) {
-            if (this.swing.id_0179()) {
+            if (this.swing.isEnabled()) {
                 mc.player.swingHand(Hand.MAIN_HAND);
             }
-            this.cooldown = Math.round(this.delay.id_0175());
+            this.cooldown = Math.round(this.delay.getValue());
         }
-        if (this.switchBack.id_0179() || !placed) {
+        if (this.switchBack.isEnabled() || !placed) {
             mc.player.getInventory().selectedSlot = previous;
         }
     }
@@ -140,7 +140,7 @@ public class ScaffoldModule extends ModuleBase {
         if (this.isUsableBlock(mc.player.getInventory().getStack(selected))) {
             return selected;
         }
-        if (this.autoSwitch.id_0179()) {
+        if (this.autoSwitch.isEnabled()) {
             for (int slot = 0; slot < 9; slot++) {
                 if (this.isUsableBlock(mc.player.getInventory().getStack(slot))) {
                     return slot;

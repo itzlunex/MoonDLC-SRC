@@ -13,116 +13,116 @@ import net.minecraft.util.math.RotationAxis;
 import org.joml.Vector2f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Arrows", category = ModuleCategory.Cls_213, desc = "Arrows pointing to players")
+@ModuleInfo(name = "Arrows", category = ModuleCategory.RENDER, desc = "Arrows pointing to players")
 public class ArrowsModule extends ModuleBase {
-    private static ArrowsModule id_1270;
-    private final Cls_366 id_1271 = new Cls_366(this, "Radius")
-        .id_0154(50.0F)
-        .id_0155(160.0F)
-        .id_0156(1.0F)
-        .id_0157(70.0F);
-    private final Cls_366 Cls_693 = new Cls_366(this, "Size")
-        .id_0154(10.0F)
-        .id_0155(34.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_214 id_1272 = new Cls_214(this, "Dynamic").id_0305(true);
-    private final Cls_214 id_1273 = new Cls_214(this, "Name").id_0305(false);
-    private final Cls_214 Cls_318 = new Cls_214(this, "Distance").id_0305(false);
-    private final Cls_208 NoClipModule = new Cls_208(this, "Neutral color")
-        .id_0303(
-            new Cls_349(
+    private static ArrowsModule instance;
+    private final SliderSetting radius = new SliderSetting(this, "Radius")
+        .min(50.0F)
+        .max(160.0F)
+        .step(1.0F)
+        .defaultValue(70.0F);
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(10.0F)
+        .max(34.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final BooleanSetting dynamic = new BooleanSetting(this, "Dynamic").defaultValue(true);
+    private final BooleanSetting nameEnabled = new BooleanSetting(this, "Name").defaultValue(false);
+    private final BooleanSetting distance = new BooleanSetting(this, "Distance").defaultValue(false);
+    private final ColorSetting neutralColor = new ColorSetting(this, "Neutral color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_1209 = new Cls_208(this, "Friend color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting friendColor = new ColorSetting(this, "Friend color")
+        .defaultColor(
+            new ClientColor(
                 94.0F,
                 255.0F,
                 69.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_1274 = new Cls_208(this, "Target color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting targetColor = new ColorSetting(this, "Target color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 82.0F,
                 82.0F,
                 255.0F
             )
         );
-    private float UpwardPearlModule = this.id_1271.id_0175();
-    private final Map<Object, Float> id_1275 = new HashMap<>();
-    private static Identifier id_1276 = Moondlc.id("textures/images/pointers/arrow_gps.png");
-    private static Identifier id_1277 = Moondlc.id("textures/images/pointers/triangle.png");
-    private final Cls_255<Cls_021> id_1278 = this::id_1279;
+    private float radius2 = this.radius.getValue();
+    private final Map<Object, Float> map = new HashMap<>();
+    private static Identifier arrowGpsTexture = Moondlc.id("textures/images/pointers/arrow_gps.png");
+    private static Identifier triangleTexture = Moondlc.id("textures/images/pointers/triangle.png");
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_1280 = -1402892554;
     private static final int id_1281 = 1411271707;
 
     public ArrowsModule() {
-        id_1270 = this;
+        instance = this;
     }
 
-    private float id_1284(UUID var1, float var2) {
-        float var3 = (float)this.id_1275.getOrDefault(var1, var2);
+    private float id_1284(UUID uuid, float var2) {
+        float var3 = (float)this.map.getOrDefault(uuid, var2);
         float var4 = MathHelper.wrapDegrees(var2 - var3);
         float var5 = 0.08F;
         float var6 = var3 + var4 * var5;
-        this.id_1275.put(var1, (Float)var6);
+        this.map.put(uuid, (Float)var6);
         return var6;
     }
 
-    public static ArrowsModule id_1287() {
-        return id_1270;
+    public static ArrowsModule getInstance() {
+        return instance;
     }
 
-    private void id_1292(Cls_721 var1, PlayerEntity var2, double var3, double var5, Cls_349 var7) {
-        int var8 = mc.getWindow().getScaledWidth();
-        int var9 = mc.getWindow().getScaledHeight();
-        MatrixStack var10 = var1.getMatrices();
-        float var11 = var8 / 2.0F;
-        float var12 = var9 / 2.0F;
-        float var13 = MathHelper.wrapDegrees(this.Cls_225(new Vector2f((float)var3, (float)var5)) - mc.player.getYaw());
-        float var14 = this.id_1284(var2.getUuid(), var13);
-        var10.push();
-        var10.translate(var11, var12, 0.0F);
-        var10.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var14));
-        var10.translate(-var11, -var12, 0.0F);
-        boolean var15 = Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString());
-        LivingEntity var16 = Cls_052.id_1118();
-        boolean var17 = var16 == var2;
-        Cls_349 var18 = var15 ? this.id_1209.id_0337() : (var17 ? this.id_1274.id_0337() : var7);
-        this.id_1293(var1, var11, var12 - this.UpwardPearlModule, this.Cls_693.id_0175(), var18, false);
-        var10.pop();
-        String var19 = this.id_1273.id_0179() ? var2.getName().getString() : "";
-        String var20 = this.Cls_318.id_0179() ? String.format("%.1fm", mc.player.distanceTo(var2)) : "";
-        if (!var19.isEmpty() || !var20.isEmpty()) {
-            float var21 = (float)Math.toRadians(var14);
-            float var22 = var11 + (float)Math.sin(var21) * (this.UpwardPearlModule + 14.0F);
-            float var23 = var12 - (float)Math.cos(var21) * (this.UpwardPearlModule + 14.0F);
-            if (!var19.isEmpty() && !var20.isEmpty()) {
-                var1.drawCenteredText(Cls_295.id_1294.id_1295(5.5F), var19, var22, var23 - 5.5F, var18);
-                var1.drawCenteredText(Cls_295.id_1294.id_1295(5.5F), var20, var22, var23 + 1.5F, var18);
+    private void drawCenteredText(ClientDrawContext context, PlayerEntity entity, double x2, double z, ClientColor color2) {
+        int scaledWidth = mc.getWindow().getScaledWidth();
+        int scaledHeight = mc.getWindow().getScaledHeight();
+        MatrixStack matrices = context.getMatrices();
+        float x = scaledWidth / 2.0F;
+        float y = scaledHeight / 2.0F;
+        float var13 = MathHelper.wrapDegrees(this.Cls_225(new Vector2f((float)x2, (float)z)) - mc.player.getYaw());
+        float deg = this.id_1284(entity.getUuid(), var13);
+        matrices.push();
+        matrices.translate(x, y, 0.0F);
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(deg));
+        matrices.translate(-x, -y, 0.0F);
+        boolean friend = Moondlc.getInstance().getFriendManager().isFriend(entity.getName().getString());
+        LivingEntity entity2 = TargetUtil.getEntity();
+        boolean var17 = entity2 == entity;
+        ClientColor color = friend ? this.friendColor.getColor() : (var17 ? this.targetColor.getColor() : color2);
+        this.drawTexture(context, x, y - this.radius2, this.size.getValue(), color, false);
+        matrices.pop();
+        String text = this.nameEnabled.isEnabled() ? entity.getName().getString() : "";
+        String text2 = this.distance.isEnabled() ? String.format("%.1fm", mc.player.distanceTo(entity)) : "";
+        if (!text.isEmpty() || !text2.isEmpty()) {
+            float var21 = (float)Math.toRadians(deg);
+            float var22 = x + (float)Math.sin(var21) * (this.radius2 + 14.0F);
+            float var23 = y - (float)Math.cos(var21) * (this.radius2 + 14.0F);
+            if (!text.isEmpty() && !text2.isEmpty()) {
+                context.drawCenteredText(MsdfFonts.REGULAR.withSize(5.5F), text, var22, var23 - 5.5F, color);
+                context.drawCenteredText(MsdfFonts.REGULAR.withSize(5.5F), text2, var22, var23 + 1.5F, color);
             } else {
-                String var24 = !var19.isEmpty() ? var19 : var20;
-                var1.drawCenteredText(Cls_295.id_1294.id_1295(5.5F), var24, var22, var23 - 2.5F, var18);
+                String text3 = !text.isEmpty() ? text : text2;
+                context.drawCenteredText(MsdfFonts.REGULAR.withSize(5.5F), text3, var22, var23 - 2.5F, color);
             }
         }
     }
 
-    private float Cls_225(Vector2f var1) {
+    private float Cls_225(Vector2f vector2f) {
         double var2 = 0.0;
         double var4 = 0.0;
         float var6 = 0.0F;
 
         if (mc.player != null) {
-            var2 = var1.x - mc.player.getX();
-            var4 = var1.y - mc.player.getZ();
+            var2 = vector2f.x - mc.player.getX();
+            var4 = vector2f.y - mc.player.getZ();
             var6 = (float)(-(Math.atan2(var2, var4) * 57.29577951308232));
         } else {
             var6 = 0.0F;
@@ -131,40 +131,40 @@ public class ArrowsModule extends ModuleBase {
         return var6;
     }
 
-    private void id_1279(Cls_021 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onRender2D(Render2DEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null && mc.world != null) {
-            float var2 = this.id_1271.id_0175();
-            if (this.id_1272.id_0179()) {
+            float radius = this.radius.getValue();
+            if (this.dynamic.isEnabled()) {
                 if (mc.currentScreen != null) {
-                    var2 += 110.0F;
+                    radius += 110.0F;
                 } else if (mc.player.isSprinting()) {
-                    var2 += 30.0F;
+                    radius += 30.0F;
                 } else if (mc.player.getVelocity().horizontalLengthSquared() > 0.001) {
-                    var2 += 15.0F;
+                    radius += 15.0F;
                 }
             }
 
-            int var3 = mc.getWindow().getScaledWidth();
-            int var4 = mc.getWindow().getScaledHeight();
-            float var5 = Math.min(var3, var4) / 2.0F - this.Cls_693.id_0175() / 2.0F - 10.0F;
-            var2 = Math.min(var2, var5);
-            this.UpwardPearlModule = this.UpwardPearlModule + (var2 - this.UpwardPearlModule) * 0.1F;
+            int scaledWidth = mc.getWindow().getScaledWidth();
+            int scaledHeight = mc.getWindow().getScaledHeight();
+            float var5 = Math.min(scaledWidth, scaledHeight) / 2.0F - this.size.getValue() / 2.0F - 10.0F;
+            radius = Math.min(radius, var5);
+            this.radius2 = this.radius2 + (radius - this.radius2) * 0.1F;
 
-            for (PlayerEntity var7 : mc.world.getPlayers()) {
-                if (!var7.equals(mc.player)) {
-                    this.id_1292(var1.id_0821(), var7, var7.getX(), var7.getZ(), this.NoClipModule.id_0337());
+            for (PlayerEntity entity : mc.world.getPlayers()) {
+                if (!entity.equals(mc.player)) {
+                    this.drawCenteredText(event.getContext(), entity, entity.getX(), entity.getZ(), this.neutralColor.getColor());
                 }
             }
         }
     }
 
-    public void id_1293(Cls_721 var1, float var2, float var3, float var4, Cls_349 var5, boolean var6) {
-        float var7 = var4 + 8.0F;
-        Identifier var8 = var6 ? id_1277 : id_1276;
-        Cls_097.id_1298(var1.getMatrices(), var8, var2 - var7 / 2.0F, var3, var7, var7, var5);
+    public void drawTexture(ClientDrawContext context, float x2, float y, float size, ClientColor color, boolean var6) {
+        float width = size + 8.0F;
+        Identifier texture = var6 ? triangleTexture : arrowGpsTexture;
+        RenderUtil.drawTexture(context.getMatrices(), texture, x2 - width / 2.0F, y, width, width, color);
     }
 }

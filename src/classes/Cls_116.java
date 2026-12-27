@@ -14,10 +14,10 @@ public final class Cls_116 {
     private Cls_116() {
     }
 
-    private static int id_2393(BlockPos var0) {
-        double var1 = var0.getX() + 0.5 - id_2390;
-        double var3 = var0.getY() + 0.5 - id_2391;
-        double var5 = var0.getZ() + 0.5 - id_0838;
+    private static int id_2393(BlockPos pos) {
+        double var1 = pos.getX() + 0.5 - id_2390;
+        double var3 = pos.getY() + 0.5 - id_2391;
+        double var5 = pos.getZ() + 0.5 - id_0838;
         double var7 = var1 * var1 + var5 * var5;
         double var9 = Cls_392 * Cls_392;
         if (!(var7 > var9) && !(Math.abs(var3) > Cls_392)) {
@@ -41,11 +41,11 @@ public final class Cls_116 {
         id_2389 = true;
     }
 
-    public static int id_2396(BlockPos var0, int var1) {
-        if (id_2389 && var0 != null && !(Cls_392 <= 0.0F) && !(id_2392 <= 0.0F)) {
+    public static int id_2396(BlockPos pos, int var1) {
+        if (id_2389 && pos != null && !(Cls_392 <= 0.0F) && !(id_2392 <= 0.0F)) {
             int var2 = var1 >> 20 & 15;
             int var3 = var1 >> 4 & 15;
-            int var4 = id_2393(var0);
+            int var4 = id_2393(pos);
             return var4 <= var3 ? var1 : var2 << 20 | var4 << 4;
         } else {
             return var1;

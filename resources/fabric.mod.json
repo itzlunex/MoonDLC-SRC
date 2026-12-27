@@ -8,7 +8,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "us.m0vy.moondlc.m0vyguard.Cls_300"
+      "us.m0vy.moondlc.m0vyguard.MoondlcEntrypoint"
     ]
   },
   "mixins": [

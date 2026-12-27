@@ -16,84 +16,84 @@ import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Click Effect", category = ModuleCategory.Cls_213, desc = "Pop animation on left click")
+@ModuleInfo(name = "Click Effect", category = ModuleCategory.RENDER, desc = "Pop animation on left click")
 public class ClickEffectModule extends ModuleBase {
-    private final Cls_575 id_10835 = new Cls_575(this, "Mode");
-    private final Cls_743 id_6124 = new Cls_743(this.id_10835, "Circle");
-    private final Cls_743 id_2444 = new Cls_743(this.id_10835, "Ring");
-    private final Cls_743 Cls_533 = new Cls_743(this.id_10835, "Bloom");
-    private final Cls_366 id_1518 = new Cls_366(this, "Size")
-        .id_0154(5.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_366 id_4642 = new Cls_366(this, "Duration")
-        .id_0154(200.0F)
-        .id_0155(1500.0F)
-        .id_0156(50.0F)
-        .id_0157(400.0F);
-    private final Cls_366 id_10836 = new Cls_366(this, "Thickness", this::id_10837)
-        .id_0154(0.5F)
-        .id_0155(15.0F)
-        .id_0156(0.5F)
-        .id_0157(2.5F);
-    private final Cls_366 id_7774 = new Cls_366(this, "Opacity")
-        .id_0154(50.0F)
-        .id_0155(255.0F)
-        .id_0156(5.0F)
-        .id_0157(220.0F);
-    private final Cls_214 id_10838 = new Cls_214(this, "On Attack").id_0305(true);
-    private final Cls_214 id_10839 = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 id_10840 = new Cls_208(this, "Color 1", this::id_3344)
-        .id_0303(
-            new Cls_349(
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    private final ModeOption circle = new ModeOption(this.mode, "Circle");
+    private final ModeOption ring = new ModeOption(this.mode, "Ring");
+    private final ModeOption bloom = new ModeOption(this.mode, "Bloom");
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(5.0F)
+        .max(100.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final SliderSetting duration = new SliderSetting(this, "Duration")
+        .min(200.0F)
+        .max(1500.0F)
+        .step(50.0F)
+        .defaultValue(400.0F);
+    private final SliderSetting thickness = new SliderSetting(this, "Thickness", this::id_10837)
+        .min(0.5F)
+        .max(15.0F)
+        .step(0.5F)
+        .defaultValue(2.5F);
+    private final SliderSetting opacity = new SliderSetting(this, "Opacity")
+        .min(50.0F)
+        .max(255.0F)
+        .step(5.0F)
+        .defaultValue(220.0F);
+    private final BooleanSetting onAttack = new BooleanSetting(this, "On Attack").defaultValue(true);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting color1 = new ColorSetting(this, "Color 1", this::isThemeColor)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 50.0F,
                 150.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_10841 = new Cls_208(this, "Color 2", this::id_10842)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting color2 = new ColorSetting(this, "Color 2", this::id_10842)
+        .defaultColor(
+            new ClientColor(
                 50.0F,
                 150.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final CopyOnWriteArrayList<Cls_793> id_10226 = new CopyOnWriteArrayList<>();
+    private final CopyOnWriteArrayList<ClickRipple> clickRipples = new CopyOnWriteArrayList<>();
     private boolean id_10843 = false;
-    private final Cls_255<Cls_024> Cls_703 = this::id_10844;
-    private final Cls_255<Cls_048> id_0926 = this::id_9193;
-    private final Cls_255<Cls_021> id_3918 = this::id_2346;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_10845 = 1449885775;
     private static final int Cls_755 = 545901644;
 
     @Override
-    public void nc() {
-        this.id_10226.clear();
+    public void onDisable() {
+        this.clickRipples.clear();
     }
 
-    private boolean id_3344() {
-        return this.id_10839.id_0179();
+    private boolean isThemeColor() {
+        return this.themeColor.isEnabled();
     }
 
     private boolean id_10837() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_2444.id_0328();
+            return !this.ring.isSelected();
         }
     }
 
     private int id_10848(int var1) {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (this.id_10839.id_0179()) {
-            return Cls_312.AutoToolModule().Cls_623();
+        if (this.themeColor.isEnabled()) {
+            return ThemeColorSetting.AutoToolModule().toArgb();
         }
 
         float var2 = (float)(
@@ -106,56 +106,56 @@ public class ClickEffectModule extends ModuleBase {
                 )
                 / 2.0
         );
-        int var3 = (int)(this.id_10840.id_0337().id_0349() * (1.0F - var2) + this.id_10841.id_0337().id_0349() * var2);
-        int var4 = (int)(this.id_10840.id_0337().id_0325() * (1.0F - var2) + this.id_10841.id_0337().id_0325() * var2);
-        int var5 = (int)(this.id_10840.id_0337().id_0352() * (1.0F - var2) + this.id_10841.id_0337().id_0352() * var2);
+        int var3 = (int)(this.color1.getColor().getRed() * (1.0F - var2) + this.color2.getColor().getRed() * var2);
+        int var4 = (int)(this.color1.getColor().getGreen() * (1.0F - var2) + this.color2.getColor().getGreen() * var2);
+        int var5 = (int)(this.color1.getColor().getBlue() * (1.0F - var2) + this.color2.getColor().getBlue() * var2);
         return new Color(var3, var4, var5).getRGB();
     }
 
-    private void id_2346(Cls_021 var1) {
-        long var2 = System.currentTimeMillis();
-        int var4 = (int)this.id_4642.id_0175();
-        this.id_10226.removeIf(varE -> ClickEffectModule.id_9190(var2, var4, varE));
-        if (!this.id_10226.isEmpty()) {
-            MatrixStack var5 = var1.id_0821().getMatrices();
-            float var6 = this.id_1518.id_0175();
+    private void onRender2D(Render2DEvent event) {
+        long now = System.currentTimeMillis();
+        int duration = (int)this.duration.getValue();
+        this.clickRipples.removeIf(varE -> ClickEffectModule.id_9190(now, duration, varE));
+        if (!this.clickRipples.isEmpty()) {
+            MatrixStack matrices = event.getContext().getMatrices();
+            float size = this.size.getValue();
 
-            for (Cls_793 var8 : this.id_10226) {
-                float var9 = (float)(var2 - var8.id_9107) / var4;
-                float var10 = var6 * (1.0F - (float)Math.pow(1.0F - var9, 3.0));
-                float var11 = (1.0F - var9) * (this.id_7774.id_0175() / 255.0F);
-                int var12 = this.id_10848((int)(var8.id_10851 + var8.id_3370) % 360);
-                int var13 = var12 >> 16 & 255;
-                int var14 = var12 >> 8 & 255;
-                int var15 = var12 & 255;
-                int var16 = (int)(var11 * 255.0F);
-                Cls_349 var17 = new Cls_349(var13, var14, var15, var16);
-                float var18 = var10 * 2.0F;
-                if (this.id_6124.id_0328()) {
-                    Cls_097.id_1970(var5, var8.id_10851 - var10, var8.id_3370 - var10, var18, var18, Cls_691.all(var10), var17);
-                } else if (this.id_2444.id_0328()) {
-                    float var19 = Math.max(0.5F, this.id_10836.id_0175() * (1.0F - var9));
-                    Cls_097.id_1973(var5, var8.id_10851 - var10, var8.id_3370 - var10, var18, var18, var19, Cls_691.all(var10), var17);
-                } else if (this.Cls_533.id_0328()) {
+            for (ClickRipple clickRipple : this.clickRipples) {
+                float var9 = (float)(now - clickRipple.lastTime) / duration;
+                float topLeftRadius = size * (1.0F - (float)Math.pow(1.0F - var9, 3.0));
+                float var11 = (1.0F - var9) * (this.opacity.getValue() / 255.0F);
+                int var12 = this.id_10848((int)(clickRipple.id_10851 + clickRipple.id_3370) % 360);
+                int red = var12 >> 16 & 255;
+                int green = var12 >> 8 & 255;
+                int blue = var12 & 255;
+                int alpha = (int)(var11 * 255.0F);
+                ClientColor color = new ClientColor(red, green, blue, alpha);
+                float width = topLeftRadius * 2.0F;
+                if (this.circle.isSelected()) {
+                    RenderUtil.drawRoundedRect(matrices, clickRipple.id_10851 - topLeftRadius, clickRipple.id_3370 - topLeftRadius, width, width, BorderRadius.all(topLeftRadius), color);
+                } else if (this.ring.isSelected()) {
+                    float thickness = Math.max(0.5F, this.thickness.getValue() * (1.0F - var9));
+                    RenderUtil.drawRoundedBorder(matrices, clickRipple.id_10851 - topLeftRadius, clickRipple.id_3370 - topLeftRadius, width, width, thickness, BorderRadius.all(topLeftRadius), color);
+                } else if (this.bloom.isSelected()) {
                     RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
                     RenderSystem.setShaderTexture(0, Moondlc.id("textures/images/particles/bloom.png"));
                     RenderSystem.enableBlend();
                     RenderSystem.defaultBlendFunc();
-                    Matrix4f var25 = var5.peek().getPositionMatrix();
-                    BufferBuilder var20 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-                    float var21 = var10;
-                    int var22 = var17.Cls_623();
-                    var20.vertex(var25, var8.id_10851 - var21, var8.id_3370 + var21, 0.0F).texture(0.0F, 1.0F).color(var22);
-                    var20.vertex(var25, var8.id_10851 + var21, var8.id_3370 + var21, 0.0F).texture(1.0F, 1.0F).color(var22);
-                    var20.vertex(var25, var8.id_10851 + var21, var8.id_3370 - var21, 0.0F).texture(1.0F, 0.0F).color(var22);
-                    var20.vertex(var25, var8.id_10851 - var21, var8.id_3370 - var21, 0.0F).texture(0.0F, 0.0F).color(var22);
-                    BufferRenderer.drawWithGlobalProgram(var20.end());
+                    Matrix4f matrix = matrices.peek().getPositionMatrix();
+                    BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                    float topLeftRadius2 = topLeftRadius;
+                    int argb = color.toArgb();
+                    buffer.vertex(matrix, clickRipple.id_10851 - topLeftRadius2, clickRipple.id_3370 + topLeftRadius2, 0.0F).texture(0.0F, 1.0F).color(argb);
+                    buffer.vertex(matrix, clickRipple.id_10851 + topLeftRadius2, clickRipple.id_3370 + topLeftRadius2, 0.0F).texture(1.0F, 1.0F).color(argb);
+                    buffer.vertex(matrix, clickRipple.id_10851 + topLeftRadius2, clickRipple.id_3370 - topLeftRadius2, 0.0F).texture(1.0F, 0.0F).color(argb);
+                    buffer.vertex(matrix, clickRipple.id_10851 - topLeftRadius2, clickRipple.id_3370 - topLeftRadius2, 0.0F).texture(0.0F, 0.0F).color(argb);
+                    BufferRenderer.drawWithGlobalProgram(buffer.end());
                 }
             }
         }
     }
 
-    private void id_10844(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         boolean var2 = GLFW.glfwGetMouseButton(mc.getWindow().getHandle(), 0) == 1;
         if (var2 && !this.id_10843) {
             float var3;
@@ -164,37 +164,37 @@ public class ClickEffectModule extends ModuleBase {
                 var3 = mc.getWindow().getScaledWidth() / 2.0F;
                 var4 = mc.getWindow().getScaledHeight() / 2.0F;
             } else {
-                double var5 = mc.getWindow().getScaleFactor();
-                var3 = (float)(mc.mouse.getX() / var5);
-                var4 = (float)(mc.mouse.getY() / var5);
+                double scaleFactor = mc.getWindow().getScaleFactor();
+                var3 = (float)(mc.mouse.getX() / scaleFactor);
+                var4 = (float)(mc.mouse.getY() / scaleFactor);
             }
 
-            this.id_10226.add(new Cls_793(var3, var4, System.currentTimeMillis()));
+            this.clickRipples.add(new ClickRipple(var3, var4, System.currentTimeMillis()));
         }
 
         this.id_10843 = var2;
     }
 
     private boolean id_10842() {
-        return this.id_10839.id_0179();
+        return this.themeColor.isEnabled();
     }
 
-    private void id_9193(Cls_048 var1) {
-        if (this.id_10838.id_0179()) {
-            Entity var2 = var1.id_0453();
-            if (var2 instanceof LivingEntity) {
+    private void onAttackEntity(AttackEntityEvent event) {
+        if (this.onAttack.isEnabled()) {
+            Entity target = event.getTarget();
+            if (target instanceof LivingEntity) {
                 float var3 = mc.getWindow().getScaledWidth() / 2.0F;
                 float var4 = mc.getWindow().getScaledHeight() / 2.0F;
-                this.id_10226.add(new Cls_793(var3, var4, System.currentTimeMillis()));
+                this.clickRipples.add(new ClickRipple(var3, var4, System.currentTimeMillis()));
             }
         }
     }
 
-    private static boolean id_9190(long var0, int var2, Cls_793 var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private static boolean id_9190(long now, int duration, ClickRipple varE) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return var0 - var3.id_9107 > var2;
+        return now - varE.lastTime > duration;
     }
 }

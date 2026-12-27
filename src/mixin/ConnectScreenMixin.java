@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import us.m0vy.moondlc.m0vyguard.Cls_063;
+import us.m0vy.moondlc.m0vyguard.ServerConnectEvent;
 import us.movy.moondlc.MoondlcClientHooks;
 
 @Mixin(ConnectScreen.class)
@@ -19,6 +19,6 @@ public abstract class ConnectScreenMixin {
     private static void moondlc$onConnect(
         Screen parent, MinecraftClient client, ServerAddress address, ServerInfo info, boolean quickPlay, CookieStorage cookies, CallbackInfo ci
     ) {
-        MoondlcClientHooks.post(new Cls_063(address, info, cookies));
+        MoondlcClientHooks.post(new ServerConnectEvent(address, info, cookies));
     }
 }

@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 public interface InputAccessor {
     @Accessor("playerInput")
-    void setInput(PlayerInput var1);
+    void setInput(PlayerInput playerInput);
 
     @Accessor("playerInput")
     PlayerInput getInput();

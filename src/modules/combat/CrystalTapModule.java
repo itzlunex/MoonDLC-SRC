@@ -9,54 +9,54 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
 
-@ModuleInfo(name = "Crystal Tap", category = ModuleCategory.id_2772, desc = "Automatically places and detonates crystals under your crosshair")
+@ModuleInfo(name = "Crystal Tap", category = ModuleCategory.COMBAT, desc = "Automatically places and detonates crystals under your crosshair")
 public class CrystalTapModule extends ModuleBase {
-    private static CrystalTapModule id_2751;
+    private static CrystalTapModule instance;
 
     {
-        id_2751 = this;
+        instance = this;
     }
 
-    public final Cls_214 id_3681 = new Cls_214(this, "Auto Place Crystal").id_0305(true);
-    public final Cls_366 id_8278 = new Cls_366(this, "Place Delay").id_0154(0.0F).id_0155(5.0F).id_0156(1.0F).id_0157(0.0F);
-    public final Cls_366 id_8279 = new Cls_366(this, "Attack Delay")
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(1.0F)
-        .id_0157(0.0F);
+    public final BooleanSetting autoPlaceCrystal = new BooleanSetting(this, "Auto Place Crystal").defaultValue(true);
+    public final SliderSetting placeDelay = new SliderSetting(this, "Place Delay").min(0.0F).max(5.0F).step(1.0F).defaultValue(0.0F);
+    public final SliderSetting attackDelay = new SliderSetting(this, "Attack Delay")
+        .min(0.0F)
+        .max(5.0F)
+        .step(1.0F)
+        .defaultValue(0.0F);
     private int id_2926;
     private int Cls_385;
-    private final Cls_255<Cls_024> id_8280 = this::id_8281;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_7180 = -2120891609;
     private static final int id_4522 = 245565919;
 
     @Override
-    public void nt() {
+    public void onEnable() {
         this.id_2926 = 0;
         this.Cls_385 = 0;
     }
 
     @Override
-    public void nc() {
+    public void onDisable() {
         this.id_2926 = 0;
         this.Cls_385 = 0;
     }
 
-    private void id_8281(Cls_024 var1) {
-        this.id_8285();
+    private void onTick(TickEvent event) {
+        this.attackEntity();
     }
 
-    public static CrystalTapModule id_8286() {
-        return id_2751;
+    public static CrystalTapModule getInstance() {
+        return instance;
     }
 
-    private void id_8289() {
-        if (mc.crosshairTarget instanceof BlockHitResult var1) {
-            if (mc.world.getBlockState(var1.getBlockPos()).getBlock() != Blocks.OBSIDIAN) {
+    private void tickPlaceCrystal() {
+        if (mc.crosshairTarget instanceof BlockHitResult blockHitResult2) {
+            if (mc.world.getBlockState(blockHitResult2.getBlockPos()).getBlock() != Blocks.OBSIDIAN) {
                 this.Cls_385 = 0;
             } else {
-                for (Entity var3 : mc.world.getEntities()) {
-                    if (var3 instanceof EndCrystalEntity var4 && var4.getBlockPos().down().equals(var1.getBlockPos())) {
+                for (Entity entity : mc.world.getEntities()) {
+                    if (entity instanceof EndCrystalEntity endCrystalEntity && endCrystalEntity.getBlockPos().down().equals(blockHitResult2.getBlockPos())) {
                         this.Cls_385 = 0;
                         return;
                     }
@@ -65,10 +65,10 @@ public class CrystalTapModule extends ModuleBase {
                 if (mc.player.getMainHandStack().getItem() != Items.END_CRYSTAL) {
                     this.Cls_385 = 0;
                 } else {
-                    Direction var6 = var1.getSide();
-                    BlockHitResult var7 = new BlockHitResult(var1.getPos(), var6, var1.getBlockPos(), true);
-                    if (this.Cls_385 >= this.id_8278.id_1840()) {
-                        mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, var7);
+                    Direction side = blockHitResult2.getSide();
+                    BlockHitResult blockHitResult = new BlockHitResult(blockHitResult2.getPos(), side, blockHitResult2.getBlockPos(), true);
+                    if (this.Cls_385 >= this.placeDelay.getCurrentValue()) {
+                        mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, blockHitResult);
                         mc.player.swingHand(Hand.MAIN_HAND);
                         this.Cls_385 = 0;
                     } else {
@@ -81,19 +81,19 @@ public class CrystalTapModule extends ModuleBase {
         }
     }
 
-    private void id_8285() {
+    private void attackEntity() {
         if (mc.player != null && mc.world != null && mc.interactionManager != null) {
-            if (this.id_3681.id_0179()) {
-                this.id_8289();
+            if (this.autoPlaceCrystal.isEnabled()) {
+                this.tickPlaceCrystal();
             }
 
-            if (mc.crosshairTarget instanceof EntityHitResult var1 && var1.getEntity() instanceof EndCrystalEntity var2) {
-                if (var2.isRemoved() || !var2.isAlive()) {
+            if (mc.crosshairTarget instanceof EntityHitResult entityHitResult && entityHitResult.getEntity() instanceof EndCrystalEntity target) {
+                if (target.isRemoved() || !target.isAlive()) {
                     return;
                 }
 
-                if (this.id_2926 >= this.id_8279.id_1840()) {
-                    mc.interactionManager.attackEntity(mc.player, var2);
+                if (this.id_2926 >= this.attackDelay.getCurrentValue()) {
+                    mc.interactionManager.attackEntity(mc.player, target);
                     mc.player.swingHand(Hand.MAIN_HAND);
                     this.id_2926 = 0;
                     return;

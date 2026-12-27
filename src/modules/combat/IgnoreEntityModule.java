@@ -5,41 +5,41 @@ import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
-@ModuleInfo(name = "Ignore Entity", category = ModuleCategory.id_2772, desc = "Ignore player hitboxes when placing or tracing through them")
+@ModuleInfo(name = "Ignore Entity", category = ModuleCategory.COMBAT, desc = "Ignore player hitboxes when placing or tracing through them")
 public class IgnoreEntityModule extends ModuleBase {
-    private static IgnoreEntityModule id_10003;
+    private static IgnoreEntityModule instance;
 
     {
-        id_10003 = this;
+        instance = this;
     }
 
 
-    public boolean id_1440(Entity var1) {
-        return this.id_0007() && var1 != null && this.id_10004();
+    public boolean isPressed(Entity entity) {
+        return this.isEnabled() && entity != null && this.isPressed();
     }
 
-    public boolean id_10005(Entity var1) {
-        return this.id_1440(var1);
+    public boolean id_10005(Entity entity) {
+        return this.isPressed(entity);
     }
 
-    private boolean id_10004() {
+    private boolean isPressed() {
         return mc.player != null && mc.world != null && mc.options != null && mc.options.useKey.isPressed()
-            ? this.id_10007(mc.player.getMainHandStack()) || this.id_10007(mc.player.getOffHandStack())
+            ? this.isOf(mc.player.getMainHandStack()) || this.isOf(mc.player.getOffHandStack())
             : false;
     }
 
-    private boolean id_10007(ItemStack var1) {
-        return var1 != null
-            && !var1.isEmpty()
+    private boolean isOf(ItemStack mainHandStack) {
+        return mainHandStack != null
+            && !mainHandStack.isEmpty()
             && (
-                var1.getItem() instanceof BlockItem
-                    || var1.isOf(Items.END_CRYSTAL)
-                    || var1.isOf(Items.WATER_BUCKET)
-                    || var1.isOf(Items.LAVA_BUCKET)
+                mainHandStack.getItem() instanceof BlockItem
+                    || mainHandStack.isOf(Items.END_CRYSTAL)
+                    || mainHandStack.isOf(Items.WATER_BUCKET)
+                    || mainHandStack.isOf(Items.LAVA_BUCKET)
             );
     }
 
-    public static IgnoreEntityModule id_10008() {
-        return id_10003;
+    public static IgnoreEntityModule getInstance() {
+        return instance;
     }
 }

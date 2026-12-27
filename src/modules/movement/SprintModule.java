@@ -2,74 +2,74 @@ package us.m0vy.moondlc.m0vyguard;
 
 import net.minecraft.entity.effect.StatusEffects;
 
-@ModuleInfo(name = "Sprint", category = ModuleCategory.id_2773, desc = "Automatically enables sprint when moving")
+@ModuleInfo(name = "Sprint", category = ModuleCategory.MOVEMENT, desc = "Automatically enables sprint when moving")
 public class SprintModule extends ModuleBase {
-    private final Cls_575 id_5376 = new Cls_575(this, "Mode");
-    public final Cls_743 id_5377 = new Cls_743(this.id_5376, "Legit").id_1416();
-    public final Cls_743 id_5378 = new Cls_743(this.id_5376, "Packet");
-    public final Cls_743 id_4689 = new Cls_743(this.id_5376, "None");
-    private static SprintModule id_5379;
-    private final Cls_255<Cls_024> id_4461 = this::id_4989;
-    private final Cls_255<Cls_517> id_5380 = this::id_5381;
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    public final ModeOption legit = new ModeOption(this.mode, "Legit").select();
+    public final ModeOption packet = new ModeOption(this.mode, "Packet");
+    public final ModeOption none = new ModeOption(this.mode, "None");
+    private static SprintModule instance;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<MoveFixEvent> moveFixListener = this::onMoveFix;
     private static final int id_5382 = -1555978915;
     private static final int id_5383 = 1582753409;
 
     public SprintModule() {
-        id_5379 = this;
-        this.id_1384(true, true);
+        instance = this;
+        this.setEnabled(true, true);
     }
 
-    private void id_4989(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
-            if (!this.id_4689.id_0328()) {
+            if (!this.none.isSelected()) {
                 boolean var2 = mc.player.input != null
                     && mc.player.input.movementForward > 0.0F
                     && !mc.player.isSneaking()
                     && !mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
                     && (mc.player.getAbilities().invulnerable || mc.player.getHungerManager().getFoodLevel() > 6);
-                if (this.id_5377.id_0328()) {
+                if (this.legit.isSelected()) {
                     var2 = var2 && !mc.player.horizontalCollision && !mc.player.isUsingItem();
                 }
 
-                if (var2 && !AuraModule.id_4446) {
+                if (var2 && !AuraModule.blockingSprint) {
                     mc.player.setSprinting(true);
                 }
             }
         }
     }
 
-    private void id_5381(Cls_517 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onMoveFix(MoveFixEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null && mc.world != null) {
-            if (!this.id_4689.id_0328()) {
-                if (var1.id_0506() > 0.0F && !var1.id_5386() && !AuraModule.id_4446) {
+            if (!this.none.isSelected()) {
+                if (event.getForward() > 0.0F && !event.isSneak() && !AuraModule.blockingSprint) {
                     boolean var2 = mc.player.getAbilities().invulnerable
                         || mc.player.getHungerManager().getFoodLevel() > 6;
                     boolean var3 = !mc.player.hasStatusEffect(StatusEffects.BLINDNESS);
-                    if (var2 && var3 && (!this.id_5377.id_0328() || !mc.player.horizontalCollision && !mc.player.isUsingItem())) {
-                        var1.id_0494(true);
+                    if (var2 && var3 && (!this.legit.isSelected() || !mc.player.horizontalCollision && !mc.player.isUsingItem())) {
+                        event.setSprint(true);
                     }
                 }
             }
         }
     }
 
-    public void id_5387(boolean var1) {
+    public void id_5387(boolean pressed) {
         if (mc.player != null) {
-            mc.options.sprintKey.setPressed(var1);
-            mc.player.setSprinting(var1);
+            mc.options.sprintKey.setPressed(pressed);
+            mc.player.setSprinting(pressed);
             return;
         }
     }
 
-    public static SprintModule id_5388() {
-        return id_5379;
+    public static SprintModule getInstance() {
+        return instance;
     }
 
-    public Cls_575 id_5390() {
-        return this.id_5376;
+    public ModeSetting getMode() {
+        return this.mode;
     }
 }

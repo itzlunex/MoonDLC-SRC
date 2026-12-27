@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import us.m0vy.moondlc.m0vyguard.CapesModule;
 import us.m0vy.moondlc.m0vyguard.ChamsModule;
-import us.m0vy.moondlc.m0vyguard.Cls_006;
-import us.m0vy.moondlc.m0vyguard.Cls_405;
+import us.m0vy.moondlc.m0vyguard.SantaHatFeatureRenderer;
+import us.m0vy.moondlc.m0vyguard.CapeAccessoryFeatureRenderer;
 import us.m0vy.moondlc.m0vyguard.FreeCamModule;
 
 @Mixin(PlayerEntityRenderer.class)
@@ -26,25 +26,25 @@ public abstract class PlayerEntityRendererMixin extends LivingEntityRenderer<Abs
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void moondlc$onInit(EntityRendererFactory.Context ctx, boolean slim, CallbackInfo ci) {
-        this.addFeature(new Cls_006((FeatureRendererContext<?, ?>) (Object) this));
-        this.addFeature(new Cls_405((FeatureRendererContext<?, ?>) (Object) this));
+        this.addFeature(new SantaHatFeatureRenderer((FeatureRendererContext<?, ?>) (Object) this));
+        this.addFeature(new CapeAccessoryFeatureRenderer((FeatureRendererContext<?, ?>) (Object) this));
     }
 
     @Inject(method = "updateRenderState", at = @At("TAIL"))
     private void moondlc$onUpdateRenderState(AbstractClientPlayerEntity player, PlayerEntityRenderState state, float tickDelta, CallbackInfo ci) {
-        CapesModule capes = CapesModule.id_2331();
+        CapesModule capes = CapesModule.getInstance();
         if (capes != null) {
             capes.id_1018(player, state, tickDelta);
         }
-        ChamsModule chams = ChamsModule.id_0960();
+        ChamsModule chams = ChamsModule.getInstance();
         if (chams != null) {
             chams.id_6551(player, state);
         }
-        FreeCamModule fc = FreeCamModule.id_1990();
-        if (fc != null && fc.id_0007() && player == MinecraftClient.getInstance().player) {
-            state.yawDegrees = fc.id_2146();
+        FreeCamModule fc = FreeCamModule.getInstance();
+        if (fc != null && fc.isEnabled() && player == MinecraftClient.getInstance().player) {
+            state.yawDegrees = fc.getYaw2();
             state.pitch = 0.0F;
-            state.deathTime = fc.id_2142();
+            state.deathTime = fc.getPitch2();
         }
     }
 }

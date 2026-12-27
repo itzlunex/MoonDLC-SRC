@@ -7,5 +7,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface IMinecraftClientAccessor {
     @Accessor("session")
     @Mutable
-    void setSession(Session var1);
+    void setSession(Session session);
 }

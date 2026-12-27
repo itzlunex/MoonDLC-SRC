@@ -21,107 +21,107 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
-@ModuleInfo(name = "3D Cube", category = ModuleCategory.id_2775, desc = "Floating 3D cubes around you")
+@ModuleInfo(name = "3D Cube", category = ModuleCategory.MISC, desc = "Floating 3D cubes around you")
 public class M3DCubeModule extends ModuleBase {
-    private static M3DCubeModule id_7809;
-    private static Box id_7810 = new Box(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5);
-    private final Cls_366 Cls_752 = new Cls_366(this, "Max Particles")
-        .id_0154(10.0F)
-        .id_0155(200.0F)
-        .id_0156(10.0F)
-        .id_0157(100.0F);
-    private final Cls_366 id_7811 = new Cls_366(this, "Range")
-        .id_0154(5.0F)
-        .id_0155(40.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_366 Cls_541 = new Cls_366(this, "Size")
-        .id_0154(0.05F)
-        .id_0155(0.5F)
-        .id_0156(0.05F)
-        .id_0157(0.2F);
-    private final Cls_214 id_7812 = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 id_7813 = new Cls_208(this, "Color 1", this::id_7814)
-        .id_0303(
-            new Cls_349(
+    private static M3DCubeModule instance;
+    private static Box box = new Box(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5);
+    private final SliderSetting maxParticles = new SliderSetting(this, "Max Particles")
+        .min(10.0F)
+        .max(200.0F)
+        .step(10.0F)
+        .defaultValue(100.0F);
+    private final SliderSetting range = new SliderSetting(this, "Range")
+        .min(5.0F)
+        .max(40.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.05F)
+        .max(0.5F)
+        .step(0.05F)
+        .defaultValue(0.2F);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting color1 = new ColorSetting(this, "Color 1", this::id_7814)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 50.0F,
                 150.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_1288 = new Cls_208(this, "Color 2", this::id_2376)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting color2 = new ColorSetting(this, "Color 2", this::isThemeColor)
+        .defaultColor(
+            new ClientColor(
                 50.0F,
                 150.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final List<Cls_065> id_7815 = new ArrayList<>(200);
-    private final Quaternionf id_6152 = new Quaternionf();
-    private static Identifier id_3005 = Identifier.of("moondlc", "textures/images/bloom.png");
-    private final Cls_255<Cls_024> id_7816 = this::id_7817;
-    private final Cls_255<Cls_657> id_7818 = this::id_7819;
+    private final List<CubeAnimation> cubeAnimations = new ArrayList<>(200);
+    private final Quaternionf quaternionf = new Quaternionf();
+    private static Identifier bloomTexture = Identifier.of("moondlc", "textures/images/bloom.png");
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_7820 = -1860835872;
     private static final int PacketLoggerModule = -1901393332;
 
     public M3DCubeModule() {
-        id_7809 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        this.id_7815.clear();
+    public void onDisable() {
+        this.cubeAnimations.clear();
     }
 
-    private void id_7819(Cls_657 var1) {
-        if (Cls_834.id_0025()) {
+    private void onRender3D(Render3DEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null && mc.world != null) {
-            MatrixStack var2 = var1.id_0335();
-            Camera var3 = mc.gameRenderer.getCamera();
-            Vec3d var4 = var3.getPos();
-            float var5 = var1.id_0333();
-            int var6 = this.id_7812.id_0179()
-                ? Cls_217.id_1860(0).getRGB()
-                : this.id_7813.id_0337().id_0248(this.id_1288.id_0337(), 0.5F).Cls_623();
-            var2.push();
+            MatrixStack matrices = event.getMatrices();
+            Camera camera = mc.gameRenderer.getCamera();
+            Vec3d pos = camera.getPos();
+            float tickDelta = event.getTickDelta();
+            int var6 = this.themeColor.isEnabled()
+                ? ThemeColorUtil.getCycledColor(0).getRGB()
+                : this.color1.getColor().interpolate(this.color2.getColor(), 0.5F).toArgb();
+            matrices.push();
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
-            RenderSystem.setShaderTexture(0, id_3005);
+            RenderSystem.setShaderTexture(0, bloomTexture);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-            BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-            for (Cls_065 var9 : this.id_7815) {
-                float var10 = 4.0F * var9.id_1327;
-                double var11 = var9.id_1318.x + (var9.id_1320.x - var9.id_1318.x) * var5 - var4.x;
-                double var13 = var9.id_1318.y + (var9.id_1320.y - var9.id_1318.y) * var5 - var4.y;
-                double var15 = var9.id_1318.z + (var9.id_1320.z - var9.id_1318.z) * var5 - var4.z;
-                var2.push();
-                var2.translate(var11, var13, var15);
-                var2.multiply(var3.getRotation());
-                int var17 = id_7823(var6, var9.id_1328 * 0.4F);
-                this.id_7824(var2, var7, -var10 / 2.0F, -var10 / 2.0F, var10, var10, var17);
-                var2.pop();
+            for (CubeAnimation cubeAnimation : this.cubeAnimations) {
+                float var10 = 4.0F * cubeAnimation.id_1327;
+                double x = cubeAnimation.position.x + (cubeAnimation.position3.x - cubeAnimation.position.x) * tickDelta - pos.x;
+                double y = cubeAnimation.position.y + (cubeAnimation.position3.y - cubeAnimation.position.y) * tickDelta - pos.y;
+                double z = cubeAnimation.position.z + (cubeAnimation.position3.z - cubeAnimation.position.z) * tickDelta - pos.z;
+                matrices.push();
+                matrices.translate(x, y, z);
+                matrices.multiply(camera.getRotation());
+                int var17 = withAlpha(var6, cubeAnimation.id_1328 * 0.4F);
+                this.addQuad(matrices, buffer, -var10 / 2.0F, -var10 / 2.0F, var10, var10, var17);
+                matrices.pop();
             }
 
-            BuiltBuffer var26 = var7.endNullable();
-            if (var26 != null) {
-                BufferRenderer.drawWithGlobalProgram(var26);
+            BuiltBuffer endNullable = buffer.endNullable();
+            if (endNullable != null) {
+                BufferRenderer.drawWithGlobalProgram(endNullable);
             }
 
             RenderSystem.depthMask(true);
             RenderSystem.disableBlend();
             RenderSystem.enableCull();
             RenderSystem.disableDepthTest();
-            var2.pop();
+            matrices.pop();
             RenderSystem.enableBlend();
             RenderSystem.disableDepthTest();
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
@@ -129,30 +129,30 @@ public class M3DCubeModule extends ModuleBase {
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-            BufferBuilder var27 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+            BufferBuilder buffer2 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
 
-            for (Cls_065 var30 : this.id_7815) {
-                var30.id_1332();
-                double var12 = var30.id_1318.x + (var30.id_1320.x - var30.id_1318.x) * var5 - var4.x;
-                double var14 = var30.id_1318.y + (var30.id_1320.y - var30.id_1318.y) * var5 - var4.y;
-                double var16 = var30.id_1318.z + (var30.id_1320.z - var30.id_1318.z) * var5 - var4.z;
-                float var18 = (float)(var30.id_1319.x + (var30.id_1321.x - var30.id_1319.x) * var5);
-                float var19 = (float)(var30.id_1319.y + (var30.id_1321.y - var30.id_1319.y) * var5);
-                float var20 = (float)(var30.id_1319.z + (var30.id_1321.z - var30.id_1319.z) * var5);
-                var2.push();
-                var2.translate(var12, var14, var16);
-                var2.multiply(this.id_6152.rotationXYZ(var18, var19, var20));
-                var2.scale(var30.id_1327, var30.id_1327, var30.id_1327);
-                int var21 = id_7823(var6, var30.id_1328 * 0.4F);
-                int var22 = id_7823(var6, var30.id_1328 * 0.8F);
-                this.id_7825(var2, var27, id_7810, var21);
-                this.id_7826(var2, var27, id_7810, var22);
-                var2.pop();
+            for (CubeAnimation cubeAnimation : this.cubeAnimations) {
+                cubeAnimation.id_1332();
+                double x = cubeAnimation.position.x + (cubeAnimation.position3.x - cubeAnimation.position.x) * tickDelta - pos.x;
+                double y = cubeAnimation.position.y + (cubeAnimation.position3.y - cubeAnimation.position.y) * tickDelta - pos.y;
+                double z = cubeAnimation.position.z + (cubeAnimation.position3.z - cubeAnimation.position.z) * tickDelta - pos.z;
+                float var18 = (float)(cubeAnimation.position2.x + (cubeAnimation.position4.x - cubeAnimation.position2.x) * tickDelta);
+                float var19 = (float)(cubeAnimation.position2.y + (cubeAnimation.position4.y - cubeAnimation.position2.y) * tickDelta);
+                float var20 = (float)(cubeAnimation.position2.z + (cubeAnimation.position4.z - cubeAnimation.position2.z) * tickDelta);
+                matrices.push();
+                matrices.translate(x, y, z);
+                matrices.multiply(this.quaternionf.rotationXYZ(var18, var19, var20));
+                matrices.scale(cubeAnimation.id_1327, cubeAnimation.id_1327, cubeAnimation.id_1327);
+                int var21 = withAlpha(var6, cubeAnimation.id_1328 * 0.4F);
+                int var22 = withAlpha(var6, cubeAnimation.id_1328 * 0.8F);
+                this.id_7825(matrices, buffer2, box, var21);
+                this.drawBox(matrices, buffer2, box, var22);
+                matrices.pop();
             }
 
-            BuiltBuffer var29 = var27.endNullable();
-            if (var29 != null) {
-                BufferRenderer.drawWithGlobalProgram(var29);
+            BuiltBuffer endNullable2 = buffer2.endNullable();
+            if (endNullable2 != null) {
+                BufferRenderer.drawWithGlobalProgram(endNullable2);
             }
 
             RenderSystem.depthMask(true);
@@ -163,70 +163,70 @@ public class M3DCubeModule extends ModuleBase {
         }
     }
 
-    private static boolean id_7827(Cls_065 var0) {
-        return var0.id_1328 <= 0.0F && var0.id_1333() >= var0.id_1324;
+    private static boolean id_7827(CubeAnimation cubeAnimation) {
+        return cubeAnimation.id_1328 <= 0.0F && cubeAnimation.getAge() >= cubeAnimation.id_1324;
     }
 
-    private void id_7824(MatrixStack var1, BufferBuilder var2, float var3, float var4, float var5, float var6, int var7) {
-        float var8 = (var7 >> 16 & 0xFF) / 255.0F;
-        float var9 = (var7 >> 8 & 0xFF) / 255.0F;
-        float var10 = (var7 & 0xFF) / 255.0F;
-        float var11 = (var7 >> 24 & 0xFF) / 255.0F;
-        Matrix4f var12 = var1.peek().getPositionMatrix();
-        var2.vertex(var12, var3, var4 + var6, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
-        var2.vertex(var12, var3 + var5, var4 + var6, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
-        var2.vertex(var12, var3 + var5, var4, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
-        var2.vertex(var12, var3, var4, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
+    private void addQuad(MatrixStack matrices, BufferBuilder buffer, float x, float y, float var5, float var6, int var7) {
+        float red = (var7 >> 16 & 0xFF) / 255.0F;
+        float green = (var7 >> 8 & 0xFF) / 255.0F;
+        float blue = (var7 & 0xFF) / 255.0F;
+        float alpha = (var7 >> 24 & 0xFF) / 255.0F;
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        buffer.vertex(matrix, x, y + var6, 0.0F).texture(0.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x + var5, y + var6, 0.0F).texture(1.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x + var5, y, 0.0F).texture(1.0F, 0.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, 0.0F).texture(0.0F, 0.0F).color(red, green, blue, alpha);
     }
 
-    private boolean id_2376() {
-        return this.id_7812.id_0179();
+    private boolean isThemeColor() {
+        return this.themeColor.isEnabled();
     }
 
-    public static M3DCubeModule id_7831() {
-        return id_7809;
+    public static M3DCubeModule getInstance() {
+        return instance;
     }
 
-    private static int id_7823(int var0, float var1) {
+    private static int withAlpha(int var0, float var1) {
         int var2 = Math.clamp((int)(var1 * 255.0F), 0, 255);
         return var2 << 24 | var0 & 16777215;
     }
 
-    private void id_7817(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
-            this.id_7815.removeIf(M3DCubeModule::id_7827);
+            this.cubeAnimations.removeIf(M3DCubeModule::id_7827);
 
-            for (Cls_065 var3 : this.id_7815) {
-                var3.id_1334();
+            for (CubeAnimation cubeAnimation : this.cubeAnimations) {
+                cubeAnimation.id_1334();
             }
 
-            int var6 = (int)this.Cls_752.id_1840();
-            float var7 = this.id_7811.id_1840();
+            int maxParticles = (int)this.maxParticles.getCurrentValue();
+            float range = this.range.getCurrentValue();
 
-            while (this.id_7815.size() < var6) {
-                this.id_7815
+            while (this.cubeAnimations.size() < maxParticles) {
+                this.cubeAnimations
                     .add(
-                        new Cls_065(
+                        new CubeAnimation(
                             mc.player
                                 .getPos()
-                                .add(id_7832(-var7, var7), id_7832(0.0, 5.0), id_7832(-var7, var7)),
+                                .add(randomBetween(-range, range), randomBetween(0.0, 5.0), randomBetween(-range, range)),
                             Vec3d.ZERO,
                             new Vec3d(
-                                id_7832(-1.0, 1.0),
-                                id_7832(0.0, 2.0),
-                                id_7832(-1.0, 1.0)
+                                randomBetween(-1.0, 1.0),
+                                randomBetween(0.0, 2.0),
+                                randomBetween(-1.0, 1.0)
                             ),
                             new Vec3d(
-                                id_7832(-1.0, 1.0),
-                                id_7832(-1.0, 1.0),
-                                id_7832(-1.0, 1.0)
+                                randomBetween(-1.0, 1.0),
+                                randomBetween(-1.0, 1.0),
+                                randomBetween(-1.0, 1.0)
                             ),
-                            (long)id_7832(
+                            (long)randomBetween(
                                 1500.0,
                                 4500.0
                             ),
-                            this.Cls_541.id_1840()
-                                + (float)id_7832(
+                            this.size.getCurrentValue()
+                                + (float)randomBetween(
                                     -0.05,
                                     0.1
                                 )
@@ -237,70 +237,70 @@ public class M3DCubeModule extends ModuleBase {
     }
 
     private boolean id_7814() {
-        return this.id_7812.id_0179();
+        return this.themeColor.isEnabled();
     }
 
-    private void id_7826(MatrixStack var1, BufferBuilder var2, Box var3, int var4) {
-        float var5 = (var4 >> 16 & 0xFF) / 255.0F;
-        float var6 = (var4 >> 8 & 0xFF) / 255.0F;
-        float var7 = (var4 & 0xFF) / 255.0F;
-        float var8 = (var4 >> 24 & 0xFF) / 255.0F;
-        Matrix4f var9 = var1.peek().getPositionMatrix();
-        float var10 = (float)var3.minX;
-        float var11 = (float)var3.minY;
-        float var12 = (float)var3.minZ;
-        float var13 = (float)var3.maxX;
-        float var14 = (float)var3.maxY;
-        float var15 = (float)var3.maxZ;
-        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
+    private void drawBox(MatrixStack matrices, BufferBuilder buffer, Box box, int var4) {
+        float red = (var4 >> 16 & 0xFF) / 255.0F;
+        float green = (var4 >> 8 & 0xFF) / 255.0F;
+        float blue = (var4 & 0xFF) / 255.0F;
+        float alpha = (var4 >> 24 & 0xFF) / 255.0F;
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float x = (float)box.minX;
+        float y = (float)box.minY;
+        float z = (float)box.minZ;
+        float x2 = (float)box.maxX;
+        float y2 = (float)box.maxY;
+        float z2 = (float)box.maxZ;
+        buffer.vertex(matrix, x, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z2).color(red, green, blue, alpha);
     }
 
-    private void id_7825(MatrixStack var1, BufferBuilder var2, Box var3, int var4) {
-        float var5 = (var4 >> 16 & 0xFF) / 255.0F;
-        float var6 = (var4 >> 8 & 0xFF) / 255.0F;
-        float var7 = (var4 & 0xFF) / 255.0F;
-        float var8 = (var4 >> 24 & 0xFF) / 255.0F;
-        Matrix4f var9 = var1.peek().getPositionMatrix();
-        float var10 = (float)var3.minX;
-        float var11 = (float)var3.minY;
-        float var12 = (float)var3.minZ;
-        float var13 = (float)var3.maxX;
-        float var14 = (float)var3.maxY;
-        float var15 = (float)var3.maxZ;
-        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
-        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
-        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
+    private void id_7825(MatrixStack matrices, BufferBuilder buffer, Box box, int var4) {
+        float red = (var4 >> 16 & 0xFF) / 255.0F;
+        float green = (var4 >> 8 & 0xFF) / 255.0F;
+        float blue = (var4 & 0xFF) / 255.0F;
+        float alpha = (var4 >> 24 & 0xFF) / 255.0F;
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float x = (float)box.minX;
+        float y = (float)box.minY;
+        float z = (float)box.minZ;
+        float x2 = (float)box.maxX;
+        float y2 = (float)box.maxY;
+        float z2 = (float)box.maxZ;
+        buffer.vertex(matrix, x, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, z).color(red, green, blue, alpha);
     }
 
-    private static double id_7832(double var0, double var2) {
-        return ThreadLocalRandom.current().nextDouble(var0, var2);
+    private static double randomBetween(double var0, double range) {
+        return ThreadLocalRandom.current().nextDouble(var0, range);
     }
 }

@@ -1,11 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "Shift Tap", category = ModuleCategory.id_2772, desc = "Automatically sneaks briefly when attacking")
+@ModuleInfo(name = "Shift Tap", category = ModuleCategory.COMBAT, desc = "Automatically sneaks briefly when attacking")
 public class ShiftTapModule extends ModuleBase {
     private int sneakTicks;
-    private final Cls_255<Cls_024> onTick = this::handleTick;
+    private final EventListener<TickEvent> onTick = this::handleTick;
 
-    private void handleTick(Cls_024 event) {
+    private void handleTick(TickEvent event) {
         if (mc.player == null) {
             return;
         }

@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "Criticals", category = ModuleCategory.id_2772, desc = "Forces critical hits with configurable packet and web modes")
+@ModuleInfo(name = "Criticals", category = ModuleCategory.COMBAT, desc = "Forces critical hits with configurable packet and web modes")
 public class CriticalsModule extends ModuleBase {
     public boolean nU() {
         return false;
@@ -10,7 +10,7 @@ public class CriticalsModule extends ModuleBase {
         return new CriticalsModule();
     }
 
-    public Cls_575 neP() {
+    public ModeSetting neP() {
         return null;
     }
 

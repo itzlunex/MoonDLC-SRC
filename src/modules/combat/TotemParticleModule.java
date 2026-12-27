@@ -28,113 +28,113 @@ import net.minecraft.client.render.BuiltBuffer;
 import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
-@ModuleInfo(name = "Totem Particle", category = ModuleCategory.id_2772, desc = "Custom burst when a totem pops")
+@ModuleInfo(name = "Totem Particle", category = ModuleCategory.COMBAT, desc = "Custom burst when a totem pops")
 public class TotemParticleModule extends ModuleBase {
-    private final Cls_366 id_1654 = new Cls_366(this, "Count")
-        .id_0154(3.0F)
-        .id_0155(50.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_366 id_1655 = new Cls_366(this, "Size")
-        .id_0154(0.05F)
-        .id_0155(0.6F)
-        .id_0156(0.01F)
-        .id_0157(0.24F);
-    private final Cls_366 id_1656 = new Cls_366(this, "Lifetime")
-        .id_0154(0.4F)
-        .id_0155(3.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 Cls_008 = new Cls_366(this, "Spread")
-        .id_0154(0.05F)
-        .id_0155(0.5F)
-        .id_0156(0.01F)
-        .id_0157(0.18F);
-    private final Cls_366 id_1657 = new Cls_366(this, "Gravity")
-        .id_0154(0.0F)
-        .id_0155(0.03F)
-        .id_0156(0.001F)
-        .id_0157(0.008F);
-    private final Cls_575 Cls_617 = new Cls_575(this, "Color Mode");
-    private final Cls_743 id_1658 = new Cls_743(this.Cls_617, "Random");
-    private final Cls_743 id_1659 = new Cls_743(this.Cls_617, "Theme");
-    private final Cls_743 Cls_400 = new Cls_743(this.Cls_617, "Custom");
-    private final Cls_208 id_1660 = new Cls_208(this, "Custom Color", this::id_1661)
-        .id_0303(
-            new Cls_349(
+    private final SliderSetting count = new SliderSetting(this, "Count")
+        .min(3.0F)
+        .max(50.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.05F)
+        .max(0.6F)
+        .step(0.01F)
+        .defaultValue(0.24F);
+    private final SliderSetting lifetime = new SliderSetting(this, "Lifetime")
+        .min(0.4F)
+        .max(3.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting spread = new SliderSetting(this, "Spread")
+        .min(0.05F)
+        .max(0.5F)
+        .step(0.01F)
+        .defaultValue(0.18F);
+    private final SliderSetting gravity = new SliderSetting(this, "Gravity")
+        .min(0.0F)
+        .max(0.03F)
+        .step(0.001F)
+        .defaultValue(0.008F);
+    private final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    private final ModeOption random = new ModeOption(this.colorMode, "Random");
+    private final ModeOption theme = new ModeOption(this.colorMode, "Theme");
+    private final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    private final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_1661)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_019 id_1662 = new Cls_019(this, "Particle Types").id_0528(true);
-    private final Cls_658 id_1663 = new Cls_658(this.id_1662, "Glow").id_0577();
-    private final Cls_658 id_1664 = new Cls_658(this.id_1662, "Star");
-    private final Cls_658 id_1665 = new Cls_658(this.id_1662, "Spark");
-    private final Cls_658 id_1666 = new Cls_658(this.id_1662, "Bloom");
-    private final Cls_658 id_1667 = new Cls_658(this.id_1662, "Snowflake");
-    private final Cls_658 Cls_800 = new Cls_658(this.id_1662, "Heart");
-    private final Cls_658 id_1668 = new Cls_658(this.id_1662, "Rhombus");
-    private final Identifier id_1669 = Identifier.of("moondlc", "images/particles/glow.png");
-    private final Identifier id_1670 = Identifier.of("moondlc", "images/particles/star.png");
-    private final Identifier id_1593 = Identifier.of("moondlc", "images/particles/spark.png");
-    private final Identifier id_1304 = Identifier.of("moondlc", "images/particles/bloom.png");
-    private final Identifier id_1671 = Identifier.of("moondlc", "images/particles/snowflake.png");
-    private final Identifier id_1672 = Identifier.of("moondlc", "images/particles/heart.png");
-    private final Identifier id_1673 = Identifier.of("moondlc", "images/particles/rhombus.png");
-    private final List id_1674 = Collections.synchronizedList(new ArrayList());
-    private final Cls_255<Cls_261> id_1675 = this::id_0735;
-    private final Cls_255<Cls_024> id_1676 = this::id_1677;
-    private final Cls_255<Cls_657> id_1678 = this::id_1679;
+    private final MultiSelectSetting particleTypes = new MultiSelectSetting(this, "Particle Types").id_0528(true);
+    private final MultiSelectOption glow = new MultiSelectOption(this.particleTypes, "Glow").select();
+    private final MultiSelectOption star = new MultiSelectOption(this.particleTypes, "Star");
+    private final MultiSelectOption spark = new MultiSelectOption(this.particleTypes, "Spark");
+    private final MultiSelectOption bloom = new MultiSelectOption(this.particleTypes, "Bloom");
+    private final MultiSelectOption snowflake = new MultiSelectOption(this.particleTypes, "Snowflake");
+    private final MultiSelectOption heart = new MultiSelectOption(this.particleTypes, "Heart");
+    private final MultiSelectOption rhombus = new MultiSelectOption(this.particleTypes, "Rhombus");
+    private final Identifier glowTexture = Identifier.of("moondlc", "images/particles/glow.png");
+    private final Identifier starTexture = Identifier.of("moondlc", "images/particles/star.png");
+    private final Identifier sparkTexture = Identifier.of("moondlc", "images/particles/spark.png");
+    private final Identifier bloomTexture = Identifier.of("moondlc", "images/particles/bloom.png");
+    private final Identifier snowflakeTexture = Identifier.of("moondlc", "images/particles/snowflake.png");
+    private final Identifier heartTexture = Identifier.of("moondlc", "images/particles/heart.png");
+    private final Identifier rhombusTexture = Identifier.of("moondlc", "images/particles/rhombus.png");
+    private final List list = Collections.synchronizedList(new ArrayList());
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int Cls_487 = 447858285;
     private static final int id_1680 = -2088322284;
 
     @Override
-    public void nt() {
-        this.id_1674.clear();
+    public void onEnable() {
+        this.list.clear();
     }
 
     @Override
-    public void nc() {
-        this.id_1674.clear();
+    public void onDisable() {
+        this.list.clear();
     }
 
-    private void id_1685(BufferBuilder var1, MatrixStack var2, Cls_497 var3, Vec3d var4, float var5, float var6, float var7, long var8) {
-        float var10 = var3.Cls_289(var8);
+    private void drawTotemParticle(BufferBuilder buffer, MatrixStack matrices, TotemParticle totemParticle, Vec3d vec, float deg, float deg2, float tickDelta, long var8) {
+        float var10 = totemParticle.Cls_289(var8);
         if (!(var10 <= 0.01F)) {
-            Vec3d var11 = var3.id_0891(var7).subtract(var4);
-            float var12 = 0.75F + var3.id_1686(var8) * 0.45F;
-            float var13 = this.id_1655.id_0175() * var12;
-            int var14 = this.Cls_086(var3);
-            this.id_1687(var1, var2, var11, var5, var6, var13 * 0.92F, this.id_1083(var14, var10 * 0.08F));
-            this.id_1687(var1, var2, var11, var5, var6, var13 * 0.62F, this.id_1083(var14, var10 * 0.88F));
-            this.id_1687(var1, var2, var11, var5, var6, var13 * 0.18F, this.id_1083(16777215, var10 * 0.18F));
+            Vec3d position = totemParticle.createPosition(tickDelta).subtract(vec);
+            float var12 = 0.75F + totemParticle.getProgress(var8) * 0.45F;
+            float var13 = this.size.getValue() * var12;
+            int var14 = this.Cls_086(totemParticle);
+            this.addQuad(buffer, matrices, position, deg, deg2, var13 * 0.92F, this.withAlpha(var14, var10 * 0.08F));
+            this.addQuad(buffer, matrices, position, deg, deg2, var13 * 0.62F, this.withAlpha(var14, var10 * 0.88F));
+            this.addQuad(buffer, matrices, position, deg, deg2, var13 * 0.18F, this.withAlpha(16777215, var10 * 0.18F));
         }
     }
 
-    private void id_1687(BufferBuilder var1, MatrixStack var2, Vec3d var3, float var4, float var5, float var6, int var7) {
-        float var8 = (var7 >> 16 & 0xFF) / 255.0F;
-        float var9 = (var7 >> 8 & 0xFF) / 255.0F;
-        float var10 = (var7 & 0xFF) / 255.0F;
-        float var11 = (var7 >> 24 & 0xFF) / 255.0F;
-        var2.push();
-        var2.translate(var3.x, var3.y, var3.z);
-        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var4));
-        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var5));
-        Matrix4f var12 = var2.peek().getPositionMatrix();
-        var1.vertex(var12, -var6, var6, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
-        var1.vertex(var12, var6, var6, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
-        var1.vertex(var12, var6, -var6, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
-        var1.vertex(var12, -var6, -var6, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
-        var2.pop();
+    private void addQuad(BufferBuilder buffer, MatrixStack matrices, Vec3d position, float deg, float deg2, float y, int var7) {
+        float red = (var7 >> 16 & 0xFF) / 255.0F;
+        float green = (var7 >> 8 & 0xFF) / 255.0F;
+        float blue = (var7 & 0xFF) / 255.0F;
+        float alpha = (var7 >> 24 & 0xFF) / 255.0F;
+        matrices.push();
+        matrices.translate(position.x, position.y, position.z);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(deg));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(deg2));
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        buffer.vertex(matrix, -y, y, 0.0F).texture(0.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, y, y, 0.0F).texture(1.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, y, -y, 0.0F).texture(1.0F, 0.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, -y, -y, 0.0F).texture(0.0F, 0.0F).color(red, green, blue, alpha);
+        matrices.pop();
     }
 
-    private Color NoSlowModule() {
-        ThreadLocalRandom var1 = ThreadLocalRandom.current();
+    private Color getColor() {
+        ThreadLocalRandom current = ThreadLocalRandom.current();
         return Color.getHSBColor(
-            var1.nextFloat(),
-            (float)var1.nextDouble(
+            current.nextFloat(),
+            (float)current.nextDouble(
                 0.6, 0.95
             ),
             1.0F
@@ -142,125 +142,125 @@ public class TotemParticleModule extends ModuleBase {
     }
 
     private boolean id_1661() {
-        return !this.Cls_400.id_0328();
+        return !this.custom.isSelected();
     }
 
     private void id_1692() {
         if (mc.world != null && mc.player != null) {
-            long var1 = Math.max(1L, Math.round(this.id_1656.id_0175() * 1000.0F));
-            Vec3d var3 = mc.player.getPos();
-            synchronized (this.id_1674) {
-                Iterator var5 = this.id_1674.iterator();
+            long var1 = Math.max(1L, Math.round(this.lifetime.getValue() * 1000.0F));
+            Vec3d pos = mc.player.getPos();
+            synchronized (this.list) {
+                Iterator iterator = this.list.iterator();
 
-                while (var5.hasNext()) {
-                    Cls_497 var6 = (Cls_497)var5.next();
-                    if (var6.id_1693(this.id_1657.id_0175(), var1, var3)) {
-                        var5.remove();
+                while (iterator.hasNext()) {
+                    TotemParticle totemParticle = (TotemParticle)iterator.next();
+                    if (totemParticle.id_1693(this.gravity.getValue(), var1, pos)) {
+                        iterator.remove();
                     }
                 }
             }
         } else {
-            this.id_1674.clear();
+            this.list.clear();
         }
     }
 
-    public void id_1694(Entity var1) {
-        ThreadLocalRandom var2 = ThreadLocalRandom.current();
-        float var3 = this.Cls_008.id_0175();
-        List var4 = this.Cls_481();
-        synchronized (this.id_1674) {
-            for (int var6 = 0; var6 < (int)this.id_1654.id_0175(); var6++) {
-                this.id_1674
+    public void id_1694(Entity entity) {
+        ThreadLocalRandom current = ThreadLocalRandom.current();
+        float spread = this.spread.getValue();
+        List list = this.Cls_481();
+        synchronized (this.list) {
+            for (int i = 0; i < (int)this.count.getValue(); i++) {
+                this.list
                     .add(
-                        new Cls_497(
-                            new Vec3d(var1.getX(), var1.getY() + var2.nextDouble(0.0, var1.getHeight()), var1.getZ()),
+                        new TotemParticle(
+                            new Vec3d(entity.getX(), entity.getY() + current.nextDouble(0.0, entity.getHeight()), entity.getZ()),
                             new Vec3d(
-                                var2.nextDouble(-var3, var3),
-                                var2.nextDouble(-var3 * 0.75, var3 * 0.1),
-                                var2.nextDouble(-var3, var3)
+                                current.nextDouble(-spread, spread),
+                                current.nextDouble(-spread * 0.75, spread * 0.1),
+                                current.nextDouble(-spread, spread)
                             ),
-                            this.id_1674.size(),
-                            this.NoSlowModule().getRGB(),
-                            this.id_1708((String)var4.get(var2.nextInt(var4.size())))
+                            this.list.size(),
+                            this.getColor().getRGB(),
+                            this.computeIdentifier((String)list.get(current.nextInt(list.size())))
                         )
                     );
             }
         }
     }
 
-    private void id_1677(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         this.id_1692();
     }
 
-    private static List<Cls_497> id_1698(Identifier var0) {
+    private static List<TotemParticle> createTotemParticles(Identifier identifier) {
         return new ArrayList();
     }
 
-    private int Cls_086(Cls_497 var1) {
-        int var2 = 0;
+    private int Cls_086(TotemParticle totemParticle) {
+        int color = 0;
 
-        if (this.id_1659.id_0328()) {
-            var2 = Cls_312.AutoToolModule().Cls_623();
-        } else if (this.Cls_400.id_0328()) {
-            var2 = this.id_1660.id_0337().Cls_623();
+        if (this.theme.isSelected()) {
+            color = ThemeColorSetting.AutoToolModule().toArgb();
+        } else if (this.custom.isSelected()) {
+            color = this.customColor.getColor().toArgb();
         } else {
-            var2 = var1.id_1701;
+            color = totemParticle.rgb;
         }
 
-        return var2;
+        return color;
     }
 
-    private void id_0735(Cls_261 var1) {
-        if (var1.id_1704() instanceof EntityStatusS2CPacket var2) {
-            if (var2.getStatus() == 35) {
-                mc.execute(() -> this.id_1705(var2));
+    private void onPacketReceive(PacketReceiveEvent event) {
+        if (event.getPacket() instanceof EntityStatusS2CPacket packet) {
+            if (packet.getStatus() == 35) {
+                mc.execute(() -> this.id_1705(packet));
             }
         }
     }
 
-    private void id_1679(Cls_657 var1) {
-        this.id_1706(var1.id_0335(), var1.id_0333());
+    private void onRender3D(Render3DEvent event) {
+        this.drawTotemParticle(event.getMatrices(), event.getTickDelta());
     }
 
-    private void id_1706(MatrixStack var1, float var2) {
+    private void drawTotemParticle(MatrixStack matrices, float tickDelta) {
         if (mc.gameRenderer != null) {
-            ArrayList<Cls_497> var3;
-            synchronized (this.id_1674) {
-                if (this.id_1674.isEmpty()) {
+            ArrayList<TotemParticle> totemParticles;
+            synchronized (this.list) {
+                if (this.list.isEmpty()) {
                     return;
                 }
 
-                var3 = new ArrayList<Cls_497>(this.id_1674);
+                totemParticles = new ArrayList<TotemParticle>(this.list);
             }
 
-            Camera var17 = mc.gameRenderer.getCamera();
-            Vec3d var5 = var17.getPos();
-            float var6 = -var17.getYaw();
-            float var7 = var17.getPitch();
-            long var8 = Math.max(1L, Math.round(this.id_1656.id_0175() * 1000.0F));
+            Camera camera = mc.gameRenderer.getCamera();
+            Vec3d pos = camera.getPos();
+            float deg = -camera.getYaw();
+            float pitch = camera.getPitch();
+            long var8 = Math.max(1L, Math.round(this.lifetime.getValue() * 1000.0F));
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-            LinkedHashMap<Identifier, List<Cls_497>> var10 = new LinkedHashMap<>();
+            LinkedHashMap<Identifier, List<TotemParticle>> totemParticlesMap = new LinkedHashMap<>();
 
-            for (Cls_497 var12 : var3) {
-                var10.computeIfAbsent(var12.id_1707, TotemParticleModule::id_1698).add(var12);
+            for (TotemParticle totemParticle : totemParticles) {
+                totemParticlesMap.computeIfAbsent(totemParticle.identifier, TotemParticleModule::createTotemParticles).add(totemParticle);
             }
 
-            for (Entry<Identifier, List<Cls_497>> var19 : var10.entrySet()) {
-                RenderSystem.setShaderTexture(0, var19.getKey());
-                BufferBuilder var13 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            for (Entry<Identifier, List<TotemParticle>> entry : totemParticlesMap.entrySet()) {
+                RenderSystem.setShaderTexture(0, entry.getKey());
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-                for (Cls_497 var15 : var19.getValue()) {
-                    this.id_1685(var13, var1, var15, var5, var6, var7, var2, var8);
+                for (TotemParticle totemParticle : entry.getValue()) {
+                    this.drawTotemParticle(buffer, matrices, totemParticle, pos, deg, pitch, tickDelta, var8);
                 }
 
-                BuiltBuffer var20 = var13.endNullable();
-                if (var20 != null) {
-                    BufferRenderer.drawWithGlobalProgram(var20);
+                BuiltBuffer endNullable = buffer.endNullable();
+                if (endNullable != null) {
+                    BufferRenderer.drawWithGlobalProgram(endNullable);
                 }
             }
 
@@ -272,96 +272,96 @@ public class TotemParticleModule extends ModuleBase {
         }
     }
 
-    private int id_1083(int var1, float var2) {
+    private int withAlpha(int var1, float var2) {
         int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
         return var3 << 24 | var1 & 16777215;
     }
 
-    private Identifier id_1708(String var1) {
-        String var2 = var1;
+    private Identifier computeIdentifier(String text) {
+        String text2 = text;
         byte var3 = -1;
-        switch (var2.hashCode()) {
+        switch (text2.hashCode()) {
             case -1450821812:
-                if (var2.equals("Rhombus")) {
+                if (text2.equals("Rhombus")) {
                     var3 = 5;
                 }
                 break;
             case 2587250:
-                if (var2.equals("Star")) {
+                if (text2.equals("Star")) {
                     var3 = 0;
                 }
                 break;
             case 64280035:
-                if (var2.equals("Bloom")) {
+                if (text2.equals("Bloom")) {
                     var3 = 2;
                 }
                 break;
             case 69599270:
-                if (var2.equals("Heart")) {
+                if (text2.equals("Heart")) {
                     var3 = 4;
                 }
                 break;
             case 80085693:
-                if (var2.equals("Spark")) {
+                if (text2.equals("Spark")) {
                     var3 = 1;
                 }
                 break;
             case 1973786418:
-                if (var2.equals("Snowflake")) {
+                if (text2.equals("Snowflake")) {
                     var3 = 3;
                 }
         }
         return switch (var3) {
-            case 0 -> this.id_1670;
-            case 1 -> this.id_1593;
-            case 2 -> this.id_1304;
-            case 3 -> this.id_1671;
-            case 4 -> this.id_1672;
-            case 5 -> this.id_1673;
-            default -> this.id_1669;
+            case 0 -> this.starTexture;
+            case 1 -> this.sparkTexture;
+            case 2 -> this.bloomTexture;
+            case 3 -> this.snowflakeTexture;
+            case 4 -> this.heartTexture;
+            case 5 -> this.rhombusTexture;
+            default -> this.glowTexture;
         };
     }
 
     private List Cls_481() {
-        ArrayList var1 = new ArrayList();
-        if (this.id_1663.id_0525()) {
-            var1.add("Glow");
+        ArrayList list = new ArrayList();
+        if (this.glow.isSelected()) {
+            list.add("Glow");
         }
 
-        if (this.id_1664.id_0525()) {
-            var1.add(
+        if (this.star.isSelected()) {
+            list.add(
                 "Star"
             );
         }
 
-        if (this.id_1665.id_0525()) {
-            var1.add("Spark");
+        if (this.spark.isSelected()) {
+            list.add("Spark");
         }
 
-        if (this.id_1666.id_0525()) {
-            var1.add("Bloom");
+        if (this.bloom.isSelected()) {
+            list.add("Bloom");
         }
 
-        if (this.id_1667.id_0525()) {
-            var1.add("Snowflake");
+        if (this.snowflake.isSelected()) {
+            list.add("Snowflake");
         }
 
-        if (this.Cls_800.id_0525()) {
-            var1.add("Heart");
+        if (this.heart.isSelected()) {
+            list.add("Heart");
         }
 
-        if (this.id_1668.id_0525()) {
-            var1.add("Rhombus");
+        if (this.rhombus.isSelected()) {
+            list.add("Rhombus");
         }
 
-        return var1.isEmpty() ? List.of("Glow") : var1;
+        return list.isEmpty() ? List.of("Glow") : list;
     }
 
-    private void id_1705(EntityStatusS2CPacket var1) {
+    private void id_1705(EntityStatusS2CPacket packet) {
         if (mc.world != null) {
-            Entity var2 = var1.getEntity(mc.world);
-            if (var2 != null) {
-                this.id_1694(var2);
+            Entity entity = packet.getEntity(mc.world);
+            if (entity != null) {
+                this.id_1694(entity);
             }
         }
     }

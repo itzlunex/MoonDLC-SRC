@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PlayerPositionAccessor {
     @Mutable
     @Accessor("pitch")
-    void setPitch(float var1);
+    void setPitch(float pitch);
 
     @Mutable
     @Accessor("yaw")
-    void setYaw(float var1);
+    void setYaw(float yaw);
 }

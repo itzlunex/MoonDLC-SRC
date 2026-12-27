@@ -14,125 +14,125 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.client.MinecraftClient;
 
-@ModuleInfo(name = "Auto Message", category = ModuleCategory.id_2773, desc = "Sends configurable messages for kills, deaths and timer spam")
+@ModuleInfo(name = "Auto Message", category = ModuleCategory.MOVEMENT, desc = "Sends configurable messages for kills, deaths and timer spam")
 public class AutoMessageModule extends ModuleBase {
-    private final Cls_214 id_6623 = new Cls_214(this, "On Kill").id_0305(true);
-    private final Cls_682 id_6624 = new Cls_682(this, "Kill Message").id_1085("%player% deleted");
-    private final Cls_214 id_6625 = new Cls_214(this, "On Death").id_0305(false);
-    private final Cls_682 id_6626 = new Cls_682(this, "Death Message").id_1085("nice try %player%");
-    private final Cls_214 id_6627 = new Cls_214(this, "Spammer").id_0305(false);
-    private final Cls_366 id_5699 = new Cls_366(this, "Spam Delay", this::id_6628)
-        .id_0154(1.0F)
-        .id_0155(60.0F)
-        .id_0156(0.5F)
-        .id_0157(8.0F);
-    private final Cls_214 id_6629 = new Cls_214(this, "Anti Spam").id_0305(true);
-    private final Map id_6630 = new ConcurrentHashMap();
-    private final Random id_6631 = new Random();
-    private long id_6632;
-    private long id_6633;
-    private final Cls_255<Cls_048> id_6634 = this::id_6635;
-    private final Cls_255<Cls_235> id_2172 = this::id_3213;
-    private final Cls_255<Cls_024> id_6636 = this::id_5737;
+    private final BooleanSetting onKill = new BooleanSetting(this, "On Kill").defaultValue(true);
+    private final TextSetting killMessage = new TextSetting(this, "Kill Message").withText("%player% deleted");
+    private final BooleanSetting onDeath = new BooleanSetting(this, "On Death").defaultValue(false);
+    private final TextSetting deathMessage = new TextSetting(this, "Death Message").withText("nice try %player%");
+    private final BooleanSetting spammer = new BooleanSetting(this, "Spammer").defaultValue(false);
+    private final SliderSetting spamDelay = new SliderSetting(this, "Spam Delay", this::id_6628)
+        .min(1.0F)
+        .max(60.0F)
+        .step(0.5F)
+        .defaultValue(8.0F);
+    private final BooleanSetting antiSpam = new BooleanSetting(this, "Anti Spam").defaultValue(true);
+    private final Map map = new ConcurrentHashMap();
+    private final Random random = new Random();
+    private long lastTime2;
+    private long lastTime;
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
+    private final EventListener<EntityDeathEvent> entityDeathListener = this::onEntityDeath;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_6637 = -2005903156;
     private static final int id_3583 = -1429375589;
 
     @Override
-    public void nc() {
-        this.id_6630.clear();
-        this.id_6632 = 0L;
-        this.id_6633 = 0L;
+    public void onDisable() {
+        this.map.clear();
+        this.lastTime2 = 0L;
+        this.lastTime = 0L;
     }
 
     private boolean id_6628() {
-        return !this.id_6627.id_0179();
+        return !this.spammer.isEnabled();
     }
 
     private String id_6642() {
-        Path var1 = this.id_6643();
-        this.id_5910(var1);
+        Path resolve = this.resolve();
+        this.createMessageFile(resolve);
 
         try {
-            String var2 = Files.readString(var1, StandardCharsets.UTF_8).replace("\r", " ").replace("\n", " ").trim();
-            return var2.isEmpty()
+            String text = Files.readString(resolve, StandardCharsets.UTF_8).replace("\r", " ").replace("\n", " ").trim();
+            return text.isEmpty()
                 ? "type your spammer message here"
-                : var2;
-        } catch (IOException var5) {
+                : text;
+        } catch (IOException exception) {
             return "type your spammer message here";
         }
     }
 
     private void id_6650() {
-        long var1 = System.currentTimeMillis();
-        Iterator var3 = this.id_6630.entrySet().iterator();
+        long now = System.currentTimeMillis();
+        Iterator iterator = this.map.entrySet().iterator();
 
-        while (var3.hasNext()) {
-            if (var1 - (Long)((Entry)var3.next()).getValue() > 12000L) {
-                var3.remove();
+        while (iterator.hasNext()) {
+            if (now - (Long)((Entry)iterator.next()).getValue() > 12000L) {
+                iterator.remove();
             }
         }
     }
 
-    private void id_5737(Cls_024 var1) {
-        if (Cls_834.id_0025()) {
+    private void onTick(TickEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         this.id_6650();
-        if (this.id_6627.id_0179() && mc.player != null && mc.world != null) {
-            long var2 = System.currentTimeMillis();
-            long var4 = (long)(this.id_5699.id_0175() * 1000.0F);
-            if (var2 - this.id_6633 >= var4) {
-                this.id_6651(this.id_6642(), mc.player.getName().getString());
-                this.id_6633 = var2;
+        if (this.spammer.isEnabled() && mc.player != null && mc.world != null) {
+            long now = System.currentTimeMillis();
+            long var4 = (long)(this.spamDelay.getValue() * 1000.0F);
+            if (now - this.lastTime >= var4) {
+                this.sendDeathMessage(this.id_6642(), mc.player.getName().getString());
+                this.lastTime = now;
             }
         }
     }
 
-    private void id_3213(Cls_235 var1) {
-        if (Cls_834.id_0025()) {
+    private void onEntityDeath(EntityDeathEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null) {
-            if (var1.id_4797() instanceof PlayerEntity var2) {
-                if (var2 == mc.player) {
-                    if (this.id_6625.id_0179()) {
-                        String var10 = "";
-                        if (var1.id_4148().getAttacker() instanceof PlayerEntity var4) {
-                            var10 = var4.getName().getString();
+            if (event.getEntity() instanceof PlayerEntity player) {
+                if (player == mc.player) {
+                    if (this.onDeath.isEnabled()) {
+                        String text = "";
+                        if (event.getDamageSource().getAttacker() instanceof PlayerEntity player2) {
+                            text = player2.getName().getString();
                         } else {
-                            var10 = mc.player.getName().getString();
+                            text = mc.player.getName().getString();
                         }
 
-                        this.id_6651(this.id_6626.id_1111(), var10);
+                        this.sendDeathMessage(this.deathMessage.getText(), text);
                     }
-                } else if (this.id_6623.id_0179()) {
-                    Long var9 = (Long)this.id_6630.get(var2.getUuid());
-                    if (var9 != null && System.currentTimeMillis() - var9 <= 12000L) {
-                        this.id_6651(this.id_6624.id_1111(), var2.getName().getString());
-                        this.id_6630.remove(var2.getUuid());
+                } else if (this.onKill.isEnabled()) {
+                    Long map = (Long)this.map.get(player.getUuid());
+                    if (map != null && System.currentTimeMillis() - map <= 12000L) {
+                        this.sendDeathMessage(this.killMessage.getText(), player.getName().getString());
+                        this.map.remove(player.getUuid());
                     }
                 }
             }
         }
     }
 
-    private void id_6635(Cls_048 var1) {
-        if (var1.id_0453() instanceof PlayerEntity var2 && mc.player != null && var2 != mc.player) {
-            this.id_6630.put(var2.getUuid(), System.currentTimeMillis());
+    private void onAttackEntity(AttackEntityEvent event) {
+        if (event.getTarget() instanceof PlayerEntity player && mc.player != null && player != mc.player) {
+            this.map.put(player.getUuid(), System.currentTimeMillis());
         }
     }
 
-    private String id_2753() {
-        String var1 = "abcdefghijklmnopqrstuvwxyz0123456789";
-        StringBuilder var2 = new StringBuilder(4);
+    private String getBuilder() {
+        String text = "abcdefghijklmnopqrstuvwxyz0123456789";
+        StringBuilder builder = new StringBuilder(4);
 
-        for (int var3 = 0; var3 < 4; var3++) {
-            var2.append(
+        for (int i = 0; i < 4; i++) {
+            builder.append(
                 "abcdefghijklmnopqrstuvwxyz0123456789"
                     .charAt(
-                        this.id_6631
+                        this.random
                             .nextInt(
                                 "abcdefghijklmnopqrstuvwxyz0123456789"
                                     .length()
@@ -141,46 +141,46 @@ public class AutoMessageModule extends ModuleBase {
             );
         }
 
-        return var2.toString();
+        return builder.toString();
     }
 
-    private void id_6651(String var1, String var2) {
+    private void sendDeathMessage(String deathMessage, String text) {
         if (mc.player != null && mc.getNetworkHandler() != null) {
-            long var3 = System.currentTimeMillis();
-            if (var3 - this.id_6632 >= 900L) {
-                String var5 = var2 == null ? "" : var2;
-                String var6 = var1.replace("%player%", var5).trim();
-                if (!var6.isEmpty()) {
-                    if (this.id_6629.id_0179()) {
-                        var6 = var6 + " [" + this.id_2753() + "]";
+            long now = System.currentTimeMillis();
+            if (now - this.lastTime2 >= 900L) {
+                String text2 = text == null ? "" : text;
+                String content = deathMessage.replace("%player%", text2).trim();
+                if (!content.isEmpty()) {
+                    if (this.antiSpam.isEnabled()) {
+                        content = content + " [" + this.getBuilder() + "]";
                     }
 
-                    mc.player.networkHandler.sendChatMessage(var6);
-                    this.id_6632 = var3;
+                    mc.player.networkHandler.sendChatMessage(content);
+                    this.lastTime2 = now;
                 }
             }
         }
     }
 
-    private void id_5910(Path var1) {
+    private void createMessageFile(Path resolve) {
         try {
-            if (Cls_834.id_0025()) {
+            if (LauncherSession.isTampered()) {
                 throw null;
             }
 
-            Files.createDirectories(var1.getParent(), new FileAttribute[0]);
-            if (!Files.exists(var1)) {
+            Files.createDirectories(resolve.getParent(), new FileAttribute[0]);
+            if (!Files.exists(resolve)) {
                 Files.writeString(
-                    var1,
+                    resolve,
                     "type your spammer message here",
                     StandardCharsets.UTF_8
                 );
             }
-        } catch (IOException var6) {
+        } catch (IOException exception) {
         }
     }
 
-    private Path id_6643() {
+    private Path resolve() {
         return MinecraftClient.getInstance()
             .runDirectory
             .toPath()

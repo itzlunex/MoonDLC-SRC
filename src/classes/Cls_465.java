@@ -4,31 +4,31 @@ import net.minecraft.util.Arm;
 import net.minecraft.item.ItemStack;
 import net.minecraft.client.util.math.MatrixStack;
 
-public class Cls_465 extends Cls_384 {
-    private final Arm id_7934;
+public class Cls_465 extends CancellableEvent {
+    private final Arm arm;
     private final float id_7935;
-    private final ItemStack id_7936;
+    private final ItemStack stack;
     private final float id_7937;
-    private final MatrixStack id_7938;
+    private final MatrixStack matrices;
 
-    public Cls_465(Arm var1, float var2, ItemStack var3, float var4, MatrixStack var5) {
-        this.id_7934 = var1;
+    public Cls_465(Arm arm, float var2, ItemStack stack, float var4, MatrixStack matrices) {
+        this.arm = arm;
         this.id_7935 = var2;
-        this.id_7936 = var3;
+        this.stack = stack;
         this.id_7937 = var4;
-        this.id_7938 = var5;
+        this.matrices = matrices;
     }
 
-    public ItemStack id_7939() {
-        return this.id_7936;
+    public ItemStack getStack() {
+        return this.stack;
     }
 
-    public MatrixStack id_7940() {
-        return this.id_7938;
+    public MatrixStack getMatrices() {
+        return this.matrices;
     }
 
-    public Arm Cls_603() {
-        return this.id_7934;
+    public Arm getArm() {
+        return this.arm;
     }
 
     public float id_7941() {

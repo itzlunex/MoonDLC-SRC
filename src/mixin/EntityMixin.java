@@ -14,8 +14,8 @@ public abstract class EntityMixin {
     @Inject(method = "isInvisibleTo", at = @At("HEAD"), cancellable = true)
     private void moondlc$onIsInvisibleTo(PlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
         if (Moondlc.getInstance() != null && Moondlc.getInstance().getModuleManager() != null) {
-            SeeInvisiblesModule si = (SeeInvisiblesModule) Moondlc.getInstance().getModuleManager().id_0006(SeeInvisiblesModule.class);
-            if (si != null && si.id_0007()) {
+            SeeInvisiblesModule si = (SeeInvisiblesModule) Moondlc.getInstance().getModuleManager().getModule(SeeInvisiblesModule.class);
+            if (si != null && si.isEnabled()) {
                 cir.setReturnValue(false);
             }
         }

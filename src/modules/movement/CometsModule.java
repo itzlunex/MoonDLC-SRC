@@ -21,177 +21,177 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Comets", category = ModuleCategory.id_2773, desc = "Horizontal comet streaks flying across the sky")
+@ModuleInfo(name = "Comets", category = ModuleCategory.MOVEMENT, desc = "Horizontal comet streaks flying across the sky")
 public class CometsModule extends ModuleBase {
-    private static CometsModule id_7382;
-    private final Cls_366 id_0766 = new Cls_366(this, "Amount")
-        .id_0154(1.0F)
-        .id_0155(50.0F)
-        .id_0156(1.0F)
-        .id_0157(8.0F);
-    private final Cls_366 id_10007 = new Cls_366(this, "Speed")
-        .id_0154(0.5F)
-        .id_0155(8.0F)
-        .id_0156(0.1F)
-        .id_0157(2.5F);
-    private final Cls_366 id_11348 = new Cls_366(this, "Lifetime")
-        .id_0154(1.0F)
-        .id_0155(15.0F)
-        .id_0156(0.5F)
-        .id_0157(5.0F);
-    private final Cls_575 id_4980 = new Cls_575(this, "Direction");
-    private final Cls_743 id_0417 = new Cls_743(this.id_4980, "North");
-    private final Cls_743 id_4480 = new Cls_743(this.id_4980, "South");
-    private final Cls_743 id_4882 = new Cls_743(this.id_4980, "East");
-    private final Cls_743 id_9779 = new Cls_743(this.id_4980, "West");
-    private final Cls_743 id_0680 = new Cls_743(this.id_4980, "North-East");
-    private final Cls_743 id_7808 = new Cls_743(this.id_4980, "North-West");
-    private final Cls_743 id_11349 = new Cls_743(this.id_4980, "South-East");
-    private final Cls_743 id_0087 = new Cls_743(this.id_4980, "South-West");
-    private final Cls_366 id_11350 = new Cls_366(this, "Base Height")
-        .id_0154(5.0F)
-        .id_0155(60.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_366 id_11153 = new Cls_366(this, "Height Variance")
-        .id_0154(0.0F)
-        .id_0155(20.0F)
-        .id_0156(0.5F)
-        .id_0157(5.0F);
-    private final Cls_366 id_11351 = new Cls_366(this, "Spawn Radius")
-        .id_0154(10.0F)
-        .id_0155(80.0F)
-        .id_0156(1.0F)
-        .id_0157(40.0F);
-    public final Cls_366 Cls_444 = new Cls_366(this, "Trail Length")
-        .id_0154(5.0F)
-        .id_0155(80.0F)
-        .id_0156(1.0F)
-        .id_0157(35.0F);
-    private final Cls_366 id_11352 = new Cls_366(this, "Trail Width")
-        .id_0154(0.01F)
-        .id_0155(0.3F)
-        .id_0156(0.005F)
-        .id_0157(0.06F);
-    private final Cls_366 id_10367 = new Cls_366(this, "Head Size")
-        .id_0154(0.5F)
-        .id_0155(6.0F)
-        .id_0156(0.25F)
-        .id_0157(2.5F);
-    private final Cls_214 id_11353 = new Cls_214(this, "Head Glow").id_0305(true);
-    private final Cls_366 id_8832 = new Cls_366(this, "Opacity")
-        .id_0154(50.0F)
-        .id_0155(255.0F)
-        .id_0156(5.0F)
-        .id_0157(220.0F);
-    private final Cls_214 Cls_642 = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 id_5601 = new Cls_208(this, "Color", this::id_7572)
-        .id_0303(
-            new Cls_349(
+    private static CometsModule instance;
+    private final SliderSetting amount = new SliderSetting(this, "Amount")
+        .min(1.0F)
+        .max(50.0F)
+        .step(1.0F)
+        .defaultValue(8.0F);
+    private final SliderSetting speed = new SliderSetting(this, "Speed")
+        .min(0.5F)
+        .max(8.0F)
+        .step(0.1F)
+        .defaultValue(2.5F);
+    private final SliderSetting lifetime = new SliderSetting(this, "Lifetime")
+        .min(1.0F)
+        .max(15.0F)
+        .step(0.5F)
+        .defaultValue(5.0F);
+    private final ModeSetting direction = new ModeSetting(this, "Direction");
+    private final ModeOption north = new ModeOption(this.direction, "North");
+    private final ModeOption south = new ModeOption(this.direction, "South");
+    private final ModeOption east = new ModeOption(this.direction, "East");
+    private final ModeOption west = new ModeOption(this.direction, "West");
+    private final ModeOption northEast = new ModeOption(this.direction, "North-East");
+    private final ModeOption northWest = new ModeOption(this.direction, "North-West");
+    private final ModeOption southEast = new ModeOption(this.direction, "South-East");
+    private final ModeOption southWest = new ModeOption(this.direction, "South-West");
+    private final SliderSetting baseHeight = new SliderSetting(this, "Base Height")
+        .min(5.0F)
+        .max(60.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final SliderSetting heightVariance = new SliderSetting(this, "Height Variance")
+        .min(0.0F)
+        .max(20.0F)
+        .step(0.5F)
+        .defaultValue(5.0F);
+    private final SliderSetting spawnRadius = new SliderSetting(this, "Spawn Radius")
+        .min(10.0F)
+        .max(80.0F)
+        .step(1.0F)
+        .defaultValue(40.0F);
+    public final SliderSetting trailLength = new SliderSetting(this, "Trail Length")
+        .min(5.0F)
+        .max(80.0F)
+        .step(1.0F)
+        .defaultValue(35.0F);
+    private final SliderSetting trailWidth = new SliderSetting(this, "Trail Width")
+        .min(0.01F)
+        .max(0.3F)
+        .step(0.005F)
+        .defaultValue(0.06F);
+    private final SliderSetting headSize = new SliderSetting(this, "Head Size")
+        .min(0.5F)
+        .max(6.0F)
+        .step(0.25F)
+        .defaultValue(2.5F);
+    private final BooleanSetting headGlow = new BooleanSetting(this, "Head Glow").defaultValue(true);
+    private final SliderSetting opacity = new SliderSetting(this, "Opacity")
+        .min(50.0F)
+        .max(255.0F)
+        .step(5.0F)
+        .defaultValue(220.0F);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting color = new ColorSetting(this, "Color", this::isThemeColor)
+        .defaultColor(
+            new ClientColor(
                 200.0F,
                 220.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final CopyOnWriteArrayList<Cls_176> id_11354 = new CopyOnWriteArrayList<>();
-    private long id_4351 = 0L;
-    private static Identifier id_1511 = Moondlc.id("images/star.png");
-    private static Identifier id_11172 = Moondlc.id("images/bloom.png");
-    private final Cls_255<Cls_024> id_2557 = this::id_11355;
-    private final Cls_255<Cls_657> id_7134 = this::id_11356;
+    private final CopyOnWriteArrayList<Comet> comets = new CopyOnWriteArrayList<>();
+    private long lastTime = 0L;
+    private static Identifier starTexture = Moondlc.id("images/star.png");
+    private static Identifier bloomTexture = Moondlc.id("images/bloom.png");
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_9825 = 1998841418;
     private static final int id_8344 = -634657710;
 
     public CometsModule() {
-        id_7382 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        this.id_11354.clear();
+    public void onDisable() {
+        this.comets.clear();
     }
 
     private float id_11358() {
-        if (this.id_0417.id_0328()) {
+        if (this.north.isSelected()) {
             return -1.0F;
-        } else if (this.id_4480.id_0328()) {
+        } else if (this.south.isSelected()) {
             return 1.0F;
-        } else if (this.id_4882.id_0328()) {
+        } else if (this.east.isSelected()) {
             return 0.0F;
-        } else if (this.id_9779.id_0328()) {
+        } else if (this.west.isSelected()) {
             return 0.0F;
-        } else if (this.id_0680.id_0328()) {
+        } else if (this.northEast.isSelected()) {
             return -0.7071F;
-        } else if (this.id_7808.id_0328()) {
+        } else if (this.northWest.isSelected()) {
             return -0.7071F;
-        } else if (this.id_11349.id_0328()) {
+        } else if (this.southEast.isSelected()) {
             return 0.7071F;
         } else {
-            return this.id_0087.id_0328() ? 0.7071F : -1.0F;
+            return this.southWest.isSelected() ? 0.7071F : -1.0F;
         }
     }
 
-    private void id_11356(Cls_657 var1) {
-        if (!this.id_11354.isEmpty()) {
+    private void onRender3D(Render3DEvent event) {
+        if (!this.comets.isEmpty()) {
             if (mc.getEntityRenderDispatcher() != null && mc.getEntityRenderDispatcher().camera != null) {
-                MatrixStack var2 = var1.id_0335();
-                var2.push();
+                MatrixStack matrices = event.getMatrices();
+                matrices.push();
 
                 try {
-                    float var3 = var1.id_0333();
-                    Vec3d var4 = mc.getEntityRenderDispatcher().camera.getPos();
+                    float tickDelta = event.getTickDelta();
+                    Vec3d pos = mc.getEntityRenderDispatcher().camera.getPos();
                     RenderSystem.disableCull();
-                    this.id_11359(var2, var3, var4);
+                    this.addQuad(matrices, tickDelta, pos);
                     RenderSystem.enableBlend();
                     RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
                     RenderSystem.enableDepthTest();
                     RenderSystem.depthMask(false);
-                    RenderSystem.setShaderTexture(0, id_11172);
+                    RenderSystem.setShaderTexture(0, bloomTexture);
                     RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-                    BufferBuilder var5 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                    BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-                    for (Cls_176 var7 : this.id_11354) {
-                        this.id_11360(var2, var5, var7, var3, var4);
+                    for (Comet comet : this.comets) {
+                        this.drawComet(matrices, buffer, comet, tickDelta, pos);
                     }
 
-                    BuiltBuffer var17 = var5.endNullable();
-                    if (var17 != null) {
-                        BufferRenderer.drawWithGlobalProgram(var17);
+                    BuiltBuffer endNullable = buffer.endNullable();
+                    if (endNullable != null) {
+                        BufferRenderer.drawWithGlobalProgram(endNullable);
                     }
 
-                    if (this.id_11353.id_0179()) {
-                        RenderSystem.setShaderTexture(0, id_1511);
+                    if (this.headGlow.isEnabled()) {
+                        RenderSystem.setShaderTexture(0, starTexture);
                         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-                        BufferBuilder var18 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                        BufferBuilder buffer2 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-                        for (Cls_176 var9 : this.id_11354) {
-                            this.id_11361(var2, var18, var9, var3, var4);
+                        for (Comet comet : this.comets) {
+                            this.id_11361(matrices, buffer2, comet, tickDelta, pos);
                         }
 
-                        BuiltBuffer var19 = var18.endNullable();
-                        if (var19 != null) {
-                            BufferRenderer.drawWithGlobalProgram(var19);
+                        BuiltBuffer endNullable2 = buffer2.endNullable();
+                        if (endNullable2 != null) {
+                            BufferRenderer.drawWithGlobalProgram(endNullable2);
                         }
                     }
-                } catch (Exception var15) {
-                    Moondlc.id_0872.error("Error rendering Comets", var15);
+                } catch (Exception exception) {
+                    Moondlc.LOGGER.error("Error rendering Comets", exception);
                 } finally {
                     RenderSystem.depthMask(true);
                     RenderSystem.defaultBlendFunc();
                     RenderSystem.disableDepthTest();
                     RenderSystem.enableCull();
                     RenderSystem.disableBlend();
-                    var2.pop();
+                    matrices.pop();
                 }
             }
         }
     }
 
     private void id_11362() {
-        float var2 = 0.0F;
-        float var3 = 0.0F;
-        float var4 = 0.0F;
+        float spawnRadius = 0.0F;
+        float heightVariance = 0.0F;
+        float baseHeight = 0.0F;
         float var5 = 0.0F;
         float var6 = 0.0F;
         float var7 = 0.0F;
@@ -201,7 +201,7 @@ public class CometsModule extends ModuleBase {
         double var11 = 0.0;
         double var13 = 0.0;
         double var15 = 0.0;
-        float var17 = 0.0F;
+        float speed = 0.0F;
         float var18 = 0.0F;
         float var19 = 0.0F;
         float var20 = 0.0F;
@@ -211,122 +211,122 @@ public class CometsModule extends ModuleBase {
             return;
         }
 
-        ThreadLocalRandom var1 = ThreadLocalRandom.current();
-        var2 = this.id_11351.id_1840();
-        var3 = this.id_11153.id_1840();
-        var4 = this.id_11350.id_1840();
+        ThreadLocalRandom current = ThreadLocalRandom.current();
+        spawnRadius = this.spawnRadius.getCurrentValue();
+        heightVariance = this.heightVariance.getCurrentValue();
+        baseHeight = this.baseHeight.getCurrentValue();
         var5 = this.id_11363();
         var6 = this.id_11358();
         var7 = -var6;
         var8 = var5;
-        var9 = var1.nextFloat(-var2, var2);
-        var10 = var1.nextFloat(var2 * 0.3F, var2);
+        var9 = current.nextFloat(-spawnRadius, spawnRadius);
+        var10 = current.nextFloat(spawnRadius * 0.3F, spawnRadius);
         var11 = mc.player.getX() - var5 * var10 + var7 * var9;
         var13 = mc.player.getZ() - var6 * var10 + var8 * var9;
-        var15 = mc.player.getY() + var4 + var1.nextDouble((double)(-var3), (double)var3);
-        var17 = this.id_10007.id_1840();
+        var15 = mc.player.getY() + baseHeight + current.nextDouble((double)(-heightVariance), (double)heightVariance);
+        speed = this.speed.getCurrentValue();
         var18 = var5
-            * var17
-            * var1.nextFloat(0.08F, 0.14F);
-        var19 = var6 * var17 * var1.nextFloat(0.08F, 0.14F);
-        var20 = var1.nextFloat(-0.002F, 0.002F);
-        Cls_349 var21 = this.id_4866(var1.nextInt(360));
-        var22 = this.id_11348.id_1840() + var1.nextFloat(-0.5F, 0.5F);
-        this.id_11354.add(new Cls_176(this, (float)var11, (float)var15, (float)var13, var18, var20, var19, var21, Math.max(1.0F, var22)));
+            * speed
+            * current.nextFloat(0.08F, 0.14F);
+        var19 = var6 * speed * current.nextFloat(0.08F, 0.14F);
+        var20 = current.nextFloat(-0.002F, 0.002F);
+        ClientColor color = this.computeColor(current.nextInt(360));
+        var22 = this.lifetime.getCurrentValue() + current.nextFloat(-0.5F, 0.5F);
+        this.comets.add(new Comet(this, (float)var11, (float)var15, (float)var13, var18, var20, var19, color, Math.max(1.0F, var22)));
     }
 
-    private boolean id_7572() {
-        return this.Cls_642.id_0179();
+    private boolean isThemeColor() {
+        return this.themeColor.isEnabled();
     }
 
-    private void id_11355(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
             try {
-                this.id_11354.removeIf(Cls_176::id_3363);
-                long var2 = System.currentTimeMillis();
-                if (var2 - this.id_4351 > 150L) {
-                    this.id_4351 = var2;
-                    int var4 = (int)this.id_0766.id_1840();
-                    int var5 = Math.min(var4 - this.id_11354.size(), 2);
+                this.comets.removeIf(Comet::id_3363);
+                long now = System.currentTimeMillis();
+                if (now - this.lastTime > 150L) {
+                    this.lastTime = now;
+                    int amount = (int)this.amount.getCurrentValue();
+                    int var5 = Math.min(amount - this.comets.size(), 2);
 
-                    for (int var6 = 0; var6 < var5; var6++) {
+                    for (int i = 0; i < var5; i++) {
                         this.id_11362();
                     }
                 }
 
-                for (Cls_176 var11 : this.id_11354) {
-                    var11.Cls_722();
+                for (Comet comet : this.comets) {
+                    comet.Cls_722();
                 }
-            } catch (Exception var9) {
-                Moondlc.id_0872.error("Error in Comets tick", var9);
+            } catch (Exception exception) {
+                Moondlc.LOGGER.error("Error in Comets tick", exception);
             }
         }
     }
 
     private float id_11363() {
-        if (this.id_0417.id_0328()) {
+        if (this.north.isSelected()) {
             return 0.0F;
-        } else if (this.id_4480.id_0328()) {
+        } else if (this.south.isSelected()) {
             return 0.0F;
-        } else if (this.id_4882.id_0328()) {
+        } else if (this.east.isSelected()) {
             return 1.0F;
-        } else if (this.id_9779.id_0328()) {
+        } else if (this.west.isSelected()) {
             return -1.0F;
-        } else if (this.id_0680.id_0328()) {
+        } else if (this.northEast.isSelected()) {
             return 0.7071F;
-        } else if (this.id_7808.id_0328()) {
+        } else if (this.northWest.isSelected()) {
             return -0.7071F;
-        } else if (this.id_11349.id_0328()) {
+        } else if (this.southEast.isSelected()) {
             return 0.7071F;
         } else {
-            return this.id_0087.id_0328() ? -0.7071F : 0.0F;
+            return this.southWest.isSelected() ? -0.7071F : 0.0F;
         }
     }
 
-    private void id_11359(MatrixStack var1, float var2, Vec3d var3) {
+    private void addQuad(MatrixStack matrices, float tickDelta, Vec3d pos) {
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
-        float var4 = this.id_11352.id_1840();
+        float trailWidth = this.trailWidth.getCurrentValue();
 
-        for (Cls_176 var6 : this.id_11354) {
-            if (var6.Cls_417.size() >= 2) {
-                float var7 = var6.id_3362();
-                float var8 = id_11367(var7) * (this.id_8832.id_1840() / 255.0F);
+        for (Comet comet : this.comets) {
+            if (comet.list.size() >= 2) {
+                float age = comet.getAge();
+                float var8 = getFade(age) * (this.opacity.getCurrentValue() / 255.0F);
                 if (!(var8 <= 0.001F)) {
-                    int var9 = var6.Cls_417.size();
-                    int var10 = var6.id_3355.Cls_623() >> 16 & 0xFF;
-                    int var11 = var6.id_3355.Cls_623() >> 8 & 0xFF;
-                    int var12 = var6.id_3355.Cls_623() & 0xFF;
-                    BufferBuilder var13 = Tessellator.getInstance().begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
-                    Matrix4f var14 = var1.peek().getPositionMatrix();
+                    int listCount = comet.list.size();
+                    int var10 = comet.color.toArgb() >> 16 & 0xFF;
+                    int var11 = comet.color.toArgb() >> 8 & 0xFF;
+                    int var12 = comet.color.toArgb() & 0xFF;
+                    BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
+                    Matrix4f matrix = matrices.peek().getPositionMatrix();
 
-                    for (int var15 = 0; var15 < var9; var15++) {
-                        float[] var16 = (float[])var6.Cls_417.get(var15);
-                        float var17 = var16[0] - (float)var3.x;
-                        float var18 = var16[1] - (float)var3.y;
-                        float var19 = var16[2] - (float)var3.z;
-                        float var20 = (float)(var15 + 1) / var9;
+                    for (int i = 0; i < listCount; i++) {
+                        float[] list = (float[])comet.list.get(i);
+                        float x = list[0] - (float)pos.x;
+                        float var18 = list[1] - (float)pos.y;
+                        float z = list[2] - (float)pos.z;
+                        float var20 = (float)(i + 1) / listCount;
                         float var21 = var8 * var20 * var20;
-                        float var22 = var4 * var20;
+                        float var22 = trailWidth * var20;
                         int var23 = Math.min(255, (int)(var21 * 255.0F));
-                        int var24 = var23 << 24 | var10 << 16 | var11 << 8 | var12;
-                        var13.vertex(var14, var17, var18 + var22, var19).color(var24);
-                        var13.vertex(var14, var17, var18 - var22, var19).color(var24);
+                        int argb = var23 << 24 | var10 << 16 | var11 << 8 | var12;
+                        buffer.vertex(matrix, x, var18 + var22, z).color(argb);
+                        buffer.vertex(matrix, x, var18 - var22, z).color(argb);
                     }
 
-                    float var25 = id_9215(var6.id_3350, var6.id_3347, var2) - (float)var3.x;
-                    float var26 = id_9215(var6.id_3351, var6.id_3348, var2) - (float)var3.y;
-                    float var27 = id_9215(var6.id_3352, var6.id_3349, var2) - (float)var3.z;
+                    float x = lerp(comet.id_3350, comet.id_3347, tickDelta) - (float)pos.x;
+                    float var26 = lerp(comet.id_3351, comet.id_3348, tickDelta) - (float)pos.y;
+                    float z = lerp(comet.id_3352, comet.id_3349, tickDelta) - (float)pos.z;
                     int var28 = Math.min(255, (int)(var8 * 255.0F));
-                    int var29 = var28 << 24 | var10 << 16 | var11 << 8 | var12;
-                    var13.vertex(var14, var25, var26 + var4, var27).color(var29);
-                    var13.vertex(var14, var25, var26 - var4, var27).color(var29);
-                    BuiltBuffer var30 = var13.endNullable();
-                    if (var30 != null) {
-                        BufferRenderer.drawWithGlobalProgram(var30);
+                    int argb = var28 << 24 | var10 << 16 | var11 << 8 | var12;
+                    buffer.vertex(matrix, x, var26 + trailWidth, z).color(argb);
+                    buffer.vertex(matrix, x, var26 - trailWidth, z).color(argb);
+                    BuiltBuffer endNullable = buffer.endNullable();
+                    if (endNullable != null) {
+                        BufferRenderer.drawWithGlobalProgram(endNullable);
                     }
                 }
             }
@@ -335,110 +335,110 @@ public class CometsModule extends ModuleBase {
         RenderSystem.defaultBlendFunc();
     }
 
-    private static float id_11367(float var0) {
+    private static float getFade(float age) {
         float var1 = 0.0F;
 
-        if (!(var0 < 0.1F)) {
-            if (!(var0 > 0.75F)) {
+        if (!(age < 0.1F)) {
+            if (!(age > 0.75F)) {
                 var1 = 1.0F;
             } else {
-                var1 = Math.max(0.0F, (1.0F - var0) / 0.25F);
+                var1 = Math.max(0.0F, (1.0F - age) / 0.25F);
             }
         } else {
-            var1 = var0 / 0.1F;
+            var1 = age / 0.1F;
         }
 
         return var1;
     }
 
-    private static float id_9215(float var0, float var1, float var2) {
+    private static float lerp(float var0, float var1, float tickDelta) {
         float var3 = 0.0F;
 
-        if (!Cls_834.id_0025()) {
-            var3 = var0 + (var1 - var0) * var2;
+        if (!LauncherSession.isTampered()) {
+            var3 = var0 + (var1 - var0) * tickDelta;
             return var3;
         }
 
         throw null;
     }
 
-    private void id_11360(MatrixStack var1, BufferBuilder var2, Cls_176 var3, float var4, Vec3d var5) {
-        float var6 = this.id_10367.id_1840();
-        float var7 = 0.07F;
-        float var8 = id_9215(var3.id_3350, var3.id_3347, var4) - (float)var5.x;
-        float var9 = id_9215(var3.id_3351, var3.id_3348, var4) - (float)var5.y;
-        float var10 = id_9215(var3.id_3352, var3.id_3349, var4) - (float)var5.z;
-        float var11 = var3.id_3362();
-        float var12 = id_11367(var11) * (this.id_8832.id_1840() / 255.0F);
+    private void drawComet(MatrixStack matrices, BufferBuilder buffer, Comet comet, float tickDelta, Vec3d pos) {
+        float headSize = this.headSize.getCurrentValue();
+        float x2 = 0.07F;
+        float x = lerp(comet.id_3350, comet.id_3347, tickDelta) - (float)pos.x;
+        float y = lerp(comet.id_3351, comet.id_3348, tickDelta) - (float)pos.y;
+        float z = lerp(comet.id_3352, comet.id_3349, tickDelta) - (float)pos.z;
+        float age = comet.getAge();
+        float var12 = getFade(age) * (this.opacity.getCurrentValue() / 255.0F);
         if (!(var12 <= 0.001F)) {
-            int var13 = var3.id_3355.Cls_623();
-            int var14 = var13 >> 16 & 0xFF;
-            int var15 = var13 >> 8 & 0xFF;
-            int var16 = var13 & 0xFF;
+            int color = comet.color.toArgb();
+            int var14 = color >> 16 & 0xFF;
+            int var15 = color >> 8 & 0xFF;
+            int var16 = color & 0xFF;
             int var17 = (int)(var12 * 255.0F);
-            int var18 = var17 << 24 | var14 << 16 | var15 << 8 | var16;
-            var1.push();
-            var1.translate(var8, var9, var10);
-            var1.scale(var7, var7, var7);
-            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
-            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
-            Matrix4f var19 = var1.peek().getPositionMatrix();
-            float var20 = var6 / 2.0F;
-            var2.vertex(var19, -var20, var20, 0.0F).texture(0.0F, 1.0F).color(var18);
-            var2.vertex(var19, var20, var20, 0.0F).texture(1.0F, 1.0F).color(var18);
-            var2.vertex(var19, var20, -var20, 0.0F).texture(1.0F, 0.0F).color(var18);
-            var2.vertex(var19, -var20, -var20, 0.0F).texture(0.0F, 0.0F).color(var18);
-            var1.pop();
+            int argb = var17 << 24 | var14 << 16 | var15 << 8 | var16;
+            matrices.push();
+            matrices.translate(x, y, z);
+            matrices.scale(x2, x2, x2);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+            Matrix4f matrix = matrices.peek().getPositionMatrix();
+            float y2 = headSize / 2.0F;
+            buffer.vertex(matrix, -y2, y2, 0.0F).texture(0.0F, 1.0F).color(argb);
+            buffer.vertex(matrix, y2, y2, 0.0F).texture(1.0F, 1.0F).color(argb);
+            buffer.vertex(matrix, y2, -y2, 0.0F).texture(1.0F, 0.0F).color(argb);
+            buffer.vertex(matrix, -y2, -y2, 0.0F).texture(0.0F, 0.0F).color(argb);
+            matrices.pop();
         }
     }
 
-    private Cls_349 id_4866(int var1) {
-        Cls_349 var2 = null;
+    private ClientColor computeColor(int var1) {
+        ClientColor color = null;
 
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (!this.Cls_642.id_0179()) {
-            var2 = this.id_5601.id_0337();
+        if (!this.themeColor.isEnabled()) {
+            color = this.color.getColor();
         } else {
-            var2 = Cls_349.id_1261(Cls_217.id_1860(var1).getRGB());
+            color = ClientColor.fromArgb(ThemeColorUtil.getCycledColor(var1).getRGB());
         }
 
-        return var2;
+        return color;
     }
 
-    private void id_11361(MatrixStack var1, BufferBuilder var2, Cls_176 var3, float var4, Vec3d var5) {
-        float var6 = this.id_10367.id_1840() * 3.0F;
-        float var7 = 0.07F;
-        float var8 = id_9215(var3.id_3350, var3.id_3347, var4) - (float)var5.x;
-        float var9 = id_9215(var3.id_3351, var3.id_3348, var4) - (float)var5.y;
-        float var10 = id_9215(var3.id_3352, var3.id_3349, var4) - (float)var5.z;
-        float var11 = var3.id_3362();
-        float var12 = id_11367(var11) * (this.id_8832.id_1840() / 255.0F) * 0.35F;
+    private void id_11361(MatrixStack matrices, BufferBuilder buffer, Comet comet, float tickDelta, Vec3d pos) {
+        float var6 = this.headSize.getCurrentValue() * 3.0F;
+        float x2 = 0.07F;
+        float x = lerp(comet.id_3350, comet.id_3347, tickDelta) - (float)pos.x;
+        float y = lerp(comet.id_3351, comet.id_3348, tickDelta) - (float)pos.y;
+        float z = lerp(comet.id_3352, comet.id_3349, tickDelta) - (float)pos.z;
+        float age = comet.getAge();
+        float var12 = getFade(age) * (this.opacity.getCurrentValue() / 255.0F) * 0.35F;
         if (!(var12 <= 0.001F)) {
-            int var13 = var3.id_3355.Cls_623();
-            int var14 = var13 >> 16 & 0xFF;
-            int var15 = var13 >> 8 & 0xFF;
-            int var16 = var13 & 0xFF;
+            int color = comet.color.toArgb();
+            int var14 = color >> 16 & 0xFF;
+            int var15 = color >> 8 & 0xFF;
+            int var16 = color & 0xFF;
             int var17 = (int)(var12 * 255.0F);
-            int var18 = var17 << 24 | var14 << 16 | var15 << 8 | var16;
-            var1.push();
-            var1.translate(var8, var9, var10);
-            var1.scale(var7, var7, var7);
-            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
-            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
-            Matrix4f var19 = var1.peek().getPositionMatrix();
-            float var20 = var6 / 2.0F;
-            var2.vertex(var19, -var20, var20, 0.0F).texture(0.0F, 1.0F).color(var18);
-            var2.vertex(var19, var20, var20, 0.0F).texture(1.0F, 1.0F).color(var18);
-            var2.vertex(var19, var20, -var20, 0.0F).texture(1.0F, 0.0F).color(var18);
-            var2.vertex(var19, -var20, -var20, 0.0F).texture(0.0F, 0.0F).color(var18);
-            var1.pop();
+            int argb = var17 << 24 | var14 << 16 | var15 << 8 | var16;
+            matrices.push();
+            matrices.translate(x, y, z);
+            matrices.scale(x2, x2, x2);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+            Matrix4f matrix = matrices.peek().getPositionMatrix();
+            float y2 = var6 / 2.0F;
+            buffer.vertex(matrix, -y2, y2, 0.0F).texture(0.0F, 1.0F).color(argb);
+            buffer.vertex(matrix, y2, y2, 0.0F).texture(1.0F, 1.0F).color(argb);
+            buffer.vertex(matrix, y2, -y2, 0.0F).texture(1.0F, 0.0F).color(argb);
+            buffer.vertex(matrix, -y2, -y2, 0.0F).texture(0.0F, 0.0F).color(argb);
+            matrices.pop();
         }
     }
 
-    public static CometsModule id_11371() {
-        return id_7382;
+    public static CometsModule getInstance() {
+        return instance;
     }
 }

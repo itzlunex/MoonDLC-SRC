@@ -8,65 +8,65 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.math.MathHelper;
 
-@ModuleInfo(name = "TridentBoost", category = ModuleCategory.id_2773, desc = "Boosts riptide trident movement")
+@ModuleInfo(name = "TridentBoost", category = ModuleCategory.MOVEMENT, desc = "Boosts riptide trident movement")
 public class TridentBoostModule extends ModuleBase {
-    private final Cls_575 id_9726 = new Cls_575(this, "Mode");
-    private final Cls_743 id_2440 = new Cls_743(this.id_9726, "Motion");
-    private final Cls_743 id_10329 = new Cls_743(this.id_9726, "Factor");
-    private final Cls_743 id_10653 = new Cls_743(this.id_9726, "None");
-    private final Cls_366 id_10654 = new Cls_366(this, "Factor")
-        .id_0154(0.1F)
-        .id_0155(20.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 Cls_806 = new Cls_366(this, "Cooldown")
-        .id_0154(0.0F)
-        .id_0155(20.0F)
-        .id_0156(1.0F)
-        .id_0157(10.0F);
-    private final Cls_214 id_0395 = new Cls_214(this, "AnyWeather").id_0305(true);
-    private static TridentBoostModule id_7819;
-    private final Cls_255<Cls_791> id_10655 = this::id_7835;
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    private final ModeOption motion = new ModeOption(this.mode, "Motion");
+    private final ModeOption factor = new ModeOption(this.mode, "Factor");
+    private final ModeOption none = new ModeOption(this.mode, "None");
+    private final SliderSetting factorAmount = new SliderSetting(this, "Factor")
+        .min(0.1F)
+        .max(20.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting cooldown = new SliderSetting(this, "Cooldown")
+        .min(0.0F)
+        .max(20.0F)
+        .step(1.0F)
+        .defaultValue(10.0F);
+    private final BooleanSetting anyWeather = new BooleanSetting(this, "AnyWeather").defaultValue(true);
+    private static TridentBoostModule instance;
+    private final EventListener<TridentUseEvent> tridentUseListener = this::onTridentUse;
     private static final int id_10656 = -1181118838;
     private static final int id_10657 = 393582519;
 
     public TridentBoostModule() {
-        id_7819 = this;
+        instance = this;
     }
 
-    public static TridentBoostModule id_10660() {
-        return id_7819;
+    public static TridentBoostModule getInstance() {
+        return instance;
     }
 
-    private void id_7835(Cls_791 var1) {
+    private void onTridentUse(TridentUseEvent event) {
         if (mc.player != null && mc.world != null) {
-            if (mc.player.getItemUseTime() >= this.Cls_806.id_0175()) {
-                float var2 = EnchantmentHelper.getTridentSpinAttackStrength(mc.player.getActiveItem(), mc.player);
-                boolean var3 = this.id_0395.id_0179() || mc.player.isTouchingWaterOrRain() || this.id_10653.id_0328();
-                if (var3 && var2 > 0.0F) {
-                    float var4 = mc.player.getYaw();
-                    float var5 = mc.player.getPitch();
-                    float var6 = -MathHelper.sin(var4 * 0.017453292F)
-                        * MathHelper.cos(var5 * 0.017453292F);
-                    float var7 = -MathHelper.sin(var5 * 0.017453292F);
-                    float var8 = MathHelper.cos(var4 * 0.017453292F)
-                        * MathHelper.cos(var5 * 0.017453292F);
-                    float var9 = MathHelper.sqrt(var6 * var6 + var7 * var7 + var8 * var8);
-                    float var10;
-                    if (this.id_10329.id_0328()) {
-                        var10 = this.id_10654.id_0175()
+            if (mc.player.getItemUseTime() >= this.cooldown.getValue()) {
+                float tridentSpinAttackStrength = EnchantmentHelper.getTridentSpinAttackStrength(mc.player.getActiveItem(), mc.player);
+                boolean var3 = this.anyWeather.isEnabled() || mc.player.isTouchingWaterOrRain() || this.none.isSelected();
+                if (var3 && tridentSpinAttackStrength > 0.0F) {
+                    float yaw = mc.player.getYaw();
+                    float pitch = mc.player.getPitch();
+                    float deltaX = -MathHelper.sin(yaw * 0.017453292F)
+                        * MathHelper.cos(pitch * 0.017453292F);
+                    float deltaY = -MathHelper.sin(pitch * 0.017453292F);
+                    float deltaZ = MathHelper.cos(yaw * 0.017453292F)
+                        * MathHelper.cos(pitch * 0.017453292F);
+                    float var9 = MathHelper.sqrt(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
+                    float factorAmount;
+                    if (this.factor.isSelected()) {
+                        factorAmount = this.factorAmount.getValue()
                             * 3.0F
-                            * ((1.0F + var2) / 4.0F);
-                    } else if (this.id_2440.id_0328()) {
-                        var10 = this.id_10654.id_0175();
+                            * ((1.0F + tridentSpinAttackStrength) / 4.0F);
+                    } else if (this.motion.isSelected()) {
+                        factorAmount = this.factorAmount.getValue();
                     } else {
-                        var10 = 3.0F;
+                        factorAmount = 3.0F;
                     }
 
-                    var6 *= var10 / var9;
-                    var7 *= var10 / var9;
-                    var8 *= var10 / var9;
-                    mc.player.addVelocity(var6, var7, var8);
+                    deltaX *= factorAmount / var9;
+                    deltaY *= factorAmount / var9;
+                    deltaZ *= factorAmount / var9;
+                    mc.player.addVelocity(deltaX, deltaY, deltaZ);
                     mc.player
                         .useRiptide(20, 8.0F, mc.player.getActiveItem());
                     if (mc.player.isOnGround()) {
@@ -78,11 +78,11 @@ public class TridentBoostModule extends ModuleBase {
                 }
             }
 
-            var1.id_4322();
+            event.cancel();
         }
     }
 
-    public boolean id_5723() {
-        return this.id_0395.id_0179();
+    public boolean isAnyWeather() {
+        return this.anyWeather.isEnabled();
     }
 }

@@ -26,146 +26,146 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import net.minecraft.world.RaycastContext.FluidHandling;
 import net.minecraft.world.RaycastContext.ShapeType;
 
-@ModuleInfo(name = "FreeCam", category = ModuleCategory.Cls_213, desc = "Detaches the camera from your player")
+@ModuleInfo(name = "FreeCam", category = ModuleCategory.RENDER, desc = "Detaches the camera from your player")
 public class FreeCamModule extends ModuleBase {
-    private static FreeCamModule id_2099;
-    public final Cls_366 id_2100 = new Cls_366(this, "Speed")
-        .id_0154(0.1F)
-        .id_0155(5.0F)
-        .id_0156(0.05F)
-        .id_0157(0.85F);
-    public final Cls_366 id_2101 = new Cls_366(this, "Motion Y")
-        .id_0154(0.1F)
-        .id_0155(5.0F)
-        .id_0156(0.05F)
-        .id_0157(0.3F);
-    public final Cls_214 id_2102 = new Cls_214(this, "No Chunk Cull").id_0305(false);
-    public final Cls_575 id_2103 = new Cls_575(this, "Render Position");
-    public final Cls_743 id_0642 = new Cls_743(this.id_2103, "Hitbox").id_1416();
-    public final Cls_743 id_2104 = new Cls_743(this.id_2103, "Player");
-    public final Cls_208 Cls_756 = new Cls_208(this, "Hitbox Fill", this::id_2105)
-        .id_0303(
-            new Cls_349(
+    private static FreeCamModule instance;
+    public final SliderSetting speed = new SliderSetting(this, "Speed")
+        .min(0.1F)
+        .max(5.0F)
+        .step(0.05F)
+        .defaultValue(0.85F);
+    public final SliderSetting motionY = new SliderSetting(this, "Motion Y")
+        .min(0.1F)
+        .max(5.0F)
+        .step(0.05F)
+        .defaultValue(0.3F);
+    public final BooleanSetting noChunkCull = new BooleanSetting(this, "No Chunk Cull").defaultValue(false);
+    public final ModeSetting renderPosition = new ModeSetting(this, "Render Position");
+    public final ModeOption hitbox = new ModeOption(this.renderPosition, "Hitbox").select();
+    public final ModeOption player = new ModeOption(this.renderPosition, "Player");
+    public final ColorSetting hitboxFill = new ColorSetting(this, "Hitbox Fill", this::id_2105)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 50.0F,
                 150.0F,
                 100.0F
             )
         );
-    public final Cls_208 id_2106 = new Cls_208(this, "Hitbox Outline", this::id_2107)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting hitboxOutline = new ColorSetting(this, "Hitbox Outline", this::id_2107)
+        .defaultColor(
+            new ClientColor(
                 50.0F,
                 150.0F,
                 255.0F,
                 255.0F
             )
         );
-    private boolean id_2108;
-    private boolean id_2109;
-    private boolean id_2110;
-    private float id_2111;
-    private float id_1387;
-    private float id_2112;
-    private float id_2113;
-    private double id_2114;
-    private double Cls_288;
-    private double Cls_820;
-    private double id_2115;
-    private double id_2116;
-    private double id_2117;
-    private float id_2118;
-    private float id_2119;
-    private final Cls_255<Cls_517> id_2120 = FreeCamModule::id_2121;
-    private final Cls_255<Cls_451> id_2122 = this::id_2123;
-    private final Cls_255<Cls_657> id_2124 = this::id_2125;
-    private final Cls_255<Cls_024> id_2126 = this::id_2127;
+    private boolean hasNoGravity;
+    private boolean bobView;
+    private boolean onGround;
+    private float yaw;
+    private float pitch;
+    private float yaw3;
+    private float pitch3;
+    private double x;
+    private double eyeY;
+    private double z;
+    private double x2;
+    private double eyeY2;
+    private double z2;
+    private float yaw2;
+    private float pitch2;
+    private final EventListener<MoveFixEvent> moveFixListener = FreeCamModule::onMoveFix;
+    private final EventListener<DisconnectEvent> disconnectListener = this::onDisconnect;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_2128 = -160290377;
     private static final int id_2129 = 1038713110;
 
     public FreeCamModule() {
-        id_2099 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onEnable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null && mc.world != null) {
-            this.id_2108 = mc.player.hasNoGravity();
+            this.hasNoGravity = mc.player.hasNoGravity();
             mc.player.setNoGravity(true);
-            this.id_2109 = (Boolean)mc.options.getBobView().getValue();
+            this.bobView = (Boolean)mc.options.getBobView().getValue();
             mc.options.getBobView().setValue(false);
-            if (this.id_2102.id_0179()) {
+            if (this.noChunkCull.isEnabled()) {
                 mc.chunkCullingEnabled = false;
             }
 
-            this.id_2111 = mc.player.getYaw();
-            this.id_1387 = mc.player.getPitch();
-            this.id_2112 = this.id_2111;
-            this.id_2113 = this.id_1387;
-            this.id_2114 = mc.player.getX();
-            this.Cls_288 = mc.player.getEyeY();
-            this.Cls_820 = mc.player.getZ();
-            this.id_2115 = this.id_2114;
-            this.id_2116 = this.Cls_288;
-            this.id_2117 = this.Cls_820;
-            this.id_2110 = mc.player.isOnGround();
-            this.id_2118 = mc.player.getYaw();
-            this.id_2119 = mc.player.getPitch();
+            this.yaw = mc.player.getYaw();
+            this.pitch = mc.player.getPitch();
+            this.yaw3 = this.yaw;
+            this.pitch3 = this.pitch;
+            this.x = mc.player.getX();
+            this.eyeY = mc.player.getEyeY();
+            this.z = mc.player.getZ();
+            this.x2 = this.x;
+            this.eyeY2 = this.eyeY;
+            this.z2 = this.z;
+            this.onGround = mc.player.isOnGround();
+            this.yaw2 = mc.player.getYaw();
+            this.pitch2 = mc.player.getPitch();
             mc.player.setVelocity(Vec3d.ZERO);
         } else {
-            this.Cls_368(false);
+            this.setEnabledSilently(false);
         }
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0025()) {
+    public void onDisable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null) {
-            mc.player.setNoGravity(this.id_2108);
+            mc.player.setNoGravity(this.hasNoGravity);
             mc.player.setVelocity(Vec3d.ZERO);
         }
 
-        mc.options.getBobView().setValue(this.id_2109);
+        mc.options.getBobView().setValue(this.bobView);
         mc.chunkCullingEnabled = true;
     }
 
-    private double id_2137(double var1, double var3, float var5) {
+    private double lerp(double yaw3, double yaw, float tickDelta) {
         double var6 = 0.0;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        var6 = var1 + (var3 - var1) * var5;
+        var6 = yaw3 + (yaw - yaw3) * tickDelta;
         return var6;
     }
 
     public float id_2138() {
-        return (float)this.id_2137(this.id_2112, this.id_2111, mc.getRenderTickCounter().getTickDelta(true));
+        return (float)this.lerp(this.yaw3, this.yaw, mc.getRenderTickCounter().getTickDelta(true));
     }
 
     public float id_2139() {
-        return (float)this.id_2137((double)this.id_2113, (double)this.id_1387, mc.getRenderTickCounter().getTickDelta(true));
+        return (float)this.lerp((double)this.pitch3, (double)this.pitch, mc.getRenderTickCounter().getTickDelta(true));
     }
 
-    public float id_2142() {
-        return this.id_2119;
+    public float getPitch2() {
+        return this.pitch2;
     }
 
-    public Vec3d id_2144() {
-        return this.id_2145();
+    public Vec3d getPosition() {
+        return this.getPos();
     }
 
-    public float id_2146() {
-        return this.id_2118;
+    public float getYaw2() {
+        return this.yaw2;
     }
 
     public boolean id_2147() {
@@ -173,23 +173,23 @@ public class FreeCamModule extends ModuleBase {
     }
 
     public boolean id_2148() {
-        return this.id_0007() && this.id_2103.id_0343() == this.id_2104;
+        return this.isEnabled() && this.renderPosition.getSelected() == this.player;
     }
 
-    public boolean id_2170() {
-        return this.id_2110;
+    public boolean isOnGround() {
+        return this.onGround;
     }
 
-    public static FreeCamModule id_1990() {
-        return id_2099;
+    public static FreeCamModule getInstance() {
+        return instance;
     }
 
     public double id_2171() {
-        return this.id_2137(this.id_2115, this.id_2114, mc.getRenderTickCounter().getTickDelta(true));
+        return this.lerp(this.x2, this.x, mc.getRenderTickCounter().getTickDelta(true));
     }
 
     public double Cls_323() {
-        return this.id_2137(this.id_2117, this.Cls_820, mc.getRenderTickCounter().getTickDelta(true));
+        return this.lerp(this.z2, this.z, mc.getRenderTickCounter().getTickDelta(true));
     }
 
     public boolean id_0542() {
@@ -197,58 +197,58 @@ public class FreeCamModule extends ModuleBase {
             return false;
         }
 
-        Vec3d var1 = Cls_187.id_2172(mc.player);
-        Vec3d var2 = new Vec3d(this.id_2114, this.Cls_288, this.Cls_820);
-        return var1.squaredDistanceTo(var2) > 1.0;
+        Vec3d position2 = BlockPlaceUtil.computePosition(mc.player);
+        Vec3d position = new Vec3d(this.x, this.eyeY, this.z);
+        return position2.squaredDistanceTo(position) > 1.0;
     }
 
     public double id_2173() {
-        return this.id_2137(this.id_2116, this.Cls_288, mc.getRenderTickCounter().getTickDelta(true));
+        return this.lerp(this.eyeY2, this.eyeY, mc.getRenderTickCounter().getTickDelta(true));
     }
 
-    private void id_2125(Cls_657 var1) {
-        if (mc.player != null && this.id_2103.id_0343() == this.id_0642) {
-            Box var2 = mc.player.getBoundingBox();
-            Cls_653.id_2174(false);
+    private void onRender3D(Render3DEvent event) {
+        if (mc.player != null && this.renderPosition.getSelected() == this.hitbox) {
+            Box box = mc.player.getBoundingBox();
+            WorldRenderUtil.beginWorldRendering(false);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-            MatrixStack var3 = var1.id_0335();
-            var3.push();
-            Cls_653.Cls_510(var3);
-            Tessellator var4 = Tessellator.getInstance();
-            Cls_349 var5 = this.Cls_756.id_0337();
-            Cls_349 var6 = this.id_2106.id_0337();
-            if (var5.id_0326() > 0.0F) {
-                BufferBuilder var7 = var4.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-                id_1594.id_2175(var3, var7, var2, var5);
-                Cls_653.id_2176(var7);
+            MatrixStack ms = event.getMatrices();
+            ms.push();
+            WorldRenderUtil.translateToWorldOrigin(ms);
+            Tessellator tessellator = Tessellator.getInstance();
+            ClientColor b = this.hitboxFill.getColor();
+            ClientColor b2 = this.hitboxOutline.getColor();
+            if (b.getAlpha() > 0.0F) {
+                BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+                BoxOutlineRenderer.drawBox(ms, buffer, box, b);
+                WorldRenderUtil.drawBuffer(buffer);
             }
 
-            if (var6.id_0326() > 0.0F) {
+            if (b2.getAlpha() > 0.0F) {
                 RenderSystem.lineWidth(2.0F);
-                BufferBuilder var11 = var4.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-                id_1594.id_2177(var3, var11, var2, var6);
-                Cls_653.id_2176(var11);
+                BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+                BoxOutlineRenderer.drawOutline(ms, buffer, box, b2);
+                WorldRenderUtil.drawBuffer(buffer);
             }
 
-            var3.pop();
-            Cls_653.id_2178();
+            ms.pop();
+            WorldRenderUtil.endWorldRendering();
             RenderSystem.lineWidth(1.0F);
         }
     }
 
-    private void id_2179(Vec3d var1) {
-        if (!Cls_834.id_0025()) {
-            float[] var2 = Cls_187.id_1224(Cls_187.id_2172(mc.player), var1);
-            this.id_2118 = var2[0];
-            this.id_2119 = var2[1];
+    private void id_2179(Vec3d pos) {
+        if (!LauncherSession.isTampered()) {
+            float[] values = BlockPlaceUtil.calculateRotations(BlockPlaceUtil.computePosition(mc.player), pos);
+            this.yaw2 = values[0];
+            this.pitch2 = values[1];
             return;
         }
 
         throw null;
     }
 
-    private void id_2127(Cls_024 var1) {
-        if (Cls_834.id_0021()) {
+    private void onTick(TickEvent event) {
+        if (LauncherSession.isVerified()) {
             if (mc.player != null) {
                 block1: {
                     if (mc.options.useKey.isPressed()) {
@@ -258,7 +258,7 @@ public class FreeCamModule extends ModuleBase {
                             }
                         }
 
-                        this.Cls_368(false);
+                        this.setEnabledSilently(false);
                         return;
                     }
                 }
@@ -268,21 +268,21 @@ public class FreeCamModule extends ModuleBase {
                     mc.player.setVelocity(Vec3d.ZERO);
                 }
 
-                if (mc.player.isOnGround() != this.id_2110) {
-                    this.id_2110 = mc.player.isOnGround();
+                if (mc.player.isOnGround() != this.onGround) {
+                    this.onGround = mc.player.isOnGround();
                 }
 
-                this.id_2112 = this.id_2111;
-                this.id_2113 = this.id_1387;
-                this.id_2111 = mc.player.getYaw();
-                this.id_1387 = mc.player.getPitch();
-                this.id_2115 = this.id_2114;
-                this.id_2116 = this.Cls_288;
-                this.id_2117 = this.Cls_820;
+                this.yaw3 = this.yaw;
+                this.pitch3 = this.pitch;
+                this.yaw = mc.player.getYaw();
+                this.pitch = mc.player.getPitch();
+                this.x2 = this.x;
+                this.eyeY2 = this.eyeY;
+                this.z2 = this.z;
                 this.id_2180();
                 if (!this.id_0542()) {
-                    this.id_2118 = this.id_2111;
-                    this.id_2119 = this.id_1387;
+                    this.yaw2 = this.yaw;
+                    this.pitch2 = this.pitch;
                     return;
                 }
 
@@ -294,8 +294,8 @@ public class FreeCamModule extends ModuleBase {
                         }
                     }
 
-                    this.id_2118 = this.id_2111;
-                    this.id_2119 = this.id_1387;
+                    this.yaw2 = this.yaw;
+                    this.pitch2 = this.pitch;
                 }
 
                 return;
@@ -304,34 +304,34 @@ public class FreeCamModule extends ModuleBase {
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
-    public BlockHitResult id_2181(BlockHitResult var1) {
-        if (mc.player != null && mc.world != null && var1 != null) {
-            BlockPos var2 = var1.getBlockPos();
-            Vec3d var3 = Cls_187.id_2172(mc.player);
-            double var4 = mc.player.getBlockInteractionRange();
-            double var6 = var4 * var4;
-            Vec3d var8 = id_2182(var2, var3);
-            if (var3.squaredDistanceTo(var8) > var6) {
+    public BlockHitResult computeBlockHitResult(BlockHitResult blockHitResult) {
+        if (mc.player != null && mc.world != null && blockHitResult != null) {
+            BlockPos blockPos = blockHitResult.getBlockPos();
+            Vec3d start = BlockPlaceUtil.computePosition(mc.player);
+            double blockInteractionRange = mc.player.getBlockInteractionRange();
+            double var6 = blockInteractionRange * blockInteractionRange;
+            Vec3d vec = computePosition(blockPos, start);
+            if (start.squaredDistanceTo(vec) > var6) {
                 return null;
             }
 
-            BlockHitResult var9 = mc.world
-                .raycast(new RaycastContext(var3, var1.getPos(), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
-            if (var9.getType() == Type.BLOCK && var9.getBlockPos().equals(var2)) {
-                return var9;
+            BlockHitResult blockHitResult2 = mc.world
+                .raycast(new RaycastContext(start, blockHitResult.getPos(), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
+            if (blockHitResult2.getType() == Type.BLOCK && blockHitResult2.getBlockPos().equals(blockPos)) {
+                return blockHitResult2;
             }
 
-            var9 = mc.world.raycast(new RaycastContext(var3, Vec3d.ofCenter(var2), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
-            if (var9.getType() == Type.BLOCK && var9.getBlockPos().equals(var2)) {
-                return var9;
+            blockHitResult2 = mc.world.raycast(new RaycastContext(start, Vec3d.ofCenter(blockPos), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
+            if (blockHitResult2.getType() == Type.BLOCK && blockHitResult2.getBlockPos().equals(blockPos)) {
+                return blockHitResult2;
             }
 
-            Vec3d var10 = id_2183(var2, var1.getSide());
-            return var3.squaredDistanceTo(var10) > var6 ? null : new BlockHitResult(var10, var1.getSide(), var2, false);
+            Vec3d vec2 = computePosition(blockPos, blockHitResult.getSide());
+            return start.squaredDistanceTo(vec2) > var6 ? null : new BlockHitResult(vec2, blockHitResult.getSide(), blockPos, false);
         } else {
             return null;
         }
@@ -339,67 +339,67 @@ public class FreeCamModule extends ModuleBase {
 
     public float id_2184() {
         return MathHelper.clamp(
-            this.id_2119, -90.0F, 90.0F
+            this.pitch2, -90.0F, 90.0F
         );
     }
 
     public float id_2185() {
-        return MathHelper.wrapDegrees(this.id_2118);
+        return MathHelper.wrapDegrees(this.yaw2);
     }
 
-    private static Vec3d id_2182(BlockPos var0, Vec3d var1) {
-        double var2 = MathHelper.clamp(var1.x, (double)var0.getX(), var0.getX() + 1.0);
-        double var4 = MathHelper.clamp(var1.y, (double)var0.getY(), var0.getY() + 1.0);
-        double var6 = MathHelper.clamp(var1.z, (double)var0.getZ(), var0.getZ() + 1.0);
-        return new Vec3d(var2, var4, var6);
+    private static Vec3d computePosition(BlockPos blockPos, Vec3d start) {
+        double x = MathHelper.clamp(start.x, (double)blockPos.getX(), blockPos.getX() + 1.0);
+        double y = MathHelper.clamp(start.y, (double)blockPos.getY(), blockPos.getY() + 1.0);
+        double z = MathHelper.clamp(start.z, (double)blockPos.getZ(), blockPos.getZ() + 1.0);
+        return new Vec3d(x, y, z);
     }
 
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-    private static Vec3d id_2183(BlockPos var0, Direction var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private static Vec3d computePosition(BlockPos blockPos, Direction side) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        double var2 = var0.getX() + 0.5;
-        double var4 = var0.getY() + 0.5;
-        double var6 = var0.getZ() + 0.5;
+        double x = blockPos.getX() + 0.5;
+        double y = blockPos.getY() + 0.5;
+        double z = blockPos.getZ() + 0.5;
 
-        return switch (var1.ordinal()) {
-            case 1 -> new Vec3d(var2, var0.getY() + 1.0, var6);
-            case 2 -> new Vec3d(var2, var0.getY(), var6);
-            case 3 -> new Vec3d(var2, var4, var0.getZ());
-            case 4 -> new Vec3d(var2, var4, var0.getZ() + 1.0);
-            case 5 -> new Vec3d(var0.getX(), var4, var6);
-            case 6 -> new Vec3d(var0.getX() + 1.0, var4, var6);
+        return switch (side.ordinal()) {
+            case 1 -> new Vec3d(x, blockPos.getY() + 1.0, z);
+            case 2 -> new Vec3d(x, blockPos.getY(), z);
+            case 3 -> new Vec3d(x, y, blockPos.getZ());
+            case 4 -> new Vec3d(x, y, blockPos.getZ() + 1.0);
+            case 5 -> new Vec3d(blockPos.getX(), y, z);
+            case 6 -> new Vec3d(blockPos.getX() + 1.0, y, z);
             default -> throw new MatchException(null, null);
         };
     }
 
-    private Vec3d id_2145() {
-        Vec3d var3 = null;
+    private Vec3d getPos() {
+        Vec3d pos = null;
 
         block1: {
             if (mc.crosshairTarget != null) {
                 if (mc.crosshairTarget.getType() != Type.MISS) {
-                    var3 = mc.crosshairTarget.getPos();
+                    pos = mc.crosshairTarget.getPos();
                     break block1;
                 }
             }
 
-            Vec3d var1 = new Vec3d(this.id_2114, this.Cls_288, this.Cls_820);
-            Vec3d var2 = id_2187(this.id_2111, this.id_1387);
-            var3 = var1.add(var2.multiply(60.0));
+            Vec3d position = new Vec3d(this.x, this.eyeY, this.z);
+            Vec3d position2 = computePosition(this.yaw, this.pitch);
+            pos = position.add(position2.multiply(60.0));
         }
 
-        return var3;
+        return pos;
     }
 
-    private static Vec3d id_2187(float var0, float var1) {
-        float var2 = (float)Math.toRadians(var0);
-        float var3 = (float)Math.toRadians(var1);
+    private static Vec3d computePosition(float yaw, float pitch) {
+        float value = (float)Math.toRadians(yaw);
+        float var3 = (float)Math.toRadians(pitch);
         float var4 = MathHelper.cos(-var3);
-        return new Vec3d(-MathHelper.sin(var2) * var4, -MathHelper.sin(-var3), MathHelper.cos(var2) * var4);
+        return new Vec3d(-MathHelper.sin(value) * var4, -MathHelper.sin(-var3), MathHelper.cos(value) * var4);
     }
 
     private void id_2180() {
@@ -427,7 +427,7 @@ public class FreeCamModule extends ModuleBase {
         }
 
         block1: {
-            var5 = Math.toRadians((double)this.id_2111);
+            var5 = Math.toRadians((double)this.yaw);
             if (var1 == 0.0) {
                 if (var3 == 0.0) {
                     break block1;
@@ -437,46 +437,46 @@ public class FreeCamModule extends ModuleBase {
             var7 = Math.sqrt(var1 * var1 + var3 * var3);
             var1 /= var7;
             var3 /= var7;
-            this.id_2114 = this.id_2114 + (-Math.sin(var5) * var1 + Math.cos(var5) * var3) * this.id_2100.id_1840();
-            this.Cls_820 = this.Cls_820 + (Math.cos(var5) * var1 + Math.sin(var5) * var3) * this.id_2100.id_1840();
+            this.x = this.x + (-Math.sin(var5) * var1 + Math.cos(var5) * var3) * this.speed.getCurrentValue();
+            this.z = this.z + (Math.cos(var5) * var1 + Math.sin(var5) * var3) * this.speed.getCurrentValue();
         }
 
         if (mc.options.jumpKey.isPressed()) {
-            this.Cls_288 = this.Cls_288 + this.id_2101.id_1840();
+            this.eyeY = this.eyeY + this.motionY.getCurrentValue();
         }
 
         if (mc.options.sneakKey.isPressed()) {
-            this.Cls_288 = this.Cls_288 - this.id_2101.id_1840();
+            this.eyeY = this.eyeY - this.motionY.getCurrentValue();
         }
     }
 
     private boolean id_2105() {
-        return this.id_2103.id_0343() != this.id_0642;
+        return this.renderPosition.getSelected() != this.hitbox;
     }
 
     private boolean id_2107() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_2103.id_0343() != this.id_0642;
+            return this.renderPosition.getSelected() != this.hitbox;
         }
     }
 
-    private void id_2123(Cls_451 var1) {
-        if (this.id_0007()) {
-            this.Cls_368(false);
+    private void onDisconnect(DisconnectEvent event) {
+        if (this.isEnabled()) {
+            this.setEnabledSilently(false);
         }
     }
 
-    private static void id_2121(Cls_517 var0) {
-        if (Cls_834.id_0025()) {
+    private static void onMoveFix(MoveFixEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        var0.id_0511(0.0F);
-        var0.id_0512(0.0F);
-        var0.id_2188(false);
-        var0.id_1547(false);
-        var0.id_0494(false);
+        event.setForward(0.0F);
+        event.setStrafe(0.0F);
+        event.setJump(false);
+        event.setSneak(false);
+        event.setSprint(false);
     }
 }

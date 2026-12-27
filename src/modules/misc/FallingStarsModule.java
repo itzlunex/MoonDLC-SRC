@@ -20,120 +20,120 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "FallingStars", category = ModuleCategory.id_2775, desc = "Falling stars with ground physics")
+@ModuleInfo(name = "FallingStars", category = ModuleCategory.MISC, desc = "Falling stars with ground physics")
 public class FallingStarsModule extends ModuleBase {
-    private static FallingStarsModule id_1804;
-    private final Cls_366 id_1805 = new Cls_366(this, "Amount")
-        .id_0154(5.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F)
-        .id_0157(30.0F);
-    private final Cls_366 id_1806 = new Cls_366(this, "Speed")
-        .id_0154(1.0F)
-        .id_0155(10.0F)
-        .id_0156(0.5F)
-        .id_0157(3.0F);
-    private final Cls_366 id_1807 = new Cls_366(this, "Size")
-        .id_0154(1.0F)
-        .id_0155(8.0F)
-        .id_0156(0.5F)
-        .id_0157(3.0F);
-    private final Cls_366 id_1808 = new Cls_366(this, "Trail")
-        .id_0154(1.0F)
-        .id_0155(15.0F)
-        .id_0156(1.0F)
-        .id_0157(6.0F);
-    private final Cls_366 id_1809 = new Cls_366(this, "Opacity")
-        .id_0154(50.0F)
-        .id_0155(255.0F)
-        .id_0156(5.0F)
-        .id_0157(200.0F);
-    private final Cls_366 id_1810 = new Cls_366(this, "Radius")
-        .id_0154(5.0F)
-        .id_0155(50.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_366 id_1811 = new Cls_366(this, "Height")
-        .id_0154(5.0F)
-        .id_0155(40.0F)
-        .id_0156(1.0F)
-        .id_0157(15.0F);
-    private final Cls_214 id_1812 = new Cls_214(this, "Physics").id_0305(true);
-    private final Cls_366 id_1813 = new Cls_366(this, "Bounciness", this::id_1814)
-        .id_0154(0.1F)
-        .id_0155(0.95F)
-        .id_0156(0.05F)
-        .id_0157(0.6F);
-    private final Cls_366 id_1815 = new Cls_366(this, "Friction", this::id_1816)
-        .id_0154(0.5F)
-        .id_0155(0.99F)
-        .id_0156(0.05F)
-        .id_0157(0.85F);
-    private final Cls_214 ArrowsModule = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 id_1817 = new Cls_208(this, "Color", this::id_1818)
-        .id_0303(
-            new Cls_349(
+    private static FallingStarsModule instance;
+    private final SliderSetting amount = new SliderSetting(this, "Amount")
+        .min(5.0F)
+        .max(100.0F)
+        .step(1.0F)
+        .defaultValue(30.0F);
+    private final SliderSetting speed = new SliderSetting(this, "Speed")
+        .min(1.0F)
+        .max(10.0F)
+        .step(0.5F)
+        .defaultValue(3.0F);
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(1.0F)
+        .max(8.0F)
+        .step(0.5F)
+        .defaultValue(3.0F);
+    private final SliderSetting trail = new SliderSetting(this, "Trail")
+        .min(1.0F)
+        .max(15.0F)
+        .step(1.0F)
+        .defaultValue(6.0F);
+    private final SliderSetting opacity = new SliderSetting(this, "Opacity")
+        .min(50.0F)
+        .max(255.0F)
+        .step(5.0F)
+        .defaultValue(200.0F);
+    private final SliderSetting radius = new SliderSetting(this, "Radius")
+        .min(5.0F)
+        .max(50.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final SliderSetting height = new SliderSetting(this, "Height")
+        .min(5.0F)
+        .max(40.0F)
+        .step(1.0F)
+        .defaultValue(15.0F);
+    private final BooleanSetting physics = new BooleanSetting(this, "Physics").defaultValue(true);
+    private final SliderSetting bounciness = new SliderSetting(this, "Bounciness", this::id_1814)
+        .min(0.1F)
+        .max(0.95F)
+        .step(0.05F)
+        .defaultValue(0.6F);
+    private final SliderSetting friction = new SliderSetting(this, "Friction", this::id_1816)
+        .min(0.5F)
+        .max(0.99F)
+        .step(0.05F)
+        .defaultValue(0.85F);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting color = new ColorSetting(this, "Color", this::isThemeColor)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 180.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_214 id_1819 = new Cls_214(this, "Glow").id_0305(true);
-    private final CopyOnWriteArrayList<id_1832> id_0283 = new CopyOnWriteArrayList<>();
-    private long id_1820 = 0L;
-    private static Identifier id_1821 = Moondlc.id("images/particles/glow.png");
-    private static Identifier id_1822 = Moondlc.id("images/particles/star.png");
-    private final Cls_255<Cls_024> id_1823 = this::id_1824;
-    private final Cls_255<Cls_657> id_1825 = this::id_1826;
+    private final BooleanSetting glow = new BooleanSetting(this, "Glow").defaultValue(true);
+    private final CopyOnWriteArrayList<FallingStar> fallingStars = new CopyOnWriteArrayList<>();
+    private long lastTime = 0L;
+    private static Identifier glowTexture = Moondlc.id("images/particles/glow.png");
+    private static Identifier starTexture = Moondlc.id("images/particles/star.png");
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_1827 = -545131431;
     private static final int id_1828 = 1071413969;
 
     public FallingStarsModule() {
-        id_1804 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        this.id_0283.clear();
+    public void onDisable() {
+        this.fallingStars.clear();
     }
 
-    private void id_1826(Cls_657 var1) {
-        if (!this.id_0283.isEmpty() && mc.getEntityRenderDispatcher() != null && mc.getEntityRenderDispatcher().camera != null) {
+    private void onRender3D(Render3DEvent event) {
+        if (!this.fallingStars.isEmpty() && mc.getEntityRenderDispatcher() != null && mc.getEntityRenderDispatcher().camera != null) {
             try {
-                MatrixStack var2 = var1.id_0335();
-                float var3 = var1.id_0333();
-                var2.push();
-                this.id_1831(var2, var3);
+                MatrixStack matrices = event.getMatrices();
+                float tickDelta = event.getTickDelta();
+                matrices.push();
+                this.addLine(matrices, tickDelta);
                 RenderSystem.enableBlend();
                 RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
                 RenderSystem.enableDepthTest();
                 RenderSystem.depthMask(false);
-                RenderSystem.setShaderTexture(0, id_1821);
+                RenderSystem.setShaderTexture(0, glowTexture);
                 RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-                BufferBuilder var4 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-                for (id_1832 var6 : this.id_0283) {
-                    this.id_1833(var2, var4, var6, var3);
+                for (FallingStar fallingStar : this.fallingStars) {
+                    this.drawFallingStar(matrices, buffer, fallingStar, tickDelta);
                 }
 
-                BuiltBuffer var12 = var4.endNullable();
-                if (var12 != null) {
-                    BufferRenderer.drawWithGlobalProgram(var12);
+                BuiltBuffer endNullable = buffer.endNullable();
+                if (endNullable != null) {
+                    BufferRenderer.drawWithGlobalProgram(endNullable);
                 }
 
-                if (this.id_1819.id_0179()) {
-                    RenderSystem.setShaderTexture(0, id_1822);
+                if (this.glow.isEnabled()) {
+                    RenderSystem.setShaderTexture(0, starTexture);
                     RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-                    BufferBuilder var13 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                    BufferBuilder buffer2 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-                    for (id_1832 var8 : this.id_0283) {
-                        this.id_1834(var2, var13, var8, var3);
+                    for (FallingStar fallingStar : this.fallingStars) {
+                        this.id_1834(matrices, buffer2, fallingStar, tickDelta);
                     }
 
-                    BuiltBuffer var14 = var13.endNullable();
-                    if (var14 != null) {
-                        BufferRenderer.drawWithGlobalProgram(var14);
+                    BuiltBuffer endNullable2 = buffer2.endNullable();
+                    if (endNullable2 != null) {
+                        BufferRenderer.drawWithGlobalProgram(endNullable2);
                     }
                 }
 
@@ -141,90 +141,90 @@ public class FallingStarsModule extends ModuleBase {
                 RenderSystem.defaultBlendFunc();
                 RenderSystem.disableDepthTest();
                 RenderSystem.disableBlend();
-                var2.pop();
-            } catch (Exception var11) {
-                Moondlc.id_0872.error("Error rendering FallingStars", var11);
+                matrices.pop();
+            } catch (Exception exception) {
+                Moondlc.LOGGER.error("Error rendering FallingStars", exception);
             }
         }
     }
 
-    private boolean id_1818() {
-        return this.ArrowsModule.id_0179();
+    private boolean isThemeColor() {
+        return this.themeColor.isEnabled();
     }
 
     private boolean id_1816() {
-        return !this.id_1812.id_0179();
+        return !this.physics.isEnabled();
     }
 
-    private void id_1824(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
             try {
-                this.id_0283.removeIf(id_1832::id_1839);
-                long var2 = System.currentTimeMillis();
-                if (var2 - this.id_1820 > 100L) {
-                    this.id_1820 = var2;
-                    int var4 = (int)this.id_1805.id_1840();
-                    int var5 = Math.min(var4 - this.id_0283.size(), 3);
+                this.fallingStars.removeIf(FallingStar::id_1839);
+                long now = System.currentTimeMillis();
+                if (now - this.lastTime > 100L) {
+                    this.lastTime = now;
+                    int amount = (int)this.amount.getCurrentValue();
+                    int var5 = Math.min(amount - this.fallingStars.size(), 3);
 
-                    for (int var6 = 0; var6 < var5; var6++) {
+                    for (int i = 0; i < var5; i++) {
                         this.id_1841();
                     }
                 }
 
-                for (id_1832 var11 : this.id_0283) {
-                    var11.id_1842();
+                for (FallingStar fallingStar : this.fallingStars) {
+                    fallingStar.id_1842();
                 }
-            } catch (Exception var9) {
-                Moondlc.id_0872.error("Error in FallingStars tick listener", var9);
+            } catch (Exception exception) {
+                Moondlc.LOGGER.error("Error in FallingStars tick listener", exception);
             }
         }
     }
 
     private void id_1841() {
         if (mc.player != null) {
-            ThreadLocalRandom var1 = ThreadLocalRandom.current();
-            float var2 = this.id_1810.id_1840();
-            float var3 = this.id_1811.id_1840();
-            double var4 = mc.player.getX() + var1.nextDouble(-var2, var2);
-            double var6 = mc.player.getY() + var1.nextDouble(var3 * 0.5, var3);
-            double var8 = mc.player.getZ() + var1.nextDouble(-var2, var2);
-            float var10 = this.id_1806.id_1840();
-            float var11 = var1.nextFloat(-0.02F, 0.02F)
-                * var10;
-            float var12 = -var1.nextFloat(0.05F, 0.12F) * var10;
-            float var13 = var1.nextFloat(-0.02F, 0.02F) * var10;
-            Cls_349 var14 = this.id_1846(var1.nextInt(360));
-            float var15 = var1.nextFloat(0.0F, 360.0F);
-            float var16 = var1.nextFloat(30.0F, 100.0F)
-                * (var1.nextBoolean() ? 1 : -1);
-            float var17 = var1.nextFloat(3.0F, 7.0F);
-            this.id_0283.add(new id_1832(this, (float)var4, (float)var6, (float)var8, var11, var12, var13, var14, var15, var16, var17));
+            ThreadLocalRandom current = ThreadLocalRandom.current();
+            float radius = this.radius.getCurrentValue();
+            float height = this.height.getCurrentValue();
+            double x = mc.player.getX() + current.nextDouble(-radius, radius);
+            double y = mc.player.getY() + current.nextDouble(height * 0.5, height);
+            double z = mc.player.getZ() + current.nextDouble(-radius, radius);
+            float speed = this.speed.getCurrentValue();
+            float vx = current.nextFloat(-0.02F, 0.02F)
+                * speed;
+            float vy = -current.nextFloat(0.05F, 0.12F) * speed;
+            float vz = current.nextFloat(-0.02F, 0.02F) * speed;
+            ClientColor color = this.computeColor(current.nextInt(360));
+            float rot = current.nextFloat(0.0F, 360.0F);
+            float rotSpeed = current.nextFloat(30.0F, 100.0F)
+                * (current.nextBoolean() ? 1 : -1);
+            float life = current.nextFloat(3.0F, 7.0F);
+            this.fallingStars.add(new FallingStar(this, (float)x, (float)y, (float)z, vx, vy, vz, color, rot, rotSpeed, life));
         }
     }
 
     private boolean id_1814() {
-        return !this.id_1812.id_0179();
+        return !this.physics.isEnabled();
     }
 
-    private Cls_349 id_1846(int var1) {
-        Cls_349 var2 = null;
+    private ClientColor computeColor(int var1) {
+        ClientColor color = null;
 
-        if (this.ArrowsModule.id_0179()) {
-            var2 = Cls_349.id_1261(Cls_217.id_1860(var1).getRGB());
+        if (this.themeColor.isEnabled()) {
+            color = ClientColor.fromArgb(ThemeColorUtil.getCycledColor(var1).getRGB());
         } else {
-            var2 = this.id_1817.id_0337();
+            color = this.color.getColor();
         }
 
-        return var2;
+        return color;
     }
 
-    private void id_1833(MatrixStack var1, BufferBuilder var2, id_1832 var3, float var4) {
-        float var5 = this.id_1807.id_1840();
-        float var6 = 0.07F;
-        double var7 = id_1854(var3.id_1855, var3.id_1856, var4) - mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double var9 = id_1854(var3.Cls_241, var3.Cls_696, var4) - mc.getEntityRenderDispatcher().camera.getPos().getY();
-        double var11 = id_1854(var3.Cls_737, var3.id_0836, var4) - mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        float var13 = (float)(System.currentTimeMillis() - var3.id_1857) / (var3.id_1858 * 1000.0F);
+    private void drawFallingStar(MatrixStack matrices, BufferBuilder buffer, FallingStar fallingStar, float tickDelta) {
+        float size = this.size.getCurrentValue();
+        float x2 = 0.07F;
+        double x = lerp(fallingStar.x, fallingStar.x2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getX();
+        double y = lerp(fallingStar.y, fallingStar.y2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getY();
+        double z = lerp(fallingStar.z, fallingStar.z2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getZ();
+        float var13 = (float)(System.currentTimeMillis() - fallingStar.lastTime) / (fallingStar.life * 1000.0F);
         float var14;
         if (var13 < 0.1F) {
             var14 = var13 / 0.1F;
@@ -234,39 +234,39 @@ public class FallingStarsModule extends ModuleBase {
             var14 = 1.0F;
         }
 
-        var14 *= this.id_1809.id_1840() / 255.0F;
-        int var15 = var3.Cls_468.Cls_623();
-        int var16 = var15 >> 16 & 0xFF;
-        int var17 = var15 >> 8 & 0xFF;
-        int var18 = var15 & 0xFF;
+        var14 *= this.opacity.getCurrentValue() / 255.0F;
+        int color = fallingStar.color.toArgb();
+        int var16 = color >> 16 & 0xFF;
+        int var17 = color >> 8 & 0xFF;
+        int var18 = color & 0xFF;
         int var19 = (int)(var14 * 255.0F);
-        int var20 = var19 << 24 | var16 << 16 | var17 << 8 | var18;
-        var1.push();
-        var1.translate(var7, var9, var11);
-        var1.scale(var6, var6, var6);
-        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
-        var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
-        var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var3.id_1859));
-        Matrix4f var21 = var1.peek().getPositionMatrix();
-        float var22 = var5 / 2.0F;
-        var2.vertex(var21, -var22, var22, 0.0F).texture(0.0F, 1.0F).color(var20);
-        var2.vertex(var21, var22, var22, 0.0F).texture(1.0F, 1.0F).color(var20);
-        var2.vertex(var21, var22, -var22, 0.0F).texture(1.0F, 0.0F).color(var20);
-        var2.vertex(var21, -var22, -var22, 0.0F).texture(0.0F, 0.0F).color(var20);
-        var1.pop();
+        int argb = var19 << 24 | var16 << 16 | var17 << 8 | var18;
+        matrices.push();
+        matrices.translate(x, y, z);
+        matrices.scale(x2, x2, x2);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(fallingStar.rot));
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float y2 = size / 2.0F;
+        buffer.vertex(matrix, -y2, y2, 0.0F).texture(0.0F, 1.0F).color(argb);
+        buffer.vertex(matrix, y2, y2, 0.0F).texture(1.0F, 1.0F).color(argb);
+        buffer.vertex(matrix, y2, -y2, 0.0F).texture(1.0F, 0.0F).color(argb);
+        buffer.vertex(matrix, -y2, -y2, 0.0F).texture(0.0F, 0.0F).color(argb);
+        matrices.pop();
     }
 
-    private static double id_1854(double var0, double var2, double var4) {
-        return var0 + (var2 - var0) * var4;
+    private static double lerp(double x, double x2, double tickDelta) {
+        return x + (x2 - x) * tickDelta;
     }
 
-    private void id_1834(MatrixStack var1, BufferBuilder var2, id_1832 var3, float var4) {
-        float var5 = this.id_1807.id_1840() * 2.5F;
-        float var6 = 0.07F;
-        double var7 = id_1854(var3.id_1855, var3.id_1856, var4) - mc.getEntityRenderDispatcher().camera.getPos().getX();
-        double var9 = id_1854(var3.Cls_241, var3.Cls_696, var4) - mc.getEntityRenderDispatcher().camera.getPos().getY();
-        double var11 = id_1854(var3.Cls_737, var3.id_0836, var4) - mc.getEntityRenderDispatcher().camera.getPos().getZ();
-        float var13 = (float)(System.currentTimeMillis() - var3.id_1857) / (var3.id_1858 * 1000.0F);
+    private void id_1834(MatrixStack matrices, BufferBuilder buffer, FallingStar fallingStar, float tickDelta) {
+        float var5 = this.size.getCurrentValue() * 2.5F;
+        float x2 = 0.07F;
+        double x = lerp(fallingStar.x, fallingStar.x2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getX();
+        double y = lerp(fallingStar.y, fallingStar.y2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getY();
+        double z = lerp(fallingStar.z, fallingStar.z2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getZ();
+        float var13 = (float)(System.currentTimeMillis() - fallingStar.lastTime) / (fallingStar.life * 1000.0F);
         float var14;
         if (var13 < 0.1F) {
             var14 = var13 / 0.1F;
@@ -276,37 +276,37 @@ public class FallingStarsModule extends ModuleBase {
             var14 = 1.0F;
         }
 
-        var14 *= this.id_1809.id_1840() / 255.0F * 0.3F;
-        int var15 = var3.Cls_468.Cls_623();
-        int var16 = var15 >> 16 & 0xFF;
-        int var17 = var15 >> 8 & 0xFF;
-        int var18 = var15 & 0xFF;
+        var14 *= this.opacity.getCurrentValue() / 255.0F * 0.3F;
+        int color = fallingStar.color.toArgb();
+        int var16 = color >> 16 & 0xFF;
+        int var17 = color >> 8 & 0xFF;
+        int var18 = color & 0xFF;
         int var19 = (int)(var14 * 255.0F);
-        int var20 = var19 << 24 | var16 << 16 | var17 << 8 | var18;
-        var1.push();
-        var1.translate(var7, var9, var11);
-        var1.scale(var6, var6, var6);
-        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
-        var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
-        Matrix4f var21 = var1.peek().getPositionMatrix();
-        float var22 = var5 / 2.0F;
-        var2.vertex(var21, -var22, var22, 0.0F).texture(0.0F, 1.0F).color(var20);
-        var2.vertex(var21, var22, var22, 0.0F).texture(1.0F, 1.0F).color(var20);
-        var2.vertex(var21, var22, -var22, 0.0F).texture(1.0F, 0.0F).color(var20);
-        var2.vertex(var21, -var22, -var22, 0.0F).texture(0.0F, 0.0F).color(var20);
-        var1.pop();
+        int argb = var19 << 24 | var16 << 16 | var17 << 8 | var18;
+        matrices.push();
+        matrices.translate(x, y, z);
+        matrices.scale(x2, x2, x2);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        float y2 = var5 / 2.0F;
+        buffer.vertex(matrix, -y2, y2, 0.0F).texture(0.0F, 1.0F).color(argb);
+        buffer.vertex(matrix, y2, y2, 0.0F).texture(1.0F, 1.0F).color(argb);
+        buffer.vertex(matrix, y2, -y2, 0.0F).texture(1.0F, 0.0F).color(argb);
+        buffer.vertex(matrix, -y2, -y2, 0.0F).texture(0.0F, 0.0F).color(argb);
+        matrices.pop();
     }
 
-    private void id_1831(MatrixStack var1, float var2) {
+    private void addLine(MatrixStack matrices, float tickDelta) {
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
 
-        for (id_1832 var4 : this.id_0283) {
-            if (!var4.id_1861.isEmpty()) {
-                float var5 = (float)(System.currentTimeMillis() - var4.id_1857) / (var4.id_1858 * 1000.0F);
+        for (FallingStar fallingStar : this.fallingStars) {
+            if (!fallingStar.valueses.isEmpty()) {
+                float var5 = (float)(System.currentTimeMillis() - fallingStar.lastTime) / (fallingStar.life * 1000.0F);
                 float var6;
                 if (var5 < 0.1F) {
                     var6 = var5 / 0.1F;
@@ -316,38 +316,38 @@ public class FallingStarsModule extends ModuleBase {
                     var6 = 1.0F;
                 }
 
-                var6 *= this.id_1809.id_1840() / 255.0F;
-                BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+                var6 *= this.opacity.getCurrentValue() / 255.0F;
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
 
-                for (int var8 = 0; var8 < var4.id_1861.size(); var8++) {
-                    float[] var9 = (float[])var4.id_1861.get(var8);
-                    double var10 = var9[0] - mc.getEntityRenderDispatcher().camera.getPos().getX();
-                    double var12 = var9[1] - mc.getEntityRenderDispatcher().camera.getPos().getY();
-                    double var14 = var9[2] - mc.getEntityRenderDispatcher().camera.getPos().getZ();
-                    float var16 = var6 * ((float)(var8 + 1) / var4.id_1861.size()) * 0.7F;
-                    int var17 = var4.Cls_468.Cls_623();
-                    int var18 = var17 >> 16 & 0xFF;
-                    int var19 = var17 >> 8 & 0xFF;
-                    int var20 = var17 & 0xFF;
+                for (int i = 0; i < fallingStar.valueses.size(); i++) {
+                    float[] valueses = (float[])fallingStar.valueses.get(i);
+                    double x = valueses[0] - mc.getEntityRenderDispatcher().camera.getPos().getX();
+                    double y = valueses[1] - mc.getEntityRenderDispatcher().camera.getPos().getY();
+                    double z = valueses[2] - mc.getEntityRenderDispatcher().camera.getPos().getZ();
+                    float var16 = var6 * ((float)(i + 1) / fallingStar.valueses.size()) * 0.7F;
+                    int color = fallingStar.color.toArgb();
+                    int var18 = color >> 16 & 0xFF;
+                    int var19 = color >> 8 & 0xFF;
+                    int var20 = color & 0xFF;
                     int var21 = (int)(var16 * 255.0F);
-                    int var22 = var21 << 24 | var18 << 16 | var19 << 8 | var20;
-                    Matrix4f var23 = var1.peek().getPositionMatrix();
-                    var7.vertex(var23, (float)var10, (float)var12, (float)var14).color(var22);
+                    int argb = var21 << 24 | var18 << 16 | var19 << 8 | var20;
+                    Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+                    buffer.vertex(positionMatrix, (float)x, (float)y, (float)z).color(argb);
                 }
 
-                double var25 = id_1854(var4.id_1855, var4.id_1856, var2) - mc.getEntityRenderDispatcher().camera.getPos().getX();
-                double var26 = id_1854(var4.Cls_241, var4.Cls_696, var2) - mc.getEntityRenderDispatcher().camera.getPos().getY();
-                double var27 = id_1854(var4.Cls_737, var4.id_0836, var2) - mc.getEntityRenderDispatcher().camera.getPos().getZ();
-                int var28 = var4.Cls_468.Cls_623();
-                int var15 = var28 >> 16 & 0xFF;
-                int var29 = var28 >> 8 & 0xFF;
-                int var30 = var28 & 0xFF;
+                double x = lerp(fallingStar.x, fallingStar.x2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getX();
+                double y = lerp(fallingStar.y, fallingStar.y2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getY();
+                double z = lerp(fallingStar.z, fallingStar.z2, tickDelta) - mc.getEntityRenderDispatcher().camera.getPos().getZ();
+                int color = fallingStar.color.toArgb();
+                int var15 = color >> 16 & 0xFF;
+                int var29 = color >> 8 & 0xFF;
+                int var30 = color & 0xFF;
                 int var31 = (int)(var6 * 255.0F);
-                int var32 = var31 << 24 | var15 << 16 | var29 << 8 | var30;
-                var7.vertex(var1.peek().getPositionMatrix(), (float)var25, (float)var26, (float)var27).color(var32);
-                BuiltBuffer var33 = var7.endNullable();
-                if (var33 != null) {
-                    BufferRenderer.drawWithGlobalProgram(var33);
+                int argb = var31 << 24 | var15 << 16 | var29 << 8 | var30;
+                buffer.vertex(matrices.peek().getPositionMatrix(), (float)x, (float)y, (float)z).color(argb);
+                BuiltBuffer endNullable = buffer.endNullable();
+                if (endNullable != null) {
+                    BufferRenderer.drawWithGlobalProgram(endNullable);
                 }
             }
         }
@@ -355,7 +355,7 @@ public class FallingStarsModule extends ModuleBase {
         RenderSystem.defaultBlendFunc();
     }
 
-    public static FallingStarsModule id_0995() {
-        return id_1804;
+    public static FallingStarsModule getInstance() {
+        return instance;
     }
 }

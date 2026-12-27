@@ -17,140 +17,140 @@ import net.minecraft.block.RespawnAnchorBlock;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.client.network.SequencedPacketCreator;
 
-@ModuleInfo(name = "Anchor Tap", category = ModuleCategory.id_2772, desc = "Automatically charges and detonates respawn anchors")
+@ModuleInfo(name = "Anchor Tap", category = ModuleCategory.COMBAT, desc = "Automatically charges and detonates respawn anchors")
 public class AnchorTapModule extends ModuleBase {
-    private static Direction[] id_9498 = new Direction[0];
-    private static AnchorTapModule id_9188;
-    public final Cls_366 id_11216 = new Cls_366(this, "Delay").id_0154(0.0F).id_0155(5.0F).id_0156(1.0F).id_0157(0.0F);
-    public final Cls_214 id_11217 = new Cls_214(this, "Safe Anchor").id_0305(false);
-    public final Cls_214 id_10111 = new Cls_214(this, "Air Replace").id_0305(false);
-    private Cls_423 id_11218 = Cls_423.id_7171;
-    private Cls_700 id_10192;
-    private BlockPos Cls_205;
-    private BlockHitResult id_6941;
-    private BlockPos id_8735;
-    private BlockHitResult id_11219;
+    private static Direction[] directions = new Direction[0];
+    private static AnchorTapModule instance;
+    public final SliderSetting delay = new SliderSetting(this, "Delay").min(0.0F).max(5.0F).step(1.0F).defaultValue(0.0F);
+    public final BooleanSetting safeAnchor = new BooleanSetting(this, "Safe Anchor").defaultValue(false);
+    public final BooleanSetting airReplace = new BooleanSetting(this, "Air Replace").defaultValue(false);
+    private AnchorTapState idle = AnchorTapState.IDLE;
+    private AnchorTapAction anchorTapAction;
+    private BlockPos blockPos;
+    private BlockHitResult blockHitResult2;
+    private BlockPos pos;
+    private BlockHitResult blockHitResult;
     private boolean id_6722;
     private boolean id_9700;
     private boolean id_11220;
-    private boolean id_7231;
-    private boolean Cls_118;
-    private int id_11221 = -1;
-    private int id_5768 = -1;
-    private int id_10143;
+    private boolean anchorPlaced;
+    private boolean glowstonePlaced;
+    private int slot = -1;
+    private int slot2 = -1;
+    private int delay2;
     private int id_11222;
-    private final Cls_255<Cls_024> id_11223 = this::id_11224;
-    private final Cls_255<Cls_055> id_9340 = this::id_11225;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<PreTickEvent> preTickListener = this::onPreTick;
     private static final int id_9950 = -679819220;
     private static final int id_9764 = 1543863350;
 
     public AnchorTapModule() {
-        id_9188 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        if (Cls_834.id_0021()) {
+    public void onEnable() {
+        if (LauncherSession.isVerified()) {
             this.id_6722 = false;
             this.id_9700 = false;
-            this.id_11227();
+            this.reset();
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        this.id_2896();
+        this.cancel();
         this.id_6722 = false;
         this.id_9700 = false;
     }
 
     public boolean id_11230() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
-        } else if (!this.id_0007() || mc.player == null || mc.world == null || mc.currentScreen != null) {
+        } else if (!this.isEnabled() || mc.player == null || mc.world == null || mc.currentScreen != null) {
             return false;
-        } else if (this.id_11218 == Cls_423.id_7171 && !this.id_9700) {
-            return mc.options.useKey.isPressed() && mc.crosshairTarget instanceof BlockHitResult var1
-                ? mc.world.getBlockState(var1.getBlockPos()).isOf(Blocks.RESPAWN_ANCHOR)
+        } else if (this.idle == AnchorTapState.IDLE && !this.id_9700) {
+            return mc.options.useKey.isPressed() && mc.crosshairTarget instanceof BlockHitResult blockHitResult
+                ? mc.world.getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.RESPAWN_ANCHOR)
                 : false;
         } else {
             return true;
         }
     }
 
-    public static AnchorTapModule id_7981() {
-        return id_9188;
+    public static AnchorTapModule getInstance() {
+        return instance;
     }
 
-    private BlockHitResult Cls_625() {
-        if (this.Cls_205 == null) {
+    private BlockHitResult getBlockHitResult() {
+        if (this.blockPos == null) {
             return null;
-        } else if (this.id_6941 != null && this.Cls_205.equals(this.id_6941.getBlockPos())) {
-            Vec3d var1 = this.id_6941.getPos();
-            double var2 = this.id_11233(var1.x, this.Cls_205.getX() + 0.15, this.Cls_205.getX() + 0.85);
-            double var4 = this.id_11233(var1.y, this.Cls_205.getY() + 0.15, this.Cls_205.getY() + 0.95);
-            double var6 = this.id_11233(var1.z, this.Cls_205.getZ() + 0.15, this.Cls_205.getZ() + 0.85);
-            return new BlockHitResult(new Vec3d(var2, var4, var6), this.id_6941.getSide(), this.Cls_205, false);
+        } else if (this.blockHitResult2 != null && this.blockPos.equals(this.blockHitResult2.getBlockPos())) {
+            Vec3d pos = this.blockHitResult2.getPos();
+            double x = this.clamp(pos.x, this.blockPos.getX() + 0.15, this.blockPos.getX() + 0.85);
+            double y = this.clamp(pos.y, this.blockPos.getY() + 0.15, this.blockPos.getY() + 0.95);
+            double z = this.clamp(pos.z, this.blockPos.getZ() + 0.15, this.blockPos.getZ() + 0.85);
+            return new BlockHitResult(new Vec3d(x, y, z), this.blockHitResult2.getSide(), this.blockPos, false);
         } else {
-            return new BlockHitResult(Vec3d.ofCenter(this.Cls_205), Direction.UP, this.Cls_205, false);
+            return new BlockHitResult(Vec3d.ofCenter(this.blockPos), Direction.UP, this.blockPos, false);
         }
     }
 
-    private void id_11234() {
-        this.id_10321();
-        if (this.Cls_205 == null) {
-            this.id_11227();
+    private void planNextAction() {
+        this.clearAction();
+        if (this.blockPos == null) {
+            this.reset();
         } else {
-            BlockState var1 = mc.world.getBlockState(this.Cls_205);
-            if (!var1.isOf(Blocks.RESPAWN_ANCHOR)) {
-                if (this.Cls_118 && this.id_10111.id_0179()) {
+            BlockState blockState = mc.world.getBlockState(this.blockPos);
+            if (!blockState.isOf(Blocks.RESPAWN_ANCHOR)) {
+                if (this.glowstonePlaced && this.airReplace.isEnabled()) {
                     this.id_10307();
                 } else {
-                    this.id_11227();
+                    this.reset();
                 }
-            } else if (this.Cls_118) {
+            } else if (this.glowstonePlaced) {
                 if (++this.id_11222 > 8) {
-                    this.id_11227();
+                    this.reset();
                 } else {
-                    this.id_11236();
+                    this.scheduleNextAction();
                 }
             } else {
-                int var2 = (Integer)var1.get(RespawnAnchorBlock.CHARGES);
-                if (this.id_7231 && var2 == 0) {
+                int blockState2 = (Integer)blockState.get(RespawnAnchorBlock.CHARGES);
+                if (this.anchorPlaced && blockState2 == 0) {
                     if (++this.id_11222 <= 8) {
-                        this.id_11236();
+                        this.scheduleNextAction();
                         return;
                     }
 
-                    this.id_7231 = false;
+                    this.anchorPlaced = false;
                     this.id_11222 = 0;
-                } else if (var2 > 0) {
-                    this.id_7231 = false;
+                } else if (blockState2 > 0) {
+                    this.anchorPlaced = false;
                     this.id_11222 = 0;
                 }
 
-                if (!this.id_11217.id_0179() || !this.id_3646()) {
-                    if (var2 == 0) {
-                        int var6 = this.id_11241(Items.GLOWSTONE);
-                        if (var6 == -1) {
-                            this.id_11227();
+                if (!this.safeAnchor.isEnabled() || !this.id_3646()) {
+                    if (blockState2 == 0) {
+                        int slot = this.findHotbarSlot(Items.GLOWSTONE);
+                        if (slot == -1) {
+                            this.reset();
                         } else {
-                            this.id_11238(Cls_700.id_9090, var6, this.Cls_625(), null, false);
+                            this.startAction(AnchorTapAction.PLACE_ANCHOR, slot, this.getBlockHitResult(), null, false);
                         }
                     } else {
-                        int var3 = this.id_11251();
-                        if (var3 == -1) {
-                            this.id_11227();
+                        int slot = this.id_11251();
+                        if (slot == -1) {
+                            this.reset();
                         } else {
-                            this.id_11238(Cls_700.Cls_115, var3, this.Cls_625(), null, !this.id_10111.id_0179());
+                            this.startAction(AnchorTapAction.PLACE_GLOWSTONE, slot, this.getBlockHitResult(), null, !this.airReplace.isEnabled());
                         }
                     }
                 }
@@ -159,184 +159,184 @@ public class AnchorTapModule extends ModuleBase {
     }
 
     private boolean id_3646() {
-        BlockPos[] var1 = this.id_11240();
-        if (var1.length == 0) {
+        BlockPos[] poses = this.getPoses();
+        if (poses.length == 0) {
             int var17 = 0;
-            if (Cls_834.id_0661() == 0) {
+            if (LauncherSession.getStateCode() == 0) {
                 var17 = 0 ^ '\u89CE';
             }
 
             return var17 != 0;
         } else {
-            for (BlockPos var5 : var1) {
-                if (Cls_187.id_3605(var5)) {
+            for (BlockPos pos : poses) {
+                if (BlockPlaceUtil.isInteractable(pos)) {
                     return false;
                 }
             }
 
-            int var11 = this.id_11241(Items.OBSIDIAN);
-            if (var11 == -1) {
-                this.id_11227();
+            int slot = this.findHotbarSlot(Items.OBSIDIAN);
+            if (slot == -1) {
+                this.reset();
                 return true;
             }
 
-            for (BlockPos var6 : var1) {
-                if (mc.world.getBlockState(var6).isReplaceable()) {
-                    BlockHitResult var7 = Cls_187.id_3587(var6, Cls_670.id_1792, false);
-                    if (var7 == null) {
-                        var7 = Cls_187.id_3587(var6, Cls_670.id_3611, false);
+            for (BlockPos pos : poses) {
+                if (mc.world.getBlockState(pos).isReplaceable()) {
+                    BlockHitResult blockHitResult = BlockPlaceUtil.computeBlockHitResult(pos, RaycastMode.id_1792, false);
+                    if (blockHitResult == null) {
+                        blockHitResult = BlockPlaceUtil.computeBlockHitResult(pos, RaycastMode.id_3611, false);
                     }
 
-                    if (var7 != null) {
-                        this.id_11238(Cls_700.id_0076, var11, var7, var6, false);
+                    if (blockHitResult != null) {
+                        this.startAction(AnchorTapAction.PLACE_SHIELD_BLOCK, slot, blockHitResult, pos, false);
                         return true;
                     }
                 }
             }
 
-            this.id_11227();
+            this.reset();
             return true;
         }
     }
 
     private void id_8555() {
-        if (mc.crosshairTarget instanceof BlockHitResult var1 && mc.world.getBlockState(var1.getBlockPos()).isOf(Blocks.RESPAWN_ANCHOR)) {
-            if (!(Cls_187.id_3562(var1.getPos()) > 36.0F)) {
-                this.Cls_205 = var1.getBlockPos().toImmutable();
-                this.id_6941 = this.id_1030(var1);
-                this.id_11221 = mc.player.getInventory().selectedSlot;
+        if (mc.crosshairTarget instanceof BlockHitResult blockHitResult && mc.world.getBlockState(blockHitResult.getBlockPos()).isOf(Blocks.RESPAWN_ANCHOR)) {
+            if (!(BlockPlaceUtil.getDistanceTo(blockHitResult.getPos()) > 36.0F)) {
+                this.blockPos = blockHitResult.getBlockPos().toImmutable();
+                this.blockHitResult2 = this.computeBlockHitResult(blockHitResult);
+                this.slot = mc.player.getInventory().selectedSlot;
                 this.id_9700 = true;
-                this.id_11218 = Cls_423.id_7172;
-                this.id_11234();
+                this.idle = AnchorTapState.PLANNING;
+                this.planNextAction();
             }
         }
     }
 
-    private void id_11249() {
-        if (Cls_834.id_0025()) {
+    private void sendSequencedPacket() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null
             && mc.world != null
             && mc.interactionManager != null
-            && this.id_10192 != null
-            && this.id_11219 != null
-            && this.id_5768 >= 0
-            && this.id_5768 <= 8) {
-            id_0432.id_3490(this.id_5768);
-            boolean var1 = Cls_768.id_4385;
-            Cls_768.id_4385 = true;
+            && this.anchorTapAction != null
+            && this.blockHitResult != null
+            && this.slot2 >= 0
+            && this.slot2 <= 8) {
+            InventoryUtil.restoreSlot(this.slot2);
+            boolean var1 = ModuleFlags.id_4385;
+            ModuleFlags.id_4385 = true;
 
             try {
-                Cls_187.id_3583(this::id_11250);
+                BlockPlaceUtil.sendSequencedPacket(this::createPacket);
                 mc.player.swingHand(Hand.MAIN_HAND);
             } finally {
-                Cls_768.id_4385 = var1;
+                ModuleFlags.id_4385 = var1;
             }
 
-            if (this.id_8735 != null) {
-                Cls_187.id_3574.put(this.id_8735, System.currentTimeMillis());
+            if (this.pos != null) {
+                BlockPlaceUtil.recentPlacements.put(this.pos, System.currentTimeMillis());
             }
 
-            if (this.id_10192 == Cls_700.id_9090) {
-                this.id_7231 = true;
+            if (this.anchorTapAction == AnchorTapAction.PLACE_ANCHOR) {
+                this.anchorPlaced = true;
                 this.id_11222 = 0;
-            } else if (this.id_10192 == Cls_700.Cls_115) {
-                this.Cls_118 = true;
+            } else if (this.anchorTapAction == AnchorTapAction.PLACE_GLOWSTONE) {
+                this.glowstonePlaced = true;
                 this.id_11222 = 0;
             }
 
-            this.id_11218 = Cls_423.id_0806;
+            this.idle = AnchorTapState.RESTORING_SLOT;
         } else {
-            this.id_11227();
+            this.reset();
         }
     }
 
-    private void id_11238(Cls_700 var1, int var2, BlockHitResult var3, BlockPos var4, boolean var5) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void startAction(AnchorTapAction placeAnchor, int slot, BlockHitResult blockHitResult, BlockPos pos, boolean var5) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (var2 >= 0) {
-            if (!(var2 > 8)) {
-                if (var3 != null) {
-                    this.id_10192 = var1;
-                    this.id_5768 = var2;
-                    this.id_11219 = var3;
-                    this.id_8735 = var4;
+        if (slot >= 0) {
+            if (!(slot > 8)) {
+                if (blockHitResult != null) {
+                    this.anchorTapAction = placeAnchor;
+                    this.slot2 = slot;
+                    this.blockHitResult = blockHitResult;
+                    this.pos = pos;
                     this.id_11220 = var5;
-                    this.id_11218 = Cls_423.Cls_405;
+                    this.idle = AnchorTapState.ROTATING;
                     return;
                 }
             }
         }
 
-        this.id_11227();
+        this.reset();
     }
 
     private void id_10307() {
-        int var1 = this.id_11241(Items.RESPAWN_ANCHOR);
-        if (var1 == -1) {
-            this.id_11227();
+        int slot = this.findHotbarSlot(Items.RESPAWN_ANCHOR);
+        if (slot == -1) {
+            this.reset();
         } else {
-            BlockHitResult var2 = Cls_187.id_3587(this.Cls_205, Cls_670.id_1792, false);
-            if (var2 == null) {
-                var2 = Cls_187.id_3587(this.Cls_205, Cls_670.id_3611, false);
+            BlockHitResult blockHitResult = BlockPlaceUtil.computeBlockHitResult(this.blockPos, RaycastMode.id_1792, false);
+            if (blockHitResult == null) {
+                blockHitResult = BlockPlaceUtil.computeBlockHitResult(this.blockPos, RaycastMode.id_3611, false);
             }
 
-            if (var2 == null) {
+            if (blockHitResult == null) {
                 if (++this.id_11222 > 8) {
-                    this.id_11227();
+                    this.reset();
                 } else {
-                    this.id_11236();
+                    this.scheduleNextAction();
                 }
             } else {
-                this.id_11238(Cls_700.id_8457, var1, var2, this.Cls_205, true);
+                this.startAction(AnchorTapAction.DETONATE, slot, blockHitResult, this.blockPos, true);
             }
         }
     }
 
     private int id_11251() {
-        int var1 = 0;
-        int var2 = 0;
-        int var3 = 0;
+        int selectedSlot = 0;
+        int selectedSlot3 = 0;
+        int selectedSlot2 = 0;
 
-        if (!Cls_834.id_0025()) {
+        if (!LauncherSession.isTampered()) {
             block1: {
-                var1 = mc.player.getInventory().selectedSlot;
-                if (!mc.player.getInventory().getStack(var1).isOf(Items.GLOWSTONE)) {
-                    var3 = var1;
+                selectedSlot = mc.player.getInventory().selectedSlot;
+                if (!mc.player.getInventory().getStack(selectedSlot).isOf(Items.GLOWSTONE)) {
+                    selectedSlot2 = selectedSlot;
                 } else {
-                    var2 = 0;
-                    while (!(var2 >= 9)) {
-                        if (!mc.player.getInventory().getStack(var2).isOf(Items.GLOWSTONE)) {
-                            var3 = var2;
+                    selectedSlot3 = 0;
+                    while (!(selectedSlot3 >= 9)) {
+                        if (!mc.player.getInventory().getStack(selectedSlot3).isOf(Items.GLOWSTONE)) {
+                            selectedSlot2 = selectedSlot3;
                             break block1;
                         }
 
-                        var2++;
+                        selectedSlot3++;
                     }
-                    var3 = -1;
+                    selectedSlot2 = -1;
                 }
             }
 
-            return var3;
+            return selectedSlot2;
         }
 
         throw null;
     }
 
-    private Packet id_11250(int var1) {
-        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, this.id_11219, var1);
+    private Packet createPacket(int sequence) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, this.blockHitResult, sequence);
     }
 
-    private void id_11236() {
-        this.id_10143 = 1;
-        this.id_11218 = Cls_423.id_5877;
+    private void scheduleNextAction() {
+        this.delay2 = 1;
+        this.idle = AnchorTapState.WAITING;
     }
 
-    private int id_11241(Item var1) {
+    private int findHotbarSlot(Item item) {
         int var2 = 0;
         int var3 = 0;
 
@@ -344,7 +344,7 @@ public class AnchorTapModule extends ModuleBase {
         loop1:
         while (true) {
             if (var2 < 9) {
-                if (mc.player.getInventory().getStack(var2).isOf(var1)) {
+                if (mc.player.getInventory().getStack(var2).isOf(item)) {
                     var3 = var2;
                 } else {
                     var2++;
@@ -358,135 +358,135 @@ public class AnchorTapModule extends ModuleBase {
         }
     }
 
-    private BlockPos[] id_11240() {
-        BlockPos[] var1 = new BlockPos[id_9498.length];
+    private BlockPos[] getPoses() {
+        BlockPos[] poses = new BlockPos[directions.length];
         int var2 = 0;
-        Direction var3 = this.id_11252();
-        if (var3 != null) {
-            BlockPos var4 = this.Cls_205.offset(var3);
-            if (!mc.player.getBoundingBox().intersects(new Box(var4))) {
-                var1[var2++] = var4;
+        Direction direction = this.getDirection();
+        if (direction != null) {
+            BlockPos pos = this.blockPos.offset(direction);
+            if (!mc.player.getBoundingBox().intersects(new Box(pos))) {
+                poses[var2++] = pos;
             }
         }
 
-        for (Direction var7 : id_9498) {
-            if (var7 != var3) {
-                BlockPos var8 = this.Cls_205.offset(var7);
-                if (!mc.player.getBoundingBox().intersects(new Box(var8))) {
-                    var1[var2++] = var8;
+        for (Direction direction2 : directions) {
+            if (direction2 != direction) {
+                BlockPos pos = this.blockPos.offset(direction2);
+                if (!mc.player.getBoundingBox().intersects(new Box(pos))) {
+                    poses[var2++] = pos;
                 }
             }
         }
 
-        BlockPos[] var12 = new BlockPos[var2];
-        System.arraycopy(var1, 0, var12, 0, var2);
-        return var12;
+        BlockPos[] poses2 = new BlockPos[var2];
+        System.arraycopy(poses, 0, poses2, 0, var2);
+        return poses2;
     }
 
-    private Direction id_11252() {
-        Vec3d var1 = mc.player.getPos().subtract(Vec3d.ofCenter(this.Cls_205));
-        if (Math.abs(var1.x) > Math.abs(var1.z)) {
-            return var1.x >= 0.0 ? Direction.EAST : Direction.WEST;
+    private Direction getDirection() {
+        Vec3d position = mc.player.getPos().subtract(Vec3d.ofCenter(this.blockPos));
+        if (Math.abs(position.x) > Math.abs(position.z)) {
+            return position.x >= 0.0 ? Direction.EAST : Direction.WEST;
         } else {
-            return var1.z >= 0.0 ? Direction.SOUTH : Direction.NORTH;
+            return position.z >= 0.0 ? Direction.SOUTH : Direction.NORTH;
         }
     }
 
-    private BlockHitResult id_1030(BlockHitResult var1) {
-        if (Cls_834.id_0025()) {
+    private BlockHitResult computeBlockHitResult(BlockHitResult blockHitResult) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return new BlockHitResult(var1.getPos(), var1.getSide(), var1.getBlockPos(), var1.isInsideBlock());
+            return new BlockHitResult(blockHitResult.getPos(), blockHitResult.getSide(), blockHitResult.getBlockPos(), blockHitResult.isInsideBlock());
         }
     }
 
-    private double id_11233(double var1, double var3, double var5) {
-        return Math.max(var3, Math.min(var5, var1));
+    private double clamp(double x, double var3, double var5) {
+        return Math.max(var3, Math.min(var5, x));
     }
 
-    private void id_2896() {
-        if (this.id_11218 != Cls_423.id_7171) {
+    private void cancel() {
+        if (this.idle != AnchorTapState.IDLE) {
             if (mc.player != null) {
-                if (this.id_11221 >= 0) {
-                    if (!(this.id_11221 >= 9)) {
-                        id_0432.id_3490(this.id_11221);
+                if (this.slot >= 0) {
+                    if (!(this.slot >= 9)) {
+                        InventoryUtil.restoreSlot(this.slot);
                     }
                 }
             }
         }
 
-        this.id_11227();
+        this.reset();
     }
 
-    private void id_10321() {
-        this.id_10192 = null;
-        this.id_5768 = -1;
-        this.id_11219 = null;
-        this.id_8735 = null;
+    private void clearAction() {
+        this.anchorTapAction = null;
+        this.slot2 = -1;
+        this.blockHitResult = null;
+        this.pos = null;
         this.id_11220 = false;
     }
 
-    private void id_11227() {
-        this.id_11218 = Cls_423.id_7171;
-        this.id_10321();
-        this.Cls_205 = null;
-        this.id_6941 = null;
-        this.id_7231 = false;
-        this.Cls_118 = false;
-        this.id_11221 = -1;
-        this.id_10143 = 0;
+    private void reset() {
+        this.idle = AnchorTapState.IDLE;
+        this.clearAction();
+        this.blockPos = null;
+        this.blockHitResult2 = null;
+        this.anchorPlaced = false;
+        this.glowstonePlaced = false;
+        this.slot = -1;
+        this.delay2 = 0;
         this.id_11222 = 0;
     }
 
-    private void id_11224(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null && mc.interactionManager != null) {
             boolean var2 = mc.options.useKey.isPressed() && mc.currentScreen == null;
             if (!var2) {
                 this.id_9700 = false;
             }
 
-            if (var2 && !this.id_6722 && this.id_11218 == Cls_423.id_7171) {
+            if (var2 && !this.id_6722 && this.idle == AnchorTapState.IDLE) {
                 this.id_8555();
             }
 
             this.id_6722 = var2;
-            if (this.id_11218 == Cls_423.id_5877 && this.id_10143-- <= 0) {
-                this.id_11218 = Cls_423.id_7172;
+            if (this.idle == AnchorTapState.WAITING && this.delay2-- <= 0) {
+                this.idle = AnchorTapState.PLANNING;
             }
 
-            if (this.id_11218 == Cls_423.id_7172) {
-                this.id_11234();
+            if (this.idle == AnchorTapState.PLANNING) {
+                this.planNextAction();
             }
 
-            if (this.id_11218 == Cls_423.Cls_405 && this.id_11219 != null) {
-                float[] var3 = Cls_187.Cls_784(this.id_11219.getPos());
-                Cls_187.id_0613(var3[0], var3[1]);
+            if (this.idle == AnchorTapState.ROTATING && this.blockHitResult != null) {
+                float[] values = BlockPlaceUtil.getRotationsTo(this.blockHitResult.getPos());
+                BlockPlaceUtil.updateOverrideYaw(values[0], values[1]);
             }
         } else {
-            this.id_2896();
+            this.cancel();
         }
     }
 
-    private void id_11225(Cls_055 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onPreTick(PreTickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null) {
             if (mc.world != null) {
                 if (mc.interactionManager != null) {
-                    if (this.id_11218 != Cls_423.Cls_405) {
-                        if (this.id_11218 == Cls_423.id_0806) {
-                            id_0432.id_3490(this.id_11221);
+                    if (this.idle != AnchorTapState.ROTATING) {
+                        if (this.idle == AnchorTapState.RESTORING_SLOT) {
+                            InventoryUtil.restoreSlot(this.slot);
                             if (!this.id_11220) {
-                                this.id_10143 = Math.max(1, Math.round(this.id_11216.id_0175()));
-                                this.id_11218 = Cls_423.id_5877;
+                                this.delay2 = Math.max(1, Math.round(this.delay.getValue()));
+                                this.idle = AnchorTapState.WAITING;
                             } else {
-                                this.id_11227();
+                                this.reset();
                             }
                         }
                     } else {
-                        this.id_11249();
+                        this.sendSequencedPacket();
                     }
 
                     return;
@@ -494,6 +494,6 @@ public class AnchorTapModule extends ModuleBase {
             }
         }
 
-        this.id_2896();
+        this.cancel();
     }
 }

@@ -3,14 +3,14 @@ package us.m0vy.moondlc.m0vyguard;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 
-@ModuleInfo(name = "Night Vision", category = ModuleCategory.Cls_213, desc = "Fullbright using Night Vision effect")
+@ModuleInfo(name = "Night Vision", category = ModuleCategory.RENDER, desc = "Fullbright using Night Vision effect")
 public class NightVisionModule extends ModuleBase {
-    private final Cls_255<Cls_024> id_3166 = NightVisionModule::id_3167;
+    private final EventListener<TickEvent> tickListener = NightVisionModule::onTick;
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
@@ -19,9 +19,9 @@ public class NightVisionModule extends ModuleBase {
         }
     }
 
-    private static void id_3167(Cls_024 var0) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private static void onTick(TickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 

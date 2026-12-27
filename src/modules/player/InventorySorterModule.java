@@ -22,85 +22,85 @@ import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.text.MutableText;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 
-@ModuleInfo(name = "Inventory Sorter", category = ModuleCategory.id_2774, desc = "Restores your inventory layout from a saved layout")
+@ModuleInfo(name = "Inventory Sorter", category = ModuleCategory.PLAYER, desc = "Restores your inventory layout from a saved layout")
 public class InventorySorterModule extends ModuleBase {
-    private static Gson id_10183 = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
-    private final Path id_9549 = Path.of(Cls_096.id_0913, "inventory_sorter_layout.json");
-    private final Cls_095 id_4314 = new Cls_095(this, "Save Layout Key");
-    private final Cls_095 id_4193 = new Cls_095(this, "Load Layout Key");
-    private final Cls_742 id_10184 = new Cls_742(this, "Save Layout").id_10185(this::id_2911);
-    private final Cls_742 id_2313 = new Cls_742(this, "Load Layout").id_10185(this::id_10186);
-    private final Cls_575 id_10187 = new Cls_575(this, "Speed Mode");
-    private final Cls_743 id_0969 = new Cls_743(this.id_10187, "Instant").id_1416();
-    private final Cls_743 id_10188 = new Cls_743(this.id_10187, "Delayed");
-    private final Cls_366 id_10189 = new Cls_366(this, "Instant Actions", this::id_9623)
-        .id_0154(1.0F)
-        .id_0155(120.0F)
-        .id_0156(1.0F)
-        .id_0157(60.0F);
-    private final Cls_366 id_10190 = new Cls_366(this, "Actions Per Tick", this::id_10191)
-        .id_0154(1.0F)
-        .id_0155(10.0F)
-        .id_0156(1.0F)
-        .id_0157(1.0F);
-    private final Cls_366 id_8227 = new Cls_366(this, "Delay Ticks", this::id_10192).id_0154(0.0F).id_0155(20.0F).id_0156(1.0F).id_0157(2.0F);
-    private final Cls_575 id_7955 = new Cls_575(this, "Extra Items");
-    private final Cls_743 id_10193 = new Cls_743(this.id_7955, "Keep").id_1416();
-    private final Cls_743 id_6704 = new Cls_743(this.id_7955, "Move To Empty");
-    private final Cls_743 id_10142 = new Cls_743(this.id_7955, "Drop");
-    private final Cls_214 id_10194 = new Cls_214(this, "Restore Empty Slots").id_0305(true);
-    private final Cls_214 id_10195 = new Cls_214(this, "Include Armor").id_0305(true);
-    private final Cls_214 id_10196 = new Cls_214(this, "Include Offhand").id_0305(true);
-    private final Cls_214 id_6551 = new Cls_214(this, "Exact Item Data").id_0305(false);
-    private final Cls_214 id_10197 = new Cls_214(this, "Allow Inventory Screen").id_0305(true);
-    private final Cls_214 id_9547 = new Cls_214(this, "Stop On Container").id_0305(true);
-    private final Map<Object, Cls_532> id_3313 = new LinkedHashMap<>();
+    private static Gson gson = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
+    private final Path path = Path.of(ClientPaths.FRIENDS_PATH, "inventory_sorter_layout.json");
+    private final KeyBindSetting saveLayoutKey = new KeyBindSetting(this, "Save Layout Key");
+    private final KeyBindSetting loadLayoutKey = new KeyBindSetting(this, "Load Layout Key");
+    private final ButtonSetting saveLayout = new ButtonSetting(this, "Save Layout").withAction(this::loadLayout);
+    private final ButtonSetting loadLayout = new ButtonSetting(this, "Load Layout").withAction(this::startRestore);
+    private final ModeSetting speedMode = new ModeSetting(this, "Speed Mode");
+    private final ModeOption instant = new ModeOption(this.speedMode, "Instant").select();
+    private final ModeOption delayed = new ModeOption(this.speedMode, "Delayed");
+    private final SliderSetting instantActions = new SliderSetting(this, "Instant Actions", this::id_9623)
+        .min(1.0F)
+        .max(120.0F)
+        .step(1.0F)
+        .defaultValue(60.0F);
+    private final SliderSetting actionsPerTick = new SliderSetting(this, "Actions Per Tick", this::id_10191)
+        .min(1.0F)
+        .max(10.0F)
+        .step(1.0F)
+        .defaultValue(1.0F);
+    private final SliderSetting delayTicks = new SliderSetting(this, "Delay Ticks", this::id_10192).min(0.0F).max(20.0F).step(1.0F).defaultValue(2.0F);
+    private final ModeSetting extraItems = new ModeSetting(this, "Extra Items");
+    private final ModeOption keep = new ModeOption(this.extraItems, "Keep").select();
+    private final ModeOption moveToEmpty = new ModeOption(this.extraItems, "Move To Empty");
+    private final ModeOption drop = new ModeOption(this.extraItems, "Drop");
+    private final BooleanSetting restoreEmptySlots = new BooleanSetting(this, "Restore Empty Slots").defaultValue(true);
+    private final BooleanSetting includeArmor = new BooleanSetting(this, "Include Armor").defaultValue(true);
+    private final BooleanSetting includeOffhand = new BooleanSetting(this, "Include Offhand").defaultValue(true);
+    private final BooleanSetting exactItemData = new BooleanSetting(this, "Exact Item Data").defaultValue(false);
+    private final BooleanSetting allowInventoryScreen = new BooleanSetting(this, "Allow Inventory Screen").defaultValue(true);
+    private final BooleanSetting stopOnContainer = new BooleanSetting(this, "Stop On Container").defaultValue(true);
+    private final Map<Object, SavedSlot> savedSlotMap = new LinkedHashMap<>();
     private boolean id_6721;
     private boolean id_9699;
-    private boolean id_0055;
-    private int id_1261;
-    private int id_9219;
-    private final Cls_255<Cls_024> id_0067 = this::id_10198;
+    private boolean restoring;
+    private int delayTicks2;
+    private int operations;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_6939 = -1475863182;
     private static final int id_10199 = -1262665887;
 
     public InventorySorterModule() {
-        this.id_0280(false);
+        this.loadLayout(false);
     }
 
     @Override
-    public void nc() {
-        this.id_0055 = false;
-        this.id_1261 = 0;
-        this.id_9219 = 0;
+    public void onDisable() {
+        this.restoring = false;
+        this.delayTicks2 = 0;
+        this.operations = 0;
     }
 
-    private ItemStack Cls_482(int var1) {
-        ItemStack var2 = null;
+    private ItemStack computeStack(int index) {
+        ItemStack empty = null;
 
-        if (Cls_834.id_0021()) {
+        if (LauncherSession.isVerified()) {
             block1: {
                 if (mc.player != null) {
                     if (mc.player.playerScreenHandler != null) {
-                        if (var1 >= 0) {
-                            if (!(var1 >= mc.player.playerScreenHandler.slots.size())) {
-                                var2 = mc.player.playerScreenHandler.getSlot(var1).getStack();
+                        if (index >= 0) {
+                            if (!(index >= mc.player.playerScreenHandler.slots.size())) {
+                                empty = mc.player.playerScreenHandler.getSlot(index).getStack();
                                 break block1;
                             }
                         }
 
-                        var2 = ItemStack.EMPTY;
+                        empty = ItemStack.EMPTY;
                         break block1;
                     }
                 }
 
-                var2 = ItemStack.EMPTY;
+                empty = ItemStack.EMPTY;
             }
 
-            return var2;
+            return empty;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
@@ -113,7 +113,7 @@ public class InventorySorterModule extends ModuleBase {
                     if (mc.interactionManager != null) {
                         if (mc.currentScreen instanceof CreativeInventoryScreen) {
                             if (var1) {
-                                id_0847.id_4240(Text.literal("Inventory Sorter does not support creative inventory."));
+                                ChatUtil.sendWarning(Text.literal("Inventory Sorter does not support creative inventory."));
                             }
 
                             var2 = false;
@@ -123,7 +123,7 @@ public class InventorySorterModule extends ModuleBase {
                         block3: {
                             block2: {
                                 if (mc.currentScreen != null) {
-                                    if (this.id_10197.id_0179()) {
+                                    if (this.allowInventoryScreen.isEnabled()) {
                                         if (mc.currentScreen instanceof InventoryScreen) {
                                             if (mc.player.currentScreenHandler == mc.player.playerScreenHandler) {
                                                 break block2;
@@ -134,7 +134,7 @@ public class InventorySorterModule extends ModuleBase {
                                     }
 
                                     if (var1) {
-                                        id_0847.id_4240(
+                                        ChatUtil.sendWarning(
                                             Text.literal("Open only normal inventory or close the screen.")
                                         );
                                     }
@@ -153,7 +153,7 @@ public class InventorySorterModule extends ModuleBase {
                         }
 
                         if (var1) {
-                            id_0847.id_4240(
+                            ChatUtil.sendWarning(
                                 Text.literal(
                                     "Close chests and containers before sorting."
                                 )
@@ -167,7 +167,7 @@ public class InventorySorterModule extends ModuleBase {
             }
 
             if (var1) {
-                id_0847.id_4240(Text.literal("Player/world is not ready."));
+                ChatUtil.sendWarning(Text.literal("Player/world is not ready."));
             }
 
             var2 = false;
@@ -176,128 +176,128 @@ public class InventorySorterModule extends ModuleBase {
         return var2;
     }
 
-    private List<Integer> id_10206() {
-        ArrayList var1 = new ArrayList();
-        if (this.id_10195.id_0179()) {
-            var1.add(5);
-            var1.add(6);
-            var1.add((Integer)7);
-            var1.add(8);
+    private List<Integer> getSlotIds() {
+        ArrayList list = new ArrayList();
+        if (this.includeArmor.isEnabled()) {
+            list.add(5);
+            list.add(6);
+            list.add((Integer)7);
+            list.add(8);
         }
 
-        for (int var2 = 9; var2 <= 35; var2++) {
-            var1.add(var2);
+        for (int i = 9; i <= 35; i++) {
+            list.add(i);
         }
 
-        for (int var6 = 36; var6 <= 44; var6++) {
-            var1.add(var6);
+        for (int i = 36; i <= 44; i++) {
+            list.add(i);
         }
 
-        if (this.id_10196.id_0179()) {
-            var1.add(45);
+        if (this.includeOffhand.isEnabled()) {
+            list.add(45);
         }
 
-        return var1;
+        return list;
     }
 
-    private void id_0280(boolean var1) {
-        if (Files.exists(this.id_9549)) {
+    private void loadLayout(boolean var1) {
+        if (Files.exists(this.path)) {
             try {
-                JsonObject var2 = (JsonObject)id_10183.fromJson(Files.readString(this.id_9549), JsonObject.class);
-                if (var2 == null || !var2.has("slots")) {
+                JsonObject json = (JsonObject)gson.fromJson(Files.readString(this.path), JsonObject.class);
+                if (json == null || !json.has("slots")) {
                     return;
                 }
 
-                this.id_3313.clear();
-                JsonArray var3 = var2.getAsJsonArray("slots");
+                this.savedSlotMap.clear();
+                JsonArray slots = json.getAsJsonArray("slots");
 
-                for (int var4 = 0; var4 < var3.size(); var4++) {
-                    Cls_532 var5 = Cls_532.id_8636(var3.get(var4).getAsJsonObject());
-                    if (var5 != null) {
-                        this.id_3313.put(var5.id_8620, var5);
+                for (int i = 0; i < slots.size(); i++) {
+                    SavedSlot savedSlot = SavedSlot.create(slots.get(i).getAsJsonObject());
+                    if (savedSlot != null) {
+                        this.savedSlotMap.put(savedSlot.index, savedSlot);
                     }
                 }
 
                 if (var1) {
-                    id_0847.id_0848(Text.literal("Inventory layout loaded from file."));
+                    ChatUtil.sendMessage(Text.literal("Inventory layout loaded from file."));
                 }
-            } catch (Exception var8) {
+            } catch (Exception exception) {
                 if (var1) {
-                    id_0847.id_0850(Text.literal("Failed to load inventory layout file."));
+                    ChatUtil.addMessage(Text.literal("Failed to load inventory layout file."));
                 }
 
-                var8.printStackTrace();
+                exception.printStackTrace();
             }
         }
     }
 
-    private void id_10208() {
-        JsonObject var1 = new JsonObject();
-        var1.addProperty("version", (Number)1);
-        var1.addProperty("savedAt", System.currentTimeMillis());
-        JsonArray var2 = new JsonArray();
+    private void save() {
+        JsonObject json = new JsonObject();
+        json.addProperty("version", (Number)1);
+        json.addProperty("savedAt", System.currentTimeMillis());
+        JsonArray jsonArray = new JsonArray();
 
-        for (Cls_532 var4 : this.id_3313.values()) {
-            var2.add(var4.id_8629());
+        for (SavedSlot savedSlot : this.savedSlotMap.values()) {
+            jsonArray.add(savedSlot.getJson());
         }
 
-        var1.add("slots", var2);
+        json.add("slots", jsonArray);
 
         try {
-            Files.createDirectories(this.id_9549.getParent());
-            Files.writeString(this.id_9549, id_10183.toJson(var1));
-        } catch (IOException var7) {
-            id_0847.id_0850(Text.literal("Failed to save inventory layout file."));
-            var7.printStackTrace();
+            Files.createDirectories(this.path.getParent());
+            Files.writeString(this.path, gson.toJson(json));
+        } catch (IOException exception) {
+            ChatUtil.addMessage(Text.literal("Failed to save inventory layout file."));
+            exception.printStackTrace();
         }
     }
 
-    private static List<Integer> id_2519(InventorySorterModule var0) {
-        return var0.id_10206();
+    private static List<Integer> getSlotIds(InventorySorterModule inventorySorterModule) {
+        return inventorySorterModule.getSlotIds();
     }
 
-    private void id_2911() {
+    private void loadLayout() {
         if (this.id_10202(true)) {
-            this.id_3313.clear();
-            Iterator var1 = this.id_10206().iterator();
+            this.savedSlotMap.clear();
+            Iterator iterator = this.getSlotIds().iterator();
 
-            while (var1.hasNext()) {
-                int var2 = (int)((Integer)var1.next());
-                ItemStack var3 = this.Cls_482(var2);
-                Cls_532 var4 = Cls_532.id_8632(var2, var3);
-                this.id_3313.put(var2, var4);
+            while (iterator.hasNext()) {
+                int index = (int)((Integer)iterator.next());
+                ItemStack stack = this.computeStack(index);
+                SavedSlot savedSlot = SavedSlot.create(index, stack);
+                this.savedSlotMap.put(index, savedSlot);
             }
 
-            this.id_10208();
-            id_0847.id_0848(Text.literal("Inventory layout saved: " + this.id_3313.size() + " slots."));
+            this.save();
+            ChatUtil.sendMessage(Text.literal("Inventory layout saved: " + this.savedSlotMap.size() + " slots."));
         }
     }
 
     private boolean id_10191() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_10188.id_0328();
+            return !this.delayed.isSelected();
         }
     }
 
-    private void id_10186() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void startRestore() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (this.id_3313.isEmpty()) {
-            this.id_0280(true);
+        if (this.savedSlotMap.isEmpty()) {
+            this.loadLayout(true);
         }
 
-        if (this.id_3313.isEmpty()) {
-            id_0847.id_4240(Text.literal("No saved inventory layout."));
+        if (this.savedSlotMap.isEmpty()) {
+            ChatUtil.sendWarning(Text.literal("No saved inventory layout."));
         } else if (this.id_10202(true)) {
-            this.id_0055 = true;
-            this.id_1261 = 0;
-            this.id_9219 = 0;
-            id_0847.id_0848(
+            this.restoring = true;
+            this.delayTicks2 = 0;
+            this.operations = 0;
+            ChatUtil.sendMessage(
                 Text.literal(
                     "Inventory restore started."
                 )
@@ -306,28 +306,28 @@ public class InventorySorterModule extends ModuleBase {
     }
 
     private boolean id_9623() {
-        return !this.id_0969.id_0328();
+        return !this.instant.isSelected();
     }
 
-    private void id_10198(Cls_024 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onTick(TickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null) {
-            boolean var2 = this.id_4314.id_1934() != -1 && Cls_119.id_0080(this.id_4314.id_1934());
+            boolean var2 = this.saveLayoutKey.getKey() != -1 && KeyNameUtil.isPressed(this.saveLayoutKey.getKey());
             if (var2 && !this.id_6721) {
-                this.id_2911();
+                this.loadLayout();
             }
 
             this.id_6721 = var2;
-            boolean var3 = this.id_4193.id_1934() != -1 && Cls_119.id_0080(this.id_4193.id_1934());
+            boolean var3 = this.loadLayoutKey.getKey() != -1 && KeyNameUtil.isPressed(this.loadLayoutKey.getKey());
             if (var3 && !this.id_9699) {
-                this.id_10186();
+                this.startRestore();
             }
 
             this.id_9699 = var3;
-            if (this.id_0055) {
+            if (this.restoring) {
                 this.id_2922();
             }
         }
@@ -335,42 +335,42 @@ public class InventorySorterModule extends ModuleBase {
 
     private void id_2922() {
         if (!this.id_10202(false)) {
-            if (this.id_9547.id_0179()) {
-                this.id_0055 = false;
-                id_0847.id_4240(Text.literal("Inventory restore stopped: wrong screen/container."));
+            if (this.stopOnContainer.isEnabled()) {
+                this.restoring = false;
+                ChatUtil.sendWarning(Text.literal("Inventory restore stopped: wrong screen/container."));
             }
-        } else if (this.id_0969.id_0328()) {
-            int var3 = (int)this.id_10189.id_1840();
+        } else if (this.instant.isSelected()) {
+            int instantActions = (int)this.instantActions.getCurrentValue();
 
-            for (int var4 = 0; var4 < var3; var4++) {
-                if (!this.id_10182()) {
-                    this.id_10225();
+            for (int i = 0; i < instantActions; i++) {
+                if (!this.exceededSafetyLimit()) {
+                    this.finishRestore();
                     return;
                 }
             }
-        } else if (this.id_1261 > 0) {
-            this.id_1261--;
+        } else if (this.delayTicks2 > 0) {
+            this.delayTicks2--;
         } else {
-            int var1 = (int)this.id_10190.id_1840();
+            int actionsPerTick = (int)this.actionsPerTick.getCurrentValue();
 
-            for (int var2 = 0; var2 < var1; var2++) {
-                if (!this.id_10182()) {
-                    this.id_10225();
+            for (int i = 0; i < actionsPerTick; i++) {
+                if (!this.exceededSafetyLimit()) {
+                    this.finishRestore();
                     return;
                 }
             }
 
-            this.id_1261 = (int)this.id_8227.id_1840();
+            this.delayTicks2 = (int)this.delayTicks.getCurrentValue();
         }
     }
 
-    private boolean id_10215(ItemStack var1) {
-        if (Cls_834.id_0025()) {
+    private boolean belongsToLayout(ItemStack otherStack) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        for (Cls_532 var3 : this.id_3313.values()) {
-            if (!var3.id_8628() && var3.id_8624(var1, this.id_6551.id_0179())) {
+        for (SavedSlot savedSlot : this.savedSlotMap.values()) {
+            if (!savedSlot.isEmptySlot() && savedSlot.matches(otherStack, this.exactItemData.isEnabled())) {
                 return true;
             }
         }
@@ -378,22 +378,22 @@ public class InventorySorterModule extends ModuleBase {
         return false;
     }
 
-    private boolean id_7522(int var1) {
-        Cls_532 var2 = (Cls_532)this.id_3313.get(var1);
-        if (var2 == null) {
+    private boolean isEmptySlot(int index) {
+        SavedSlot savedSlotMap = (SavedSlot)this.savedSlotMap.get(index);
+        if (savedSlotMap == null) {
             return false;
         }
 
-        ItemStack var3 = this.Cls_482(var1);
-        return var2.id_8628() ? var3.isEmpty() : var2.id_8624(var3, this.id_6551.id_0179());
+        ItemStack otherStack = this.computeStack(index);
+        return savedSlotMap.isEmptySlot() ? otherStack.isEmpty() : savedSlotMap.matches(otherStack, this.exactItemData.isEnabled());
     }
 
-    private int Cls_637(Cls_532 var1, int var2) {
-        for (int var4 : this.id_10206()) {
-            if (var4 != var2) {
-                ItemStack var5 = this.Cls_482(var4);
-                if (!var5.isEmpty() && !this.id_7522(var4) && var1.id_8624(var5, this.id_6551.id_0179())) {
-                    return var4;
+    private int computeIndex(SavedSlot savedSlotMap, int index2) {
+        for (int index : this.getSlotIds()) {
+            if (index != index2) {
+                ItemStack otherStack = this.computeStack(index);
+                if (!otherStack.isEmpty() && !this.isEmptySlot(index) && savedSlotMap.matches(otherStack, this.exactItemData.isEnabled())) {
+                    return index;
                 }
             }
         }
@@ -401,42 +401,42 @@ public class InventorySorterModule extends ModuleBase {
         return -1;
     }
 
-    private boolean id_10182() {
-        if (this.id_9219++ > 400) {
-            this.id_0055 = false;
-            id_0847.id_4240(Text.literal("Inventory restore stopped: safety limit."));
+    private boolean exceededSafetyLimit() {
+        if (this.operations++ > 400) {
+            this.restoring = false;
+            ChatUtil.sendWarning(Text.literal("Inventory restore stopped: safety limit."));
             int var13 = 0;
-            if (Cls_834.id_0661() == 0) {
+            if (LauncherSession.getStateCode() == 0) {
                 var13 = 0 ^ 32722;
             }
 
             return var13 != 0;
         } else {
-            for (int var2 : id_2519(this)) {
-                Cls_532 var3 = (Cls_532)this.id_3313.get(var2);
-                if (var3 != null) {
-                    ItemStack var4 = this.Cls_482(var2);
-                    if (var3.id_8628()) {
-                        if (this.id_10194.id_0179() && !var4.isEmpty() && !this.id_10215(var4) && this.id_10213(var2)) {
+            for (int index : getSlotIds(this)) {
+                SavedSlot savedSlotMap = (SavedSlot)this.savedSlotMap.get(index);
+                if (savedSlotMap != null) {
+                    ItemStack otherStack = this.computeStack(index);
+                    if (savedSlotMap.isEmptySlot()) {
+                        if (this.restoreEmptySlots.isEnabled() && !otherStack.isEmpty() && !this.belongsToLayout(otherStack) && this.clearSlot(index)) {
                             return true;
                         }
-                    } else if (!var3.id_8624(var4, this.id_6551.id_0179())) {
-                        int var5 = this.Cls_637(var3, var2);
-                        if (var5 != -1) {
-                            this.id_5821(var5, var2);
+                    } else if (!savedSlotMap.matches(otherStack, this.exactItemData.isEnabled())) {
+                        int slotId = this.computeIndex(savedSlotMap, index);
+                        if (slotId != -1) {
+                            this.swapSlots(slotId, index);
                             return true;
                         }
 
-                        if (!var4.isEmpty() && !this.id_10215(var4) && this.id_10213(var2)) {
+                        if (!otherStack.isEmpty() && !this.belongsToLayout(otherStack) && this.clearSlot(index)) {
                             return true;
                         }
                     }
                 }
             }
 
-            for (int var9 : this.id_10206()) {
-                ItemStack var10 = this.Cls_482(var9);
-                if (!var10.isEmpty() && !this.id_10215(var10) && this.id_10213(var9)) {
+            for (int index : this.getSlotIds()) {
+                ItemStack otherStack = this.computeStack(index);
+                if (!otherStack.isEmpty() && !this.belongsToLayout(otherStack) && this.clearSlot(index)) {
                     return true;
                 }
             }
@@ -445,15 +445,15 @@ public class InventorySorterModule extends ModuleBase {
         }
     }
 
-    private void id_10225() {
-        this.id_0055 = false;
-        this.id_1261 = 0;
-        this.id_9219 = 0;
-        id_0847.id_0848(Text.literal("Inventory restore finished."));
+    private void finishRestore() {
+        this.restoring = false;
+        this.delayTicks2 = 0;
+        this.operations = 0;
+        ChatUtil.sendMessage(Text.literal("Inventory restore finished."));
     }
 
-    private void id_5821(int var1, int var2) {
-        int var3 = 0;
+    private void swapSlots(int slotId, int slotId2) {
+        int syncId = 0;
 
         if (mc.player == null) {
             return;
@@ -463,30 +463,30 @@ public class InventorySorterModule extends ModuleBase {
             return;
         }
 
-        if (var1 == var2) {
+        if (slotId == slotId2) {
             return;
         }
 
-        var3 = mc.player.currentScreenHandler.syncId;
-        mc.interactionManager.clickSlot(var3, var1, 0, SlotActionType.PICKUP, mc.player);
-        mc.interactionManager.clickSlot(var3, var2, 0, SlotActionType.PICKUP, mc.player);
-        mc.interactionManager.clickSlot(var3, var1, 0, SlotActionType.PICKUP, mc.player);
+        syncId = mc.player.currentScreenHandler.syncId;
+        mc.interactionManager.clickSlot(syncId, slotId, 0, SlotActionType.PICKUP, mc.player);
+        mc.interactionManager.clickSlot(syncId, slotId2, 0, SlotActionType.PICKUP, mc.player);
+        mc.interactionManager.clickSlot(syncId, slotId, 0, SlotActionType.PICKUP, mc.player);
     }
 
-    private boolean id_10213(int var1) {
-        if (this.id_10193.id_0328()) {
+    private boolean clearSlot(int slotId) {
+        if (this.keep.isSelected()) {
             return false;
         }
 
-        if (this.id_10142.id_0328()) {
-            this.id_10226(var1);
+        if (this.drop.isSelected()) {
+            this.swapSlots(slotId);
             return true;
         }
 
-        if (this.id_6704.id_0328()) {
-            int var2 = this.id_2225(var1);
-            if (var2 != -1) {
-                this.id_5821(var1, var2);
+        if (this.moveToEmpty.isSelected()) {
+            int slotId2 = this.computeIndex(slotId);
+            if (slotId2 != -1) {
+                this.swapSlots(slotId, slotId2);
                 return true;
             }
         }
@@ -494,12 +494,12 @@ public class InventorySorterModule extends ModuleBase {
         return false;
     }
 
-    private int id_2225(int var1) {
-        for (int var3 : this.id_10206()) {
-            if (var3 != var1) {
-                Cls_532 var4 = (Cls_532)this.id_3313.get((Integer)var3);
-                if (var4 != null && var4.id_8628() && this.Cls_482(var3).isEmpty()) {
-                    return var3;
+    private int computeIndex(int slotId) {
+        for (int index : this.getSlotIds()) {
+            if (index != slotId) {
+                SavedSlot savedSlotMap = (SavedSlot)this.savedSlotMap.get((Integer)index);
+                if (savedSlotMap != null && savedSlotMap.isEmptySlot() && this.computeStack(index).isEmpty()) {
+                    return index;
                 }
             }
         }
@@ -507,19 +507,19 @@ public class InventorySorterModule extends ModuleBase {
         return -1;
     }
 
-    private void id_10226(int var1) {
-        int var2 = 0;
+    private void swapSlots(int slotId) {
+        int syncId = 0;
 
         if (mc.player != null) {
             if (mc.interactionManager != null) {
-                var2 = mc.player.currentScreenHandler.syncId;
-                mc.interactionManager.clickSlot(var2, var1, 1, SlotActionType.THROW, mc.player);
+                syncId = mc.player.currentScreenHandler.syncId;
+                mc.interactionManager.clickSlot(syncId, slotId, 1, SlotActionType.THROW, mc.player);
                 return;
             }
         }
     }
 
     private boolean id_10192() {
-        return !this.id_10188.id_0328();
+        return !this.delayed.isSelected();
     }
 }

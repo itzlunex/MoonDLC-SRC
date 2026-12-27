@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import us.m0vy.moondlc.m0vyguard.Cls_261;
-import us.m0vy.moondlc.m0vyguard.Cls_729;
+import us.m0vy.moondlc.m0vyguard.PacketReceiveEvent;
+import us.m0vy.moondlc.m0vyguard.PacketSendEvent;
 import us.movy.moondlc.MoondlcClientHooks;
 
 /** Fires the packet receive (Cls_261) and packet send (Cls_729) events for the client's own connection. */
@@ -42,9 +42,9 @@ public abstract class ClientConnectionMixin {
         List<Packet<? super ClientPlayPacketListener>> kept = new ArrayList<>();
         boolean changed = false;
         for (Packet<? super ClientPlayPacketListener> part : bundle.getPackets()) {
-            Cls_261 event = new Cls_261(part);
+            PacketReceiveEvent event = new PacketReceiveEvent(part);
             MoondlcClientHooks.post(event);
-            if (event.id_4319()) {
+            if (event.isCancelled()) {
                 changed = true;
             } else {
                 kept.add(part);
@@ -58,9 +58,9 @@ public abstract class ClientConnectionMixin {
         if (this.side != NetworkSide.CLIENTBOUND || packet instanceof BundleS2CPacket) {
             return;
         }
-        Cls_261 event = new Cls_261(packet);
+        PacketReceiveEvent event = new PacketReceiveEvent(packet);
         MoondlcClientHooks.post(event);
-        if (event.id_4319()) {
+        if (event.isCancelled()) {
             ci.cancel();
         }
     }
@@ -70,14 +70,14 @@ public abstract class ClientConnectionMixin {
         if (this.side != NetworkSide.CLIENTBOUND || moondlc$sending.get()) {
             return;
         }
-        Cls_729 event = new Cls_729(packet);
+        PacketSendEvent event = new PacketSendEvent(packet);
         moondlc$sending.set(true);
         try {
             MoondlcClientHooks.post(event);
         } finally {
             moondlc$sending.set(false);
         }
-        if (event.id_4319()) {
+        if (event.isCancelled()) {
             ci.cancel();
         }
     }

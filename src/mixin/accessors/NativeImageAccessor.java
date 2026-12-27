@@ -11,8 +11,8 @@ public interface NativeImageAccessor {
     long getPointer();
 
     @Invoker("getColor")
-    int invokeGetColor(int var1, int var2);
+    int invokeGetColor(int j, int k);
 
     @Invoker("setColor")
-    void invokeSetColor(int var1, int var2, int var3);
+    void invokeSetColor(int i, int j, int var3);
 }

@@ -11,107 +11,107 @@ import net.minecraft.entity.TntEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Nametags", category = ModuleCategory.Cls_213, desc = "Shows custom nametags for players and world entities")
+@ModuleInfo(name = "Nametags", category = ModuleCategory.RENDER, desc = "Shows custom nametags for players and world entities")
 public class NametagsModule extends ModuleBase {
-    private static NametagsModule id_3831;
-    public final Cls_019 id_6831 = new Cls_019(this, "Render For");
-    public final Cls_658 id_10423 = new Cls_658(this.id_6831, "Players").id_0577();
-    public final Cls_658 id_10424 = new Cls_658(this.id_6831, "Friends").id_0577();
-    public final Cls_658 id_6579 = new Cls_658(this.id_6831, "Mobs");
-    public final Cls_658 id_10425 = new Cls_658(this.id_6831, "Animals");
-    public final Cls_658 Cls_675 = new Cls_658(this.id_6831, "TNT");
-    public final Cls_019 id_6204 = new Cls_019(this, "Info To Render");
-    public final Cls_658 id_9435 = new Cls_658(this.id_6204, "Name").id_0577();
-    public final Cls_658 id_3750 = new Cls_658(this.id_6204, "Health").id_0577();
-    public final Cls_658 id_10426 = new Cls_658(this.id_6204, "Absorption").id_0577();
-    public final Cls_658 id_10427 = new Cls_658(this.id_6204, "Distance");
-    public final Cls_658 id_10428 = new Cls_658(this.id_6204, "Ping");
-    public final Cls_658 id_6610 = new Cls_658(this.id_6204, "Armor").id_0577();
-    public final Cls_658 id_0165 = new Cls_658(this.id_6204, "Hand Items").id_0577();
-    public final Cls_658 id_9282 = new Cls_658(this.id_6204, "Enchants").id_0577();
-    public final Cls_658 id_9575 = new Cls_658(this.id_6204, "Effects");
-    public final Cls_658 id_10429 = new Cls_658(this.id_6204, "Special Item").id_0577();
-    public final Cls_366 id_10430 = new Cls_366(this, "Scale")
-        .id_0154(0.55F)
-        .id_0155(1.75F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 id_10431 = new Cls_366(this, "Y Offset")
-        .id_0154(-30.0F)
-        .id_0155(40.0F)
-        .id_0156(0.5F)
-        .id_0157(0.0F);
-    public final Cls_214 id_6862 = new Cls_214(this, "Blur").id_0305(false);
-    public final Cls_214 id_1393 = new Cls_214(this, "Item Backgrounds", NametagsModule::id_3184).id_0305(true);
-    public final Cls_214 id_6317 = new Cls_214(this, "Item Grouping", NametagsModule::id_0458).id_0305(true);
-    public final Cls_214 id_10432 = new Cls_214(this, "Shulker Preview", NametagsModule::id_10433).id_0305(true);
-    public final Cls_208 id_10434 = new Cls_208(this, "Fill Color")
-        .id_0303(
-            new Cls_349(
+    private static NametagsModule instance;
+    public final MultiSelectSetting renderFor = new MultiSelectSetting(this, "Render For");
+    public final MultiSelectOption players = new MultiSelectOption(this.renderFor, "Players").select();
+    public final MultiSelectOption friends = new MultiSelectOption(this.renderFor, "Friends").select();
+    public final MultiSelectOption mobs = new MultiSelectOption(this.renderFor, "Mobs");
+    public final MultiSelectOption animals = new MultiSelectOption(this.renderFor, "Animals");
+    public final MultiSelectOption tnt = new MultiSelectOption(this.renderFor, "TNT");
+    public final MultiSelectSetting infoToRender = new MultiSelectSetting(this, "Info To Render");
+    public final MultiSelectOption nameOption = new MultiSelectOption(this.infoToRender, "Name").select();
+    public final MultiSelectOption health = new MultiSelectOption(this.infoToRender, "Health").select();
+    public final MultiSelectOption absorption = new MultiSelectOption(this.infoToRender, "Absorption").select();
+    public final MultiSelectOption distance = new MultiSelectOption(this.infoToRender, "Distance");
+    public final MultiSelectOption ping = new MultiSelectOption(this.infoToRender, "Ping");
+    public final MultiSelectOption armor = new MultiSelectOption(this.infoToRender, "Armor").select();
+    public final MultiSelectOption handItems = new MultiSelectOption(this.infoToRender, "Hand Items").select();
+    public final MultiSelectOption enchants = new MultiSelectOption(this.infoToRender, "Enchants").select();
+    public final MultiSelectOption effects = new MultiSelectOption(this.infoToRender, "Effects");
+    public final MultiSelectOption specialItem = new MultiSelectOption(this.infoToRender, "Special Item").select();
+    public final SliderSetting scale = new SliderSetting(this, "Scale")
+        .min(0.55F)
+        .max(1.75F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting yOffset = new SliderSetting(this, "Y Offset")
+        .min(-30.0F)
+        .max(40.0F)
+        .step(0.5F)
+        .defaultValue(0.0F);
+    public final BooleanSetting blur = new BooleanSetting(this, "Blur").defaultValue(false);
+    public final BooleanSetting itemBackgrounds = new BooleanSetting(this, "Item Backgrounds", NametagsModule::id_3184).defaultValue(true);
+    public final BooleanSetting itemGrouping = new BooleanSetting(this, "Item Grouping", NametagsModule::id_0458).defaultValue(true);
+    public final BooleanSetting shulkerPreview = new BooleanSetting(this, "Shulker Preview", NametagsModule::id_10433).defaultValue(true);
+    public final ColorSetting fillColor = new ColorSetting(this, "Fill Color")
+        .defaultColor(
+            new ClientColor(
                 10.0F,
                 17.0F,
                 15.0F,
                 188.0F
             )
         );
-    public final Cls_208 id_7807 = new Cls_208(this, "Accent Color")
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting accentColor = new ColorSetting(this, "Accent Color")
+        .defaultColor(
+            new ClientColor(
                 154.0F,
                 236.0F,
                 83.0F,
                 225.0F
             )
         );
-    public final Cls_208 id_10435 = new Cls_208(this, "Friend Fill")
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting friendFill = new ColorSetting(this, "Friend Fill")
+        .defaultColor(
+            new ClientColor(
                 10.0F,
                 28.0F,
                 18.0F,
                 188.0F
             )
         );
-    private final Cls_392 id_9843 = new Cls_392(this);
-    private final Cls_255<Cls_563> id_5492 = this::id_10436;
+    private final NametagRenderer nametagRenderer = new NametagRenderer(this);
+    private final EventListener<HandledScreenRenderEvent> handledScreenRenderListener = this::onHandledScreenRender;
     private static final int id_10437 = -1290843375;
     private static final int id_9855 = -1806105188;
 
     public NametagsModule() {
-        id_3831 = this;
+        instance = this;
     }
 
-    public boolean id_3442() {
-        return this.id_6204.id_0524("Enchants");
+    public boolean isEnchants() {
+        return this.infoToRender.isSelected("Enchants");
     }
 
-    public float id_6797() {
-        return this.id_10431.id_0175();
+    public float getYOffset() {
+        return this.yOffset.getValue();
     }
 
-    public Color Cls_744() {
-        return new Color(this.id_7807.id_0337().Cls_623(), true);
+    public Color createColor() {
+        return new Color(this.accentColor.getColor().toArgb(), true);
     }
 
-    public boolean id_2108() {
-        return this.id_6204.id_0524("Hand Items");
+    public boolean isHandItems() {
+        return this.infoToRender.isSelected("Hand Items");
     }
 
-    public boolean id_9458(PlayerEntity var1) {
-        if (var1 != null && var1 != mc.player && var1.isAlive()) {
-            if (((AntiBotModule)Moondlc.getInstance().getModuleManager().id_0006(AntiBotModule.class)).id_0007() && AntiBotModule.id_3137(var1)) {
+    public boolean id_9458(PlayerEntity entity) {
+        if (entity != null && entity != mc.player && entity.isAlive()) {
+            if (((AntiBotModule)Moondlc.getInstance().getModuleManager().getModule(AntiBotModule.class)).isEnabled() && AntiBotModule.isBot(entity)) {
                 return false;
             }
 
-            boolean var2 = this.id_6871(var1);
-            return var2 ? this.id_6831.id_0524("Friends") : this.id_6831.id_0524("Players");
+            boolean friend = this.isFriend(entity);
+            return friend ? this.renderFor.isSelected("Friends") : this.renderFor.isSelected("Players");
         } else {
             return false;
         }
     }
 
-    public static NametagsModule id_10443() {
-        return id_3831;
+    public static NametagsModule getInstance() {
+        return instance;
     }
 
     private static boolean id_0458() {
@@ -126,117 +126,117 @@ public class NametagsModule extends ModuleBase {
         return true;
     }
 
-    public boolean id_6869(Entity var1) {
-        if (!(var1 instanceof LivingEntity var2 && var1 != mc.player && var2.isAlive())) {
+    public boolean id_6869(Entity entity2) {
+        if (!(entity2 instanceof LivingEntity entity3 && entity2 != mc.player && entity3.isAlive())) {
             return false;
-        } else if (var1 instanceof PlayerEntity var3) {
-            return this.id_9458(var3);
+        } else if (entity2 instanceof PlayerEntity entity) {
+            return this.id_9458(entity);
         } else {
-            return var1 instanceof AnimalEntity ? this.id_6831.id_0524("Animals") : var1 instanceof MobEntity && this.id_6831.id_0524("Mobs");
+            return entity2 instanceof AnimalEntity ? this.renderFor.isSelected("Animals") : entity2 instanceof MobEntity && this.renderFor.isSelected("Mobs");
         }
     }
 
-    public boolean id_6870(Entity var1) {
-        return var1 instanceof TntEntity && this.id_6831.id_0524("TNT");
+    public boolean id_6870(Entity entity) {
+        return entity instanceof TntEntity && this.renderFor.isSelected("TNT");
     }
 
-    public boolean id_6871(PlayerEntity var1) {
-        return Moondlc.getInstance().getFriendManager().id_0177(var1.getGameProfile().getName());
+    public boolean isFriend(PlayerEntity entity) {
+        return Moondlc.getInstance().getFriendManager().isFriend(entity.getGameProfile().getName());
     }
 
-    private void id_10436(Cls_563 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onHandledScreenRender(HandledScreenRenderEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
         if (!mc.options.hudHidden) {
-            this.id_9843.id_6830(var1.id_2258(), var1.id_4535());
+            this.nametagRenderer.drawTntEntities(event.getContext(), event.getTickDelta());
             return;
         }
     }
 
-    public boolean id_6820() {
-        boolean var1 = false;
+    public boolean isHealth() {
+        boolean health = false;
 
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        var1 = this.id_6204.id_0524("Health");
-        return var1;
+        health = this.infoToRender.isSelected("Health");
+        return health;
     }
 
-    public boolean id_6816() {
-        return this.id_6204.id_0524("Name");
+    public boolean isName() {
+        return this.infoToRender.isSelected("Name");
     }
 
-    public boolean id_0476() {
-        return this.id_6204.id_0524("Absorption");
+    public boolean isAbsorption() {
+        return this.infoToRender.isSelected("Absorption");
     }
 
-    public boolean id_1524() {
-        if (!Cls_834.id_0025()) {
-            return this.id_6204.id_0524("Distance");
+    public boolean isDistance() {
+        if (!LauncherSession.isTampered()) {
+            return this.infoToRender.isSelected("Distance");
         }
 
         throw null;
     }
 
-    public boolean id_6832() {
-        return this.id_6831.id_0524("Items");
+    public boolean isItems() {
+        return this.renderFor.isSelected("Items");
     }
 
-    public boolean id_6865() {
-        return this.id_6317.id_0195();
+    public boolean isItemGrouping() {
+        return this.itemGrouping.getValue();
     }
 
-    public boolean id_6843() {
-        return this.id_6204.id_0524("Special Item");
+    public boolean isSpecialItem() {
+        return this.infoToRender.isSelected("Special Item");
     }
 
-    public boolean id_6872() {
-        return this.id_6204.id_0524("Effects");
+    public boolean isEffects() {
+        return this.infoToRender.isSelected("Effects");
     }
 
     public boolean id_6829() {
-        char var5 = this.id_6204.id_0524("Armor") ? '\1' : '\0';
-        if (Cls_834.id_0661() == 0) {
+        char var5 = this.infoToRender.isSelected("Armor") ? '\1' : '\0';
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= '\u813E';
         }
 
         return var5 != 0;
     }
 
-    public boolean Cls_402() {
-        return this.id_1393.id_0195();
+    public boolean isItemBackgrounds() {
+        return this.itemBackgrounds.getValue();
     }
 
-    public boolean id_5996() {
-        return this.id_6204.id_0524("Ping");
+    public boolean isPing() {
+        return this.infoToRender.isSelected("Ping");
     }
 
-    public List id_10450() {
+    public List createList() {
         return new ArrayList();
     }
 
-    public float id_6858() {
-        return this.id_10430.id_0175();
+    public float getScale() {
+        return this.scale.getValue();
     }
 
-    public Color id_6864() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public Color getColor() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return new Color(this.id_10434.id_0337().Cls_623(), true);
+        return new Color(this.fillColor.getColor().toArgb(), true);
     }
 
-    public boolean id_6806() {
-        return this.id_10432.id_0195();
+    public boolean isShulkerPreview() {
+        return this.shulkerPreview.getValue();
     }
 
     public Color id_6873() {
-        return new Color(this.id_10435.id_0337().Cls_623(), true);
+        return new Color(this.friendFill.getColor().toArgb(), true);
     }
 }

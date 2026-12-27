@@ -11,71 +11,71 @@ import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.mixin.accessors.ClientPlayerInteractionManagerAccessor;
 
-@ModuleInfo(name = "Upward Pearl", category = ModuleCategory.id_2772, desc = "Throws a pearl and wind charge upward in sequence")
+@ModuleInfo(name = "Upward Pearl", category = ModuleCategory.COMBAT, desc = "Throws a pearl and wind charge upward in sequence")
 public class UpwardPearlModule extends ModuleBase {
-    private final Cls_095 id_5934 = new Cls_095(this, "Execute Key");
-    private final Cls_095 id_0610 = new Cls_095(this, "Jump Execute Key");
-    private final Cls_366 Cls_781 = new Cls_366(this, "Wind Delay").id_0154(1.0F).id_0155(8.0F).id_0156(1.0F).id_0157(2.0F);
-    private final Cls_366 id_5935 = new Cls_366(this, "Hop Height")
-        .id_0154(0.4F)
-        .id_0155(2.5F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    private final Cls_366 id_5936 = new Cls_366(this, "Hop Timeout")
-        .id_0154(2.0F)
-        .id_0155(20.0F)
-        .id_0156(1.0F)
-        .id_0157(8.0F);
-    private Cls_123 id_1268 = Cls_123.id_2608;
-    private Cls_693 id_0825;
-    private Cls_693 id_5539;
+    private final KeyBindSetting executeKey = new KeyBindSetting(this, "Execute Key");
+    private final KeyBindSetting jumpExecuteKey = new KeyBindSetting(this, "Jump Execute Key");
+    private final SliderSetting windDelay = new SliderSetting(this, "Wind Delay").min(1.0F).max(8.0F).step(1.0F).defaultValue(2.0F);
+    private final SliderSetting hopHeight = new SliderSetting(this, "Hop Height")
+        .min(0.4F)
+        .max(2.5F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    private final SliderSetting hopTimeout = new SliderSetting(this, "Hop Timeout")
+        .min(2.0F)
+        .max(20.0F)
+        .step(1.0F)
+        .defaultValue(8.0F);
+    private UpwardPearlState selectPearl = UpwardPearlState.IDLE;
+    private PearlSlotPlan pearlSlotPlan;
+    private PearlSlotPlan pearlSlotPlan2;
     private boolean id_4885;
     private boolean id_0757;
     private boolean id_5937;
     private boolean id_5938;
     private boolean id_5939;
     private boolean id_5940;
-    private int id_5941 = -1;
-    private int id_5942;
+    private int slot = -1;
+    private int windDelay2;
     private int id_2642;
-    private double Cls_712;
-    private float AutoTrapModule;
-    private float id_5943;
-    private final Cls_255<Cls_024> id_5944 = this::id_3158;
-    private final Cls_255<Cls_055> id_5945 = this::id_5946;
+    private double y;
+    private float yaw;
+    private float pitch;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<PreTickEvent> preTickListener = this::onPreTick;
     private static final int id_5947 = 95327083;
     private static final int id_5948 = -725968595;
 
     @Override
-    public void nt() {
-        if (Cls_834.id_0021()) {
+    public void onEnable() {
+        if (LauncherSession.isVerified()) {
             this.id_5939 = false;
             this.id_5940 = false;
-            this.id_5632();
+            this.reset();
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0021()) {
-            this.id_5962();
+    public void onDisable() {
+        if (LauncherSession.isVerified()) {
+            this.cancel();
             this.id_5939 = false;
             this.id_5940 = false;
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
-    private static void id_5954(int var0, int var1) {
+    private static void id_5954(int inventorySlot, int hotbarSlot) {
     }
 
-    private int id_4687(Item var1) {
+    private int id_4687(Item item) {
         int var2 = 0;
         int var3 = 0;
 
@@ -83,7 +83,7 @@ public class UpwardPearlModule extends ModuleBase {
         loop1:
         while (true) {
             if (var2 < 36) {
-                if (mc.player.getInventory().getStack(var2).isOf(var1)) {
+                if (mc.player.getInventory().getStack(var2).isOf(item)) {
                     var3 = var2;
                 } else {
                     var2++;
@@ -97,27 +97,27 @@ public class UpwardPearlModule extends ModuleBase {
         }
     }
 
-    private boolean id_5957(Cls_693 var1, Item var2) {
+    private boolean isOf(PearlSlotPlan pearlSlotPlan2, Item item) {
         boolean var3 = false;
 
         block1: {
-            if (var1 != null) {
-                if (mc.player.getInventory().getStack(var1.slot()).isOf(var2)) {
-                    ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, this::id_5960);
+            if (pearlSlotPlan2 != null) {
+                if (mc.player.getInventory().getStack(pearlSlotPlan2.slot()).isOf(item)) {
+                    ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, this::createPacket);
                     mc.player.swingHand(Hand.MAIN_HAND);
                     var3 = true;
                     break block1;
                 }
             }
 
-            this.id_5962();
+            this.cancel();
             var3 = false;
         }
 
         return var3;
     }
 
-    private int id_2101(Item var1) {
+    private int findHotbarSlot(Item item) {
         int var2 = 0;
         int var3 = 0;
 
@@ -126,7 +126,7 @@ public class UpwardPearlModule extends ModuleBase {
         while (true) {
             if (var2 >= 9) {
                 var3 = -1;
-            } else if (mc.player.getInventory().getStack(var2).isOf(var1)) {
+            } else if (mc.player.getInventory().getStack(var2).isOf(item)) {
                 var3 = var2;
             } else {
                 var2++;
@@ -137,290 +137,290 @@ public class UpwardPearlModule extends ModuleBase {
         }
     }
 
-    private Packet id_5960(int var1) {
-        return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, var1, this.AutoTrapModule, this.id_5943);
+    private Packet createPacket(int sequence) {
+        return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, sequence, this.yaw, this.pitch);
     }
 
-    private void id_5946(Cls_055 var1) {
-        if (this.id_1268 != Cls_123.id_2608) {
+    private void onPreTick(PreTickEvent event) {
+        if (this.selectPearl != UpwardPearlState.IDLE) {
             if (mc.player != null && mc.world != null && mc.interactionManager != null) {
-                switch (this.id_1268) {
-                    case id_2609:
-                        if (this.id_0825.move() != null) {
-                            id_3873.id_5955(this.id_0825.move().inventorySlot(), this.id_0825.move().hotbarSlot());
+                switch (this.selectPearl) {
+                    case PREPARE_PEARL:
+                        if (this.pearlSlotPlan.move() != null) {
+                            SlotActions.swap(this.pearlSlotPlan.move().inventorySlot(), this.pearlSlotPlan.move().hotbarSlot());
                             this.id_4885 = true;
                         }
 
-                        this.id_1268 = Cls_123.id_2610;
+                        this.selectPearl = UpwardPearlState.PREPARE_WIND_CHARGE;
                         break;
-                    case id_2610:
-                        if (this.id_5539.move() != null) {
-                            id_3873.id_5955(this.id_5539.move().inventorySlot(), this.id_5539.move().hotbarSlot());
+                    case PREPARE_WIND_CHARGE:
+                        if (this.pearlSlotPlan2.move() != null) {
+                            SlotActions.swap(this.pearlSlotPlan2.move().inventorySlot(), this.pearlSlotPlan2.move().hotbarSlot());
                             this.id_0757 = true;
                         }
 
-                        this.id_1268 = this.id_5964();
+                        this.selectPearl = this.getUpwardPearlState();
                         break;
-                    case id_2611:
+                    case JUMP_PREPARE:
                         if (!mc.player.isOnGround()) {
-                            this.id_1268 = Cls_123.Cls_449;
+                            this.selectPearl = UpwardPearlState.SELECT_PEARL;
                             return;
                         }
 
-                        id_0432.id_3491(this.id_5539.slot());
-                        this.id_1268 = Cls_123.id_2612;
+                        InventoryUtil.selectSlot(this.pearlSlotPlan2.slot());
+                        this.selectPearl = UpwardPearlState.JUMP_WIND_CHARGE;
                         break;
-                    case id_2612:
-                        if (this.id_5937 && this.id_5957(this.id_5539, Items.WIND_CHARGE)) {
+                    case JUMP_WIND_CHARGE:
+                        if (this.id_5937 && this.isOf(this.pearlSlotPlan2, Items.WIND_CHARGE)) {
                             this.id_2642 = 0;
-                            this.id_1268 = Cls_123.id_2613;
+                            this.selectPearl = UpwardPearlState.RISING;
                         }
 
                         this.id_5937 = false;
-                    case id_2613:
-                    case id_0336:
+                    case RISING:
+                    case PEARL_DELAY:
                     default:
                         break;
-                    case Cls_449:
-                        id_0432.id_3491(this.id_0825.slot());
-                        this.id_1268 = Cls_123.id_2614;
+                    case SELECT_PEARL:
+                        InventoryUtil.selectSlot(this.pearlSlotPlan.slot());
+                        this.selectPearl = UpwardPearlState.THROW_PEARL;
                         break;
-                    case id_2614:
-                        if (this.id_5937 && this.id_5957(this.id_0825, Items.ENDER_PEARL)) {
-                            this.id_5942 = Math.max(1, Math.round(this.Cls_781.id_0175()));
-                            this.id_1268 = Cls_123.id_0336;
+                    case THROW_PEARL:
+                        if (this.id_5937 && this.isOf(this.pearlSlotPlan, Items.ENDER_PEARL)) {
+                            this.windDelay2 = Math.max(1, Math.round(this.windDelay.getValue()));
+                            this.selectPearl = UpwardPearlState.PEARL_DELAY;
                         }
 
                         this.id_5937 = false;
                         break;
-                    case id_2615:
-                        id_0432.id_3491(this.id_5539.slot());
-                        this.id_1268 = Cls_123.id_2616;
+                    case SELECT_WIND_CHARGE:
+                        InventoryUtil.selectSlot(this.pearlSlotPlan2.slot());
+                        this.selectPearl = UpwardPearlState.THROW_WIND_CHARGE;
                         break;
-                    case id_2616:
-                        if (this.id_5937 && this.id_5957(this.id_5539, Items.WIND_CHARGE)) {
-                            this.id_1268 = Cls_123.id_0768;
+                    case THROW_WIND_CHARGE:
+                        if (this.id_5937 && this.isOf(this.pearlSlotPlan2, Items.WIND_CHARGE)) {
+                            this.selectPearl = UpwardPearlState.RESTORE_SLOT;
                         }
 
                         this.id_5937 = false;
                         break;
-                    case id_0768:
-                        id_0432.id_3491(this.id_5941);
-                        this.id_1268 = this.id_0757 ? Cls_123.id_1236 : (this.id_4885 ? Cls_123.id_2617 : Cls_123.id_2608);
-                        if (this.id_1268 == Cls_123.id_2608) {
-                            this.id_5632();
+                    case RESTORE_SLOT:
+                        InventoryUtil.selectSlot(this.slot);
+                        this.selectPearl = this.id_0757 ? UpwardPearlState.RESTORE_PEARL : (this.id_4885 ? UpwardPearlState.RESTORE_WIND_CHARGE : UpwardPearlState.IDLE);
+                        if (this.selectPearl == UpwardPearlState.IDLE) {
+                            this.reset();
                         }
                         break;
-                    case id_1236:
-                        this.id_4287(this.id_5539);
+                    case RESTORE_PEARL:
+                        this.restoreItem(this.pearlSlotPlan2);
                         this.id_0757 = false;
-                        this.id_1268 = this.id_4885 ? Cls_123.id_2617 : Cls_123.id_2608;
-                        if (this.id_1268 == Cls_123.id_2608) {
-                            this.id_5632();
+                        this.selectPearl = this.id_4885 ? UpwardPearlState.RESTORE_WIND_CHARGE : UpwardPearlState.IDLE;
+                        if (this.selectPearl == UpwardPearlState.IDLE) {
+                            this.reset();
                         }
                         break;
-                    case id_2617:
-                        this.id_4287(this.id_0825);
+                    case RESTORE_WIND_CHARGE:
+                        this.restoreItem(this.pearlSlotPlan);
                         this.id_4885 = false;
-                        this.id_5632();
+                        this.reset();
                 }
             } else {
-                this.id_5962();
+                this.cancel();
             }
         }
     }
 
-    private Cls_123 id_5964() {
-        return this.id_5938 ? Cls_123.id_2611 : Cls_123.Cls_449;
+    private UpwardPearlState getUpwardPearlState() {
+        return this.id_5938 ? UpwardPearlState.JUMP_PREPARE : UpwardPearlState.SELECT_PEARL;
     }
 
-    private void id_5966() {
-        if (this.id_1268 == Cls_123.id_2613) {
+    private void updateSelectPearl() {
+        if (this.selectPearl == UpwardPearlState.RISING) {
             this.id_2642++;
-            double var1 = mc.player.getY() - this.Cls_712;
-            boolean var3 = this.id_2642 >= Math.round(this.id_5936.id_0175());
-            boolean var4 = var1 >= this.id_5935.id_0175() && mc.player.getVelocity().y <= 0.08;
+            double var1 = mc.player.getY() - this.y;
+            boolean var3 = this.id_2642 >= Math.round(this.hopTimeout.getValue());
+            boolean var4 = var1 >= this.hopHeight.getValue() && mc.player.getVelocity().y <= 0.08;
             if (var3 || var4) {
-                this.id_1268 = Cls_123.Cls_449;
+                this.selectPearl = UpwardPearlState.SELECT_PEARL;
             }
-        } else if (this.id_1268 == Cls_123.id_0336 && --this.id_5942 <= 0) {
-            this.id_1268 = Cls_123.id_2615;
+        } else if (this.selectPearl == UpwardPearlState.PEARL_DELAY && --this.windDelay2 <= 0) {
+            this.selectPearl = UpwardPearlState.SELECT_WIND_CHARGE;
         }
     }
 
-    private void id_4170(boolean var1) {
+    private void prepareSlots(boolean var1) {
         boolean[] var2 = new boolean[9];
-        int var3 = this.id_2101(Items.ENDER_PEARL);
-        int var4 = this.id_2101(Items.WIND_CHARGE);
-        if (var3 != -1) {
-            var2[var3] = true;
+        int slot = this.findHotbarSlot(Items.ENDER_PEARL);
+        int slot2 = this.findHotbarSlot(Items.WIND_CHARGE);
+        if (slot != -1) {
+            var2[slot] = true;
         }
 
-        if (var4 != -1) {
-            var2[var4] = true;
+        if (slot2 != -1) {
+            var2[slot2] = true;
         }
 
-        Cls_693 var5 = this.id_5967(Items.ENDER_PEARL, var3, var2);
-        Cls_693 var6 = this.id_5967(Items.WIND_CHARGE, var4, var2);
-        if (var5 != null && var6 != null) {
-            this.id_0825 = var5;
-            this.id_5539 = var6;
-            this.id_5941 = mc.player.getInventory().selectedSlot;
+        PearlSlotPlan pearlSlotPlan = this.computePearlSlotPlan(Items.ENDER_PEARL, slot, var2);
+        PearlSlotPlan pearlSlotPlan2 = this.computePearlSlotPlan(Items.WIND_CHARGE, slot2, var2);
+        if (pearlSlotPlan != null && pearlSlotPlan2 != null) {
+            this.pearlSlotPlan = pearlSlotPlan;
+            this.pearlSlotPlan2 = pearlSlotPlan2;
+            this.slot = mc.player.getInventory().selectedSlot;
             this.id_5938 = var1;
-            this.id_1268 = Cls_123.id_2609;
+            this.selectPearl = UpwardPearlState.PREPARE_PEARL;
         } else {
-            this.id_5632();
+            this.reset();
         }
     }
 
-    private void id_5970(float var1) {
-        this.AutoTrapModule = mc.player.getYaw();
-        this.id_5943 = var1;
-        Cls_187.id_0613(this.AutoTrapModule, this.id_5943);
+    private void setPitchOverride(float pitch) {
+        this.yaw = mc.player.getYaw();
+        this.pitch = pitch;
+        BlockPlaceUtil.updateOverrideYaw(this.yaw, this.pitch);
         this.id_5937 = true;
     }
 
     private void id_5971() {
         this.id_5937 = false;
-        if (this.id_1268 == Cls_123.id_2612) {
+        if (this.selectPearl == UpwardPearlState.JUMP_WIND_CHARGE) {
             if (!mc.player.isOnGround()) {
-                this.id_1268 = Cls_123.Cls_449;
+                this.selectPearl = UpwardPearlState.SELECT_PEARL;
                 return;
             }
 
-            this.Cls_712 = mc.player.getY();
+            this.y = mc.player.getY();
             mc.player.jump();
-            this.id_5970(89.5F);
-        } else if (this.id_1268 == Cls_123.id_2614 || this.id_1268 == Cls_123.id_2616) {
-            this.id_5970(-89.5F);
+            this.setPitchOverride(89.5F);
+        } else if (this.selectPearl == UpwardPearlState.THROW_PEARL || this.selectPearl == UpwardPearlState.THROW_WIND_CHARGE) {
+            this.setPitchOverride(-89.5F);
         }
     }
 
-    private void id_3158(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null && mc.interactionManager != null) {
-            boolean var2 = this.id_5934.id_1934() != -1 && Cls_119.id_0080(this.id_5934.id_1934());
-            if (var2 && !this.id_5939 && this.id_1268 == Cls_123.id_2608 && mc.currentScreen == null) {
-                this.id_4170(false);
+            boolean var2 = this.executeKey.getKey() != -1 && KeyNameUtil.isPressed(this.executeKey.getKey());
+            if (var2 && !this.id_5939 && this.selectPearl == UpwardPearlState.IDLE && mc.currentScreen == null) {
+                this.prepareSlots(false);
             }
 
             this.id_5939 = var2;
-            boolean var3 = this.id_0610.id_1934() != -1 && Cls_119.id_0080(this.id_0610.id_1934());
-            if (var3 && !this.id_5940 && this.id_1268 == Cls_123.id_2608 && mc.currentScreen == null) {
-                this.id_4170(true);
+            boolean var3 = this.jumpExecuteKey.getKey() != -1 && KeyNameUtil.isPressed(this.jumpExecuteKey.getKey());
+            if (var3 && !this.id_5940 && this.selectPearl == UpwardPearlState.IDLE && mc.currentScreen == null) {
+                this.prepareSlots(true);
             }
 
             this.id_5940 = var3;
-            this.id_5966();
+            this.updateSelectPearl();
             this.id_5971();
         } else {
-            this.id_5962();
+            this.cancel();
         }
     }
 
-    private Cls_693 id_5967(Item var1, int var2, boolean[] var3) {
-        int var4 = 0;
-        int var5 = 0;
-        Cls_693 var6 = null;
+    private PearlSlotPlan computePearlSlotPlan(Item item, int slot, boolean[] var3) {
+        int inventorySlot = 0;
+        int slot2 = 0;
+        PearlSlotPlan pearlSlotPlan = null;
 
-        if (var2 != -1) {
-            var6 = new Cls_693(var2, null);
+        if (slot != -1) {
+            pearlSlotPlan = new PearlSlotPlan(slot, null);
         } else {
-            var4 = this.id_4687(var1);
-            if (var4 == -1) {
-                var6 = null;
+            inventorySlot = this.id_4687(item);
+            if (inventorySlot == -1) {
+                pearlSlotPlan = null;
             } else {
-                var5 = this.id_5973(var3);
-                if (var5 == -1) {
-                    var6 = null;
+                slot2 = this.id_5973(var3);
+                if (slot2 == -1) {
+                    pearlSlotPlan = null;
                 } else {
-                    var3[var5] = true;
-                    var6 = new Cls_693(var5, new Cls_320(var4, var5));
+                    var3[slot2] = true;
+                    pearlSlotPlan = new PearlSlotPlan(slot2, new SlotMove(inventorySlot, slot2));
                 }
             }
         }
 
-        return var6;
+        return pearlSlotPlan;
     }
 
     private int id_5973(boolean[] var1) {
-        for (int var2 = 0; var2 < 9; var2++) {
-            if (!var1[var2] && mc.player.getInventory().getStack(var2).isEmpty()) {
-                int var10 = var2;
-                if (Cls_834.id_0661() == 0) {
-                    var10 = var2 ^ 48745;
+        for (int i = 0; i < 9; i++) {
+            if (!var1[i] && mc.player.getInventory().getStack(i).isEmpty()) {
+                int i2 = i;
+                if (LauncherSession.getStateCode() == 0) {
+                    i2 = i ^ 48745;
                 }
 
-                return var10;
+                return i2;
             }
         }
 
-        for (int var5 = 0; var5 < 9; var5++) {
-            if (!var1[var5] && var5 != mc.player.getInventory().selectedSlot && !(mc.player.getInventory().getStack(var5).getItem() instanceof SwordItem)) {
-                return var5;
+        for (int i = 0; i < 9; i++) {
+            if (!var1[i] && i != mc.player.getInventory().selectedSlot && !(mc.player.getInventory().getStack(i).getItem() instanceof SwordItem)) {
+                return i;
             }
         }
 
-        for (int var6 = 0; var6 < 9; var6++) {
-            if (!var1[var6] && var6 != mc.player.getInventory().selectedSlot) {
-                return var6;
+        for (int i = 0; i < 9; i++) {
+            if (!var1[i] && i != mc.player.getInventory().selectedSlot) {
+                return i;
             }
         }
 
-        for (int var7 = 0; var7 < 9; var7++) {
-            if (!var1[var7]) {
-                return var7;
+        for (int i = 0; i < 9; i++) {
+            if (!var1[i]) {
+                return i;
             }
         }
 
         return -1;
     }
 
-    private void id_5962() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void cancel() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null) {
             if (mc.interactionManager != null) {
-                if (!(this.id_5941 < 0)) {
-                    if (this.id_5941 < 9) {
-                        id_0432.id_3491(this.id_5941);
+                if (!(this.slot < 0)) {
+                    if (this.slot < 9) {
+                        InventoryUtil.selectSlot(this.slot);
                     }
                 }
 
                 if (this.id_0757) {
-                    this.id_4287(this.id_5539);
+                    this.restoreItem(this.pearlSlotPlan2);
                 }
 
                 if (this.id_4885) {
-                    this.id_4287(this.id_0825);
+                    this.restoreItem(this.pearlSlotPlan);
                 }
             }
         }
 
-        this.id_5632();
+        this.reset();
     }
 
-    private void id_5632() {
-        this.id_1268 = Cls_123.id_2608;
-        this.id_0825 = null;
-        this.id_5539 = null;
+    private void reset() {
+        this.selectPearl = UpwardPearlState.IDLE;
+        this.pearlSlotPlan = null;
+        this.pearlSlotPlan2 = null;
         this.id_4885 = false;
         this.id_0757 = false;
         this.id_5937 = false;
-        this.id_5941 = -1;
-        this.id_5942 = 0;
+        this.slot = -1;
+        this.windDelay2 = 0;
         this.id_2642 = 0;
-        this.Cls_712 = 0.0;
-        this.AutoTrapModule = 0.0F;
-        this.id_5943 = 0.0F;
+        this.y = 0.0;
+        this.yaw = 0.0F;
+        this.pitch = 0.0F;
     }
 
-    private void id_4287(Cls_693 var1) {
-        if (!Cls_834.id_0025()) {
-            if (var1 != null) {
-                if (var1.move() != null) {
-                    id_5954(var1.move().inventorySlot(), var1.move().hotbarSlot());
+    private void restoreItem(PearlSlotPlan pearlSlotPlan2) {
+        if (!LauncherSession.isTampered()) {
+            if (pearlSlotPlan2 != null) {
+                if (pearlSlotPlan2.move() != null) {
+                    id_5954(pearlSlotPlan2.move().inventorySlot(), pearlSlotPlan2.move().hotbarSlot());
                 }
             }
 

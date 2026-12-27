@@ -18,25 +18,25 @@ import net.minecraft.network.packet.s2c.play.PlayerRemoveS2CPacket;
 import net.minecraft.entity.Entity.RemovalReason;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Anti Bot", category = ModuleCategory.id_2772, desc = "Detects fake combat bots")
+@ModuleInfo(name = "Anti Bot", category = ModuleCategory.COMBAT, desc = "Detects fake combat bots")
 public class AntiBotModule extends ModuleBase {
-    public static CopyOnWriteArrayList<PlayerEntity> id_5397 = new CopyOnWriteArrayList<>();
-    private static Set<UUID> id_5398 = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    private final Map<UUID, Integer> id_5399 = new HashMap<>();
-    private final Cls_214 id_5400 = new Cls_214(this, "Remove From World").id_0305(false);
-    private final Cls_366 id_5401 = new Cls_366(this, "Confirm Ticks").id_0154(1.0F).id_0155(10.0F).id_0156(1.0F).id_0157(2.0F);
-    private final Cls_214 id_5402 = new Cls_214(this, "Armor Check").id_0305(true);
-    private final Cls_255<Cls_261> id_5403 = this::id_5404;
-    private final Cls_255<Cls_024> id_5405 = this::id_4729;
+    public static CopyOnWriteArrayList<PlayerEntity> players = new CopyOnWriteArrayList<>();
+    private static Set<UUID> newKeySet = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Integer> map = new HashMap<>();
+    private final BooleanSetting removeFromWorld = new BooleanSetting(this, "Remove From World").defaultValue(false);
+    private final SliderSetting confirmTicks = new SliderSetting(this, "Confirm Ticks").min(1.0F).max(10.0F).step(1.0F).defaultValue(2.0F);
+    private final BooleanSetting armorCheck = new BooleanSetting(this, "Armor Check").defaultValue(true);
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_5406 = -1787021017;
     private static final int id_5407 = -24447795;
 
     @Override
-    public void nc() {
-        this.id_2615();
+    public void onDisable() {
+        this.reset();
     }
 
-    private void id_4729(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null) {
             if (mc.world != null) {
                 this.id_5410();
@@ -45,41 +45,41 @@ public class AntiBotModule extends ModuleBase {
             }
         }
 
-        this.id_2615();
+        this.reset();
     }
 
-    public void id_2615() {
-        this.id_5399.clear();
-        id_5398.clear();
-        id_5397.clear();
+    public void reset() {
+        this.map.clear();
+        newKeySet.clear();
+        players.clear();
     }
 
-    public static boolean id_5412(LivingEntity var0) {
-        return var0 instanceof PlayerEntity var1 && id_3137(var1);
+    public static boolean id_5412(LivingEntity entity2) {
+        return entity2 instanceof PlayerEntity entity && isBot(entity);
     }
 
-    private boolean id_1569(PlayerEntity var1) {
-        if (var1 != null && var1 != mc.player && var1.isAlive() && !var1.isSpectator()) {
-            String var2 = var1.getName().getString();
-            if (var2.contains("NPC") || var2.startsWith("[ZNPC]") || Moondlc.getInstance().getFriendManager().id_0177(var2)) {
+    private boolean id_1569(PlayerEntity player) {
+        if (player != null && player != mc.player && player.isAlive() && !player.isSpectator()) {
+            String name = player.getName().getString();
+            if (name.contains("NPC") || name.startsWith("[ZNPC]") || Moondlc.getInstance().getFriendManager().isFriend(name)) {
                 return false;
             }
 
-            if (!this.id_5402.id_0179()) {
+            if (!this.armorCheck.isEnabled()) {
                 return false;
             }
 
-            ItemStack var3 = var1.getInventory().getArmorStack(0);
-            ItemStack var4 = var1.getInventory().getArmorStack(1);
-            ItemStack var5 = var1.getInventory().getArmorStack(2);
-            ItemStack var6 = var1.getInventory().getArmorStack(3);
-            boolean var7 = !var3.isEmpty() && !var4.isEmpty() && !var5.isEmpty() && !var6.isEmpty();
-            boolean var8 = var3.isEnchantable() && var4.isEnchantable() && var5.isEnchantable() && var6.isEnchantable();
-            boolean var9 = this.id_5424(var3) && this.id_5424(var4) && this.id_5424(var5) && this.id_5424(var6);
-            boolean var10 = var1.getOffHandStack().isEmpty();
-            boolean var11 = !var1.getMainHandStack().isEmpty();
-            boolean var12 = !var3.isDamaged() && !var4.isDamaged() && !var5.isDamaged() && !var6.isDamaged();
-            boolean var13 = var1.getHungerManager().getFoodLevel() == 20;
+            ItemStack armorStack = player.getInventory().getArmorStack(0);
+            ItemStack armorStack2 = player.getInventory().getArmorStack(1);
+            ItemStack armorStack3 = player.getInventory().getArmorStack(2);
+            ItemStack armorStack4 = player.getInventory().getArmorStack(3);
+            boolean var7 = !armorStack.isEmpty() && !armorStack2.isEmpty() && !armorStack3.isEmpty() && !armorStack4.isEmpty();
+            boolean var8 = armorStack.isEnchantable() && armorStack2.isEnchantable() && armorStack3.isEnchantable() && armorStack4.isEnchantable();
+            boolean var9 = this.isOf(armorStack) && this.isOf(armorStack2) && this.isOf(armorStack3) && this.isOf(armorStack4);
+            boolean var10 = player.getOffHandStack().isEmpty();
+            boolean var11 = !player.getMainHandStack().isEmpty();
+            boolean var12 = !armorStack.isDamaged() && !armorStack2.isDamaged() && !armorStack3.isDamaged() && !armorStack4.isDamaged();
+            boolean var13 = player.getHungerManager().getFoodLevel() == 20;
             return var7 && var8 && var9 && var10 && var11 && var12 && var13;
         } else {
             return false;
@@ -87,117 +87,117 @@ public class AntiBotModule extends ModuleBase {
     }
 
     private void id_5293() {
-        id_5397.removeIf(AntiBotModule::id_5427);
+        players.removeIf(AntiBotModule::id_5427);
 
-        for (UUID var2 : id_5398) {
-            PlayerEntity var3 = mc.world.getPlayerByUuid(var2);
-            if (var3 != null && !id_5397.contains(var3)) {
-                id_5397.add(var3);
+        for (UUID uuid : newKeySet) {
+            PlayerEntity playerByUuid = mc.world.getPlayerByUuid(uuid);
+            if (playerByUuid != null && !players.contains(playerByUuid)) {
+                players.add(playerByUuid);
             }
         }
     }
 
-    private static boolean id_5428(Set var0, UUID var1) {
-        return !var0.contains(var1);
+    private static boolean id_5428(Set uuids, UUID varU) {
+        return !uuids.contains(varU);
     }
 
-    private void id_5404(Cls_261 var1) {
-        if (Cls_834.id_0025()) {
+    private void onPacketReceive(PacketReceiveEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (var1.id_1704() instanceof PlayerRemoveS2CPacket var2) {
-            var2.profileIds().forEach(this::id_4934);
+        if (event.getPacket() instanceof PlayerRemoveS2CPacket packet) {
+            packet.profileIds().forEach(this::id_4934);
         }
     }
 
     private void id_5410() {
-        HashSet<UUID> var1 = new HashSet<>();
+        HashSet<UUID> uuids = new HashSet<>();
 
-        for (PlayerEntity var3 : mc.world.getPlayers()) {
-            if (var3 != null && var3 != mc.player) {
-                UUID var4 = var3.getUuid();
-                var1.add(var4);
-                if (this.id_1569(var3)) {
-                    int var5 = this.id_5399.merge(var4, 1, Integer::sum);
-                    if (var5 >= this.id_5401.id_0175()) {
-                        id_5398.add(var4);
-                        if (this.id_5400.id_0179()) {
-                            var3.setRemoved(RemovalReason.DISCARDED);
-                            var3.onRemoved();
+        for (PlayerEntity player : mc.world.getPlayers()) {
+            if (player != null && player != mc.player) {
+                UUID uuid = player.getUuid();
+                uuids.add(uuid);
+                if (this.id_1569(player)) {
+                    int var5 = this.map.merge(uuid, 1, Integer::sum);
+                    if (var5 >= this.confirmTicks.getValue()) {
+                        newKeySet.add(uuid);
+                        if (this.removeFromWorld.isEnabled()) {
+                            player.setRemoved(RemovalReason.DISCARDED);
+                            player.onRemoved();
                         }
                     }
                 } else {
-                    this.id_5399.remove(var4);
-                    id_5398.remove(var4);
+                    this.map.remove(uuid);
+                    newKeySet.remove(uuid);
                 }
             }
         }
 
-        this.id_5399.keySet().removeIf(varU -> id_5430(var1, varU));
-        id_5398.removeIf(varU -> id_5428(var1, varU));
+        this.map.keySet().removeIf(varU -> id_5430(uuids, varU));
+        newKeySet.removeIf(varU -> id_5428(uuids, varU));
     }
 
-    private static boolean id_5427(PlayerEntity var0) {
-        return mc.world.getPlayerByUuid(var0.getUuid()) == null || !id_5398.contains(var0.getUuid());
+    private static boolean id_5427(PlayerEntity player) {
+        return mc.world.getPlayerByUuid(player.getUuid()) == null || !newKeySet.contains(player.getUuid());
     }
 
-    private static boolean id_5430(Set var0, UUID var1) {
-        return !var0.contains(var1);
+    private static boolean id_5430(Set uuids, UUID varU) {
+        return !uuids.contains(varU);
     }
 
-    private boolean id_5424(ItemStack var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private boolean isOf(ItemStack armorStack) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return var1.isOf(Items.LEATHER_BOOTS)
-            || var1.isOf(Items.LEATHER_LEGGINGS)
-            || var1.isOf(Items.LEATHER_CHESTPLATE)
-            || var1.isOf(Items.LEATHER_HELMET)
-            || var1.isOf(Items.IRON_BOOTS)
-            || var1.isOf(Items.IRON_LEGGINGS)
-            || var1.isOf(Items.IRON_CHESTPLATE)
-            || var1.isOf(Items.IRON_HELMET);
+        return armorStack.isOf(Items.LEATHER_BOOTS)
+            || armorStack.isOf(Items.LEATHER_LEGGINGS)
+            || armorStack.isOf(Items.LEATHER_CHESTPLATE)
+            || armorStack.isOf(Items.LEATHER_HELMET)
+            || armorStack.isOf(Items.IRON_BOOTS)
+            || armorStack.isOf(Items.IRON_LEGGINGS)
+            || armorStack.isOf(Items.IRON_CHESTPLATE)
+            || armorStack.isOf(Items.IRON_HELMET);
     }
 
-    private static boolean id_5434(UUID var0, PlayerEntity var1) {
-        return var1.getUuid().equals(var0);
+    private static boolean id_5434(UUID uuid, PlayerEntity varP) {
+        return varP.getUuid().equals(uuid);
     }
 
-    private void id_4934(UUID var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void id_4934(UUID uuid) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        this.id_5399.remove(var1);
-        id_5398.remove(var1);
-        id_5397.removeIf(varP -> id_5434(var1, varP));
+        this.map.remove(uuid);
+        newKeySet.remove(uuid);
+        players.removeIf(varP -> id_5434(uuid, varP));
     }
 
-    public static boolean id_5435(UUID var0) {
-        return id_5398.contains(var0);
+    public static boolean id_5435(UUID uuid) {
+        return newKeySet.contains(uuid);
     }
 
-    public static boolean id_5436(Entity var0) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        } else {
-            return var0 instanceof PlayerEntity var1 && id_3137(var1);
-        }
-    }
-
-    public static boolean id_5439(int var0) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public static boolean id_5436(Entity entity2) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return MinecraftClient.getInstance().world == null ? false : MinecraftClient.getInstance().world.getEntityById(var0) instanceof PlayerEntity var2 && id_3137(var2);
+            return entity2 instanceof PlayerEntity entity && isBot(entity);
         }
     }
 
-    public static boolean id_3137(PlayerEntity var0) {
-        return var0 != null && id_5398.contains(var0.getUuid());
+    public static boolean isBot(int var0) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
+            throw null;
+        } else {
+            return MinecraftClient.getInstance().world == null ? false : MinecraftClient.getInstance().world.getEntityById(var0) instanceof PlayerEntity entity && isBot(entity);
+        }
+    }
+
+    public static boolean isBot(PlayerEntity entity) {
+        return entity != null && newKeySet.contains(entity.getUuid());
     }
 }

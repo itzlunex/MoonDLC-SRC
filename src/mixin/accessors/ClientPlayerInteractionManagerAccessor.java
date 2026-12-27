@@ -15,5 +15,5 @@ public interface ClientPlayerInteractionManagerAccessor {
     void setBlockBreakingCooldown(int var1);
 
     @Invoker("sendSequencedPacket")
-    void invokeSendSequencedPacket(ClientWorld var1, SequencedPacketCreator var2);
+    void invokeSendSequencedPacket(ClientWorld world, SequencedPacketCreator sequencedPacketCreator);
 }

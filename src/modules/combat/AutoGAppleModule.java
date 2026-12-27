@@ -3,22 +3,22 @@ package us.m0vy.moondlc.m0vyguard;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
-@ModuleInfo(name = "Auto GApple", category = ModuleCategory.id_2772, desc = "Automatically eats golden apples when low on health")
+@ModuleInfo(name = "Auto GApple", category = ModuleCategory.COMBAT, desc = "Automatically eats golden apples when low on health")
 public class AutoGAppleModule extends ModuleBase {
-    public final Cls_366 healthThreshold = new Cls_366(this, "Health")
-        .id_0154(1.0F)
-        .id_0155(20.0F)
-        .id_0156(0.5F)
-        .id_0157(12.0F);
+    public final SliderSetting healthThreshold = new SliderSetting(this, "Health")
+        .min(1.0F)
+        .max(20.0F)
+        .step(0.5F)
+        .defaultValue(12.0F);
 
     private boolean eating;
-    private final Cls_255<Cls_024> onTick = this::handleTick;
+    private final EventListener<TickEvent> onTick = this::handleTick;
 
-    private void handleTick(Cls_024 event) {
+    private void handleTick(TickEvent event) {
         if (mc.player == null) {
             return;
         }
-        if (mc.player.getHealth() + mc.player.getAbsorptionAmount() <= this.healthThreshold.id_1840()) {
+        if (mc.player.getHealth() + mc.player.getAbsorptionAmount() <= this.healthThreshold.getCurrentValue()) {
             int gappleSlot = -1;
             for (int i = 0; i < 9; i++) {
                 ItemStack stack = mc.player.getInventory().getStack(i);

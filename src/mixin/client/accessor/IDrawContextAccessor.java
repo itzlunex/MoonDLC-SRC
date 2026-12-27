@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(DrawContext.class)
 public interface IDrawContextAccessor {
     @Invoker("drawCooldownProgress")
-    void callDrawCooldownProgress(ItemStack var1, int var2, int var3);
+    void callDrawCooldownProgress(ItemStack item, int var2, int var3);
 
     @Invoker("drawItemBar")
-    void callDrawItemBar(ItemStack var1, int var2, int var3);
+    void callDrawItemBar(ItemStack item, int var2, int var3);
 }

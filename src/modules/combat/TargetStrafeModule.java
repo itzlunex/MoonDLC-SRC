@@ -5,68 +5,68 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.util.math.MathHelper;
 
-@ModuleInfo(name = "TargetStrafe", category = ModuleCategory.id_2772, desc = "Strafes around your Aura combat target")
+@ModuleInfo(name = "TargetStrafe", category = ModuleCategory.COMBAT, desc = "Strafes around your Aura combat target")
 public class TargetStrafeModule extends ModuleBase {
-    private final Cls_575 Cls_824 = new Cls_575(this, "Mode");
-    private final Cls_743 id_7833 = new Cls_743(this.Cls_824, "Matrix");
-    private final Cls_743 id_7834 = new Cls_743(this.Cls_824, "Grim");
-    private final Cls_575 id_7835 = new Cls_575(this, "Grim Point", this::id_7836);
-    private final Cls_743 id_7837 = new Cls_743(this.id_7835, "Cube");
-    private final Cls_743 id_7838 = new Cls_743(this.id_7835, "Center");
-    private final Cls_743 id_4143 = new Cls_743(this.id_7835, "Circle");
-    private final Cls_575 id_2981 = new Cls_575(this, "Matrix Point", this::Cls_218);
-    private final Cls_743 id_3369 = new Cls_743(this.id_2981, "Circle");
-    private final Cls_743 id_7839 = new Cls_743(this.id_2981, "Cube");
-    private final Cls_575 id_7840 = new Cls_575(this, "Direction");
-    private final Cls_743 id_7841 = new Cls_743(this.id_7840, "Clockwise");
-    private final Cls_743 id_7842 = new Cls_743(this.id_7840, "Counterclockwise");
-    private final Cls_743 id_7843 = new Cls_743(this.id_7840, "Random");
-    private final Cls_214 id_7844 = new Cls_214(this, "Auto Jump").id_0305(true);
-    private final Cls_214 id_3904 = new Cls_214(this, "Only Key Pressed").id_0305(false);
-    private final Cls_214 id_7845 = new Cls_214(this, "In Front Of Target").id_0305(false);
-    private final Cls_366 id_7846 = new Cls_366(this, "Grim Radius", this::id_4486)
-        .id_0154(0.1F)
-        .id_0155(1.5F)
-        .id_0156(0.01F)
-        .id_0157(0.87F);
-    private final Cls_366 id_6050 = new Cls_366(this, "Matrix Radius", this::id_6474)
-        .id_0154(0.1F)
-        .id_0155(7.0F)
-        .id_0156(0.01F)
-        .id_0157(2.5F);
-    private final Cls_366 Cls_452 = new Cls_366(this, "Matrix Speed", this::id_7847)
-        .id_0154(0.1F)
-        .id_0155(1.0F)
-        .id_0156(0.01F)
-        .id_0157(0.3F);
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    private final ModeOption matrix = new ModeOption(this.mode, "Matrix");
+    private final ModeOption grim = new ModeOption(this.mode, "Grim");
+    private final ModeSetting grimPoint = new ModeSetting(this, "Grim Point", this::id_7836);
+    private final ModeOption cube = new ModeOption(this.grimPoint, "Cube");
+    private final ModeOption center = new ModeOption(this.grimPoint, "Center");
+    private final ModeOption circle = new ModeOption(this.grimPoint, "Circle");
+    private final ModeSetting matrixPoint = new ModeSetting(this, "Matrix Point", this::Cls_218);
+    private final ModeOption circleOption = new ModeOption(this.matrixPoint, "Circle");
+    private final ModeOption cubeOption = new ModeOption(this.matrixPoint, "Cube");
+    private final ModeSetting direction = new ModeSetting(this, "Direction");
+    private final ModeOption clockwise = new ModeOption(this.direction, "Clockwise");
+    private final ModeOption counterclockwise = new ModeOption(this.direction, "Counterclockwise");
+    private final ModeOption random = new ModeOption(this.direction, "Random");
+    private final BooleanSetting autoJump = new BooleanSetting(this, "Auto Jump").defaultValue(true);
+    private final BooleanSetting onlyKeyPressed = new BooleanSetting(this, "Only Key Pressed").defaultValue(false);
+    private final BooleanSetting inFrontOfTarget = new BooleanSetting(this, "In Front Of Target").defaultValue(false);
+    private final SliderSetting grimRadius = new SliderSetting(this, "Grim Radius", this::id_4486)
+        .min(0.1F)
+        .max(1.5F)
+        .step(0.01F)
+        .defaultValue(0.87F);
+    private final SliderSetting matrixRadius = new SliderSetting(this, "Matrix Radius", this::id_6474)
+        .min(0.1F)
+        .max(7.0F)
+        .step(0.01F)
+        .defaultValue(2.5F);
+    private final SliderSetting matrixSpeed = new SliderSetting(this, "Matrix Speed", this::id_7847)
+        .min(0.1F)
+        .max(1.0F)
+        .step(0.01F)
+        .defaultValue(0.3F);
     private int id_0746 = 0;
-    private final Cls_255<Cls_517> id_0744 = this::id_7303;
-    private final Cls_255<Cls_024> id_7848 = this::id_0202;
+    private final EventListener<MoveFixEvent> moveFixListener = this::onMoveFix;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_4660 = -134783599;
     private static final int id_7849 = -825708889;
 
     @Override
-    public void nt() {
+    public void onEnable() {
         this.id_0746 = 0;
     }
 
-    private LivingEntity id_7852() {
-        return Cls_052.id_1118();
+    private LivingEntity getEntity() {
+        return TargetUtil.getEntity();
     }
 
-    private Vec3d[] id_7853(Vec3d var1, Vec3d var2, double var3) {
+    private Vec3d[] computePositions(Vec3d pos2, Vec3d pos, double matrixRadius) {
         return new Vec3d[]{
-            new Vec3d(var1.x - var3, var2.y, var1.z - var3),
-            new Vec3d(var1.x - var3, var2.y, var1.z + var3),
-            new Vec3d(var1.x + var3, var2.y, var1.z + var3),
-            new Vec3d(var1.x + var3, var2.y, var1.z - var3)
+            new Vec3d(pos2.x - matrixRadius, pos.y, pos2.z - matrixRadius),
+            new Vec3d(pos2.x - matrixRadius, pos.y, pos2.z + matrixRadius),
+            new Vec3d(pos2.x + matrixRadius, pos.y, pos2.z + matrixRadius),
+            new Vec3d(pos2.x + matrixRadius, pos.y, pos2.z - matrixRadius)
         };
     }
 
-    private int id_7856() {
-        if (this.id_7842.id_0328()) {
+    private int getDirection() {
+        if (this.counterclockwise.isSelected()) {
             return -1;
-        } else if (this.id_7843.id_0328()) {
+        } else if (this.random.isSelected()) {
             return System.currentTimeMillis() / 3000L % 2L == 0L ? 1 : -1;
         } else {
             return 1;
@@ -74,78 +74,78 @@ public class TargetStrafeModule extends ModuleBase {
     }
 
     private boolean id_7836() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_7834.id_0328();
+            return !this.grim.isSelected();
         }
     }
 
     private boolean Cls_218() {
-        return !this.id_7833.id_0328();
+        return !this.matrix.isSelected();
     }
 
-    private void id_0202(Cls_024 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onTick(TickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
         if (mc.player != null && mc.world != null) {
-            if (this.id_7833.id_0328()) {
-                LivingEntity var2 = this.id_7852();
-                if (var2 != null
-                    && var2.isAlive()
-                    && !(mc.player.distanceTo(var2) > 6.0)) {
-                    if (!this.id_3904.id_0179() || this.id_3877()) {
-                        if (this.id_7844.id_0179() && mc.player.isOnGround()) {
+            if (this.matrix.isSelected()) {
+                LivingEntity entity = this.getEntity();
+                if (entity != null
+                    && entity.isAlive()
+                    && !(mc.player.distanceTo(entity) > 6.0)) {
+                    if (!this.onlyKeyPressed.isEnabled() || this.isPressed()) {
+                        if (this.autoJump.isEnabled() && mc.player.isOnGround()) {
                             mc.player.jump();
                         }
 
-                        Vec3d var3 = mc.player.getPos();
-                        Vec3d var4 = var2.getPos();
-                        double var5 = this.id_6050.id_0175();
-                        int var7 = this.id_7856();
-                        double var8 = this.Cls_452.id_0175();
-                        if (this.id_7845.id_0179()) {
-                            float var22 = var2.getYaw();
-                            double var23 = var4.x - Math.sin(Math.toRadians(var22)) * var5 * var7;
-                            double var25 = var4.z + Math.cos(Math.toRadians(var22)) * var5 * var7;
-                            float var15 = (float)Math.toDegrees(Math.atan2(var25 - var3.z, var23 - var3.x))
+                        Vec3d pos = mc.player.getPos();
+                        Vec3d pos2 = entity.getPos();
+                        double matrixRadius = this.matrixRadius.getValue();
+                        int direction = this.getDirection();
+                        double matrixSpeed = this.matrixSpeed.getValue();
+                        if (this.inFrontOfTarget.isEnabled()) {
+                            float yaw = entity.getYaw();
+                            double var23 = pos2.x - Math.sin(Math.toRadians(yaw)) * matrixRadius * direction;
+                            double var25 = pos2.z + Math.cos(Math.toRadians(yaw)) * matrixRadius * direction;
+                            float var15 = (float)Math.toDegrees(Math.atan2(var25 - pos.z, var23 - pos.x))
                                 - 90.0F;
                             mc.player
                                 .setVelocity(
-                                    -Math.sin(Math.toRadians(var15)) * var8, mc.player.getVelocity().y, Math.cos(Math.toRadians(var15)) * var8
+                                    -Math.sin(Math.toRadians(var15)) * matrixSpeed, mc.player.getVelocity().y, Math.cos(Math.toRadians(var15)) * matrixSpeed
                                 );
                         } else {
-                            if (this.id_7839.id_0328()) {
-                                Vec3d[] var10 = this.id_7853(var4, var3, var5);
-                                if (var3.distanceTo(var10[this.id_0746]) < 0.5) {
-                                    this.id_0746 = (this.id_0746 + var7 + var10.length) % var10.length;
+                            if (this.cubeOption.isSelected()) {
+                                Vec3d[] positions = this.computePositions(pos2, pos, matrixRadius);
+                                if (pos.distanceTo(positions[this.id_0746]) < 0.5) {
+                                    this.id_0746 = (this.id_0746 + direction + positions.length) % positions.length;
                                 }
 
-                                Vec3d var11 = var10[this.id_0746];
-                                Vec3d var12 = var11.subtract(var3).normalize();
-                                float var13 = (float)Math.toDegrees(Math.atan2(var12.z, var12.x))
+                                Vec3d position = positions[this.id_0746];
+                                Vec3d position2 = position.subtract(pos).normalize();
+                                float var13 = (float)Math.toDegrees(Math.atan2(position2.z, position2.x))
                                     - 90.0F;
                                 mc.player
                                     .setVelocity(
-                                        -Math.sin(Math.toRadians(var13)) * var8,
+                                        -Math.sin(Math.toRadians(var13)) * matrixSpeed,
                                         mc.player.getVelocity().y,
-                                        Math.cos(Math.toRadians(var13)) * var8
+                                        Math.cos(Math.toRadians(var13)) * matrixSpeed
                                     );
                             } else {
-                                double var20 = Math.atan2(var3.z - var4.z, var3.x - var4.x);
-                                var20 += var7 * var8 / Math.max(var3.distanceTo(var4), var5);
-                                double var24 = var4.x + var5 * Math.cos(var20);
-                                double var14 = var4.z + var5 * Math.sin(var20);
-                                float var16 = (float)Math.toDegrees(Math.atan2(var14 - var3.z, var24 - var3.x))
+                                double var20 = Math.atan2(pos.z - pos2.z, pos.x - pos2.x);
+                                var20 += direction * matrixSpeed / Math.max(pos.distanceTo(pos2), matrixRadius);
+                                double var24 = pos2.x + matrixRadius * Math.cos(var20);
+                                double var14 = pos2.z + matrixRadius * Math.sin(var20);
+                                float var16 = (float)Math.toDegrees(Math.atan2(var14 - pos.z, var24 - pos.x))
                                     - 90.0F;
                                 mc.player
                                     .setVelocity(
-                                        -Math.sin(Math.toRadians(var16)) * var8,
+                                        -Math.sin(Math.toRadians(var16)) * matrixSpeed,
                                         mc.player.getVelocity().y,
-                                        Math.cos(Math.toRadians(var16)) * var8
+                                        Math.cos(Math.toRadians(var16)) * matrixSpeed
                                     );
                             }
                         }
@@ -155,14 +155,14 @@ public class TargetStrafeModule extends ModuleBase {
         }
     }
 
-    private boolean id_3877() {
+    private boolean isPressed() {
         int var6 = !mc.options.forwardKey.isPressed()
                 && !mc.options.backKey.isPressed()
                 && !mc.options.leftKey.isPressed()
                 && !mc.options.rightKey.isPressed()
             ? 0
             : 1;
-        if (Cls_834.id_0661() == 0) {
+        if (LauncherSession.getStateCode() == 0) {
             var6 ^= 25163;
         }
 
@@ -170,92 +170,92 @@ public class TargetStrafeModule extends ModuleBase {
     }
 
     private boolean id_7847() {
-        return !this.id_7833.id_0328();
+        return !this.matrix.isSelected();
     }
 
-    private void id_7303(Cls_517 var1) {
-        if (Cls_834.id_0025()) {
+    private void onMoveFix(MoveFixEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null && mc.world != null) {
-            if (this.id_7834.id_0328()) {
-                LivingEntity var2 = this.id_7852();
-                if (var2 != null
-                    && var2.isAlive()
-                    && !(mc.player.distanceTo(var2) > 6.0)) {
-                    if (!this.id_3904.id_0179() || this.id_3877()) {
-                        Vec3d var3 = mc.player.getPos();
-                        Vec3d var4 = var2.getPos();
-                        double var5 = this.id_7846.id_0175();
-                        int var7 = this.id_7856();
-                        Vec3d var8;
-                        if (this.id_7845.id_0179()) {
-                            float var9 = var2.getYaw();
-                            if (this.id_7838.id_0328()) {
-                                var8 = var4.add(-Math.sin(Math.toRadians(var9)) * var5 * var7, 0.0, Math.cos(Math.toRadians(var9)) * var5 * var7);
+            if (this.grim.isSelected()) {
+                LivingEntity entity = this.getEntity();
+                if (entity != null
+                    && entity.isAlive()
+                    && !(mc.player.distanceTo(entity) > 6.0)) {
+                    if (!this.onlyKeyPressed.isEnabled() || this.isPressed()) {
+                        Vec3d pos = mc.player.getPos();
+                        Vec3d pos2 = entity.getPos();
+                        double grimRadius = this.grimRadius.getValue();
+                        int direction = this.getDirection();
+                        Vec3d position;
+                        if (this.inFrontOfTarget.isEnabled()) {
+                            float yaw = entity.getYaw();
+                            if (this.center.isSelected()) {
+                                position = pos2.add(-Math.sin(Math.toRadians(yaw)) * grimRadius * direction, 0.0, Math.cos(Math.toRadians(yaw)) * grimRadius * direction);
                             } else {
                                 double var10 = Math.cos(System.currentTimeMillis() / 500.0)
-                                    * var5
-                                    * var7;
-                                var8 = var4.add(
-                                    -Math.sin(Math.toRadians(var9)) * var5 + Math.cos(Math.toRadians(var9)) * var10,
+                                    * grimRadius
+                                    * direction;
+                                position = pos2.add(
+                                    -Math.sin(Math.toRadians(yaw)) * grimRadius + Math.cos(Math.toRadians(yaw)) * var10,
                                     0.0,
-                                    Math.cos(Math.toRadians(var9)) * var5 + Math.sin(Math.toRadians(var9)) * var10
+                                    Math.cos(Math.toRadians(yaw)) * grimRadius + Math.sin(Math.toRadians(yaw)) * var10
                                 );
                             }
-                        } else if (this.id_7837.id_0328()) {
-                            Vec3d[] var17 = this.id_7853(var4, var3, var5);
-                            if (var3.distanceTo(var17[this.id_0746]) < 0.5) {
-                                this.id_0746 = (this.id_0746 + var7 + var17.length) % var17.length;
+                        } else if (this.cube.isSelected()) {
+                            Vec3d[] positions = this.computePositions(pos2, pos, grimRadius);
+                            if (pos.distanceTo(positions[this.id_0746]) < 0.5) {
+                                this.id_0746 = (this.id_0746 + direction + positions.length) % positions.length;
                             }
 
-                            var8 = var17[this.id_0746];
-                        } else if (this.id_4143.id_0328()) {
+                            position = positions[this.id_0746];
+                        } else if (this.circle.isSelected()) {
                             double var18 = System.currentTimeMillis() % 3600L
                                 / 3600.0
                                 * 4.0
                                 * 3.141592653589793;
-                            double var11 = var7 > 0 ? var18 : 6.283185307179586 - var18;
-                            var8 = new Vec3d(var4.x + Math.cos(var11) * var5, var3.y, var4.z + Math.sin(var11) * var5);
+                            double var11 = direction > 0 ? var18 : 6.283185307179586 - var18;
+                            position = new Vec3d(pos2.x + Math.cos(var11) * grimRadius, pos.y, pos2.z + Math.sin(var11) * grimRadius);
                         } else {
-                            var8 = new Vec3d(var4.x, var3.y, var4.z);
+                            position = new Vec3d(pos2.x, pos.y, pos2.z);
                         }
 
-                        Vec3d var19 = var8.subtract(var3).normalize();
-                        float var20 = (float)Math.toDegrees(Math.atan2(var19.z, var19.x)) - 90.0F;
+                        Vec3d position2 = position.subtract(pos).normalize();
+                        float var20 = (float)Math.toDegrees(Math.atan2(position2.z, position2.x)) - 90.0F;
                         float var21 = MathHelper.wrapDegrees(var20 - mc.player.getYaw());
-                        float var12 = 0.0F;
-                        float var13 = 0.0F;
+                        float forward = 0.0F;
+                        float strafe = 0.0F;
                         if (var21 >= -22.5F && var21 < 22.5F) {
-                            var12 = 1.0F;
+                            forward = 1.0F;
                         } else if (var21 >= 22.5F && var21 < 67.5F) {
-                            var12 = 1.0F;
-                            var13 = -1.0F;
+                            forward = 1.0F;
+                            strafe = -1.0F;
                         } else if (var21 >= 67.5F
                             && var21 < 112.5F) {
-                            var13 = -1.0F;
+                            strafe = -1.0F;
                         } else if (var21 >= 112.5F
                             && var21 < 157.5F) {
-                            var12 = -1.0F;
-                            var13 = -1.0F;
+                            forward = -1.0F;
+                            strafe = -1.0F;
                         } else if (var21 >= -67.5F && var21 < -22.5F) {
-                            var12 = 1.0F;
-                            var13 = 1.0F;
+                            forward = 1.0F;
+                            strafe = 1.0F;
                         } else if (var21 >= -112.5F && var21 < -67.5F) {
-                            var13 = 1.0F;
+                            strafe = 1.0F;
                         } else if (var21 >= -157.5F
                             && var21 < -112.5F) {
-                            var12 = -1.0F;
-                            var13 = 1.0F;
+                            forward = -1.0F;
+                            strafe = 1.0F;
                         } else {
-                            var12 = -1.0F;
+                            forward = -1.0F;
                         }
 
-                        var1.id_0511(var12);
-                        var1.id_0512(var13);
-                        if (this.id_7844.id_0179() && mc.player.isOnGround()) {
-                            var1.id_2188(true);
+                        event.setForward(forward);
+                        event.setStrafe(strafe);
+                        if (this.autoJump.isEnabled() && mc.player.isOnGround()) {
+                            event.setJump(true);
                         }
                     }
                 }
@@ -264,17 +264,17 @@ public class TargetStrafeModule extends ModuleBase {
     }
 
     private boolean id_6474() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_7833.id_0328();
+            return !this.matrix.isSelected();
         }
     }
 
     private boolean id_4486() {
-        int var4 = !this.id_7834.id_0328() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.grim.isSelected() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 9151;
         }
 

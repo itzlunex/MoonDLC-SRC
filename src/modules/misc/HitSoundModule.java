@@ -6,55 +6,55 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.mob.Monster;
 import net.minecraft.entity.player.PlayerEntity;
 
-@ModuleInfo(name = "Hit Sound", category = ModuleCategory.id_2775, desc = "Plays a sound when you hit an entity")
+@ModuleInfo(name = "Hit Sound", category = ModuleCategory.MISC, desc = "Plays a sound when you hit an entity")
 public class HitSoundModule extends ModuleBase {
-    private final Cls_575 Cls_072 = new Cls_575(this, "Sound");
-    private final Cls_743 id_0439 = new Cls_743(this.Cls_072, "Sword");
-    private final Cls_743 id_0440 = new Cls_743(this.Cls_072, "Sound");
-    private final Cls_743 id_0441 = new Cls_743(this.Cls_072, "Bubble");
-    private final Cls_743 id_0442 = new Cls_743(this.Cls_072, "Metallic");
-    private final Cls_743 id_0443 = new Cls_743(this.Cls_072, "Bell");
-    private final Cls_743 id_0444 = new Cls_743(this.Cls_072, "Hit4");
-    private final Cls_366 id_0445 = new Cls_366(this, "Volume")
-        .id_0154(1.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F)
-        .id_0157(80.0F);
-    private final Cls_214 id_0446 = new Cls_214(this, "Players").id_0305(true);
-    private final Cls_214 id_0447 = new Cls_214(this, "Mobs").id_0305(true);
-    private final Cls_214 id_0448 = new Cls_214(this, "Animals").id_0305(false);
-    private final Cls_255<Cls_048> ProtectModule = this::id_0449;
+    private final ModeSetting sound = new ModeSetting(this, "Sound");
+    private final ModeOption sword = new ModeOption(this.sound, "Sword");
+    private final ModeOption soundOption = new ModeOption(this.sound, "Sound");
+    private final ModeOption bubble = new ModeOption(this.sound, "Bubble");
+    private final ModeOption metallic = new ModeOption(this.sound, "Metallic");
+    private final ModeOption bell = new ModeOption(this.sound, "Bell");
+    private final ModeOption hit4 = new ModeOption(this.sound, "Hit4");
+    private final SliderSetting volume = new SliderSetting(this, "Volume")
+        .min(1.0F)
+        .max(100.0F)
+        .step(1.0F)
+        .defaultValue(80.0F);
+    private final BooleanSetting players = new BooleanSetting(this, "Players").defaultValue(true);
+    private final BooleanSetting mobs = new BooleanSetting(this, "Mobs").defaultValue(true);
+    private final BooleanSetting animals = new BooleanSetting(this, "Animals").defaultValue(false);
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
     private static final int id_0450 = 191208260;
     private static final int id_0451 = -1710216978;
 
-    private void id_0449(Cls_048 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onAttackEntity(AttackEntityEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        Entity var2 = var1.id_0453();
-        if (var2 != null && var2 instanceof LivingEntity) {
-            if (!(var2 instanceof PlayerEntity) || this.id_0446.id_0179()) {
-                if (!(var2 instanceof Monster) || this.id_0447.id_0179()) {
-                    if (!(var2 instanceof AnimalEntity) || this.id_0448.id_0179()) {
-                        String var3;
-                        if (this.id_0439.id_0328()) {
-                            var3 = "sword.wav";
-                        } else if (this.id_0440.id_0328()) {
-                            var3 = "sound.wav";
-                        } else if (this.id_0441.id_0328()) {
-                            var3 = "bubble.wav";
-                        } else if (this.id_0442.id_0328()) {
-                            var3 = "metallic.wav";
-                        } else if (this.id_0443.id_0328()) {
-                            var3 = "bell.wav";
-                        } else if (this.id_0444.id_0328()) {
-                            var3 = "hit4.wav";
+        Entity target = event.getTarget();
+        if (target != null && target instanceof LivingEntity) {
+            if (!(target instanceof PlayerEntity) || this.players.isEnabled()) {
+                if (!(target instanceof Monster) || this.mobs.isEnabled()) {
+                    if (!(target instanceof AnimalEntity) || this.animals.isEnabled()) {
+                        String text;
+                        if (this.sword.isSelected()) {
+                            text = "sword.wav";
+                        } else if (this.soundOption.isSelected()) {
+                            text = "sound.wav";
+                        } else if (this.bubble.isSelected()) {
+                            text = "bubble.wav";
+                        } else if (this.metallic.isSelected()) {
+                            text = "metallic.wav";
+                        } else if (this.bell.isSelected()) {
+                            text = "bell.wav";
+                        } else if (this.hit4.isSelected()) {
+                            text = "hit4.wav";
                         } else {
-                            var3 = "sword.wav";
+                            text = "sword.wav";
                         }
 
-                        Cls_540.id_0454(var3, (int)this.id_0445.id_0175());
+                        SoundPlayer.id_0454(text, (int)this.volume.getValue());
                     }
                 }
             }

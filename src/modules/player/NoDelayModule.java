@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "NoDelay", category = ModuleCategory.id_2774, desc = "Configures local action cooldowns")
+@ModuleInfo(name = "NoDelay", category = ModuleCategory.PLAYER, desc = "Configures local action cooldowns")
 public class NoDelayModule extends ModuleBase {
     public int nbf() {
         return 0;
@@ -10,11 +10,11 @@ public class NoDelayModule extends ModuleBase {
         return 0;
     }
 
-    public Cls_214 ncU() {
+    public BooleanSetting ncU() {
         return null;
     }
 
-    public Cls_214 neu() {
+    public BooleanSetting neu() {
         return null;
     }
 
@@ -26,11 +26,11 @@ public class NoDelayModule extends ModuleBase {
         return 0;
     }
 
-    public Cls_214 nhT() {
+    public BooleanSetting nhT() {
         return null;
     }
 
-    public Cls_214 nbL() {
+    public BooleanSetting nbL() {
         return null;
     }
 }

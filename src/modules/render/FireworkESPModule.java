@@ -13,57 +13,57 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.client.gui.DrawContext;
 import org.joml.Vector2f;
 
-@ModuleInfo(name = "Firework ESP", category = ModuleCategory.Cls_213, desc = "Shows indicators where fireworks were launched")
+@ModuleInfo(name = "Firework ESP", category = ModuleCategory.RENDER, desc = "Shows indicators where fireworks were launched")
 public class FireworkESPModule extends ModuleBase {
-    private static FireworkESPModule id_5085;
-    private final Cls_366 id_1708 = new Cls_366(this, "Fade Time (ms)")
-        .id_0154(500.0F)
-        .id_0155(5000.0F)
-        .id_0156(100.0F)
-        .id_0157(1400.0F);
-    private final Map<Integer, Cls_558> id_3098 = new ConcurrentHashMap<>();
-    private final Cls_255<Cls_657> id_5091 = this::Cls_023;
-    private final Cls_255<Cls_021> id_5092 = this::id_5093;
+    private static FireworkESPModule instance;
+    private final SliderSetting fadeTimeMs = new SliderSetting(this, "Fade Time (ms)")
+        .min(500.0F)
+        .max(5000.0F)
+        .step(100.0F)
+        .defaultValue(1400.0F);
+    private final Map<Integer, FireworkEntry> fireworkEntryMap = new ConcurrentHashMap<>();
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_0007 = -560385190;
     private static final int id_5094 = -348033659;
 
     public FireworkESPModule() {
-        id_5085 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        this.id_3098.clear();
+    public void onEnable() {
+        this.fireworkEntryMap.clear();
     }
 
     @Override
-    public void nc() {
-        this.id_3098.clear();
+    public void onDisable() {
+        this.fireworkEntryMap.clear();
     }
 
-    private void CrossHairModule(DrawContext var1, ItemStack var2, float var3, float var4, float var5, float var6) {
-        var1.getMatrices().push();
-        var1.getMatrices().translate(var3, var4, 0.0F);
-        var1.getMatrices().scale(var5, var5, 1.0F);
+    private void drawItem(DrawContext context, ItemStack item, float x, float y, float x2, float var6) {
+        context.getMatrices().push();
+        context.getMatrices().translate(x, y, 0.0F);
+        context.getMatrices().scale(x2, x2, 1.0F);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, Math.max(0.0F, Math.min(1.0F, var6)));
 
         try {
-            var1.drawItem(var2, 0, 0);
-        } catch (Exception var8) {
+            context.drawItem(item, 0, 0);
+        } catch (Exception exception) {
         }
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.disableBlend();
-        var1.getMatrices().pop();
+        context.getMatrices().pop();
     }
 
-    private int Cls_246(float var1, int var2) {
+    private int scaleToRange(float var1, int var2) {
         return Math.max(0, Math.min(var2, Math.round(var2 * var1)));
     }
 
-    private void Cls_023(Cls_657 var1) {
+    private void onRender3D(Render3DEvent event) {
         if (mc.player != null) {
             if (mc.world != null) {
                 this.id_3871();
@@ -72,48 +72,48 @@ public class FireworkESPModule extends ModuleBase {
         }
     }
 
-    private void id_5093(Cls_021 var1) {
+    private void onRender2D(Render2DEvent event) {
         if (mc.player != null && mc.world != null) {
-            this.id_5098(var1.id_0821(), var1.Cls_077());
+            this.drawFireworkEntry(event.getContext(), event.getTickDelta());
         }
     }
 
-    private void id_5099(DrawContext var1, Cls_558 var2, float var3, float var4, float var5) {
-        int var6 = this.Cls_246(var5, 255);
-        float var7 = Cls_121.id_1879.id_1795("Firework", 7.1F);
-        float var8 = 19.3F + var7;
-        float var9 = var3 - var8 / 2.0F;
-        float var10 = var4 - 12.0F - 6.0F;
-        Color var11 = new Color(0, 0, 0, this.Cls_246(var5, 100));
-        Color var12 = this.id_5100(Cls_217.id_1880(), var6);
-        Cls_097.id_1970(var1.getMatrices(), var9, var10, var8, 12.0F, Cls_691.all(1.7F), Cls_349.id_1261(var11.getRGB()));
-        float var13 = var9 + 4.0F;
-        float var14 = var10 + 1.5999999F;
-        this.CrossHairModule(var1, this.id_5101(var2), var13, var14, 0.55F, var5);
-        Cls_121.id_1879.id_1789(var1.getMatrices(), "Firework", var13 + 8.8F + 2.5F, var10 + 2.1F, 7.1F, var12, 0.0F);
+    private void drawFireworkEntry(DrawContext context, FireworkEntry fireworkEntry, float x3, float y3, float var5) {
+        int var6 = this.scaleToRange(var5, 255);
+        float width = Fonts.PRODUCT_SANS_BOLD.getWidth("Firework", 7.1F);
+        float width2 = 19.3F + width;
+        float x = x3 - width2 / 2.0F;
+        float y = y3 - 12.0F - 6.0F;
+        Color color = new Color(0, 0, 0, this.scaleToRange(var5, 100));
+        Color color2 = this.computeColor(ThemeColorUtil.getSecondaryColor(), var6);
+        RenderUtil.drawRoundedRect(context.getMatrices(), x, y, width2, 12.0F, BorderRadius.all(1.7F), ClientColor.fromArgb(color.getRGB()));
+        float x2 = x + 4.0F;
+        float y2 = y + 1.5999999F;
+        this.drawItem(context, this.computeStack(fireworkEntry), x2, y2, 0.55F, var5);
+        Fonts.PRODUCT_SANS_BOLD.draw(context.getMatrices(), "Firework", x2 + 8.8F + 2.5F, y + 2.1F, 7.1F, color2, 0.0F);
     }
 
-    private static boolean id_5102(long var0, long var2, Entry<Integer, Cls_558> var4) {
-        return var0 - ((Cls_558)var4.getValue()).id_0845 > var2;
+    private static boolean id_5102(long now, long fadeTimeMs, Entry<Integer, FireworkEntry> entry) {
+        return now - ((FireworkEntry)entry.getValue()).lastTime > fadeTimeMs;
     }
 
-    private void id_5098(DrawContext var1, float var2) {
-        long var3 = System.currentTimeMillis();
-        long var5 = (long)this.id_1708.id_1840();
+    private void drawFireworkEntry(DrawContext context, float tickDelta) {
+        long now = System.currentTimeMillis();
+        long fadeTimeMs = (long)this.fadeTimeMs.getCurrentValue();
         int var7 = 0;
 
-        for (Entry<Integer, Cls_558> var9 : this.id_3098.entrySet()) {
+        for (Entry<Integer, FireworkEntry> entry : this.fireworkEntryMap.entrySet()) {
             if (var7 >= 15) {
                 break;
             }
 
-            Cls_558 var10 = (Cls_558)var9.getValue();
-            long var11 = var3 - var10.id_0845;
-            if (var11 <= var5) {
-                Vector2f var13 = Cls_047.id_1063(new Vec3d(var10.id_4507, var10.Cls_522, var10.id_5103));
-                if (var13.x != 3.4028235E38F && var13.y != 3.4028235E38F) {
-                    float var14 = 1.0F - (float)var11 / (float)var5;
-                    this.id_5099(var1, var10, var13.x, var13.y, var14);
+            FireworkEntry fireworkEntry = (FireworkEntry)entry.getValue();
+            long var11 = now - fireworkEntry.lastTime;
+            if (var11 <= fadeTimeMs) {
+                Vector2f vector2f = WorldToScreen.computeVector2f(new Vec3d(fireworkEntry.x, fireworkEntry.y, fireworkEntry.z));
+                if (vector2f.x != 3.4028235E38F && vector2f.y != 3.4028235E38F) {
+                    float var14 = 1.0F - (float)var11 / (float)fadeTimeMs;
+                    this.drawFireworkEntry(context, fireworkEntry, vector2f.x, vector2f.y, var14);
                     var7++;
                 }
             }
@@ -121,14 +121,14 @@ public class FireworkESPModule extends ModuleBase {
     }
 
     private void id_3871() {
-        long var1 = System.currentTimeMillis();
-        long var3 = (long)this.id_1708.id_1840();
-        this.id_3098.entrySet().removeIf(var4 -> id_5102(var1, var3, var4));
-        if (this.id_3098.size() < 15) {
-            for (Entity var6 : mc.world.getEntities()) {
-                if (var6 instanceof FireworkRocketEntity var7 && !this.id_3098.containsKey(var7.getId())) {
-                    this.id_3098.put(var7.getId(), new Cls_558(var7.getX(), var7.getY(), var7.getZ(), var1, var7.getStack()));
-                    if (this.id_3098.size() >= 15) {
+        long now = System.currentTimeMillis();
+        long fadeTimeMs = (long)this.fadeTimeMs.getCurrentValue();
+        this.fireworkEntryMap.entrySet().removeIf(entry -> id_5102(now, fadeTimeMs, entry));
+        if (this.fireworkEntryMap.size() < 15) {
+            for (Entity entity : mc.world.getEntities()) {
+                if (entity instanceof FireworkRocketEntity fireworkRocketEntity && !this.fireworkEntryMap.containsKey(fireworkRocketEntity.getId())) {
+                    this.fireworkEntryMap.put(fireworkRocketEntity.getId(), new FireworkEntry(fireworkRocketEntity.getX(), fireworkRocketEntity.getY(), fireworkRocketEntity.getZ(), now, fireworkRocketEntity.getStack()));
+                    if (this.fireworkEntryMap.size() >= 15) {
                         break;
                     }
                 }
@@ -136,35 +136,35 @@ public class FireworkESPModule extends ModuleBase {
         }
     }
 
-    private Color id_5100(Color var1, int var2) {
-        Color var3 = null;
+    private Color computeColor(Color secondaryColor, int var2) {
+        Color color = null;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        var3 = new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), Math.max(0, Math.min(255, var2)));
-        return var3;
+        color = new Color(secondaryColor.getRed(), secondaryColor.getGreen(), secondaryColor.getBlue(), Math.max(0, Math.min(255, var2)));
+        return color;
     }
 
-    private ItemStack id_5101(Cls_558 var1) {
-        ItemStack var2 = null;
+    private ItemStack computeStack(FireworkEntry fireworkEntry) {
+        ItemStack stack = null;
 
         block1: {
-            if (var1.id_5108 != null) {
-                if (!var1.id_5108.isEmpty()) {
-                    var2 = var1.id_5108;
+            if (fireworkEntry.stack != null) {
+                if (!fireworkEntry.stack.isEmpty()) {
+                    stack = fireworkEntry.stack;
                     break block1;
                 }
             }
 
-            var2 = new ItemStack(Items.FIREWORK_ROCKET);
+            stack = new ItemStack(Items.FIREWORK_ROCKET);
         }
 
-        return var2;
+        return stack;
     }
 
-    public static FireworkESPModule id_5110() {
-        return id_5085;
+    public static FireworkESPModule getInstance() {
+        return instance;
     }
 }

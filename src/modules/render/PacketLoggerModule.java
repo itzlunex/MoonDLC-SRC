@@ -17,104 +17,104 @@ import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGr
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.LookAndOnGround;
 
-@ModuleInfo(name = "Packet Logger", category = ModuleCategory.Cls_213, desc = "Logs outgoing packets to chat/console for debugging")
+@ModuleInfo(name = "Packet Logger", category = ModuleCategory.RENDER, desc = "Logs outgoing packets to chat/console for debugging")
 public class PacketLoggerModule extends ModuleBase {
-    private long id_8367 = 0L;
+    private long lastTime = 0L;
     private int id_8368 = 0;
-    private final Cls_255<Cls_729> id_8369 = this::id_8370;
+    private final EventListener<PacketSendEvent> packetSendListener = this::onPacketSend;
     private static final int Cls_049 = 2048053497;
     private static final int id_3739 = -1591532940;
 
     @Override
-    public void nt() {
-        this.id_8376("Packet Logger Enabled. Logging C2S packets.");
+    public void onEnable() {
+        this.sendMessage("Packet Logger Enabled. Logging C2S packets.");
         this.id_8368 = 0;
-        this.id_8367 = System.currentTimeMillis();
+        this.lastTime = System.currentTimeMillis();
     }
 
-    private void id_8370(Cls_729 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onPacketSend(PacketSendEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        Packet var2 = var1.id_2280();
-        long var3 = System.currentTimeMillis();
-        if (var3 - this.id_8367 > 40L) {
+        Packet packet = event.getPacket();
+        long now = System.currentTimeMillis();
+        if (now - this.lastTime > 40L) {
             this.id_8368++;
         }
 
-        this.id_8367 = var3;
-        String var5 = null;
-        if (var2 instanceof PlayerMoveC2SPacket var6) {
-            String var13 = "Move";
-            if (var2 instanceof Full) {
-                var13 = "Move.Full";
-            } else if (var2 instanceof LookAndOnGround) {
-                var13 = "Move.Look";
-            } else if (var2 instanceof PositionAndOnGround) {
-                var13 = "Move.Pos";
+        this.lastTime = now;
+        String builder2 = null;
+        if (packet instanceof PlayerMoveC2SPacket packet2) {
+            String text = "Move";
+            if (packet instanceof Full) {
+                text = "Move.Full";
+            } else if (packet instanceof LookAndOnGround) {
+                text = "Move.Look";
+            } else if (packet instanceof PositionAndOnGround) {
+                text = "Move.Pos";
             }
 
-            boolean var14 = var6.changesPosition();
-            boolean var15 = var6.changesLook();
-            StringBuilder var16 = new StringBuilder(String.format("[Tick %d] %s -> ", this.id_8368, var13));
-            if (var14) {
-                var16.append(String.format("Pos(%.4f, %.4f, %.4f) ", var6.getX(0.0), var6.getY(0.0), var6.getZ(0.0)));
+            boolean changesPosition = packet2.changesPosition();
+            boolean changesLook = packet2.changesLook();
+            StringBuilder builder = new StringBuilder(String.format("[Tick %d] %s -> ", this.id_8368, text));
+            if (changesPosition) {
+                builder.append(String.format("Pos(%.4f, %.4f, %.4f) ", packet2.getX(0.0), packet2.getY(0.0), packet2.getZ(0.0)));
             }
 
-            if (var15) {
-                float var17 = var6.getYaw(0.0F);
-                float var18 = var6.getPitch(0.0F);
-                float var19 = MathHelper.wrapDegrees(var17 - mc.player.prevYaw);
-                float var20 = var18 - mc.player.prevPitch;
-                var16.append(String.format("Rot(Y:%.4f, P:%.4f) Delta(dY:%.4f, dP:%.4f) ", var17, var18, var19, var20));
+            if (changesLook) {
+                float yaw = packet2.getYaw(0.0F);
+                float pitch = packet2.getPitch(0.0F);
+                float var19 = MathHelper.wrapDegrees(yaw - mc.player.prevYaw);
+                float var20 = pitch - mc.player.prevPitch;
+                builder.append(String.format("Rot(Y:%.4f, P:%.4f) Delta(dY:%.4f, dP:%.4f) ", yaw, pitch, var19, var20));
             }
 
-            var16.append(String.format("Ground: %b", var6.isOnGround()));
-            var5 = var16.toString();
-        } else if (var2 instanceof PlayerInteractEntityC2SPacket) {
-            var5 = String.format("[Tick %d] INTERACT_ENTITY", this.id_8368);
-        } else if (var2 instanceof PlayerInteractBlockC2SPacket var7) {
-            BlockHitResult var23 = var7.getBlockHitResult();
-            BlockPos var24 = var23.getBlockPos();
-            String var27 = "[Tick %d] INTERACT_BLOCK -> Pos(%d, %d, %d) Face(%s) Hand(%s)";
-            Object[] var10001 = new Object[6];
-            var10001[0] = this.id_8368;
-            var10001[1] = var24.getX();
-            var10001[2] = var24.getY();
-            var10001[3] = var24.getZ();
-            var10001[4] = var23.getSide().name();
-            var10001[5] = var7.getHand().name();
-            var5 = String.format(var27, var10001);
-        } else if (var2 instanceof ClientCommandC2SPacket var8) {
-            var5 = String.format("[Tick %d] COMMAND -> %s", this.id_8368, var8.getMode().name());
-        } else if (var2 instanceof HandSwingC2SPacket var9) {
-            var5 = String.format("[Tick %d] SWING -> Hand(%s)", this.id_8368, var9.getHand().name());
-        } else if (var2 instanceof PlayerActionC2SPacket var10) {
-            var5 = String.format(
+            builder.append(String.format("Ground: %b", packet2.isOnGround()));
+            builder2 = builder.toString();
+        } else if (packet instanceof PlayerInteractEntityC2SPacket) {
+            builder2 = String.format("[Tick %d] INTERACT_ENTITY", this.id_8368);
+        } else if (packet instanceof PlayerInteractBlockC2SPacket packet3) {
+            BlockHitResult blockHitResult = packet3.getBlockHitResult();
+            BlockPos blockPos = blockHitResult.getBlockPos();
+            String text = "[Tick %d] INTERACT_BLOCK -> Pos(%d, %d, %d) Face(%s) Hand(%s)";
+            Object[] objects = new Object[6];
+            objects[0] = this.id_8368;
+            objects[1] = blockPos.getX();
+            objects[2] = blockPos.getY();
+            objects[3] = blockPos.getZ();
+            objects[4] = blockHitResult.getSide().name();
+            objects[5] = packet3.getHand().name();
+            builder2 = String.format(text, objects);
+        } else if (packet instanceof ClientCommandC2SPacket packet4) {
+            builder2 = String.format("[Tick %d] COMMAND -> %s", this.id_8368, packet4.getMode().name());
+        } else if (packet instanceof HandSwingC2SPacket packet5) {
+            builder2 = String.format("[Tick %d] SWING -> Hand(%s)", this.id_8368, packet5.getHand().name());
+        } else if (packet instanceof PlayerActionC2SPacket packet6) {
+            builder2 = String.format(
                 "[Tick %d] ACTION -> %s on Pos(%d, %d, %d)",
                 this.id_8368,
-                var10.getAction().name(),
-                var10.getPos().getX(),
-                var10.getPos().getY(),
-                var10.getPos().getZ()
+                packet6.getAction().name(),
+                packet6.getPos().getX(),
+                packet6.getPos().getY(),
+                packet6.getPos().getZ()
             );
-        } else if (var2 instanceof PlayerInteractItemC2SPacket var11) {
-            var5 = String.format("[Tick %d] INTERACT_ITEM -> Hand(%s)", this.id_8368, var11.getHand().name());
-        } else if (var2 instanceof UpdateSelectedSlotC2SPacket var12) {
-            var5 = String.format("[Tick %d] HELD_ITEM_CHANGE -> Slot %d", this.id_8368, var12.getSelectedSlot());
+        } else if (packet instanceof PlayerInteractItemC2SPacket packet7) {
+            builder2 = String.format("[Tick %d] INTERACT_ITEM -> Hand(%s)", this.id_8368, packet7.getHand().name());
+        } else if (packet instanceof UpdateSelectedSlotC2SPacket packet8) {
+            builder2 = String.format("[Tick %d] HELD_ITEM_CHANGE -> Slot %d", this.id_8368, packet8.getSelectedSlot());
         }
 
-        if (var5 != null) {
-            System.out.println(var5);
-            this.id_8376(var5);
+        if (builder2 != null) {
+            System.out.println(builder2);
+            this.sendMessage(builder2);
         }
     }
 
-    private void id_8376(String var1) {
+    private void sendMessage(String builder2) {
         if (mc.player != null) {
-            mc.player.sendMessage(Text.of("§8[§bLogger§8] §f" + var1), false);
+            mc.player.sendMessage(Text.of("§8[§bLogger§8] §f" + builder2), false);
         }
     }
 }

@@ -21,274 +21,274 @@ import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Position Render", category = ModuleCategory.Cls_213, desc = "Periodically renders static player models at their past positions")
+@ModuleInfo(name = "Position Render", category = ModuleCategory.RENDER, desc = "Periodically renders static player models at their past positions")
 public class PositionRenderModule extends ModuleBase {
-    private static PositionRenderModule id_9291;
-    private static ThreadLocal id_10061 = new ThreadLocal();
-    public final Cls_575 id_2380 = new Cls_575(this, "Style");
-    public final Cls_743 id_9402 = new Cls_743(this.id_2380, "Texture");
-    public final Cls_743 id_4950 = new Cls_743(this.id_2380, "Classic");
-    public final Cls_743 id_1152 = new Cls_743(this.id_2380, "Detailed");
-    public final Cls_743 id_2317 = new Cls_743(this.id_2380, "Mirror");
-    public final Cls_743 id_2787 = new Cls_743(this.id_2380, "Liquid");
-    public final Cls_743 HitColorModule = new Cls_743(this.id_2380, "Glass");
-    public final Cls_743 id_10062 = new Cls_743(this.id_2380, "Smoke");
-    public final Cls_743 id_10063 = new Cls_743(this.id_2380, "Solid");
-    public final Cls_214 id_8524 = new Cls_214(this, "Self").id_0305(true);
-    public final Cls_214 id_2977 = new Cls_214(this, "Friends").id_0305(false);
-    public final Cls_214 id_1835 = new Cls_214(this, "Others").id_0305(false);
-    public final Cls_214 Cls_017 = new Cls_214(this, "Self First Person", this::id_10064).id_0305(false);
-    public final Cls_575 id_8613 = new Cls_575(this, "Color Mode");
-    public final Cls_743 id_10065 = new Cls_743(this.id_8613, "Target");
-    public final Cls_743 id_10066 = new Cls_743(this.id_8613, "Theme");
-    public final Cls_743 id_10067 = new Cls_743(this.id_8613, "Custom");
-    public final Cls_208 id_10068 = new Cls_208(this, "Custom Color", this::id_2909)
-        .id_0303(
-            new Cls_349(
+    private static PositionRenderModule instance;
+    private static ThreadLocal threadLocal = new ThreadLocal();
+    public final ModeSetting style = new ModeSetting(this, "Style");
+    public final ModeOption texture = new ModeOption(this.style, "Texture");
+    public final ModeOption classic = new ModeOption(this.style, "Classic");
+    public final ModeOption detailed = new ModeOption(this.style, "Detailed");
+    public final ModeOption mirror = new ModeOption(this.style, "Mirror");
+    public final ModeOption liquid = new ModeOption(this.style, "Liquid");
+    public final ModeOption glass = new ModeOption(this.style, "Glass");
+    public final ModeOption smoke = new ModeOption(this.style, "Smoke");
+    public final ModeOption solid = new ModeOption(this.style, "Solid");
+    public final BooleanSetting self = new BooleanSetting(this, "Self").defaultValue(true);
+    public final BooleanSetting friends = new BooleanSetting(this, "Friends").defaultValue(false);
+    public final BooleanSetting others = new BooleanSetting(this, "Others").defaultValue(false);
+    public final BooleanSetting selfFirstPerson = new BooleanSetting(this, "Self First Person", this::id_10064).defaultValue(false);
+    public final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    public final ModeOption target = new ModeOption(this.colorMode, "Target");
+    public final ModeOption theme = new ModeOption(this.colorMode, "Theme");
+    public final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    public final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_2909)
+        .defaultColor(
+            new ClientColor(
                 110.0F,
                 185.0F,
                 255.0F,
                 210.0F
             )
         );
-    public final Cls_208 id_10069 = new Cls_208(this, "Self Color", this::id_5824)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting selfColor = new ColorSetting(this, "Self Color", this::id_5824)
+        .defaultColor(
+            new ClientColor(
                 135.0F,
                 190.0F,
                 255.0F,
                 220.0F
             )
         );
-    public final Cls_208 id_10070 = new Cls_208(this, "Friend Color", this::id_10071)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting friendColor = new ColorSetting(this, "Friend Color", this::id_10071)
+        .defaultColor(
+            new ClientColor(
                 85.0F,
                 235.0F,
                 120.0F,
                 220.0F
             )
         );
-    public final Cls_208 id_7864 = new Cls_208(this, "Other Color", this::id_1649)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting otherColor = new ColorSetting(this, "Other Color", this::id_1649)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 95.0F,
                 110.0F,
                 220.0F
             )
         );
-    public final Cls_366 id_9728 = new Cls_366(this, "Interval (ms)")
-        .id_0154(50.0F)
-        .id_0155(5000.0F)
-        .id_0156(50.0F)
-        .id_0157(500.0F);
-    public final Cls_366 id_6241 = new Cls_366(this, "Duration (s)")
-        .id_0154(0.5F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(2.0F);
-    public final Cls_366 id_10072 = new Cls_366(this, "Alpha")
-        .id_0154(10.0F)
-        .id_0155(255.0F)
-        .id_0156(5.0F)
-        .id_0157(155.0F);
-    public final Cls_366 id_7795 = new Cls_366(this, "Scale")
-        .id_0154(0.5F)
-        .id_0155(1.5F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 AmbienceModule = new Cls_366(this, "Fade Time (ms)")
-        .id_0154(0.0F)
-        .id_0155(2000.0F)
-        .id_0156(50.0F)
-        .id_0157(400.0F);
-    public final Cls_366 id_10073 = new Cls_366(this, "Max Distance")
-        .id_0154(16.0F)
-        .id_0155(160.0F)
-        .id_0156(4.0F)
-        .id_0157(72.0F);
-    public final Cls_366 id_4443 = new Cls_366(this, "Max Ghosts")
-        .id_0154(1.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F)
-        .id_0157(30.0F);
-    public final Cls_214 id_10074 = new Cls_214(this, "Through Walls").id_0305(true);
-    public final Cls_214 id_4116 = new Cls_214(this, "Full Bright").id_0305(true);
-    public final Cls_214 id_6915 = new Cls_214(this, "Equipment").id_0305(false);
-    public final Cls_214 id_7697 = new Cls_214(this, "Only When Moving").id_0305(true);
-    public final Cls_366 id_10075 = new Cls_366(this, "Fill Alpha", this::id_10076)
-        .id_0154(5.0F)
-        .id_0155(200.0F)
-        .id_0156(5.0F)
-        .id_0157(45.0F);
-    public final Cls_366 id_10077 = new Cls_366(this, "Line Width", this::id_6018)
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.4F);
-    public final Cls_366 id_10078 = new Cls_366(this, "Layers", this::id_1288)
-        .id_0154(1.0F)
-        .id_0155(3.0F)
-        .id_0156(1.0F)
-        .id_0157(1.0F);
-    public final Cls_366 id_10079 = new Cls_366(this, "Tint Strength", this::id_10080)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.34F);
-    public final Cls_366 id_10081 = new Cls_366(this, "Color Opacity", this::id_10082)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.75F);
-    public final Cls_366 id_1171 = new Cls_366(this, "Liquid Distortion", this::Cls_776)
-        .id_0154(0.0F)
-        .id_0155(0.08F)
-        .id_0156(0.002F)
-        .id_0157(0.024F);
-    public final Cls_366 id_0935 = new Cls_366(this, "Liquid Speed", this::id_9497)
-        .id_0154(0.05F)
-        .id_0155(1.0F)
-        .id_0156(0.01F)
-        .id_0157(0.16F);
-    public final Cls_208 id_0264 = new Cls_208(this, "Solid Color", this::id_9079)
-        .id_0303(
-            new Cls_349(
+    public final SliderSetting intervalMs = new SliderSetting(this, "Interval (ms)")
+        .min(50.0F)
+        .max(5000.0F)
+        .step(50.0F)
+        .defaultValue(500.0F);
+    public final SliderSetting durationS = new SliderSetting(this, "Duration (s)")
+        .min(0.5F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(2.0F);
+    public final SliderSetting alpha = new SliderSetting(this, "Alpha")
+        .min(10.0F)
+        .max(255.0F)
+        .step(5.0F)
+        .defaultValue(155.0F);
+    public final SliderSetting scale = new SliderSetting(this, "Scale")
+        .min(0.5F)
+        .max(1.5F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting fadeTimeMs = new SliderSetting(this, "Fade Time (ms)")
+        .min(0.0F)
+        .max(2000.0F)
+        .step(50.0F)
+        .defaultValue(400.0F);
+    public final SliderSetting maxDistance = new SliderSetting(this, "Max Distance")
+        .min(16.0F)
+        .max(160.0F)
+        .step(4.0F)
+        .defaultValue(72.0F);
+    public final SliderSetting maxGhosts = new SliderSetting(this, "Max Ghosts")
+        .min(1.0F)
+        .max(100.0F)
+        .step(1.0F)
+        .defaultValue(30.0F);
+    public final BooleanSetting throughWalls = new BooleanSetting(this, "Through Walls").defaultValue(true);
+    public final BooleanSetting fullBright = new BooleanSetting(this, "Full Bright").defaultValue(true);
+    public final BooleanSetting equipment = new BooleanSetting(this, "Equipment").defaultValue(false);
+    public final BooleanSetting onlyWhenMoving = new BooleanSetting(this, "Only When Moving").defaultValue(true);
+    public final SliderSetting fillAlpha = new SliderSetting(this, "Fill Alpha", this::id_10076)
+        .min(5.0F)
+        .max(200.0F)
+        .step(5.0F)
+        .defaultValue(45.0F);
+    public final SliderSetting lineWidth = new SliderSetting(this, "Line Width", this::id_6018)
+        .min(0.0F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.4F);
+    public final SliderSetting layers = new SliderSetting(this, "Layers", this::id_1288)
+        .min(1.0F)
+        .max(3.0F)
+        .step(1.0F)
+        .defaultValue(1.0F);
+    public final SliderSetting tintStrength = new SliderSetting(this, "Tint Strength", this::id_10080)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.34F);
+    public final SliderSetting colorOpacity = new SliderSetting(this, "Color Opacity", this::id_10082)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.75F);
+    public final SliderSetting liquidDistortion = new SliderSetting(this, "Liquid Distortion", this::Cls_776)
+        .min(0.0F)
+        .max(0.08F)
+        .step(0.002F)
+        .defaultValue(0.024F);
+    public final SliderSetting liquidSpeed = new SliderSetting(this, "Liquid Speed", this::id_9497)
+        .min(0.05F)
+        .max(1.0F)
+        .step(0.01F)
+        .defaultValue(0.16F);
+    public final ColorSetting solidColor = new ColorSetting(this, "Solid Color", this::id_9079)
+        .defaultColor(
+            new ClientColor(
                 95.0F,
                 185.0F,
                 255.0F,
                 220.0F
             )
         );
-    public final Cls_366 id_10083 = new Cls_366(this, "Glass Blur", this::id_7077)
-        .id_0154(4.0F)
-        .id_0155(120.0F)
-        .id_0156(2.0F)
-        .id_0157(36.0F);
-    public final Cls_366 id_10084 = new Cls_366(this, "Glass Refraction", this::id_10085)
-        .id_0154(0.0F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(0.65F);
-    public final Cls_366 BoatTpModule = new Cls_366(this, "Glass Brightness", this::id_3857)
-        .id_0154(0.5F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(1.12F);
-    public final Cls_214 id_10086 = new Cls_214(this, "Glass Chromatic", this::id_5249).id_0305(true);
-    public final Cls_208 id_10087 = new Cls_208(this, "Smoke Color", this::id_3993)
-        .id_0303(
-            new Cls_349(
+    public final SliderSetting glassBlur = new SliderSetting(this, "Glass Blur", this::id_7077)
+        .min(4.0F)
+        .max(120.0F)
+        .step(2.0F)
+        .defaultValue(36.0F);
+    public final SliderSetting glassRefraction = new SliderSetting(this, "Glass Refraction", this::id_10085)
+        .min(0.0F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(0.65F);
+    public final SliderSetting glassBrightness = new SliderSetting(this, "Glass Brightness", this::id_3857)
+        .min(0.5F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(1.12F);
+    public final BooleanSetting glassChromatic = new BooleanSetting(this, "Glass Chromatic", this::id_5249).defaultValue(true);
+    public final ColorSetting smokeColor = new ColorSetting(this, "Smoke Color", this::id_3993)
+        .defaultColor(
+            new ClientColor(
                 155.0F,
                 170.0F,
                 180.0F,
                 210.0F
             )
         );
-    public final Cls_366 id_10088 = new Cls_366(this, "Smoke Intensity", this::id_10089)
-        .id_0154(0.1F)
-        .id_0155(3.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 id_3244 = new Cls_366(this, "Smoke Speed", this::id_10090)
-        .id_0154(0.05F)
-        .id_0155(2.0F)
-        .id_0156(0.01F)
-        .id_0157(0.45F);
-    public final List<Cls_761> id_10091 = new ArrayList<>();
-    public final Map<Object, Long> id_10092 = new WeakHashMap<>();
-    public final Map id_10093 = new WeakHashMap();
-    public final Cls_805 id_10094 = new Cls_805();
-    public final Cls_255<Cls_024> id_10095 = this::Cls_526;
-    public final Cls_255<Cls_657> id_10096 = this::id_8579;
+    public final SliderSetting smokeIntensity = new SliderSetting(this, "Smoke Intensity", this::id_10089)
+        .min(0.1F)
+        .max(3.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting smokeSpeed = new SliderSetting(this, "Smoke Speed", this::id_10090)
+        .min(0.05F)
+        .max(2.0F)
+        .step(0.01F)
+        .defaultValue(0.45F);
+    public final List<PositionGhost> positionGhosts = new ArrayList<>();
+    public final Map<Object, Long> map = new WeakHashMap<>();
+    public final Map map2 = new WeakHashMap();
+    public final ChamsRenderer chamsRenderer = new ChamsRenderer();
+    public final EventListener<TickEvent> tickListener = this::onTick;
+    public final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_10097 = 1523495626;
     private static final int id_5617 = -1229467275;
 
     public PositionRenderModule() {
-        id_9291 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        this.id_10091.clear();
-        this.id_10092.clear();
-        this.id_10093.clear();
+    public void onEnable() {
+        this.positionGhosts.clear();
+        this.map.clear();
+        this.map2.clear();
     }
 
     @Override
-    public void nc() {
-        this.id_10091.clear();
-        this.id_10092.clear();
-        this.id_10093.clear();
-        this.id_10094.id_10106();
-        id_10061.remove();
+    public void onDisable() {
+        this.positionGhosts.clear();
+        this.map.clear();
+        this.map2.clear();
+        this.chamsRenderer.updateSimpleFramebuffer();
+        threadLocal.remove();
     }
 
-    public Cls_783 id_3394(AbstractClientPlayerEntity var1) {
-        if (var1 == mc.player) {
-            return Cls_783.id_10100;
+    public PositionTargetKind computePositionTargetKind(AbstractClientPlayerEntity player) {
+        if (player == mc.player) {
+            return PositionTargetKind.SELF;
         }
 
-        boolean var2 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
-        return var2 ? Cls_783.id_9339 : Cls_783.id_10104;
+        boolean friend = Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString());
+        return friend ? PositionTargetKind.FRIEND : PositionTargetKind.OTHER;
     }
 
     public boolean id_2909() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return this.id_8613.id_0343() != this.id_10067;
+            return this.colorMode.getSelected() != this.custom;
         }
     }
 
     public boolean id_9079() {
-        return !this.id_10107();
+        return !this.isSolid();
     }
 
     public boolean id_9497() {
-        return !this.id_9214();
+        return !this.isLiquid();
     }
 
-    public void id_10108() {
-        int var1 = 0;
+    public void trimGhosts() {
+        int maxGhosts = 0;
 
-        var1 = Math.max(1, Math.round(this.id_4443.id_0175()));
-        if (this.id_10091.size() <= var1) {
+        maxGhosts = Math.max(1, Math.round(this.maxGhosts.getValue()));
+        if (this.positionGhosts.size() <= maxGhosts) {
             return;
         }
 
-        this.id_10091.sort(Comparator.comparingLong(Cls_761::spawnTime));
-        while (this.id_10091.size() > var1) {
-            this.id_10091.removeFirst();
+        this.positionGhosts.sort(Comparator.comparingLong(PositionGhost::spawnTime));
+        while (this.positionGhosts.size() > maxGhosts) {
+            this.positionGhosts.removeFirst();
         }
     }
 
-    public static Cls_833 id_10111() {
-        return (Cls_833)id_10061.get();
+    public static PositionChamsStyle getThreadLocal() {
+        return (PositionChamsStyle)threadLocal.get();
     }
 
     public static boolean id_8074() {
-        Cls_833 var0 = (Cls_833)id_10061.get();
-        return var0 != null && var0.id_10112();
+        PositionChamsStyle threadLocal2 = (PositionChamsStyle)threadLocal.get();
+        return threadLocal2 != null && threadLocal2.id_10112();
     }
 
     public boolean id_1649() {
-        return this.id_8613.id_0343() != this.id_10065;
+        return this.colorMode.getSelected() != this.target;
     }
 
-    public boolean id_1701() {
-        return this.id_2380.id_0343() == this.HitColorModule;
+    public boolean isGlass() {
+        return this.style.getSelected() == this.glass;
     }
 
     public void id_10114() {
-        id_10061.remove();
+        threadLocal.remove();
     }
 
-    public boolean id_10078() {
-        int var5 = !this.id_9361() && !this.id_9214() && !this.id_1701() && !this.id_8582() ? 0 : 1;
-        if (Cls_834.id_0661() == 0) {
+    public boolean isShaderStyle() {
+        int var5 = !this.isMirror() && !this.isLiquid() && !this.isGlass() && !this.isSmoke() ? 0 : 1;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 34525;
         }
 
@@ -296,39 +296,39 @@ public class PositionRenderModule extends ModuleBase {
     }
 
     public boolean id_10064() {
-        return !this.id_8524.id_0179();
+        return !this.self.isEnabled();
     }
 
     public boolean id_5824() {
-        return this.id_8613.id_0343() != this.id_10065;
+        return this.colorMode.getSelected() != this.target;
     }
 
-    public static PositionRenderModule id_0209() {
-        return id_9291;
+    public static PositionRenderModule getInstance() {
+        return instance;
     }
 
     public boolean id_10071() {
-        return this.id_8613.id_0343() != this.id_10065;
+        return this.colorMode.getSelected() != this.target;
     }
 
     public boolean id_10076() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_10117();
+            return !this.isDetailed();
         }
     }
 
     public boolean id_6018() {
-        return !this.id_10117();
+        return !this.isDetailed();
     }
 
     public boolean id_7077() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_1701();
+        return !this.isGlass();
     }
 
     public boolean id_1288() {
@@ -336,278 +336,278 @@ public class PositionRenderModule extends ModuleBase {
     }
 
     public boolean id_10080() {
-        return !this.id_10078();
+        return !this.isShaderStyle();
     }
 
     public boolean id_10082() {
-        return !this.id_10078();
+        return !this.isShaderStyle();
     }
 
     public boolean Cls_776() {
-        return !this.id_9214();
+        return !this.isLiquid();
     }
 
-    public void Cls_526(Cls_024 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onTick(TickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null && mc.world != null) {
-            long var2 = System.currentTimeMillis();
-            long var4 = this.id_10119();
-            double var6 = this.id_10073.id_0175() * this.id_10073.id_0175();
-            Vec3d var8 = mc.player.getPos();
-            Iterator var9 = this.id_10091.iterator();
+            long now = System.currentTimeMillis();
+            long durationMillis = this.getDurationMillis();
+            double var6 = this.maxDistance.getValue() * this.maxDistance.getValue();
+            Vec3d pos = mc.player.getPos();
+            Iterator iterator = this.positionGhosts.iterator();
 
-            while (var9.hasNext()) {
-                Cls_761 var10 = (Cls_761)var9.next();
-                if (var2 - var10.spawnTime() >= var4 || var10.position().squaredDistanceTo(var8) > var6) {
-                    var9.remove();
+            while (iterator.hasNext()) {
+                PositionGhost positionGhost = (PositionGhost)iterator.next();
+                if (now - positionGhost.spawnTime() >= durationMillis || positionGhost.position().squaredDistanceTo(pos) > var6) {
+                    iterator.remove();
                 }
             }
 
-            long var22 = this.id_10120();
+            long intervalMs = this.getIntervalMs();
 
-            for (AbstractClientPlayerEntity var13 : mc.world.getPlayers()) {
-                Cls_783 var14 = this.id_3394(var13);
-                if (var14 != null
-                    && (var14 != Cls_783.id_10100 || this.id_8524.id_0179())
-                    && (var14 != Cls_783.id_9339 || this.id_2977.id_0179())
-                    && (var14 != Cls_783.id_10104 || this.id_1835.id_0179())
-                    && !var13.isInvisible()
-                    && var13.isAlive()) {
-                    long var15 = this.id_10092.getOrDefault(var13, 0L);
-                    if (var2 - var15 >= var22) {
-                        Vec3d var17 = var13.getPos();
-                        Vec3d var18 = (Vec3d)this.id_10093.get(var13);
-                        if (!this.id_7697.id_0179()
-                            || var18 == null
-                            || !(var17.squaredDistanceTo(var18) < 0.01)) {
-                            this.id_5665(var13, var14, var2);
-                            this.id_10092.put(var13, var2);
-                            this.id_10093.put(var13, var17);
+            for (AbstractClientPlayerEntity player : mc.world.getPlayers()) {
+                PositionTargetKind target = this.computePositionTargetKind(player);
+                if (target != null
+                    && (target != PositionTargetKind.SELF || this.self.isEnabled())
+                    && (target != PositionTargetKind.FRIEND || this.friends.isEnabled())
+                    && (target != PositionTargetKind.OTHER || this.others.isEnabled())
+                    && !player.isInvisible()
+                    && player.isAlive()) {
+                    long var15 = this.map.getOrDefault(player, 0L);
+                    if (now - var15 >= intervalMs) {
+                        Vec3d pos2 = player.getPos();
+                        Vec3d vec = (Vec3d)this.map2.get(player);
+                        if (!this.onlyWhenMoving.isEnabled()
+                            || vec == null
+                            || !(pos2.squaredDistanceTo(vec) < 0.01)) {
+                            this.id_5665(player, target, now);
+                            this.map.put(player, now);
+                            this.map2.put(player, pos2);
                         }
                     }
                 }
             }
 
-            this.id_10108();
+            this.trimGhosts();
         } else {
-            this.id_10091.clear();
-            this.id_10092.clear();
-            this.id_10093.clear();
+            this.positionGhosts.clear();
+            this.map.clear();
+            this.map2.clear();
         }
     }
 
-    public void id_8579(Cls_657 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onRender3D(Render3DEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (!this.id_10091.isEmpty() && mc.gameRenderer != null) {
-            Vec3d var2 = mc.gameRenderer.getCamera().getPos();
-            Immediate var3 = mc.getBufferBuilders().getEntityVertexConsumers();
-            long var4 = System.currentTimeMillis();
-            long var6 = this.id_10119();
+        if (!this.positionGhosts.isEmpty() && mc.gameRenderer != null) {
+            Vec3d pos = mc.gameRenderer.getCamera().getPos();
+            Immediate entityVertexConsumers = mc.getBufferBuilders().getEntityVertexConsumers();
+            long now = System.currentTimeMillis();
+            long durationMillis = this.getDurationMillis();
 
-            for (Cls_761 var9 : List.copyOf(this.id_10091)) {
-                float var10 = var9.alphaFactor(var4, var6, this.AmbienceModule.id_0175());
+            for (PositionGhost positionGhost : List.copyOf(this.positionGhosts)) {
+                float var10 = positionGhost.alphaFactor(now, durationMillis, this.fadeTimeMs.getValue());
                 if (!(var10 <= 0.01F)) {
-                    int var11 = this.id_4116.id_0179() ? 15728880 : mc.getEntityRenderDispatcher().getLight(var9.player(), var1.id_0333());
-                    var1.id_0335().push();
-                    var1.id_0335()
+                    int var11 = this.fullBright.isEnabled() ? 15728880 : mc.getEntityRenderDispatcher().getLight(positionGhost.player(), event.getTickDelta());
+                    event.getMatrices().push();
+                    event.getMatrices()
                         .translate(
-                            var9.position().x - var2.x,
-                            var9.position().y - var2.y,
-                            var9.position().z - var2.z
+                            positionGhost.position().x - pos.x,
+                            positionGhost.position().y - pos.y,
+                            positionGhost.position().z - pos.z
                         );
-                    float var12 = this.id_7795.id_0175();
-                    if (var12 != 1.0F) {
-                        var1.id_0335().scale(var12, var12, var12);
+                    float scale = this.scale.getValue();
+                    if (scale != 1.0F) {
+                        event.getMatrices().scale(scale, scale, scale);
                     }
 
-                    this.id_10121(var9, var10);
+                    this.setThreadLocal(positionGhost, var10);
 
                     try {
-                        var9.renderer().render(var9.state(), var1.id_0335(), var3, var11);
+                        positionGhost.renderer().render(positionGhost.state(), event.getMatrices(), entityVertexConsumers, var11);
                     } finally {
                         this.id_10114();
-                        var1.id_0335().pop();
+                        event.getMatrices().pop();
                     }
                 }
             }
 
-            var3.draw();
+            entityVertexConsumers.draw();
         }
     }
 
     public boolean id_10085() {
-        return !this.id_1701();
+        return !this.isGlass();
     }
 
     public boolean id_3993() {
-        return !this.id_8582();
+        return !this.isSmoke();
     }
 
     public boolean id_3857() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_1701();
+            return !this.isGlass();
         }
     }
 
     public boolean id_10090() {
-        return !this.id_8582();
+        return !this.isSmoke();
     }
 
     public boolean id_5249() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_1701();
+            return !this.isGlass();
         }
     }
 
     public boolean id_10089() {
-        return !this.id_8582();
+        return !this.isSmoke();
     }
 
-    public void id_2038(PlayerEntityRenderState var1) {
-        var1.displayName = null;
-        var1.customName = null;
-        var1.nameLabelPos = null;
-        var1.leashData = null;
-        var1.onFire = false;
-        var1.hurt = false;
-        var1.hasOutline = false;
-        var1.invisible = false;
-        var1.invisibleToPlayer = false;
-        var1.positionOffset = Vec3d.ZERO;
-        var1.stuckArrowCount = 0;
-        var1.stingerCount = 0;
-        var1.handSwinging = false;
-        var1.capeVisible = false;
-        if (!this.id_6915.id_0179()) {
-            var1.equippedHeadStack = ItemStack.EMPTY;
-            var1.equippedChestStack = ItemStack.EMPTY;
-            var1.equippedLegsStack = ItemStack.EMPTY;
-            var1.equippedFeetStack = ItemStack.EMPTY;
-            var1.rightHandItemState.clear();
-            var1.leftHandItemState.clear();
-            var1.headItemRenderState.clear();
-            var1.spyglassState.clear();
+    public void id_2038(PlayerEntityRenderState state) {
+        state.displayName = null;
+        state.customName = null;
+        state.nameLabelPos = null;
+        state.leashData = null;
+        state.onFire = false;
+        state.hurt = false;
+        state.hasOutline = false;
+        state.invisible = false;
+        state.invisibleToPlayer = false;
+        state.positionOffset = Vec3d.ZERO;
+        state.stuckArrowCount = 0;
+        state.stingerCount = 0;
+        state.handSwinging = false;
+        state.capeVisible = false;
+        if (!this.equipment.isEnabled()) {
+            state.equippedHeadStack = ItemStack.EMPTY;
+            state.equippedChestStack = ItemStack.EMPTY;
+            state.equippedLegsStack = ItemStack.EMPTY;
+            state.equippedFeetStack = ItemStack.EMPTY;
+            state.rightHandItemState.clear();
+            state.leftHandItemState.clear();
+            state.headItemRenderState.clear();
+            state.spyglassState.clear();
         }
     }
 
-    public void id_5665(AbstractClientPlayerEntity var1, Cls_783 var2, long var3) {
-        if (var2 != Cls_783.id_10100 || this.Cls_017.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON) {
-            if (mc.getEntityRenderDispatcher().getRenderer(var1) instanceof PlayerEntityRenderer var6) {
-                PlayerEntityRenderState var7 = var6.createRenderState();
-                var6.updateRenderState(var1, var7, 1.0F);
-                Vec3d var8 = new Vec3d(var7.x, var7.y, var7.z);
-                this.id_2038(var7);
-                this.id_10091.add(new Cls_761(var1, var6, var7, var8, var2, var1.getName().getString(), var3));
-                this.id_10108();
+    public void id_5665(AbstractClientPlayerEntity player, PositionTargetKind target, long spawnTime) {
+        if (target != PositionTargetKind.SELF || this.selfFirstPerson.isEnabled() || mc.options.getPerspective() != Perspective.FIRST_PERSON) {
+            if (mc.getEntityRenderDispatcher().getRenderer(player) instanceof PlayerEntityRenderer renderer) {
+                PlayerEntityRenderState state = renderer.createRenderState();
+                renderer.updateRenderState(player, state, 1.0F);
+                Vec3d position = new Vec3d(state.x, state.y, state.z);
+                this.id_2038(state);
+                this.positionGhosts.add(new PositionGhost(player, renderer, state, position, target, player.getName().getString(), spawnTime));
+                this.trimGhosts();
             }
         }
     }
 
     public static boolean id_10124() {
-        return id_10061.get() != null;
+        return threadLocal.get() != null;
     }
 
-    public Cls_349 id_10125(Cls_761 var1) {
-        if (this.id_8613.id_0343() == this.id_10066) {
-            return Cls_312.AutoToolModule();
+    public ClientColor computeColor(PositionGhost positionGhost) {
+        if (this.colorMode.getSelected() == this.theme) {
+            return ThemeColorSetting.AutoToolModule();
         }
 
-        if (this.id_8613.id_0343() == this.id_10067) {
-            return this.id_10068.id_0337();
+        if (this.colorMode.getSelected() == this.custom) {
+            return this.customColor.getColor();
         }
 
-        return switch (var1.target().ordinal()) {
-            case 0 -> this.id_10069.id_0337();
-            case 1 -> this.id_10070.id_0337();
-            case 2 -> this.id_7864.id_0337();
+        return switch (positionGhost.target().ordinal()) {
+            case 0 -> this.selfColor.getColor();
+            case 1 -> this.friendColor.getColor();
+            case 2 -> this.otherColor.getColor();
             default -> throw new MatchException(null, null);
         };
     }
 
-    public int id_10120() {
-        return Math.max(1, Math.round(this.id_9728.id_0175()));
+    public int getIntervalMs() {
+        return Math.max(1, Math.round(this.intervalMs.getValue()));
     }
 
-    public static RenderLayer id_10127(Identifier var0, RenderLayer var1) {
-        Cls_833 var2 = (Cls_833)id_10061.get();
-        return var2 == null ? var1 : var2.id_5285(var0, var1);
+    public static RenderLayer computeRenderLayer(Identifier id, RenderLayer renderLayer) {
+        PositionChamsStyle threadLocal2 = (PositionChamsStyle)threadLocal.get();
+        return threadLocal2 == null ? renderLayer : threadLocal2.computeRenderLayer(id, renderLayer);
     }
 
-    public boolean id_10117() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public boolean isDetailed() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return this.id_2380.id_0343() == this.id_1152;
+        return this.style.getSelected() == this.detailed;
     }
 
-    public int id_10119() {
-        return Math.max(1, Math.round(this.id_6241.id_0175() * 1000.0F));
+    public int getDurationMillis() {
+        return Math.max(1, Math.round(this.durationS.getValue() * 1000.0F));
     }
 
-    public void id_10121(Cls_761 var1, float var2) {
-        id_10061.set(new Cls_833(this, var1, var2));
+    public void setThreadLocal(PositionGhost positionGhost, float var2) {
+        threadLocal.set(new PositionChamsStyle(this, positionGhost, var2));
     }
 
-    public boolean id_9361() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public boolean isMirror() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return this.id_2380.id_0343() == this.id_2317;
+            return this.style.getSelected() == this.mirror;
         }
     }
 
     public static int id_10131(int var0) {
-        Cls_833 var1 = (Cls_833)id_10061.get();
-        return var1 == null ? var0 : var1.id_10132(var0);
+        PositionChamsStyle threadLocal2 = (PositionChamsStyle)threadLocal.get();
+        return threadLocal2 == null ? var0 : threadLocal2.id_10132(var0);
     }
 
-    public void id_10133(MatrixStack var1, PlayerEntityModel var2, PlayerEntityRenderState var3) {
-        Cls_833 var4 = (Cls_833)id_10061.get();
-        if (var4 != null && var4.id_9234()) {
-            this.id_10094.id_8741(var1, var2, var4);
+    public void drawPlayerEntityModel(MatrixStack matrices, PlayerEntityModel playerEntityModel, PlayerEntityRenderState playerEntityRenderState) {
+        PositionChamsStyle threadLocal2 = (PositionChamsStyle)threadLocal.get();
+        if (threadLocal2 != null && threadLocal2.id_9234()) {
+            this.chamsRenderer.drawPlayerEntityModel(matrices, playerEntityModel, threadLocal2);
         }
     }
 
-    public boolean id_10107() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public boolean isSolid() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return this.id_2380.id_0343() == this.id_10063;
+            return this.style.getSelected() == this.solid;
         }
     }
 
-    public static float id_10134(float var0) {
-        float var1 = MathHelper.clamp(var0, 0.0F, 1.0F);
-        return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
+    public static float id_10134(float value) {
+        float value2 = MathHelper.clamp(value, 0.0F, 1.0F);
+        return 1.0F - (float)Math.pow(1.0F - value2, 3.0);
     }
 
-    public boolean id_9214() {
-        if (Cls_834.id_0025()) {
+    public boolean isLiquid() {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_2380.id_0343() == this.id_2787;
+            return this.style.getSelected() == this.liquid;
         }
     }
 
     public boolean id_10118() {
-        return this.id_10117() || this.id_10078() || this.id_10107();
+        return this.isDetailed() || this.isShaderStyle() || this.isSolid();
     }
 
-    public boolean id_8582() {
-        return this.id_2380.id_0343() == this.id_10062;
+    public boolean isSmoke() {
+        return this.style.getSelected() == this.smoke;
     }
 }

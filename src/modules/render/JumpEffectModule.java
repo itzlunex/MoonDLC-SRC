@@ -5,62 +5,62 @@ import java.util.List;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 
-@ModuleInfo(name = "Jump Effect", category = ModuleCategory.Cls_213, desc = "Wave highlight on blocks when you jump")
+@ModuleInfo(name = "Jump Effect", category = ModuleCategory.RENDER, desc = "Wave highlight on blocks when you jump")
 public class JumpEffectModule extends ModuleBase {
-    private final Cls_366 id_11087 = new Cls_366(this, "Radius")
-        .id_0154(2.0F)
-        .id_0155(8.0F)
-        .id_0156(1.0F)
-        .id_0157(4.0F);
-    private final Cls_366 id_4591 = new Cls_366(this, "Speed")
-        .id_0154(300.0F)
-        .id_0155(2000.0F)
-        .id_0156(50.0F)
-        .id_0157(800.0F);
-    private final Cls_214 id_11698 = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 Cls_237 = new Cls_208(this, "Color 1", this::id_6497)
-        .id_0303(
-            new Cls_349(
+    private final SliderSetting radius = new SliderSetting(this, "Radius")
+        .min(2.0F)
+        .max(8.0F)
+        .step(1.0F)
+        .defaultValue(4.0F);
+    private final SliderSetting speed = new SliderSetting(this, "Speed")
+        .min(300.0F)
+        .max(2000.0F)
+        .step(50.0F)
+        .defaultValue(800.0F);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting color1 = new ColorSetting(this, "Color 1", this::isThemeColor)
+        .defaultColor(
+            new ClientColor(
                 100.0F,
                 200.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_11699 = new Cls_208(this, "Color 2", this::id_11700)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting color2 = new ColorSetting(this, "Color 2", this::id_11700)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 100.0F,
                 200.0F,
                 255.0F
             )
         );
-    private final List<id_3023> Cls_623 = new ArrayList<>();
-    private boolean id_1706 = true;
-    private final Cls_255<Cls_024> id_11076 = this::id_10586;
-    private final Cls_255<Cls_657> id_11701 = this::id_11702;
+    private final List<JumpEffect> jumpEffects = new ArrayList<>();
+    private boolean onGround = true;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int Cls_246 = 201255710;
     private static final int id_10171 = -510084701;
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        this.Cls_623.clear();
-        this.id_1706 = true;
+        this.jumpEffects.clear();
+        this.onGround = true;
     }
 
     private int id_1579(int var1) {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
-        } else if (this.id_11698.id_0179()) {
-            Cls_349 var12 = Cls_312.AutoToolModule();
-            return var12.Cls_623();
+        } else if (this.themeColor.isEnabled()) {
+            ClientColor color = ThemeColorSetting.AutoToolModule();
+            return color.toArgb();
         } else {
-            float var2 = (float)(
+            float delta = (float)(
                 (
                         Math.sin(
                                 var1 * 0.02
@@ -70,28 +70,28 @@ public class JumpEffectModule extends ModuleBase {
                     )
                     / 2.0
             );
-            Cls_349 var3 = this.Cls_237.id_0337();
-            Cls_349 var4 = this.id_11699.id_0337();
-            float var5 = MathHelper.lerp(var2, var3.id_0349(), var4.id_0349());
-            float var6 = MathHelper.lerp(var2, var3.id_0325(), var4.id_0325());
-            float var7 = MathHelper.lerp(var2, var3.id_0352(), var4.id_0352());
-            float var8 = MathHelper.lerp(var2, var3.id_0326(), var4.id_0326());
-            return new Cls_349(var5, var6, var7, var8).Cls_623();
+            ClientColor color = this.color1.getColor();
+            ClientColor color2 = this.color2.getColor();
+            float red = MathHelper.lerp(delta, color.getRed(), color2.getRed());
+            float green = MathHelper.lerp(delta, color.getGreen(), color2.getGreen());
+            float blue = MathHelper.lerp(delta, color.getBlue(), color2.getBlue());
+            float alpha = MathHelper.lerp(delta, color.getAlpha(), color2.getAlpha());
+            return new ClientColor(red, green, blue, alpha).toArgb();
         }
     }
 
-    private boolean id_6497() {
-        return this.id_11698.id_0179();
+    private boolean isThemeColor() {
+        return this.themeColor.isEnabled();
     }
 
     private boolean id_11700() {
-        return this.id_11698.id_0179();
+        return this.themeColor.isEnabled();
     }
 
-    private void id_10586(Cls_024 var1) {
-        boolean var2 = false;
+    private void onTick(TickEvent event) {
+        boolean onGround = false;
 
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
@@ -99,22 +99,22 @@ public class JumpEffectModule extends ModuleBase {
             return;
         }
 
-        var2 = mc.player.isOnGround();
-        if (this.id_1706) {
-            if (!var2) {
-                BlockPos var3 = mc.player.getBlockPos().down();
-                this.Cls_623.add(new id_3023(this, var3, System.currentTimeMillis()));
+        onGround = mc.player.isOnGround();
+        if (this.onGround) {
+            if (!onGround) {
+                BlockPos pos = mc.player.getBlockPos().down();
+                this.jumpEffects.add(new JumpEffect(this, pos, System.currentTimeMillis()));
             }
         }
 
-        this.id_1706 = var2;
-        this.Cls_623.removeIf(id_3023::id_11706);
+        this.onGround = onGround;
+        this.jumpEffects.removeIf(JumpEffect::id_11706);
     }
 
-    private void id_11702(Cls_657 var1) {
-        if (!this.Cls_623.isEmpty()) {
-            for (id_3023 var3 : this.Cls_623) {
-                var3.id_11707(var1);
+    private void onRender3D(Render3DEvent event) {
+        if (!this.jumpEffects.isEmpty()) {
+            for (JumpEffect jumpEffect : this.jumpEffects) {
+                jumpEffect.render(event);
             }
         }
     }

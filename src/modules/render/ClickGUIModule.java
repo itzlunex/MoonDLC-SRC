@@ -1,23 +1,23 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "Click GUI", category = ModuleCategory.Cls_213, key = 344, desc = "Opens the modern client settings interface")
+@ModuleInfo(name = "Click GUI", category = ModuleCategory.RENDER, key = 344, desc = "Opens the modern client settings interface")
 public class ClickGUIModule extends ModuleBase {
-    private static ClickGUIModule id_9407;
+    private static ClickGUIModule instance;
 
     {
-        id_9407 = this;
+        instance = this;
     }
 
 
     @Override
-    public void nt() {
+    public void onEnable() {
         if (mc.currentScreen == null) {
-            mc.setScreen(new Cls_445());
-            this.Cls_368(false);
+            mc.setScreen(new ClickGuiScreen());
+            this.setEnabledSilently(false);
         }
     }
 
-    public static ClickGUIModule id_9408() {
-        return id_9407;
+    public static ClickGUIModule getInstance() {
+        return instance;
     }
 }

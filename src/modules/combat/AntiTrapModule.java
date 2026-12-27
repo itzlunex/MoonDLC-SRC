@@ -14,113 +14,113 @@ import net.minecraft.block.Block;
 import net.minecraft.block.AbstractSignBlock;
 import net.minecraft.block.BlockState;
 
-@ModuleInfo(name = "AntiTrap", category = ModuleCategory.id_2772, desc = "Makes selected entities and thin blocks non-interactive")
+@ModuleInfo(name = "AntiTrap", category = ModuleCategory.COMBAT, desc = "Makes selected entities and thin blocks non-interactive")
 public class AntiTrapModule extends ModuleBase {
-    private static AntiTrapModule id_2410;
-    private final Cls_214 id_2411 = new Cls_214(this, "Paintings").id_0305(true);
-    private final Cls_214 id_2412 = new Cls_214(this, "Item Frames").id_0305(true);
-    private final Cls_214 Cls_122 = new Cls_214(this, "Minecarts").id_0305(true);
-    private final Cls_214 id_2413 = new Cls_214(this, "Falling Blocks").id_0305(false);
-    private final Cls_214 id_2414 = new Cls_214(this, "Armor Stands").id_0305(false);
-    private final Cls_214 id_2415 = new Cls_214(this, "Banners").id_0305(false);
-    private final Cls_214 id_2416 = new Cls_214(this, "Villagers").id_0305(false);
-    private final Cls_214 Cls_022 = new Cls_214(this, "Horses").id_0305(false);
-    private final Cls_214 id_0433 = new Cls_214(this, "Signs").id_0305(false);
-    private final Cls_214 id_2417 = new Cls_214(this, "Boats").id_0305(false);
+    private static AntiTrapModule instance;
+    private final BooleanSetting paintings = new BooleanSetting(this, "Paintings").defaultValue(true);
+    private final BooleanSetting itemFrames = new BooleanSetting(this, "Item Frames").defaultValue(true);
+    private final BooleanSetting minecarts = new BooleanSetting(this, "Minecarts").defaultValue(true);
+    private final BooleanSetting fallingBlocks = new BooleanSetting(this, "Falling Blocks").defaultValue(false);
+    private final BooleanSetting armorStands = new BooleanSetting(this, "Armor Stands").defaultValue(false);
+    private final BooleanSetting banners = new BooleanSetting(this, "Banners").defaultValue(false);
+    private final BooleanSetting villagers = new BooleanSetting(this, "Villagers").defaultValue(false);
+    private final BooleanSetting horses = new BooleanSetting(this, "Horses").defaultValue(false);
+    private final BooleanSetting signs = new BooleanSetting(this, "Signs").defaultValue(false);
+    private final BooleanSetting boats = new BooleanSetting(this, "Boats").defaultValue(false);
     private static final int id_2418 = 758526367;
     private static final int Cls_730 = -358377085;
 
     public AntiTrapModule() {
-        id_2410 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        this.id_2422();
+    public void onEnable() {
+        this.reloadChunks();
     }
 
     @Override
-    public void nc() {
-        this.id_2422();
+    public void onDisable() {
+        this.reloadChunks();
     }
 
-    public static AntiTrapModule id_2424() {
-        return id_2410;
+    public static AntiTrapModule getInstance() {
+        return instance;
     }
 
-    public boolean id_2425(Entity var1) {
-        boolean var2 = false;
+    public boolean isPaintings(Entity entity) {
+        boolean paintings = false;
 
         block1: {
-            if (this.id_0007()) {
-                if (var1 != null) {
-                    if (var1 instanceof PaintingEntity) {
-                        var2 = this.id_2411.id_0179();
+            if (this.isEnabled()) {
+                if (entity != null) {
+                    if (entity instanceof PaintingEntity) {
+                        paintings = this.paintings.isEnabled();
                         break block1;
                     }
 
-                    if (var1 instanceof ItemFrameEntity) {
-                        var2 = this.id_2412.id_0179();
+                    if (entity instanceof ItemFrameEntity) {
+                        paintings = this.itemFrames.isEnabled();
                         break block1;
                     }
 
-                    if (!(var1 instanceof AbstractMinecartEntity)) {
-                        if (!(var1 instanceof FallingBlockEntity)) {
-                            if (var1 instanceof ArmorStandEntity) {
-                                var2 = this.id_2414.id_0179();
+                    if (!(entity instanceof AbstractMinecartEntity)) {
+                        if (!(entity instanceof FallingBlockEntity)) {
+                            if (entity instanceof ArmorStandEntity) {
+                                paintings = this.armorStands.isEnabled();
                                 break block1;
                             }
 
-                            if (var1 instanceof VillagerEntity) {
-                                var2 = this.id_2416.id_0179();
+                            if (entity instanceof VillagerEntity) {
+                                paintings = this.villagers.isEnabled();
                                 break block1;
                             }
 
-                            if (var1 instanceof AbstractHorseEntity) {
-                                var2 = this.Cls_022.id_0179();
+                            if (entity instanceof AbstractHorseEntity) {
+                                paintings = this.horses.isEnabled();
                                 break block1;
                             }
 
-                            if (var1 instanceof AbstractBoatEntity) {
-                                var2 = this.id_2417.id_0179();
+                            if (entity instanceof AbstractBoatEntity) {
+                                paintings = this.boats.isEnabled();
                                 break block1;
                             }
 
-                            var2 = false;
+                            paintings = false;
                             break block1;
                         }
 
-                        var2 = this.id_2413.id_0179();
+                        paintings = this.fallingBlocks.isEnabled();
                         break block1;
                     }
 
-                    var2 = this.Cls_122.id_0179();
+                    paintings = this.minecarts.isEnabled();
                     break block1;
                 }
             }
 
-            var2 = false;
+            paintings = false;
         }
 
-        return var2;
+        return paintings;
     }
 
-    public boolean id_2426(BlockState var1) {
-        if (this.id_0007() && var1 != null) {
-            Block var2 = var1.getBlock();
-            return var2 instanceof AbstractBannerBlock && this.id_2415.id_0179() || var2 instanceof AbstractSignBlock && this.id_0433.id_0179();
+    public boolean id_2426(BlockState state) {
+        if (this.isEnabled() && state != null) {
+            Block block = state.getBlock();
+            return block instanceof AbstractBannerBlock && this.banners.isEnabled() || block instanceof AbstractSignBlock && this.signs.isEnabled();
         } else {
             return false;
         }
     }
 
-    private void id_2422() {
+    private void reloadChunks() {
         if (mc != null && mc.worldRenderer != null) {
             mc.worldRenderer.reload();
         }
     }
 
-    public boolean id_2430(BlockState var1) {
-        return this.id_2426(var1);
+    public boolean id_2430(BlockState state) {
+        return this.id_2426(state);
     }
 }

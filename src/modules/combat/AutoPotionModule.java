@@ -4,18 +4,18 @@ import net.minecraft.util.Hand;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
-@ModuleInfo(name = "Auto Potion", category = ModuleCategory.id_2772, desc = "Automatically throws splash potions when needed")
+@ModuleInfo(name = "Auto Potion", category = ModuleCategory.COMBAT, desc = "Automatically throws splash potions when needed")
 public class AutoPotionModule extends ModuleBase {
-    public final Cls_366 healthThreshold = new Cls_366(this, "Health")
-        .id_0154(1.0F)
-        .id_0155(20.0F)
-        .id_0156(0.5F)
-        .id_0157(10.0F);
+    public final SliderSetting healthThreshold = new SliderSetting(this, "Health")
+        .min(1.0F)
+        .max(20.0F)
+        .step(0.5F)
+        .defaultValue(10.0F);
 
     private int delay;
-    private final Cls_255<Cls_024> onTick = this::handleTick;
+    private final EventListener<TickEvent> onTick = this::handleTick;
 
-    private void handleTick(Cls_024 event) {
+    private void handleTick(TickEvent event) {
         if (mc.player == null || mc.interactionManager == null) {
             return;
         }
@@ -23,7 +23,7 @@ public class AutoPotionModule extends ModuleBase {
             this.delay--;
             return;
         }
-        if (mc.player.getHealth() > this.healthThreshold.id_1840()) {
+        if (mc.player.getHealth() > this.healthThreshold.getCurrentValue()) {
             return;
         }
 

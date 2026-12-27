@@ -2,31 +2,31 @@ package us.m0vy.moondlc.m0vyguard;
 
 import net.minecraft.util.math.MathHelper;
 
-@ModuleInfo(name = "Dash", category = ModuleCategory.id_2773, desc = "Charges a short timer dash while sneaking")
+@ModuleInfo(name = "Dash", category = ModuleCategory.MOVEMENT, desc = "Charges a short timer dash while sneaking")
 public final class DashModule extends ModuleBase {
-    private static Cls_349 id_1378 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
-    private static Cls_349 id_3408 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
+    private static ClientColor color = new ClientColor(255.0F, 255.0F, 255.0F, 255.0F);
+    private static ClientColor color2 = new ClientColor(255.0F, 255.0F, 255.0F, 255.0F);
     private static volatile float id_3135;
     private int id_6760;
     private int id_6761;
     private int id_3308;
     private int id_0827;
     private int id_6762;
-    private final Cls_255<Cls_024> id_6763 = this::id_6764;
-    private final Cls_255<Cls_021> id_6765 = this::id_6766;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
 
     @Override
-    public void nt() {
-        this.id_6767();
+    public void onEnable() {
+        this.reset();
     }
 
     @Override
-    public void nc() {
-        this.id_6767();
+    public void onDisable() {
+        this.reset();
     }
 
-    private void id_6766(Cls_021 var1) {
-        this.id_5331(var1);
+    private void onRender2D(Render2DEvent event) {
+        this.drawRect(event);
     }
 
     private void id_6768() {
@@ -61,37 +61,37 @@ public final class DashModule extends ModuleBase {
 
             id_3135 = var2 ? 0.22222222F : (this.id_3308 > 0 ? 4.5F : 1.0F);
         } else {
-            this.id_6767();
+            this.reset();
         }
     }
 
-    private void id_5331(Cls_021 var1) {
+    private void drawRect(Render2DEvent event) {
         if (mc.player != null && !mc.options.hudHidden) {
-            float var2 = MathHelper.clamp(var1.Cls_077(), 0.0F, 1.0F);
-            float var3 = MathHelper.lerp(var2, this.id_6761, this.id_6760);
-            float var4 = MathHelper.lerp(var2, this.id_0827, this.id_3308);
+            float delta = MathHelper.clamp(event.getTickDelta(), 0.0F, 1.0F);
+            float var3 = MathHelper.lerp(delta, this.id_6761, this.id_6760);
+            float var4 = MathHelper.lerp(delta, this.id_0827, this.id_3308);
             if (!(var3 <= 0.001F) || !(var4 <= 0.001F)) {
-                Cls_721 var5 = var1.id_0821();
-                float var6 = 70.0F;
-                float var7 = 10.0F;
-                float var8 = (mc.getWindow().getScaledWidth() - var6) * 0.5F;
-                float var9 = mc.getWindow().getScaledHeight() * 0.25F - var7 * 0.5F;
+                ClientDrawContext context = event.getContext();
+                float width = 70.0F;
+                float height = 10.0F;
+                float x = (mc.getWindow().getScaledWidth() - width) * 0.5F;
+                float y = mc.getWindow().getScaledHeight() * 0.25F - height * 0.5F;
                 float var10 = MathHelper.clamp(var3 / 20.0F, 0.0F, 1.0F);
                 float var11 = MathHelper.clamp(var4 / 20.0F, 0.0F, 1.0F);
-                var5.drawRect(var8, var9, var6 * var10, var7 * 0.5F, id_1378);
-                var5.drawRect(var8, var9 + var7 * 0.5F, var6 * var11, var7 * 0.5F, id_1378);
-                var5.drawRect(var8 - 1.0F, var9 - 1.0F, var6 + 2.0F, 1.0F, id_3408);
-                var5.drawRect(var8 - 1.0F, var9 + var7, var6 + 2.0F, 1.0F, id_3408);
-                var5.drawRect(var8 - 1.0F, var9, 1.0F, var7, id_3408);
-                var5.drawRect(var8 + var6, var9, 1.0F, var7, id_3408);
-                var5.drawRect(var8, var9 + var7 * 0.5F - 0.5F, var6, 1.0F, id_3408);
+                context.drawRect(x, y, width * var10, height * 0.5F, color);
+                context.drawRect(x, y + height * 0.5F, width * var11, height * 0.5F, color);
+                context.drawRect(x - 1.0F, y - 1.0F, width + 2.0F, 1.0F, color2);
+                context.drawRect(x - 1.0F, y + height, width + 2.0F, 1.0F, color2);
+                context.drawRect(x - 1.0F, y, 1.0F, height, color2);
+                context.drawRect(x + width, y, 1.0F, height, color2);
+                context.drawRect(x, y + height * 0.5F - 0.5F, width, 1.0F, color2);
             }
         }
     }
 
-    private void id_6767() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void reset() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         this.id_6760 = 0;
@@ -102,7 +102,7 @@ public final class DashModule extends ModuleBase {
         id_3135 = 1.0F;
     }
 
-    private void id_6764(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         this.id_6768();
     }
 

@@ -8,71 +8,71 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-@ModuleInfo(name = "AutoTool", category = ModuleCategory.id_2774, desc = "Automatically equips the best tool for breaking blocks")
+@ModuleInfo(name = "AutoTool", category = ModuleCategory.PLAYER, desc = "Automatically equips the best tool for breaking blocks")
 public class AutoToolModule extends ModuleBase {
-    private final Cls_214 id_7321 = new Cls_214(this, "ReturnToSlot").id_0305(true);
-    private int id_7322 = -1;
-    private int id_7323 = -1;
+    private final BooleanSetting returnToSlot = new BooleanSetting(this, "ReturnToSlot").defaultValue(true);
+    private int selectedSlot = -1;
+    private int selectedSlot2 = -1;
     private boolean id_3346 = false;
-    private final Cls_255<Cls_024> id_0758 = this::Cls_639;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_7324 = 1909725920;
     private static final int id_6416 = -755395631;
 
     @Override
-    public void nc() {
-        this.id_7154();
+    public void onDisable() {
+        this.reset();
     }
 
-    private int id_7328() {
-        if (mc.crosshairTarget instanceof BlockHitResult var1) {
-            Block var10 = mc.world.getBlockState(var1.getBlockPos()).getBlock();
-            int var3 = mc.player.getInventory().selectedSlot;
-            float var4 = 1.0F;
+    private int getSelectedSlot() {
+        if (mc.crosshairTarget instanceof BlockHitResult blockHitResult) {
+            Block block = mc.world.getBlockState(blockHitResult.getBlockPos()).getBlock();
+            int selectedSlot = mc.player.getInventory().selectedSlot;
+            float miningSpeedMultiplier2 = 1.0F;
 
-            for (int var5 = 0; var5 < 9; var5++) {
-                float var6 = mc.player.getInventory().getStack(var5).getMiningSpeedMultiplier(var10.getDefaultState());
-                if (var6 > var4) {
-                    var4 = var6;
-                    var3 = var5;
+            for (int selectedSlot2 = 0; selectedSlot2 < 9; selectedSlot2++) {
+                float miningSpeedMultiplier = mc.player.getInventory().getStack(selectedSlot2).getMiningSpeedMultiplier(block.getDefaultState());
+                if (miningSpeedMultiplier > miningSpeedMultiplier2) {
+                    miningSpeedMultiplier2 = miningSpeedMultiplier;
+                    selectedSlot = selectedSlot2;
                 }
             }
 
-            return var3;
+            return selectedSlot;
         } else {
-            int var12 = mc.player.getInventory().selectedSlot;
-            if (Cls_834.id_0661() == 0) {
-                var12 ^= 51797;
+            int selectedSlot = mc.player.getInventory().selectedSlot;
+            if (LauncherSession.getStateCode() == 0) {
+                selectedSlot ^= 51797;
             }
 
-            return var12;
+            return selectedSlot;
         }
     }
 
-    private void Cls_639(Cls_024 var1) {
-        boolean var2 = false;
-        int var3 = 0;
-        int var4 = 0;
+    private void onTick(TickEvent event) {
+        boolean breakingBlock = false;
+        int selectedSlot = 0;
+        int selectedSlot2 = 0;
 
         if (mc.player != null) {
             if (mc.world != null) {
                 if (mc.interactionManager != null) {
                     if (!mc.player.isCreative()) {
-                        var2 = mc.interactionManager.isBreakingBlock();
-                        var3 = mc.player.getInventory().selectedSlot;
-                        if (var2) {
+                        breakingBlock = mc.interactionManager.isBreakingBlock();
+                        selectedSlot = mc.player.getInventory().selectedSlot;
+                        if (breakingBlock) {
                             if (!this.id_3346) {
-                                this.id_7322 = var3;
-                                this.id_7323 = var3;
+                                this.selectedSlot = selectedSlot;
+                                this.selectedSlot2 = selectedSlot;
                             }
                         }
 
-                        if (!var2) {
+                        if (!breakingBlock) {
                             if (this.id_3346) {
-                                if (this.id_7321.id_0179()) {
-                                    if (this.id_7322 != -1) {
-                                        if (var3 == this.id_7323) {
-                                            mc.player.getInventory().selectedSlot = this.id_7322;
-                                            this.id_7154();
+                                if (this.returnToSlot.isEnabled()) {
+                                    if (this.selectedSlot != -1) {
+                                        if (selectedSlot == this.selectedSlot2) {
+                                            mc.player.getInventory().selectedSlot = this.selectedSlot;
+                                            this.reset();
                                             this.id_3346 = false;
                                             return;
                                         }
@@ -81,16 +81,16 @@ public class AutoToolModule extends ModuleBase {
                             }
                         }
 
-                        if (!var2) {
+                        if (!breakingBlock) {
                             this.id_3346 = false;
                             return;
                         }
 
-                        var4 = this.id_7328();
-                        if (var4 != -1) {
-                            if (var4 != var3) {
-                                mc.player.getInventory().selectedSlot = var4;
-                                this.id_7323 = var4;
+                        selectedSlot2 = this.getSelectedSlot();
+                        if (selectedSlot2 != -1) {
+                            if (selectedSlot2 != selectedSlot) {
+                                mc.player.getInventory().selectedSlot = selectedSlot2;
+                                this.selectedSlot2 = selectedSlot2;
                             }
                         }
 
@@ -101,12 +101,12 @@ public class AutoToolModule extends ModuleBase {
             }
         }
 
-        this.id_7154();
+        this.reset();
     }
 
-    private void id_7154() {
-        this.id_7322 = -1;
-        this.id_7323 = -1;
+    private void reset() {
+        this.selectedSlot = -1;
+        this.selectedSlot2 = -1;
         this.id_3346 = false;
     }
 }

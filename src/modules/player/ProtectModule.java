@@ -6,99 +6,99 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.session.Session;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Protect", category = ModuleCategory.id_2774, desc = "Protect mode for hiding identity")
+@ModuleInfo(name = "Protect", category = ModuleCategory.PLAYER, desc = "Protect mode for hiding identity")
 public class ProtectModule extends ModuleBase {
-    private final Cls_682 Cls_202 = new Cls_682(this, "Custom Name", "Custom Name").id_1085("Protected");
-    private final Cls_214 InventoryMoveModule = new Cls_214(this, "Hide Name").id_0305(true);
-    private final Cls_214 id_1086 = new Cls_214(this, "Hide friends", this::id_1087).id_0305(true);
-    private final Cls_214 id_1088 = new Cls_214(this, "No Fun Time").id_0305(true);
-    private final ConcurrentHashMap<String, Integer> id_1089 = new ConcurrentHashMap<>();
-    private final AtomicInteger id_1090 = new AtomicInteger(1);
-    private static ProtectModule id_1091;
+    private final TextSetting customName = new TextSetting(this, "Custom Name", "Custom Name").withText("Protected");
+    private final BooleanSetting hideName = new BooleanSetting(this, "Hide Name").defaultValue(true);
+    private final BooleanSetting hideFriends = new BooleanSetting(this, "Hide friends", this::isHideName).defaultValue(true);
+    private final BooleanSetting noFunTime = new BooleanSetting(this, "No Fun Time").defaultValue(true);
+    private final ConcurrentHashMap<String, Integer> map = new ConcurrentHashMap<>();
+    private final AtomicInteger counter = new AtomicInteger(1);
+    private static ProtectModule instance;
     private static final int id_1092 = 1178352845;
     private static final int id_1093 = -677695571;
 
     public ProtectModule() {
-        id_1091 = this;
+        instance = this;
     }
 
-    public static ProtectModule id_1095() {
-        return id_1091;
+    public static ProtectModule getInstance() {
+        return instance;
     }
 
-    public Cls_214 id_1098() {
-        return this.InventoryMoveModule;
+    public BooleanSetting getHideName() {
+        return this.hideName;
     }
 
-    private boolean id_1087() {
-        return this.InventoryMoveModule.id_0179();
+    private boolean isHideName() {
+        return this.hideName.isEnabled();
     }
 
-    public Cls_214 id_1099() {
-        return this.id_1088;
+    public BooleanSetting getNoFunTime() {
+        return this.noFunTime;
     }
 
-    public String id_1100(String var1) {
-        return this.id_0007() && this.InventoryMoveModule.id_0179() && this.id_1086.id_0179() && Moondlc.getInstance().getFriendManager().id_0177(var1) ? this.id_1110(var1) : var1;
+    public String protectFriendName(String name) {
+        return this.isEnabled() && this.hideName.isEnabled() && this.hideFriends.isEnabled() && Moondlc.getInstance().getFriendManager().isFriend(name) ? this.getAlias(name) : name;
     }
 
-    public Cls_214 id_1102() {
-        return this.id_1086;
+    public BooleanSetting getHideFriends() {
+        return this.hideFriends;
     }
 
-    public String id_1105(String var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public String id_1105(String text) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (var1 != null && !var1.isBlank()) {
-            Cls_769 var2 = Moondlc.getInstance().getFriendManager();
+        if (text != null && !text.isBlank()) {
+            FriendManager friendManager = Moondlc.getInstance().getFriendManager();
 
-            for (String var4 : var2.id_1107()) {
-                if (var4.equalsIgnoreCase(var1)) {
-                    return var4;
+            for (String text2 : friendManager.unmodifiableList()) {
+                if (text2.equalsIgnoreCase(text)) {
+                    return text2;
                 }
             }
 
-            if (this.id_0007() && this.InventoryMoveModule.id_0179() && this.id_1086.id_0179()) {
-                for (String var10 : var2.id_1107()) {
-                    Integer var5 = (Integer)this.id_1089.get(var10.toLowerCase());
-                    if (var5 != null && ("Friend " + var5).equalsIgnoreCase(var1)) {
-                        return var10;
+            if (this.isEnabled() && this.hideName.isEnabled() && this.hideFriends.isEnabled()) {
+                for (String text2 : friendManager.unmodifiableList()) {
+                    Integer map = (Integer)this.map.get(text2.toLowerCase());
+                    if (map != null && ("Friend " + map).equalsIgnoreCase(text)) {
+                        return text2;
                     }
                 }
 
-                for (String var11 : var2.id_1107()) {
-                    if (this.id_1110(var11).equalsIgnoreCase(var1)) {
-                        return var11;
+                for (String name : friendManager.unmodifiableList()) {
+                    if (this.getAlias(name).equalsIgnoreCase(text)) {
+                        return name;
                     }
                 }
 
-                return var1;
+                return text;
             } else {
-                return var1;
+                return text;
             }
         } else {
-            return var1;
+            return text;
         }
     }
 
     public String Cls_557() {
-        return this.id_0007() && this.InventoryMoveModule.id_0179() ? this.Cls_202.id_1111() : mc.getSession().getUsername();
+        return this.isEnabled() && this.hideName.isEnabled() ? this.customName.getText() : mc.getSession().getUsername();
     }
 
-    public String id_1110(String var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public String getAlias(String name) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            int var2 = this.id_1089.computeIfAbsent(var1.toLowerCase(), this::id_1115);
+            int var2 = this.map.computeIfAbsent(name.toLowerCase(), this::getAndIncrement);
             return "Friend " + var2;
         }
     }
 
-    private Integer id_1115(String var1) {
-        return this.id_1090.getAndIncrement();
+    private Integer getAndIncrement(String text) {
+        return this.counter.getAndIncrement();
     }
 }

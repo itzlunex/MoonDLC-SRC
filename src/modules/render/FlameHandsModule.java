@@ -20,126 +20,126 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "FlameHands", category = ModuleCategory.Cls_213, desc = "Spawns dynamic glowing flames wrapping your hands/items")
+@ModuleInfo(name = "FlameHands", category = ModuleCategory.RENDER, desc = "Spawns dynamic glowing flames wrapping your hands/items")
 public class FlameHandsModule extends ModuleBase {
-    private static FlameHandsModule id_7983;
-    private final Cls_575 id_4693 = new Cls_575(this, "Hands");
-    private final Cls_743 id_7984 = new Cls_743(this.id_4693, "Both");
-    private final Cls_743 Cls_507 = new Cls_743(this.id_4693, "Main Only");
-    private final Cls_743 id_7985 = new Cls_743(this.id_4693, "Off Only");
-    private final Cls_575 id_7986 = new Cls_575(this, "Render Mode");
-    private final Cls_743 id_7987 = new Cls_743(this.id_7986, "Bloom");
-    private final Cls_743 id_1480 = new Cls_743(this.id_7986, "Glow");
-    private final Cls_575 id_5373 = new Cls_575(this, "Color Mode");
-    private final Cls_743 id_0834 = new Cls_743(this.id_5373, "Static");
-    private final Cls_743 VehicleBoostModule = new Cls_743(this.id_5373, "Gradient");
-    private final Cls_743 Cls_391 = new Cls_743(this.id_5373, "Rainbow");
-    private final Cls_208 id_7988 = new Cls_208(this, "Primary Color")
-        .id_0303(
-            new Cls_349(
+    private static FlameHandsModule instance;
+    private final ModeSetting hands = new ModeSetting(this, "Hands");
+    private final ModeOption both = new ModeOption(this.hands, "Both");
+    private final ModeOption mainOnly = new ModeOption(this.hands, "Main Only");
+    private final ModeOption offOnly = new ModeOption(this.hands, "Off Only");
+    private final ModeSetting renderMode = new ModeSetting(this, "Render Mode");
+    private final ModeOption bloom = new ModeOption(this.renderMode, "Bloom");
+    private final ModeOption glow = new ModeOption(this.renderMode, "Glow");
+    private final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    private final ModeOption staticValue = new ModeOption(this.colorMode, "Static");
+    private final ModeOption gradient = new ModeOption(this.colorMode, "Gradient");
+    private final ModeOption rainbow = new ModeOption(this.colorMode, "Rainbow");
+    private final ColorSetting primaryColor = new ColorSetting(this, "Primary Color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 80.0F,
                 20.0F,
                 255.0F
             )
         );
-    private final Cls_208 Cls_809 = new Cls_208(this, "Secondary Color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting secondaryColor = new ColorSetting(this, "Secondary Color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 200.0F,
                 0.0F,
                 255.0F
             )
         );
-    private final Cls_366 id_7989 = new Cls_366(this, "Size")
-        .id_0154(0.05F)
-        .id_0155(0.8F)
-        .id_0156(0.01F)
-        .id_0157(0.25F);
-    private final Cls_366 id_7990 = new Cls_366(this, "Density")
-        .id_0154(10.0F)
-        .id_0155(300.0F)
-        .id_0156(5.0F)
-        .id_0157(100.0F);
-    private final Cls_366 id_7991 = new Cls_366(this, "Lifetime")
-        .id_0154(0.1F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(0.35F);
-    private final Cls_366 id_7992 = new Cls_366(this, "Buoyancy")
-        .id_0154(0.0F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(0.5F);
-    private final Cls_366 id_7993 = new Cls_366(this, "Turbulence")
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.3F);
-    private final Cls_366 id_5779 = new Cls_366(this, "Inertia/Lag")
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.5F);
-    private final Cls_214 id_4721 = new Cls_214(this, "Only When Holding").id_0305(false);
-    private final CopyOnWriteArrayList id_7994 = new CopyOnWriteArrayList();
-    private final CopyOnWriteArrayList id_7148 = new CopyOnWriteArrayList();
-    private final Map id_1895 = new HashMap();
-    private final Map<Object, Float> id_6653 = new HashMap<>();
-    private final Map<Object, Float> id_7995 = new HashMap<>();
-    private final Map<Object, Float> id_6425 = new HashMap<>();
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.05F)
+        .max(0.8F)
+        .step(0.01F)
+        .defaultValue(0.25F);
+    private final SliderSetting density = new SliderSetting(this, "Density")
+        .min(10.0F)
+        .max(300.0F)
+        .step(5.0F)
+        .defaultValue(100.0F);
+    private final SliderSetting lifetime = new SliderSetting(this, "Lifetime")
+        .min(0.1F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(0.35F);
+    private final SliderSetting buoyancy = new SliderSetting(this, "Buoyancy")
+        .min(0.0F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(0.5F);
+    private final SliderSetting turbulence = new SliderSetting(this, "Turbulence")
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.3F);
+    private final SliderSetting inertiaLag = new SliderSetting(this, "Inertia/Lag")
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.5F);
+    private final BooleanSetting onlyWhenHolding = new BooleanSetting(this, "Only When Holding").defaultValue(false);
+    private final CopyOnWriteArrayList list = new CopyOnWriteArrayList();
+    private final CopyOnWriteArrayList list2 = new CopyOnWriteArrayList();
+    private final Map map = new HashMap();
+    private final Map<Object, Float> map2 = new HashMap<>();
+    private final Map<Object, Float> map3 = new HashMap<>();
+    private final Map<Object, Float> map4 = new HashMap<>();
     private static final int Cls_407 = 750305347;
     private static final int Cls_084 = 1758675520;
 
     public FlameHandsModule() {
-        id_7983 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        this.id_7994.clear();
-        this.id_7148.clear();
-        this.id_1895.clear();
-        this.id_6653.clear();
-        this.id_7995.clear();
-        this.id_6425.clear();
+    public void onDisable() {
+        this.list.clear();
+        this.list2.clear();
+        this.map.clear();
+        this.map2.clear();
+        this.map3.clear();
+        this.map4.clear();
     }
 
-    public static FlameHandsModule id_2617() {
-        return id_7983;
+    public static FlameHandsModule getInstance() {
+        return instance;
     }
 
-    public void id_8000(Arm var1, MatrixStack var2, VertexConsumerProvider var3, int var4, boolean var5) {
-        if (this.id_0007() && mc.player != null && mc.gameRenderer != null && mc.gameRenderer.getCamera() != null) {
+    public void drawVertexConsumerProvider(Arm arm, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int uv, boolean isMain) {
+        if (this.isEnabled() && mc.player != null && mc.gameRenderer != null && mc.gameRenderer.getCamera() != null) {
             if (mc.options.getPerspective() == Perspective.FIRST_PERSON) {
-                boolean var6 = var1 == mc.player.getMainArm();
-                if (!var6 || this.id_4693.id_0343() != this.id_7985) {
-                    if (var6 || this.id_4693.id_0343() != this.Cls_507) {
-                        if (!this.id_4721.id_0179() || var5) {
-                            long var7 = System.currentTimeMillis();
-                            if (!this.id_1895.containsKey(var1)) {
-                                this.id_1895.put(var1, var7);
-                                this.id_7995.put(var1, mc.gameRenderer.getCamera().getYaw());
-                                this.id_6425.put(var1, mc.gameRenderer.getCamera().getPitch());
+                boolean var6 = arm == mc.player.getMainArm();
+                if (!var6 || this.hands.getSelected() != this.offOnly) {
+                    if (var6 || this.hands.getSelected() != this.mainOnly) {
+                        if (!this.onlyWhenHolding.isEnabled() || isMain) {
+                            long now = System.currentTimeMillis();
+                            if (!this.map.containsKey(arm)) {
+                                this.map.put(arm, now);
+                                this.map3.put(arm, mc.gameRenderer.getCamera().getYaw());
+                                this.map4.put(arm, mc.gameRenderer.getCamera().getPitch());
                             } else {
-                                long var9 = (Long)this.id_1895.get(var1);
-                                float var11 = (float)(var7 - var9) / 1000.0F;
-                                this.id_1895.put(var1, var7);
-                                if (var11 > 0.05F) {
-                                    var11 = 0.05F;
+                                long map = (Long)this.map.get(arm);
+                                float dt = (float)(now - map) / 1000.0F;
+                                this.map.put(arm, now);
+                                if (dt > 0.05F) {
+                                    dt = 0.05F;
                                 }
 
-                                if (var11 <= 0.0F) {
-                                    var11 = 0.001F;
+                                if (dt <= 0.0F) {
+                                    dt = 0.001F;
                                 }
 
-                                float var12 = mc.gameRenderer.getCamera().getYaw();
-                                float var13 = mc.gameRenderer.getCamera().getPitch();
-                                float var14 = this.id_7995.getOrDefault(var1, var12);
-                                float var15 = this.id_6425.getOrDefault(var1, var13);
-                                float var16 = var12 - var14;
-                                float var17 = var13 - var15;
+                                float yaw = mc.gameRenderer.getCamera().getYaw();
+                                float pitch = mc.gameRenderer.getCamera().getPitch();
+                                float var14 = this.map3.getOrDefault(arm, yaw);
+                                float var15 = this.map4.getOrDefault(arm, pitch);
+                                float var16 = yaw - var14;
+                                float var17 = pitch - var15;
                                 if (var16 > 180.0F) {
                                     var16 -= 360.0F;
                                 }
@@ -148,9 +148,9 @@ public class FlameHandsModule extends ModuleBase {
                                     var16 += 360.0F;
                                 }
 
-                                this.id_7995.put(var1, var12);
-                                this.id_6425.put(var1, var13);
-                                float var18 = this.id_5779.id_0175() * 0.008F;
+                                this.map3.put(arm, yaw);
+                                this.map4.put(arm, pitch);
+                                float var18 = this.inertiaLag.getValue() * 0.008F;
                                 float var19 = -var16 * var18;
                                 float var20 = var17 * var18;
                                 float var21 = 0.0F;
@@ -158,103 +158,103 @@ public class FlameHandsModule extends ModuleBase {
                                 float var23 = 0.0F;
                                 float var24 = 0.0F;
                                 if (mc.player != null) {
-                                    Vec3d var25 = mc.player.getVelocity();
-                                    Vector3f var26 = new Vector3f((float)var25.x, (float)var25.y, (float)var25.z);
-                                    Quaternionf var27 = new Quaternionf(mc.gameRenderer.getCamera().getRotation()).conjugate();
-                                    var26.rotate(var27);
-                                    float var28 = this.id_5779.id_0175() * 0.15F;
-                                    var22 = -var26.x * var28;
-                                    var23 = -var26.y * var28;
-                                    var24 = -var26.z * var28;
+                                    Vec3d velocity = mc.player.getVelocity();
+                                    Vector3f vector3f = new Vector3f((float)velocity.x, (float)velocity.y, (float)velocity.z);
+                                    Quaternionf conjugate = new Quaternionf(mc.gameRenderer.getCamera().getRotation()).conjugate();
+                                    vector3f.rotate(conjugate);
+                                    float var28 = this.inertiaLag.getValue() * 0.15F;
+                                    var22 = -vector3f.x * var28;
+                                    var23 = -vector3f.y * var28;
+                                    var24 = -vector3f.z * var28;
                                 }
 
-                                float var51 = var19 + var22;
+                                float tx = var19 + var22;
                                 float var52 = var20 + var23;
-                                float var53 = var21 + var24;
-                                float var54 = this.id_7992.id_0175() * 0.012F;
-                                float var29 = this.id_7993.id_0175() * 0.008F;
-                                float var30 = 0.86F;
-                                CopyOnWriteArrayList<id_1592> var31 = var1 == Arm.RIGHT ? this.id_7994 : this.id_7148;
+                                float tz = var21 + var24;
+                                float var54 = this.buoyancy.getValue() * 0.012F;
+                                float grav = this.turbulence.getValue() * 0.008F;
+                                float damp = 0.86F;
+                                CopyOnWriteArrayList<FlameHandParticle> flameHandParticles = arm == Arm.RIGHT ? this.list : this.list2;
 
-                                for (id_1592 var33 : var31) {
-                                    if (var33.id_8001(var11, var51, var52 + var54, var53, var30, var29)) {
-                                        var31.remove(var33);
+                                for (FlameHandParticle flameHandParticle : flameHandParticles) {
+                                    if (flameHandParticle.id_8001(dt, tx, var52 + var54, tz, damp, grav)) {
+                                        flameHandParticles.remove(flameHandParticle);
                                     }
                                 }
 
-                                float var55 = this.id_7990.id_0175();
-                                float var34 = 1.0F / var55;
-                                float var35 = this.id_6653.getOrDefault(var1, 0.0F);
-                                var35 += var11;
-                                float var36 = var5 ? 0.45F : 0.15F;
-                                float var37 = var5 ? 0.06F : 0.04F;
-                                ThreadLocalRandom var38 = ThreadLocalRandom.current();
+                                float density = this.density.getValue();
+                                float var34 = 1.0F / density;
+                                float var35 = this.map2.getOrDefault(arm, 0.0F);
+                                var35 += dt;
+                                float var36 = isMain ? 0.45F : 0.15F;
+                                float var37 = isMain ? 0.06F : 0.04F;
+                                ThreadLocalRandom current = ThreadLocalRandom.current();
 
                                 while (var35 >= var34) {
                                     var35 -= var34;
-                                    float var39 = var38.nextFloat();
-                                    float var40 = var38.nextFloat(-var37, var37);
-                                    float var41 = var39 * var36 + var38.nextFloat(-0.015F, 0.015F);
-                                    float var42 = -var39 * var36 * 0.35F + var38.nextFloat(-0.015F, 0.015F);
-                                    float var43 = var38.nextFloat(-0.001F, 0.001F);
-                                    float var44 = var38.nextFloat(0.003F, 0.008F);
-                                    float var45 = var38.nextFloat(-0.001F, 0.001F);
-                                    float var46 = this.id_7989.id_0175() * var38.nextFloat(0.7F, 1.3F);
-                                    var46 *= 1.0F - var39 * 0.4F;
-                                    float var47 = this.id_7991.id_0175() * var38.nextFloat(0.8F, 1.2F);
-                                    if (var47 < 0.1F) {
-                                        var47 = 0.1F;
+                                    float var39 = current.nextFloat();
+                                    float x = current.nextFloat(-var37, var37);
+                                    float y = var39 * var36 + current.nextFloat(-0.015F, 0.015F);
+                                    float z = -var39 * var36 * 0.35F + current.nextFloat(-0.015F, 0.015F);
+                                    float vx = current.nextFloat(-0.001F, 0.001F);
+                                    float vy = current.nextFloat(0.003F, 0.008F);
+                                    float vz = current.nextFloat(-0.001F, 0.001F);
+                                    float size = this.size.getValue() * current.nextFloat(0.7F, 1.3F);
+                                    size *= 1.0F - var39 * 0.4F;
+                                    float lifetime = this.lifetime.getValue() * current.nextFloat(0.8F, 1.2F);
+                                    if (lifetime < 0.1F) {
+                                        lifetime = 0.1F;
                                     }
 
-                                    float var48 = var38.nextFloat() * 360.0F;
-                                    float var49 = var38.nextFloat(-90.0F, 90.0F);
-                                    Cls_349 var50 = this.id_8002(var7);
-                                    var31.add(new id_1592(var40, var41, var42, var43, var44, var45, var46, var47, var50, var48, var49));
+                                    float rot = current.nextFloat() * 360.0F;
+                                    float rotSpeed = current.nextFloat(-90.0F, 90.0F);
+                                    ClientColor color = this.computeColor(now);
+                                    flameHandParticles.add(new FlameHandParticle(x, y, z, vx, vy, vz, size, lifetime, color, rot, rotSpeed));
                                 }
 
-                                this.id_6653.put(var1, var35);
-                                if (!var31.isEmpty()) {
-                                    Identifier var57 = this.id_7986.id_0343() == this.id_7987
+                                this.map2.put(arm, var35);
+                                if (!flameHandParticles.isEmpty()) {
+                                    Identifier texture = this.renderMode.getSelected() == this.bloom
                                         ? Moondlc.id("images/particles/bloom.png")
                                         : Moondlc.id("images/particles/glow.png");
-                                    VertexConsumer var58 = var3.getBuffer(RenderLayer.getEntityTranslucent(var57));
-                                    Matrix4f var59 = var2.peek().getPositionMatrix();
+                                    VertexConsumer buffer = vertexConsumers.getBuffer(RenderLayer.getEntityTranslucent(texture));
+                                    Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
 
-                                    for (id_1592 var61 : var31) {
-                                        Vector4f var62 = new Vector4f(var61.Cls_628, var61.id_8003, var61.id_6581, 1.0F);
-                                        var59.transform(var62);
-                                        var2.push();
-                                        var2.loadIdentity();
-                                        var2.translate(var62.x, var62.y, var62.z);
-                                        var2.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var61.id_8004));
-                                        Matrix4f var63 = var2.peek().getPositionMatrix();
-                                        Cls_349 var65 = this.id_8005(var61.id_8006(), var61.id_8007);
-                                        float var66 = var61.id_4479 / 2.0F;
-                                        var58.vertex(var63, -var66, var66, 0.0F)
-                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                    for (FlameHandParticle flameHandParticle : flameHandParticles) {
+                                        Vector4f vector4f = new Vector4f(flameHandParticle.x, flameHandParticle.y, flameHandParticle.z, 1.0F);
+                                        positionMatrix.transform(vector4f);
+                                        matrices.push();
+                                        matrices.loadIdentity();
+                                        matrices.translate(vector4f.x, vector4f.y, vector4f.z);
+                                        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(flameHandParticle.rot));
+                                        Matrix4f matrix = matrices.peek().getPositionMatrix();
+                                        ClientColor color = this.computeColor(flameHandParticle.id_8006(), flameHandParticle.color);
+                                        float y = flameHandParticle.size / 2.0F;
+                                        buffer.vertex(matrix, -y, y, 0.0F)
+                                            .color((int)color.getRed(), (int)color.getGreen(), (int)color.getBlue(), (int)color.getAlpha())
                                             .texture(0.0F, 1.0F)
                                             .overlay(OverlayTexture.DEFAULT_UV)
-                                            .light(var4)
+                                            .light(uv)
                                             .normal(0.0F, 1.0F, 0.0F);
-                                        var58.vertex(var63, var66, var66, 0.0F)
-                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                        buffer.vertex(matrix, y, y, 0.0F)
+                                            .color((int)color.getRed(), (int)color.getGreen(), (int)color.getBlue(), (int)color.getAlpha())
                                             .texture(1.0F, 1.0F)
                                             .overlay(OverlayTexture.DEFAULT_UV)
-                                            .light(var4)
+                                            .light(uv)
                                             .normal(0.0F, 1.0F, 0.0F);
-                                        var58.vertex(var63, var66, -var66, 0.0F)
-                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                        buffer.vertex(matrix, y, -y, 0.0F)
+                                            .color((int)color.getRed(), (int)color.getGreen(), (int)color.getBlue(), (int)color.getAlpha())
                                             .texture(1.0F, 0.0F)
                                             .overlay(OverlayTexture.DEFAULT_UV)
-                                            .light(var4)
+                                            .light(uv)
                                             .normal(0.0F, 1.0F, 0.0F);
-                                        var58.vertex(var63, -var66, -var66, 0.0F)
-                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                        buffer.vertex(matrix, -y, -y, 0.0F)
+                                            .color((int)color.getRed(), (int)color.getGreen(), (int)color.getBlue(), (int)color.getAlpha())
                                             .texture(0.0F, 0.0F)
                                             .overlay(OverlayTexture.DEFAULT_UV)
-                                            .light(var4)
+                                            .light(uv)
                                             .normal(0.0F, 1.0F, 0.0F);
-                                        var2.pop();
+                                        matrices.pop();
                                     }
                                 }
                             }
@@ -265,32 +265,32 @@ public class FlameHandsModule extends ModuleBase {
         }
     }
 
-    private Cls_349 id_8005(float var1, Cls_349 var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private ClientColor computeColor(float progress, ClientColor color) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        Cls_349 var3 = var2;
-        Cls_349 var4 = this.id_5373.id_0343() == this.VehicleBoostModule ? this.Cls_809.id_0337() : var2;
-        Cls_349 var5 = var3.id_0248(var4, var1);
-        float var6 = 1.0F - var1;
-        return var5.id_0251(var6);
+        ClientColor color2 = color;
+        ClientColor other = this.colorMode.getSelected() == this.gradient ? this.secondaryColor.getColor() : color;
+        ClientColor color3 = color2.interpolate(other, progress);
+        float factor = 1.0F - progress;
+        return color3.multiplyAlpha(factor);
     }
 
-    private Cls_349 id_8002(long var1) {
-        if (Cls_834.id_0025()) {
+    private ClientColor computeColor(long now) {
+        if (LauncherSession.isTampered()) {
             throw null;
-        } else if (this.id_5373.id_0343() == this.id_0834) {
-            return this.id_7988.id_0337();
-        } else if (this.id_5373.id_0343() == this.VehicleBoostModule) {
-            float var7 = (float)(
-                Math.sin(var1 * 0.003) * 0.5
+        } else if (this.colorMode.getSelected() == this.staticValue) {
+            return this.primaryColor.getColor();
+        } else if (this.colorMode.getSelected() == this.gradient) {
+            float progress = (float)(
+                Math.sin(now * 0.003) * 0.5
                     + 0.5
             );
-            return this.id_7988.id_0337().id_0248(this.Cls_809.id_0337(), var7);
+            return this.primaryColor.getColor().interpolate(this.secondaryColor.getColor(), progress);
         } else {
-            float var3 = (float)(var1 % 4000L) / 4000.0F;
-            return Cls_349.id_0686(var3, 1.0F, 1.0F);
+            float progress = (float)(now % 4000L) / 4000.0F;
+            return ClientColor.create(progress, 1.0F, 1.0F);
         }
     }
 }

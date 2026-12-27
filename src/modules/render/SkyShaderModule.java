@@ -14,303 +14,303 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 
-@ModuleInfo(name = "SkyShader", category = ModuleCategory.Cls_213, desc = "Draws shaders in the sky")
+@ModuleInfo(name = "SkyShader", category = ModuleCategory.RENDER, desc = "Draws shaders in the sky")
 public class SkyShaderModule extends ModuleBase {
-    private static SkyShaderModule id_2498;
-    private final Cls_575 id_2499 = new Cls_575(this, "Mode");
-    private final Cls_743 id_2500 = new Cls_743(this.id_2499, "Water");
-    private final Cls_743 id_2501 = new Cls_743(this.id_2499, "Caustic");
-    private final Cls_743 id_0080 = new Cls_743(this.id_2499, "Nebula");
-    private final Cls_743 id_0905 = new Cls_743(this.id_2499, "Aurora");
-    private final Cls_743 id_2502 = new Cls_743(this.id_2499, "Starfall");
-    private final Cls_743 id_2503 = new Cls_743(this.id_2499, "BlackHole");
-    private final Cls_743 id_2504 = new Cls_743(this.id_2499, "Plasma");
-    private final Cls_743 id_2505 = new Cls_743(this.id_2499, "Voronoi");
-    private final Cls_743 Cls_376 = new Cls_743(this.id_2499, "Stars");
-    private final Cls_743 id_2506 = new Cls_743(this.id_2499, "Core Caustic");
-    private final Cls_743 id_2507 = new Cls_743(this.id_2499, "Core Nebula");
-    private final Cls_743 Cls_360 = new Cls_743(this.id_2499, "Radiant");
-    private final Cls_743 id_1394 = new Cls_743(this.id_2499, "Sunset");
-    private final Cls_366 id_2508 = new Cls_366(this, "Speed")
-        .id_0154(0.1F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 id_2509 = new Cls_366(this, "Scale")
-        .id_0154(1.0F)
-        .id_0155(20.0F)
-        .id_0156(0.5F)
-        .id_0157(5.0F);
-    private final Cls_366 id_2510 = new Cls_366(this, "Intensity")
-        .id_0154(0.001F)
-        .id_0155(0.05F)
-        .id_0156(0.001F)
-        .id_0157(0.01F);
-    private final Cls_366 id_1799 = new Cls_366(this, "Alpha")
-        .id_0154(0.3F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    private final Cls_214 id_2511 = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 id_2512 = new Cls_208(this, "Custom Color", this::id_2513)
-        .id_0303(
-            new Cls_349(
+    private static SkyShaderModule instance;
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    private final ModeOption water = new ModeOption(this.mode, "Water");
+    private final ModeOption caustic = new ModeOption(this.mode, "Caustic");
+    private final ModeOption nebula = new ModeOption(this.mode, "Nebula");
+    private final ModeOption aurora = new ModeOption(this.mode, "Aurora");
+    private final ModeOption starfall = new ModeOption(this.mode, "Starfall");
+    private final ModeOption blackHole = new ModeOption(this.mode, "BlackHole");
+    private final ModeOption plasma = new ModeOption(this.mode, "Plasma");
+    private final ModeOption voronoi = new ModeOption(this.mode, "Voronoi");
+    private final ModeOption stars = new ModeOption(this.mode, "Stars");
+    private final ModeOption coreCaustic = new ModeOption(this.mode, "Core Caustic");
+    private final ModeOption coreNebula = new ModeOption(this.mode, "Core Nebula");
+    private final ModeOption radiant = new ModeOption(this.mode, "Radiant");
+    private final ModeOption sunset = new ModeOption(this.mode, "Sunset");
+    private final SliderSetting speed = new SliderSetting(this, "Speed")
+        .min(0.1F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting scale = new SliderSetting(this, "Scale")
+        .min(1.0F)
+        .max(20.0F)
+        .step(0.5F)
+        .defaultValue(5.0F);
+    private final SliderSetting intensity = new SliderSetting(this, "Intensity")
+        .min(0.001F)
+        .max(0.05F)
+        .step(0.001F)
+        .defaultValue(0.01F);
+    private final SliderSetting alpha = new SliderSetting(this, "Alpha")
+        .min(0.3F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_2513)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    public static Cls_733 id_2514 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/water"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2515 = id_2514.id_10025;
-    public static Cls_733 id_2516 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/caustic"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2517 = id_2516.id_10025;
-    public static Cls_733 id_2518 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/nebula"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2519 = id_2518.id_10025;
-    public static Cls_733 id_2520 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/aurora"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2521 = id_2520.id_10025;
-    public static Cls_733 id_2522 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/starfall"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2523 = id_2522.id_10025;
-    public static Cls_733 id_2524 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/blackhole"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_0163 = id_2524.id_10025;
-    public static Cls_733 Cls_602 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/plasma"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2525 = Cls_602.id_10025;
-    public static Cls_733 id_2526 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/voronoi"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2527 = id_2526.id_10025;
-    public static Cls_733 id_2528 = new Cls_733(us.movy.moondlc.Moondlc.id("post/sky/stars"), VertexFormats.POSITION);
-    private static ShaderProgramKey id_2529 = id_2528.id_10025;
-    private static Cls_733 id_2530 = new Cls_733(us.movy.moondlc.Moondlc.id("sky_caustic/data"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey id_2475 = id_2530.id_10025;
-    private static Cls_733 id_0083 = new Cls_733(us.movy.moondlc.Moondlc.id("sky_nebula/data"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey id_2531 = id_0083.id_10025;
-    private static Cls_733 id_0743 = new Cls_733(us.movy.moondlc.Moondlc.id("sky_radiant/data"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey id_0343 = id_0743.id_10025;
-    private static Cls_733 id_2532 = new Cls_733(us.movy.moondlc.Moondlc.id("sky_sunset/data"), VertexFormats.POSITION_TEXTURE_COLOR);
-    private static ShaderProgramKey Cls_724 = id_2532.id_10025;
-    private long id_2533 = -1L;
+    public static ShaderProgramHandle waterShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/water"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey = waterShader.programKey;
+    public static ShaderProgramHandle causticShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/caustic"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey2 = causticShader.programKey;
+    public static ShaderProgramHandle nebulaShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/nebula"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey3 = nebulaShader.programKey;
+    public static ShaderProgramHandle auroraShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/aurora"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey4 = auroraShader.programKey;
+    public static ShaderProgramHandle starfallShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/starfall"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey5 = starfallShader.programKey;
+    public static ShaderProgramHandle blackholeShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/blackhole"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey6 = blackholeShader.programKey;
+    public static ShaderProgramHandle plasmaShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/plasma"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey7 = plasmaShader.programKey;
+    public static ShaderProgramHandle voronoiShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/voronoi"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey8 = voronoiShader.programKey;
+    public static ShaderProgramHandle starsShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("post/sky/stars"), VertexFormats.POSITION);
+    private static ShaderProgramKey programKey9 = starsShader.programKey;
+    private static ShaderProgramHandle skyCausticShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("sky_caustic/data"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey10 = skyCausticShader.programKey;
+    private static ShaderProgramHandle skyNebulaShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("sky_nebula/data"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey11 = skyNebulaShader.programKey;
+    private static ShaderProgramHandle skyRadiantShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("sky_radiant/data"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey12 = skyRadiantShader.programKey;
+    private static ShaderProgramHandle skySunsetShader = new ShaderProgramHandle(us.movy.moondlc.Moondlc.id("sky_sunset/data"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey programKey13 = skySunsetShader.programKey;
+    private long lastTime = -1L;
     private static final int id_2534 = 2079226292;
     private static final int id_2535 = 1132132367;
 
-    private final Cls_255<Cls_657> onRender3D = e -> this.id_2562();
+    private final EventListener<Render3DEvent> onRender3D = e -> this.onRender3D();
 
     public SkyShaderModule() {
-        id_2498 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0025()) {
+    public void onDisable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_2533 = -1L;
+        this.lastTime = -1L;
     }
 
-    private static void id_2545(ShaderProgram var0, String var1, float var2) {
-        if (Cls_834.id_0025()) {
+    private static void setUniform(ShaderProgram shaderProgram, String name, float var2) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (var0.getUniform(var1) != null) {
-            var0.getUniform(var1).set(var2);
+        if (shaderProgram.getUniform(name) != null) {
+            shaderProgram.getUniform(name).set(var2);
         }
     }
 
-    private static void id_2546(ShaderProgram var0, String var1, float var2, float var3, float var4) {
-        if (var0.getUniform(var1) != null) {
-            var0.getUniform(var1).set(var2, var3, var4);
+    private static void id_2546(ShaderProgram shaderProgram, String name, float var2, float var3, float var4) {
+        if (shaderProgram.getUniform(name) != null) {
+            shaderProgram.getUniform(name).set(var2, var3, var4);
         }
     }
 
-    private void id_2548(ShaderProgramKey var1, float var2, float var3, float var4, float var5, float var6, float var7) {
-        Matrix4f var8 = new Matrix4f(RenderSystem.getProjectionMatrix());
-        Matrix4fStack var9 = RenderSystem.getModelViewStack();
-        var9.pushMatrix();
-        var9.identity();
+    private void id_2548(ShaderProgramKey shaderProgramKey, float var2, float framebufferWidth, float framebufferHeight, float var5, float var6, float var7) {
+        Matrix4f matrix = new Matrix4f(RenderSystem.getProjectionMatrix());
+        Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
+        modelViewStack.pushMatrix();
+        modelViewStack.identity();
         RenderSystem.setProjectionMatrix(new Matrix4f(), ProjectionType.ORTHOGRAPHIC);
 
         try {
-            ShaderProgram var10 = RenderSystem.setShader(var1);
-            if (var10 != null) {
-                if (var10.getUniform("uTime") != null) var10.getUniform("uTime").set(var2);
-                if (var10.getUniform("uResolution") != null) var10.getUniform("uResolution").set(var3, var4);
-                if (var10.getUniform("uColor") != null) var10.getUniform("uColor").set(var5, var6, var7);
-                if (var10.getUniform("uAlpha") != null) var10.getUniform("uAlpha").set(this.id_1799.id_0175());
-                if (var10.getUniform("uSpeed") != null) var10.getUniform("uSpeed").set(this.id_2508.id_0175());
-                if (var10.getUniform("uScale") != null) var10.getUniform("uScale").set(this.id_2509.id_0175());
-                if (var10.getUniform("uIntensity") != null) var10.getUniform("uIntensity").set(this.id_2510.id_0175());
-                Camera var11 = mc.gameRenderer.getCamera();
-                if (var10.getUniform("uCameraDir") != null) var10.getUniform("uCameraDir").set((float)Math.toRadians(-var11.getYaw()), (float)Math.toRadians(var11.getPitch()));
-                if (var10.getUniform("uFov") != null) var10.getUniform("uFov").set((float)((Integer)mc.options.getFov().getValue()).intValue());
-                id_2549();
-                Matrix4f var12 = new Matrix4f();
-                BufferBuilder var13 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION);
-                var13.vertex(var12, -1.0F, -1.0F, 1.0F);
-                var13.vertex(var12, 1.0F, -1.0F, 1.0F);
-                var13.vertex(var12, 1.0F, 1.0F, 1.0F);
-                var13.vertex(var12, -1.0F, 1.0F, 1.0F);
-                BufferRenderer.drawWithGlobalProgram(var13.end());
+            ShaderProgram shaderProgram = RenderSystem.setShader(shaderProgramKey);
+            if (shaderProgram != null) {
+                if (shaderProgram.getUniform("uTime") != null) shaderProgram.getUniform("uTime").set(var2);
+                if (shaderProgram.getUniform("uResolution") != null) shaderProgram.getUniform("uResolution").set(framebufferWidth, framebufferHeight);
+                if (shaderProgram.getUniform("uColor") != null) shaderProgram.getUniform("uColor").set(var5, var6, var7);
+                if (shaderProgram.getUniform("uAlpha") != null) shaderProgram.getUniform("uAlpha").set(this.alpha.getValue());
+                if (shaderProgram.getUniform("uSpeed") != null) shaderProgram.getUniform("uSpeed").set(this.speed.getValue());
+                if (shaderProgram.getUniform("uScale") != null) shaderProgram.getUniform("uScale").set(this.scale.getValue());
+                if (shaderProgram.getUniform("uIntensity") != null) shaderProgram.getUniform("uIntensity").set(this.intensity.getValue());
+                Camera camera = mc.gameRenderer.getCamera();
+                if (shaderProgram.getUniform("uCameraDir") != null) shaderProgram.getUniform("uCameraDir").set((float)Math.toRadians(-camera.getYaw()), (float)Math.toRadians(camera.getPitch()));
+                if (shaderProgram.getUniform("uFov") != null) shaderProgram.getUniform("uFov").set((float)((Integer)mc.options.getFov().getValue()).intValue());
+                beginRendering();
+                Matrix4f matrix2 = new Matrix4f();
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION);
+                buffer.vertex(matrix2, -1.0F, -1.0F, 1.0F);
+                buffer.vertex(matrix2, 1.0F, -1.0F, 1.0F);
+                buffer.vertex(matrix2, 1.0F, 1.0F, 1.0F);
+                buffer.vertex(matrix2, -1.0F, 1.0F, 1.0F);
+                BufferRenderer.drawWithGlobalProgram(buffer.end());
                 return;
             }
         } finally {
-            id_2550(var8);
-            var9.popMatrix();
+            endRendering(matrix);
+            modelViewStack.popMatrix();
         }
     }
 
     private boolean id_2512() {
-        return this.id_2499.id_0343() == this.id_2506 || this.id_2499.id_0343() == this.id_2507 || this.id_2499.id_0343() == this.Cls_360 || this.id_2499.id_0343() == this.id_1394;
+        return this.mode.getSelected() == this.coreCaustic || this.mode.getSelected() == this.coreNebula || this.mode.getSelected() == this.radiant || this.mode.getSelected() == this.sunset;
     }
 
-    public static SkyShaderModule id_2553() {
-        return id_2498;
+    public static SkyShaderModule getInstance() {
+        return instance;
     }
 
     private boolean id_2513() {
-        int var5 = !this.id_2511.id_0179() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = !this.themeColor.isEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 53307;
         }
 
         return var5 != 0;
     }
 
-    private ShaderProgramKey id_2554() {
-        ShaderProgramKey var1 = null;
+    private ShaderProgramKey getShaderProgramKey() {
+        ShaderProgramKey programKey112 = null;
 
-        if (this.id_2499.id_0343() != this.id_2506) {
-            if (this.id_2499.id_0343() == this.id_2507) {
-                var1 = id_2531;
-            } else if (this.id_2499.id_0343() != this.id_1394) {
-                var1 = id_0343;
+        if (this.mode.getSelected() != this.coreCaustic) {
+            if (this.mode.getSelected() == this.coreNebula) {
+                programKey112 = programKey11;
+            } else if (this.mode.getSelected() != this.sunset) {
+                programKey112 = programKey12;
             } else {
-                var1 = Cls_724;
+                programKey112 = programKey13;
             }
         } else {
-            var1 = id_2475;
+            programKey112 = programKey10;
         }
 
-        return var1;
+        return programKey112;
     }
 
     private ShaderProgramKey id_2557() {
-        if (this.id_2499.id_0343() == null) {
-            return id_2515;
+        if (this.mode.getSelected() == null) {
+            return programKey;
         }
 
-        String var1 = this.id_2499.id_0343().getName();
+        String name = this.mode.getSelected().getName();
         int var2 = -1;
-        switch (var1.hashCode()) {
+        switch (name.hashCode()) {
             case -2073142414:
-                if (var1.equals("Caustic")) {
+                if (name.equals("Caustic")) {
                     var2 = 0;
                 }
                 break;
             case -1992528846:
-                if (var1.equals("Voronoi")) {
+                if (name.equals("Voronoi")) {
                     var2 = 6;
                 }
                 break;
             case -1965582497:
-                if (var1.equals("Nebula")) {
+                if (name.equals("Nebula")) {
                     var2 = 1;
                 }
                 break;
             case -1901891230:
-                if (var1.equals("Plasma")) {
+                if (name.equals("Plasma")) {
                     var2 = 5;
                 }
                 break;
             case -959053505:
-                if (var1.equals("BlackHole")) {
+                if (name.equals("BlackHole")) {
                     var2 = 4;
                 }
                 break;
             case 80204865:
-                if (var1.equals("Stars")) {
+                if (name.equals("Stars")) {
                     var2 = 7;
                 }
                 break;
             case 1381026029:
-                if (var1.equals("Starfall")) {
+                if (name.equals("Starfall")) {
                     var2 = 3;
                 }
                 break;
             case 1972453248:
-                if (var1.equals("Aurora")) {
+                if (name.equals("Aurora")) {
                     var2 = 2;
                 }
         }
         return switch (var2) {
-            case 0 -> id_2517;
-            case 1 -> id_2519;
-            case 2 -> id_2521;
-            case 3 -> id_2523;
-            case 4 -> id_0163;
-            case 5 -> id_2525;
-            case 6 -> id_2527;
-            case 7 -> id_2529;
-            default -> id_2515;
+            case 0 -> programKey2;
+            case 1 -> programKey3;
+            case 2 -> programKey4;
+            case 3 -> programKey5;
+            case 4 -> programKey6;
+            case 5 -> programKey7;
+            case 6 -> programKey8;
+            case 7 -> programKey9;
+            default -> programKey;
         };
     }
 
-    public void id_2562() {
+    public void onRender3D() {
         if (mc.player != null && mc.world != null) {
-            if (this.id_2533 < 0L) {
-                this.id_2533 = System.currentTimeMillis();
+            if (this.lastTime < 0L) {
+                this.lastTime = System.currentTimeMillis();
             }
 
-            float var1 = (float)(System.currentTimeMillis() - this.id_2533) / 1000.0F;
-            float var2 = mc.getWindow().getFramebufferWidth();
-            float var3 = mc.getWindow().getFramebufferHeight();
-            Cls_349 var4 = this.id_2511.id_0179() ? Cls_312.AutoToolModule() : this.id_2512.id_0337();
-            float var5 = var4.id_0349() / 255.0F;
-            float var6 = var4.id_0325() / 255.0F;
-            float var7 = var4.id_0352() / 255.0F;
+            float var1 = (float)(System.currentTimeMillis() - this.lastTime) / 1000.0F;
+            float framebufferWidth = mc.getWindow().getFramebufferWidth();
+            float framebufferHeight = mc.getWindow().getFramebufferHeight();
+            ClientColor color = this.themeColor.isEnabled() ? ThemeColorSetting.AutoToolModule() : this.customColor.getColor();
+            float var5 = color.getRed() / 255.0F;
+            float var6 = color.getGreen() / 255.0F;
+            float var7 = color.getBlue() / 255.0F;
             if (this.id_2512()) {
-                this.id_2563(this.id_2554(), var1, var5, var6, var7);
+                this.id_2563(this.getShaderProgramKey(), var1, var5, var6, var7);
             } else {
-                this.id_2548(this.id_2557(), var1, var2, var3, var5, var6, var7);
+                this.id_2548(this.id_2557(), var1, framebufferWidth, framebufferHeight, var5, var6, var7);
             }
         }
     }
 
-    private void id_2563(ShaderProgramKey var1, float var2, float var3, float var4, float var5) {
-        Matrix4f var6 = new Matrix4f(RenderSystem.getProjectionMatrix());
-        Matrix4fStack var7 = RenderSystem.getModelViewStack();
-        var7.pushMatrix();
-        var7.identity();
+    private void id_2563(ShaderProgramKey shaderProgramKey, float var2, float var3, float var4, float var5) {
+        Matrix4f matrix = new Matrix4f(RenderSystem.getProjectionMatrix());
+        Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();
+        modelViewStack.pushMatrix();
+        modelViewStack.identity();
         RenderSystem.setProjectionMatrix(new Matrix4f(), ProjectionType.ORTHOGRAPHIC);
 
         try {
-            ShaderProgram var8 = RenderSystem.setShader(var1);
-            if (var8 != null) {
-                Camera var9 = mc.gameRenderer.getCamera();
-                id_2545(var8, "Time", var2 * this.id_2508.id_0175());
-                id_2546(var8, "Accent", var3, var4, var5);
-                id_2545(var8, "CameraYaw", (float)Math.toRadians(-var9.getYaw()));
-                id_2545(var8, "CameraPitch", (float)Math.toRadians(var9.getPitch()));
-                if (var8.getUniform("ColorModulator") != null) {
-                    var8.getUniform("ColorModulator").set(1.0F, 1.0F, 1.0F, this.id_1799.id_0175());
+            ShaderProgram shaderProgram = RenderSystem.setShader(shaderProgramKey);
+            if (shaderProgram != null) {
+                Camera camera = mc.gameRenderer.getCamera();
+                setUniform(shaderProgram, "Time", var2 * this.speed.getValue());
+                id_2546(shaderProgram, "Accent", var3, var4, var5);
+                setUniform(shaderProgram, "CameraYaw", (float)Math.toRadians(-camera.getYaw()));
+                setUniform(shaderProgram, "CameraPitch", (float)Math.toRadians(camera.getPitch()));
+                if (shaderProgram.getUniform("ColorModulator") != null) {
+                    shaderProgram.getUniform("ColorModulator").set(1.0F, 1.0F, 1.0F, this.alpha.getValue());
                 }
 
-                id_2549();
-                Matrix4f var10 = new Matrix4f();
-                BufferBuilder var11 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-                var11.vertex(var10, -1.0F, -1.0F, 1.0F).texture(0.0F, 0.0F).color(-1);
-                var11.vertex(var10, 1.0F, -1.0F, 1.0F).texture(1.0F, 0.0F).color(-1);
-                var11.vertex(var10, 1.0F, 1.0F, 1.0F).texture(1.0F, 1.0F).color(-1);
-                var11.vertex(var10, -1.0F, 1.0F, 1.0F).texture(0.0F, 1.0F).color(-1);
-                BufferRenderer.drawWithGlobalProgram(var11.end());
+                beginRendering();
+                Matrix4f matrix2 = new Matrix4f();
+                BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                buffer.vertex(matrix2, -1.0F, -1.0F, 1.0F).texture(0.0F, 0.0F).color(-1);
+                buffer.vertex(matrix2, 1.0F, -1.0F, 1.0F).texture(1.0F, 0.0F).color(-1);
+                buffer.vertex(matrix2, 1.0F, 1.0F, 1.0F).texture(1.0F, 1.0F).color(-1);
+                buffer.vertex(matrix2, -1.0F, 1.0F, 1.0F).texture(0.0F, 1.0F).color(-1);
+                BufferRenderer.drawWithGlobalProgram(buffer.end());
                 return;
             }
         } finally {
-            id_2550(var6);
-            var7.popMatrix();
+            endRendering(matrix);
+            modelViewStack.popMatrix();
         }
     }
 
-    private static void id_2549() {
+    private static void beginRendering() {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
@@ -319,13 +319,13 @@ public class SkyShaderModule extends ModuleBase {
         RenderSystem.disableCull();
     }
 
-    private static void id_2550(Matrix4f var0) {
+    private static void endRendering(Matrix4f projectionMatrix) {
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableBlend();
         RenderSystem.depthFunc(515);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.setProjectionMatrix(var0, ProjectionType.PERSPECTIVE);
+        RenderSystem.setProjectionMatrix(projectionMatrix, ProjectionType.PERSPECTIVE);
     }
 }

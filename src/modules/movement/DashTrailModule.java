@@ -34,209 +34,209 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "DashTrail", category = ModuleCategory.id_2773, desc = "Vega dash cubic trail")
+@ModuleInfo(name = "DashTrail", category = ModuleCategory.MOVEMENT, desc = "Vega dash cubic trail")
 public class DashTrailModule extends ModuleBase {
     private static int[] id_0068 = new int[0];
-    private static DashTrailModule id_11271;
-    public final Cls_214 Cls_500 = new Cls_214(this, "Self").id_0305(true);
-    public final Cls_214 id_9159 = new Cls_214(this, "Players").id_0305(false);
-    public final Cls_214 id_8287 = new Cls_214(this, "Friends").id_0305(true);
-    public final Cls_575 Cls_032 = new Cls_575(this, "ColorMode");
-    private final Cls_743 Cls_837 = new Cls_743(this.Cls_032, "RandomPalette");
-    private final Cls_743 id_10107 = new Cls_743(this.Cls_032, "Custom");
-    private final Cls_743 id_7460 = new Cls_743(this.Cls_032, "Client");
-    private final Cls_743 id_9948 = new Cls_743(this.Cls_032, "Rainbow");
-    public final Cls_208 id_3102 = new Cls_208(this, "PickColor")
-        .id_0303(
-            new Cls_349(
+    private static DashTrailModule instance;
+    public final BooleanSetting self = new BooleanSetting(this, "Self").defaultValue(true);
+    public final BooleanSetting players = new BooleanSetting(this, "Players").defaultValue(false);
+    public final BooleanSetting friends = new BooleanSetting(this, "Friends").defaultValue(true);
+    public final ModeSetting colorMode = new ModeSetting(this, "ColorMode");
+    private final ModeOption randomPalette = new ModeOption(this.colorMode, "RandomPalette");
+    private final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    private final ModeOption client = new ModeOption(this.colorMode, "Client");
+    private final ModeOption rainbow = new ModeOption(this.colorMode, "Rainbow");
+    public final ColorSetting pickColor = new ColorSetting(this, "PickColor")
+        .defaultColor(
+            new ClientColor(
                 170.0F,
                 40.0F,
                 255.0F,
                 255.0F
             )
         );
-    public final Cls_366 id_3954 = new Cls_366(this, "MaxDistToEntity")
-        .id_0154(15.0F)
-        .id_0155(100.0F)
-        .id_0156(1.0F)
-        .id_0157(25.0F);
-    public final Cls_214 id_11272 = new Cls_214(this, "MotionsSmoothing").id_0305(false);
-    public final Cls_214 id_4822 = new Cls_214(this, "DashSegments").id_0305(false);
-    public final Cls_214 id_11273 = new Cls_214(this, "DashDots").id_0305(true);
-    public final Cls_214 id_11274 = new Cls_214(this, "Lighting").id_0305(true);
-    public final Cls_366 id_1177 = new Cls_366(this, "DashLength")
-        .id_0154(0.5F)
-        .id_0155(1.5F)
-        .id_0156(0.05F)
-        .id_0157(0.75F);
-    public final Cls_575 id_9002 = new Cls_575(this, "Texture Mode");
-    private final Cls_743 id_5761 = new Cls_743(this.id_9002, "Mixed");
-    private final Cls_743 id_11275 = new Cls_743(this.id_9002, "Animated");
-    private final Cls_743 id_11276 = new Cls_743(this.id_9002, "Static");
-    public final Cls_214 id_6149 = new Cls_214(this, "First Person Self").id_0305(true);
-    public final Cls_214 id_3932 = new Cls_214(this, "Through Walls").id_0305(false);
-    public final Cls_366 id_10624 = new Cls_366(this, "Dash Size")
-        .id_0154(0.25F)
-        .id_0155(2.5F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 id_7777 = new Cls_366(this, "Bloom Size")
-        .id_0154(0.25F)
-        .id_0155(3.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 Cls_158 = new Cls_366(this, "Alpha")
-        .id_0154(0.1F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 id_5744 = new Cls_366(this, "Spark Amount")
-        .id_0154(0.25F)
-        .id_0155(4.0F)
-        .id_0156(0.25F)
-        .id_0157(1.0F);
-    public final Cls_366 id_11230 = new Cls_366(this, "Dot Size")
-        .id_0154(0.01F)
-        .id_0155(0.12F)
-        .id_0156(0.005F)
-        .id_0157(0.035F);
-    public final Cls_366 id_11277 = new Cls_366(this, "Segment Width")
-        .id_0154(0.5F)
-        .id_0155(4.0F)
-        .id_0156(0.25F)
-        .id_0157(1.0F);
-    public final Cls_366 id_11278 = new Cls_366(this, "Spawn Multiplier")
-        .id_0154(0.25F)
-        .id_0155(3.0F)
-        .id_0156(0.25F)
-        .id_0157(1.0F);
-    public final Cls_366 id_11279 = new Cls_366(this, "Min Speed")
-        .id_0154(0.03F)
-        .id_0155(0.22F)
-        .id_0156(0.01F)
-        .id_0157(0.08F);
-    public final Cls_366 id_11069 = new Cls_366(this, "Max Cubics")
-        .id_0154(60.0F)
-        .id_0155(900.0F)
-        .id_0156(20.0F)
-        .id_0157(420.0F);
-    public final List<Cls_383> id_0159 = new ArrayList<>();
-    private final List<List<Cls_383>> id_11280 = new ArrayList<>();
-    private final List<Cls_315> id_2034 = new ArrayList<>(900);
-    private final List id_11281 = new ArrayList(900);
-    private final Map<Integer, Object> id_8829 = new HashMap<>();
-    private final Set id_7756 = new HashSet();
-    public final Random id_0089 = new Random(1234567891L);
-    private final Cls_383 id_11282 = new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashbloomsample.png"));
-    private final Cls_255<Cls_832> id_11283 = this::id_10453;
-    private final Cls_255<Cls_657> id_8549 = this::id_11284;
+    public final SliderSetting maxDistToEntity = new SliderSetting(this, "MaxDistToEntity")
+        .min(15.0F)
+        .max(100.0F)
+        .step(1.0F)
+        .defaultValue(25.0F);
+    public final BooleanSetting motionsSmoothing = new BooleanSetting(this, "MotionsSmoothing").defaultValue(false);
+    public final BooleanSetting dashSegments = new BooleanSetting(this, "DashSegments").defaultValue(false);
+    public final BooleanSetting dashDots = new BooleanSetting(this, "DashDots").defaultValue(true);
+    public final BooleanSetting lighting = new BooleanSetting(this, "Lighting").defaultValue(true);
+    public final SliderSetting dashLength = new SliderSetting(this, "DashLength")
+        .min(0.5F)
+        .max(1.5F)
+        .step(0.05F)
+        .defaultValue(0.75F);
+    public final ModeSetting textureMode = new ModeSetting(this, "Texture Mode");
+    private final ModeOption mixed = new ModeOption(this.textureMode, "Mixed");
+    private final ModeOption animated = new ModeOption(this.textureMode, "Animated");
+    private final ModeOption staticValue = new ModeOption(this.textureMode, "Static");
+    public final BooleanSetting firstPersonSelf = new BooleanSetting(this, "First Person Self").defaultValue(true);
+    public final BooleanSetting throughWalls = new BooleanSetting(this, "Through Walls").defaultValue(false);
+    public final SliderSetting dashSize = new SliderSetting(this, "Dash Size")
+        .min(0.25F)
+        .max(2.5F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting bloomSize = new SliderSetting(this, "Bloom Size")
+        .min(0.25F)
+        .max(3.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting alpha = new SliderSetting(this, "Alpha")
+        .min(0.1F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting sparkAmount = new SliderSetting(this, "Spark Amount")
+        .min(0.25F)
+        .max(4.0F)
+        .step(0.25F)
+        .defaultValue(1.0F);
+    public final SliderSetting dotSize = new SliderSetting(this, "Dot Size")
+        .min(0.01F)
+        .max(0.12F)
+        .step(0.005F)
+        .defaultValue(0.035F);
+    public final SliderSetting segmentWidth = new SliderSetting(this, "Segment Width")
+        .min(0.5F)
+        .max(4.0F)
+        .step(0.25F)
+        .defaultValue(1.0F);
+    public final SliderSetting spawnMultiplier = new SliderSetting(this, "Spawn Multiplier")
+        .min(0.25F)
+        .max(3.0F)
+        .step(0.25F)
+        .defaultValue(1.0F);
+    public final SliderSetting minSpeed = new SliderSetting(this, "Min Speed")
+        .min(0.03F)
+        .max(0.22F)
+        .step(0.01F)
+        .defaultValue(0.08F);
+    public final SliderSetting maxCubics = new SliderSetting(this, "Max Cubics")
+        .min(60.0F)
+        .max(900.0F)
+        .step(20.0F)
+        .defaultValue(420.0F);
+    public final List<DashTrailTexture> dashTrailTextures = new ArrayList<>();
+    private final List<List<DashTrailTexture>> dashTrailTextureses = new ArrayList<>();
+    private final List<DashTrailEmitter> dashTrailEmitters = new ArrayList<>(900);
+    private final List list = new ArrayList(900);
+    private final Map<Integer, Object> map = new HashMap<>();
+    private final Set set = new HashSet();
+    public final Random random = new Random(1234567891L);
+    private final DashTrailTexture dashbloomsampleTexture = new DashTrailTexture(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashbloomsample.png"));
+    private final EventListener<WorldChangeEvent> worldChangeListener = this::onWorldChange;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_6360 = 1750852176;
     private static final int id_1771 = -1495538739;
 
     public DashTrailModule() {
-        id_11271 = this;
+        instance = this;
         this.id_11285();
     }
 
     @Override
-    public void nt() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onEnable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        this.id_2034.clear();
-        this.id_11281.clear();
-        this.id_8829.clear();
-        this.id_7756.clear();
+        this.dashTrailEmitters.clear();
+        this.list.clear();
+        this.map.clear();
+        this.set.clear();
     }
 
     @Override
-    public void nc() {
-        this.id_2034.clear();
-        this.id_11281.clear();
-        this.id_8829.clear();
-        this.id_7756.clear();
+    public void onDisable() {
+        this.dashTrailEmitters.clear();
+        this.list.clear();
+        this.map.clear();
+        this.set.clear();
     }
 
     private int id_2931() {
-        return (int)((550 + this.id_0089.nextInt(300)) * this.id_1177.id_0175());
+        return (int)((550 + this.random.nextInt(300)) * this.dashLength.getValue());
     }
 
-    private void id_7892(MatrixStack var1, float var2) {
-        if (!this.id_2034.isEmpty() && mc.gameRenderer != null) {
-            List var3 = this.id_11286();
-            if (!var3.isEmpty()) {
-                Camera var4 = mc.gameRenderer.getCamera();
-                Vec3d var5 = var4.getPos();
-                this.id_2535(false);
-                if (this.id_11273.id_0179()) {
-                    this.id_6784(var1, var4, var5, var3, var2);
+    private void render(MatrixStack matrices, float tickDelta) {
+        if (!this.dashTrailEmitters.isEmpty() && mc.gameRenderer != null) {
+            List list = this.getVisibleEmitters();
+            if (!list.isEmpty()) {
+                Camera camera = mc.gameRenderer.getCamera();
+                Vec3d pos = camera.getPos();
+                this.beginRendering(false);
+                if (this.dashDots.isEnabled()) {
+                    this.id_6784(matrices, camera, pos, list, tickDelta);
                 }
 
-                if (this.id_4822.id_0179()) {
-                    this.id_11287(var1, var5, var3, var2);
+                if (this.dashSegments.isEnabled()) {
+                    this.drawDashTrailEmitters(matrices, pos, list, tickDelta);
                 }
 
-                this.id_8565();
-                this.id_2535(true);
-                this.id_11288(var1, var4, var5, var3, var2);
-                this.id_11289(var1, var4, var5, var3, var2);
-                this.id_8565();
+                this.endRendering();
+                this.beginRendering(true);
+                this.id_11288(matrices, camera, pos, list, tickDelta);
+                this.drawCamera(matrices, camera, pos, list, tickDelta);
+                this.endRendering();
             }
         }
     }
 
-    private void id_10453(Cls_832 var1) {
+    private void onWorldChange(WorldChangeEvent event) {
         this.id_11290();
     }
 
-    private void AnticheatDetectModule(BufferBuilder var1, boolean var2) {
-        BuiltBuffer var3 = var1.endNullable();
-        if (var2 && var3 != null) {
-            BufferRenderer.drawWithGlobalProgram(var3);
+    private void render(BufferBuilder buffer, boolean var2) {
+        BuiltBuffer endNullable = buffer.endNullable();
+        if (var2 && endNullable != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable);
         }
     }
 
-    private void Cls_198() {
-        int var1 = 0;
+    private void trimEmitters() {
+        int maxCubics = 0;
         int var2 = 0;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        var1 = Math.max(1, Math.round(this.id_11069.id_0175()));
-        var2 = this.id_2034.size() - var1;
+        maxCubics = Math.max(1, Math.round(this.maxCubics.getValue()));
+        var2 = this.dashTrailEmitters.size() - maxCubics;
         if (var2 > 0) {
-            this.id_2034.subList(0, var2).clear();
+            this.dashTrailEmitters.subList(0, var2).clear();
         }
     }
 
     public int id_5729() {
-        String var1 = this.Cls_032.id_0343().getName();
+        String name = this.colorMode.getSelected().getName();
         byte var2 = -1;
-        switch (var1.hashCode()) {
+        switch (name.hashCode()) {
             case -1656737386:
-                if (var1.equals("Rainbow")) {
+                if (name.equals("Rainbow")) {
                     var2 = 2;
                 }
                 break;
             case 2021122027:
-                if (var1.equals("Client")) {
+                if (name.equals("Client")) {
                     var2 = 0;
                 }
                 break;
             case 2029746065:
-                if (var1.equals("Custom")) {
+                if (name.equals("Custom")) {
                     var2 = 1;
                 }
         }
 
         switch (var2) {
             case 0:
-                return Cls_217.id_1860(this.id_0089.nextInt(360)).getRGB();
+                return ThemeColorUtil.getCycledColor(this.random.nextInt(360)).getRGB();
             case 1:
-                return this.id_3102.id_0337().Cls_623();
+                return this.pickColor.getColor().toArgb();
             case 2:
                 return Color.getHSBColor(
                         (float)(System.currentTimeMillis() % 1000L) / 1000.0F,
@@ -245,15 +245,15 @@ public class DashTrailModule extends ModuleBase {
                     )
                     .getRGB();
             default:
-                return Color.getHSBColor(this.id_0089.nextInt(255) / 255.0F, 1.0F, 1.0F).getRGB();
+                return Color.getHSBColor(this.random.nextInt(255) / 255.0F, 1.0F, 1.0F).getRGB();
         }
     }
 
-    private void id_2535(boolean var1) {
+    private void beginRendering(boolean var1) {
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, var1 ? DstFactor.ONE : DstFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.disableCull();
-        if (this.id_3932.id_0179()) {
+        if (this.throughWalls.isEnabled()) {
             RenderSystem.disableDepthTest();
         } else {
             RenderSystem.enableDepthTest();
@@ -262,395 +262,395 @@ public class DashTrailModule extends ModuleBase {
         RenderSystem.depthMask(false);
     }
 
-    private void id_0595(PlayerEntity var1, Vec3d var2, Vec3d var3) {
-        double var4 = var3.x - var2.x;
-        double var6 = var3.y - var2.y;
-        double var8 = var3.z - var2.z;
+    private void id_0595(PlayerEntity p, Vec3d a, Vec3d b) {
+        double var4 = b.x - a.x;
+        double var6 = b.y - a.y;
+        double var8 = b.z - a.z;
         double var10 = Math.sqrt(var4 * var4 + var6 * var6 + var8 * var8);
         double var12 = Math.sqrt(var4 * var4 + var8 * var8);
-        double var14 = Math.max(0.001, this.id_11279.id_0175());
-        if (!(var12 < var14)) {
-            boolean var16 = this.id_4822.id_0179() || this.id_11273.id_0179();
-            int var17 = MathHelper.clamp((int)(var10 / 0.08 * this.id_11278.id_0175()), 1, 16);
+        double minSpeed = Math.max(0.001, this.minSpeed.getValue());
+        if (!(var12 < minSpeed)) {
+            boolean var16 = this.dashSegments.isEnabled() || this.dashDots.isEnabled();
+            int var17 = MathHelper.clamp((int)(var10 / 0.08 * this.spawnMultiplier.getValue()), 1, 16);
 
-            for (int var18 = 0; var18 < var17; var18++) {
-                id_5722 var19 = new id_5722(
-                    this, var1, var2, var3, 0.04F, new id_11296(this), (float)var18 / var17, this.id_2931()
+            for (int i = 0; i < var17; i++) {
+                DashTrailParticle dashTrailParticle = new DashTrailParticle(
+                    this, p, a, b, 0.04F, new DashTrailState(this), (float)i / var17, this.id_2931()
                 );
-                this.id_2034.add(new Cls_315(this, var19, var16));
+                this.dashTrailEmitters.add(new DashTrailEmitter(this, dashTrailParticle, var16));
             }
 
-            this.Cls_198();
+            this.trimEmitters();
         }
     }
 
-    private float id_11271(float var1) {
-        var1 = MathHelper.clamp(var1, 0.0F, 1.0F);
-        return var1 < 0.5F ? 2.0F * var1 * var1 : 1.0F - (float)Math.pow(-2.0F * var1 + 2.0F, 2.0) / 2.0F;
+    private float easeInOutQuad(float value) {
+        value = MathHelper.clamp(value, 0.0F, 1.0F);
+        return value < 0.5F ? 2.0F * value * value : 1.0F - (float)Math.pow(-2.0F * value + 2.0F, 2.0) / 2.0F;
     }
 
-    private void id_11284(Cls_657 var1) {
-        if (Cls_834.id_0025()) {
+    private void onRender3D(Render3DEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_7892(var1.id_0335(), var1.id_0333());
+        this.render(event.getMatrices(), event.getTickDelta());
     }
 
     private void id_11285() {
-        this.id_0159.clear();
-        this.id_11280.clear();
+        this.dashTrailTextures.clear();
+        this.dashTrailTextureses.clear();
 
-        for (int var1 = 1; var1 <= 21; var1++) {
-            this.id_0159.add(new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/dashcubic" + var1 + ".png")));
+        for (int i = 1; i <= 21; i++) {
+            this.dashTrailTextures.add(new DashTrailTexture(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/dashcubic" + i + ".png")));
         }
 
-        for (int var6 = 1; var6 <= id_0068.length; var6++) {
-            ArrayList var2 = new ArrayList();
+        for (int i = 1; i <= id_0068.length; i++) {
+            ArrayList list = new ArrayList();
 
-            for (int var3 = 1; var3 <= id_0068[var6 - 1]; var3++) {
-                var2.add(new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/group_dashs/group" + var6 + "/dashcubic" + var3 + ".png")));
+            for (int j = 1; j <= id_0068[i - 1]; j++) {
+                list.add(new DashTrailTexture(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/group_dashs/group" + i + "/dashcubic" + j + ".png")));
             }
 
-            this.id_11280.add(var2);
+            this.dashTrailTextureses.add(list);
         }
     }
 
     private void id_11290() {
         if (mc.world != null && mc.player != null) {
             if (!this.id_11298()) {
-                this.id_2034.clear();
-                this.id_11281.clear();
-                this.id_8829.clear();
-                this.id_7756.clear();
+                this.dashTrailEmitters.clear();
+                this.list.clear();
+                this.map.clear();
+                this.set.clear();
             } else {
-                this.id_7756.clear();
+                this.set.clear();
 
-                for (PlayerEntity var2 : mc.world.getPlayers()) {
-                    if (this.id_11299(var2)) {
-                        int var3 = var2.getId();
-                        Vec3d var4 = var2.getPos();
-                        Vec3d var5 = (Vec3d)this.id_8829.get(var3);
-                        if (var5 == null) {
-                            var5 = new Vec3d(var2.prevX, var2.prevY, var2.prevZ);
+                for (PlayerEntity entity : mc.world.getPlayers()) {
+                    if (this.id_11299(entity)) {
+                        int id = entity.getId();
+                        Vec3d pos = entity.getPos();
+                        Vec3d position = (Vec3d)this.map.get(id);
+                        if (position == null) {
+                            position = new Vec3d(entity.prevX, entity.prevY, entity.prevZ);
                         }
 
-                        this.id_0595(var2, var5, var4);
-                        this.id_8829.put(var3, var4);
-                        this.id_7756.add(var3);
+                        this.id_0595(entity, position, pos);
+                        this.map.put(id, pos);
+                        this.set.add(id);
                     }
                 }
 
-                this.id_8829.keySet().removeIf(this::id_11300);
+                this.map.keySet().removeIf(this::id_11300);
                 this.id_11301();
             }
         } else {
-            this.id_2034.clear();
-            this.id_11281.clear();
-            this.id_8829.clear();
-            this.id_7756.clear();
+            this.dashTrailEmitters.clear();
+            this.list.clear();
+            this.map.clear();
+            this.set.clear();
         }
     }
 
     private boolean id_11300(Integer var1) {
-        return !this.id_7756.contains(var1);
+        return !this.set.contains(var1);
     }
 
     private void id_11301() {
-        for (Cls_315 var2 : this.id_2034) {
-            if (var2.id_5731() >= 1.0F) {
-                var2.id_3959 = 0.0F;
+        for (DashTrailEmitter dashTrailEmitter : this.dashTrailEmitters) {
+            if (dashTrailEmitter.getProgress() >= 1.0F) {
+                dashTrailEmitter.id_3959 = 0.0F;
             }
 
-            var2.id_5738();
+            dashTrailEmitter.id_5738();
         }
 
-        this.id_2034.removeIf(DashTrailModule::id_11302);
-        List var5 = this.id_11286();
-        int var6 = this.id_11272.id_0179() ? var5.size() : -1;
+        this.dashTrailEmitters.removeIf(DashTrailModule::id_11302);
+        List list = this.getVisibleEmitters();
+        int var6 = this.motionsSmoothing.isEnabled() ? list.size() : -1;
 
-        for (int var3 = 0; var3 < var5.size(); var3++) {
-            Cls_315 var4 = var3 + 1 < var6 ? (Cls_315)var5.get(var3 + 1) : null;
-            ((Cls_315)var5.get(var3)).id_5739(var4);
+        for (int i = 0; i < list.size(); i++) {
+            DashTrailEmitter dashTrailEmitter = i + 1 < var6 ? (DashTrailEmitter)list.get(i + 1) : null;
+            ((DashTrailEmitter)list.get(i)).id_5739(dashTrailEmitter);
         }
 
-        this.Cls_198();
+        this.trimEmitters();
     }
 
-    private static boolean id_11302(Cls_315 var0) {
-        return var0.id_5731() >= 1.0F && var0.id_3959 == 0.0F && var0.id_5726 < 0.02F;
+    private static boolean id_11302(DashTrailEmitter dashTrailEmitter) {
+        return dashTrailEmitter.getProgress() >= 1.0F && dashTrailEmitter.id_3959 == 0.0F && dashTrailEmitter.id_5726 < 0.02F;
     }
 
-    private boolean Cls_281(BufferBuilder var1, MatrixStack var2, Camera var3, Vec3d var4, Cls_315 var5, Cls_383 var6, float var7) {
-        float var8 = var5.id_5726 * this.Cls_158.id_0175();
-        if (var8 <= 0.01F) {
+    private boolean Cls_281(BufferBuilder buffer, MatrixStack matrices, Camera camera, Vec3d vec, DashTrailEmitter dashTrailEmitter, DashTrailTexture texture, float delta) {
+        float value = dashTrailEmitter.id_5726 * this.alpha.getValue();
+        if (value <= 0.01F) {
             return false;
         }
 
-        float var9 = 0.033F * var8 * this.id_10624.id_0175();
-        float var10 = var6.id_6670() * var9;
-        float var11 = var6.id_4432() * var9;
-        int var12 = this.id_11303(this.Cls_244(this.id_11304(var5.id_5723, -1, 0.4F), 0.55F + 0.45F * var8), var8);
-        var2.push();
-        Vec3d var13 = var5.id_5733(var7).subtract(var4);
-        var2.translate(var13.x, var13.y, var13.z);
-        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-var5.id_3378));
-        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var5.id_1691));
-        var2.scale(-0.1F, -0.1F, 0.1F);
-        Matrix4f var14 = var2.peek().getPositionMatrix();
-        this.id_11305(var1, var14, -var10 / 2.0F, -var11 / 2.0F, var10 / 2.0F, var11 / 2.0F, var12);
-        var2.pop();
+        float var9 = 0.033F * value * this.dashSize.getValue();
+        float var10 = texture.getWidth() * var9;
+        float var11 = texture.getHeight() * var9;
+        int var12 = this.withAlpha(this.scaleBrightness(this.interpolateColor(dashTrailEmitter.id_5723, -1, 0.4F), 0.55F + 0.45F * value), value);
+        matrices.push();
+        Vec3d position = dashTrailEmitter.createPosition(delta).subtract(vec);
+        matrices.translate(position.x, position.y, position.z);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-dashTrailEmitter.id_3378));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(dashTrailEmitter.id_1691));
+        matrices.scale(-0.1F, -0.1F, 0.1F);
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+        this.addQuad(buffer, positionMatrix, -var10 / 2.0F, -var11 / 2.0F, var10 / 2.0F, var11 / 2.0F, var12);
+        matrices.pop();
         return true;
     }
 
-    private Vector3f id_8342(Vec3d var1, Vec3d var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private Vector3f computeVector3f(Vec3d position, Vec3d position2) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            float var3 = (float)(var2.x - var1.x);
-            float var4 = (float)(var2.y - var1.y);
-            float var5 = (float)(var2.z - var1.z);
+            float var3 = (float)(position2.x - position.x);
+            float var4 = (float)(position2.y - position.y);
+            float var5 = (float)(position2.z - position.z);
             float var6 = MathHelper.sqrt(var3 * var3 + var4 * var4 + var5 * var5);
             return var6 <= 1.0E-4F ? new Vector3f(0.0F, 1.0F, 0.0F) : new Vector3f(var3 / var6, var4 / var6, var5 / var6);
         }
     }
 
-    private void id_11287(MatrixStack var1, Vec3d var2, List<Cls_315> var3, float var4) {
+    private void drawDashTrailEmitters(MatrixStack matrices, Vec3d vec, List<DashTrailEmitter> dashTrailEmitters, float tickDelta) {
         RenderSystem.setShader(ShaderProgramKeys.RENDERTYPE_LINES);
-        RenderSystem.lineWidth(this.id_11277.id_0175());
+        RenderSystem.lineWidth(this.segmentWidth.getValue());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        BufferBuilder var5 = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
         boolean var6 = false;
 
-        for (Cls_315 var8 : var3) {
-            Vec3d var9 = var8.id_5733(var4);
+        for (DashTrailEmitter dashTrailEmitter : dashTrailEmitters) {
+            Vec3d position = dashTrailEmitter.createPosition(tickDelta);
 
-            for (id_5363 var11 : var8.id_4210) {
-                Vec3d var12 = var11.id_3146(var4);
-                float var13 = this.id_11271((float)(var11.id_8788() * var8.id_5726)) * this.Cls_158.id_0175();
-                int var14 = this.id_11303(this.id_11304(var8.id_5723, -1, 1.0F - var13), var13 / 3.0F);
-                this.id_6230(var1, var5, var9.add(var12).subtract(var2), var9.subtract(var12).subtract(var2), var14);
+            for (DashSpark dashSpark : dashTrailEmitter.list) {
+                Vec3d vec2 = dashSpark.createPosition(tickDelta);
+                float var13 = this.easeInOutQuad((float)(dashSpark.getRemainingLife() * dashTrailEmitter.id_5726)) * this.alpha.getValue();
+                int var14 = this.withAlpha(this.interpolateColor(dashTrailEmitter.id_5723, -1, 1.0F - var13), var13 / 3.0F);
+                this.addLine(matrices, buffer, position.add(vec2).subtract(vec), position.subtract(vec2).subtract(vec), var14);
                 var6 = true;
             }
         }
 
-        this.AnticheatDetectModule(var5, var6);
+        this.render(buffer, var6);
         RenderSystem.lineWidth(1.0F);
     }
 
-    private int id_11303(int var1, float var2) {
-        int var3 = MathHelper.clamp(Math.round(MathHelper.clamp(var2, 0.0F, 1.0F) * 255.0F), 0, 255);
+    private int withAlpha(int var1, float value) {
+        int var3 = MathHelper.clamp(Math.round(MathHelper.clamp(value, 0.0F, 1.0F) * 255.0F), 0, 255);
         return var3 << 24 | var1 & 16777215;
     }
 
-    private void id_11305(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, float var6, int var7) {
-        int var8 = var7 >> 16 & 0xFF;
-        int var9 = var7 >> 8 & 0xFF;
-        int var10 = var7 & 0xFF;
-        int var11 = var7 >> 24 & 0xFF;
-        var1.vertex(var2, var3, var4, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
-        var1.vertex(var2, var3, var6, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
-        var1.vertex(var2, var5, var6, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
-        var1.vertex(var2, var5, var4, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
+    private void addQuad(BufferBuilder buffer, Matrix4f matrix, float x, float y, float x2, float y2, int var7) {
+        int red = var7 >> 16 & 0xFF;
+        int green = var7 >> 8 & 0xFF;
+        int blue = var7 & 0xFF;
+        int alpha = var7 >> 24 & 0xFF;
+        buffer.vertex(matrix, x, y, 0.0F).texture(0.0F, 0.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y2, 0.0F).texture(0.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y2, 0.0F).texture(1.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x2, y, 0.0F).texture(1.0F, 0.0F).color(red, green, blue, alpha);
     }
 
-    private void id_11289(MatrixStack var1, Camera var2, Vec3d var3, List<Cls_315> var4, float var5) {
+    private void drawCamera(MatrixStack matrices, Camera camera, Vec3d vec, List<DashTrailEmitter> dashTrailEmitters, float delta) {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-        RenderSystem.setShaderTexture(0, this.id_11282.id_5624());
+        RenderSystem.setShaderTexture(0, this.dashbloomsampleTexture.getIdentifier());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         boolean var7 = false;
 
-        for (Cls_315 var9 : var4) {
-            var7 |= this.ChestStealerModule(var6, var1, var2, var3, var9, var5);
+        for (DashTrailEmitter dashTrailEmitter : dashTrailEmitters) {
+            var7 |= this.ChestStealerModule(buffer, matrices, camera, vec, dashTrailEmitter, delta);
         }
 
-        this.AnticheatDetectModule(var6, var7);
+        this.render(buffer, var7);
     }
 
-    private void id_11306(BufferBuilder var1, MatrixStack var2, Vec3d var3, Camera var4, float var5, int var6) {
-        var2.push();
-        var2.translate(var3.x, var3.y, var3.z);
-        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - var4.getYaw()));
-        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-var4.getPitch()));
-        Matrix4f var7 = var2.peek().getPositionMatrix();
-        int var8 = var6 >> 16 & 0xFF;
-        int var9 = var6 >> 8 & 0xFF;
-        int var10 = var6 & 0xFF;
-        int var11 = var6 >> 24 & 0xFF;
-        var1.vertex(var7, -var5, -var5, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
-        var1.vertex(var7, -var5, var5, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
-        var1.vertex(var7, var5, var5, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
-        var1.vertex(var7, var5, -var5, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
-        var2.pop();
+    private void drawCamera(BufferBuilder buffer, MatrixStack matrices, Vec3d position, Camera camera, float y, int var6) {
+        matrices.push();
+        matrices.translate(position.x, position.y, position.z);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - camera.getYaw()));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-camera.getPitch()));
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        int red = var6 >> 16 & 0xFF;
+        int green = var6 >> 8 & 0xFF;
+        int blue = var6 & 0xFF;
+        int alpha = var6 >> 24 & 0xFF;
+        buffer.vertex(matrix, -y, -y, 0.0F).texture(0.0F, 0.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, -y, y, 0.0F).texture(0.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, y, y, 0.0F).texture(1.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, y, -y, 0.0F).texture(1.0F, 0.0F).color(red, green, blue, alpha);
+        matrices.pop();
     }
 
-    private void id_11288(MatrixStack var1, Camera var2, Vec3d var3, List<Cls_315> var4, float var5) {
+    private void id_11288(MatrixStack matrices, Camera camera, Vec3d vec, List<DashTrailEmitter> dashTrailEmitters, float delta) {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        Identifier var6 = null;
-        BufferBuilder var7 = null;
+        Identifier id = null;
+        BufferBuilder buffer = null;
         boolean var8 = false;
 
-        for (Cls_315 var10 : var4) {
-            Cls_383 var11 = var10.id_3269.id_4066.id_11307();
-            if (var11 != null) {
-                if (!var11.id_5624().equals(var6)) {
-                    if (var8 && var7 != null) {
-                        this.AnticheatDetectModule(var7, var8);
+        for (DashTrailEmitter dashTrailEmitter : dashTrailEmitters) {
+            DashTrailTexture texture = dashTrailEmitter.dashTrailParticle.holder.getTexture();
+            if (texture != null) {
+                if (!texture.getIdentifier().equals(id)) {
+                    if (var8 && buffer != null) {
+                        this.render(buffer, var8);
                     }
 
-                    var6 = var11.id_5624();
-                    RenderSystem.setShaderTexture(0, var6);
-                    var7 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                    id = texture.getIdentifier();
+                    RenderSystem.setShaderTexture(0, id);
+                    buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                     var8 = false;
                 }
 
-                var8 |= this.Cls_281(var7, var1, var2, var3, var10, var11, var5);
+                var8 |= this.Cls_281(buffer, matrices, camera, vec, dashTrailEmitter, texture, delta);
             }
         }
 
-        if (var7 != null) {
-            this.AnticheatDetectModule(var7, var8);
+        if (buffer != null) {
+            this.render(buffer, var8);
         }
     }
 
-    private List id_11286() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private List getVisibleEmitters() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        this.id_11281.clear();
+        this.list.clear();
 
-        for (Cls_315 var2 : this.id_2034) {
-            if (var2 != null && var2.id_5726 > 0.05F) {
-                this.id_11281.add(var2);
+        for (DashTrailEmitter dashTrailEmitter : this.dashTrailEmitters) {
+            if (dashTrailEmitter != null && dashTrailEmitter.id_5726 > 0.05F) {
+                this.list.add(dashTrailEmitter);
             }
         }
 
-        return this.id_11281;
+        return this.list;
     }
 
-    private boolean ChestStealerModule(BufferBuilder var1, MatrixStack var2, Camera var3, Vec3d var4, Cls_315 var5, float var6) {
-        Cls_383 var7 = var5.id_3269.id_4066.id_11307();
-        if (var7 == null) {
+    private boolean ChestStealerModule(BufferBuilder buffer, MatrixStack matrices, Camera camera, Vec3d vec, DashTrailEmitter dashTrailEmitter, float delta) {
+        DashTrailTexture texture = dashTrailEmitter.dashTrailParticle.holder.getTexture();
+        if (texture == null) {
             return false;
         }
 
-        float var8 = var5.id_5726 * this.Cls_158.id_0175();
+        float var8 = dashTrailEmitter.id_5726 * this.alpha.getValue();
         if (var8 <= 0.01F) {
             return false;
         }
 
-        float var9 = 0.033F * var8 * this.id_10624.id_0175();
-        float var10 = var7.id_6670() * var9;
-        float var11 = var7.id_4432() * var9;
-        float var12 = (float)Math.sqrt(var10 * var10 + var11 * var11) * this.id_7777.id_0175();
-        float var13 = MathHelper.clamp(1.0F - var5.id_5731(), 0.0F, 1.0F);
-        int var14 = this.id_11304(var5.id_5723, -1, 0.15F);
-        var2.push();
-        Vec3d var15 = var5.id_5733(var6).subtract(var4);
-        var2.translate(var15.x, var15.y, var15.z);
-        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-var3.getYaw()));
-        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var3.getPitch()));
-        var2.scale(-0.1F, -0.1F, 0.1F);
-        Matrix4f var16 = var2.peek().getPositionMatrix();
-        float var17 = var12 / 1.75F;
-        this.id_11305(var1, var16, -var17, -var17, var17, var17, this.id_11303(var14, 0.21568628F * var8));
-        if (this.id_11274.id_0179()) {
+        float var9 = 0.033F * var8 * this.dashSize.getValue();
+        float var10 = texture.getWidth() * var9;
+        float var11 = texture.getHeight() * var9;
+        float var12 = (float)Math.sqrt(var10 * var10 + var11 * var11) * this.bloomSize.getValue();
+        float var13 = MathHelper.clamp(1.0F - dashTrailEmitter.getProgress(), 0.0F, 1.0F);
+        int var14 = this.interpolateColor(dashTrailEmitter.id_5723, -1, 0.15F);
+        matrices.push();
+        Vec3d position = dashTrailEmitter.createPosition(delta).subtract(vec);
+        matrices.translate(position.x, position.y, position.z);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
+        matrices.scale(-0.1F, -0.1F, 0.1F);
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+        float x = var12 / 1.75F;
+        this.addQuad(buffer, positionMatrix, -x, -x, x, x, this.withAlpha(var14, 0.21568628F * var8));
+        if (this.lighting.isEnabled()) {
             float var18 = var8;
             float var19 = var12 * (1.0F + 6.0F * var13 * var18);
-            int var20 = this.id_11303(this.Cls_244(var14, var18 / 4.0F), 0.3529412F * var18);
-            this.id_11305(var1, var16, -var19 / 2.0F, -var19 / 2.0F, var19 / 2.0F, var19 / 2.0F, var20);
+            int var20 = this.withAlpha(this.scaleBrightness(var14, var18 / 4.0F), 0.3529412F * var18);
+            this.addQuad(buffer, positionMatrix, -var19 / 2.0F, -var19 / 2.0F, var19 / 2.0F, var19 / 2.0F, var20);
         }
 
-        var2.pop();
+        matrices.pop();
         return true;
     }
 
-    private void id_6784(MatrixStack var1, Camera var2, Vec3d var3, List<Cls_315> var4, float var5) {
+    private void id_6784(MatrixStack matrices, Camera camera, Vec3d vec, List<DashTrailEmitter> dashTrailEmitters, float tickDelta) {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-        RenderSystem.setShaderTexture(0, this.id_11282.id_5624());
+        RenderSystem.setShaderTexture(0, this.dashbloomsampleTexture.getIdentifier());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         boolean var7 = false;
 
-        for (Cls_315 var9 : var4) {
-            Vec3d var10 = var9.id_5733(var5);
+        for (DashTrailEmitter dashTrailEmitter : dashTrailEmitters) {
+            Vec3d position = dashTrailEmitter.createPosition(tickDelta);
 
-            for (id_5363 var12 : var9.id_4210) {
-                Vec3d var13 = var12.id_3146(var5);
-                float var14 = this.id_11271((float)(var12.id_8788() * var9.id_5726)) * this.Cls_158.id_0175();
-                int var15 = this.id_11303(this.id_11304(var9.id_5723, -1, var14), var14 / 1.33333F);
-                this.id_11306(var6, var1, var10.add(var13).subtract(var3), var2, this.id_11230.id_0175(), var15);
-                this.id_11306(var6, var1, var10.subtract(var13).subtract(var3), var2, this.id_11230.id_0175(), var15);
+            for (DashSpark dashSpark : dashTrailEmitter.list) {
+                Vec3d vec2 = dashSpark.createPosition(tickDelta);
+                float value = this.easeInOutQuad((float)(dashSpark.getRemainingLife() * dashTrailEmitter.id_5726)) * this.alpha.getValue();
+                int var15 = this.withAlpha(this.interpolateColor(dashTrailEmitter.id_5723, -1, value), value / 1.33333F);
+                this.drawCamera(buffer, matrices, position.add(vec2).subtract(vec), camera, this.dotSize.getValue(), var15);
+                this.drawCamera(buffer, matrices, position.subtract(vec2).subtract(vec), camera, this.dotSize.getValue(), var15);
                 var7 = true;
             }
         }
 
-        this.AnticheatDetectModule(var6, var7);
+        this.render(buffer, var7);
     }
 
-    private int id_11304(int var1, int var2, float var3) {
-        var3 = MathHelper.clamp(var3, 0.0F, 1.0F);
-        float var4 = 1.0F - var3;
+    private int interpolateColor(int var1, int var2, float value) {
+        value = MathHelper.clamp(value, 0.0F, 1.0F);
+        float var4 = 1.0F - value;
         int var5 = MathHelper.clamp(
             Math.round(
-                (var1 >> 16 & 255) * var4 + (var2 >> 16 & 255) * var3
+                (var1 >> 16 & 255) * var4 + (var2 >> 16 & 255) * value
             ),
             0,
             255
         );
         int var6 = MathHelper.clamp(Math.round(
-                (var1 >> 8 & 255) * var4 + (var2 >> 8 & 255) * var3
+                (var1 >> 8 & 255) * var4 + (var2 >> 8 & 255) * value
             ), 0, 255);
         int var7 = MathHelper.clamp(
-            Math.round((var1 & 255) * var4 + (var2 & 255) * var3), 0, 255
+            Math.round((var1 & 255) * var4 + (var2 & 255) * value), 0, 255
         );
         int var8 = MathHelper.clamp(Math.round(
                 (var1 >> 24 & 255) * var4
-                    + (var2 >> 24 & 255) * var3
+                    + (var2 >> 24 & 255) * value
             ), 0, 255);
         return var8 << 24 | var5 << 16 | var6 << 8 | var7;
     }
 
-    private void id_6230(MatrixStack var1, VertexConsumer var2, Vec3d var3, Vec3d var4, int var5) {
-        Entry var6 = var1.peek();
-        Matrix4f var7 = var6.getPositionMatrix();
-        Vector3f var8 = this.id_8342(var3, var4);
-        int var9 = var5 >> 16 & 0xFF;
-        int var10 = var5 >> 8 & 0xFF;
-        int var11 = var5 & 0xFF;
-        int var12 = var5 >> 24 & 0xFF;
-        var2.vertex(var7, (float)var3.x, (float)var3.y, (float)var3.z)
-            .color(var9, var10, var11, var12)
-            .normal(var6, var8.x(), var8.y(), var8.z());
-        var2.vertex(var7, (float)var4.x, (float)var4.y, (float)var4.z)
-            .color(var9, var10, var11, var12)
-            .normal(var6, var8.x(), var8.y(), var8.z());
+    private void addLine(MatrixStack matrices, VertexConsumer consumer, Vec3d position, Vec3d position2, int var5) {
+        Entry matrix2 = matrices.peek();
+        Matrix4f matrix = matrix2.getPositionMatrix();
+        Vector3f vector3f = this.computeVector3f(position, position2);
+        int red = var5 >> 16 & 0xFF;
+        int green = var5 >> 8 & 0xFF;
+        int blue = var5 & 0xFF;
+        int alpha = var5 >> 24 & 0xFF;
+        consumer.vertex(matrix, (float)position.x, (float)position.y, (float)position.z)
+            .color(red, green, blue, alpha)
+            .normal(matrix2, vector3f.x(), vector3f.y(), vector3f.z());
+        consumer.vertex(matrix, (float)position2.x, (float)position2.y, (float)position2.z)
+            .color(red, green, blue, alpha)
+            .normal(matrix2, vector3f.x(), vector3f.y(), vector3f.z());
     }
 
-    private int Cls_244(int var1, float var2) {
-        var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
+    private int scaleBrightness(int var1, float value) {
+        value = MathHelper.clamp(value, 0.0F, 1.0F);
         int var3 = MathHelper.clamp(
-            Math.round((var1 >> 16 & 255) * var2), 0, 255
+            Math.round((var1 >> 16 & 255) * value), 0, 255
         );
         int var4 = MathHelper.clamp(
-            Math.round((var1 >> 8 & 255) * var2), 0, 255
+            Math.round((var1 >> 8 & 255) * value), 0, 255
         );
         int var5 = MathHelper.clamp(
-            Math.round((var1 & 255) * var2), 0, 255
+            Math.round((var1 & 255) * value), 0, 255
         );
         int var12 = var1 & (-16777216) | var3 << 16 | var4 << 8 | var5;
-        if (Cls_834.id_0661() == 0) {
+        if (LauncherSession.getStateCode() == 0) {
             var12 ^= 47640;
         }
 
         return var12;
     }
 
-    private void id_8565() {
+    private void endRendering() {
         RenderSystem.depthMask(true);
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
@@ -659,58 +659,58 @@ public class DashTrailModule extends ModuleBase {
         RenderSystem.lineWidth(1.0F);
     }
 
-    private boolean id_11299(PlayerEntity var1) {
-        if (var1 == null || !var1.isAlive() || var1.isInvisible()) {
+    private boolean id_11299(PlayerEntity entity) {
+        if (entity == null || !entity.isAlive() || entity.isInvisible()) {
             return false;
-        } else if (var1 == mc.player) {
-            return this.Cls_500.id_0179() && (this.id_6149.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON);
-        } else if (mc.player != null && !(mc.player.distanceTo(var1) > this.id_3954.id_0175())) {
-            boolean var2 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
-            return var2 && this.id_8287.id_0179() || !var2 && this.id_9159.id_0179();
+        } else if (entity == mc.player) {
+            return this.self.isEnabled() && (this.firstPersonSelf.isEnabled() || mc.options.getPerspective() != Perspective.FIRST_PERSON);
+        } else if (mc.player != null && !(mc.player.distanceTo(entity) > this.maxDistToEntity.getValue())) {
+            boolean friend = Moondlc.getInstance().getFriendManager().isFriend(entity.getName().getString());
+            return friend && this.friends.isEnabled() || !friend && this.players.isEnabled();
         } else {
             return false;
         }
     }
 
     private boolean id_11298() {
-        return this.Cls_500.id_0179() || this.id_9159.id_0179() || this.id_8287.id_0179();
+        return this.self.isEnabled() || this.players.isEnabled() || this.friends.isEnabled();
     }
 
-    private Cls_383 id_6021() {
-        Cls_383 var1 = null;
+    private DashTrailTexture getDashTrailTexture() {
+        DashTrailTexture dashTrailTextures = null;
 
-        if (this.id_0159.isEmpty()) {
-            var1 = null;
+        if (this.dashTrailTextures.isEmpty()) {
+            dashTrailTextures = null;
         } else {
-            var1 = (Cls_383)this.id_0159.get(this.id_0089.nextInt(this.id_0159.size()));
+            dashTrailTextures = (DashTrailTexture)this.dashTrailTextures.get(this.random.nextInt(this.dashTrailTextures.size()));
         }
 
-        return var1;
+        return dashTrailTextures;
     }
 
-    private List id_6919() {
-        List var1 = null;
+    private List getDashTrailTextureses() {
+        List dashTrailTextureses = null;
 
-        if (this.id_11280.isEmpty()) {
-            var1 = List.of();
+        if (this.dashTrailTextureses.isEmpty()) {
+            dashTrailTextureses = List.of();
         } else {
-            var1 = (List)this.id_11280.get(this.id_0089.nextInt(this.id_11280.size()));
+            dashTrailTextureses = (List)this.dashTrailTextureses.get(this.random.nextInt(this.dashTrailTextureses.size()));
         }
 
-        return var1;
+        return dashTrailTextureses;
     }
 
     private boolean id_2636() {
-        String var1 = this.id_9002.id_0343().getName();
+        String name = this.textureMode.getSelected().getName();
         byte var2 = -1;
-        switch (var1.hashCode()) {
+        switch (name.hashCode()) {
             case -1808614770:
-                if (var1.equals("Static")) {
+                if (name.equals("Static")) {
                     var2 = 1;
                 }
                 break;
             case -730559037:
-                if (var1.equals("Animated")) {
+                if (name.equals("Animated")) {
                     var2 = 0;
                 }
         }
@@ -721,16 +721,16 @@ public class DashTrailModule extends ModuleBase {
             case 1:
                 return false;
             default:
-                return this.id_0089.nextInt(100) > 40;
+                return this.random.nextInt(100) > 40;
         }
     }
 
-    public static DashTrailModule id_11316() {
-        return id_11271;
+    public static DashTrailModule getInstance() {
+        return instance;
     }
 
-    private double id_11317(double var1, double var3) {
-        return var1 + this.id_0089.nextDouble() * (var3 - var1);
+    private double randomBetween(double var1, double var3) {
+        return var1 + this.random.nextDouble() * (var3 - var1);
     }
 
     public float id_5751(float var1, float var2) {
@@ -738,8 +738,8 @@ public class DashTrailModule extends ModuleBase {
     }
 
     public float id_5749(double var1, double var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         float var5 = (float)Math.toDegrees(Math.atan2(var3, var1) - 90.0);

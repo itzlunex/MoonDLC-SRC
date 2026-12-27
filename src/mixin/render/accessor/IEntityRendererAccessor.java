@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 public interface IEntityRendererAccessor<S extends EntityRenderState> {
     @Invoker("renderLabelIfPresent")
-    void callRenderLabelIfPresent(S var1, Text var2, MatrixStack var3, VertexConsumerProvider var4, int var5);
+    void callRenderLabelIfPresent(S var1, Text text, MatrixStack matrices, VertexConsumerProvider vertexConsumerProvider, int var5);
 }

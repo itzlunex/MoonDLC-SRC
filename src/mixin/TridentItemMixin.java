@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import us.m0vy.moondlc.m0vyguard.Cls_791;
+import us.m0vy.moondlc.m0vyguard.TridentUseEvent;
 import us.movy.moondlc.MoondlcClientHooks;
 
 @Mixin(TridentItem.class)
@@ -19,9 +19,9 @@ public abstract class TridentItemMixin {
         if (user != MinecraftClient.getInstance().player) {
             return;
         }
-        Cls_791 event = new Cls_791();
+        TridentUseEvent event = new TridentUseEvent();
         MoondlcClientHooks.post(event);
-        if (event.id_4319()) {
+        if (event.isCancelled()) {
             cir.setReturnValue(true);
         }
     }

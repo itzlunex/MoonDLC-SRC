@@ -18,326 +18,326 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.item.MaceItem;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Hitbox", category = ModuleCategory.id_2772, desc = "Expands targeting bounds with reach-safe aim correction")
+@ModuleInfo(name = "Hitbox", category = ModuleCategory.COMBAT, desc = "Expands targeting bounds with reach-safe aim correction")
 public final class HitboxModule extends ModuleBase {
-    private static HitboxModule id_3025;
-    private final Cls_575 id_3026 = new Cls_575(this, "Target Scope");
-    private final Cls_743 id_3027 = new Cls_743(this.id_3026, "Players").id_1416();
-    private final Cls_743 id_3028 = new Cls_743(this.id_3026, "Creatures");
-    private final Cls_743 id_3029 = new Cls_743(this.id_3026, "Any Living");
-    private final Cls_214 id_2874 = new Cls_214(this, "Combat Item Check").id_0305(false);
-    private final Cls_214 id_3030 = new Cls_214(this, "Protected Players Only", this::id_3031).id_0305(false);
-    private final Cls_214 id_3032 = new Cls_214(this, "Remember Struck Target").id_0305(false);
-    private final Cls_366 id_3033 = new Cls_366(this, "Target Memory", this::id_3034)
-        .id_0154(1.0F)
-        .id_0155(7.0F)
-        .id_0156(0.5F)
-        .id_0157(3.0F);
-    private final Cls_214 id_3035 = new Cls_214(this, "Concealed Debug Box").id_0305(false);
-    private final Cls_214 id_3036 = new Cls_214(this, "Suppress Extended Indicator").id_0305(true);
-    private final Cls_214 id_3037 = new Cls_214(this, "Preset Expansion").id_0305(true);
-    private final Cls_366 id_2007 = new Cls_366(this, "Preset Amount", this::id_3038)
-        .id_0154(0.0F)
-        .id_0155(0.9F)
-        .id_0156(0.05F)
-        .id_0157(0.4F);
-    private final Cls_366 id_3039 = new Cls_366(this, "Adjustable Amount", this.id_3037::id_0179)
-        .id_0154(0.0F)
-        .id_0155(4.7F)
-        .id_0156(0.05F)
-        .id_0157(0.4F);
-    private final Cls_366 id_2545 = new Cls_366(this, "Adjustment Floor", this.id_3037::id_0179)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.0F);
-    private final Cls_366 id_3040 = new Cls_366(this, "Adjustment Ceiling", this.id_3037::id_0179)
-        .id_0154(0.5F)
-        .id_0155(4.7F)
-        .id_0156(0.1F)
-        .id_0157(1.7F);
-    private final Cls_366 id_3041 = new Cls_366(this, "Adjustment Increment", this.id_3037::id_0179)
-        .id_0154(0.05F)
-        .id_0155(0.5F)
-        .id_0156(0.05F)
-        .id_0157(0.1F);
-    private final Cls_214 id_3042 = new Cls_214(this, "Debug Box Transition").id_0305(true);
-    private final Cls_366 id_0223 = new Cls_366(this, "Transition Responsiveness", this::id_0135)
-        .id_0154(1.0F)
-        .id_0155(15.0F)
-        .id_0156(0.5F)
-        .id_0157(6.0F);
-    private final Cls_095 id_3043 = new Cls_095(this, "Grow Key");
-    private final Cls_095 id_3044 = new Cls_095(this, "Shrink Key");
-    private final Cls_095 id_3045 = new Cls_095(this, "Restore Key");
-    private final Cls_214 id_3046 = new Cls_214(this, "Reset While Using").id_0305(true);
-    private final Cls_214 id_3047 = new Cls_214(this, "Server Box Correction").id_0305(true);
-    private final Cls_575 id_3048 = new Cls_575(this, "Correction Profile", this::id_3049);
-    private final Cls_743 id_3050 = new Cls_743(this.id_3048, "Smooth Pull").id_1416();
-    private final Cls_743 id_3051 = new Cls_743(this.id_3048, "Humanized Pull");
-    private final Cls_366 id_3052 = new Cls_366(this, "Correction Scan Range", this::id_3053)
-        .id_0154(3.0F)
-        .id_0155(10.0F)
-        .id_0156(0.5F)
-        .id_0157(5.0F);
-    private final Cls_366 id_3054 = new Cls_366(this, "Correction Pull", this::id_3055)
-        .id_0154(0.1F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(0.85F);
-    private final Cls_366 id_3056 = new Cls_366(this, "Correction Tracking", this::id_3057)
-        .id_0154(0.1F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(0.85F);
-    private final Cls_214 id_3058 = new Cls_214(this, "Server Reach Guard").id_0305(true);
-    private final Cls_366 id_3059 = new Cls_366(this, "Accepted Server Reach", this::id_3060)
-        .id_0154(1.0F)
-        .id_0155(3.0F)
-        .id_0156(0.01F)
-        .id_0157(2.85F);
-    private final Cls_214 id_3061 = new Cls_214(this, "Animate Rejected Hit", this::Cls_702).id_0305(true);
-    private LivingEntity id_3062;
+    private static HitboxModule instance;
+    private final ModeSetting targetScope = new ModeSetting(this, "Target Scope");
+    private final ModeOption players = new ModeOption(this.targetScope, "Players").select();
+    private final ModeOption creatures = new ModeOption(this.targetScope, "Creatures");
+    private final ModeOption anyLiving = new ModeOption(this.targetScope, "Any Living");
+    private final BooleanSetting combatItemCheck = new BooleanSetting(this, "Combat Item Check").defaultValue(false);
+    private final BooleanSetting protectedPlayersOnly = new BooleanSetting(this, "Protected Players Only", this::isCreatures).defaultValue(false);
+    private final BooleanSetting rememberStruckTarget = new BooleanSetting(this, "Remember Struck Target").defaultValue(false);
+    private final SliderSetting targetMemory = new SliderSetting(this, "Target Memory", this::id_3034)
+        .min(1.0F)
+        .max(7.0F)
+        .step(0.5F)
+        .defaultValue(3.0F);
+    private final BooleanSetting concealedDebugBox = new BooleanSetting(this, "Concealed Debug Box").defaultValue(false);
+    private final BooleanSetting suppressExtendedIndicator = new BooleanSetting(this, "Suppress Extended Indicator").defaultValue(true);
+    private final BooleanSetting presetExpansion = new BooleanSetting(this, "Preset Expansion").defaultValue(true);
+    private final SliderSetting presetAmount = new SliderSetting(this, "Preset Amount", this::id_3038)
+        .min(0.0F)
+        .max(0.9F)
+        .step(0.05F)
+        .defaultValue(0.4F);
+    private final SliderSetting adjustableAmount = new SliderSetting(this, "Adjustable Amount", this.presetExpansion::isEnabled)
+        .min(0.0F)
+        .max(4.7F)
+        .step(0.05F)
+        .defaultValue(0.4F);
+    private final SliderSetting adjustmentFloor = new SliderSetting(this, "Adjustment Floor", this.presetExpansion::isEnabled)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.0F);
+    private final SliderSetting adjustmentCeiling = new SliderSetting(this, "Adjustment Ceiling", this.presetExpansion::isEnabled)
+        .min(0.5F)
+        .max(4.7F)
+        .step(0.1F)
+        .defaultValue(1.7F);
+    private final SliderSetting adjustmentIncrement = new SliderSetting(this, "Adjustment Increment", this.presetExpansion::isEnabled)
+        .min(0.05F)
+        .max(0.5F)
+        .step(0.05F)
+        .defaultValue(0.1F);
+    private final BooleanSetting debugBoxTransition = new BooleanSetting(this, "Debug Box Transition").defaultValue(true);
+    private final SliderSetting transitionResponsiveness = new SliderSetting(this, "Transition Responsiveness", this::id_0135)
+        .min(1.0F)
+        .max(15.0F)
+        .step(0.5F)
+        .defaultValue(6.0F);
+    private final KeyBindSetting growKey = new KeyBindSetting(this, "Grow Key");
+    private final KeyBindSetting shrinkKey = new KeyBindSetting(this, "Shrink Key");
+    private final KeyBindSetting restoreKey = new KeyBindSetting(this, "Restore Key");
+    private final BooleanSetting resetWhileUsing = new BooleanSetting(this, "Reset While Using").defaultValue(true);
+    private final BooleanSetting serverBoxCorrection = new BooleanSetting(this, "Server Box Correction").defaultValue(true);
+    private final ModeSetting correctionProfile = new ModeSetting(this, "Correction Profile", this::id_3049);
+    private final ModeOption smoothPull = new ModeOption(this.correctionProfile, "Smooth Pull").select();
+    private final ModeOption humanizedPull = new ModeOption(this.correctionProfile, "Humanized Pull");
+    private final SliderSetting correctionScanRange = new SliderSetting(this, "Correction Scan Range", this::id_3053)
+        .min(3.0F)
+        .max(10.0F)
+        .step(0.5F)
+        .defaultValue(5.0F);
+    private final SliderSetting correctionPull = new SliderSetting(this, "Correction Pull", this::id_3055)
+        .min(0.1F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(0.85F);
+    private final SliderSetting correctionTracking = new SliderSetting(this, "Correction Tracking", this::id_3057)
+        .min(0.1F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(0.85F);
+    private final BooleanSetting serverReachGuard = new BooleanSetting(this, "Server Reach Guard").defaultValue(true);
+    private final SliderSetting acceptedServerReach = new SliderSetting(this, "Accepted Server Reach", this::id_3060)
+        .min(1.0F)
+        .max(3.0F)
+        .step(0.01F)
+        .defaultValue(2.85F);
+    private final BooleanSetting animateRejectedHit = new BooleanSetting(this, "Animate Rejected Hit", this::Cls_702).defaultValue(true);
+    private LivingEntity entity;
     private long id_3063;
     private boolean id_3064;
-    private float id_1156;
-    private long id_3065;
-    private boolean id_3066;
-    private LivingEntity id_3067;
-    private long id_3068;
-    private float id_3069;
-    private float Cls_018;
+    private float expansionFor;
+    private long lastTime;
+    private boolean shouldRenderHitboxes;
+    private LivingEntity entity2;
+    private long lastTime2;
+    private float yaw;
+    private float pitch;
     private boolean id_3070;
-    private boolean Cls_161;
-    private boolean id_3071;
-    private boolean id_3072;
-    private final Cls_255<Cls_024> id_3073 = this::id_3074;
-    private final Cls_255<Cls_055> id_3075 = this::NoWebModule;
+    private boolean pressed;
+    private boolean pressed2;
+    private boolean pressed3;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<PreTickEvent> preTickListener = this::onPreTick;
     private static final int id_3076 = 1174262794;
     private static final int id_3077 = -1455799186;
 
     public HitboxModule() {
-        id_3025 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        this.id_3079();
-        this.id_3080();
-        this.id_3081();
-        this.id_3086();
-        this.id_3113();
+    public void onEnable() {
+        this.updateEntity();
+        this.forgetTarget();
+        this.resetPreview();
+        this.reset();
+        this.updateState();
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0025()) {
+    public void onDisable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_3079();
-        this.id_3080();
-        this.id_3081();
-        this.id_3086();
+        this.updateEntity();
+        this.forgetTarget();
+        this.resetPreview();
+        this.reset();
         this.id_3064 = false;
     }
 
-    private boolean id_3087(LivingEntity var1) {
-        if (this.id_3088(var1) && (!this.id_2874.id_0179() || this.id_3089())) {
-            return this.id_3032.id_0179() && var1 != this.id_3062 ? false : !(var1 instanceof PlayerEntity var2 && this.id_3030.id_0179() && !this.id_3090(var2));
+    private boolean shouldExpand(LivingEntity entity) {
+        if (this.isValidTarget(entity) && (!this.combatItemCheck.isEnabled() || this.isWeapon())) {
+            return this.rememberStruckTarget.isEnabled() && entity != this.entity ? false : !(entity instanceof PlayerEntity player && this.protectedPlayersOnly.isEnabled() && !this.id_3090(player));
         } else {
             return false;
         }
     }
 
     private void id_3091() {
-        boolean var1 = false;
-        boolean var2 = false;
-        boolean var3 = false;
+        boolean pressed = false;
+        boolean pressed2 = false;
+        boolean pressed3 = false;
         float var4 = 0.0F;
         float var5 = 0.0F;
 
-        var1 = this.id_3092(this.id_3043);
-        var2 = this.id_3092(this.id_3044);
-        var3 = this.id_3092(this.id_3045);
-        if (!this.id_3037.id_0179()) {
-            var4 = Math.min(this.id_2545.id_0175(), this.id_3040.id_0175());
-            var5 = Math.max(this.id_2545.id_0175(), this.id_3040.id_0175());
-            if (var1) {
-                if (!this.Cls_161) {
-                    this.id_3039.id_2628(Math.min(var5, this.id_3039.id_0175() + this.id_3041.id_0175()));
+        pressed = this.isPressed(this.growKey);
+        pressed2 = this.isPressed(this.shrinkKey);
+        pressed3 = this.isPressed(this.restoreKey);
+        if (!this.presetExpansion.isEnabled()) {
+            var4 = Math.min(this.adjustmentFloor.getValue(), this.adjustmentCeiling.getValue());
+            var5 = Math.max(this.adjustmentFloor.getValue(), this.adjustmentCeiling.getValue());
+            if (pressed) {
+                if (!this.pressed) {
+                    this.adjustableAmount.setValue(Math.min(var5, this.adjustableAmount.getValue() + this.adjustmentIncrement.getValue()));
                 }
             }
 
-            if (var2) {
-                if (!this.id_3071) {
-                    this.id_3039.id_2628(Math.max(var4, this.id_3039.id_0175() - this.id_3041.id_0175()));
+            if (pressed2) {
+                if (!this.pressed2) {
+                    this.adjustableAmount.setValue(Math.max(var4, this.adjustableAmount.getValue() - this.adjustmentIncrement.getValue()));
                 }
             }
 
-            if (var3) {
-                if (!this.id_3072) {
-                    this.id_3039.id_2628(0.4F);
+            if (pressed3) {
+                if (!this.pressed3) {
+                    this.adjustableAmount.setValue(0.4F);
                 }
             }
         }
 
-        this.Cls_161 = var1;
-        this.id_3071 = var2;
-        this.id_3072 = var3;
+        this.pressed = pressed;
+        this.pressed2 = pressed2;
+        this.pressed3 = pressed3;
     }
 
-    private boolean id_3031() {
-        return this.id_3028.id_0328();
+    private boolean isCreatures() {
+        return this.creatures.isSelected();
     }
 
     private boolean id_3038() {
-        return !this.id_3037.id_0179();
+        return !this.presetExpansion.isEnabled();
     }
 
     private boolean id_3034() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_3032.id_0179();
+            return !this.rememberStruckTarget.isEnabled();
         }
     }
 
-    public float id_3096(Entity var1) {
-        return this.id_0007() && !this.id_3064 && var1 instanceof LivingEntity var2 && this.id_3087(var2) ? this.id_3099() : 0.0F;
+    public float getExpansionFor(Entity entity) {
+        return this.isEnabled() && !this.id_3064 && entity instanceof LivingEntity entity2 && this.shouldExpand(entity2) ? this.getExpansion() : 0.0F;
     }
 
-    public static HitboxModule id_3100() {
-        return id_3025;
+    public static HitboxModule getInstance() {
+        return instance;
     }
 
     private boolean id_0135() {
-        return !this.id_3042.id_0179();
+        return !this.debugBoxTransition.isEnabled();
     }
 
     private boolean id_3060() {
-        return !this.id_3058.id_0179();
+        return !this.serverReachGuard.isEnabled();
     }
 
     private boolean id_3057() {
-        return !this.id_3047.id_0179();
+        return !this.serverBoxCorrection.isEnabled();
     }
 
     private boolean id_3053() {
-        return !this.id_3047.id_0179();
+        return !this.serverBoxCorrection.isEnabled();
     }
 
     private boolean id_3049() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_3047.id_0179();
+        return !this.serverBoxCorrection.isEnabled();
     }
 
     private boolean id_3055() {
-        return !this.id_3047.id_0179();
+        return !this.serverBoxCorrection.isEnabled();
     }
 
-    private void NoWebModule(Cls_055 var1) {
+    private void onPreTick(PreTickEvent event) {
         this.id_3103();
     }
 
-    public void id_3104(Entity var1) {
-        if (Cls_834.id_0025()) {
+    public void updateEntity(Entity entity2) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (this.id_0007() && this.id_3032.id_0179() && var1 instanceof LivingEntity var2 && this.id_3088(var2)) {
-            this.id_3062 = var2;
-            this.id_3063 = System.currentTimeMillis() + Math.round(this.id_3033.id_0175() * 1000.0F);
+        if (this.isEnabled() && this.rememberStruckTarget.isEnabled() && entity2 instanceof LivingEntity entity && this.isValidTarget(entity)) {
+            this.entity = entity;
+            this.id_3063 = System.currentTimeMillis() + Math.round(this.targetMemory.getValue() * 1000.0F);
         }
     }
 
     private boolean Cls_702() {
-        return !this.id_3058.id_0179() && !this.id_3047.id_0179();
+        return !this.serverReachGuard.isEnabled() && !this.serverBoxCorrection.isEnabled();
     }
 
-    public Box id_3107(Entity var1, Box var2, float var3) {
-        if (Cls_834.id_0025()) {
+    public Box computeBox(Entity entity2, Box boundingBox, float var3) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (var2 != null && this.id_0007() && !this.id_3035.id_0179() && var1 instanceof LivingEntity var4 && this.id_3087(var4)) {
-            if (!this.id_3066) {
-                this.id_3066 = true;
-                this.id_1156 = 0.0F;
-                this.id_3065 = System.nanoTime();
+        if (boundingBox != null && this.isEnabled() && !this.concealedDebugBox.isEnabled() && entity2 instanceof LivingEntity entity && this.shouldExpand(entity)) {
+            if (!this.shouldRenderHitboxes) {
+                this.shouldRenderHitboxes = true;
+                this.expansionFor = 0.0F;
+                this.lastTime = System.nanoTime();
             }
 
-            float var5 = this.id_3064 ? 0.0F : this.id_3099();
-            this.id_3110(var5);
-            return this.id_1156 <= 1.0E-4F ? var2 : id_3111(var2, this.id_1156);
+            float expansionFor = this.id_3064 ? 0.0F : this.getExpansion();
+            this.updateExpansionFor(expansionFor);
+            return this.expansionFor <= 1.0E-4F ? boundingBox : createBox(boundingBox, this.expansionFor);
         } else {
-            return var2;
+            return boundingBox;
         }
     }
 
-    private void id_3074(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null) {
             if (mc.world != null) {
                 this.id_3112();
-                this.id_3113();
+                this.updateState();
                 this.id_1760();
                 this.id_3091();
                 return;
             }
         }
 
-        this.id_3079();
-        this.id_3080();
-        this.id_3081();
-        this.id_3086();
+        this.updateEntity();
+        this.forgetTarget();
+        this.resetPreview();
+        this.reset();
         this.id_3064 = false;
     }
 
-    public boolean id_3114(Entity var1) {
-        if (!this.id_0007() || !(mc.player != null && var1 instanceof LivingEntity var2) || this.id_3096(var2) <= 0.0F) {
+    public boolean id_3114(Entity entity2) {
+        if (!this.isEnabled() || !(mc.player != null && entity2 instanceof LivingEntity entity) || this.getExpansionFor(entity) <= 0.0F) {
             return false;
-        } else if (this.id_3058.id_0179() && id_3115(mc.player.getEyePos(), var2.getBoundingBox()) > MathHelper.square(this.id_3059.id_0175())) {
+        } else if (this.serverReachGuard.isEnabled() && id_3115(mc.player.getEyePos(), entity.getBoundingBox()) > MathHelper.square(this.acceptedServerReach.getValue())) {
             return true;
         } else {
-            return this.id_3047.id_0179() && this.id_3102(var2)
-                ? this.id_3067 != var2 || !this.id_3070 || !this.id_3119(var2.getBoundingBox(), mc.player.getEyePos(), id_3139(this.id_3069, this.Cls_018), this.id_3052.id_0175())
+            return this.serverBoxCorrection.isEnabled() && this.id_3102(entity)
+                ? this.entity2 != entity || !this.id_3070 || !this.rayHitsBox(entity.getBoundingBox(), mc.player.getEyePos(), computePosition(this.yaw, this.pitch), this.correctionScanRange.getValue())
                 : false;
         }
     }
 
     private void id_1760() {
-        boolean var1 = mc.getEntityRenderDispatcher().shouldRenderHitboxes();
-        if (var1 && !this.id_3066) {
-            this.id_1156 = 0.0F;
-            this.id_3065 = System.nanoTime();
-        } else if (!var1) {
-            this.id_1156 = 0.0F;
-            this.id_3065 = 0L;
+        boolean shouldRenderHitboxes = mc.getEntityRenderDispatcher().shouldRenderHitboxes();
+        if (shouldRenderHitboxes && !this.shouldRenderHitboxes) {
+            this.expansionFor = 0.0F;
+            this.lastTime = System.nanoTime();
+        } else if (!shouldRenderHitboxes) {
+            this.expansionFor = 0.0F;
+            this.lastTime = 0L;
         }
 
-        this.id_3066 = var1;
+        this.shouldRenderHitboxes = shouldRenderHitboxes;
     }
 
-    private void id_3110(float var1) {
-        if (!this.id_3042.id_0179()) {
-            this.id_1156 = var1;
-            this.id_3065 = System.nanoTime();
+    private void updateExpansionFor(float expansionFor) {
+        if (!this.debugBoxTransition.isEnabled()) {
+            this.expansionFor = expansionFor;
+            this.lastTime = System.nanoTime();
         } else {
-            long var2 = System.nanoTime();
-            if (this.id_3065 == 0L) {
-                this.id_3065 = var2;
-                this.id_1156 = 0.0F;
+            long now = System.nanoTime();
+            if (this.lastTime == 0L) {
+                this.lastTime = now;
+                this.expansionFor = 0.0F;
             } else {
-                double var4 = Math.min(0.1, (var2 - this.id_3065) / 1.0E9);
+                double var4 = Math.min(0.1, (now - this.lastTime) / 1.0E9);
                 if (!(var4 < 0.001)) {
-                    this.id_3065 = var2;
-                    float var6 = 1.0F - (float)Math.exp(-this.id_0223.id_0175() * var4);
-                    this.id_1156 = this.id_1156 + (var1 - this.id_1156) * var6;
-                    if (Math.abs(var1 - this.id_1156) < 1.0E-4F) {
-                        this.id_1156 = var1;
+                    this.lastTime = now;
+                    float var6 = 1.0F - (float)Math.exp(-this.transitionResponsiveness.getValue() * var4);
+                    this.expansionFor = this.expansionFor + (expansionFor - this.expansionFor) * var6;
+                    if (Math.abs(expansionFor - this.expansionFor) < 1.0E-4F) {
+                        this.expansionFor = expansionFor;
                     }
                 }
             }
@@ -345,7 +345,7 @@ public final class HitboxModule extends ModuleBase {
     }
 
     public void id_3121() {
-        if (this.id_3061.id_0179()) {
+        if (this.animateRejectedHit.isEnabled()) {
             if (mc.player != null) {
                 mc.player.swingHand(Hand.MAIN_HAND);
                 mc.player.resetLastAttackedTicks();
@@ -354,171 +354,171 @@ public final class HitboxModule extends ModuleBase {
     }
 
     private void id_3103() {
-        if (!this.id_3047.id_0179() || this.id_3064 || mc.player == null || mc.world == null) {
-            this.id_3080();
-        } else if (Cls_187.id_3123 != null) {
-            this.id_3080();
+        if (!this.serverBoxCorrection.isEnabled() || this.id_3064 || mc.player == null || mc.world == null) {
+            this.forgetTarget();
+        } else if (BlockPlaceUtil.id_3123 != null) {
+            this.forgetTarget();
         } else {
-            LivingEntity var1 = this.id_3124();
-            if (var1 == null) {
-                this.id_3080();
+            LivingEntity entity = this.getEntity();
+            if (entity == null) {
+                this.forgetTarget();
             } else {
-                long var2 = System.currentTimeMillis();
-                if (var1 != this.id_3067) {
-                    this.id_3067 = var1;
-                    this.id_3068 = var2;
-                    this.id_3069 = mc.player.getYaw();
-                    this.Cls_018 = mc.player.getPitch();
+                long now = System.currentTimeMillis();
+                if (entity != this.entity2) {
+                    this.entity2 = entity;
+                    this.lastTime2 = now;
+                    this.yaw = mc.player.getYaw();
+                    this.pitch = mc.player.getPitch();
                     this.id_3070 = true;
                 }
 
-                Vec3d var4 = this.id_3125(var1);
-                float[] var5 = this.id_3126(var4);
-                float var6 = MathHelper.wrapDegrees(var5[0] - this.id_3069);
-                float var7 = var5[1] - this.Cls_018;
+                Vec3d position = this.computePosition(entity);
+                float[] values = this.id_3126(position);
+                float var6 = MathHelper.wrapDegrees(values[0] - this.yaw);
+                float var7 = values[1] - this.pitch;
                 double var8 = Math.hypot(var6, var7);
-                float var10 = var8 > 2.0 ? this.id_3054.id_0175() : this.id_3056.id_0175();
-                double var11 = MathHelper.clamp(var10, 0.05F, 1.0F);
-                if (this.id_3051.id_0328()) {
-                    double var13 = MathHelper.clamp((var2 - this.id_3068) / 200.0, 0.0, 1.0);
+                float value = var8 > 2.0 ? this.correctionPull.getValue() : this.correctionTracking.getValue();
+                double value2 = MathHelper.clamp(value, 0.05F, 1.0F);
+                if (this.humanizedPull.isSelected()) {
+                    double var13 = MathHelper.clamp((now - this.lastTime2) / 200.0, 0.0, 1.0);
                     double var15 = var13 * var13 * (3.0 - 2.0 * var13);
                     double var17 = MathHelper.clamp(var8 / 15.0, 0.15, 1.0);
-                    var11 = MathHelper.clamp(var10 * var15 * var17 * ThreadLocalRandom.current().nextDouble(0.9, 1.1), 0.01, 1.0);
+                    value2 = MathHelper.clamp(value * var15 * var17 * ThreadLocalRandom.current().nextDouble(0.9, 1.1), 0.01, 1.0);
                 }
 
-                float var19 = Math.max(Cls_009.id_0282(), 1.0E-4F);
-                float var14 = WorldParticlesModule((float)(var6 * var11), var19);
-                float var20 = WorldParticlesModule((float)(var7 * var11), var19);
-                if (var14 == 0.0F && Math.abs(var6) > var19) {
-                    var14 = Math.copySign(var19, var6);
+                float gcd = Math.max(MouseSensitivityUtil.getGcd(), 1.0E-4F);
+                float var14 = roundToStep((float)(var6 * value2), gcd);
+                float var20 = roundToStep((float)(var7 * value2), gcd);
+                if (var14 == 0.0F && Math.abs(var6) > gcd) {
+                    var14 = Math.copySign(gcd, var6);
                 }
 
-                if (var20 == 0.0F && Math.abs(var7) > var19) {
-                    var20 = Math.copySign(var19, var7);
+                if (var20 == 0.0F && Math.abs(var7) > gcd) {
+                    var20 = Math.copySign(gcd, var7);
                 }
 
-                this.id_3069 = this.id_3069 + Math.copySign(Math.min(Math.abs(var14), Math.abs(var6)), var6);
-                this.Cls_018 = MathHelper.clamp(this.Cls_018 + Math.copySign(Math.min(Math.abs(var20), Math.abs(var7)), var7), -90.0F, 90.0F);
-                Cls_187.id_0613(this.id_3069, this.Cls_018);
+                this.yaw = this.yaw + Math.copySign(Math.min(Math.abs(var14), Math.abs(var6)), var6);
+                this.pitch = MathHelper.clamp(this.pitch + Math.copySign(Math.min(Math.abs(var20), Math.abs(var7)), var7), -90.0F, 90.0F);
+                BlockPlaceUtil.updateOverrideYaw(this.yaw, this.pitch);
             }
         }
     }
 
-    private void id_3113() {
+    private void updateState() {
         if (mc.player != null && mc.options != null) {
-            this.id_3064 = this.id_3046.id_0179() && (mc.player.isUsingItem() || mc.options.useKey != null && mc.options.useKey.isPressed());
+            this.id_3064 = this.resetWhileUsing.isEnabled() && (mc.player.isUsingItem() || mc.options.useKey != null && mc.options.useKey.isPressed());
             if (this.id_3064) {
-                this.id_3080();
+                this.forgetTarget();
             }
         } else {
             this.id_3064 = false;
         }
     }
 
-    private float[] id_3126(Vec3d var1) {
-        Vec3d var2 = mc.player.getEyePos();
-        double var3 = var1.x - var2.x;
-        double var5 = var1.y - var2.y;
-        double var7 = var1.z - var2.z;
+    private float[] id_3126(Vec3d position) {
+        Vec3d eyePos = mc.player.getEyePos();
+        double var3 = position.x - eyePos.x;
+        double var5 = position.y - eyePos.y;
+        double var7 = position.z - eyePos.z;
         double var9 = Math.sqrt(var3 * var3 + var7 * var7);
         return new float[]{(float)Math.toDegrees(Math.atan2(var7, var3)) - 90.0F, (float)(-Math.toDegrees(Math.atan2(var5, var9)))};
     }
 
-    private LivingEntity id_3124() {
-        Vec3d var1 = mc.player.getEyePos();
-        Vec3d var2 = mc.player.getRotationVec(1.0F);
-        double var3 = this.id_3052.id_0175();
-        LivingEntity var5 = null;
-        double var6 = var3 * var3;
+    private LivingEntity getEntity() {
+        Vec3d eyePos = mc.player.getEyePos();
+        Vec3d rotationVec = mc.player.getRotationVec(1.0F);
+        double correctionScanRange = this.correctionScanRange.getValue();
+        LivingEntity entity2 = null;
+        double var6 = correctionScanRange * correctionScanRange;
 
-        for (Entity var9 : mc.world.getEntities()) {
-            if (var9 instanceof LivingEntity var10 && this.id_3087(var10)) {
-                float var11 = this.id_3096(var10);
-                if (!(var11 <= 0.0F)) {
-                    Box var12 = var10.getBoundingBox();
-                    if (!this.id_3119(var12, var1, var2, var3) && this.id_3119(id_3111(var12, (double)var11), var1, var2, var3)) {
-                        double var13 = mc.player.squaredDistanceTo(var10);
+        for (Entity entity3 : mc.world.getEntities()) {
+            if (entity3 instanceof LivingEntity entity && this.shouldExpand(entity)) {
+                float expansionFor = this.getExpansionFor(entity);
+                if (!(expansionFor <= 0.0F)) {
+                    Box boundingBox = entity.getBoundingBox();
+                    if (!this.rayHitsBox(boundingBox, eyePos, rotationVec, correctionScanRange) && this.rayHitsBox(createBox(boundingBox, (double)expansionFor), eyePos, rotationVec, correctionScanRange)) {
+                        double var13 = mc.player.squaredDistanceTo(entity);
                         if (var13 < var6) {
                             var6 = var13;
-                            var5 = var10;
+                            entity2 = entity;
                         }
                     }
                 }
             }
         }
 
-        return var5;
+        return entity2;
     }
 
-    private Vec3d id_3125(LivingEntity var1) {
-        Box var2 = var1.getBoundingBox();
-        float var3 = this.id_3096(var1);
-        Vec3d var4 = mc.player.getEyePos();
-        Vec3d var5 = mc.player.getRotationVec(1.0F);
-        Vec3d var6 = var4.add(var5.multiply((double)this.id_3052.id_0175()));
-        Vec3d var7 = id_3111(var2, (double)var3).raycast(var4, var6).orElse(var2.getCenter());
-        double var8 = Math.min(0.2, Math.min(var2.getLengthX(), var2.getLengthZ()) * 0.25);
-        Vec3d var10 = var7.add(var1.getVelocity().multiply(0.1));
+    private Vec3d computePosition(LivingEntity entity) {
+        Box boundingBox = entity.getBoundingBox();
+        float expansionFor = this.getExpansionFor(entity);
+        Vec3d eyePos = mc.player.getEyePos();
+        Vec3d rotationVec = mc.player.getRotationVec(1.0F);
+        Vec3d to = eyePos.add(rotationVec.multiply((double)this.correctionScanRange.getValue()));
+        Vec3d position = createBox(boundingBox, (double)expansionFor).raycast(eyePos, to).orElse(boundingBox.getCenter());
+        double var8 = Math.min(0.2, Math.min(boundingBox.getLengthX(), boundingBox.getLengthZ()) * 0.25);
+        Vec3d position2 = position.add(entity.getVelocity().multiply(0.1));
         return new Vec3d(
-            MathHelper.clamp(var10.x, var2.minX + var8, var2.maxX - var8),
+            MathHelper.clamp(position2.x, boundingBox.minX + var8, boundingBox.maxX - var8),
             MathHelper.clamp(
-                var10.y,
-                var2.minY + 0.05,
-                var2.maxY - 0.05
+                position2.y,
+                boundingBox.minY + 0.05,
+                boundingBox.maxY - 0.05
             ),
-            MathHelper.clamp(var10.z, var2.minZ + var8, var2.maxZ - var8)
+            MathHelper.clamp(position2.z, boundingBox.minZ + var8, boundingBox.maxZ - var8)
         );
     }
 
-    private boolean id_3102(LivingEntity var1) {
-        if (Cls_834.id_0025()) {
+    private boolean id_3102(LivingEntity entity) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            float var2 = this.id_3096(var1);
-            if (!(var2 <= 0.0F) && mc.player != null) {
-                Vec3d var3 = mc.player.getEyePos();
-                Vec3d var4 = mc.player.getRotationVec(1.0F);
-                double var5 = this.id_3052.id_0175();
-                Box var7 = var1.getBoundingBox();
-                return !this.id_3119(var7, var3, var4, var5) && this.id_3119(id_3111(var7, var2), var3, var4, var5);
+            float expansionFor = this.getExpansionFor(entity);
+            if (!(expansionFor <= 0.0F) && mc.player != null) {
+                Vec3d eyePos = mc.player.getEyePos();
+                Vec3d rotationVec = mc.player.getRotationVec(1.0F);
+                double correctionScanRange = this.correctionScanRange.getValue();
+                Box boundingBox = entity.getBoundingBox();
+                return !this.rayHitsBox(boundingBox, eyePos, rotationVec, correctionScanRange) && this.rayHitsBox(createBox(boundingBox, expansionFor), eyePos, rotationVec, correctionScanRange);
             } else {
                 return false;
             }
         }
     }
 
-    private boolean id_3088(LivingEntity var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private boolean isValidTarget(LivingEntity entity) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (mc.player != null && var1 != mc.player && var1.isAlive() && !var1.isRemoved()) {
-            if (var1 instanceof PlayerEntity var2
-                && (var2.isSpectator() || AntiBotModule.id_3137(var2) || Moondlc.getInstance().getFriendManager().id_0177(var2.getGameProfile().getName()))) {
+        if (mc.player != null && entity != mc.player && entity.isAlive() && !entity.isRemoved()) {
+            if (entity instanceof PlayerEntity entity2
+                && (entity2.isSpectator() || AntiBotModule.isBot(entity2) || Moondlc.getInstance().getFriendManager().isFriend(entity2.getGameProfile().getName()))) {
                 return false;
-            } else if (this.id_3029.id_0328()) {
+            } else if (this.anyLiving.isSelected()) {
                 return true;
             } else {
-                return this.id_3027.id_0328() ? var1 instanceof PlayerEntity : this.id_3028.id_0328() && var1 instanceof MobEntity;
+                return this.players.isSelected() ? entity instanceof PlayerEntity : this.creatures.isSelected() && entity instanceof MobEntity;
             }
         } else {
             return false;
         }
     }
 
-    private boolean id_3090(PlayerEntity var1) {
-        int var2 = 0;
+    private boolean id_3090(PlayerEntity player) {
+        int index = 0;
         boolean var3 = false;
 
-        var2 = 0;
+        index = 0;
         loop1:
         while (true) {
-            if (var2 >= var1.getInventory().armor.size()) {
+            if (index >= player.getInventory().armor.size()) {
                 var3 = false;
             } else {
-                if (((ItemStack)var1.getInventory().armor.get(var2)).isEmpty()) {
-                    var2++;
+                if (((ItemStack)player.getInventory().armor.get(index)).isEmpty()) {
+                    index++;
                     continue loop1;
                 }
 
@@ -529,102 +529,102 @@ public final class HitboxModule extends ModuleBase {
         }
     }
 
-    private boolean id_3138(ItemStack var1) {
-        return !var1.isEmpty()
+    private boolean isWeapon(ItemStack mainHandStack) {
+        return !mainHandStack.isEmpty()
             && (
-                var1.getItem() instanceof SwordItem
-                    || var1.getItem() instanceof AxeItem
-                    || var1.getItem() instanceof TridentItem
-                    || var1.getItem() instanceof MaceItem
+                mainHandStack.getItem() instanceof SwordItem
+                    || mainHandStack.getItem() instanceof AxeItem
+                    || mainHandStack.getItem() instanceof TridentItem
+                    || mainHandStack.getItem() instanceof MaceItem
             );
     }
 
-    private boolean id_3089() {
-        return this.id_3138(mc.player.getMainHandStack()) || this.id_3138(mc.player.getOffHandStack());
+    private boolean isWeapon() {
+        return this.isWeapon(mc.player.getMainHandStack()) || this.isWeapon(mc.player.getOffHandStack());
     }
 
-    private float id_3099() {
-        if (Cls_834.id_0025()) {
+    private float getExpansion() {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return Math.max(0.0F, this.id_3037.id_0179() ? this.id_2007.id_0175() : this.id_3039.id_0175());
+            return Math.max(0.0F, this.presetExpansion.isEnabled() ? this.presetAmount.getValue() : this.adjustableAmount.getValue());
         }
     }
 
     private void id_3112() {
-        if (!this.id_3032.id_0179()) {
-            this.id_3079();
+        if (!this.rememberStruckTarget.isEnabled()) {
+            this.updateEntity();
         } else {
-            if (this.id_3062 != null && (!this.id_3062.isAlive() || this.id_3062.isRemoved() || System.currentTimeMillis() >= this.id_3063)) {
-                this.id_3079();
+            if (this.entity != null && (!this.entity.isAlive() || this.entity.isRemoved() || System.currentTimeMillis() >= this.id_3063)) {
+                this.updateEntity();
             }
         }
     }
 
-    private boolean id_3119(Box var1, Vec3d var2, Vec3d var3, double var4) {
-        return var1.contains(var2) || var1.raycast(var2, var2.add(var3.multiply(var4))).isPresent();
+    private boolean rayHitsBox(Box boundingBox, Vec3d pos, Vec3d rotationVec, double value) {
+        return boundingBox.contains(pos) || boundingBox.raycast(pos, pos.add(rotationVec.multiply(value))).isPresent();
     }
 
-    private static Box id_3111(Box var0, double var1) {
-        return new Box(var0.minX - var1, var0.minY, var0.minZ - var1, var0.maxX + var1, var0.maxY, var0.maxZ + var1);
+    private static Box createBox(Box boundingBox, double expansionFor) {
+        return new Box(boundingBox.minX - expansionFor, boundingBox.minY, boundingBox.minZ - expansionFor, boundingBox.maxX + expansionFor, boundingBox.maxY, boundingBox.maxZ + expansionFor);
     }
 
-    private static Vec3d id_3139(float var0, float var1) {
-        float var2 = var1 * 0.017453292F;
-        float var3 = -var0 * 0.017453292F;
-        float var4 = MathHelper.cos(var2);
-        return new Vec3d(MathHelper.sin(var3) * var4, -MathHelper.sin(var2), MathHelper.cos(var3) * var4);
+    private static Vec3d computePosition(float yaw, float pitch) {
+        float value = pitch * 0.017453292F;
+        float value2 = -yaw * 0.017453292F;
+        float var4 = MathHelper.cos(value);
+        return new Vec3d(MathHelper.sin(value2) * var4, -MathHelper.sin(value), MathHelper.cos(value2) * var4);
     }
 
-    private void id_3086() {
-        if (Cls_834.id_0025()) {
+    private void reset() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.Cls_161 = false;
-        this.id_3071 = false;
-        this.id_3072 = false;
+        this.pressed = false;
+        this.pressed2 = false;
+        this.pressed3 = false;
     }
 
-    private boolean id_3092(Cls_095 var1) {
-        if (Cls_834.id_0025()) {
+    private boolean isPressed(KeyBindSetting growKey) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return var1.id_1934() != -1 && Cls_119.id_0080(var1.id_1934()) && mc.currentScreen == null;
+            return growKey.getKey() != -1 && KeyNameUtil.isPressed(growKey.getKey()) && mc.currentScreen == null;
         }
     }
 
-    private void id_3080() {
-        this.id_3067 = null;
-        this.id_3068 = 0L;
-        this.id_3069 = 0.0F;
-        this.Cls_018 = 0.0F;
+    private void forgetTarget() {
+        this.entity2 = null;
+        this.lastTime2 = 0L;
+        this.yaw = 0.0F;
+        this.pitch = 0.0F;
         this.id_3070 = false;
     }
 
-    private static double id_3115(Vec3d var0, Box var1) {
-        double var2 = var0.x - MathHelper.clamp(var0.x, var1.minX, var1.maxX);
-        double var4 = var0.y - MathHelper.clamp(var0.y, var1.minY, var1.maxY);
-        double var6 = var0.z - MathHelper.clamp(var0.z, var1.minZ, var1.maxZ);
+    private static double id_3115(Vec3d eyePos, Box boundingBox) {
+        double var2 = eyePos.x - MathHelper.clamp(eyePos.x, boundingBox.minX, boundingBox.maxX);
+        double var4 = eyePos.y - MathHelper.clamp(eyePos.y, boundingBox.minY, boundingBox.maxY);
+        double var6 = eyePos.z - MathHelper.clamp(eyePos.z, boundingBox.minZ, boundingBox.maxZ);
         return var2 * var2 + var4 * var4 + var6 * var6;
     }
 
-    private static float WorldParticlesModule(float var0, float var1) {
-        return Math.round(var0 / var1) * var1;
+    private static float roundToStep(float var0, float gcd) {
+        return Math.round(var0 / gcd) * gcd;
     }
 
-    private void id_3079() {
-        this.id_3062 = null;
+    private void updateEntity() {
+        this.entity = null;
         this.id_3063 = 0L;
     }
 
-    private void id_3081() {
-        this.id_1156 = 0.0F;
-        this.id_3065 = 0L;
-        this.id_3066 = false;
+    private void resetPreview() {
+        this.expansionFor = 0.0F;
+        this.lastTime = 0L;
+        this.shouldRenderHitboxes = false;
     }
 
-    public boolean id_2800() {
-        return this.id_0007() && this.id_3036.id_0179() && mc.targetedEntity instanceof LivingEntity var1 && this.id_3087(var1) && this.id_3102(var1);
+    public boolean shouldExpand() {
+        return this.isEnabled() && this.suppressExtendedIndicator.isEnabled() && mc.targetedEntity instanceof LivingEntity entity && this.shouldExpand(entity) && this.id_3102(entity);
     }
 }

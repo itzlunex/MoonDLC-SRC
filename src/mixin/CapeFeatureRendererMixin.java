@@ -22,7 +22,7 @@ public abstract class CapeFeatureRendererMixin {
         float limbDistance,
         CallbackInfo ci
     ) {
-        CapesModule capes = CapesModule.id_2331();
+        CapesModule capes = CapesModule.getInstance();
         if (capes != null && capes.id_7282(state) && capes.id_7030(matrices, vertexConsumers, light, state)) {
             ci.cancel();
         }

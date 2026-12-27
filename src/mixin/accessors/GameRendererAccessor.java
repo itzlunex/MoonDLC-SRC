@@ -17,5 +17,5 @@ public interface GameRendererAccessor {
     LightmapTextureManager lightmapTextureManager();
 
     @Invoker("getFov")
-    float callGetFov(Camera var1, float var2, boolean var3);
+    float callGetFov(Camera camera, float tickDelta, boolean var3);
 }

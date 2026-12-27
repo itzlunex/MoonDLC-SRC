@@ -22,118 +22,118 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.render.VertexFormat.DrawMode;
 
-@ModuleInfo(name = "Blink", category = ModuleCategory.id_2773, desc = "Queues movement packets and releases them later")
+@ModuleInfo(name = "Blink", category = ModuleCategory.MOVEMENT, desc = "Queues movement packets and releases them later")
 public class BlinkModule extends ModuleBase {
-    private final Cls_575 id_4712 = new Cls_575(this, "Release");
-    private final Cls_743 id_4713 = new Cls_743(this.id_4712, "Manual");
-    private final Cls_743 id_4714 = new Cls_743(this.id_4712, "Pulse");
-    private final Cls_366 id_3163 = new Cls_366(this, "Pulse Delay", this::id_4715)
-        .id_0154(50.0F)
-        .id_0155(5000.0F)
-        .id_0156(50.0F)
-        .id_0157(750.0F);
-    private final Cls_366 id_4716 = new Cls_366(this, "Packet Limit")
-        .id_0154(20.0F)
-        .id_0155(1000.0F)
-        .id_0156(10.0F)
-        .id_0157(250.0F);
-    private final Cls_214 id_4717 = new Cls_214(this, "Move Only").id_0305(true);
-    private final Cls_214 id_4718 = new Cls_214(this, "Actions", this::Cls_337).id_0305(false);
-    private final Cls_214 id_4719 = new Cls_214(this, "Hurt Release").id_0305(true);
-    private final Cls_214 Cls_827 = new Cls_214(this, "Render").id_0305(true);
-    private final Cls_208 id_4720 = new Cls_208(this, "Color", this::id_4721).id_0303(Cls_312.id_4282);
-    private final Queue id_4722 = new ConcurrentLinkedQueue();
-    private final Cls_447 Cls_083 = new Cls_447();
-    private Box id_4723;
-    private Vec3d id_4724 = Vec3d.ZERO;
-    private boolean id_4725;
-    private int id_4726;
-    private final Cls_255<Cls_729> id_4727 = this::id_4728;
-    private final Cls_255<Cls_024> id_4729 = this::id_4730;
-    private final Cls_255<Cls_657> id_4731 = this::id_4732;
+    private final ModeSetting release = new ModeSetting(this, "Release");
+    private final ModeOption manual = new ModeOption(this.release, "Manual");
+    private final ModeOption pulse = new ModeOption(this.release, "Pulse");
+    private final SliderSetting pulseDelay = new SliderSetting(this, "Pulse Delay", this::id_4715)
+        .min(50.0F)
+        .max(5000.0F)
+        .step(50.0F)
+        .defaultValue(750.0F);
+    private final SliderSetting packetLimit = new SliderSetting(this, "Packet Limit")
+        .min(20.0F)
+        .max(1000.0F)
+        .step(10.0F)
+        .defaultValue(250.0F);
+    private final BooleanSetting moveOnly = new BooleanSetting(this, "Move Only").defaultValue(true);
+    private final BooleanSetting actions = new BooleanSetting(this, "Actions", this::isMoveOnly).defaultValue(false);
+    private final BooleanSetting hurtRelease = new BooleanSetting(this, "Hurt Release").defaultValue(true);
+    private final BooleanSetting render = new BooleanSetting(this, "Render").defaultValue(true);
+    private final ColorSetting color = new ColorSetting(this, "Color", this::id_4721).defaultColor(ThemeColorSetting.color4);
+    private final Queue queue = new ConcurrentLinkedQueue();
+    private final Timer timer = new Timer();
+    private Box box;
+    private Vec3d zero = Vec3d.ZERO;
+    private boolean flushing;
+    private int hurtTime;
+    private final EventListener<PacketSendEvent> packetSendListener = this::onPacketSend;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_2641 = -1389110377;
     private static final int id_4733 = -314412348;
 
     @Override
-    public void nt() {
-        this.id_4722.clear();
-        this.Cls_083.id_0237();
-        this.id_4749();
-        this.id_4726 = mc.player != null ? mc.player.hurtTime : 0;
+    public void onEnable() {
+        this.queue.clear();
+        this.timer.reset();
+        this.storePosition();
+        this.hurtTime = mc.player != null ? mc.player.hurtTime : 0;
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0021()) {
-            this.id_4738();
-            this.id_4722.clear();
-            this.id_4723 = null;
-            this.id_4724 = Vec3d.ZERO;
+    public void onDisable() {
+        if (LauncherSession.isVerified()) {
+            this.flushPackets();
+            this.queue.clear();
+            this.box = null;
+            this.zero = Vec3d.ZERO;
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
-    private boolean id_4740(Packet var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private boolean id_4740(Packet packet) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            boolean var2 = var1 instanceof PlayerMoveC2SPacket || var1 instanceof PlayerInputC2SPacket || var1 instanceof VehicleMoveC2SPacket;
-            if (this.id_4717.id_0179()) {
+            boolean var2 = packet instanceof PlayerMoveC2SPacket || packet instanceof PlayerInputC2SPacket || packet instanceof VehicleMoveC2SPacket;
+            if (this.moveOnly.isEnabled()) {
                 return var2;
             } else {
                 return var2
                     ? true
-                    : this.id_4718.id_0179()
+                    : this.actions.isEnabled()
                         && (
-                            var1 instanceof PlayerActionC2SPacket
-                                || var1 instanceof PlayerInteractBlockC2SPacket
-                                || var1 instanceof PlayerInteractEntityC2SPacket
-                                || var1 instanceof PlayerInteractItemC2SPacket
-                                || var1 instanceof HandSwingC2SPacket
-                                || var1 instanceof UpdateSelectedSlotC2SPacket
-                                || var1 instanceof ClickSlotC2SPacket
+                            packet instanceof PlayerActionC2SPacket
+                                || packet instanceof PlayerInteractBlockC2SPacket
+                                || packet instanceof PlayerInteractEntityC2SPacket
+                                || packet instanceof PlayerInteractItemC2SPacket
+                                || packet instanceof HandSwingC2SPacket
+                                || packet instanceof UpdateSelectedSlotC2SPacket
+                                || packet instanceof ClickSlotC2SPacket
                         );
             }
         }
     }
 
     private boolean id_4715() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_4712.id_0172(this.id_4714);
+        return !this.release.isSelected(this.pulse);
     }
 
-    private void id_4732(Cls_657 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onRender3D(Render3DEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (this.Cls_827.id_0179()) {
-            if (this.id_4723 != null) {
+        if (this.render.isEnabled()) {
+            if (this.box != null) {
                 if (mc.player != null) {
-                    if (this.id_4724 != Vec3d.ZERO) {
-                        Cls_349 var2 = this.id_4720.id_0337();
-                        Cls_349 var3 = var2.id_0249(45.0F);
-                        Cls_349 var4 = var2.id_0249(230.0F);
-                        Cls_653.id_2174(false);
-                        var1.id_0335().push();
-                        Cls_653.Cls_510(var1.id_0335());
-                        Tessellator var5 = Tessellator.getInstance();
-                        BufferBuilder var6 = var5.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-                        id_1594.id_2175(var1.id_0335(), var6, this.id_4723, var3);
-                        Cls_653.id_2176(var6);
-                        BufferBuilder var7 = var5.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-                        id_1594.id_2177(var1.id_0335(), var7, this.id_4723, var4);
-                        Cls_653.id_2176(var7);
-                        var1.id_0335().pop();
-                        Cls_653.id_2178();
+                    if (this.zero != Vec3d.ZERO) {
+                        ClientColor color = this.color.getColor();
+                        ClientColor b = color.withAlpha(45.0F);
+                        ClientColor b2 = color.withAlpha(230.0F);
+                        WorldRenderUtil.beginWorldRendering(false);
+                        event.getMatrices().push();
+                        WorldRenderUtil.translateToWorldOrigin(event.getMatrices());
+                        Tessellator tessellator = Tessellator.getInstance();
+                        BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+                        BoxOutlineRenderer.drawBox(event.getMatrices(), buffer, this.box, b);
+                        WorldRenderUtil.drawBuffer(buffer);
+                        BufferBuilder buffer2 = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+                        BoxOutlineRenderer.drawOutline(event.getMatrices(), buffer2, this.box, b2);
+                        WorldRenderUtil.drawBuffer(buffer2);
+                        event.getMatrices().pop();
+                        WorldRenderUtil.endWorldRendering();
                         return;
                     }
                 }
@@ -141,104 +141,104 @@ public class BlinkModule extends ModuleBase {
         }
     }
 
-    private void id_4730(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player == null) {
             return;
         }
 
-        if (this.id_4719.id_0179()) {
-            if (mc.player.hurtTime > this.id_4726) {
-                this.id_4738();
+        if (this.hurtRelease.isEnabled()) {
+            if (mc.player.hurtTime > this.hurtTime) {
+                this.flushPackets();
             }
         }
 
-        this.id_4726 = mc.player.hurtTime;
-        if (this.id_4712.id_0172(this.id_4714)) {
-            if (this.Cls_083.Cls_363((long)this.id_3163.id_0175())) {
-                this.id_4738();
+        this.hurtTime = mc.player.hurtTime;
+        if (this.release.isSelected(this.pulse)) {
+            if (this.timer.hasElapsed((long)this.pulseDelay.getValue())) {
+                this.flushPackets();
             }
         }
     }
 
-    private boolean Cls_337() {
-        return this.id_4717.id_0179();
+    private boolean isMoveOnly() {
+        return this.moveOnly.isEnabled();
     }
 
     private boolean id_4721() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.Cls_827.id_0179();
+        return !this.render.isEnabled();
     }
 
     // $VF: Could not verify finally blocks. A semaphore variable has been added to preserve control flow.
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-    private void id_4738() {
-        if (this.id_4722.isEmpty()) {
-            this.Cls_083.id_0237();
-            this.id_4749();
+    private void flushPackets() {
+        if (this.queue.isEmpty()) {
+            this.timer.reset();
+            this.storePosition();
         } else {
-            this.id_4725 = true;
+            this.flushing = true;
 
             while (true) {
                 boolean var6 = false /* VF: Semaphore variable */;
 
                 try {
                     var6 = true;
-                    Packet var1;
-                    if ((var1 = (Packet)this.id_4722.poll()) == null) {
+                    Packet packet;
+                    if ((packet = (Packet)this.queue.poll()) == null) {
                         var6 = false;
                         break;
                     }
 
-                    this.id_4746(var1);
+                    this.id_4746(packet);
                 } finally {
                     if (var6) {
-                        this.id_4725 = false;
-                        this.Cls_083.id_0237();
-                        this.id_4749();
+                        this.flushing = false;
+                        this.timer.reset();
+                        this.storePosition();
                     }
                 }
             }
 
-            this.id_4725 = false;
-            this.Cls_083.id_0237();
-            this.id_4749();
+            this.flushing = false;
+            this.timer.reset();
+            this.storePosition();
         }
     }
 
-    private void id_4749() {
+    private void storePosition() {
         if (mc.player == null) {
-            this.id_4723 = null;
-            this.id_4724 = Vec3d.ZERO;
+            this.box = null;
+            this.zero = Vec3d.ZERO;
         } else {
-            this.id_4723 = mc.player.getBoundingBox();
-            this.id_4724 = mc.player.getPos();
+            this.box = mc.player.getBoundingBox();
+            this.zero = mc.player.getPos();
         }
     }
 
-    private void id_4746(Packet var1) {
+    private void id_4746(Packet packet) {
         if (mc.getNetworkHandler() != null) {
-            boolean var2 = Cls_768.id_4385;
-            Cls_768.id_4385 = true;
+            boolean var2 = ModuleFlags.id_4385;
+            ModuleFlags.id_4385 = true;
 
             try {
-                mc.getNetworkHandler().sendPacket(var1);
+                mc.getNetworkHandler().sendPacket(packet);
             } finally {
-                Cls_768.id_4385 = var2;
+                ModuleFlags.id_4385 = var2;
             }
         }
     }
 
-    private void id_4728(Cls_729 var1) {
-        if (!this.id_4725 && mc.player != null && !mc.isInSingleplayer()) {
-            Packet var2 = var1.id_2280();
-            if (this.id_4740(var2)) {
-                this.id_4722.add(var2);
-                var1.id_4322();
-                if (this.id_4722.size() >= this.id_4716.id_0175()) {
-                    this.id_4738();
+    private void onPacketSend(PacketSendEvent event) {
+        if (!this.flushing && mc.player != null && !mc.isInSingleplayer()) {
+            Packet packet = event.getPacket();
+            if (this.id_4740(packet)) {
+                this.queue.add(packet);
+                event.cancel();
+                if (this.queue.size() >= this.packetLimit.getValue()) {
+                    this.flushPackets();
                 }
             }
         }

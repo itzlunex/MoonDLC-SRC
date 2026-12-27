@@ -1,16 +1,16 @@
 package us.m0vy.moondlc.m0vyguard;
 
 public enum ModuleCategory {
-    id_2772,
-    id_2773,
-    Cls_213,
-    id_2774,
-    id_2775,
+    COMBAT,
+    MOVEMENT,
+    RENDER,
+    PLAYER,
+    MISC,
     OTHER;
 
-    private static final ModuleCategory[] Cls_699 = $values();
+    private static final ModuleCategory[] VALUES = $values();
 
     private static ModuleCategory[] $values() {
-        return new ModuleCategory[]{id_2772, id_2773, Cls_213, id_2774, id_2775};
+        return new ModuleCategory[]{COMBAT, MOVEMENT, RENDER, PLAYER, MISC};
     }
 }

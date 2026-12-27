@@ -5,12 +5,12 @@ import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.ItemStack;
 
-@ModuleInfo(name = "Auto Armor", category = ModuleCategory.id_2772, desc = "Automatically equips the best armor in your inventory")
+@ModuleInfo(name = "Auto Armor", category = ModuleCategory.COMBAT, desc = "Automatically equips the best armor in your inventory")
 public class AutoArmorModule extends ModuleBase {
     private int delay;
-    private final Cls_255<Cls_024> onTick = this::handleTick;
+    private final EventListener<TickEvent> onTick = this::handleTick;
 
-    private void handleTick(Cls_024 event) {
+    private void handleTick(TickEvent event) {
         if (mc.player == null || mc.interactionManager == null || mc.currentScreen != null) {
             return;
         }

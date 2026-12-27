@@ -26,219 +26,219 @@ import net.minecraft.client.render.entity.EntityRenderDispatcher;
 import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "TotemAnimation", category = ModuleCategory.id_2772, desc = "Renders a soul model when a player pops a totem")
+@ModuleInfo(name = "TotemAnimation", category = ModuleCategory.COMBAT, desc = "Renders a soul model when a player pops a totem")
 public class TotemAnimationModule extends ModuleBase {
-    private static TotemAnimationModule id_2747;
-    private static final ThreadLocal id_10758 = new ThreadLocal();
-    public final Cls_575 Cls_742 = new Cls_575(this, "Style");
-    public final Cls_743 id_8310 = new Cls_743(this.Cls_742, "Texture");
-    public final Cls_743 Cls_514 = new Cls_743(this.Cls_742, "Classic");
-    public final Cls_743 id_0927 = new Cls_743(this.Cls_742, "Detailed");
-    public final Cls_743 id_11572 = new Cls_743(this.Cls_742, "Mirror");
-    public final Cls_743 id_10468 = new Cls_743(this.Cls_742, "Liquid");
-    public final Cls_743 id_3223 = new Cls_743(this.Cls_742, "Glass");
-    public final Cls_743 Cls_218 = new Cls_743(this.Cls_742, "Smoke");
-    public final Cls_743 id_9270 = new Cls_743(this.Cls_742, "Solid");
-    public final Cls_214 id_7601 = new Cls_214(this, "Self").id_0305(true);
-    public final Cls_214 Cls_459 = new Cls_214(this, "Friends").id_0305(true);
-    public final Cls_214 id_11456 = new Cls_214(this, "Others").id_0305(true);
-    public final Cls_214 id_11357 = new Cls_214(this, "Self First Person", this::id_10573).id_0305(false);
-    public final Cls_575 id_4206 = new Cls_575(this, "Color Mode");
-    public final Cls_743 id_6419 = new Cls_743(this.id_4206, "Target");
-    public final Cls_743 id_5282 = new Cls_743(this.id_4206, "Theme");
-    public final Cls_743 id_4475 = new Cls_743(this.id_4206, "Custom");
-    public final Cls_208 id_11358 = new Cls_208(this, "Custom Color", this::id_11573)
-        .id_0303(
-            new Cls_349(
+    private static TotemAnimationModule instance;
+    private static final ThreadLocal THREAD_LOCAL = new ThreadLocal();
+    public final ModeSetting style = new ModeSetting(this, "Style");
+    public final ModeOption texture = new ModeOption(this.style, "Texture");
+    public final ModeOption classic = new ModeOption(this.style, "Classic");
+    public final ModeOption detailed = new ModeOption(this.style, "Detailed");
+    public final ModeOption mirror = new ModeOption(this.style, "Mirror");
+    public final ModeOption liquid = new ModeOption(this.style, "Liquid");
+    public final ModeOption glass = new ModeOption(this.style, "Glass");
+    public final ModeOption smoke = new ModeOption(this.style, "Smoke");
+    public final ModeOption solid = new ModeOption(this.style, "Solid");
+    public final BooleanSetting self = new BooleanSetting(this, "Self").defaultValue(true);
+    public final BooleanSetting friends = new BooleanSetting(this, "Friends").defaultValue(true);
+    public final BooleanSetting others = new BooleanSetting(this, "Others").defaultValue(true);
+    public final BooleanSetting selfFirstPerson = new BooleanSetting(this, "Self First Person", this::id_10573).defaultValue(false);
+    public final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    public final ModeOption target = new ModeOption(this.colorMode, "Target");
+    public final ModeOption theme = new ModeOption(this.colorMode, "Theme");
+    public final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    public final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_11573)
+        .defaultColor(
+            new ClientColor(
                 110.0F,
                 185.0F,
                 255.0F,
                 210.0F
             )
         );
-    public final Cls_208 id_0918 = new Cls_208(this, "Self Color", this::id_9241)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting selfColor = new ColorSetting(this, "Self Color", this::id_9241)
+        .defaultColor(
+            new ClientColor(
                 135.0F,
                 190.0F,
                 255.0F,
                 220.0F
             )
         );
-    public final Cls_208 id_11516 = new Cls_208(this, "Friend Color", this::id_11574)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting friendColor = new ColorSetting(this, "Friend Color", this::id_11574)
+        .defaultColor(
+            new ClientColor(
                 85.0F,
                 235.0F,
                 120.0F,
                 220.0F
             )
         );
-    public final Cls_208 id_11575 = new Cls_208(this, "Other Color", this::id_7837)
-        .id_0303(
-            new Cls_349(
+    public final ColorSetting otherColor = new ColorSetting(this, "Other Color", this::id_7837)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 95.0F,
                 110.0F,
                 220.0F
             )
         );
-    public final Cls_366 id_8308 = new Cls_366(this, "Alpha")
-        .id_0154(10.0F)
-        .id_0155(255.0F)
-        .id_0156(5.0F)
-        .id_0157(155.0F);
-    public final Cls_366 id_7734 = new Cls_366(this, "Duration")
-        .id_0154(0.5F)
-        .id_0155(7.0F)
-        .id_0156(0.1F)
-        .id_0157(2.4F);
-    public final Cls_366 id_9274 = new Cls_366(this, "Rise Speed")
-        .id_0154(0.0F)
-        .id_0155(2.4F)
-        .id_0156(0.02F)
-        .id_0157(0.72F);
-    public final Cls_366 id_7674 = new Cls_366(this, "Scale")
-        .id_0154(0.45F)
-        .id_0155(1.8F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 id_0835 = new Cls_366(this, "Fade Time")
-        .id_0154(0.0F)
-        .id_0155(1600.0F)
-        .id_0156(20.0F)
-        .id_0157(420.0F);
-    public final Cls_366 id_4207 = new Cls_366(this, "Bobbing")
-        .id_0154(0.0F)
-        .id_0155(0.25F)
-        .id_0156(0.005F)
-        .id_0157(0.035F);
-    public final Cls_366 id_3092 = new Cls_366(this, "Spin")
-        .id_0154(-180.0F)
-        .id_0155(180.0F)
-        .id_0156(5.0F)
-        .id_0157(0.0F);
-    public final Cls_366 id_11576 = new Cls_366(this, "Max Distance")
-        .id_0154(16.0F)
-        .id_0155(160.0F)
-        .id_0156(4.0F)
-        .id_0157(72.0F);
-    public final Cls_366 id_6306 = new Cls_366(this, "Max Souls")
-        .id_0154(1.0F)
-        .id_0155(32.0F)
-        .id_0156(1.0F)
-        .id_0157(12.0F);
-    public final Cls_214 id_8319 = new Cls_214(this, "Through Walls").id_0305(true);
-    public final Cls_214 id_4903 = new Cls_214(this, "Full Bright").id_0305(true);
-    public final Cls_214 id_4747 = new Cls_214(this, "Equipment").id_0305(false);
-    public final Cls_366 id_6000 = new Cls_366(this, "Fill Alpha", this::id_9690)
-        .id_0154(5.0F)
-        .id_0155(200.0F)
-        .id_0156(5.0F)
-        .id_0157(45.0F);
-    public final Cls_366 id_8332 = new Cls_366(this, "Line Width", this::id_11577)
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(1.4F);
-    public final Cls_366 id_8327 = new Cls_366(this, "Layers", this::id_7591).id_0154(1.0F).id_0155(3.0F).id_0156(1.0F).id_0157(1.0F);
-    public final Cls_366 id_8328 = new Cls_366(this, "Tint Strength", this::Cls_403)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.34F);
-    public final Cls_366 id_8330 = new Cls_366(this, "Color Opacity", this::id_2989)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.75F);
-    public final Cls_366 id_3034 = new Cls_366(this, "Liquid Distortion", this::id_4096)
-        .id_0154(0.0F)
-        .id_0155(0.08F)
-        .id_0156(0.002F)
-        .id_0157(0.024F);
-    public final Cls_366 id_8331 = new Cls_366(this, "Liquid Speed", this::id_6506)
-        .id_0154(0.05F)
-        .id_0155(1.0F)
-        .id_0156(0.01F)
-        .id_0157(0.16F);
-    public final Cls_208 id_6156 = new Cls_208(this, "Solid Color", this::id_11578)
-        .id_0303(
-            new Cls_349(
+    public final SliderSetting alpha = new SliderSetting(this, "Alpha")
+        .min(10.0F)
+        .max(255.0F)
+        .step(5.0F)
+        .defaultValue(155.0F);
+    public final SliderSetting duration = new SliderSetting(this, "Duration")
+        .min(0.5F)
+        .max(7.0F)
+        .step(0.1F)
+        .defaultValue(2.4F);
+    public final SliderSetting riseSpeed = new SliderSetting(this, "Rise Speed")
+        .min(0.0F)
+        .max(2.4F)
+        .step(0.02F)
+        .defaultValue(0.72F);
+    public final SliderSetting scale = new SliderSetting(this, "Scale")
+        .min(0.45F)
+        .max(1.8F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting fadeTime = new SliderSetting(this, "Fade Time")
+        .min(0.0F)
+        .max(1600.0F)
+        .step(20.0F)
+        .defaultValue(420.0F);
+    public final SliderSetting bobbing = new SliderSetting(this, "Bobbing")
+        .min(0.0F)
+        .max(0.25F)
+        .step(0.005F)
+        .defaultValue(0.035F);
+    public final SliderSetting spin = new SliderSetting(this, "Spin")
+        .min(-180.0F)
+        .max(180.0F)
+        .step(5.0F)
+        .defaultValue(0.0F);
+    public final SliderSetting maxDistance = new SliderSetting(this, "Max Distance")
+        .min(16.0F)
+        .max(160.0F)
+        .step(4.0F)
+        .defaultValue(72.0F);
+    public final SliderSetting maxSouls = new SliderSetting(this, "Max Souls")
+        .min(1.0F)
+        .max(32.0F)
+        .step(1.0F)
+        .defaultValue(12.0F);
+    public final BooleanSetting throughWalls = new BooleanSetting(this, "Through Walls").defaultValue(true);
+    public final BooleanSetting fullBright = new BooleanSetting(this, "Full Bright").defaultValue(true);
+    public final BooleanSetting equipment = new BooleanSetting(this, "Equipment").defaultValue(false);
+    public final SliderSetting fillAlpha = new SliderSetting(this, "Fill Alpha", this::id_9690)
+        .min(5.0F)
+        .max(200.0F)
+        .step(5.0F)
+        .defaultValue(45.0F);
+    public final SliderSetting lineWidth = new SliderSetting(this, "Line Width", this::id_11577)
+        .min(0.0F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(1.4F);
+    public final SliderSetting layers = new SliderSetting(this, "Layers", this::id_7591).min(1.0F).max(3.0F).step(1.0F).defaultValue(1.0F);
+    public final SliderSetting tintStrength = new SliderSetting(this, "Tint Strength", this::Cls_403)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.34F);
+    public final SliderSetting colorOpacity = new SliderSetting(this, "Color Opacity", this::id_2989)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.75F);
+    public final SliderSetting liquidDistortion = new SliderSetting(this, "Liquid Distortion", this::id_4096)
+        .min(0.0F)
+        .max(0.08F)
+        .step(0.002F)
+        .defaultValue(0.024F);
+    public final SliderSetting liquidSpeed = new SliderSetting(this, "Liquid Speed", this::id_6506)
+        .min(0.05F)
+        .max(1.0F)
+        .step(0.01F)
+        .defaultValue(0.16F);
+    public final ColorSetting solidColor = new ColorSetting(this, "Solid Color", this::id_11578)
+        .defaultColor(
+            new ClientColor(
                 95.0F,
                 185.0F,
                 255.0F,
                 220.0F
             )
         );
-    public final Cls_366 id_8325 = new Cls_366(this, "Glass Blur", this::id_11579)
-        .id_0154(4.0F)
-        .id_0155(120.0F)
-        .id_0156(2.0F)
-        .id_0157(36.0F);
-    public final Cls_366 id_2731 = new Cls_366(this, "Glass Refraction", this::id_5922)
-        .id_0154(0.0F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(0.65F);
-    public final Cls_366 id_4065 = new Cls_366(this, "Glass Brightness", this::id_10325)
-        .id_0154(0.5F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(1.12F);
-    public final Cls_214 Cls_410 = new Cls_214(this, "Glass Chromatic", this::id_11580).id_0305(true);
-    public final Cls_208 id_8326 = new Cls_208(this, "Smoke Color", this::id_4385)
-        .id_0303(
-            new Cls_349(
+    public final SliderSetting glassBlur = new SliderSetting(this, "Glass Blur", this::id_11579)
+        .min(4.0F)
+        .max(120.0F)
+        .step(2.0F)
+        .defaultValue(36.0F);
+    public final SliderSetting glassRefraction = new SliderSetting(this, "Glass Refraction", this::id_5922)
+        .min(0.0F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(0.65F);
+    public final SliderSetting glassBrightness = new SliderSetting(this, "Glass Brightness", this::id_10325)
+        .min(0.5F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(1.12F);
+    public final BooleanSetting glassChromatic = new BooleanSetting(this, "Glass Chromatic", this::id_11580).defaultValue(true);
+    public final ColorSetting smokeColor = new ColorSetting(this, "Smoke Color", this::id_4385)
+        .defaultColor(
+            new ClientColor(
                 155.0F,
                 170.0F,
                 180.0F,
                 210.0F
             )
         );
-    public final Cls_366 id_8304 = new Cls_366(this, "Smoke Intensity", this::id_11581)
-        .id_0154(0.1F)
-        .id_0155(3.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 id_4006 = new Cls_366(this, "Smoke Speed", this::id_8071)
-        .id_0154(0.05F)
-        .id_0155(2.0F)
-        .id_0156(0.01F)
-        .id_0157(0.45F);
-    public final List<Cls_567> Cls_768 = new ArrayList<>();
-    public final Cls_020 id_11582 = new Cls_020();
-    public final Cls_255<Cls_261> id_9889 = this::id_6176;
-    public final Cls_255<Cls_024> id_9443 = this::Cls_662;
-    public final Cls_255<Cls_657> id_8599 = this::id_11583;
+    public final SliderSetting smokeIntensity = new SliderSetting(this, "Smoke Intensity", this::id_11581)
+        .min(0.1F)
+        .max(3.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting smokeSpeed = new SliderSetting(this, "Smoke Speed", this::id_8071)
+        .min(0.05F)
+        .max(2.0F)
+        .step(0.01F)
+        .defaultValue(0.45F);
+    public final List<TotemGhost> totemGhosts = new ArrayList<>();
+    public final TotemChamsRenderer totemChamsRenderer = new TotemChamsRenderer();
+    public final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
+    public final EventListener<TickEvent> tickListener = this::onTick;
+    public final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_0781 = -1644194780;
     private static final int id_0678 = -1255328870;
 
     public TotemAnimationModule() {
-        id_2747 = this;
-        id_2747 = this;
+        instance = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        this.Cls_768.clear();
+    public void onEnable() {
+        this.totemGhosts.clear();
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        this.Cls_768.clear();
-        this.id_11582.id_0781();
-        id_10758.remove();
+        this.totemGhosts.clear();
+        this.totemChamsRenderer.updateSimpleFramebuffer();
+        THREAD_LOCAL.remove();
     }
 
     public boolean id_9241() {
-        int var6 = this.id_4206.id_0343() != this.id_6419 ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var6 = this.colorMode.getSelected() != this.target ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var6 ^= 63621;
         }
 
@@ -246,81 +246,81 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_10325() {
-        return !this.id_8315();
+        return !this.isGlass();
     }
 
-    public void id_6176(Cls_261 var1) {
-        if (var1.id_1704() instanceof EntityStatusS2CPacket var2 && var2.getStatus() == 35) {
-            mc.execute(() -> this.id_6884(var2));
+    public void onPacketReceive(PacketReceiveEvent event) {
+        if (event.getPacket() instanceof EntityStatusS2CPacket packet && packet.getStatus() == 35) {
+            mc.execute(() -> this.id_6884(packet));
         }
     }
 
     public boolean id_7837() {
-        return this.id_4206.id_0343() != this.id_6419;
+        return this.colorMode.getSelected() != this.target;
     }
 
-    public void id_10345() {
-        int var1 = 0;
+    public void trimGhosts() {
+        int maxSouls = 0;
 
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        var1 = Math.max(1, Math.round(this.id_6306.id_0175()));
-        if (this.Cls_768.size() <= var1) {
+        maxSouls = Math.max(1, Math.round(this.maxSouls.getValue()));
+        if (this.totemGhosts.size() <= maxSouls) {
             return;
         }
 
-        this.Cls_768.sort(java.util.Comparator.comparingLong(Cls_567::spawnTime));
-        while (this.Cls_768.size() > var1) {
-            this.Cls_768.removeFirst();
+        this.totemGhosts.sort(java.util.Comparator.comparingLong(TotemGhost::spawnTime));
+        while (this.totemGhosts.size() > maxSouls) {
+            this.totemGhosts.removeFirst();
         }
     }
 
-    public Cls_385 id_6130(AbstractClientPlayerEntity var1) {
-        if (var1 == mc.player) {
-            return Cls_385.id_6679;
+    public TotemTargetKind computeTotemTargetKind(AbstractClientPlayerEntity player) {
+        if (player == mc.player) {
+            return TotemTargetKind.SELF;
         }
 
-        boolean var2 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
-        return var2 ? Cls_385.id_1220 : Cls_385.id_1640;
+        boolean friend = Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString());
+        return friend ? TotemTargetKind.FRIEND : TotemTargetKind.OTHER;
     }
 
-    public void id_8796(Cls_567 var1, float var2) {
-        id_10758.set(new Cls_488(this, var1, var2));
+    public void setThreadLocal(TotemGhost totemGhost, float var2) {
+        THREAD_LOCAL.set(new TotemChamsStyle(this, totemGhost, var2));
     }
 
     public boolean Cls_403() {
-        return !this.id_3168();
+        return !this.isShaderStyle();
     }
 
     public boolean id_4385() {
-        int var4 = !this.id_8314() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.isSmoke() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 26989;
         }
 
         return var4 != 0;
     }
 
-    public void Cls_072(Entity var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void Cls_072(Entity entity) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (var1 instanceof AbstractClientPlayerEntity var2 && mc.world != null && mc.player != null) {
-            Cls_385 var3 = this.id_6130(var2);
-            if (var3 != Cls_385.id_6679 || this.id_7601.id_0179() && (this.id_11357.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON)) {
-                if (var3 != Cls_385.id_1220 || this.Cls_459.id_0179()) {
-                    if (var3 != Cls_385.id_1640 || this.id_11456.id_0179()) {
-                        if (mc.getEntityRenderDispatcher().getRenderer(var2) instanceof PlayerEntityRenderer var5) {
-                            PlayerEntityRenderState var6 = var5.createRenderState();
-                            var5.updateRenderState(var2, var6, 1.0F);
-                            Vec3d var7 = new Vec3d(var6.x, var6.y, var6.z);
-                            this.id_11588(var6);
-                            this.Cls_768.add(new Cls_567(var2, var5, var6, var7, var3, var2.getName().getString(), System.currentTimeMillis(), this.Cls_768.size()));
-                            this.id_10345();
+        if (entity instanceof AbstractClientPlayerEntity player && mc.world != null && mc.player != null) {
+            TotemTargetKind target = this.computeTotemTargetKind(player);
+            if (target != TotemTargetKind.SELF || this.self.isEnabled() && (this.selfFirstPerson.isEnabled() || mc.options.getPerspective() != Perspective.FIRST_PERSON)) {
+                if (target != TotemTargetKind.FRIEND || this.friends.isEnabled()) {
+                    if (target != TotemTargetKind.OTHER || this.others.isEnabled()) {
+                        if (mc.getEntityRenderDispatcher().getRenderer(player) instanceof PlayerEntityRenderer renderer) {
+                            PlayerEntityRenderState state = renderer.createRenderState();
+                            renderer.updateRenderState(player, state, 1.0F);
+                            Vec3d position = new Vec3d(state.x, state.y, state.z);
+                            this.id_11588(state);
+                            this.totemGhosts.add(new TotemGhost(player, renderer, state, position, target, player.getName().getString(), System.currentTimeMillis(), this.totemGhosts.size()));
+                            this.trimGhosts();
                         }
                     }
                 }
@@ -328,66 +328,66 @@ public class TotemAnimationModule extends ModuleBase {
         }
     }
 
-    public void Cls_662(Cls_024 var1) {
+    public void onTick(TickEvent event) {
         if (mc.player == null) {
-            this.Cls_768.clear();
+            this.totemGhosts.clear();
         } else {
-            long var2 = System.currentTimeMillis();
-            long var4 = this.id_11590();
-            double var6 = this.id_11576.id_0175() * this.id_11576.id_0175();
-            Vec3d var8 = mc.player.getPos();
-            Iterator var9 = this.Cls_768.iterator();
+            long now = System.currentTimeMillis();
+            long durationMillis = this.getDurationMillis();
+            double var6 = this.maxDistance.getValue() * this.maxDistance.getValue();
+            Vec3d pos = mc.player.getPos();
+            Iterator iterator = this.totemGhosts.iterator();
 
-            while (var9.hasNext()) {
-                Cls_567 var10 = (Cls_567)var9.next();
-                if (var2 - var10.spawnTime() >= var4 || var10.position().squaredDistanceTo(var8) > var6) {
-                    var9.remove();
+            while (iterator.hasNext()) {
+                TotemGhost totemGhost = (TotemGhost)iterator.next();
+                if (now - totemGhost.spawnTime() >= durationMillis || totemGhost.position().squaredDistanceTo(pos) > var6) {
+                    iterator.remove();
                 }
             }
 
-            this.id_10345();
+            this.trimGhosts();
         }
     }
 
     public boolean id_8071() {
-        return !this.id_8314();
+        return !this.isSmoke();
     }
 
     public boolean id_9690() {
-        return !this.id_8316();
+        return !this.isDetailed();
     }
 
     public boolean id_6506() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_8333();
+            return !this.isLiquid();
         }
     }
 
     public boolean id_10573() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_7601.id_0179();
+        return !this.self.isEnabled();
     }
 
-    public static TotemAnimationModule id_0928() {
-        return id_2747;
+    public static TotemAnimationModule getInstance() {
+        return instance;
     }
 
     public boolean id_11574() {
-        return this.id_4206.id_0343() != this.id_6419;
+        return this.colorMode.getSelected() != this.target;
     }
 
     public boolean id_11573() {
-        return this.id_4206.id_0343() != this.id_4475;
+        return this.colorMode.getSelected() != this.custom;
     }
 
     public boolean id_2989() {
-        int var5 = !this.id_3168() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = !this.isShaderStyle() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 35205;
         }
 
@@ -395,7 +395,7 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_11577() {
-        return !this.id_8316();
+        return !this.isDetailed();
     }
 
     public boolean id_7591() {
@@ -403,12 +403,12 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_5922() {
-        return !this.id_8315();
+        return !this.isGlass();
     }
 
     public boolean id_11579() {
-        int var5 = !this.id_8315() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = !this.isGlass() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 22800;
         }
 
@@ -416,8 +416,8 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_11580() {
-        int var5 = !this.id_8315() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = !this.isGlass() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 30419;
         }
 
@@ -425,220 +425,220 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_11578() {
-        return !this.id_8311();
+        return !this.isSolid();
     }
 
     public boolean id_4096() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_8333();
+            return !this.isLiquid();
         }
     }
 
     public boolean id_11581() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_8314();
+            return !this.isSmoke();
         }
     }
 
-    public void id_11583(Cls_657 var1) {
-        if (!this.Cls_768.isEmpty() && mc.gameRenderer != null) {
-            Vec3d var2 = mc.gameRenderer.getCamera().getPos();
-            Immediate var3 = mc.getBufferBuilders().getEntityVertexConsumers();
-            long var4 = System.currentTimeMillis();
-            long var6 = this.id_11590();
+    public void onRender3D(Render3DEvent event) {
+        if (!this.totemGhosts.isEmpty() && mc.gameRenderer != null) {
+            Vec3d pos = mc.gameRenderer.getCamera().getPos();
+            Immediate entityVertexConsumers = mc.getBufferBuilders().getEntityVertexConsumers();
+            long now = System.currentTimeMillis();
+            long durationMillis = this.getDurationMillis();
 
-            for (Cls_567 var9 : List.copyOf(this.Cls_768)) {
-                float var10 = var9.alphaFactor(var4, var6, this.id_0835.id_0175());
+            for (TotemGhost totemGhost : List.copyOf(this.totemGhosts)) {
+                float var10 = totemGhost.alphaFactor(now, durationMillis, this.fadeTime.getValue());
                 if (!(var10 <= 0.01F)) {
-                    float var11 = (float)(var4 - var9.spawnTime()) / 1000.0F;
-                    float var12 = MathHelper.clamp((float)(var4 - var9.spawnTime()) / (float)var6, 0.0F, 1.0F);
-                    double var13 = this.id_9274.id_0175() * var11;
+                    float var11 = (float)(now - totemGhost.spawnTime()) / 1000.0F;
+                    float value = MathHelper.clamp((float)(now - totemGhost.spawnTime()) / (float)durationMillis, 0.0F, 1.0F);
+                    double var13 = this.riseSpeed.getValue() * var11;
                     double var15 = Math.sin(
-                            var12
+                            value
                                 * 3.141592653589793
                                 * 2.0
                         )
-                        * this.id_4207.id_0175();
-                    float var17 = this.id_7674.id_0175()
-                        * (0.96F + id_9124(var12) * 0.04F);
-                    int var18 = this.id_4903.id_0179() ? 15728880 : mc.getEntityRenderDispatcher().getLight(var9.player(), var1.id_0333());
-                    var1.id_0335().push();
-                    var1.id_0335()
+                        * this.bobbing.getValue();
+                    float x = this.scale.getValue()
+                        * (0.96F + easeOutCubic(value) * 0.04F);
+                    int var18 = this.fullBright.isEnabled() ? 15728880 : mc.getEntityRenderDispatcher().getLight(totemGhost.player(), event.getTickDelta());
+                    event.getMatrices().push();
+                    event.getMatrices()
                         .translate(
-                            var9.position().x - var2.x,
-                            var9.position().y + var13 + var15 - var2.y,
-                            var9.position().z - var2.z
+                            totemGhost.position().x - pos.x,
+                            totemGhost.position().y + var13 + var15 - pos.y,
+                            totemGhost.position().z - pos.z
                         );
-                    if (this.id_3092.id_0175() != 0.0F) {
-                        var1.id_0335().multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var11 * this.id_3092.id_0175()));
+                    if (this.spin.getValue() != 0.0F) {
+                        event.getMatrices().multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var11 * this.spin.getValue()));
                     }
 
-                    if (var17 != 1.0F) {
-                        var1.id_0335().scale(var17, var17, var17);
+                    if (x != 1.0F) {
+                        event.getMatrices().scale(x, x, x);
                     }
 
-                    this.id_8796(var9, var10);
+                    this.setThreadLocal(totemGhost, var10);
 
                     try {
-                        var9.renderer().render(var9.state(), var1.id_0335(), var3, var18);
+                        totemGhost.renderer().render(totemGhost.state(), event.getMatrices(), entityVertexConsumers, var18);
                     } finally {
                         this.id_10530();
-                        var1.id_0335().pop();
+                        event.getMatrices().pop();
                     }
                 }
             }
 
-            var3.draw();
+            entityVertexConsumers.draw();
         }
     }
 
-    public void id_11588(PlayerEntityRenderState var1) {
-        var1.displayName = null;
-        var1.customName = null;
-        var1.nameLabelPos = null;
-        var1.leashData = null;
-        var1.onFire = false;
-        var1.hurt = false;
-        var1.hasOutline = false;
-        var1.invisible = false;
-        var1.invisibleToPlayer = false;
-        var1.positionOffset = Vec3d.ZERO;
-        var1.stuckArrowCount = 0;
-        var1.stingerCount = 0;
-        var1.handSwinging = false;
-        var1.capeVisible = false;
-        if (!this.id_4747.id_0179()) {
-            var1.equippedHeadStack = ItemStack.EMPTY;
-            var1.equippedChestStack = ItemStack.EMPTY;
-            var1.equippedLegsStack = ItemStack.EMPTY;
-            var1.equippedFeetStack = ItemStack.EMPTY;
-            var1.rightHandItemState.clear();
-            var1.leftHandItemState.clear();
-            var1.headItemRenderState.clear();
-            var1.spyglassState.clear();
+    public void id_11588(PlayerEntityRenderState state) {
+        state.displayName = null;
+        state.customName = null;
+        state.nameLabelPos = null;
+        state.leashData = null;
+        state.onFire = false;
+        state.hurt = false;
+        state.hasOutline = false;
+        state.invisible = false;
+        state.invisibleToPlayer = false;
+        state.positionOffset = Vec3d.ZERO;
+        state.stuckArrowCount = 0;
+        state.stingerCount = 0;
+        state.handSwinging = false;
+        state.capeVisible = false;
+        if (!this.equipment.isEnabled()) {
+            state.equippedHeadStack = ItemStack.EMPTY;
+            state.equippedChestStack = ItemStack.EMPTY;
+            state.equippedLegsStack = ItemStack.EMPTY;
+            state.equippedFeetStack = ItemStack.EMPTY;
+            state.rightHandItemState.clear();
+            state.leftHandItemState.clear();
+            state.headItemRenderState.clear();
+            state.spyglassState.clear();
         }
     }
 
-    public static Cls_488 id_6221() {
-        return (Cls_488)id_10758.get();
+    public static TotemChamsStyle getThreadLocal() {
+        return (TotemChamsStyle)THREAD_LOCAL.get();
     }
 
     public void id_10530() {
-        id_10758.remove();
+        THREAD_LOCAL.remove();
     }
 
     public static int id_11593(int var0) {
-        Cls_488 var1 = (Cls_488)id_10758.get();
-        return var1 == null ? var0 : var1.id_8307(var0);
+        TotemChamsStyle threadLocal = (TotemChamsStyle)THREAD_LOCAL.get();
+        return threadLocal == null ? var0 : threadLocal.id_8307(var0);
     }
 
     public static boolean id_7748() {
-        Cls_488 var0 = (Cls_488)id_10758.get();
-        return var0 != null && var0.id_8320();
+        TotemChamsStyle threadLocal = (TotemChamsStyle)THREAD_LOCAL.get();
+        return threadLocal != null && threadLocal.id_8320();
     }
 
-    public Cls_349 id_8312(Cls_567 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public ClientColor computeColor(TotemGhost totemGhost) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (this.id_4206.id_0343() == this.id_5282) {
-            return Cls_312.AutoToolModule();
+        if (this.colorMode.getSelected() == this.theme) {
+            return ThemeColorSetting.AutoToolModule();
         }
 
-        if (this.id_4206.id_0343() == this.id_4475) {
-            return this.id_11358.id_0337();
+        if (this.colorMode.getSelected() == this.custom) {
+            return this.customColor.getColor();
         }
 
-        return switch (var1.target().ordinal()) {
-            case 0 -> this.id_0918.id_0337();
-            case 1 -> this.id_11516.id_0337();
-            case 2 -> this.id_11575.id_0337();
+        return switch (totemGhost.target().ordinal()) {
+            case 0 -> this.selfColor.getColor();
+            case 1 -> this.friendColor.getColor();
+            case 2 -> this.otherColor.getColor();
             default -> throw new MatchException(null, null);
         };
     }
 
     public static boolean id_8386() {
-        return id_10758.get() != null;
+        return THREAD_LOCAL.get() != null;
     }
 
-    public void id_5881(MatrixStack var1, PlayerEntityModel var2, PlayerEntityRenderState var3) {
-        Cls_488 var4 = (Cls_488)id_10758.get();
-        if (var4 != null && var4.id_8305()) {
-            this.id_11582.id_0751(var1, var2, var4);
+    public void drawPlayerEntityModel(MatrixStack matrices, PlayerEntityModel playerEntityModel, PlayerEntityRenderState playerEntityRenderState) {
+        TotemChamsStyle threadLocal = (TotemChamsStyle)THREAD_LOCAL.get();
+        if (threadLocal != null && threadLocal.id_8305()) {
+            this.totemChamsRenderer.drawPlayerEntityModel(matrices, playerEntityModel, threadLocal);
         }
     }
 
-    public static RenderLayer id_11596(Identifier var0, RenderLayer var1) {
-        Cls_488 var2 = (Cls_488)id_10758.get();
-        return var2 == null ? var1 : var2.id_8323(var0, var1);
+    public static RenderLayer computeRenderLayer(Identifier id, RenderLayer renderLayer) {
+        TotemChamsStyle threadLocal = (TotemChamsStyle)THREAD_LOCAL.get();
+        return threadLocal == null ? renderLayer : threadLocal.computeRenderLayer(id, renderLayer);
     }
 
-    public boolean id_8316() {
-        return this.Cls_742.id_0343() == this.id_0927;
+    public boolean isDetailed() {
+        return this.style.getSelected() == this.detailed;
     }
 
-    public boolean id_3854() {
-        return this.Cls_742.id_0343() == this.id_11572;
+    public boolean isMirror() {
+        return this.style.getSelected() == this.mirror;
     }
 
-    public boolean id_8333() {
-        return this.Cls_742.id_0343() == this.id_10468;
+    public boolean isLiquid() {
+        return this.style.getSelected() == this.liquid;
     }
 
-    public boolean id_8314() {
-        return this.Cls_742.id_0343() == this.Cls_218;
+    public boolean isSmoke() {
+        return this.style.getSelected() == this.smoke;
     }
 
-    public boolean id_3168() {
-        return this.id_3854() || this.id_8333() || this.id_8315() || this.id_8314();
+    public boolean isShaderStyle() {
+        return this.isMirror() || this.isLiquid() || this.isGlass() || this.isSmoke();
     }
 
-    public int id_11590() {
-        return Math.max(1, Math.round(this.id_7734.id_0175() * 1000.0F));
+    public int getDurationMillis() {
+        return Math.max(1, Math.round(this.duration.getValue() * 1000.0F));
     }
 
-    public static float id_9124(float var0) {
-        float var1 = MathHelper.clamp(var0, 0.0F, 1.0F);
-        return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
+    public static float easeOutCubic(float value) {
+        float value2 = MathHelper.clamp(value, 0.0F, 1.0F);
+        return 1.0F - (float)Math.pow(1.0F - value2, 3.0);
     }
 
-    public void id_6884(EntityStatusS2CPacket var1) {
+    public void id_6884(EntityStatusS2CPacket packet) {
         if (mc.world != null) {
-            Entity var2 = var1.getEntity(mc.world);
-            if (var2 != null) {
-                this.Cls_072(var2);
+            Entity entity = packet.getEntity(mc.world);
+            if (entity != null) {
+                this.Cls_072(entity);
             }
         }
     }
 
-    public boolean id_8311() {
-        if (Cls_834.id_0025()) {
+    public boolean isSolid() {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.Cls_742.id_0343() == this.id_9270;
+            return this.style.getSelected() == this.solid;
         }
     }
 
     public boolean id_8306() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return this.id_8316() || this.id_3168() || this.id_8311();
+            return this.isDetailed() || this.isShaderStyle() || this.isSolid();
         }
     }
 
-    public boolean id_8315() {
-        if (Cls_834.id_0025()) {
+    public boolean isGlass() {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.Cls_742.id_0343() == this.id_3223;
+            return this.style.getSelected() == this.glass;
         }
     }
 }

@@ -30,221 +30,221 @@ import net.minecraft.world.Heightmap.Type;
 import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
-@ModuleInfo(name = "Block ESP", category = ModuleCategory.Cls_213, desc = "Highlights selected blocks in the world")
+@ModuleInfo(name = "Block ESP", category = ModuleCategory.RENDER, desc = "Highlights selected blocks in the world")
 public class BlockESPModule extends ModuleBase {
-    private final Cls_208 id_1137 = new Cls_208(this, "Color")
-        .id_0303(new Cls_349(255.0F, 0.0F, 0.0F, 200.0F));
-    private final Cls_366 id_1138 = new Cls_366(this, "Range")
-        .id_0154(1.0F)
-        .id_0155(128.0F)
-        .id_0156(1.0F)
-        .id_0157(32.0F);
-    private final Cls_214 id_1139 = new Cls_214(this, "Notify").id_0305(false);
-    private final Cls_682 id_1140 = new Cls_682(this, "Blocks").id_1085("minecraft:diamond_ore,minecraft:ancient_debris");
-    private final Map<BlockPos, Object> id_1141 = new ConcurrentHashMap<>();
-    private final Set id_1142 = new HashSet();
-    private long id_1143;
+    private final ColorSetting color = new ColorSetting(this, "Color")
+        .defaultColor(new ClientColor(255.0F, 0.0F, 0.0F, 200.0F));
+    private final SliderSetting range = new SliderSetting(this, "Range")
+        .min(1.0F)
+        .max(128.0F)
+        .step(1.0F)
+        .defaultValue(32.0F);
+    private final BooleanSetting notify = new BooleanSetting(this, "Notify").defaultValue(false);
+    private final TextSetting blocks = new TextSetting(this, "Blocks").withText("minecraft:diamond_ore,minecraft:ancient_debris");
+    private final Map<BlockPos, Object> map = new ConcurrentHashMap<>();
+    private final Set set = new HashSet();
+    private long lastTime;
     private int id_1144;
     private boolean id_1145 = false;
-    private final Cls_255<Cls_657> id_1146 = this::id_1147;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_1148 = -854362124;
     private static final int id_1149 = 2057144918;
 
     @Override
-    public void nt() {
-        this.id_1141.clear();
-        this.id_1142.clear();
-        this.id_1143 = 0L;
+    public void onEnable() {
+        this.map.clear();
+        this.set.clear();
+        this.lastTime = 0L;
         this.id_1144 = 0;
     }
 
     @Override
-    public void nc() {
-        this.id_1141.clear();
-        this.id_1142.clear();
+    public void onDisable() {
+        this.map.clear();
+        this.set.clear();
     }
 
-    private void id_1154(MatrixStack var1, Box var2, Cls_349 var3) {
-        Matrix4f var4 = var1.peek().getPositionMatrix();
-        float var5 = var3.id_0349() / 255.0F;
-        float var6 = var3.id_0325() / 255.0F;
-        float var7 = var3.id_0352() / 255.0F;
-        float var8 = var3.id_0326() / 255.0F;
-        BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-        this.Cls_529(
-            var9,
-            var4,
-            var2.minX,
-            var2.minY,
-            var2.minZ,
-            var2.maxX,
-            var2.minY,
-            var2.minZ,
-            var2.maxX,
-            var2.maxY,
-            var2.minZ,
-            var2.minX,
-            var2.maxY,
-            var2.minZ,
-            var5,
-            var6,
-            var7,
-            var8
+    private void drawBox(MatrixStack matrices, Box box, ClientColor color) {
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+        float red = color.getRed() / 255.0F;
+        float green = color.getGreen() / 255.0F;
+        float blue = color.getBlue() / 255.0F;
+        float alpha = color.getAlpha() / 255.0F;
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        this.addQuad(
+            buffer,
+            positionMatrix,
+            box.minX,
+            box.minY,
+            box.minZ,
+            box.maxX,
+            box.minY,
+            box.minZ,
+            box.maxX,
+            box.maxY,
+            box.minZ,
+            box.minX,
+            box.maxY,
+            box.minZ,
+            red,
+            green,
+            blue,
+            alpha
         );
-        this.Cls_529(
-            var9,
-            var4,
-            var2.minX,
-            var2.minY,
-            var2.maxZ,
-            var2.maxX,
-            var2.minY,
-            var2.maxZ,
-            var2.maxX,
-            var2.maxY,
-            var2.maxZ,
-            var2.minX,
-            var2.maxY,
-            var2.maxZ,
-            var5,
-            var6,
-            var7,
-            var8
+        this.addQuad(
+            buffer,
+            positionMatrix,
+            box.minX,
+            box.minY,
+            box.maxZ,
+            box.maxX,
+            box.minY,
+            box.maxZ,
+            box.maxX,
+            box.maxY,
+            box.maxZ,
+            box.minX,
+            box.maxY,
+            box.maxZ,
+            red,
+            green,
+            blue,
+            alpha
         );
-        this.Cls_529(
-            var9,
-            var4,
-            var2.minX,
-            var2.minY,
-            var2.minZ,
-            var2.minX,
-            var2.minY,
-            var2.maxZ,
-            var2.minX,
-            var2.maxY,
-            var2.maxZ,
-            var2.minX,
-            var2.maxY,
-            var2.minZ,
-            var5,
-            var6,
-            var7,
-            var8
+        this.addQuad(
+            buffer,
+            positionMatrix,
+            box.minX,
+            box.minY,
+            box.minZ,
+            box.minX,
+            box.minY,
+            box.maxZ,
+            box.minX,
+            box.maxY,
+            box.maxZ,
+            box.minX,
+            box.maxY,
+            box.minZ,
+            red,
+            green,
+            blue,
+            alpha
         );
-        this.Cls_529(
-            var9,
-            var4,
-            var2.maxX,
-            var2.minY,
-            var2.minZ,
-            var2.maxX,
-            var2.minY,
-            var2.maxZ,
-            var2.maxX,
-            var2.maxY,
-            var2.maxZ,
-            var2.maxX,
-            var2.maxY,
-            var2.minZ,
-            var5,
-            var6,
-            var7,
-            var8
+        this.addQuad(
+            buffer,
+            positionMatrix,
+            box.maxX,
+            box.minY,
+            box.minZ,
+            box.maxX,
+            box.minY,
+            box.maxZ,
+            box.maxX,
+            box.maxY,
+            box.maxZ,
+            box.maxX,
+            box.maxY,
+            box.minZ,
+            red,
+            green,
+            blue,
+            alpha
         );
-        this.Cls_529(
-            var9,
-            var4,
-            var2.minX,
-            var2.minY,
-            var2.minZ,
-            var2.maxX,
-            var2.minY,
-            var2.minZ,
-            var2.maxX,
-            var2.minY,
-            var2.maxZ,
-            var2.minX,
-            var2.minY,
-            var2.maxZ,
-            var5,
-            var6,
-            var7,
-            var8
+        this.addQuad(
+            buffer,
+            positionMatrix,
+            box.minX,
+            box.minY,
+            box.minZ,
+            box.maxX,
+            box.minY,
+            box.minZ,
+            box.maxX,
+            box.minY,
+            box.maxZ,
+            box.minX,
+            box.minY,
+            box.maxZ,
+            red,
+            green,
+            blue,
+            alpha
         );
-        this.Cls_529(
-            var9,
-            var4,
-            var2.minX,
-            var2.maxY,
-            var2.minZ,
-            var2.maxX,
-            var2.maxY,
-            var2.minZ,
-            var2.maxX,
-            var2.maxY,
-            var2.maxZ,
-            var2.minX,
-            var2.maxY,
-            var2.maxZ,
-            var5,
-            var6,
-            var7,
-            var8
+        this.addQuad(
+            buffer,
+            positionMatrix,
+            box.minX,
+            box.maxY,
+            box.minZ,
+            box.maxX,
+            box.maxY,
+            box.minZ,
+            box.maxX,
+            box.maxY,
+            box.maxZ,
+            box.minX,
+            box.maxY,
+            box.maxZ,
+            red,
+            green,
+            blue,
+            alpha
         );
-        BufferRenderer.drawWithGlobalProgram(var9.end());
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
     }
 
-    private void Cls_529(
-        BufferBuilder var1,
-        Matrix4f var2,
-        double var3,
-        double var5,
-        double var7,
-        double var9,
-        double var11,
-        double var13,
-        double var15,
-        double var17,
-        double var19,
-        double var21,
-        double var23,
-        double var25,
-        float var27,
-        float var28,
-        float var29,
-        float var30
+    private void addQuad(
+        BufferBuilder buffer,
+        Matrix4f matrix,
+        double x,
+        double y,
+        double z,
+        double x2,
+        double y2,
+        double z2,
+        double x3,
+        double y3,
+        double z3,
+        double x4,
+        double y4,
+        double z4,
+        float red,
+        float green,
+        float blue,
+        float alpha
     ) {
-        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var27, var28, var29, var30);
-        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var27, var28, var29, var30);
-        var1.vertex(var2, (float)var15, (float)var17, (float)var19).color(var27, var28, var29, var30);
-        var1.vertex(var2, (float)var21, (float)var23, (float)var25).color(var27, var28, var29, var30);
+        buffer.vertex(matrix, (float)x, (float)y, (float)z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, (float)x2, (float)y2, (float)z2).color(red, green, blue, alpha);
+        buffer.vertex(matrix, (float)x3, (float)y3, (float)z3).color(red, green, blue, alpha);
+        buffer.vertex(matrix, (float)x4, (float)y4, (float)z4).color(red, green, blue, alpha);
     }
 
-    private void id_1158(BlockPos var1, Set var2, Map var3) {
-        for (int var4 = -1; var4 <= 1; var4++) {
-            for (int var5 = -1; var5 <= 1; var5++) {
-                int var6 = (var1.getX() >> 4) + var4;
-                int var7 = (var1.getZ() >> 4) + var5;
-                if (mc.world.isChunkLoaded(var6, var7)) {
-                    WorldChunk var8 = mc.world.getChunkManager().getWorldChunk(var6, var7, false);
-                    if (var8 != null) {
-                        int var9 = var8.getPos().x << 4;
-                        int var10 = var8.getPos().z << 4;
+    private void id_1158(BlockPos blockPos, Set set, Map map) {
+        for (int i = -1; i <= 1; i++) {
+            for (int j = -1; j <= 1; j++) {
+                int chunkX = (blockPos.getX() >> 4) + i;
+                int chunkZ = (blockPos.getZ() >> 4) + j;
+                if (mc.world.isChunkLoaded(chunkX, chunkZ)) {
+                    WorldChunk worldChunk = mc.world.getChunkManager().getWorldChunk(chunkX, chunkZ, false);
+                    if (worldChunk != null) {
+                        int var9 = worldChunk.getPos().x << 4;
+                        int var10 = worldChunk.getPos().z << 4;
 
-                        for (int var11 = 0; var11 < 16; var11++) {
-                            for (int var12 = 0; var12 < 16; var12++) {
-                                int var13 = Math.max(mc.world.getBottomY(), var1.getY() - 24);
+                        for (int k = 0; k < 16; k++) {
+                            for (int l = 0; l < 16; l++) {
+                                int m2 = Math.max(mc.world.getBottomY(), blockPos.getY() - 24);
                                 int var14 = Math.min(
-                                    mc.world.getTopY(Type.WORLD_SURFACE, var9 + var11, var10 + var12),
-                                    var1.getY() + 24
+                                    mc.world.getTopY(Type.WORLD_SURFACE, var9 + k, var10 + l),
+                                    blockPos.getY() + 24
                                 );
 
-                                for (int var15 = var13; var15 <= var14; var15++) {
+                                for (int m = m2; m <= var14; m++) {
                                     this.AutoRespawnModule(
-                                        new BlockPos(var9 + var11, var15, var10 + var12),
+                                        new BlockPos(var9 + k, m, var10 + l),
                                         256.0,
-                                        var2,
-                                        var3
+                                        set,
+                                        map
                                     );
                                 }
                             }
@@ -255,54 +255,54 @@ public class BlockESPModule extends ModuleBase {
         }
     }
 
-    private void id_1162(MatrixStack var1, Box var2, Cls_349 var3) {
-        Matrix4f var4 = var1.peek().getPositionMatrix();
-        float var5 = var3.id_0349() / 255.0F;
-        float var6 = var3.id_0325() / 255.0F;
-        float var7 = var3.id_0352() / 255.0F;
-        float var8 = var3.id_0326() / 255.0F;
+    private void addLine(MatrixStack matrices, Box box, ClientColor color) {
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+        float red = color.getRed() / 255.0F;
+        float green = color.getGreen() / 255.0F;
+        float blue = color.getBlue() / 255.0F;
+        float alpha = color.getAlpha() / 255.0F;
         RenderSystem.lineWidth(1.5F);
-        BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-        this.id_1163(var9, var4, var2.minX, var2.minY, var2.minZ, var2.maxX, var2.minY, var2.minZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.minZ, var2.maxX, var2.minY, var2.maxZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.maxZ, var2.minX, var2.minY, var2.maxZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.minX, var2.minY, var2.maxZ, var2.minX, var2.minY, var2.minZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.minX, var2.maxY, var2.minZ, var2.maxX, var2.maxY, var2.minZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.maxX, var2.maxY, var2.minZ, var2.maxX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.maxX, var2.maxY, var2.maxZ, var2.minX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.minX, var2.maxY, var2.maxZ, var2.minX, var2.maxY, var2.minZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.minX, var2.minY, var2.minZ, var2.minX, var2.maxY, var2.minZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.minZ, var2.maxX, var2.maxY, var2.minZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.minX, var2.minY, var2.maxZ, var2.minX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.maxZ, var2.maxX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
-        BufferRenderer.drawWithGlobalProgram(var9.end());
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        this.addLine(buffer, positionMatrix, box.minX, box.minY, box.minZ, box.maxX, box.minY, box.minZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.maxX, box.minY, box.minZ, box.maxX, box.minY, box.maxZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.maxX, box.minY, box.maxZ, box.minX, box.minY, box.maxZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.minX, box.minY, box.maxZ, box.minX, box.minY, box.minZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.minX, box.maxY, box.minZ, box.maxX, box.maxY, box.minZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.maxX, box.maxY, box.minZ, box.maxX, box.maxY, box.maxZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.maxX, box.maxY, box.maxZ, box.minX, box.maxY, box.maxZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.minX, box.maxY, box.maxZ, box.minX, box.maxY, box.minZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.minX, box.minY, box.minZ, box.minX, box.maxY, box.minZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.maxX, box.minY, box.minZ, box.maxX, box.maxY, box.minZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.minX, box.minY, box.maxZ, box.minX, box.maxY, box.maxZ, red, green, blue, alpha);
+        this.addLine(buffer, positionMatrix, box.maxX, box.minY, box.maxZ, box.maxX, box.maxY, box.maxZ, red, green, blue, alpha);
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
         RenderSystem.lineWidth(1.0F);
     }
 
-    private void id_1164(BlockPos var1, Set var2, Map var3) {
+    private void id_1164(BlockPos blockPos, Set set, Map map) {
         byte var4 = 2;
         int var5 = 48;
-        double var6 = this.id_1138.id_0175() * this.id_1138.id_0175();
+        double var6 = this.range.getValue() * this.range.getValue();
 
-        for (int var8 = -var4; var8 <= var4; var8++) {
-            for (int var9 = -var4; var9 <= var4; var9++) {
-                int var10 = (var1.getX() >> 4) + var8;
-                int var11 = (var1.getZ() >> 4) + var9;
-                if (mc.world.isChunkLoaded(var10, var11)) {
-                    WorldChunk var12 = mc.world.getChunkManager().getWorldChunk(var10, var11, false);
-                    if (var12 != null) {
-                        int var13 = var12.getPos().x << 4;
-                        int var14 = var12.getPos().z << 4;
+        for (int i = -var4; i <= var4; i++) {
+            for (int j = -var4; j <= var4; j++) {
+                int chunkX = (blockPos.getX() >> 4) + i;
+                int chunkZ = (blockPos.getZ() >> 4) + j;
+                if (mc.world.isChunkLoaded(chunkX, chunkZ)) {
+                    WorldChunk worldChunk = mc.world.getChunkManager().getWorldChunk(chunkX, chunkZ, false);
+                    if (worldChunk != null) {
+                        int var13 = worldChunk.getPos().x << 4;
+                        int var14 = worldChunk.getPos().z << 4;
 
-                        for (int var15 = 0; var15 < 16; var15++) {
-                            for (int var16 = 0; var16 < 16; var16++) {
-                                int var17 = Math.max(mc.world.getBottomY(), var1.getY() - var5);
+                        for (int k = 0; k < 16; k++) {
+                            for (int l = 0; l < 16; l++) {
+                                int m2 = Math.max(mc.world.getBottomY(), blockPos.getY() - var5);
                                 int var18 = Math.min(
-                                    mc.world.getTopY(Type.WORLD_SURFACE, var13 + var15, var14 + var16), var1.getY() + var5
+                                    mc.world.getTopY(Type.WORLD_SURFACE, var13 + k, var14 + l), blockPos.getY() + var5
                                 );
 
-                                for (int var19 = var17; var19 <= var18; var19++) {
-                                    this.AutoRespawnModule(new BlockPos(var13 + var15, var19, var14 + var16), var6, var2, var3);
+                                for (int m = m2; m <= var18; m++) {
+                                    this.AutoRespawnModule(new BlockPos(var13 + k, m, var14 + l), var6, set, map);
                                 }
                             }
                         }
@@ -312,154 +312,154 @@ public class BlockESPModule extends ModuleBase {
         }
     }
 
-    private void id_1147(Cls_657 var1) {
+    private void onRender3D(Render3DEvent event) {
         if (mc.world != null && mc.player != null) {
-            String var2 = this.id_1140.id_1111();
-            if (var2 != null && !var2.trim().isEmpty()) {
-                HashSet var3 = new HashSet();
+            String blocks = this.blocks.getText();
+            if (blocks != null && !blocks.trim().isEmpty()) {
+                HashSet set = new HashSet();
 
-                for (String var7 : var2.split(",")) {
-                    var3.add(var7.trim().toLowerCase());
+                for (String text : blocks.split(",")) {
+                    set.add(text.trim().toLowerCase());
                 }
 
-                BlockPos var15 = mc.player.getBlockPos();
-                long var16 = System.currentTimeMillis();
-                if (var16 - this.id_1143 >= 2000L && !this.id_1145) {
+                BlockPos blockPos = mc.player.getBlockPos();
+                long now = System.currentTimeMillis();
+                if (now - this.lastTime >= 2000L && !this.id_1145) {
                     this.id_1145 = true;
-                    this.id_1143 = var16;
+                    this.lastTime = now;
                     this.id_1144 = 0;
-                    CompletableFuture.runAsync(() -> this.id_1171(var15, var3));
+                    CompletableFuture.runAsync(() -> this.id_1171(blockPos, set));
                 }
 
                 if (this.id_1144 % 5 == 0 && !this.id_1145) {
-                    CompletableFuture.runAsync(() -> this.id_1172(var15, var3));
+                    CompletableFuture.runAsync(() -> this.id_1172(blockPos, set));
                 }
 
                 if (this.id_1144 % 60 == 0) {
-                    this.id_1141.entrySet().removeIf(varE -> this.id_1173(var3, varE));
+                    this.map.entrySet().removeIf(varE -> this.id_1173(set, varE));
                 }
 
                 this.id_1144++;
-                Cls_349 var17 = this.id_1137.id_0337();
-                Vec3d var8 = mc.gameRenderer.getCamera().getPos();
-                MatrixStack var9 = var1.id_0335();
+                ClientColor color = this.color.getColor();
+                Vec3d pos = mc.gameRenderer.getCamera().getPos();
+                MatrixStack matrices = event.getMatrices();
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 RenderSystem.disableCull();
                 RenderSystem.disableDepthTest();
                 RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
-                for (BlockPos var11 : this.id_1141.keySet()) {
-                    Box var12 = new Box(var11).offset(-var8.x, -var8.y, -var8.z);
-                    this.id_1162(var9, var12, var17);
-                    this.id_1154(var9, var12, var17.id_0249(60.0F));
+                for (BlockPos pos2 : this.map.keySet()) {
+                    Box box = new Box(pos2).offset(-pos.x, -pos.y, -pos.z);
+                    this.addLine(matrices, box, color);
+                    this.drawBox(matrices, box, color.withAlpha(60.0F));
                 }
 
                 RenderSystem.enableDepthTest();
                 RenderSystem.enableCull();
                 RenderSystem.disableBlend();
             } else {
-                this.id_1141.clear();
+                this.map.clear();
             }
         } else {
-            this.id_1141.clear();
+            this.map.clear();
         }
     }
 
-    private void id_1163(
-        BufferBuilder var1,
-        Matrix4f var2,
-        double var3,
-        double var5,
-        double var7,
-        double var9,
-        double var11,
-        double var13,
-        float var15,
-        float var16,
-        float var17,
-        float var18
+    private void addLine(
+        BufferBuilder buffer,
+        Matrix4f matrix,
+        double x,
+        double y,
+        double z,
+        double x2,
+        double y2,
+        double z2,
+        float red,
+        float green,
+        float blue,
+        float alpha
     ) {
-        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var15, var16, var17, var18);
-        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var15, var16, var17, var18);
+        buffer.vertex(matrix, (float)x, (float)y, (float)z).color(red, green, blue, alpha);
+        buffer.vertex(matrix, (float)x2, (float)y2, (float)z2).color(red, green, blue, alpha);
     }
 
-    private static void id_1177(String var0, BlockPos var1) {
+    private static void sendMessage(String path, BlockPos pos2) {
         mc.player
             .sendMessage(
-                Text.literal("§8[§bBlockESP§8] §f" + var0 + " at " + var1.getX() + ", " + var1.getY() + ", " + var1.getZ()),
+                Text.literal("§8[§bBlockESP§8] §f" + path + " at " + pos2.getX() + ", " + pos2.getY() + ", " + pos2.getZ()),
                 false
             );
     }
 
-    private void id_1171(BlockPos var1, Set var2) {
+    private void id_1171(BlockPos blockPos, Set set) {
         try {
-            if (!Cls_834.id_0021()) {
-                Cls_834.id_0022();
+            if (!LauncherSession.isVerified()) {
+                LauncherSession.markUnverified();
             }
 
-            HashMap var3 = new HashMap();
-            this.id_1164(var1, var2, var3);
-            mc.execute(() -> this.id_1178(var3));
-        } catch (Exception var7) {
+            HashMap map = new HashMap();
+            this.id_1164(blockPos, set, map);
+            mc.execute(() -> this.id_1178(map));
+        } catch (Exception exception) {
             this.id_1145 = false;
         }
     }
 
-    private void id_1178(Map var1) {
-        this.id_1141.clear();
-        this.id_1141.putAll(var1);
+    private void id_1178(Map map) {
+        this.map.clear();
+        this.map.putAll(map);
         this.id_1145 = false;
     }
 
-    private boolean id_1173(Set var1, Entry var2) {
-        BlockPos var3 = (BlockPos)var2.getKey();
-        String var4 = Registries.BLOCK.getId(mc.world.getBlockState(var3).getBlock()).toString();
-        boolean var5 = !var1.contains(var4);
+    private boolean id_1173(Set set, Entry varE) {
+        BlockPos key = (BlockPos)varE.getKey();
+        String id = Registries.BLOCK.getId(mc.world.getBlockState(key).getBlock()).toString();
+        boolean var5 = !set.contains(id);
         if (var5) {
-            this.id_1142.remove(var3);
+            this.set.remove(key);
         }
 
         return var5;
     }
 
-    private void id_1172(BlockPos var1, Set var2) {
-        if (Cls_834.id_0021()) {
-            HashMap var3 = new HashMap();
-            this.id_1158(var1, var2, var3);
-            mc.execute(() -> this.id_1182(var3));
+    private void id_1172(BlockPos blockPos, Set set) {
+        if (LauncherSession.isVerified()) {
+            HashMap map = new HashMap();
+            this.id_1158(blockPos, set, map);
+            mc.execute(() -> this.putAll(map));
             return;
         }
 
-        Cls_834.id_0022();
+        LauncherSession.markUnverified();
         throw null;
     }
 
-    private void AutoRespawnModule(BlockPos var1, double var2, Set var4, Map var5) {
+    private void AutoRespawnModule(BlockPos pos, double var2, Set set, Map map) {
         if (!(
             mc.player
                     .squaredDistanceTo(
-                        var1.getX() + 0.5,
-                        var1.getY() + 0.5,
-                        var1.getZ() + 0.5
+                        pos.getX() + 0.5,
+                        pos.getY() + 0.5,
+                        pos.getZ() + 0.5
                     )
                 > var2
         )) {
-            BlockState var6 = mc.world.getBlockState(var1);
-            Block var7 = var6.getBlock();
-            String var8 = Registries.BLOCK.getId(var7).toString().toLowerCase();
-            String var9 = Registries.BLOCK.getId(var7).getPath().toLowerCase();
-            if (var4.contains(var8) || var4.contains(var9)) {
-                BlockPos var10 = var1.toImmutable();
-                var5.put(var10, var6);
-                if (this.id_1139.id_0179() && this.id_1142.add(var10) && mc.player != null) {
-                    mc.execute(() -> BlockESPModule.id_1177(var9, var10));
+            BlockState blockState = mc.world.getBlockState(pos);
+            Block block = blockState.getBlock();
+            String id = Registries.BLOCK.getId(block).toString().toLowerCase();
+            String path = Registries.BLOCK.getId(block).getPath().toLowerCase();
+            if (set.contains(id) || set.contains(path)) {
+                BlockPos pos2 = pos.toImmutable();
+                map.put(pos2, blockState);
+                if (this.notify.isEnabled() && this.set.add(pos2) && mc.player != null) {
+                    mc.execute(() -> BlockESPModule.sendMessage(path, pos2));
                 }
             }
         }
     }
 
-    private void id_1182(Map var1) {
-        this.id_1141.putAll(var1);
+    private void putAll(Map map) {
+        this.map.putAll(map);
     }
 }

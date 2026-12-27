@@ -1,209 +1,209 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "Smooth Camera", category = ModuleCategory.Cls_213, desc = "Makes your camera movement smoother")
+@ModuleInfo(name = "Smooth Camera", category = ModuleCategory.RENDER, desc = "Makes your camera movement smoother")
 public class SmoothCameraModule extends ModuleBase {
-    private final Cls_575 id_5253 = new Cls_575(this, "Mode");
-    private final Cls_743 id_5254 = new Cls_743(this.id_5253, "Default");
-    private final Cls_743 id_1094 = new Cls_743(this.id_5253, "Smooth");
-    private final Cls_214 id_5255 = new Cls_214(this, "Enable First POV").id_0305(false);
-    private final Cls_214 id_5256 = new Cls_214(this, "Reset On Perspective").id_0305(true);
-    private final Cls_366 id_5257 = new Cls_366(this, "Horizontal Factor", this::id_2344)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.01F)
-        .id_0157(0.9F);
-    private final Cls_366 id_5258 = new Cls_366(this, "Vertical Factor", this::id_4305)
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.01F)
-        .id_0157(0.93F);
-    private final Cls_366 id_5259 = new Cls_366(this, "Smooth Horizontal Speed", this::id_4298)
-        .id_0154(0.1F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(2.2F);
-    private final Cls_366 id_5260 = new Cls_366(this, "Smooth Vertical Speed", this::id_5261)
-        .id_0154(0.1F)
-        .id_0155(10.0F)
-        .id_0156(0.1F)
-        .id_0157(1.4F);
-    private double id_5262;
-    private double id_5263;
-    private double id_5264;
+    private final ModeSetting mode = new ModeSetting(this, "Mode");
+    private final ModeOption defaultValue = new ModeOption(this.mode, "Default");
+    private final ModeOption smooth = new ModeOption(this.mode, "Smooth");
+    private final BooleanSetting enableFirstPov = new BooleanSetting(this, "Enable First POV").defaultValue(false);
+    private final BooleanSetting resetOnPerspective = new BooleanSetting(this, "Reset On Perspective").defaultValue(true);
+    private final SliderSetting horizontalFactor = new SliderSetting(this, "Horizontal Factor", this::id_2344)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.01F)
+        .defaultValue(0.9F);
+    private final SliderSetting verticalFactor = new SliderSetting(this, "Vertical Factor", this::id_4305)
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.01F)
+        .defaultValue(0.93F);
+    private final SliderSetting smoothHorizontalSpeed = new SliderSetting(this, "Smooth Horizontal Speed", this::id_4298)
+        .min(0.1F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(2.2F);
+    private final SliderSetting smoothVerticalSpeed = new SliderSetting(this, "Smooth Vertical Speed", this::id_5261)
+        .min(0.1F)
+        .max(10.0F)
+        .step(0.1F)
+        .defaultValue(1.4F);
+    private double x;
+    private double y;
+    private double z;
     private double id_1624;
     private boolean id_5265 = false;
-    private long id_1964 = 0L;
+    private long lastTime = 0L;
     private boolean id_5266;
-    private boolean id_0749;
-    private static SmoothCameraModule id_5268;
+    private boolean thirdPerson;
+    private static SmoothCameraModule instance;
     private static final int id_5269 = 1815392170;
     private static final int id_2542 = 618599858;
 
     public SmoothCameraModule() {
-        id_5268 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        this.id_3885();
+    public void onDisable() {
+        this.reset();
         this.id_5266 = false;
     }
 
-    public static SmoothCameraModule id_5272() {
-        return id_5268;
+    public static SmoothCameraModule getInstance() {
+        return instance;
     }
 
     private boolean id_2344() {
-        return !this.id_5254.id_0328();
+        return !this.defaultValue.isSelected();
     }
 
-    public void Cls_740(double var1, double var3, double var5, boolean var7) {
-        if (!this.id_0007()) {
-            this.id_5275(var1, var3, var5);
-            this.id_0749 = var7;
+    public void updateThirdPerson(double x, double y, double z, boolean thirdPerson) {
+        if (!this.isEnabled()) {
+            this.snapTo(x, y, z);
+            this.thirdPerson = thirdPerson;
             this.id_5266 = true;
-        } else if (this.id_5256.id_0179() && this.id_5266 && this.id_0749 != var7) {
-            this.id_5275(var1, var3, var5);
-            this.id_0749 = var7;
+        } else if (this.resetOnPerspective.isEnabled() && this.id_5266 && this.thirdPerson != thirdPerson) {
+            this.snapTo(x, y, z);
+            this.thirdPerson = thirdPerson;
         } else {
-            this.id_0749 = var7;
+            this.thirdPerson = thirdPerson;
             this.id_5266 = true;
-            if (!this.id_5255.id_0179() && !var7) {
-                this.id_5275(var1, var3, var5);
+            if (!this.enableFirstPov.isEnabled() && !thirdPerson) {
+                this.snapTo(x, y, z);
             } else if (!this.id_5265) {
-                this.id_5275(var1, var3, var5);
+                this.snapTo(x, y, z);
             } else {
-                if (this.id_1094.id_0328()) {
-                    this.id_1491(var1, var3, var5);
+                if (this.smooth.isSelected()) {
+                    this.id_1491(x, y, z);
                 } else {
-                    this.id_0211(var1, var3, var5);
+                    this.id_0211(x, y, z);
                 }
             }
         }
     }
 
     private boolean id_5261() {
-        return !this.id_1094.id_0328();
+        return !this.smooth.isSelected();
     }
 
-    public double id_5276() {
-        return this.id_5263;
+    public double getY() {
+        return this.y;
     }
 
-    public double id_5277() {
-        return this.id_5262;
+    public double getX() {
+        return this.x;
     }
 
-    public double id_5278() {
-        return this.id_5264;
+    public double getZ() {
+        return this.z;
     }
 
-    private void id_5275(double var1, double var3, double var5) {
-        this.id_5262 = var1;
-        this.id_5263 = var3;
-        this.id_5264 = var5;
+    private void snapTo(double x, double y, double z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
         this.id_1624 = 0.0;
         this.id_5265 = true;
-        this.id_1964 = System.nanoTime();
+        this.lastTime = System.nanoTime();
     }
 
-    private void id_0211(double var1, double var3, double var5) {
-        float var7 = this.id_5257.id_0175();
-        float var8 = this.id_5258.id_0175();
-        this.id_5262 = this.id_5262 * var7 + var1 * (1.0 - var7);
-        this.id_5263 = this.id_5263 * var8 + var3 * (1.0 - var8);
-        this.id_5264 = this.id_5264 * var7 + var5 * (1.0 - var7);
+    private void id_0211(double x, double y, double z) {
+        float horizontalFactor = this.horizontalFactor.getValue();
+        float verticalFactor = this.verticalFactor.getValue();
+        this.x = this.x * horizontalFactor + x * (1.0 - horizontalFactor);
+        this.y = this.y * verticalFactor + y * (1.0 - verticalFactor);
+        this.z = this.z * horizontalFactor + z * (1.0 - horizontalFactor);
     }
 
-    private void id_1491(double var1, double var3, double var5) {
+    private void id_1491(double x, double y, double z) {
         double var7 = this.id_5281();
-        double var9 = Math.max(0.0, this.id_5259.id_0175()) * var7;
-        double var11 = Math.max(0.0, this.id_5260.id_0175()) * var7;
-        double var13 = var1 - this.id_5262;
-        double var15 = var5 - this.id_5264;
+        double var9 = Math.max(0.0, this.smoothHorizontalSpeed.getValue()) * var7;
+        double var11 = Math.max(0.0, this.smoothVerticalSpeed.getValue()) * var7;
+        double var13 = x - this.x;
+        double var15 = z - this.z;
         double var17 = Math.sqrt(var13 * var13 + var15 * var15);
         if (!(var17 <= var9) && !(var17 < 1.0E-5)) {
             double var19 = var9 / var17;
-            this.id_5262 += var13 * var19;
-            this.id_5264 += var15 * var19;
+            this.x += var13 * var19;
+            this.z += var15 * var19;
         } else {
-            this.id_5262 = var1;
-            this.id_5264 = var5;
+            this.x = x;
+            this.z = z;
         }
 
-        this.id_5282(var3, var11, var7);
+        this.id_5282(y, var11, var7);
     }
 
-    private void id_5282(double var1, double var3, double var5) {
+    private void id_5282(double y, double var3, double var5) {
         if (!(var5 <= 0.0)) {
-            double var7 = var1 - this.id_5263;
+            double var7 = y - this.y;
             if (Math.abs(var7) > 6.0) {
-                this.id_5263 = this.id_5283(this.id_5263, var1, var3 * 4.0);
+                this.y = this.id_5283(this.y, y, var3 * 4.0);
                 this.id_1624 = 0.0;
             } else {
-                double var9 = Math.max(0.1, this.id_5260.id_0175());
-                double var11 = Math.max(0.06, 0.42 / var9);
+                double smoothVerticalSpeed = Math.max(0.1, this.smoothVerticalSpeed.getValue());
+                double var11 = Math.max(0.06, 0.42 / smoothVerticalSpeed);
                 double var13 = 2.0 / var11;
                 double var15 = var13 * var5;
                 double var17 = 1.0 / (1.0 + var15 + 0.48 * var15 * var15 + 0.235 * var15 * var15 * var15);
-                double var19 = this.id_5263 - var1;
+                double var19 = this.y - y;
                 double var21 = (this.id_1624 + var13 * var19) * var5;
                 this.id_1624 = (this.id_1624 - var13 * var21) * var17;
-                double var23 = var1 + (var19 + var21) * var17;
-                if (var1 - this.id_5263 > 0.0 == var23 > var1) {
-                    var23 = var1;
+                double y2 = y + (var19 + var21) * var17;
+                if (y - this.y > 0.0 == y2 > y) {
+                    y2 = y;
                     this.id_1624 = 0.0;
                 }
 
-                this.id_5263 = var23;
+                this.y = y2;
             }
         }
     }
 
-    private double id_5283(double var1, double var3, double var5) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private double id_5283(double y, double y2, double var5) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            double var7 = var3 - var1;
-            return Math.abs(var7) <= var5 ? var3 : var1 + Math.signum(var7) * var5;
+            double var7 = y2 - y;
+            return Math.abs(var7) <= var5 ? y2 : y + Math.signum(var7) * var5;
         }
     }
 
     private double id_5281() {
-        long var1 = System.nanoTime();
-        if (this.id_1964 == 0L) {
-            this.id_1964 = var1;
+        long now = System.nanoTime();
+        if (this.lastTime == 0L) {
+            this.lastTime = now;
             return 0.0;
         } else {
-            double var3 = (var1 - this.id_1964) / 1.0E9;
-            this.id_1964 = var1;
+            double var3 = (now - this.lastTime) / 1.0E9;
+            this.lastTime = now;
             return var3 <= 0.0 ? 0.0 : Math.min(var3, 0.05);
         }
     }
 
-    private void id_3885() {
-        this.id_5262 = 0.0;
-        this.id_5263 = 0.0;
-        this.id_5264 = 0.0;
+    private void reset() {
+        this.x = 0.0;
+        this.y = 0.0;
+        this.z = 0.0;
         this.id_1624 = 0.0;
         this.id_5265 = false;
-        this.id_1964 = 0L;
+        this.lastTime = 0L;
     }
 
     private boolean id_4298() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_1094.id_0328();
+            return !this.smooth.isSelected();
         }
     }
 
     private boolean id_4305() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.id_5254.id_0328();
+        return !this.defaultValue.isSelected();
     }
 }

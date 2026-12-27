@@ -19,7 +19,7 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Hat", category = ModuleCategory.Cls_213, desc = "Renders cosmetic hats (Crown / China Hat / Santa Hat) on players")
+@ModuleInfo(name = "Hat", category = ModuleCategory.RENDER, desc = "Renders cosmetic hats (Crown / China Hat / Santa Hat) on players")
 public final class HatModule extends ModuleBase {
     private static final Identifier GLOW_TEXTURE = Identifier.of("moondlc", "textures/images/particles/glow.png");
     private static final int SEGMENTS_HIGH = 48;
@@ -34,39 +34,39 @@ public final class HatModule extends ModuleBase {
 
     private static HatModule instance;
 
-    public final Cls_575 type = new Cls_575(this, "Type");
-    public final Cls_743 crown = new Cls_743(this.type, "Crown").id_1416();
-    public final Cls_743 chinaHat = new Cls_743(this.type, "China Hat");
-    public final Cls_743 santaHat = new Cls_743(this.type, "Santa Hat");
+    public final ModeSetting type = new ModeSetting(this, "Type");
+    public final ModeOption crown = new ModeOption(this.type, "Crown").select();
+    public final ModeOption chinaHat = new ModeOption(this.type, "China Hat");
+    public final ModeOption santaHat = new ModeOption(this.type, "Santa Hat");
 
-    public final Cls_208 color1 = new Cls_208(this, "Color 1", this::isSantaHat)
-        .id_0303(new Cls_349(255.0F, 220.0F, 255.0F, 255.0F));
-    public final Cls_208 color2 = new Cls_208(this, "Color 2", this::isSantaHat)
-        .id_0303(new Cls_349(130.0F, 92.0F, 255.0F, 255.0F));
+    public final ColorSetting color1 = new ColorSetting(this, "Color 1", this::isSantaHat)
+        .defaultColor(new ClientColor(255.0F, 220.0F, 255.0F, 255.0F));
+    public final ColorSetting color2 = new ColorSetting(this, "Color 2", this::isSantaHat)
+        .defaultColor(new ClientColor(130.0F, 92.0F, 255.0F, 255.0F));
 
-    public final Cls_366 scale = new Cls_366(this, "Scale")
-        .id_0154(0.5F)
-        .id_0155(2.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    public final Cls_366 glow = new Cls_366(this, "Glow", this::isSantaHat)
-        .id_0154(0.1F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.7F);
-    public final Cls_366 range = new Cls_366(this, "Range", this::isNotCrown)
-        .id_0154(8.0F)
-        .id_0155(96.0F)
-        .id_0156(1.0F)
-        .id_0157(48.0F);
+    public final SliderSetting scale = new SliderSetting(this, "Scale")
+        .min(0.5F)
+        .max(2.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    public final SliderSetting glow = new SliderSetting(this, "Glow", this::isSantaHat)
+        .min(0.1F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.7F);
+    public final SliderSetting range = new SliderSetting(this, "Range", this::isNotCrown)
+        .min(8.0F)
+        .max(96.0F)
+        .step(1.0F)
+        .defaultValue(48.0F);
 
-    public final Cls_214 highDetail = new Cls_214(this, "High Detail", this::isNotCrown).id_0305(true);
-    public final Cls_214 onSelf = new Cls_214(this, "On Self").id_0305(true);
-    public final Cls_214 onFriends = new Cls_214(this, "On Friends").id_0305(true);
-    public final Cls_214 onPlayers = new Cls_214(this, "On Players").id_0305(false);
+    public final BooleanSetting highDetail = new BooleanSetting(this, "High Detail", this::isNotCrown).defaultValue(true);
+    public final BooleanSetting onSelf = new BooleanSetting(this, "On Self").defaultValue(true);
+    public final BooleanSetting onFriends = new BooleanSetting(this, "On Friends").defaultValue(true);
+    public final BooleanSetting onPlayers = new BooleanSetting(this, "On Players").defaultValue(false);
 
     private boolean renderErrorLogged;
-    private final Cls_255<Cls_657> onRender3D = this::handleRender3D;
+    private final EventListener<Render3DEvent> onRender3D = this::handleRender3D;
 
     public HatModule() {
         instance = this;
@@ -81,31 +81,31 @@ public final class HatModule extends ModuleBase {
     }
 
     private boolean isSantaHat() {
-        return this.type.id_0172(this.santaHat);
+        return this.type.isSelected(this.santaHat);
     }
 
     private boolean isNotCrown() {
-        return !this.type.id_0172(this.crown);
+        return !this.type.isSelected(this.crown);
     }
 
-    private void handleRender3D(Cls_657 event) {
-        if (this.type.id_0172(this.crown)) {
+    private void handleRender3D(Render3DEvent event) {
+        if (this.type.isSelected(this.crown)) {
             this.renderCrowns(event);
         }
     }
 
-    private void renderChinaHats(Cls_657 event) {
+    private void renderChinaHats(Render3DEvent event) {
         if (mc.player == null || mc.world == null) {
             return;
         }
-        if (!this.onSelf.id_0179() && !this.onFriends.id_0179() && !this.onPlayers.id_0179()) {
+        if (!this.onSelf.isEnabled() && !this.onFriends.isEnabled() && !this.onPlayers.isEnabled()) {
             return;
         }
 
         Camera camera = mc.gameRenderer.getCamera();
         Vec3d camPos = camera.getPos();
-        float tickDelta = MathHelper.clamp(event.id_0333(), 0.0F, 1.0F);
-        float maxDistSq = this.range.id_0175() * this.range.id_0175();
+        float tickDelta = MathHelper.clamp(event.getTickDelta(), 0.0F, 1.0F);
+        float maxDistSq = this.range.getValue() * this.range.getValue();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -119,7 +119,7 @@ public final class HatModule extends ModuleBase {
             long now = System.currentTimeMillis();
             for (PlayerEntity player : mc.world.getPlayers()) {
                 if (this.shouldRenderFor(player, camPos, maxDistSq)) {
-                    this.renderPlayerChinaHat(event.id_0335(), player, camPos, tickDelta, now);
+                    this.renderPlayerChinaHat(event.getMatrices(), player, camPos, tickDelta, now);
                 }
             }
         } finally {
@@ -137,14 +137,14 @@ public final class HatModule extends ModuleBase {
         double z = MathHelper.lerp(tickDelta, player.prevZ, player.getZ());
         double distSq = camPos.squaredDistanceTo(x, y, z);
 
-        int segments = this.highDetail.id_0179() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
-        float scaleVal = this.scale.id_0175();
+        int segments = this.highDetail.isEnabled() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
+        float scaleVal = this.scale.getValue();
         float radius = 0.58F * scaleVal;
         float height = 0.28F * scaleVal;
         float baseY = player.getHeight() + 0.02F;
 
-        int c1 = this.color1.id_0337().Cls_623();
-        int c2 = this.color2.id_0337().Cls_623();
+        int c1 = this.color1.getColor().toArgb();
+        int c2 = this.color2.getColor().toArgb();
 
         matrices.push();
         matrices.translate(x - camPos.x, y - camPos.y + baseY, z - camPos.z);
@@ -175,18 +175,18 @@ public final class HatModule extends ModuleBase {
         matrices.pop();
     }
 
-    private void renderSantaHats(Cls_657 event) {
+    private void renderSantaHats(Render3DEvent event) {
         if (mc.player == null || mc.world == null) {
             return;
         }
-        if (!this.onSelf.id_0179() && !this.onFriends.id_0179() && !this.onPlayers.id_0179()) {
+        if (!this.onSelf.isEnabled() && !this.onFriends.isEnabled() && !this.onPlayers.isEnabled()) {
             return;
         }
 
         Camera camera = mc.gameRenderer.getCamera();
         Vec3d camPos = camera.getPos();
-        float tickDelta = MathHelper.clamp(event.id_0333(), 0.0F, 1.0F);
-        float maxDistSq = this.range.id_0175() * this.range.id_0175();
+        float tickDelta = MathHelper.clamp(event.getTickDelta(), 0.0F, 1.0F);
+        float maxDistSq = this.range.getValue() * this.range.getValue();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -199,7 +199,7 @@ public final class HatModule extends ModuleBase {
         try {
             for (PlayerEntity player : mc.world.getPlayers()) {
                 if (this.shouldRenderFor(player, camPos, maxDistSq)) {
-                    this.renderPlayerSantaHat(event.id_0335(), player, camPos, tickDelta);
+                    this.renderPlayerSantaHat(event.getMatrices(), player, camPos, tickDelta);
                 }
             }
         } finally {
@@ -217,8 +217,8 @@ public final class HatModule extends ModuleBase {
         double z = MathHelper.lerp(tickDelta, player.prevZ, player.getZ());
         double distSq = camPos.squaredDistanceTo(x, y, z);
 
-        int segments = this.highDetail.id_0179() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
-        float scaleVal = this.scale.id_0175();
+        int segments = this.highDetail.isEnabled() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
+        float scaleVal = this.scale.getValue();
         float radius = 0.36F * scaleVal;
         float brimHeight = 0.09F * scaleVal;
         float coneHeight = 0.44F * scaleVal;
@@ -268,18 +268,18 @@ public final class HatModule extends ModuleBase {
         matrices.pop();
     }
 
-    private void renderCrowns(Cls_657 event) {
+    private void renderCrowns(Render3DEvent event) {
         if (mc.player == null || mc.world == null) {
             return;
         }
-        if (!this.onSelf.id_0179() && !this.onFriends.id_0179() && !this.onPlayers.id_0179()) {
+        if (!this.onSelf.isEnabled() && !this.onFriends.isEnabled() && !this.onPlayers.isEnabled()) {
             return;
         }
 
         Camera camera = mc.gameRenderer.getCamera();
         Vec3d camPos = camera.getPos();
-        float tickDelta = MathHelper.clamp(event.id_0333(), 0.0F, 1.0F);
-        float maxDistSq = this.range.id_0175() * this.range.id_0175();
+        float tickDelta = MathHelper.clamp(event.getTickDelta(), 0.0F, 1.0F);
+        float maxDistSq = this.range.getValue() * this.range.getValue();
 
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
@@ -296,14 +296,14 @@ public final class HatModule extends ModuleBase {
 
             for (PlayerEntity player : mc.world.getPlayers()) {
                 if (this.shouldRenderFor(player, camPos, maxDistSq)) {
-                    this.renderPlayerCrown(event.id_0335(), player, camPos, camRot, tickDelta, now);
+                    this.renderPlayerCrown(event.getMatrices(), player, camPos, camRot, tickDelta, now);
                 }
             }
 
             this.renderErrorLogged = false;
         } catch (RuntimeException ex) {
             if (!this.renderErrorLogged) {
-                Moondlc.id_0872.error("Failed to render Hat crowns", ex);
+                Moondlc.LOGGER.error("Failed to render Hat crowns", ex);
                 this.renderErrorLogged = true;
             }
         } finally {
@@ -323,10 +323,10 @@ public final class HatModule extends ModuleBase {
             return false;
         }
         if (player == mc.player) {
-            return this.onSelf.id_0179() && !mc.options.getPerspective().isFirstPerson();
+            return this.onSelf.isEnabled() && !mc.options.getPerspective().isFirstPerson();
         }
-        boolean isFriend = Moondlc.getInstance().getFriendManager().id_0177(player.getName().getString());
-        return isFriend ? this.onFriends.id_0179() : this.onPlayers.id_0179();
+        boolean isFriend = Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString());
+        return isFriend ? this.onFriends.isEnabled() : this.onPlayers.isEnabled();
     }
 
     private void renderPlayerCrown(MatrixStack matrices, PlayerEntity player, Vec3d camPos, Quaternionf camRot, float tickDelta, long timeMs) {
@@ -335,16 +335,16 @@ public final class HatModule extends ModuleBase {
         double z = MathHelper.lerp(tickDelta, player.prevZ, player.getZ());
         double distSq = camPos.squaredDistanceTo(x, y, z);
 
-        int segments = this.highDetail.id_0179() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
-        int layers = this.highDetail.id_0179() && distSq < 1024.0 ? LAYERS_HIGH : LAYERS_LOW;
+        int segments = this.highDetail.isEnabled() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
+        int layers = this.highDetail.isEnabled() && distSq < 1024.0 ? LAYERS_HIGH : LAYERS_LOW;
 
-        float scaleVal = this.scale.id_0175();
+        float scaleVal = this.scale.getValue();
         float radius = BASE_RADIUS * scaleVal;
-        float glowVal = this.glow.id_0175();
+        float glowVal = this.glow.getValue();
         float headOffset = player.getHeight() + 0.25F;
 
-        int c1 = this.color1.id_0337().Cls_623();
-        int c2 = this.color2.id_0337().Cls_623();
+        int c1 = this.color1.getColor().toArgb();
+        int c2 = this.color2.getColor().toArgb();
 
         matrices.push();
         matrices.translate(x - camPos.x, y - camPos.y + headOffset, z - camPos.z);

@@ -4,25 +4,25 @@ import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
-@ModuleInfo(name = "Auto Totem", category = ModuleCategory.id_2772, desc = "Automatically places a totem in your offhand")
+@ModuleInfo(name = "Auto Totem", category = ModuleCategory.COMBAT, desc = "Automatically places a totem in your offhand")
 public class AutoTotemModule extends ModuleBase {
-    public final Cls_366 healthThreshold = new Cls_366(this, "Health")
-        .id_0154(1.0F)
-        .id_0155(20.0F)
-        .id_0156(0.5F)
-        .id_0157(10.0F);
+    public final SliderSetting healthThreshold = new SliderSetting(this, "Health")
+        .min(1.0F)
+        .max(20.0F)
+        .step(0.5F)
+        .defaultValue(10.0F);
 
     public static AutoTotemModule nbo() {
         return new AutoTotemModule();
     }
 
-    private final Cls_255<Cls_024> onTick = this::handleTick;
+    private final EventListener<TickEvent> onTick = this::handleTick;
 
-    private void handleTick(Cls_024 event) {
+    private void handleTick(TickEvent event) {
         if (mc.player == null || mc.interactionManager == null) {
             return;
         }
-        if (mc.player.getHealth() + mc.player.getAbsorptionAmount() > this.healthThreshold.id_1840()) {
+        if (mc.player.getHealth() + mc.player.getAbsorptionAmount() > this.healthThreshold.getCurrentValue()) {
             return;
         }
         if (mc.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {

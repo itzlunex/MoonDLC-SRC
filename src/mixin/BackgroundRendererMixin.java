@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import us.m0vy.moondlc.m0vyguard.Cls_349;
+import us.m0vy.moondlc.m0vyguard.ClientColor;
 import us.m0vy.moondlc.m0vyguard.CustomFogModule;
 
 @Mixin(BackgroundRenderer.class)
@@ -24,14 +24,14 @@ public abstract class BackgroundRendererMixin {
         CallbackInfoReturnable<Vector4f> cir
     ) {
         CustomFogModule customFog = CustomFogModule.getInstance();
-        if (customFog != null && customFog.id_0007() && customFog.id_7445().id_0179()) {
-            Cls_349 color = customFog.id_7442();
+        if (customFog != null && customFog.isEnabled() && customFog.getCustomColor().isEnabled()) {
+            ClientColor color = customFog.getColor();
             cir.setReturnValue(
                 new Vector4f(
-                    color.id_0349() / 255.0F,
-                    color.id_0325() / 255.0F,
-                    color.id_0352() / 255.0F,
-                    color.id_0326() / 255.0F
+                    color.getRed() / 255.0F,
+                    color.getGreen() / 255.0F,
+                    color.getBlue() / 255.0F,
+                    color.getAlpha() / 255.0F
                 )
             );
         }
@@ -48,7 +48,7 @@ public abstract class BackgroundRendererMixin {
         CallbackInfoReturnable<Fog> cir
     ) {
         CustomFogModule customFog = CustomFogModule.getInstance();
-        if (customFog == null || !customFog.id_0007()) {
+        if (customFog == null || !customFog.isEnabled()) {
             return;
         }
 
@@ -57,19 +57,19 @@ public abstract class BackgroundRendererMixin {
             return;
         }
 
-        float start = customFog.id_7447().id_2246();
-        float end = Math.max(start + 1.0F, customFog.id_7447().id_2250());
+        float start = customFog.getDistance().getLowerValue();
+        float end = Math.max(start + 1.0F, customFog.getDistance().getUpperValue());
 
         float r = original.red();
         float g = original.green();
         float b = original.blue();
         float a = original.alpha();
-        if (customFog.id_7445().id_0179()) {
-            Cls_349 customColor = customFog.id_7442();
-            r = customColor.id_0349() / 255.0F;
-            g = customColor.id_0325() / 255.0F;
-            b = customColor.id_0352() / 255.0F;
-            a = customColor.id_0326() / 255.0F;
+        if (customFog.getCustomColor().isEnabled()) {
+            ClientColor customColor = customFog.getColor();
+            r = customColor.getRed() / 255.0F;
+            g = customColor.getGreen() / 255.0F;
+            b = customColor.getBlue() / 255.0F;
+            a = customColor.getAlpha() / 255.0F;
         }
 
         cir.setReturnValue(new Fog(start, end, original.shape(), r, g, b, a));

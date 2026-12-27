@@ -9,7 +9,7 @@ public interface IMinecraftClient {
     void setUseCooldown(int var1);
 
     @Accessor("session")
-    void setSession(Session var1);
+    void setSession(Session session);
 
     @Invoker("doItemUse")
     void idoItemUse();

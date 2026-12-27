@@ -14,29 +14,29 @@ import net.minecraft.client.gui.screen.ingame.SignEditScreen;
 import net.minecraft.client.util.InputUtil.Key;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "InventoryMove", category = ModuleCategory.id_2774, desc = "Lets you move while inventory screens are open")
+@ModuleInfo(name = "InventoryMove", category = ModuleCategory.PLAYER, desc = "Lets you move while inventory screens are open")
 public class InventoryMoveModule extends ModuleBase {
-    private final Cls_214 id_3803 = new Cls_214(this, "Move In Inventory").id_0305(true);
-    private final Cls_214 id_1872 = new Cls_214(this, "Move In Click GUI").id_0305(true);
-    private final Deque Cls_778 = new ArrayDeque();
-    private Cls_064 id_8976 = Cls_064.id_1316;
-    private KeyBinding[] id_1377;
-    private static InventoryMoveModule id_8977;
-    private final Cls_255<Cls_024> id_8978 = this::id_8979;
-    private final Cls_255<Cls_729> id_6172 = this::id_8980;
+    private final BooleanSetting moveInInventory = new BooleanSetting(this, "Move In Inventory").defaultValue(true);
+    private final BooleanSetting moveInClickGui = new BooleanSetting(this, "Move In Click GUI").defaultValue(true);
+    private final Deque queue = new ArrayDeque();
+    private InventoryMoveState idle = InventoryMoveState.IDLE;
+    private KeyBinding[] keyBindings;
+    private static InventoryMoveModule instance;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<PacketSendEvent> packetSendListener = this::onPacketSend;
     private static final int id_0999 = -1368039688;
     private static final int id_7103 = 1343052403;
 
     public InventoryMoveModule() {
-        id_8977 = this;
+        instance = this;
     }
 
     @Override
-    public void nt() {
-        if (!Cls_834.id_0025()) {
-            this.Cls_778.clear();
-            this.id_8976 = Cls_064.id_1316;
-            this.id_8983();
+    public void onEnable() {
+        if (!LauncherSession.isTampered()) {
+            this.queue.clear();
+            this.idle = InventoryMoveState.IDLE;
+            this.releaseMovementKeys();
             return;
         }
 
@@ -44,55 +44,55 @@ public class InventoryMoveModule extends ModuleBase {
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        this.id_8984();
-        this.id_8976 = Cls_064.id_1316;
-        this.id_8983();
+        this.sendQueuedPackets();
+        this.idle = InventoryMoveState.IDLE;
+        this.releaseMovementKeys();
     }
 
     public boolean id_1277() {
         return false;
     }
 
-    private void id_8980(Cls_729 var1) {
-        if (mc.player != null && var1.id_2280() instanceof ClickSlotC2SPacket var2) {
-            if (this.id_8986() && (this.id_7321() || this.id_8976 != Cls_064.id_1316)) {
-                this.Cls_778.addLast(var2);
-                var1.id_4322();
-                this.id_8976 = Cls_064.Cls_102;
-                this.id_8983();
+    private void onPacketSend(PacketSendEvent event) {
+        if (mc.player != null && event.getPacket() instanceof ClickSlotC2SPacket packet) {
+            if (this.isInventoryOpen() && (this.id_7321() || this.idle != InventoryMoveState.IDLE)) {
+                this.queue.addLast(packet);
+                event.cancel();
+                this.idle = InventoryMoveState.STOPPING;
+                this.releaseMovementKeys();
             }
         }
     }
 
-    private void id_8979(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null) {
             if (mc.world != null) {
-                if (!this.id_8986()) {
-                    if (!this.Cls_778.isEmpty()) {
-                        this.id_8984();
-                        this.id_8976 = Cls_064.id_1316;
+                if (!this.isInventoryOpen()) {
+                    if (!this.queue.isEmpty()) {
+                        this.sendQueuedPackets();
+                        this.idle = InventoryMoveState.IDLE;
                     }
                 }
 
-                if (this.id_8976 == Cls_064.Cls_102) {
-                    this.id_8983();
-                    this.id_8976 = Cls_064.Cls_168;
+                if (this.idle == InventoryMoveState.STOPPING) {
+                    this.releaseMovementKeys();
+                    this.idle = InventoryMoveState.SENDING;
                     return;
                 }
 
-                if (this.id_8976 == Cls_064.Cls_168) {
-                    this.id_8984();
-                    this.id_8976 = Cls_064.id_1316;
+                if (this.idle == InventoryMoveState.SENDING) {
+                    this.sendQueuedPackets();
+                    this.idle = InventoryMoveState.IDLE;
                 }
 
                 if (!this.id_6405()) {
                     if (mc.currentScreen != null) {
-                        this.id_8983();
+                        this.releaseMovementKeys();
                     }
                 } else {
                     this.id_8989();
@@ -102,18 +102,18 @@ public class InventoryMoveModule extends ModuleBase {
             }
         }
 
-        this.Cls_778.clear();
-        this.id_8976 = Cls_064.id_1316;
-        this.id_8983();
+        this.queue.clear();
+        this.idle = InventoryMoveState.IDLE;
+        this.releaseMovementKeys();
     }
 
-    public static InventoryMoveModule id_3545() {
-        return id_8977;
+    public static InventoryMoveModule getInstance() {
+        return instance;
     }
 
     private boolean id_7321() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         return mc.player != null
@@ -121,81 +121,81 @@ public class InventoryMoveModule extends ModuleBase {
             && (mc.player.input.movementForward != 0.0F || mc.player.input.movementSideways != 0.0F);
     }
 
-    private boolean id_8986() {
+    private boolean isInventoryOpen() {
         return mc.currentScreen instanceof HandledScreen && !(mc.currentScreen instanceof CreativeInventoryScreen) && !(mc.currentScreen instanceof AnvilScreen);
     }
 
-    private void id_8983() {
-        this.id_8990();
-        if (this.id_1377 != null) {
-            for (KeyBinding var4 : this.id_1377) {
-                var4.setPressed(false);
+    private void releaseMovementKeys() {
+        this.updateKeyBindings();
+        if (this.keyBindings != null) {
+            for (KeyBinding keyBinding : this.keyBindings) {
+                keyBinding.setPressed(false);
             }
         }
     }
 
-    private void id_8990() {
-        if (this.id_1377 == null) {
+    private void updateKeyBindings() {
+        if (this.keyBindings == null) {
             if (mc.options != null) {
-                KeyBinding[] var10001 = new KeyBinding[6];
-                var10001[0] = mc.options.forwardKey;
-                var10001[1] = mc.options.backKey;
-                var10001[2] = mc.options.leftKey;
-                var10001[3] = mc.options.rightKey;
-                var10001[4] = mc.options.jumpKey;
-                var10001[5] = mc.options.sprintKey;
-                this.id_1377 = var10001;
+                KeyBinding[] keyBindings = new KeyBinding[6];
+                keyBindings[0] = mc.options.forwardKey;
+                keyBindings[1] = mc.options.backKey;
+                keyBindings[2] = mc.options.leftKey;
+                keyBindings[3] = mc.options.rightKey;
+                keyBindings[4] = mc.options.jumpKey;
+                keyBindings[5] = mc.options.sprintKey;
+                this.keyBindings = keyBindings;
             }
         }
     }
 
     private void id_8989() {
-        this.id_8990();
-        if (this.id_1377 != null) {
-            long var1 = mc.getWindow().getHandle();
+        this.updateKeyBindings();
+        if (this.keyBindings != null) {
+            long handle = mc.getWindow().getHandle();
 
-            for (KeyBinding var6 : this.id_1377) {
-                var6.setPressed(InputUtil.isKeyPressed(var1, var6.getDefaultKey().getCode()));
+            for (KeyBinding keyBinding : this.keyBindings) {
+                keyBinding.setPressed(InputUtil.isKeyPressed(handle, keyBinding.getDefaultKey().getCode()));
             }
         }
     }
 
-    private void id_8984() {
-        if (!this.Cls_778.isEmpty()) {
+    private void sendQueuedPackets() {
+        if (!this.queue.isEmpty()) {
             if (mc.getNetworkHandler() == null) {
-                this.Cls_778.clear();
-                Moondlc.id_0872
+                this.queue.clear();
+                Moondlc.LOGGER
                     .warn(
                         "Discarded delayed inventory packets"
                     );
             } else {
-                ClickSlotC2SPacket var1;
-                while ((var1 = (ClickSlotC2SPacket)this.Cls_778.pollFirst()) != null) {
-                    this.id_8994(var1);
+                ClickSlotC2SPacket pollFirst;
+                while ((pollFirst = (ClickSlotC2SPacket)this.queue.pollFirst()) != null) {
+                    this.id_8994(pollFirst);
                 }
             }
         }
     }
 
-    private void id_8994(Packet var1) {
+    private void id_8994(Packet packet) {
         if (mc.getNetworkHandler() != null) {
-            boolean var2 = Cls_768.id_4385;
-            Cls_768.id_4385 = true;
+            boolean var2 = ModuleFlags.id_4385;
+            ModuleFlags.id_4385 = true;
 
             try {
-                mc.getNetworkHandler().sendPacket(var1);
-            } catch (RuntimeException var9) {
-                Moondlc.id_0872.error("Failed to send a delayed inventory packet", var9);
+                mc.getNetworkHandler().sendPacket(packet);
+            } catch (RuntimeException exception) {
+                Moondlc.LOGGER.error("Failed to send a delayed inventory packet", exception);
             } finally {
-                Cls_768.id_4385 = var2;
+                ModuleFlags.id_4385 = var2;
             }
         }
     }
 
     private boolean id_6405() {
         if (mc.currentScreen != null && !(mc.currentScreen instanceof ChatScreen) && !(mc.currentScreen instanceof SignEditScreen) && !(mc.currentScreen instanceof AnvilScreen)) {
-            boolean var1 = this.id_8986() && this.id_3803.id_0179();
-            boolean var2 = mc.currentScreen instanceof Cls_716 && this.id_1872.id_0179();
+            boolean var1 = this.isInventoryOpen() && this.moveInInventory.isEnabled();
+            boolean var2 = mc.currentScreen instanceof ModernClickGuiScreen && this.moveInClickGui.isEnabled();
             return var1 || var2;
         } else {
             return false;

@@ -22,61 +22,61 @@ import net.minecraft.client.render.BuiltBuffer;
 import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
-@ModuleInfo(name = "FireFly", category = ModuleCategory.id_2773, desc = "Animated fireflies with glowing trails")
+@ModuleInfo(name = "FireFly", category = ModuleCategory.MOVEMENT, desc = "Animated fireflies with glowing trails")
 public class FireFlyModule extends ModuleBase {
-    private final Cls_366 id_3517 = new Cls_366(this, "Count")
-        .id_0154(10.0F)
-        .id_0155(300.0F)
-        .id_0156(10.0F)
-        .id_0157(100.0F);
-    private final Cls_366 id_8934 = new Cls_366(this, "Speed")
-        .id_0154(0.05F)
-        .id_0155(0.5F)
-        .id_0156(0.05F)
-        .id_0157(0.15F);
-    private final Cls_366 id_9687 = new Cls_366(this, "Spawn Radius")
-        .id_0154(10.0F)
-        .id_0155(50.0F)
-        .id_0156(5.0F)
-        .id_0157(25.0F);
-    private final Cls_366 id_9688 = new Cls_366(this, "Trail Length")
-        .id_0154(5.0F)
-        .id_0155(40.0F)
-        .id_0156(1.0F)
-        .id_0157(20.0F);
-    private final Cls_575 id_9689 = new Cls_575(this, "Color Mode");
-    private final Cls_743 id_4371 = new Cls_743(this.id_9689, "Random");
-    private final Cls_743 id_4790 = new Cls_743(this.id_9689, "Theme");
-    private final Cls_743 id_7401 = new Cls_743(this.id_9689, "Custom");
-    private final Cls_208 id_2252 = new Cls_208(this, "Custom Color", this::id_8878)
-        .id_0303(
-            new Cls_349(
+    private final SliderSetting count = new SliderSetting(this, "Count")
+        .min(10.0F)
+        .max(300.0F)
+        .step(10.0F)
+        .defaultValue(100.0F);
+    private final SliderSetting speed = new SliderSetting(this, "Speed")
+        .min(0.05F)
+        .max(0.5F)
+        .step(0.05F)
+        .defaultValue(0.15F);
+    private final SliderSetting spawnRadius = new SliderSetting(this, "Spawn Radius")
+        .min(10.0F)
+        .max(50.0F)
+        .step(5.0F)
+        .defaultValue(25.0F);
+    private final SliderSetting trailLength = new SliderSetting(this, "Trail Length")
+        .min(5.0F)
+        .max(40.0F)
+        .step(1.0F)
+        .defaultValue(20.0F);
+    private final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    private final ModeOption random = new ModeOption(this.colorMode, "Random");
+    private final ModeOption theme = new ModeOption(this.colorMode, "Theme");
+    private final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    private final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_8878)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final List<Cls_285> id_9690 = new ArrayList<>(300);
-    private final Identifier id_8988 = Identifier.of("moondlc", "images/particles/firefly.png");
-    private final Cls_255<Cls_024> id_9691 = this::id_9118;
-    private final Cls_255<Cls_657> id_9692 = this::id_9693;
+    private final List<FireFly> fireFlies = new ArrayList<>(300);
+    private final Identifier fireflyTexture = Identifier.of("moondlc", "images/particles/firefly.png");
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_9694 = -20082759;
     private static final int id_9695 = 1774576820;
 
     @Override
-    public void nt() {
-        this.id_9690.clear();
+    public void onEnable() {
+        this.fireFlies.clear();
     }
 
     @Override
-    public void nc() {
-        this.id_9690.clear();
+    public void onDisable() {
+        this.fireFlies.clear();
     }
 
-    private static void id_9700(
-        BufferBuilder var0,
-        Matrix4f var1,
+    private static void addVertex(
+        BufferBuilder buffer,
+        Matrix4f matrix,
         double var2,
         double var4,
         double var6,
@@ -86,138 +86,138 @@ public class FireFlyModule extends ModuleBase {
         float var11,
         float var12,
         float var13,
-        float var14,
-        float var15,
-        float var16,
-        float var17,
-        float var18,
-        float var19
+        float u,
+        float v,
+        float red,
+        float green,
+        float blue,
+        float alpha
     ) {
         float var20 = 0.0F;
         float var21 = 0.0F;
         float var22 = 0.0F;
         float var23 = 0.0F;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         var20 = var9 * var13;
         var21 = var9 * var12;
         var22 = var8 * var11 + var21 * var10;
         var23 = -var8 * var10 + var21 * var11;
-        var0.vertex(var1, (float)var2 + var22, (float)var4 + var20, (float)var6 + var23)
-            .texture(var14, var15)
-            .color(var16, var17, var18, var19);
+        buffer.vertex(matrix, (float)var2 + var22, (float)var4 + var20, (float)var6 + var23)
+            .texture(u, v)
+            .color(red, green, blue, alpha);
     }
 
-    private void id_9693(Cls_657 var1) {
-        this.id_9702(var1.id_0335(), var1.id_0333());
+    private void onRender3D(Render3DEvent event) {
+        this.drawFireFly(event.getMatrices(), event.getTickDelta());
     }
 
     private void id_9703() {
         if (mc.player != null && mc.world != null) {
-            int var1 = (int)this.id_3517.id_0175();
+            int count = (int)this.count.getValue();
 
-            while (this.id_9690.size() > var1) {
-                this.id_9690.removeFirst();
+            while (this.fireFlies.size() > count) {
+                this.fireFlies.removeFirst();
             }
 
-            Vec3d var2 = mc.player.getPos();
-            float var3 = this.id_8934.id_0175();
-            int var4 = (int)this.id_9688.id_0175();
-            Iterator var5 = this.id_9690.iterator();
+            Vec3d pos = mc.player.getPos();
+            float speed = this.speed.getValue();
+            int trailLength = (int)this.trailLength.getValue();
+            Iterator iterator = this.fireFlies.iterator();
 
-            while (var5.hasNext()) {
-                Cls_285 var6 = (Cls_285)var5.next();
-                if (var6.id_3865(var3, var4, var2)) {
-                    var5.remove();
+            while (iterator.hasNext()) {
+                FireFly fireFly = (FireFly)iterator.next();
+                if (fireFly.id_3865(speed, trailLength, pos)) {
+                    iterator.remove();
                 }
             }
 
-            while (this.id_9690.size() < var1) {
+            while (this.fireFlies.size() < count) {
                 this.id_9704();
             }
         } else {
-            this.id_9690.clear();
+            this.fireFlies.clear();
         }
     }
 
     private boolean id_8878() {
-        return !this.id_7401.id_0328();
+        return !this.custom.isSelected();
     }
 
-    private void id_9118(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         this.id_9703();
     }
 
-    private void id_9705(
-        BufferBuilder var1, Matrix4f var2, Cls_285 var3, Vec3d var4, float var5, float var6, float var7, float var8, int var9, float var10, float var11
+    private void drawFireFly(
+        BufferBuilder buffer, Matrix4f matrix, FireFly fireFly, Vec3d pos, float var5, float var6, float var7, float var8, int var9, float var10, float tickDelta
     ) {
-        double var12 = var3.id_5485.x + (var3.id_5486.x - var3.id_5485.x) * var11 - var4.x;
-        double var14 = var3.id_5485.y + (var3.id_5486.y - var3.id_5485.y) * var11 - var4.y;
-        double var16 = var3.id_5485.z + (var3.id_5486.z - var3.id_5485.z) * var11 - var4.z;
-        id_6259(var1, var2, var12, var14, var16, var5, var6, var7, var8, 0.34F, this.id_9706(var9, var10 * 0.45F));
-        id_6259(var1, var2, var12, var14, var16, var5, var6, var7, var8, 0.2F, this.id_9706(var9, var10));
-        id_6259(var1, var2, var12, var14, var16, var5, var6, var7, var8, 0.09F, this.id_9706(16777215, var10));
+        double var12 = fireFly.vec2.x + (fireFly.vec.x - fireFly.vec2.x) * tickDelta - pos.x;
+        double var14 = fireFly.vec2.y + (fireFly.vec.y - fireFly.vec2.y) * tickDelta - pos.y;
+        double var16 = fireFly.vec2.z + (fireFly.vec.z - fireFly.vec2.z) * tickDelta - pos.z;
+        addBillboard(buffer, matrix, var12, var14, var16, var5, var6, var7, var8, 0.34F, this.withAlpha(var9, var10 * 0.45F));
+        addBillboard(buffer, matrix, var12, var14, var16, var5, var6, var7, var8, 0.2F, this.withAlpha(var9, var10));
+        addBillboard(buffer, matrix, var12, var14, var16, var5, var6, var7, var8, 0.09F, this.withAlpha(16777215, var10));
     }
 
-    private static void id_6259(
-        BufferBuilder var0, Matrix4f var1, double var2, double var4, double var6, float var8, float var9, float var10, float var11, float var12, int var13
+    private static void addBillboard(
+        BufferBuilder buffer, Matrix4f matrix, double var2, double var4, double var6, float var8, float var9, float var10, float var11, float var12, int var13
     ) {
-        float var14 = (var13 >> 16 & 255) / 255.0F;
-        float var15 = (var13 >> 8 & 255)
+        float red = (var13 >> 16 & 255) / 255.0F;
+        float green = (var13 >> 8 & 255)
             / 255.0F;
-        float var16 = (var13 & (255)) / 255.0F;
-        float var17 = (var13 >> 24 & 255) / 255.0F;
-        id_9700(var0, var1, var2, var4, var6, -var12, var12, var8, var9, var10, var11, 0.0F, 1.0F, var14, var15, var16, var17);
-        id_9700(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, 1.0F, 1.0F, var14, var15, var16, var17);
-        id_9700(var0, var1, var2, var4, var6, var12, -var12, var8, var9, var10, var11, 1.0F, 0.0F, var14, var15, var16, var17);
-        id_9700(var0, var1, var2, var4, var6, -var12, -var12, var8, var9, var10, var11, 0.0F, 0.0F, var14, var15, var16, var17);
+        float blue = (var13 & (255)) / 255.0F;
+        float alpha = (var13 >> 24 & 255) / 255.0F;
+        addVertex(buffer, matrix, var2, var4, var6, -var12, var12, var8, var9, var10, var11, 0.0F, 1.0F, red, green, blue, alpha);
+        addVertex(buffer, matrix, var2, var4, var6, var12, var12, var8, var9, var10, var11, 1.0F, 1.0F, red, green, blue, alpha);
+        addVertex(buffer, matrix, var2, var4, var6, var12, -var12, var8, var9, var10, var11, 1.0F, 0.0F, red, green, blue, alpha);
+        addVertex(buffer, matrix, var2, var4, var6, -var12, -var12, var8, var9, var10, var11, 0.0F, 0.0F, red, green, blue, alpha);
     }
 
-    private void id_7209(BufferBuilder var1, Matrix4f var2, Cls_285 var3, Vec3d var4, float var5, float var6, float var7, float var8, int var9, float var10) {
-        if (var3.id_1826.size() >= 2) {
-            int var11 = var3.id_1826.size();
-            int var12 = Math.max(1, (var11 + 20 - 1) / 20);
+    private void drawFireFly(BufferBuilder buffer, Matrix4f matrix, FireFly fireFly, Vec3d pos, float var5, float var6, float var7, float var8, int var9, float var10) {
+        if (fireFly.positions.size() >= 2) {
+            int positionCount = fireFly.positions.size();
+            int var12 = Math.max(1, (positionCount + 20 - 1) / 20);
             int var13 = 0;
 
-            for (Vec3d var15 : var3.id_1826) {
-                if (var13 % var12 != 0 && var13 != var11 - 1) {
+            for (Vec3d position : fireFly.positions) {
+                if (var13 % var12 != 0 && var13 != positionCount - 1) {
                     var13++;
                 } else {
-                    float var16 = (float)(var13 + 1) / var11;
+                    float var16 = (float)(var13 + 1) / positionCount;
                     float var17 = var10 * var16 * 0.55F;
                     if (var17 > 0.01F) {
                         float var18 = 0.03F + 0.12F * var16;
-                        id_6259(
-                            var1,
-                            var2,
-                            var15.x - var4.x,
-                            var15.y - var4.y,
-                            var15.z - var4.z,
+                        addBillboard(
+                            buffer,
+                            matrix,
+                            position.x - pos.x,
+                            position.y - pos.y,
+                            position.z - pos.z,
                             var5,
                             var6,
                             var7,
                             var8,
                             var18,
-                            this.id_9706(var9, var17)
+                            this.withAlpha(var9, var17)
                         );
                         if (var13 % 4 == 0 && var16 > 0.3F) {
-                            for (int var19 = 0; var19 < 2; var19++) {
-                                double var20 = var3.id_5482 * 31.0 + var13 * 17.0 + var19 * 91.0;
-                                id_6259(
-                                    var1,
-                                    var2,
-                                    var15.x - var4.x + Math.sin(var20) * 0.11,
-                                    var15.y - var4.y + Math.cos(var20 * 1.37) * 0.08,
-                                    var15.z - var4.z + Math.sin(var20 * 0.77) * 0.11,
+                            for (int i = 0; i < 2; i++) {
+                                double var20 = fireFly.count * 31.0 + var13 * 17.0 + i * 91.0;
+                                addBillboard(
+                                    buffer,
+                                    matrix,
+                                    position.x - pos.x + Math.sin(var20) * 0.11,
+                                    position.y - pos.y + Math.cos(var20 * 1.37) * 0.08,
+                                    position.z - pos.z + Math.sin(var20 * 0.77) * 0.11,
                                     var5,
                                     var6,
                                     var7,
                                     var8,
                                     var18 * 0.45F,
-                                    this.id_9706(var9, var17 * 0.55F)
+                                    this.withAlpha(var9, var17 * 0.55F)
                                 );
                             }
                         }
@@ -229,78 +229,78 @@ public class FireFlyModule extends ModuleBase {
         }
     }
 
-    private int id_3693(Cls_285 var1) {
-        if (this.id_4790.id_0328()) {
-            return Cls_312.AutoToolModule().Cls_623();
+    private int id_3693(FireFly fireFly) {
+        if (this.theme.isSelected()) {
+            return ThemeColorSetting.AutoToolModule().toArgb();
         } else {
-            return this.id_7401.id_0328() ? this.id_2252.id_0337().Cls_623() : var1.id_4814;
+            return this.custom.isSelected() ? this.customColor.getColor().toArgb() : fireFly.rgb;
         }
     }
 
     private void id_9704() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null) {
-            ThreadLocalRandom var1 = ThreadLocalRandom.current();
-            double var2 = var1.nextDouble(5.0, this.id_9687.id_0175());
-            double var4 = Math.toRadians(var1.nextDouble(0.0, 360.0));
-            double var6 = -Math.sin(var4) * var2;
-            double var8 = Math.cos(var4) * var2;
-            double var10 = var1.nextDouble(
+            ThreadLocalRandom current = ThreadLocalRandom.current();
+            double var2 = current.nextDouble(5.0, this.spawnRadius.getValue());
+            double var4 = Math.toRadians(current.nextDouble(0.0, 360.0));
+            double x = -Math.sin(var4) * var2;
+            double z = Math.cos(var4) * var2;
+            double y = current.nextDouble(
                 -5.0, 10.0
             );
-            double var12 = this.id_8934.id_0175();
-            double var14 = Math.toRadians(var1.nextDouble(0.0, 360.0));
+            double speed = this.speed.getValue();
+            double var14 = Math.toRadians(current.nextDouble(0.0, 360.0));
             double var16 = Math.toRadians(
-                var1.nextDouble(
+                current.nextDouble(
                     -30.0,
                     30.0
                 )
             );
-            Vec3d var18 = new Vec3d(
-                -Math.sin(var14) * Math.cos(var16) * var12,
-                Math.sin(var16) * var12 * 0.5,
-                Math.cos(var14) * Math.cos(var16) * var12
+            Vec3d position = new Vec3d(
+                -Math.sin(var14) * Math.cos(var16) * speed,
+                Math.sin(var16) * speed * 0.5,
+                Math.cos(var14) * Math.cos(var16) * speed
             );
-            Vec3d var19 = mc.player.getPos().add(var6, var10, var8);
-            this.id_9690.add(new Cls_285(var19, var18, this.id_9690.size(), this.id_9713().getRGB()));
+            Vec3d vec = mc.player.getPos().add(x, y, z);
+            this.fireFlies.add(new FireFly(vec, position, this.fireFlies.size(), this.getColor().getRGB()));
         }
     }
 
-    private void id_9702(MatrixStack var1, float var2) {
-        if (!this.id_9690.isEmpty() && mc.gameRenderer != null) {
-            Camera var3 = mc.gameRenderer.getCamera();
-            Vec3d var4 = var3.getPos();
-            float var5 = (float)Math.toRadians(-var3.getYaw());
-            float var6 = (float)Math.toRadians(var3.getPitch());
-            float var7 = MathHelper.sin(var5);
-            float var8 = MathHelper.cos(var5);
-            float var9 = MathHelper.sin(var6);
-            float var10 = MathHelper.cos(var6);
-            Matrix4f var11 = var1.peek().getPositionMatrix();
+    private void drawFireFly(MatrixStack matrices, float tickDelta) {
+        if (!this.fireFlies.isEmpty() && mc.gameRenderer != null) {
+            Camera camera = mc.gameRenderer.getCamera();
+            Vec3d pos = camera.getPos();
+            float value = (float)Math.toRadians(-camera.getYaw());
+            float value2 = (float)Math.toRadians(camera.getPitch());
+            float var7 = MathHelper.sin(value);
+            float var8 = MathHelper.cos(value);
+            float var9 = MathHelper.sin(value2);
+            float var10 = MathHelper.cos(value2);
+            Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
             RenderSystem.enableBlend();
             RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-            RenderSystem.setShaderTexture(0, this.id_8988);
-            BufferBuilder var12 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            RenderSystem.setShaderTexture(0, this.fireflyTexture);
+            BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
-            for (Cls_285 var14 : this.id_9690) {
-                float var15 = var14.id_5491();
+            for (FireFly fireFly : this.fireFlies) {
+                float var15 = fireFly.id_5491();
                 if (!(var15 <= 0.01F)) {
-                    int var16 = this.id_3693(var14);
-                    this.id_7209(var12, var11, var14, var4, var7, var8, var9, var10, var16, var15);
-                    this.id_9705(var12, var11, var14, var4, var7, var8, var9, var10, var16, var15, var2);
+                    int var16 = this.id_3693(fireFly);
+                    this.drawFireFly(buffer, positionMatrix, fireFly, pos, var7, var8, var9, var10, var16, var15);
+                    this.drawFireFly(buffer, positionMatrix, fireFly, pos, var7, var8, var9, var10, var16, var15, tickDelta);
                 }
             }
 
-            BuiltBuffer var17 = var12.endNullable();
-            if (var17 != null) {
-                BufferRenderer.drawWithGlobalProgram(var17);
+            BuiltBuffer endNullable = buffer.endNullable();
+            if (endNullable != null) {
+                BufferRenderer.drawWithGlobalProgram(endNullable);
             }
 
             RenderSystem.depthMask(true);
@@ -311,25 +311,25 @@ public class FireFlyModule extends ModuleBase {
         }
     }
 
-    private Color id_9713() {
-        Color var2 = null;
+    private Color getColor() {
+        Color hsbColor = null;
 
-        if (!Cls_834.id_0025()) {
-            ThreadLocalRandom var1 = ThreadLocalRandom.current();
-            var2 = Color.getHSBColor(
-                var1.nextFloat(),
-                (float)var1.nextDouble(
+        if (!LauncherSession.isTampered()) {
+            ThreadLocalRandom current = ThreadLocalRandom.current();
+            hsbColor = Color.getHSBColor(
+                current.nextFloat(),
+                (float)current.nextDouble(
                     0.55, 0.95
                 ),
                 1.0F
             );
-            return var2;
+            return hsbColor;
         }
 
         throw null;
     }
 
-    private int id_9706(int var1, float var2) {
+    private int withAlpha(int var1, float var2) {
         int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
         return var3 << 24 | var1 & 16777215;
     }

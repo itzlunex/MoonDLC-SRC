@@ -18,24 +18,24 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Waypoints", category = ModuleCategory.Cls_213, desc = "World waypoints by coordinates. Use $wp")
+@ModuleInfo(name = "Waypoints", category = ModuleCategory.RENDER, desc = "World waypoints by coordinates. Use $wp")
 public class WaypointsModule extends ModuleBase {
-    private static WaypointsModule id_2479;
-    private final Cls_575 id_2480 = new Cls_575(this, "Arrow Style");
-    private final Cls_743 id_2481 = new Cls_743(this.id_2480, "2D").id_1416();
-    private final Cls_743 id_0816 = new Cls_743(this.id_2480, "3D");
-    private final Cls_208 id_1696 = new Cls_208(this, "Arrow Color")
-        .id_0303(
-            new Cls_349(
+    private static WaypointsModule instance;
+    private final ModeSetting arrowStyle = new ModeSetting(this, "Arrow Style");
+    private final ModeOption option2d = new ModeOption(this.arrowStyle, "2D").select();
+    private final ModeOption option3d = new ModeOption(this.arrowStyle, "3D");
+    private final ColorSetting arrowColor = new ColorSetting(this, "Arrow Color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_1311 = new Cls_208(this, "Text Color")
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting textColor = new ColorSetting(this, "Text Color")
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
@@ -43,27 +43,27 @@ public class WaypointsModule extends ModuleBase {
             )
         );
     private float id_1397 = 25.0F;
-    private static Identifier id_2424 = Moondlc.id("textures/images/waypoints/arrow.png");
-    private static Identifier id_2484 = Moondlc.id("textures/images/waypoints/arrow_3d.png");
-    private final Cls_255<Cls_021> id_2485 = this::id_2486;
+    private static Identifier arrowTexture = Moondlc.id("textures/images/waypoints/arrow.png");
+    private static Identifier arrow3dTexture = Moondlc.id("textures/images/waypoints/arrow_3d.png");
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int IgnoreEntityModule = -357970345;
     private static final int id_2487 = 803132307;
 
     public WaypointsModule() {
-        id_2479 = this;
+        instance = this;
     }
 
-    public static WaypointsModule id_2490() {
-        return id_2479;
+    public static WaypointsModule getInstance() {
+        return instance;
     }
 
-    private void id_2486(Cls_021 var1) {
+    private void onRender2D(Render2DEvent event) {
         if (mc.player != null && mc.world != null && !mc.options.hudHidden) {
-            Cls_696 var2 = Moondlc.getInstance().getWayPointsManager();
-            if (var2 != null && !var2.id_2493().isEmpty()) {
-                double var3 = mc.player.getX();
-                double var5 = mc.player.getZ();
-                float var7 = mc.player.getYaw();
+            WaypointManager wayPointsManager = Moondlc.getInstance().getWayPointsManager();
+            if (wayPointsManager != null && !wayPointsManager.getEntries().isEmpty()) {
+                double x = mc.player.getX();
+                double z = mc.player.getZ();
+                float yaw = mc.player.getYaw();
                 int var8 = mc.getWindow().getScaledWidth() / 2;
                 int var9 = mc.getWindow().getScaledHeight() / 2;
                 double var10 = mc.player.getX() - mc.player.prevX;
@@ -75,58 +75,58 @@ public class WaypointsModule extends ModuleBase {
                     45.0F
                 );
                 this.id_1397 = this.id_1397 + (var15 - this.id_1397) * 0.1F;
-                Cls_721 var16 = var1.id_0821();
-                MatrixStack var17 = var16.getMatrices();
+                ClientDrawContext context = event.getContext();
+                MatrixStack matrices = context.getMatrices();
 
-                for (Entry var19 : var2.id_2493()) {
-                    String var20 = (String)var19.getKey();
-                    Vec3d var21 = (Vec3d)var19.getValue();
-                    double var22 = var21.x - var3;
-                    double var24 = var21.z - var5;
+                for (Entry entry : wayPointsManager.getEntries()) {
+                    String key = (String)entry.getKey();
+                    Vec3d position = (Vec3d)entry.getValue();
+                    double var22 = position.x - x;
+                    double var24 = position.z - z;
                     double var26 = Math.sqrt(var22 * var22 + var24 * var24);
                     if (!(var26 < 0.1)) {
                         double var28 = Math.toDegrees(Math.atan2(var24, var22));
-                        double var30 = MathHelper.wrapDegrees(var28 - var7 + 180.0);
-                        float var32 = (float)(var8 + Math.cos(Math.toRadians(var30)) * this.id_1397);
-                        float var33 = (float)(var9 + Math.sin(Math.toRadians(var30)) * this.id_1397);
-                        var17.push();
-                        var17.translate(var32, var33, 0.0F);
-                        var17.multiply(
+                        double var30 = MathHelper.wrapDegrees(var28 - yaw + 180.0);
+                        float x2 = (float)(var8 + Math.cos(Math.toRadians(var30)) * this.id_1397);
+                        float y = (float)(var9 + Math.sin(Math.toRadians(var30)) * this.id_1397);
+                        matrices.push();
+                        matrices.translate(x2, y, 0.0F);
+                        matrices.multiply(
                             RotationAxis.POSITIVE_Z.rotationDegrees((float)var30 + 90.0F)
                         );
-                        boolean var34 = this.id_2480.id_1907("3D");
-                        if (var34) {
-                            this.id_2494(
-                                var17,
+                        boolean option3d = this.arrowStyle.isSelected("3D");
+                        if (option3d) {
+                            this.render(
+                                matrices,
                                 -5.0F,
                                 -5.0F,
                                 10.0F,
                                 10.0F,
-                                this.id_1696.id_0337()
+                                this.arrowColor.getColor()
                             );
                         } else {
-                            this.Cls_214(
-                                var17,
+                            this.addQuad(
+                                matrices,
                                 -5.0F,
                                 -5.0F,
                                 10.0F,
                                 10.0F,
-                                this.id_1696.id_0337()
+                                this.arrowColor.getColor()
                             );
                         }
 
-                        var17.pop();
-                        Color var35 = new Color(this.id_1311.id_0337().Cls_623());
-                        float var36 = var33 + 5.0F;
-                        Cls_121.id_1879.id_2495(var17, var20, var32, var36, 6.4F, var35);
-                        Cls_121.id_1879
-                            .id_2495(
-                                var17,
+                        matrices.pop();
+                        Color color = new Color(this.textColor.getColor().toArgb());
+                        float y2 = y + 5.0F;
+                        Fonts.PRODUCT_SANS_BOLD.render(matrices, key, x2, y2, 6.4F, color);
+                        Fonts.PRODUCT_SANS_BOLD
+                            .render(
+                                matrices,
                                 String.format("%.0fm", var26),
-                                var32,
-                                var36 + 6.4F + 2.0F,
+                                x2,
+                                y2 + 6.4F + 2.0F,
                                 4.4F,
-                                var35
+                                color
                             );
                     }
                 }
@@ -134,73 +134,73 @@ public class WaypointsModule extends ModuleBase {
         }
     }
 
-    private void id_2494(MatrixStack var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
-        var1.push();
-        Matrix4f var7 = var1.peek().getPositionMatrix();
+    private void render(MatrixStack matrices, float x, float y, float var4, float var5, ClientColor color) {
+        matrices.push();
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-        RenderSystem.setShaderTexture(0, id_2484);
-        float var8 = var6.id_0349() / 255.0F;
-        float var9 = var6.id_0325() / 255.0F;
-        float var10 = var6.id_0352() / 255.0F;
-        float var11 = var6.id_0326() / 255.0F;
-        BufferBuilder var12 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        var12.vertex(var7, var2, var3, -1.0F).texture(0.0F, 0.0F).color(var8 * 0.4F, var9 * 0.4F, var10 * 0.4F, var11);
-        var12.vertex(var7, var2, var3 + var5, -1.0F).texture(0.0F, 1.0F).color(var8 * 0.4F, var9 * 0.4F, var10 * 0.4F, var11);
-        var12.vertex(var7, var2 + var4, var3 + var5, -1.0F).texture(1.0F, 1.0F).color(var8 * 0.4F, var9 * 0.4F, var10 * 0.4F, var11);
-        var12.vertex(var7, var2 + var4, var3, -1.0F).texture(1.0F, 0.0F).color(var8 * 0.4F, var9 * 0.4F, var10 * 0.4F, var11);
-        BuiltBuffer var13 = var12.endNullable();
-        if (var13 != null) {
-            BufferRenderer.drawWithGlobalProgram(var13);
+        RenderSystem.setShaderTexture(0, arrow3dTexture);
+        float red = color.getRed() / 255.0F;
+        float green = color.getGreen() / 255.0F;
+        float blue = color.getBlue() / 255.0F;
+        float alpha = color.getAlpha() / 255.0F;
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        buffer.vertex(matrix, x, y, -1.0F).texture(0.0F, 0.0F).color(red * 0.4F, green * 0.4F, blue * 0.4F, alpha);
+        buffer.vertex(matrix, x, y + var5, -1.0F).texture(0.0F, 1.0F).color(red * 0.4F, green * 0.4F, blue * 0.4F, alpha);
+        buffer.vertex(matrix, x + var4, y + var5, -1.0F).texture(1.0F, 1.0F).color(red * 0.4F, green * 0.4F, blue * 0.4F, alpha);
+        buffer.vertex(matrix, x + var4, y, -1.0F).texture(1.0F, 0.0F).color(red * 0.4F, green * 0.4F, blue * 0.4F, alpha);
+        BuiltBuffer endNullable = buffer.endNullable();
+        if (endNullable != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable);
         }
 
-        var12 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        var12.vertex(var7, var2, var3, -0.5F).texture(0.0F, 0.0F).color(var8 * 0.7F, var9 * 0.7F, var10 * 0.7F, var11);
-        var12.vertex(var7, var2, var3 + var5, -0.5F).texture(0.0F, 1.0F).color(var8 * 0.7F, var9 * 0.7F, var10 * 0.7F, var11);
-        var12.vertex(var7, var2 + var4, var3 + var5, -0.5F).texture(1.0F, 1.0F).color(var8 * 0.7F, var9 * 0.7F, var10 * 0.7F, var11);
-        var12.vertex(var7, var2 + var4, var3, -0.5F).texture(1.0F, 0.0F).color(var8 * 0.7F, var9 * 0.7F, var10 * 0.7F, var11);
-        BuiltBuffer var14 = var12.endNullable();
-        if (var14 != null) {
-            BufferRenderer.drawWithGlobalProgram(var14);
+        buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        buffer.vertex(matrix, x, y, -0.5F).texture(0.0F, 0.0F).color(red * 0.7F, green * 0.7F, blue * 0.7F, alpha);
+        buffer.vertex(matrix, x, y + var5, -0.5F).texture(0.0F, 1.0F).color(red * 0.7F, green * 0.7F, blue * 0.7F, alpha);
+        buffer.vertex(matrix, x + var4, y + var5, -0.5F).texture(1.0F, 1.0F).color(red * 0.7F, green * 0.7F, blue * 0.7F, alpha);
+        buffer.vertex(matrix, x + var4, y, -0.5F).texture(1.0F, 0.0F).color(red * 0.7F, green * 0.7F, blue * 0.7F, alpha);
+        BuiltBuffer endNullable2 = buffer.endNullable();
+        if (endNullable2 != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable2);
         }
 
-        var12 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        var12.vertex(var7, var2, var3, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
-        var12.vertex(var7, var2, var3 + var5, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
-        var12.vertex(var7, var2 + var4, var3 + var5, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
-        var12.vertex(var7, var2 + var4, var3, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
-        BuiltBuffer var15 = var12.endNullable();
-        if (var15 != null) {
-            BufferRenderer.drawWithGlobalProgram(var15);
+        buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        buffer.vertex(matrix, x, y, 0.0F).texture(0.0F, 0.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y + var5, 0.0F).texture(0.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x + var4, y + var5, 0.0F).texture(1.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x + var4, y, 0.0F).texture(1.0F, 0.0F).color(red, green, blue, alpha);
+        BuiltBuffer endNullable3 = buffer.endNullable();
+        if (endNullable3 != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable3);
         }
 
         RenderSystem.disableBlend();
-        var1.pop();
+        matrices.pop();
     }
 
-    private void Cls_214(MatrixStack var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
-        var1.push();
-        Matrix4f var7 = var1.peek().getPositionMatrix();
+    private void addQuad(MatrixStack matrices, float x, float y, float var4, float var5, ClientColor color) {
+        matrices.push();
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-        RenderSystem.setShaderTexture(0, id_2424);
-        BufferBuilder var8 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        float var9 = var6.id_0349() / 255.0F;
-        float var10 = var6.id_0325() / 255.0F;
-        float var11 = var6.id_0352() / 255.0F;
-        float var12 = var6.id_0326() / 255.0F;
-        var8.vertex(var7, var2, var3, 0.0F).texture(0.0F, 0.0F).color(var9, var10, var11, var12);
-        var8.vertex(var7, var2, var3 + var5, 0.0F).texture(0.0F, 1.0F).color(var9, var10, var11, var12);
-        var8.vertex(var7, var2 + var4, var3 + var5, 0.0F).texture(1.0F, 1.0F).color(var9, var10, var11, var12);
-        var8.vertex(var7, var2 + var4, var3, 0.0F).texture(1.0F, 0.0F).color(var9, var10, var11, var12);
-        BuiltBuffer var13 = var8.endNullable();
-        if (var13 != null) {
-            BufferRenderer.drawWithGlobalProgram(var13);
+        RenderSystem.setShaderTexture(0, arrowTexture);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        float red = color.getRed() / 255.0F;
+        float green = color.getGreen() / 255.0F;
+        float blue = color.getBlue() / 255.0F;
+        float alpha = color.getAlpha() / 255.0F;
+        buffer.vertex(matrix, x, y, 0.0F).texture(0.0F, 0.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x, y + var5, 0.0F).texture(0.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x + var4, y + var5, 0.0F).texture(1.0F, 1.0F).color(red, green, blue, alpha);
+        buffer.vertex(matrix, x + var4, y, 0.0F).texture(1.0F, 0.0F).color(red, green, blue, alpha);
+        BuiltBuffer endNullable = buffer.endNullable();
+        if (endNullable != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable);
         }
 
         RenderSystem.disableBlend();
-        var1.pop();
+        matrices.pop();
     }
 }

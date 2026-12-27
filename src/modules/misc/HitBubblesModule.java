@@ -28,99 +28,99 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Hit Bubbles", category = ModuleCategory.id_2775, desc = "Shows a configurable glass bubble at the point of impact")
+@ModuleInfo(name = "Hit Bubbles", category = ModuleCategory.MISC, desc = "Shows a configurable glass bubble at the point of impact")
 public final class HitBubblesModule extends ModuleBase {
-    private static Identifier id_7282 = Moondlc.id("images/circle/glow_fat.png");
-    private static Cls_206[] id_10345 = new Cls_206[0];
-    private final Cls_575 id_9404 = new Cls_575(this, "Color Mode");
-    private final Cls_743 id_10346 = new Cls_743(this.id_9404, "Client");
-    private final Cls_743 id_5681 = new Cls_743(this.id_9404, "Rainbow");
-    private final Cls_743 id_10347 = new Cls_743(this.id_9404, "Picker");
-    private final Cls_743 id_7041 = new Cls_743(this.id_9404, "Double Picker");
-    private final Cls_208 id_5056 = new Cls_208(this, "Primary Color", this::id_10348)
-        .id_0303(
-            new Cls_349(
+    private static Identifier glowFatTexture = Moondlc.id("images/circle/glow_fat.png");
+    private static HitBubbleSegment[] hitBubbleSegments = new HitBubbleSegment[0];
+    private final ModeSetting colorMode = new ModeSetting(this, "Color Mode");
+    private final ModeOption client = new ModeOption(this.colorMode, "Client");
+    private final ModeOption rainbow = new ModeOption(this.colorMode, "Rainbow");
+    private final ModeOption picker = new ModeOption(this.colorMode, "Picker");
+    private final ModeOption doublePicker = new ModeOption(this.colorMode, "Double Picker");
+    private final ColorSetting primaryColor = new ColorSetting(this, "Primary Color", this::id_10348)
+        .defaultColor(
+            new ClientColor(
                 100.0F,
                 255.0F,
                 100.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_5970 = new Cls_208(this, "Secondary Color", this::id_1565)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting secondaryColor = new ColorSetting(this, "Secondary Color", this::id_1565)
+        .defaultColor(
+            new ClientColor(
                 60.0F,
                 60.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_366 id_10349 = new Cls_366(this, "Opacity")
-        .id_0154(0.1F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    private final Cls_366 id_9901 = new Cls_366(this, "Life Time")
-        .id_0154(500.0F)
-        .id_0155(6000.0F)
-        .id_0156(50.0F)
-        .id_0157(2500.0F)
-        .id_4266("ms");
-    private final Cls_366 id_9056 = new Cls_366(this, "Spawn Duration")
-        .id_0154(50.0F)
-        .id_0155(750.0F)
-        .id_0156(25.0F)
-        .id_0157(250.0F)
-        .id_4266("ms");
-    private final Cls_366 id_5511 = new Cls_366(this, "Shatter Duration")
-        .id_0154(150.0F)
-        .id_0155(1500.0F)
-        .id_0156(50.0F)
-        .id_0157(650.0F)
-        .id_4266("ms");
-    private final Cls_366 id_10350 = new Cls_366(this, "Size")
-        .id_0154(0.3F)
-        .id_0155(2.5F)
-        .id_0156(0.05F)
-        .id_0157(1.25F);
-    private final Cls_366 id_5302 = new Cls_366(this, "Surface Offset")
-        .id_0154(0.0F)
-        .id_0155(1.0F)
-        .id_0156(0.05F)
-        .id_0157(0.25F);
-    private final Cls_366 id_9172 = new Cls_366(this, "Rotation Speed")
-        .id_0154(0.0F)
-        .id_0155(720.0F)
-        .id_0156(20.0F)
-        .id_0157(400.0F)
-        .id_4266("deg/s");
-    private final Cls_214 id_10351 = new Cls_214(this, "Glass Animation").id_0305(true);
-    private final Cls_366 Cls_726 = new Cls_366(this, "Glass Pieces", this::Cls_405)
-        .id_0154(4.0F)
-        .id_0155(12.0F)
-        .id_0156(1.0F)
-        .id_0157(7.0F);
-    private final Cls_366 Cls_814 = new Cls_366(this, "Scatter Distance", this::id_10352)
-        .id_0154(0.2F)
-        .id_0155(2.0F)
-        .id_0156(0.1F)
-        .id_0157(0.8F);
-    private final Cls_214 Cls_386 = new Cls_214(this, "More Effects").id_0305(true);
-    private final Cls_214 Cls_305 = new Cls_214(this, "Through Walls").id_0305(false);
-    private final List<Cls_345> id_9328 = new ArrayList<>();
-    private final Random id_3372 = new Random(9012739L);
+    private final SliderSetting opacity = new SliderSetting(this, "Opacity")
+        .min(0.1F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    private final SliderSetting lifeTime = new SliderSetting(this, "Life Time")
+        .min(500.0F)
+        .max(6000.0F)
+        .step(50.0F)
+        .defaultValue(2500.0F)
+        .suffix("ms");
+    private final SliderSetting spawnDuration = new SliderSetting(this, "Spawn Duration")
+        .min(50.0F)
+        .max(750.0F)
+        .step(25.0F)
+        .defaultValue(250.0F)
+        .suffix("ms");
+    private final SliderSetting shatterDuration = new SliderSetting(this, "Shatter Duration")
+        .min(150.0F)
+        .max(1500.0F)
+        .step(50.0F)
+        .defaultValue(650.0F)
+        .suffix("ms");
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.3F)
+        .max(2.5F)
+        .step(0.05F)
+        .defaultValue(1.25F);
+    private final SliderSetting surfaceOffset = new SliderSetting(this, "Surface Offset")
+        .min(0.0F)
+        .max(1.0F)
+        .step(0.05F)
+        .defaultValue(0.25F);
+    private final SliderSetting rotationSpeed = new SliderSetting(this, "Rotation Speed")
+        .min(0.0F)
+        .max(720.0F)
+        .step(20.0F)
+        .defaultValue(400.0F)
+        .suffix("deg/s");
+    private final BooleanSetting glassAnimation = new BooleanSetting(this, "Glass Animation").defaultValue(true);
+    private final SliderSetting glassPieces = new SliderSetting(this, "Glass Pieces", this::Cls_405)
+        .min(4.0F)
+        .max(12.0F)
+        .step(1.0F)
+        .defaultValue(7.0F);
+    private final SliderSetting scatterDistance = new SliderSetting(this, "Scatter Distance", this::id_10352)
+        .min(0.2F)
+        .max(2.0F)
+        .step(0.1F)
+        .defaultValue(0.8F);
+    private final BooleanSetting moreEffects = new BooleanSetting(this, "More Effects").defaultValue(true);
+    private final BooleanSetting throughWalls = new BooleanSetting(this, "Through Walls").defaultValue(false);
+    private final List<HitBubble> hitBubbles = new ArrayList<>();
+    private final Random random = new Random(9012739L);
     private boolean id_6797;
-    private long id_5579;
+    private long lastTime;
     private int id_10353;
-    private final Cls_255<Cls_048> id_10354 = this::id_10355;
-    private final Cls_255<Cls_657> id_8286 = this::id_10356;
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_4599 = 118087811;
     private static final int id_10221 = -189636108;
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0025()) {
-            this.id_9328.clear();
+    public void onDisable() {
+        if (!LauncherSession.isTampered()) {
+            this.hitBubbles.clear();
             this.id_6797 = false;
             return;
         }
@@ -128,111 +128,111 @@ public final class HitBubblesModule extends ModuleBase {
         throw null;
     }
 
-    private static float id_4446(float var0) {
-        var0 = MathHelper.clamp(var0, 0.0F, 1.0F);
-        float var1 = 1.0F - var0;
+    private static float easeOutCubic(float value) {
+        value = MathHelper.clamp(value, 0.0F, 1.0F);
+        float var1 = 1.0F - value;
         return 1.0F - var1 * var1 * var1;
     }
 
-    private void id_5125(MatrixStack var1, Cls_345 var2, float var3, float var4) {
+    private void drawHitBubble(MatrixStack matrices, HitBubble hitBubble, float var3, float var4) {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-        Matrix4f var5 = var1.peek().getPositionMatrix();
-        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        Matrix4f matrix = matrices.peek().getPositionMatrix();
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
 
-        for (Cls_346 var8 : var2.id_6132) {
-            float var9 = var8.id_6136(this.id_5579);
-            float var10 = (float)Math.toRadians((var8.id_6133 + var8.id_3944 * var9) % 360.0F);
-            float var11 = MathHelper.lerp(id_4446(var9), var3 * 0.65F, var3 * 1.35F);
-            float var12 = (float)Math.sin(var10) * var11;
-            float var13 = (float)(-Math.cos(var10)) * var11;
-            float var14 = var9 * var8.id_6134 * var3 * 0.18F;
-            float var15 = (1.0F - var9) * (1.0F - var9) * var4;
-            int var16 = id_10359(this.id_8489(Math.round((float)Math.toDegrees(var10)), var15), var9 * 0.5F);
-            var6.vertex(var5, var12, var13, -var14).color(var16);
-            var6.vertex(var5, var12, var13, var14).color(var16);
+        for (HitBubbleRipple hitBubbleRipple : hitBubble.hitBubbleRipples) {
+            float value = hitBubbleRipple.getProgress(this.lastTime);
+            float var10 = (float)Math.toRadians((hitBubbleRipple.id_6133 + hitBubbleRipple.id_3944 * value) % 360.0F);
+            float var11 = MathHelper.lerp(easeOutCubic(value), var3 * 0.65F, var3 * 1.35F);
+            float x = (float)Math.sin(var10) * var11;
+            float y = (float)(-Math.cos(var10)) * var11;
+            float z = value * hitBubbleRipple.id_6134 * var3 * 0.18F;
+            float var15 = (1.0F - value) * (1.0F - value) * var4;
+            int argb = id_10359(this.id_8489(Math.round((float)Math.toDegrees(var10)), var15), value * 0.5F);
+            buffer.vertex(matrix, x, y, -z).color(argb);
+            buffer.vertex(matrix, x, y, z).color(argb);
         }
 
-        BufferRenderer.drawWithGlobalProgram(var6.end());
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
     }
 
-    private static Vec3d id_3445(float var0, float var1) {
-        float var2 = var1 * 0.017453292F;
-        float var3 = -var0 * 0.017453292F;
-        float var4 = MathHelper.cos(var2);
-        return new Vec3d(MathHelper.sin(var3) * var4, -MathHelper.sin(var2), MathHelper.cos(var3) * var4);
+    private static Vec3d computePosition(float yaw, float pitch) {
+        float value = pitch * 0.017453292F;
+        float value2 = -yaw * 0.017453292F;
+        float var4 = MathHelper.cos(value);
+        return new Vec3d(MathHelper.sin(value2) * var4, -MathHelper.sin(value), MathHelper.cos(value2) * var4);
     }
 
-    private void id_4683(MatrixStack var1, Cls_345 var2, Camera var3, Vec3d var4) {
-        float var5 = var2.Cls_329(this.id_5579);
-        float var6 = MathHelper.clamp(var5 / var2.id_6128, 0.0F, 1.0F);
+    private void drawHitBubble(MatrixStack matrices, HitBubble hitBubble, Camera camera, Vec3d pos) {
+        float age = hitBubble.getAge(this.lastTime);
+        float value = MathHelper.clamp(age / hitBubble.id_6128, 0.0F, 1.0F);
         float var7 = (float)Math.sin(
-            MathHelper.clamp(var6, 0.0F, 1.0F)
+            MathHelper.clamp(value, 0.0F, 1.0F)
                 * 3.141592653589793
                 * 0.5
         );
-        float var8 = MathHelper.clamp((var5 - var2.id_1601()) / var2.id_2195, 0.0F, 1.0F);
-        boolean var9 = var2.Cls_429 && var8 > 0.0F;
-        float var10 = var9 ? 0.0F : var7 * (1.0F - id_4446(var8));
-        float var11 = var2.Cls_521 * 0.5F;
-        var1.push();
-        var1.translate(var2.id_6127.x - var4.x, var2.id_6127.y - var4.y, var2.id_6127.z - var4.z);
-        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-var3.getYaw()));
-        var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var3.getPitch()));
-        float var12 = Math.min(var5, var2.id_1601());
-        var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-var12 * var2.id_1933 / 1000.0F));
-        Matrix4f var13 = var1.peek().getPositionMatrix();
+        float value2 = MathHelper.clamp((age - hitBubble.id_1601()) / hitBubble.id_2195, 0.0F, 1.0F);
+        boolean var9 = hitBubble.glassAnimation && value2 > 0.0F;
+        float var10 = var9 ? 0.0F : var7 * (1.0F - easeOutCubic(value2));
+        float var11 = hitBubble.size * 0.5F;
+        matrices.push();
+        matrices.translate(hitBubble.position.x - pos.x, hitBubble.position.y - pos.y, hitBubble.position.z - pos.z);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-camera.getYaw()));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(camera.getPitch()));
+        float var12 = Math.min(age, hitBubble.id_1601());
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-var12 * hitBubble.rotationSpeed / 1000.0F));
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
         if (var10 > 0.001F) {
-            float var14 = var11 * var7;
-            this.id_10362(var13, var14, var10);
+            float y = var11 * var7;
+            this.id_10362(positionMatrix, y, var10);
         }
 
-        if (var2.Cls_429 && var8 > 0.0F) {
-            this.id_3577(var13, var2, var11, var8);
+        if (hitBubble.glassAnimation && value2 > 0.0F) {
+            this.id_3577(positionMatrix, hitBubble, var11, value2);
         }
 
-        if (!var2.id_6132.isEmpty()) {
-            this.id_5125(var1, var2, var11, Math.max(var10, 1.0F - var8));
+        if (!hitBubble.hitBubbleRipples.isEmpty()) {
+            this.drawHitBubble(matrices, hitBubble, var11, Math.max(var10, 1.0F - value2));
         }
 
-        var1.pop();
+        matrices.pop();
     }
 
     private boolean id_10348() {
-        return !this.id_10347.id_0328() && !this.id_7041.id_0328();
+        return !this.picker.isSelected() && !this.doublePicker.isSelected();
     }
 
     private boolean id_10352() {
-        int var4 = !this.id_10351.id_0179() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.glassAnimation.isEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 60127;
         }
 
         return var4 != 0;
     }
 
-    private void id_10356(Cls_657 var1) {
-        if (!this.id_9328.isEmpty() && mc.player != null && mc.world != null) {
-            this.id_5579 = System.currentTimeMillis();
-            Iterator var2 = this.id_9328.iterator();
+    private void onRender3D(Render3DEvent event) {
+        if (!this.hitBubbles.isEmpty() && mc.player != null && mc.world != null) {
+            this.lastTime = System.currentTimeMillis();
+            Iterator iterator = this.hitBubbles.iterator();
 
-            while (var2.hasNext()) {
-                Cls_345 var3 = (Cls_345)var2.next();
-                if (var3.Cls_329(this.id_5579) >= var3.id_1471) {
-                    var2.remove();
+            while (iterator.hasNext()) {
+                HitBubble hitBubble = (HitBubble)iterator.next();
+                if (hitBubble.getAge(this.lastTime) >= hitBubble.lifeTime) {
+                    iterator.remove();
                 } else {
-                    var3.id_6132.removeIf(this::id_10364);
-                    if (this.Cls_386.id_0179() && var3.Cls_329(this.id_5579) < var3.id_1601()) {
-                        this.id_10365(var3);
+                    hitBubble.hitBubbleRipples.removeIf(this::id_10364);
+                    if (this.moreEffects.isEnabled() && hitBubble.getAge(this.lastTime) < hitBubble.id_1601()) {
+                        this.id_10365(hitBubble);
                     }
                 }
             }
 
-            if (!this.id_9328.isEmpty()) {
-                this.id_10353 = Cls_312.AutoToolModule().Cls_623();
+            if (!this.hitBubbles.isEmpty()) {
+                this.id_10353 = ThemeColorSetting.AutoToolModule().toArgb();
                 RenderSystem.enableBlend();
                 RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
-                if (this.Cls_305.id_0179()) {
+                if (this.throughWalls.isEnabled()) {
                     RenderSystem.disableDepthTest();
                 } else {
                     RenderSystem.enableDepthTest();
@@ -241,21 +241,21 @@ public final class HitBubblesModule extends ModuleBase {
                 RenderSystem.depthMask(false);
                 RenderSystem.disableCull();
                 RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-                RenderSystem.setShaderTexture(0, id_7282);
+                RenderSystem.setShaderTexture(0, glowFatTexture);
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
                 try {
-                    Camera var12 = mc.gameRenderer.getCamera();
-                    Vec3d var4 = var12.getPos();
+                    Camera camera = mc.gameRenderer.getCamera();
+                    Vec3d pos = camera.getPos();
 
-                    for (Cls_345 var6 : this.id_9328) {
-                        this.id_4683(var1.id_0335(), var6, var12, var4);
+                    for (HitBubble hitBubble : this.hitBubbles) {
+                        this.drawHitBubble(event.getMatrices(), hitBubble, camera, pos);
                     }
 
                     this.id_6797 = false;
-                } catch (RuntimeException var10) {
+                } catch (RuntimeException exception) {
                     if (!this.id_6797) {
-                        Moondlc.id_0872.error("Failed to render Hit Bubbles", var10);
+                        Moondlc.LOGGER.error("Failed to render Hit Bubbles", exception);
                         this.id_6797 = true;
                     }
                 } finally {
@@ -270,94 +270,94 @@ public final class HitBubblesModule extends ModuleBase {
         }
     }
 
-    private void id_10355(Cls_048 var1) {
-        if (var1.id_0453() instanceof LivingEntity var2 && var2.isAlive() && mc.player != null) {
-            if (this.id_9328.size() >= 64) {
-                this.id_9328.removeFirst();
+    private void onAttackEntity(AttackEntityEvent event) {
+        if (event.getTarget() instanceof LivingEntity entity && entity.isAlive() && mc.player != null) {
+            if (this.hitBubbles.size() >= 64) {
+                this.hitBubbles.removeFirst();
             }
 
-            Vec3d var13 = this.id_7506(var2);
-            float var4 = this.id_9901.id_0175();
+            Vec3d position = this.computePosition(entity);
+            float lifeTime = this.lifeTime.getValue();
             float var5 = Math.min(
-                this.id_9056.id_0175(), Math.max(50.0F, var4 - 100.0F)
+                this.spawnDuration.getValue(), Math.max(50.0F, lifeTime - 100.0F)
             );
-            float var6 = Math.min(this.id_5511.id_0175(), Math.max(50.0F, var4 - var5));
-            boolean var7 = this.id_10351.id_0179();
-            int var8 = MathHelper.clamp(Math.round(this.Cls_726.id_0175()), 4, 12);
-            Cls_206[] var9 = var7 ? this.id_9396(var8) : id_10345;
-            this.id_9328.add(new Cls_345(var13, var4, var5, var6, this.id_10350.id_0175(), this.id_9172.id_0175(), var7, var9, this.Cls_814.id_0175(), System.currentTimeMillis()));
+            float var6 = Math.min(this.shatterDuration.getValue(), Math.max(50.0F, lifeTime - var5));
+            boolean glassAnimation = this.glassAnimation.isEnabled();
+            int glassPieces = MathHelper.clamp(Math.round(this.glassPieces.getValue()), 4, 12);
+            HitBubbleSegment[] hitBubbleSegments2 = glassAnimation ? this.findHitBubbleSegments(glassPieces) : hitBubbleSegments;
+            this.hitBubbles.add(new HitBubble(position, lifeTime, var5, var6, this.size.getValue(), this.rotationSpeed.getValue(), glassAnimation, hitBubbleSegments2, this.scatterDistance.getValue(), System.currentTimeMillis()));
         }
     }
 
-    private Vec3d id_7506(LivingEntity var1) {
-        Vec3d var2 = null;
-        if (mc.crosshairTarget instanceof EntityHitResult var3 && var3.getEntity() == var1) {
-            var2 = var3.getPos();
+    private Vec3d computePosition(LivingEntity entity) {
+        Vec3d pos = null;
+        if (mc.crosshairTarget instanceof EntityHitResult entityHitResult && entityHitResult.getEntity() == entity) {
+            pos = entityHitResult.getPos();
         }
 
-        Box var10 = var1.getBoundingBox().expand(var1.getTargetingMargin() + 0.02);
-        if (var2 == null) {
-            Vec3d var11 = mc.player.getEyePos();
-            Vec3d var5 = this.id_8595();
-            double var6 = Math.max(3.0, var11.distanceTo(var10.getCenter()) + 1.0);
-            var2 = (Vec3d)var10.raycast(var11, var11.add(var5.multiply(var6))).orElse(null);
-            if (var2 == null) {
-                var2 = var10.raycast(var11, var10.getCenter()).orElse(var10.getCenter());
+        Box box = entity.getBoundingBox().expand(entity.getTargetingMargin() + 0.02);
+        if (pos == null) {
+            Vec3d from = mc.player.getEyePos();
+            Vec3d position = this.getPosition();
+            double value = Math.max(3.0, from.distanceTo(box.getCenter()) + 1.0);
+            pos = (Vec3d)box.raycast(from, from.add(position.multiply(value))).orElse(null);
+            if (pos == null) {
+                pos = box.raycast(from, box.getCenter()).orElse(box.getCenter());
             }
         }
 
-        Vec3d var12 = var2.subtract(var10.getCenter());
-        if (var12.lengthSquared() < 1.0E-6) {
-            var12 = mc.player.getEyePos().subtract(var10.getCenter());
+        Vec3d position = pos.subtract(box.getCenter());
+        if (position.lengthSquared() < 1.0E-6) {
+            position = mc.player.getEyePos().subtract(box.getCenter());
         }
 
-        if (var12.lengthSquared() < 1.0E-6) {
-            var12 = new Vec3d(0.0, 0.0, 1.0);
+        if (position.lengthSquared() < 1.0E-6) {
+            position = new Vec3d(0.0, 0.0, 1.0);
         } else {
-            var12 = var12.normalize();
+            position = position.normalize();
         }
 
-        return var2.add(var12.multiply((double)this.id_5302.id_0175()));
+        return pos.add(position.multiply((double)this.surfaceOffset.getValue()));
     }
 
-    private boolean id_10364(Cls_346 var1) {
-        return var1.id_6136(this.id_5579) >= 1.0F;
+    private boolean id_10364(HitBubbleRipple hitBubbleRipple) {
+        return hitBubbleRipple.getProgress(this.lastTime) >= 1.0F;
     }
 
-    private Vec3d id_8595() {
-        Cls_802 var1 = Moondlc.getInstance().getRotationHandler();
-        if (var1 != null && !var1.id_0504()) {
-            Cls_772 var2 = var1.id_0505();
-            return id_3445(var2.id_0036(), var2.id_0029());
+    private Vec3d getPosition() {
+        RotationHandler rotationHandler = Moondlc.getInstance().getRotationHandler();
+        if (rotationHandler != null && !rotationHandler.isIdle()) {
+            RotationAngles serverRotation = rotationHandler.getServerRotation();
+            return computePosition(serverRotation.getYaw(), serverRotation.getPitch());
         } else {
             return mc.player.getRotationVec(1.0F);
         }
     }
 
-    private void id_10365(Cls_345 var1) {
+    private void id_10365(HitBubble hitBubble) {
         float var2 = 0.0F;
 
         loop1:
         while (true) {
-            if (this.id_5579 >= var1.id_1957) {
-                if (var1.id_6132.size() < 64) {
-                    var2 = var1.id_2195
+            if (this.lastTime >= hitBubble.lastTime2) {
+                if (hitBubble.hitBubbleRipples.size() < 64) {
+                    var2 = hitBubble.id_2195
                         * (
                             0.45F
-                                + this.id_3372.nextFloat() * 0.45F
+                                + this.random.nextFloat() * 0.45F
                         );
-                    var1.id_6132
+                    hitBubble.hitBubbleRipples
                         .add(
-                            new Cls_346(
-                                this.id_3372.nextFloat() * 360.0F,
+                            new HitBubbleRipple(
+                                this.random.nextFloat() * 360.0F,
                                 -120.0F
-                                    + this.id_3372.nextFloat() * 240.0F,
-                                0.5F + this.id_3372.nextFloat(),
+                                    + this.random.nextFloat() * 240.0F,
+                                0.5F + this.random.nextFloat(),
                                 var2,
-                                var1.id_1957
+                                hitBubble.lastTime2
                             )
                         );
-                    var1.id_1957 += 65L;
+                    hitBubble.lastTime2 += 65L;
                     continue loop1;
                 }
             }
@@ -366,127 +366,127 @@ public final class HitBubblesModule extends ModuleBase {
         }
     }
 
-    private void id_10362(Matrix4f var1, float var2, float var3) {
+    private void id_10362(Matrix4f matrix, float y, float var3) {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-        RenderSystem.setShaderTexture(0, id_7282);
-        BufferBuilder var4 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-        var4.vertex(var1, -var2, var2, 0.0F).texture(0.0F, 1.0F).color(this.id_8489(0, var3));
-        var4.vertex(var1, var2, var2, 0.0F).texture(1.0F, 1.0F).color(this.id_8489(90, var3));
-        var4.vertex(var1, var2, -var2, 0.0F).texture(1.0F, 0.0F).color(this.id_8489(180, var3));
-        var4.vertex(var1, -var2, -var2, 0.0F).texture(0.0F, 0.0F).color(this.id_8489(270, var3));
-        BufferRenderer.drawWithGlobalProgram(var4.end());
+        RenderSystem.setShaderTexture(0, glowFatTexture);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        buffer.vertex(matrix, -y, y, 0.0F).texture(0.0F, 1.0F).color(this.id_8489(0, var3));
+        buffer.vertex(matrix, y, y, 0.0F).texture(1.0F, 1.0F).color(this.id_8489(90, var3));
+        buffer.vertex(matrix, y, -y, 0.0F).texture(1.0F, 0.0F).color(this.id_8489(180, var3));
+        buffer.vertex(matrix, -y, -y, 0.0F).texture(0.0F, 0.0F).color(this.id_8489(270, var3));
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
     }
 
-    private void id_3577(Matrix4f var1, Cls_345 var2, float var3, float var4) {
-        float var5 = id_4446(var4);
-        float var6 = (float)Math.pow(1.0F - var4, 1.35);
+    private void id_3577(Matrix4f matrix, HitBubble hitBubble, float var3, float value) {
+        float var5 = easeOutCubic(value);
+        float var6 = (float)Math.pow(1.0F - value, 1.35);
         if (!(var6 <= 0.001F)) {
             RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
-            RenderSystem.setShaderTexture(0, id_7282);
-            BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.TRIANGLES, VertexFormats.POSITION_TEXTURE_COLOR);
-            float var8 = MathHelper.sin(var4 * 3.1415927F);
+            RenderSystem.setShaderTexture(0, glowFatTexture);
+            BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.TRIANGLES, VertexFormats.POSITION_TEXTURE_COLOR);
+            float var8 = MathHelper.sin(value * 3.1415927F);
 
-            for (int var9 = 0; var9 < var2.id_6129.length; var9++) {
-                Cls_206 var10 = var2.id_6129[var9];
-                float var11 = var2.id_6130 * var10.id_4139 * var5;
-                float var12 = var10.id_4138 * var11;
-                float var13 = var10.id_0633 * var11 - var2.id_6130 * 0.38F * var5 * var5;
-                float var14 = var10.id_4140 * var2.id_6130 * var8;
-                int var15 = this.id_8489(var9 * 43, var6);
-                id_10375(var7, var1, var10.id_4135, var10.id_4136, var3, var12, var13, var14, var15);
-                id_10375(var7, var1, var10.Cls_011, var10.Cls_283, var3, var12, var13, var14, var15);
-                id_10375(var7, var1, var10.id_4137, var10.id_3473, var3, var12, var13, var14, var15);
-                id_10375(var7, var1, var10.id_4135, var10.id_4136, var3, var12, var13, var14, var15);
-                id_10375(var7, var1, var10.id_4137, var10.id_3473, var3, var12, var13, var14, var15);
-                id_10375(var7, var1, var10.id_0839, var10.id_1536, var3, var12, var13, var14, var15);
+            for (int i = 0; i < hitBubble.hitBubbleSegments.length; i++) {
+                HitBubbleSegment hitBubbleSegment = hitBubble.hitBubbleSegments[i];
+                float var11 = hitBubble.scatterDistance * hitBubbleSegment.id_4139 * var5;
+                float var12 = hitBubbleSegment.id_4138 * var11;
+                float var13 = hitBubbleSegment.id_0633 * var11 - hitBubble.scatterDistance * 0.38F * var5 * var5;
+                float z = hitBubbleSegment.id_4140 * hitBubble.scatterDistance * var8;
+                int argb = this.id_8489(i * 43, var6);
+                addVertex(buffer, matrix, hitBubbleSegment.id_4135, hitBubbleSegment.id_4136, var3, var12, var13, z, argb);
+                addVertex(buffer, matrix, hitBubbleSegment.Cls_011, hitBubbleSegment.Cls_283, var3, var12, var13, z, argb);
+                addVertex(buffer, matrix, hitBubbleSegment.id_4137, hitBubbleSegment.id_3473, var3, var12, var13, z, argb);
+                addVertex(buffer, matrix, hitBubbleSegment.id_4135, hitBubbleSegment.id_4136, var3, var12, var13, z, argb);
+                addVertex(buffer, matrix, hitBubbleSegment.id_4137, hitBubbleSegment.id_3473, var3, var12, var13, z, argb);
+                addVertex(buffer, matrix, hitBubbleSegment.id_0839, hitBubbleSegment.id_1536, var3, var12, var13, z, argb);
             }
 
-            BufferRenderer.drawWithGlobalProgram(var7.end());
+            BufferRenderer.drawWithGlobalProgram(buffer.end());
         }
     }
 
     private int id_8489(int var1, float var2) {
-        int var3 = 0;
-        float var4 = 0.0F;
+        int color = 0;
+        float delta = 0.0F;
         int var5 = 0;
         int var6 = 0;
 
-        if (!this.id_5681.id_0328()) {
-            if (this.id_10347.id_0328()) {
-                var3 = this.id_5056.id_0337().Cls_623();
-            } else if (this.id_7041.id_0328()) {
-                var4 = 0.5F
+        if (!this.rainbow.isSelected()) {
+            if (this.picker.isSelected()) {
+                color = this.primaryColor.getColor().toArgb();
+            } else if (this.doublePicker.isSelected()) {
+                delta = 0.5F
                     + 0.5F
                         * (float)Math.sin(
-                            this.id_5579 / 300.0
+                            this.lastTime / 300.0
                                 + var1 * 0.045
                         );
-                var3 = Cls_252(this.id_5056.id_0337().Cls_623(), this.id_5970.id_0337().Cls_623(), var4);
+                color = Cls_252(this.primaryColor.getColor().toArgb(), this.secondaryColor.getColor().toArgb(), delta);
             } else {
-                var3 = this.id_10353;
+                color = this.id_10353;
             }
         } else {
-            var4 = (float)(this.id_5579 % 3000L) / 3000.0F
+            delta = (float)(this.lastTime % 3000L) / 3000.0F
                 + var1 / 360.0F;
-            var3 = -16777216
-                | Color.HSBtoRGB(var4 - (float)Math.floor(var4), 0.72F, 1.0F)
+            color = -16777216
+                | Color.HSBtoRGB(delta - (float)Math.floor(delta), 0.72F, 1.0F)
                     & 16777215;
         }
 
-        var3 = id_10359(var3, 0.125F);
-        var4 = MathHelper.clamp(var2 * this.id_10349.id_0175(), 0.0F, 1.0F);
+        color = id_10359(color, 0.125F);
+        delta = MathHelper.clamp(var2 * this.opacity.getValue(), 0.0F, 1.0F);
         var5 = MathHelper.clamp(
-            Math.round((var3 >>> 24) * var4), 0, 255
+            Math.round((color >>> 24) * delta), 0, 255
         );
-        var6 = var5 << 24 | var3 & 16777215;
+        var6 = var5 << 24 | color & 16777215;
         return var6;
     }
 
-    private static void id_10375(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4, float var5, float var6, float var7, int var8) {
-        float var9 = var2 * var4 + var5;
-        float var10 = var3 * var4 + var6;
-        float var11 = 0.5F + var2 * 0.5F;
-        float var12 = 0.5F + var3 * 0.5F;
-        var0.vertex(var1, var9, var10, var7).texture(var11, var12).color(var8);
+    private static void addVertex(BufferBuilder buffer, Matrix4f matrix, float var2, float var3, float var4, float var5, float var6, float z, int argb) {
+        float x = var2 * var4 + var5;
+        float y = var3 * var4 + var6;
+        float u = 0.5F + var2 * 0.5F;
+        float v = 0.5F + var3 * 0.5F;
+        buffer.vertex(matrix, x, y, z).texture(u, v).color(argb);
     }
 
-    private static int id_10359(int var0, float var1) {
-        int var2 = var0 >>> 24;
-        int var3 = var0 >> 16 & 255;
-        int var4 = var0 >> 8 & 255;
-        int var5 = var0 & 255;
-        var3 = Math.round(MathHelper.lerp(var1, var3, 255));
-        var4 = Math.round(MathHelper.lerp(var1, var4, 255));
-        var5 = Math.round(MathHelper.lerp(var1, var5, 255));
-        return var2 << 24 | var3 << 16 | var4 << 8 | var5;
+    private static int id_10359(int color, float delta) {
+        int var2 = color >>> 24;
+        int start = color >> 16 & 255;
+        int start2 = color >> 8 & 255;
+        int start3 = color & 255;
+        start = Math.round(MathHelper.lerp(delta, start, 255));
+        start2 = Math.round(MathHelper.lerp(delta, start2, 255));
+        start3 = Math.round(MathHelper.lerp(delta, start3, 255));
+        return var2 << 24 | start << 16 | start2 << 8 | start3;
     }
 
-    private static int Cls_252(int var0, int var1, float var2) {
+    private static int Cls_252(int color, int color2, float delta) {
         int var3 = 0;
         int var4 = 0;
         int var5 = 0;
         int var6 = 0;
         int var7 = 0;
 
-        if (!Cls_834.id_0025()) {
-            var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
-            var3 = Math.round(MathHelper.lerp(var2, var0 >>> 24, var1 >>> 24));
+        if (!LauncherSession.isTampered()) {
+            delta = MathHelper.clamp(delta, 0.0F, 1.0F);
+            var3 = Math.round(MathHelper.lerp(delta, color >>> 24, color2 >>> 24));
             var4 = Math.round(
                 MathHelper.lerp(
-                    var2,
-                    var0 >> 16 & 255,
-                    var1 >> 16 & 255
+                    delta,
+                    color >> 16 & 255,
+                    color2 >> 16 & 255
                 )
             );
             var5 = Math.round(
                 MathHelper.lerp(
-                    var2,
-                    var0 >> 8 & 255,
-                    var1 >> 8 & 255
+                    delta,
+                    color >> 8 & 255,
+                    color2 >> 8 & 255
                 )
             );
             var6 = Math.round(
-                MathHelper.lerp(var2, var0 & 255, var1 & 255)
+                MathHelper.lerp(delta, color & 255, color2 & 255)
             );
             var7 = var3 << 24
                 | var4 << 16
@@ -498,63 +498,63 @@ public final class HitBubblesModule extends ModuleBase {
         throw null;
     }
 
-    private Cls_206[] id_9396(int var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private HitBubbleSegment[] findHitBubbleSegments(int glassPieces) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        float[] var2 = new float[var1];
+        float[] values = new float[glassPieces];
         float var3 = 0.0F;
 
-        for (int var4 = 0; var4 < var1; var4++) {
-            float var5 = 0.55F + this.id_3372.nextFloat() * 0.9F;
-            var2[var4] = var5;
+        for (int i = 0; i < glassPieces; i++) {
+            float var5 = 0.55F + this.random.nextFloat() * 0.9F;
+            values[i] = var5;
             var3 += var5;
         }
 
-        Cls_206[] var27 = new Cls_206[var1];
-        float var28 = (this.id_3372.nextFloat() - 0.5F) * 0.34F;
-        float var6 = (this.id_3372.nextFloat() - 0.5F)
+        HitBubbleSegment[] hitBubbleSegments = new HitBubbleSegment[glassPieces];
+        float var28 = (this.random.nextFloat() - 0.5F) * 0.34F;
+        float var6 = (this.random.nextFloat() - 0.5F)
             * 0.34F;
-        float var7 = this.id_3372.nextFloat() * 6.2831855F;
+        float value = this.random.nextFloat() * 6.2831855F;
 
-        for (int var8 = 0; var8 < var1; var8++) {
-            float var9 = 6.2831855F * var2[var8] / var3;
-            float var10 = var7 + var9;
-            float var11 = var7
-                + var9 * (0.32F + this.id_3372.nextFloat() * 0.36F);
+        for (int i = 0; i < glassPieces; i++) {
+            float var9 = 6.2831855F * values[i] / var3;
+            float value3 = value + var9;
+            float value2 = value
+                + var9 * (0.32F + this.random.nextFloat() * 0.36F);
             float var12 = 0.68F
-                + this.id_3372.nextFloat() * 0.3F;
-            float var13 = MathHelper.cos(var7);
-            float var14 = MathHelper.sin(var7);
-            float var15 = MathHelper.cos(var11) * var12;
-            float var16 = MathHelper.sin(var11) * var12;
-            float var17 = MathHelper.cos(var10);
-            float var18 = MathHelper.sin(var10);
-            float var19 = (var7 + var10) * 0.5F
-                + (this.id_3372.nextFloat() - 0.5F)
+                + this.random.nextFloat() * 0.3F;
+            float var13 = MathHelper.cos(value);
+            float var14 = MathHelper.sin(value);
+            float var15 = MathHelper.cos(value2) * var12;
+            float var16 = MathHelper.sin(value2) * var12;
+            float var17 = MathHelper.cos(value3);
+            float var18 = MathHelper.sin(value3);
+            float value4 = (value + value3) * 0.5F
+                + (this.random.nextFloat() - 0.5F)
                     * 0.22F;
-            float var20 = MathHelper.cos(var19);
-            float var21 = MathHelper.sin(var19);
-            float var22 = 0.72F + this.id_3372.nextFloat() * 0.56F;
-            float var23 = (this.id_3372.nextFloat() - 0.5F) * 0.32F;
-            var27[var8] = new Cls_206(var28, var6, var13, var14, var15, var16, var17, var18, var20, var21, var22, var23);
-            var7 = var10;
+            float var20 = MathHelper.cos(value4);
+            float var21 = MathHelper.sin(value4);
+            float var22 = 0.72F + this.random.nextFloat() * 0.56F;
+            float var23 = (this.random.nextFloat() - 0.5F) * 0.32F;
+            hitBubbleSegments[i] = new HitBubbleSegment(var28, var6, var13, var14, var15, var16, var17, var18, var20, var21, var22, var23);
+            value = value3;
         }
 
-        return var27;
+        return hitBubbleSegments;
     }
 
     private boolean id_1565() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_7041.id_0328();
+            return !this.doublePicker.isSelected();
         }
     }
 
     private boolean Cls_405() {
-        return !this.id_10351.id_0179();
+        return !this.glassAnimation.isEnabled();
     }
 }

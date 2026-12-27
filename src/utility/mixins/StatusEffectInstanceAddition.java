@@ -1,10 +1,10 @@
 package us.movy.moondlc.utility.mixins;
 
-import us.m0vy.moondlc.m0vyguard.id_11719;
-import us.m0vy.moondlc.m0vyguard.Cls_740;
+import us.m0vy.moondlc.m0vyguard.StatusEffectMarker;
+import us.m0vy.moondlc.m0vyguard.Animation;
 
 public interface StatusEffectInstanceAddition {
-    Cls_740 moondlc$getAnimPotion();
+    Animation moondlc$getAnimPotion();
 
-    id_11719 moondlc$getTimeAnimation();
+    StatusEffectMarker moondlc$getTimeAnimation();
 }

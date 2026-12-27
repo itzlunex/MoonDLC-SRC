@@ -5,7 +5,7 @@ import net.minecraft.client.util.math.MatrixStack;
 public class id_1358 {
     private static final id_1358 INSTANCE = new id_1358();
 
-    public static id_1358 id_7368() {
+    public static id_1358 getInstance() {
         return INSTANCE;
     }
 

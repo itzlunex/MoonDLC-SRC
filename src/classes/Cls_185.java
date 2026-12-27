@@ -5,19 +5,19 @@ import net.minecraft.client.render.VertexFormat;
 import net.minecraft.util.Identifier;
 import net.minecraft.client.gl.ShaderProgram;
 
-public class Cls_185 extends Cls_733 {
-    public Cls_185(Identifier var1, VertexFormat var2) {
-        super(var1, var2);
+public class Cls_185 extends ShaderProgramHandle {
+    public Cls_185(Identifier identifier, VertexFormat positionTextureColor) {
+        super(identifier, positionTextureColor);
     }
 
     @Override
-    public void Cls_756(ShaderProgram var1) {
-        if (Cls_834.id_0025()) {
+    public void Cls_756(ShaderProgram shaderProgram) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (ChamsModule.id_3561 != null) {
-            ChamsModule.id_3561.id_2120(var1, Color.WHITE, 0.0F);
+        if (ChamsModule.instance != null) {
+            ChamsModule.instance.setTintUniforms(shaderProgram, Color.WHITE, 0.0F);
         }
     }
 }

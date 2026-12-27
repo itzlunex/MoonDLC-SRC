@@ -16,68 +16,68 @@ import net.minecraft.client.gui.screen.ingame.GenericContainerScreen;
 import net.minecraft.component.ComponentMap;
 import net.minecraft.component.DataComponentTypes;
 
-@ModuleInfo(name = "Chest Stealer", category = ModuleCategory.id_2774, desc = "Automatically takes selected items from containers")
+@ModuleInfo(name = "Chest Stealer", category = ModuleCategory.PLAYER, desc = "Automatically takes selected items from containers")
 public class ChestStealerModule extends ModuleBase {
-    private final Cls_366 id_9147 = new Cls_366(this, "Start Delay")
-        .id_0154(0.0F)
-        .id_0155(1000.0F)
-        .id_0156(25.0F)
-        .id_0157(150.0F);
-    private final Cls_366 id_2071 = new Cls_366(this, "Item Delay")
-        .id_0154(0.0F)
-        .id_0155(500.0F)
-        .id_0156(5.0F)
-        .id_0157(90.0F);
-    private final Cls_366 id_5363 = new Cls_366(this, "Delay Randomness")
-        .id_0154(0.0F)
-        .id_0155(200.0F)
-        .id_0156(5.0F)
-        .id_0157(25.0F);
-    private final Cls_366 TrapEscaperModule = new Cls_366(this, "Items Per Cycle").id_0154(1.0F).id_0155(9.0F).id_0156(1.0F).id_0157(1.0F);
-    private final Cls_575 id_9148 = new Cls_575(this, "Order");
-    private final Cls_743 id_8402 = new Cls_743(this.id_9148, "Sequential").id_1416();
-    private final Cls_743 id_5067 = new Cls_743(this.id_9148, "Reverse");
-    private final Cls_743 id_9149 = new Cls_743(this.id_9148, "Random");
-    private final Cls_575 id_2786 = new Cls_575(this, "Filter");
-    private final Cls_743 id_9150 = new Cls_743(this.id_2786, "All").id_1416();
-    private final Cls_743 id_2069 = new Cls_743(this.id_2786, "Selected");
-    private final Cls_019 id_3515 = new Cls_019(this, "Item Categories", this::id_8874).id_0528(true);
-    private final Cls_658 id_9151 = new Cls_658(this.id_3515, "Weapons").id_0577();
-    private final Cls_658 id_9152 = new Cls_658(this.id_3515, "Armor").id_0577();
-    private final Cls_658 id_6640 = new Cls_658(this.id_3515, "Tools").id_0577();
-    private final Cls_658 id_7297 = new Cls_658(this.id_3515, "Food").id_0577();
-    private final Cls_658 Cls_081 = new Cls_658(this.id_3515, "Blocks").id_0577();
-    private final Cls_658 id_9153 = new Cls_658(this.id_3515, "Potions").id_0577();
-    private final Cls_658 id_7874 = new Cls_658(this.id_3515, "Utilities").id_0577();
-    private final Cls_658 id_9154 = new Cls_658(this.id_3515, "Other");
-    private final Cls_214 id_9155 = new Cls_214(this, "Auto Close").id_0305(true);
-    private final Cls_366 id_8129 = new Cls_366(this, "Close Delay", this::id_7669)
-        .id_0154(0.0F)
-        .id_0155(1000.0F)
-        .id_0156(25.0F)
-        .id_0157(150.0F);
-    private final Cls_214 id_8302 = new Cls_214(this, "Stop When Full").id_0305(true);
-    private int id_9091 = -2147483648;
-    private long id_0229;
+    private final SliderSetting startDelay = new SliderSetting(this, "Start Delay")
+        .min(0.0F)
+        .max(1000.0F)
+        .step(25.0F)
+        .defaultValue(150.0F);
+    private final SliderSetting itemDelay = new SliderSetting(this, "Item Delay")
+        .min(0.0F)
+        .max(500.0F)
+        .step(5.0F)
+        .defaultValue(90.0F);
+    private final SliderSetting delayRandomness = new SliderSetting(this, "Delay Randomness")
+        .min(0.0F)
+        .max(200.0F)
+        .step(5.0F)
+        .defaultValue(25.0F);
+    private final SliderSetting itemsPerCycle = new SliderSetting(this, "Items Per Cycle").min(1.0F).max(9.0F).step(1.0F).defaultValue(1.0F);
+    private final ModeSetting order = new ModeSetting(this, "Order");
+    private final ModeOption sequential = new ModeOption(this.order, "Sequential").select();
+    private final ModeOption reverse = new ModeOption(this.order, "Reverse");
+    private final ModeOption random = new ModeOption(this.order, "Random");
+    private final ModeSetting filter = new ModeSetting(this, "Filter");
+    private final ModeOption all = new ModeOption(this.filter, "All").select();
+    private final ModeOption selected = new ModeOption(this.filter, "Selected");
+    private final MultiSelectSetting itemCategories = new MultiSelectSetting(this, "Item Categories", this::id_8874).id_0528(true);
+    private final MultiSelectOption weapons = new MultiSelectOption(this.itemCategories, "Weapons").select();
+    private final MultiSelectOption armor = new MultiSelectOption(this.itemCategories, "Armor").select();
+    private final MultiSelectOption tools = new MultiSelectOption(this.itemCategories, "Tools").select();
+    private final MultiSelectOption food = new MultiSelectOption(this.itemCategories, "Food").select();
+    private final MultiSelectOption blocks = new MultiSelectOption(this.itemCategories, "Blocks").select();
+    private final MultiSelectOption potions = new MultiSelectOption(this.itemCategories, "Potions").select();
+    private final MultiSelectOption utilities = new MultiSelectOption(this.itemCategories, "Utilities").select();
+    private final MultiSelectOption other = new MultiSelectOption(this.itemCategories, "Other");
+    private final BooleanSetting autoClose = new BooleanSetting(this, "Auto Close").defaultValue(true);
+    private final SliderSetting closeDelay = new SliderSetting(this, "Close Delay", this::id_7669)
+        .min(0.0F)
+        .max(1000.0F)
+        .step(25.0F)
+        .defaultValue(150.0F);
+    private final BooleanSetting stopWhenFull = new BooleanSetting(this, "Stop When Full").defaultValue(true);
+    private int syncId = -2147483648;
+    private long lastTime;
     private long id_9156;
-    private long id_9157;
-    private final Cls_255<Cls_024> id_9158 = this::id_9159;
+    private long lastTime2;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_9160 = -2071056097;
     private static final int id_6212 = 953665365;
 
     @Override
-    public void nt() {
-        this.id_9164();
+    public void onEnable() {
+        this.reset();
     }
 
     @Override
-    public void nc() {
-        this.id_9164();
+    public void onDisable() {
+        this.reset();
     }
 
     private boolean id_7669() {
-        int var5 = !this.id_9155.id_0179() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = !this.autoClose.isEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 39868;
         }
 
@@ -85,24 +85,24 @@ public class ChestStealerModule extends ModuleBase {
     }
 
     private boolean id_8874() {
-        int var4 = !this.id_2786.id_1907("Selected") ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.filter.isSelected("Selected") ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 49034;
         }
 
         return var4 != 0;
     }
 
-    private boolean id_0299(GenericContainerScreenHandler var1, ItemStack var2) {
-        if (Cls_834.id_0025()) {
+    private boolean id_0299(GenericContainerScreenHandler genericContainerScreenHandler, ItemStack otherStack) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        int var3 = var1.getRows() * 9;
+        int index2 = genericContainerScreenHandler.getRows() * 9;
 
-        for (int var4 = var3; var4 < var1.slots.size(); var4++) {
-            ItemStack var5 = var1.getSlot(var4).getStack();
-            if (var5.isEmpty() || ItemStack.areItemsAndComponentsEqual(var5, var2) && var5.getCount() < var5.getMaxCount()) {
+        for (int index = index2; index < genericContainerScreenHandler.slots.size(); index++) {
+            ItemStack stack = genericContainerScreenHandler.getSlot(index).getStack();
+            if (stack.isEmpty() || ItemStack.areItemsAndComponentsEqual(stack, otherStack) && stack.getCount() < stack.getMaxCount()) {
                 return true;
             }
         }
@@ -110,117 +110,117 @@ public class ChestStealerModule extends ModuleBase {
         return false;
     }
 
-    private void id_9166(GenericContainerScreenHandler var1, long var2) {
-        if (this.id_9155.id_0179()) {
-            if (this.id_9157 == 0L) {
-                this.id_9157 = var2;
+    private void id_9166(GenericContainerScreenHandler genericContainerScreenHandler, long now) {
+        if (this.autoClose.isEnabled()) {
+            if (this.lastTime2 == 0L) {
+                this.lastTime2 = now;
             }
 
-            if (var2 - this.id_9157 >= Math.round(this.id_8129.id_1840())) {
+            if (now - this.lastTime2 >= Math.round(this.closeDelay.getCurrentValue())) {
                 mc.player.closeHandledScreen();
-                this.id_9164();
+                this.reset();
             }
         }
     }
 
-    private boolean id_7568(ItemStack var1) {
-        if (var1.isEmpty()) {
+    private boolean id_7568(ItemStack stack) {
+        if (stack.isEmpty()) {
             return false;
-        } else if (this.id_9150.id_0328()) {
+        } else if (this.all.isSelected()) {
             return true;
         } else {
-            Item var2 = var1.getItem();
-            if (var2 instanceof SwordItem) {
-                return this.id_9151.id_0525();
-            } else if (var2 instanceof ArmorItem) {
-                return this.id_9152.id_0525();
-            } else if (var2 instanceof MiningToolItem) {
-                return this.id_6640.id_0525();
-            } else if (var1.getComponents().contains(DataComponentTypes.FOOD)) {
-                return this.id_7297.id_0525();
-            } else if (var2 instanceof BlockItem) {
-                return this.Cls_081.id_0525();
-            } else if (var2 instanceof PotionItem) {
-                return this.id_9153.id_0525();
+            Item item = stack.getItem();
+            if (item instanceof SwordItem) {
+                return this.weapons.isSelected();
+            } else if (item instanceof ArmorItem) {
+                return this.armor.isSelected();
+            } else if (item instanceof MiningToolItem) {
+                return this.tools.isSelected();
+            } else if (stack.getComponents().contains(DataComponentTypes.FOOD)) {
+                return this.food.isSelected();
+            } else if (item instanceof BlockItem) {
+                return this.blocks.isSelected();
+            } else if (item instanceof PotionItem) {
+                return this.potions.isSelected();
             } else {
-                return var2 != Items.ENDER_PEARL
-                        && var2 != Items.TOTEM_OF_UNDYING
-                        && var2 != Items.FIREWORK_ROCKET
-                        && var2 != Items.GOLDEN_APPLE
-                        && var2 != Items.ENCHANTED_GOLDEN_APPLE
-                    ? this.id_9154.id_0525()
-                    : this.id_7874.id_0525();
+                return item != Items.ENDER_PEARL
+                        && item != Items.TOTEM_OF_UNDYING
+                        && item != Items.FIREWORK_ROCKET
+                        && item != Items.GOLDEN_APPLE
+                        && item != Items.ENCHANTED_GOLDEN_APPLE
+                    ? this.other.isSelected()
+                    : this.utilities.isSelected();
             }
         }
     }
 
-    private void id_9164() {
-        this.id_9091 = -2147483648;
-        this.id_0229 = 0L;
+    private void reset() {
+        this.syncId = -2147483648;
+        this.lastTime = 0L;
         this.id_9156 = 0L;
-        this.id_9157 = 0L;
+        this.lastTime2 = 0L;
     }
 
-    private void id_9159(Cls_024 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onTick(TickEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (mc.player != null && mc.interactionManager != null && mc.currentScreen instanceof GenericContainerScreen && mc.player.currentScreenHandler instanceof GenericContainerScreenHandler var2) {
-            long var14 = System.currentTimeMillis();
-            if (var2.syncId != this.id_9091) {
-                this.id_9091 = var2.syncId;
-                this.id_0229 = var14;
-                this.id_9156 = var14 + Math.round(this.id_9147.id_1840());
-                this.id_9157 = 0L;
+        if (mc.player != null && mc.interactionManager != null && mc.currentScreen instanceof GenericContainerScreen && mc.player.currentScreenHandler instanceof GenericContainerScreenHandler genericContainerScreenHandler) {
+            long now = System.currentTimeMillis();
+            if (genericContainerScreenHandler.syncId != this.syncId) {
+                this.syncId = genericContainerScreenHandler.syncId;
+                this.lastTime = now;
+                this.id_9156 = now + Math.round(this.startDelay.getCurrentValue());
+                this.lastTime2 = 0L;
             }
 
-            if (var14 >= this.id_0229 + Math.round(this.id_9147.id_1840()) && var14 >= this.id_9156) {
+            if (now >= this.lastTime + Math.round(this.startDelay.getCurrentValue()) && now >= this.id_9156) {
                 int var5 = 0;
-                int var6 = Math.round(this.TrapEscaperModule.id_1840());
+                int itemsPerCycle = Math.round(this.itemsPerCycle.getCurrentValue());
 
-                while (var5 < var6) {
-                    int var7 = this.id_3663(var2);
-                    if (var7 == -1) {
-                        this.id_9166(var2, var14);
+                while (var5 < itemsPerCycle) {
+                    int slotId = this.computeIndex(genericContainerScreenHandler);
+                    if (slotId == -1) {
+                        this.id_9166(genericContainerScreenHandler, now);
                         return;
                     }
 
-                    mc.interactionManager.clickSlot(var2.syncId, var7, 0, SlotActionType.QUICK_MOVE, mc.player);
+                    mc.interactionManager.clickSlot(genericContainerScreenHandler.syncId, slotId, 0, SlotActionType.QUICK_MOVE, mc.player);
                     var5++;
-                    if (this.id_2071.id_1840() > 0.0F) {
+                    if (this.itemDelay.getCurrentValue() > 0.0F) {
                         break;
                     }
                 }
 
-                this.id_9157 = 0L;
-                long var15 = Math.round(this.id_5363.id_1840());
-                long var9 = var15 == 0L ? 0L : ThreadLocalRandom.current().nextLong(-var15, var15 + 1L);
-                this.id_9156 = var14 + Math.max(0L, Math.round(this.id_2071.id_1840()) + var9);
+                this.lastTime2 = 0L;
+                long delayRandomness = Math.round(this.delayRandomness.getCurrentValue());
+                long var9 = delayRandomness == 0L ? 0L : ThreadLocalRandom.current().nextLong(-delayRandomness, delayRandomness + 1L);
+                this.id_9156 = now + Math.max(0L, Math.round(this.itemDelay.getCurrentValue()) + var9);
             }
         } else {
-            this.id_9164();
+            this.reset();
         }
     }
 
-    private int id_3663(GenericContainerScreenHandler var1) {
-        int var2 = var1.getRows() * 9;
-        if (this.id_9149.id_0328()) {
+    private int computeIndex(GenericContainerScreenHandler genericContainerScreenHandler) {
+        int var2 = genericContainerScreenHandler.getRows() * 9;
+        if (this.random.isSelected()) {
             int var8 = ThreadLocalRandom.current().nextInt(var2);
 
-            for (int var9 = 0; var9 < var2; var9++) {
-                int var5 = (var8 + var9) % var2;
-                if (this.id_9177(var1, var5)) {
-                    return var5;
+            for (int i = 0; i < var2; i++) {
+                int index = (var8 + i) % var2;
+                if (this.shouldTake(genericContainerScreenHandler, index)) {
+                    return index;
                 }
             }
 
             return -1;
         } else {
-            for (int var3 = 0; var3 < var2; var3++) {
-                int var4 = this.id_5067.id_0328() ? var2 - 1 - var3 : var3;
-                if (this.id_9177(var1, var4)) {
-                    return var4;
+            for (int i = 0; i < var2; i++) {
+                int index = this.reverse.isSelected() ? var2 - 1 - i : i;
+                if (this.shouldTake(genericContainerScreenHandler, index)) {
+                    return index;
                 }
             }
 
@@ -228,8 +228,8 @@ public class ChestStealerModule extends ModuleBase {
         }
     }
 
-    private boolean id_9177(GenericContainerScreenHandler var1, int var2) {
-        ItemStack var3 = var1.getSlot(var2).getStack();
-        return this.id_7568(var3) && (!this.id_8302.id_0179() || this.id_0299(var1, var3));
+    private boolean shouldTake(GenericContainerScreenHandler genericContainerScreenHandler, int index) {
+        ItemStack stack = genericContainerScreenHandler.getSlot(index).getStack();
+        return this.id_7568(stack) && (!this.stopWhenFull.isEnabled() || this.id_0299(genericContainerScreenHandler, stack));
     }
 }

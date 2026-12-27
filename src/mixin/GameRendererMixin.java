@@ -18,17 +18,17 @@ public abstract class GameRendererMixin {
         at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4f;perspective(FFFF)Lorg/joml/Matrix4f;")
     )
     private Matrix4f moondlc$onPerspective(Matrix4f instance, float fovy, float aspect, float zNear, float zFar) {
-        AspectRatioModule ar = AspectRatioModule.id_2979();
-        if (ar != null && ar.id_0007()) {
-            return instance.perspective(fovy, ar.id_2980(), zNear, zFar);
+        AspectRatioModule ar = AspectRatioModule.getInstance();
+        if (ar != null && ar.isEnabled()) {
+            return instance.perspective(fovy, ar.getAspectRatio(), zNear, zFar);
         }
         return instance.perspective(fovy, aspect, zNear, zFar);
     }
 
     @Inject(method = "tiltViewWhenHurt", at = @At("HEAD"), cancellable = true)
     private void moondlc$onTiltViewWhenHurt(MatrixStack matrices, float tickDelta, CallbackInfo ci) {
-        NoHurtCamModule nhc = NoHurtCamModule.id_6160();
-        if (nhc != null && nhc.id_0007()) {
+        NoHurtCamModule nhc = NoHurtCamModule.getInstance();
+        if (nhc != null && nhc.isEnabled()) {
             ci.cancel();
         }
     }

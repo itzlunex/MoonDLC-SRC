@@ -21,76 +21,76 @@ import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
 import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.LookAndOnGround;
 import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 
-@ModuleInfo(name = "Disabler", category = ModuleCategory.id_2774, desc = "Packet and movement spoofs for specific anticheats")
+@ModuleInfo(name = "Disabler", category = ModuleCategory.PLAYER, desc = "Packet and movement spoofs for specific anticheats")
 public class DisablerModule extends ModuleBase {
-    private final Cls_214 Cls_695 = new Cls_214(this, "FunSky").id_0305(false);
-    private final Cls_214 Cls_050 = new Cls_214(this, "CancelHandSwing").id_0305(false);
-    private final Cls_214 id_8713 = new Cls_214(this, "CancelPlayerAction").id_0305(false);
-    private final Cls_214 id_8714 = new Cls_214(this, "NoSprint").id_0305(false);
-    private final Cls_214 id_8715 = new Cls_214(this, "PingSpoof").id_0305(false);
-    private final Cls_366 id_8716 = new Cls_366(this, "Delay", this::id_7253)
-        .id_0154(100.0F)
-        .id_0155(4000.0F)
-        .id_0156(50.0F)
-        .id_0157(1000.0F);
-    private final Cls_214 id_8717 = new Cls_214(this, "RoyalPixels").id_0305(false);
-    private final Cls_214 id_4089 = new Cls_214(this, "NoRotationDisabler").id_0305(false);
-    private final Cls_575 id_0736 = new Cls_575(this, "RotMode", this::id_7026);
-    private final Cls_743 id_8718 = new Cls_743(this.id_0736, "Zero");
-    private final Cls_743 id_8719 = new Cls_743(this.id_0736, "OffsetYaw");
-    private final Cls_366 id_0090 = new Cls_366(this, "OffsetAmount", this::id_8720)
-        .id_0154(-180.0F)
-        .id_0155(180.0F)
-        .id_0156(1.0F)
-        .id_0157(6.0F);
-    private final Cls_214 id_8721 = new Cls_214(this, "MatrixElytraSpoofs").id_0305(false);
-    private final Cls_214 id_8722 = new Cls_214(this, "HAC").id_0305(false);
-    private final Cls_214 id_8723 = new Cls_214(this, "AAC5").id_0305(false);
-    private final List<id_0672> id_3833 = new ArrayList<>();
-    private long id_0786;
-    private long id_8709;
-    private long id_3165;
-    private boolean id_6374;
-    private boolean id_8724;
-    private final Cls_255<Cls_261> id_1116 = this::id_8725;
-    private final Cls_255<Cls_729> id_8726 = this::Cls_070;
-    private final Cls_255<Cls_024> id_8727 = this::id_8728;
+    private final BooleanSetting funSky = new BooleanSetting(this, "FunSky").defaultValue(false);
+    private final BooleanSetting cancelHandSwing = new BooleanSetting(this, "CancelHandSwing").defaultValue(false);
+    private final BooleanSetting cancelPlayerAction = new BooleanSetting(this, "CancelPlayerAction").defaultValue(false);
+    private final BooleanSetting noSprint = new BooleanSetting(this, "NoSprint").defaultValue(false);
+    private final BooleanSetting pingSpoof = new BooleanSetting(this, "PingSpoof").defaultValue(false);
+    private final SliderSetting delay = new SliderSetting(this, "Delay", this::id_7253)
+        .min(100.0F)
+        .max(4000.0F)
+        .step(50.0F)
+        .defaultValue(1000.0F);
+    private final BooleanSetting royalPixels = new BooleanSetting(this, "RoyalPixels").defaultValue(false);
+    private final BooleanSetting noRotationDisabler = new BooleanSetting(this, "NoRotationDisabler").defaultValue(false);
+    private final ModeSetting rotMode = new ModeSetting(this, "RotMode", this::id_7026);
+    private final ModeOption zero = new ModeOption(this.rotMode, "Zero");
+    private final ModeOption offsetYaw = new ModeOption(this.rotMode, "OffsetYaw");
+    private final SliderSetting offsetAmount = new SliderSetting(this, "OffsetAmount", this::id_8720)
+        .min(-180.0F)
+        .max(180.0F)
+        .step(1.0F)
+        .defaultValue(6.0F);
+    private final BooleanSetting matrixElytraSpoofs = new BooleanSetting(this, "MatrixElytraSpoofs").defaultValue(false);
+    private final BooleanSetting hac = new BooleanSetting(this, "HAC").defaultValue(false);
+    private final BooleanSetting aac5 = new BooleanSetting(this, "AAC5").defaultValue(false);
+    private final List<PendingPing> pendingPings = new ArrayList<>();
+    private long lastTime;
+    private long lastTime2;
+    private long lastTime3;
+    private boolean allowFlying;
+    private boolean flying;
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
+    private final EventListener<PacketSendEvent> packetSendListener = this::onPacketSend;
+    private final EventListener<TickEvent> tickListener = this::onTick;
     private static final int id_8729 = 1193948338;
     private static final int id_8730 = 430810823;
 
     @Override
-    public void nt() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onEnable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        this.id_3833.clear();
-        this.id_0786 = 0L;
-        this.id_8709 = 0L;
-        this.id_3165 = 0L;
+        this.pendingPings.clear();
+        this.lastTime = 0L;
+        this.lastTime2 = 0L;
+        this.lastTime3 = 0L;
         if (mc.player != null) {
-            this.id_6374 = mc.player.getAbilities().allowFlying;
-            this.id_8724 = mc.player.getAbilities().flying;
+            this.allowFlying = mc.player.getAbilities().allowFlying;
+            this.flying = mc.player.getAbilities().flying;
         }
     }
 
     @Override
-    public void nc() {
-        if (Cls_834.id_0025()) {
+    public void onDisable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_3289();
+        this.flushPings();
         if (mc.player != null) {
-            mc.player.getAbilities().allowFlying = this.id_6374;
-            mc.player.getAbilities().flying = this.id_8724;
+            mc.player.getAbilities().allowFlying = this.allowFlying;
+            mc.player.getAbilities().flying = this.flying;
         }
     }
 
     private boolean id_8720() {
-        int var5 = this.id_4089.id_0179() && this.id_8719.id_0328() ? 0 : 1;
-        if (Cls_834.id_0661() == 0) {
+        int var5 = this.noRotationDisabler.isEnabled() && this.offsetYaw.isSelected() ? 0 : 1;
+        if (LauncherSession.getStateCode() == 0) {
             var5 ^= 12397;
         }
 
@@ -98,78 +98,78 @@ public class DisablerModule extends ModuleBase {
     }
 
     private boolean id_7026() {
-        return !this.id_4089.id_0179();
+        return !this.noRotationDisabler.isEnabled();
     }
 
-    private Packet id_8735(PlayerMoveC2SPacket var1) {
-        float var2 = this.id_8719.id_0328() ? var1.getYaw(mc.player.getYaw()) + this.id_0090.id_0175() : 0.0F;
-        float var3 = this.id_8719.id_0328() ? var1.getPitch(mc.player.getPitch()) : 0.0F;
-        return (Packet)(var1.changesPosition()
+    private Packet computePacket(PlayerMoveC2SPacket packet) {
+        float yaw = this.offsetYaw.isSelected() ? packet.getYaw(mc.player.getYaw()) + this.offsetAmount.getValue() : 0.0F;
+        float pitch = this.offsetYaw.isSelected() ? packet.getPitch(mc.player.getPitch()) : 0.0F;
+        return (Packet)(packet.changesPosition()
             ? new Full(
-                var1.getX(mc.player.getX()),
-                var1.getY(mc.player.getY()),
-                var1.getZ(mc.player.getZ()),
-                var2,
-                var3,
-                var1.isOnGround(),
+                packet.getX(mc.player.getX()),
+                packet.getY(mc.player.getY()),
+                packet.getZ(mc.player.getZ()),
+                yaw,
+                pitch,
+                packet.isOnGround(),
                 mc.player.horizontalCollision
             )
-            : new LookAndOnGround(var2, var3, var1.isOnGround(), mc.player.horizontalCollision));
+            : new LookAndOnGround(yaw, pitch, packet.isOnGround(), mc.player.horizontalCollision));
     }
 
-    private void id_8736() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void flushPendingPings() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        if (!this.id_8715.id_0179()) {
-            this.id_3289();
+        if (!this.pingSpoof.isEnabled()) {
+            this.flushPings();
         } else {
-            long var1 = System.currentTimeMillis();
-            Iterator var3 = this.id_3833.iterator();
+            long now = System.currentTimeMillis();
+            Iterator iterator = this.pendingPings.iterator();
 
-            while (var3.hasNext()) {
-                id_0672 var4 = (id_0672)var3.next();
-                if (var1 >= var4.id_8738) {
+            while (iterator.hasNext()) {
+                PendingPing pendingPing = (PendingPing)iterator.next();
+                if (now >= pendingPing.sendTime) {
                     if (mc.getNetworkHandler() != null) {
-                        mc.getNetworkHandler().sendPacket(new CommonPongC2SPacket(var4.id_8741));
+                        mc.getNetworkHandler().sendPacket(new CommonPongC2SPacket(pendingPing.parameter));
                     }
 
-                    var3.remove();
+                    iterator.remove();
                 }
             }
         }
     }
 
     private boolean id_7253() {
-        return !this.id_8715.id_0179();
+        return !this.pingSpoof.isEnabled();
     }
 
-    private void id_8728(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
-            if (this.Cls_695.id_0179() && mc.player.isOnGround()) {
-                double var2 = Math.floor(mc.player.getX()) + 0.5;
-                double var4 = Math.floor(mc.player.getZ()) + 0.5;
-                mc.player.setPosition(var2, mc.player.getY(), var4);
+            if (this.funSky.isEnabled() && mc.player.isOnGround()) {
+                double x = Math.floor(mc.player.getX()) + 0.5;
+                double z = Math.floor(mc.player.getZ()) + 0.5;
+                mc.player.setPosition(x, mc.player.getY(), z);
             }
 
-            if (this.id_8717.id_0179()) {
+            if (this.royalPixels.isEnabled()) {
                 mc.player.getAbilities().allowFlying = true;
             }
 
-            if (this.id_8721.id_0179()
+            if (this.matrixElytraSpoofs.isEnabled()
                 && mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)
                 && !mc.player.isOnGround()
-                && System.currentTimeMillis() - this.id_0786 >= 250L) {
+                && System.currentTimeMillis() - this.lastTime >= 250L) {
                 if (mc.getNetworkHandler() != null) {
                     mc.getNetworkHandler().sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_FALL_FLYING));
                 }
 
-                this.id_0786 = System.currentTimeMillis();
+                this.lastTime = System.currentTimeMillis();
             }
 
-            if (this.id_8722.id_0179() && System.currentTimeMillis() - this.id_8709 >= 200L) {
+            if (this.hac.isEnabled() && System.currentTimeMillis() - this.lastTime2 >= 200L) {
                 if (mc.getNetworkHandler() != null) {
                     mc.getNetworkHandler()
                         .sendPacket(
@@ -183,10 +183,10 @@ public class DisablerModule extends ModuleBase {
                         );
                 }
 
-                this.id_8709 = System.currentTimeMillis();
+                this.lastTime2 = System.currentTimeMillis();
             }
 
-            if (this.id_8723.id_0179() && System.currentTimeMillis() - this.id_3165 >= 450L) {
+            if (this.aac5.isEnabled() && System.currentTimeMillis() - this.lastTime3 >= 450L) {
                 if (mc.getNetworkHandler() != null) {
                     mc.getNetworkHandler()
                         .sendPacket(
@@ -206,60 +206,60 @@ public class DisablerModule extends ModuleBase {
                         );
                 }
 
-                this.id_3165 = System.currentTimeMillis();
+                this.lastTime3 = System.currentTimeMillis();
             }
 
-            this.id_8736();
+            this.flushPendingPings();
         } else {
-            this.id_3833.clear();
+            this.pendingPings.clear();
         }
     }
 
-    private void id_8725(Cls_261 var1) {
-        if (!var1.id_4319() && mc.player != null) {
-            if (this.id_8715.id_0179() && var1.id_1704() instanceof CommonPingS2CPacket var3) {
-                BacktrackModule var4 = BacktrackModule.id_4392();
-                if (var4.id_0007() && (var4.id_4372() || var4.id_4332())) {
+    private void onPacketReceive(PacketReceiveEvent event) {
+        if (!event.isCancelled() && mc.player != null) {
+            if (this.pingSpoof.isEnabled() && event.getPacket() instanceof CommonPingS2CPacket packet) {
+                BacktrackModule backtrackModule = BacktrackModule.getInstance();
+                if (backtrackModule.isEnabled() && (backtrackModule.id_4372() || backtrackModule.shouldHoldPackets())) {
                     return;
                 }
 
-                this.id_3833.add(new id_0672(var3.getParameter(), System.currentTimeMillis() + (long)this.id_8716.id_0175()));
-                var1.id_4322();
+                this.pendingPings.add(new PendingPing(packet.getParameter(), System.currentTimeMillis() + (long)this.delay.getValue()));
+                event.cancel();
             }
         }
     }
 
-    private void Cls_070(Cls_729 var1) {
+    private void onPacketSend(PacketSendEvent event) {
         if (mc.player != null) {
-            Packet var2 = var1.id_2280();
-            if (this.Cls_050.id_0179() && var2 instanceof HandSwingC2SPacket) {
-                var1.id_4322();
-            } else if (this.id_8713.id_0179() && var2 instanceof PlayerActionC2SPacket) {
-                var1.id_4322();
-            } else if (this.id_8714.id_0179() && var2 instanceof ClientCommandC2SPacket var3 && var3.getMode() == Mode.START_SPRINTING) {
-                var1.id_4322();
+            Packet packet = event.getPacket();
+            if (this.cancelHandSwing.isEnabled() && packet instanceof HandSwingC2SPacket) {
+                event.cancel();
+            } else if (this.cancelPlayerAction.isEnabled() && packet instanceof PlayerActionC2SPacket) {
+                event.cancel();
+            } else if (this.noSprint.isEnabled() && packet instanceof ClientCommandC2SPacket packet2 && packet2.getMode() == Mode.START_SPRINTING) {
+                event.cancel();
             } else {
-                if (this.id_4089.id_0179() && var2 instanceof PlayerMoveC2SPacket var6 && var6.changesLook()) {
-                    var1.id_4322();
+                if (this.noRotationDisabler.isEnabled() && packet instanceof PlayerMoveC2SPacket packet3 && packet3.changesLook()) {
+                    event.cancel();
                     if (mc.getNetworkHandler() != null) {
-                        mc.getNetworkHandler().sendPacket(this.id_8735(var6));
+                        mc.getNetworkHandler().sendPacket(this.computePacket(packet3));
                     }
                 }
             }
         }
     }
 
-    private void id_3289() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void flushPings() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        for (id_0672 var2 : this.id_3833) {
+        for (PendingPing pendingPing : this.pendingPings) {
             if (mc.getNetworkHandler() != null) {
-                mc.getNetworkHandler().sendPacket(new CommonPongC2SPacket(var2.id_8741));
+                mc.getNetworkHandler().sendPacket(new CommonPongC2SPacket(pendingPing.parameter));
             }
         }
 
-        this.id_3833.clear();
+        this.pendingPings.clear();
     }
 }

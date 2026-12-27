@@ -1,16 +1,16 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "Nitro Firework", category = ModuleCategory.id_2775, desc = "Extends firework boost strength while gliding")
+@ModuleInfo(name = "Nitro Firework", category = ModuleCategory.MISC, desc = "Extends firework boost strength while gliding")
 public class NitroFireworkModule extends ModuleBase {
-    private static NitroFireworkModule id_3774;
+    private static NitroFireworkModule instance;
 
     {
-        id_3774 = this;
+        instance = this;
     }
 
-    public final Cls_781 id_7407 = new Cls_781();
+    public final FireworkBoostCalculator fireworkBoostCalculator = new FireworkBoostCalculator();
 
-    public static NitroFireworkModule id_5948() {
-        return id_3774;
+    public static NitroFireworkModule getInstance() {
+        return instance;
     }
 }

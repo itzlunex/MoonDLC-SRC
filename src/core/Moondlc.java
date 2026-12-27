@@ -16,78 +16,78 @@ import net.minecraft.util.Identifier;
 import net.minecraft.resource.ResourceType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import us.m0vy.moondlc.m0vyguard.Cls_002;
-import us.m0vy.moondlc.m0vyguard.Cls_003;
-import us.m0vy.moondlc.m0vyguard.Cls_026;
-import us.m0vy.moondlc.m0vyguard.Cls_058;
-import us.m0vy.moondlc.m0vyguard.Cls_067;
-import us.m0vy.moondlc.m0vyguard.Cls_097;
-import us.m0vy.moondlc.m0vyguard.Cls_120;
-import us.m0vy.moondlc.m0vyguard.Cls_121;
-import us.m0vy.moondlc.m0vyguard.Cls_133;
-import us.m0vy.moondlc.m0vyguard.Cls_171;
-import us.m0vy.moondlc.m0vyguard.Cls_209;
-import us.m0vy.moondlc.m0vyguard.Cls_236;
-import us.m0vy.moondlc.m0vyguard.Cls_250;
-import us.m0vy.moondlc.m0vyguard.Cls_311;
-import us.m0vy.moondlc.m0vyguard.Cls_353;
-import us.m0vy.moondlc.m0vyguard.Cls_411;
-import us.m0vy.moondlc.m0vyguard.Cls_412;
-import us.m0vy.moondlc.m0vyguard.Cls_432;
-import us.m0vy.moondlc.m0vyguard.Cls_446;
-import us.m0vy.moondlc.m0vyguard.Cls_448;
-import us.m0vy.moondlc.m0vyguard.Cls_476;
-import us.m0vy.moondlc.m0vyguard.Cls_496;
-import us.m0vy.moondlc.m0vyguard.Cls_504;
-import us.m0vy.moondlc.m0vyguard.Cls_530;
-import us.m0vy.moondlc.m0vyguard.Cls_540;
-import us.m0vy.moondlc.m0vyguard.Cls_584;
-import us.m0vy.moondlc.m0vyguard.Cls_586;
-import us.m0vy.moondlc.m0vyguard.Cls_599;
-import us.m0vy.moondlc.m0vyguard.Cls_606;
-import us.m0vy.moondlc.m0vyguard.id_8727;
-import us.m0vy.moondlc.m0vyguard.Cls_681;
-import us.m0vy.moondlc.m0vyguard.Cls_696;
-import us.m0vy.moondlc.m0vyguard.Cls_712;
-import us.m0vy.moondlc.m0vyguard.Cls_734;
-import us.m0vy.moondlc.m0vyguard.Cls_751;
-import us.m0vy.moondlc.m0vyguard.Cls_767;
-import us.m0vy.moondlc.m0vyguard.Cls_769;
-import us.m0vy.moondlc.m0vyguard.id_6524;
-import us.m0vy.moondlc.m0vyguard.Cls_802;
-import us.m0vy.moondlc.m0vyguard.Cls_812;
-import us.m0vy.moondlc.m0vyguard.Cls_817;
-import us.m0vy.moondlc.m0vyguard.Cls_821;
+import us.m0vy.moondlc.m0vyguard.AnimatedMenuScreen;
+import us.m0vy.moondlc.m0vyguard.Render2DDispatcher;
+import us.m0vy.moondlc.m0vyguard.ConfigDropHandler;
+import us.m0vy.moondlc.m0vyguard.RenderHelpers;
+import us.m0vy.moondlc.m0vyguard.ConfigManager;
+import us.m0vy.moondlc.m0vyguard.RenderUtil;
+import us.m0vy.moondlc.m0vyguard.ImageUtil;
+import us.m0vy.moondlc.m0vyguard.Fonts;
+import us.m0vy.moondlc.m0vyguard.DraggableManager;
+import us.m0vy.moondlc.m0vyguard.ModuleTickDispatcher;
+import us.m0vy.moondlc.m0vyguard.NeuroRotationManager;
+import us.m0vy.moondlc.m0vyguard.RotationListeners;
+import us.m0vy.moondlc.m0vyguard.ModuleManager;
+import us.m0vy.moondlc.m0vyguard.NotificationManager;
+import us.m0vy.moondlc.m0vyguard.WidgetManager;
+import us.m0vy.moondlc.m0vyguard.GuiThemeManager;
+import us.m0vy.moondlc.m0vyguard.ClientAccess;
+import us.m0vy.moondlc.m0vyguard.WindowsTitleBar;
+import us.m0vy.moondlc.m0vyguard.MenuRenderUtil;
+import us.m0vy.moondlc.m0vyguard.MenuCloseAnimationRenderer;
+import us.m0vy.moondlc.m0vyguard.ThemeManager;
+import us.m0vy.moondlc.m0vyguard.CrosshairImageOverlay;
+import us.m0vy.moondlc.m0vyguard.TargetManager;
+import us.m0vy.moondlc.m0vyguard.UserAvatar;
+import us.m0vy.moondlc.m0vyguard.SoundPlayer;
+import us.m0vy.moondlc.m0vyguard.WindowsStartupHook;
+import us.m0vy.moondlc.m0vyguard.FileManager;
+import us.m0vy.moondlc.m0vyguard.AuctionSearchShortcut;
+import us.m0vy.moondlc.m0vyguard.EventManager;
+import us.m0vy.moondlc.m0vyguard.AiManager;
+import us.m0vy.moondlc.m0vyguard.Localization;
+import us.m0vy.moondlc.m0vyguard.WaypointManager;
+import us.m0vy.moondlc.m0vyguard.ShaderReloadListener;
+import us.m0vy.moondlc.m0vyguard.ItemUseHolder;
+import us.m0vy.moondlc.m0vyguard.MusicTracker;
+import us.m0vy.moondlc.m0vyguard.RotationController;
+import us.m0vy.moondlc.m0vyguard.FriendManager;
+import us.m0vy.moondlc.m0vyguard.TpsTracker;
+import us.m0vy.moondlc.m0vyguard.RotationHandler;
+import us.m0vy.moondlc.m0vyguard.CommandManager;
+import us.m0vy.moondlc.m0vyguard.BlurFramebuffers;
+import us.m0vy.moondlc.m0vyguard.ServerConnectionHandler;
 
-public enum Moondlc implements Cls_412 {
+public enum Moondlc implements ClientAccess {
     INSTANCE;
 
     public static final String id_2924 = "Moondlc";
     public static final String id_8745 = "Beta";
     public static final String id_1189 = "2.0";
-    public static final String id_2669 = "Moondlc".toLowerCase();
-    public static final Logger id_0872 = LoggerFactory.getLogger(id_2669);
-    private Cls_606 id_6002;
-    private Cls_476 id_11065;
-    private Cls_250 id_2537;
-    private Cls_812 id_11709;
-    private Cls_769 id_11710;
-    private Cls_584 id_7369;
-    private Cls_802 id_11711;
-    private Cls_504 id_9866;
-    private Cls_751 id_0630;
-    private Cls_586 id_0061;
-    private Cls_311 id_3903;
-    private Cls_067 Cls_597;
-    private id_6524 id_2808;
-    private id_8727 id_8882;
-    private Cls_002 id_7452;
-    private Cls_599 id_9475;
+    public static final String NAMESPACE = "Moondlc".toLowerCase();
+    public static final Logger LOGGER = LoggerFactory.getLogger(NAMESPACE);
+    private EventManager eventManager;
+    private ThemeManager themeManager;
+    private ModuleManager moduleManager;
+    private CommandManager commandManager;
+    private FriendManager friendManager;
+    private WindowsStartupHook windowsStartupHook;
+    private RotationHandler rotationHandler;
+    private TargetManager targetManager;
+    private MusicTracker musicTracker;
+    private FileManager fileManager;
+    private NotificationManager notificationManager;
+    private ConfigManager configManager;
+    private TpsTracker tpsTracker;
+    private AiManager aiManager;
+    private AnimatedMenuScreen animatedMenuScreen;
+    private AuctionSearchShortcut auctionSearchShortcut;
     private boolean Cls_188;
-    private Cls_821 id_3670;
-    private Cls_496 id_9319;
-    private Cls_696 id_9055;
-    private static final Moondlc[] id_11712 = $values();
+    private ServerConnectionHandler serverConnectionHandler;
+    private CrosshairImageOverlay crosshairImageOverlay;
+    private WaypointManager waypointManager;
+    private static final Moondlc[] VALUES = $values();
     private static final int id_11713 = -910938920;
     private static final int id_11714 = -1047975070;
     private static final int xd0pvsue9z2 = -2034209173;
@@ -98,14 +98,14 @@ public enum Moondlc implements Cls_412 {
     }
 
     public void shutdown() {
-        id_0872.info(
+        LOGGER.info(
             "Shutting down..."
         );
-        Cls_209.id_4223().id_4193();
-        this.id_0061.id_9316();
+        NeuroRotationManager.getInstance().id_4193();
+        this.fileManager.id_9316();
         if (!this.isPanic()) {
-            this.Cls_597.id_1240(this.Cls_597.id_1378());
-            Cls_133.id_1797().id_1798();
+            this.configManager.save(this.configManager.getName());
+            DraggableManager.getInstance().save();
         }
 
         if (!this.isPanic()) {
@@ -119,70 +119,70 @@ public enum Moondlc implements Cls_412 {
     }
 
     public void initialize() {
-        id_0872.info(
+        LOGGER.info(
             "Initializing {}...",
             "Moondlc"
         );
-        this.id_0630 = new Cls_751();
-        this.id_9055 = new Cls_696();
-        this.id_6002 = new Cls_606();
-        this.id_11710 = new Cls_769();
-        this.id_3903 = new Cls_311();
-        this.id_11065 = new Cls_476();
-        this.id_7369 = new Cls_584();
-        this.id_11711 = new Cls_802(new Cls_236());
-        this.id_9866 = new Cls_504();
-        this.id_0061 = new Cls_586();
-        this.id_2537 = new Cls_250(new Cls_171(), new Cls_003());
-        this.id_2537.Cls_222();
-        this.id_2537.id_5074();
-        this.Cls_597 = Cls_067.id_0873();
-        this.Cls_597.id_0874(this.Cls_597.id_1374());
-        this.id_11709 = new Cls_812();
-        this.id_11709.id_11483();
-        Cls_353.id_6251().id_6241();
-        Cls_767.id_6267().id_3898();
-        this.id_0061.id_9314();
+        this.musicTracker = new MusicTracker();
+        this.waypointManager = new WaypointManager();
+        this.eventManager = new EventManager();
+        this.friendManager = new FriendManager();
+        this.notificationManager = new NotificationManager();
+        this.themeManager = new ThemeManager();
+        this.windowsStartupHook = new WindowsStartupHook();
+        this.rotationHandler = new RotationHandler(new RotationListeners());
+        this.targetManager = new TargetManager();
+        this.fileManager = new FileManager();
+        this.moduleManager = new ModuleManager(new ModuleTickDispatcher(), new Render2DDispatcher());
+        this.moduleManager.Cls_222();
+        this.moduleManager.id_5074();
+        this.configManager = ConfigManager.getInstance();
+        this.configManager.load(this.configManager.id_1374());
+        this.commandManager = new CommandManager();
+        this.commandManager.id_11483();
+        WidgetManager.getInstance().id_6241();
+        RotationController.getInstance().init();
+        this.fileManager.id_9314();
 
         try {
-            Cls_411.id_1619().id_1621();
-        } catch (Exception var6) {
-            id_0872.error("Failed to load themes", var6);
+            GuiThemeManager.getInstance().load();
+        } catch (Exception exception) {
+            LOGGER.error("Failed to load themes", exception);
         }
 
-        Cls_097.id_1993();
-        Cls_446.id_7509();
+        RenderUtil.loadShaders();
+        MenuRenderUtil.id_7509();
 
         try {
-            Class.forName(Cls_058.class.getName());
-            Class.forName(Cls_121.class.getName());
-        } catch (ClassNotFoundException var5) {
-            throw new RuntimeException("Failed to force load render classes", var5);
+            Class.forName(RenderHelpers.class.getName());
+            Class.forName(Fonts.class.getName());
+        } catch (ClassNotFoundException exception) {
+            throw new RuntimeException("Failed to force load render classes", exception);
         }
 
-        Cls_817.id_2913();
-        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new Cls_712(this));
-        Cls_681.id_5994();
-        this.id_9475 = new Cls_599();
-        this.id_3670 = new Cls_821();
-        this.id_9319 = new Cls_496();
-        String var1 = System.getProperty("os.name");
-        String var2 = System.getProperty("user.name");
-        if (var1.toLowerCase().contains("windows") && !var2.equals("sheluvparis")) {
-            this.id_7369.id_9296();
+        BlurFramebuffers.id_2913();
+        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new ShaderReloadListener(this));
+        Localization.load();
+        this.auctionSearchShortcut = new AuctionSearchShortcut();
+        this.serverConnectionHandler = new ServerConnectionHandler();
+        this.crosshairImageOverlay = new CrosshairImageOverlay();
+        String property = System.getProperty("os.name");
+        String property2 = System.getProperty("user.name");
+        if (property.toLowerCase().contains("windows") && !property2.equals("sheluvparis")) {
+            this.windowsStartupHook.id_9296();
         }
 
-        Cls_026.Cls_695();
-        Cls_432.id_6257();
-        Cls_540.id_8759("/assets/moondlc/sounds/welcome-sound.wav");
-        Cls_530.id_7652();
-        new Cls_734();
-        new Cls_448();
-        id_0872.info("{} initialized", "Moondlc");
+        ConfigDropHandler.Cls_695();
+        WindowsTitleBar.id_6257();
+        SoundPlayer.id_8759("/assets/moondlc/sounds/welcome-sound.wav");
+        UserAvatar.id_7652();
+        new ItemUseHolder();
+        new MenuCloseAnimationRenderer();
+        LOGGER.info("{} initialized", "Moondlc");
     }
 
-    public static Identifier id(String var0) {
-        return Identifier.of(id_2669, var0);
+    public static Identifier id(String path) {
+        return Identifier.of(NAMESPACE, path);
     }
 
     private static Moondlc[] $values() {
@@ -193,100 +193,100 @@ public enum Moondlc implements Cls_412 {
         this.Cls_188 = var1;
     }
 
-    public id_8727 getAi() {
-        return this.id_8882;
+    public AiManager getAi() {
+        return this.aiManager;
     }
 
     public boolean isPanic() {
         return this.Cls_188;
     }
 
-    public Cls_586 getFileManager() {
-        return this.id_0061;
+    public FileManager getFileManager() {
+        return this.fileManager;
     }
 
-    public Cls_311 getNotificationManager() {
-        return this.id_3903;
+    public NotificationManager getNotificationManager() {
+        return this.notificationManager;
     }
 
-    public Cls_696 getWayPointsManager() {
-        return this.id_9055;
+    public WaypointManager getWayPointsManager() {
+        return this.waypointManager;
     }
 
-    public Cls_821 getServerConnectionHandler() {
-        return this.id_3670;
+    public ServerConnectionHandler getServerConnectionHandler() {
+        return this.serverConnectionHandler;
     }
 
     private void createAvatar() {
         try {
-            BufferedImage var1 = ImageIO.read(new URL("https://moondlc.com/api/avatars/ConeTin.jpg?t=1754613855632"));
-            if (var1 == null) {
+            BufferedImage bufferedImage = ImageIO.read(new URL("https://moondlc.com/api/avatars/ConeTin.jpg?t=1754613855632"));
+            if (bufferedImage == null) {
                 return;
             }
 
-            Identifier var2 = id("temp/avatar");
-            mc.getTextureManager().registerTexture(var2, new NativeImageBackedTexture(Cls_120.id_1230(var1, true)));
-        } catch (Exception var5) {
+            Identifier avatarTexture = id("temp/avatar");
+            mc.getTextureManager().registerTexture(avatarTexture, new NativeImageBackedTexture(ImageUtil.findNativeImage(bufferedImage, true)));
+        } catch (Exception exception) {
         }
     }
 
-    public Cls_476 getThemeManager() {
-        return this.id_11065;
+    public ThemeManager getThemeManager() {
+        return this.themeManager;
     }
 
-    public Cls_812 getCommandManager() {
-        return this.id_11709;
+    public CommandManager getCommandManager() {
+        return this.commandManager;
     }
 
-    public Cls_769 getFriendManager() {
-        return this.id_11710;
+    public FriendManager getFriendManager() {
+        return this.friendManager;
     }
 
-    public Cls_584 getDiscordManager() {
-        return this.id_7369;
+    public WindowsStartupHook getDiscordManager() {
+        return this.windowsStartupHook;
     }
 
-    public Cls_002 getMenuScreen() {
-        return this.id_7452;
+    public AnimatedMenuScreen getMenuScreen() {
+        return this.animatedMenuScreen;
     }
 
-    public Cls_496 getPoshalkoHandler() {
-        return this.id_9319;
+    public CrosshairImageOverlay getPoshalkoHandler() {
+        return this.crosshairImageOverlay;
     }
 
-    public id_6524 getTpsHandler() {
-        return this.id_2808;
+    public TpsTracker getTpsHandler() {
+        return this.tpsTracker;
     }
 
-    public Cls_751 getMusicTracker() {
-        return this.id_0630;
+    public MusicTracker getMusicTracker() {
+        return this.musicTracker;
     }
 
-    public Cls_067 getConfigManager() {
-        return this.Cls_597;
+    public ConfigManager getConfigManager() {
+        return this.configManager;
     }
 
-    public Cls_599 getChatListener() {
-        return this.id_9475;
+    public AuctionSearchShortcut getChatListener() {
+        return this.auctionSearchShortcut;
     }
 
-    public void setMenuScreen(Cls_002 var1) {
-        this.id_7452 = var1;
+    public void setMenuScreen(AnimatedMenuScreen animatedMenuScreen) {
+        this.animatedMenuScreen = animatedMenuScreen;
     }
 
-    public Cls_504 getTargetManager() {
-        return this.id_9866;
+    public TargetManager getTargetManager() {
+        return this.targetManager;
     }
 
-    public Cls_802 getRotationHandler() {
-        return this.id_11711;
+    public RotationHandler getRotationHandler() {
+        return this.rotationHandler;
     }
 
-    public Cls_250 getModuleManager() {
-        return this.id_2537;
+    public ModuleManager getModuleManager() {
+        return this.moduleManager;
     }
 
-    public Cls_606 getEventManager() {
-        return this.id_6002;
+    public EventManager getEventManager() {
+        return this.eventManager;
     }
 }

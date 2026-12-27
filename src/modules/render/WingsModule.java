@@ -24,46 +24,46 @@ import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Wings", category = ModuleCategory.Cls_213, desc = "Translucent wings behind your back")
+@ModuleInfo(name = "Wings", category = ModuleCategory.RENDER, desc = "Translucent wings behind your back")
 public class WingsModule extends ModuleBase {
-    private static WingsModule id_3727;
-    private static Cls_607[] id_3730 = new Cls_607[] {
-        new Cls_607(0.08F, 0.10F, 0.88F),
-        new Cls_607(0.28F, 0.34F, 0.78F),
-        new Cls_607(0.56F, 0.82F, 0.62F),
-        new Cls_607(0.86F, 0.30F, 0.52F),
-        new Cls_607(1.14F, 0.46F, 0.40F),
-        new Cls_607(1.24F, 0.04F, 0.30F),
-        new Cls_607(1.02F, -0.18F, 0.28F),
-        new Cls_607(1.18F, -0.64F, 0.22F),
-        new Cls_607(0.86F, -0.46F, 0.20F),
-        new Cls_607(0.80F, -0.98F, 0.14F),
-        new Cls_607(0.54F, -0.74F, 0.16F),
-        new Cls_607(0.30F, -1.16F, 0.12F),
-        new Cls_607(0.10F, -0.54F, 0.18F),
+    private static WingsModule instance;
+    private static WingPoint[] wingPoints = new WingPoint[] {
+        new WingPoint(0.08F, 0.10F, 0.88F),
+        new WingPoint(0.28F, 0.34F, 0.78F),
+        new WingPoint(0.56F, 0.82F, 0.62F),
+        new WingPoint(0.86F, 0.30F, 0.52F),
+        new WingPoint(1.14F, 0.46F, 0.40F),
+        new WingPoint(1.24F, 0.04F, 0.30F),
+        new WingPoint(1.02F, -0.18F, 0.28F),
+        new WingPoint(1.18F, -0.64F, 0.22F),
+        new WingPoint(0.86F, -0.46F, 0.20F),
+        new WingPoint(0.80F, -0.98F, 0.14F),
+        new WingPoint(0.54F, -0.74F, 0.16F),
+        new WingPoint(0.30F, -1.16F, 0.12F),
+        new WingPoint(0.10F, -0.54F, 0.18F),
     };
-    public final Cls_019 id_3731 = new Cls_019(this, "Show To");
-    public final Cls_658 id_3732 = new Cls_658(this.id_3731, "Self").id_0577();
-    public final Cls_658 id_3733 = new Cls_658(this.id_3731, "Friends").id_0577();
-    public final Cls_658 id_1486 = new Cls_658(this.id_3731, "Others");
-    private final Cls_366 id_3734 = new Cls_366(this, "Size")
-        .id_0154(0.75F)
-        .id_0155(1.35F)
-        .id_0156(0.05F)
-        .id_0157(1.0F);
-    private final Cls_214 id_3735 = new Cls_214(this, "Theme Color").id_0305(true);
-    private final Cls_208 id_3736 = new Cls_208(this, "Color 1", this::id_3737)
-        .id_0303(
-            new Cls_349(
+    public final MultiSelectSetting showTo = new MultiSelectSetting(this, "Show To");
+    public final MultiSelectOption self = new MultiSelectOption(this.showTo, "Self").select();
+    public final MultiSelectOption friends = new MultiSelectOption(this.showTo, "Friends").select();
+    public final MultiSelectOption others = new MultiSelectOption(this.showTo, "Others");
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.75F)
+        .max(1.35F)
+        .step(0.05F)
+        .defaultValue(1.0F);
+    private final BooleanSetting themeColor = new BooleanSetting(this, "Theme Color").defaultValue(true);
+    private final ColorSetting color1 = new ColorSetting(this, "Color 1", this::id_3737)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 50.0F,
                 150.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_3738 = new Cls_208(this, "Color 2", this::id_3739)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting color2 = new ColorSetting(this, "Color 2", this::isThemeColor)
+        .defaultColor(
+            new ClientColor(
                 50.0F,
                 150.0F,
                 255.0F,
@@ -72,33 +72,33 @@ public class WingsModule extends ModuleBase {
         );
     private float id_3740;
     private boolean Cls_215;
-    private final Cls_255<Cls_657> id_1979 = this::Cls_157;
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_3741 = -2119119841;
     private static final int id_3742 = 293139449;
 
     public WingsModule() {
-        id_3727 = this;
+        instance = this;
     }
 
     @Override
-    public void nc() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    public void onDisable() {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         this.Cls_215 = false;
-        super.nc();
+        super.onDisable();
     }
 
-    private float id_3072(PlayerEntity var1, float var2) {
+    private float id_3072(PlayerEntity player, float delta) {
         float var3 = 0.0F;
         float var4 = 0.0F;
 
         block1: {
-            var3 = MathHelper.lerpAngleDegrees(var2, var1.prevBodyYaw, var1.bodyYaw);
-            if (var1 == mc.player) {
+            var3 = MathHelper.lerpAngleDegrees(delta, player.prevBodyYaw, player.bodyYaw);
+            if (player == mc.player) {
                 if (this.Cls_215) {
-                    if (!(var1.age < 2)) {
+                    if (!(player.age < 2)) {
                         this.id_3740 = id_3797(this.id_3740, var3, 14.0F);
                         var4 = this.id_3740;
                         break block1;
@@ -116,81 +116,81 @@ public class WingsModule extends ModuleBase {
         return var4;
     }
 
-    private int id_3749(int var1) {
-        return Cls_349.id_1261(var1).id_0248(new Cls_349(
+    private int toArgb(int argb) {
+        return ClientColor.fromArgb(argb).interpolate(new ClientColor(
                     255.0F,
                     255.0F,
                     255.0F,
                     255.0F
-                ), 0.55F).Cls_623();
+                ), 0.55F).toArgb();
     }
 
-    private boolean id_3753(PlayerEntity var1) {
-        return var1.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA);
+    private boolean isOf(PlayerEntity player) {
+        return player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA);
     }
 
-    private void id_2112(MatrixStack var1, float var2, float var3, int var4, int var5) {
-        Matrix4f var6 = var1.peek().getPositionMatrix();
-        BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.TRIANGLES, VertexFormats.POSITION_COLOR);
+    private void render(MatrixStack matrices, float var2, float var3, int var4, int argb) {
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.TRIANGLES, VertexFormats.POSITION_COLOR);
 
-        for (int var8 = 0; var8 < id_3730.length; var8++) {
-            Cls_607 var9 = id_3730[var8];
-            Cls_607 var10 = id_3730[(var8 + 1) % id_3730.length];
-            this.HatModule(var7, var6, 0.0F, 0.0F, 0.0F, var4);
-            this.HatModule(var7, var6, var2 * var9.id_3754 * var3, var9.id_3755 * var3, 0.0F, this.id_3756(var5, var9.Cls_035));
-            this.HatModule(var7, var6, var2 * var10.id_3754 * var3, var10.id_3755 * var3, 0.0F, this.id_3756(var5, var10.Cls_035));
+        for (int i = 0; i < wingPoints.length; i++) {
+            WingPoint wingPoint = wingPoints[i];
+            WingPoint wingPoint2 = wingPoints[(i + 1) % wingPoints.length];
+            this.color(buffer, positionMatrix, 0.0F, 0.0F, 0.0F, var4);
+            this.color(buffer, positionMatrix, var2 * wingPoint.id_3754 * var3, wingPoint.id_3755 * var3, 0.0F, this.multiplyAlpha(argb, wingPoint.Cls_035));
+            this.color(buffer, positionMatrix, var2 * wingPoint2.id_3754 * var3, wingPoint2.id_3755 * var3, 0.0F, this.multiplyAlpha(argb, wingPoint2.Cls_035));
         }
 
-        BuiltBuffer var11 = var7.endNullable();
-        if (var11 != null) {
-            BufferRenderer.drawWithGlobalProgram(var11);
-        }
-    }
-
-    private boolean id_3739() {
-        return this.id_3735.id_0179();
-    }
-
-    private void id_3757(MatrixStack var1, PlayerEntity var2, float var3, Vec3d var4) {
-        double var5 = MathHelper.lerp(var3, var2.prevX, var2.getX()) - var4.x;
-        double var7 = MathHelper.lerp(var3, var2.prevY, var2.getY()) - var4.y;
-        double var9 = MathHelper.lerp(var3, var2.prevZ, var2.getZ()) - var4.z;
-        float var11 = this.id_3072(var2, var3);
-        float var12 = MathHelper.clamp(var2.limbAnimator.getSpeed(var3), 0.0F, 1.0F);
-        Cls_738 var13 = this.id_3758(var2, var3);
-        if (var13 != null) {
-            float var14 = (float)Math.sin((var2.age + var3) * var13.id_3759) * var13.id_3760;
-            float var15 = (8.0F + var14 + var12 * var13.id_0262) * var13.id_3761;
-            float var16 = this.id_3734.id_1840() * var13.id_3762;
-            int var17 = this.id_3763();
-            int var18 = this.id_3764(var17);
-            int var19 = this.id_3749(var17);
-            int var20 = var17;
-            var1.push();
-            var1.translate(var5, var7, var9);
-            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - var11));
-            if (var13.id_1580 != 0.0F || var13.id_3765 != 0.0F) {
-                var1.translate(0.0F, var13.id_1580, var13.id_3765);
-            }
-
-            if (var13.id_3766 != 0.0F) {
-                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var13.id_3766));
-            }
-
-            if (var13.id_3767 != 0.0F) {
-                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var13.id_3767));
-            }
-
-            var1.translate(0.0F, var13.id_3768, var13.id_1975);
-            var1.scale(var16, var16, var16);
-            this.id_3769(var1, -1.0F, var15, var17, var18, var19, var20, var13);
-            this.id_3769(var1, 1.0F, var15, var17, var18, var19, var20, var13);
-            var1.pop();
+        BuiltBuffer endNullable = buffer.endNullable();
+        if (endNullable != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable);
         }
     }
 
-    private void HatModule(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, int var6) {
-        var1.vertex(var2, var3, var4, var5)
+    private boolean isThemeColor() {
+        return this.themeColor.isEnabled();
+    }
+
+    private void drawPlayer(MatrixStack matrices, PlayerEntity player, float delta, Vec3d pos) {
+        double x = MathHelper.lerp(delta, player.prevX, player.getX()) - pos.x;
+        double y = MathHelper.lerp(delta, player.prevY, player.getY()) - pos.y;
+        double z = MathHelper.lerp(delta, player.prevZ, player.getZ()) - pos.z;
+        float var11 = this.id_3072(player, delta);
+        float speed = MathHelper.clamp(player.limbAnimator.getSpeed(delta), 0.0F, 1.0F);
+        WingFeather wingFeather = this.computeWingFeather(player, delta);
+        if (wingFeather != null) {
+            float var14 = (float)Math.sin((player.age + delta) * wingFeather.id_3759) * wingFeather.id_3760;
+            float var15 = (8.0F + var14 + speed * wingFeather.id_0262) * wingFeather.id_3761;
+            float x2 = this.size.getCurrentValue() * wingFeather.id_3762;
+            int argb = this.computeRgb();
+            int argb3 = this.id_3764(argb);
+            int argb4 = this.toArgb(argb);
+            int argb2 = argb;
+            matrices.push();
+            matrices.translate(x, y, z);
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - var11));
+            if (wingFeather.id_1580 != 0.0F || wingFeather.id_3765 != 0.0F) {
+                matrices.translate(0.0F, wingFeather.id_1580, wingFeather.id_3765);
+            }
+
+            if (wingFeather.id_3766 != 0.0F) {
+                matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(wingFeather.id_3766));
+            }
+
+            if (wingFeather.id_3767 != 0.0F) {
+                matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(wingFeather.id_3767));
+            }
+
+            matrices.translate(0.0F, wingFeather.id_3768, wingFeather.id_1975);
+            matrices.scale(x2, x2, x2);
+            this.drawWingFeather(matrices, -1.0F, var15, argb, argb3, argb4, argb2, wingFeather);
+            this.drawWingFeather(matrices, 1.0F, var15, argb, argb3, argb4, argb2, wingFeather);
+            matrices.pop();
+        }
+    }
+
+    private void color(BufferBuilder buffer, Matrix4f matrix, float x, float y, float z, int var6) {
+        buffer.vertex(matrix, x, y, z)
             .color(
                 (var6 >> 16 & 255) / 255.0F,
                 (var6 >> 8 & 255) / 255.0F,
@@ -199,37 +199,37 @@ public class WingsModule extends ModuleBase {
             );
     }
 
-    private void Cls_157(Cls_657 var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void onRender3D(Render3DEvent event) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
         if (mc.player != null && mc.world != null && mc.gameRenderer != null) {
-            MatrixStack var2 = var1.id_0335();
-            float var3 = var1.id_0333();
-            Vec3d var4 = mc.gameRenderer.getCamera().getPos();
-            var2.push();
+            MatrixStack matrices = event.getMatrices();
+            float tickDelta = event.getTickDelta();
+            Vec3d pos = mc.gameRenderer.getCamera().getPos();
+            matrices.push();
             RenderSystem.enableBlend();
             RenderSystem.disableCull();
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-            if (this.id_3731.id_0524("Self") && !mc.options.getPerspective().isFirstPerson() && mc.player.isAlive() && !this.id_3753(mc.player)) {
+            if (this.showTo.isSelected("Self") && !mc.options.getPerspective().isFirstPerson() && mc.player.isAlive() && !this.isOf(mc.player)) {
                 try {
-                    this.id_3757(var2, mc.player, var3, var4);
-                } catch (Exception var13) {
+                    this.drawPlayer(matrices, mc.player, tickDelta, pos);
+                } catch (Exception exception) {
                 }
             }
 
-            for (Entity var6 : mc.world.getEntities()) {
-                if (var6 instanceof PlayerEntity && var6 != mc.player) {
-                    PlayerEntity var7 = (PlayerEntity)var6;
-                    if (var7.isAlive() && !this.id_3753(var7)) {
-                        boolean var8 = Moondlc.getInstance().getFriendManager().id_0177(var7.getName().getString());
-                        if ((!var8 || this.id_3731.id_0524("Friends")) && (var8 || this.id_3731.id_0524("Others"))) {
+            for (Entity player2 : mc.world.getEntities()) {
+                if (player2 instanceof PlayerEntity && player2 != mc.player) {
+                    PlayerEntity player = (PlayerEntity)player2;
+                    if (player.isAlive() && !this.isOf(player)) {
+                        boolean friend = Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString());
+                        if ((!friend || this.showTo.isSelected("Friends")) && (friend || this.showTo.isSelected("Others"))) {
                             try {
-                                this.id_3757(var2, var7, var3, var4);
-                            } catch (Exception var12) {
+                                this.drawPlayer(matrices, player, tickDelta, pos);
+                            } catch (Exception exception) {
                             }
                         }
                     }
@@ -241,16 +241,16 @@ public class WingsModule extends ModuleBase {
             RenderSystem.disableBlend();
             RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA, SrcFactor.ONE, DstFactor.ZERO);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            var2.pop();
+            matrices.pop();
         }
     }
 
-    private int id_3775(int var1) {
-        float var2 = 0.0F;
-        int var3 = 0;
+    private int computeRgb(int var1) {
+        float progress = 0.0F;
+        int rgb = 0;
 
-        if (!this.id_3735.id_0179()) {
-            var2 = (float)(
+        if (!this.themeColor.isEnabled()) {
+            progress = (float)(
                 (
                         Math.sin(
                                 var1 * 0.02
@@ -260,31 +260,31 @@ public class WingsModule extends ModuleBase {
                     )
                     / 2.0
             );
-            var3 = this.id_3736.id_0337().id_0248(this.id_3738.id_0337(), var2).Cls_623();
+            rgb = this.color1.getColor().interpolate(this.color2.getColor(), progress).toArgb();
         } else {
-            var3 = Cls_217.id_1860(var1).getRGB();
+            rgb = ThemeColorUtil.getCycledColor(var1).getRGB();
         }
 
-        return var3;
+        return rgb;
     }
 
-    private Cls_738 id_3758(PlayerEntity var1, float var2) {
+    private WingFeather computeWingFeather(PlayerEntity player, float delta) {
         float var3 = 0.0F;
         float var4 = 0.0F;
         float var5 = 0.0F;
         float var6 = 0.0F;
-        Cls_738 var7 = null;
+        WingFeather wingFeather = null;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        var3 = MathHelper.lerp(var2, var1.prevPitch, var1.getPitch());
-        if (!var1.isGliding()) {
-            if (var1.isTouchingWater()) {
-                var7 = null;
-            } else if (var1.isSneaking()) {
-                var7 = new Cls_738(
+        var3 = MathHelper.lerp(delta, player.prevPitch, player.getPitch());
+        if (!player.isGliding()) {
+            if (player.isTouchingWater()) {
+                wingFeather = null;
+            } else if (player.isSneaking()) {
+                wingFeather = new WingFeather(
                     0.0F,
                     0.0F,
                     0.96F,
@@ -302,7 +302,7 @@ public class WingsModule extends ModuleBase {
                     0.12F
                 );
             } else {
-                var7 = new Cls_738(
+                wingFeather = new WingFeather(
                     0.0F,
                     0.0F,
                     1.38F,
@@ -321,10 +321,10 @@ public class WingsModule extends ModuleBase {
                 );
             }
         } else {
-            var4 = var1.getGlidingTicks() + var2;
+            var4 = player.getGlidingTicks() + delta;
             var5 = MathHelper.clamp(var4 * var4 / 100.0F, 0.0F, 1.0F);
             var6 = var5 * (-90.0F - var3);
-            var7 = new Cls_738(
+            wingFeather = new WingFeather(
                 0.34F,
                 0.46F,
                 0.0F,
@@ -343,107 +343,107 @@ public class WingsModule extends ModuleBase {
             );
         }
 
-        return var7;
+        return wingFeather;
     }
 
     private boolean id_3737() {
-        return this.id_3735.id_0179();
+        return this.themeColor.isEnabled();
     }
 
-    private void id_3788(MatrixStack var1, float var2, float var3, int var4) {
-        Matrix4f var5 = var1.peek().getPositionMatrix();
+    private void render(MatrixStack matrices, float var2, float var3, int var4) {
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
         RenderSystem.lineWidth(1.35F);
         GL11.glEnable(2848);
-        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
 
-        for (Cls_607 var10 : id_3730) {
-            this.HatModule(var6, var5, var2 * var10.id_3754 * var3, var10.id_3755 * var3, 0.0F, var4);
+        for (WingPoint wingPoint : wingPoints) {
+            this.color(buffer, positionMatrix, var2 * wingPoint.id_3754 * var3, wingPoint.id_3755 * var3, 0.0F, var4);
         }
 
-        this.HatModule(var6, var5, var2 * id_3730[0].id_3754 * var3, id_3730[0].id_3755 * var3, 0.0F, var4);
-        BuiltBuffer var11 = var6.endNullable();
-        if (var11 != null) {
-            BufferRenderer.drawWithGlobalProgram(var11);
+        this.color(buffer, positionMatrix, var2 * wingPoints[0].id_3754 * var3, wingPoints[0].id_3755 * var3, 0.0F, var4);
+        BuiltBuffer endNullable = buffer.endNullable();
+        if (endNullable != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable);
         }
 
         GL11.glDisable(2848);
     }
 
-    private void id_3789(MatrixStack var1, float var2, float var3, int var4) {
-        Matrix4f var5 = var1.peek().getPositionMatrix();
-        int[] var6 = new int[]{2, 4, 7, 9, 11};
+    private void id_3789(MatrixStack matrices, float var2, float var3, int argb) {
+        Matrix4f positionMatrix = matrices.peek().getPositionMatrix();
+        int[] values = new int[]{2, 4, 7, 9, 11};
         RenderSystem.lineWidth(0.9F);
-        BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
 
-        for (int var11 : var6) {
-            Cls_607 var12 = id_3730[var11];
-            this.HatModule(var7, var5, 0.0F, 0.0F, 0.0F, id_3790(var4, Math.max(8, (int)((var4 >> 24 & 255) * 0.75F))));
-            this.HatModule(var7, var5, var2 * var12.id_3754 * var3, var12.id_3755 * var3, 0.0F, this.id_3756(var4, var12.Cls_035));
+        for (int var11 : values) {
+            WingPoint wingPoint = wingPoints[var11];
+            this.color(buffer, positionMatrix, 0.0F, 0.0F, 0.0F, withAlpha(argb, Math.max(8, (int)((argb >> 24 & 255) * 0.75F))));
+            this.color(buffer, positionMatrix, var2 * wingPoint.id_3754 * var3, wingPoint.id_3755 * var3, 0.0F, this.multiplyAlpha(argb, wingPoint.Cls_035));
         }
 
-        BuiltBuffer var13 = var7.endNullable();
-        if (var13 != null) {
-            BufferRenderer.drawWithGlobalProgram(var13);
+        BuiltBuffer endNullable = buffer.endNullable();
+        if (endNullable != null) {
+            BufferRenderer.drawWithGlobalProgram(endNullable);
         }
     }
 
-    private int id_3763() {
-        return this.id_3775(0);
+    private int computeRgb() {
+        return this.computeRgb(0);
     }
 
-    private static int id_3790(int var0, int var1) {
-        return MathHelper.clamp(var1, 0, 255) << 24 | var0 & 16777215;
+    private static int withAlpha(int argb, int value) {
+        return MathHelper.clamp(value, 0, 255) << 24 | argb & 16777215;
     }
 
-    private int id_3756(int var1, float var2) {
-        if (Cls_834.id_0025()) {
+    private int multiplyAlpha(int argb, float var2) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return id_3790(var1, Math.max(0, Math.min(255, (int)((var1 >> 24 & 255) * var2))));
+            return withAlpha(argb, Math.max(0, Math.min(255, (int)((argb >> 24 & 255) * var2))));
         }
     }
 
-    private int id_3764(int var1) {
+    private int id_3764(int argb) {
         int var2 = 0;
 
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        var2 = Cls_349.id_1261(var1).id_0248(new Cls_349(
+        var2 = ClientColor.fromArgb(argb).interpolate(new ClientColor(
                     255.0F,
                     255.0F,
                     255.0F,
                     255.0F
                 ), 0.28F)
-            .Cls_623();
+            .toArgb();
         return var2;
     }
 
-    private void id_3769(MatrixStack var1, float var2, float var3, int var4, int var5, int var6, int var7, Cls_738 var8) {
-        var1.push();
-        var1.translate(var2 * var8.id_0039, var8.id_3793, var8.id_3794);
-        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var2 * var3));
-        var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var2 * var8.id_3795));
-        var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var8.id_3796));
+    private void drawWingFeather(MatrixStack matrices, float var2, float var3, int argb, int argb3, int argb4, int argb2, WingFeather wingFeather) {
+        matrices.push();
+        matrices.translate(var2 * wingFeather.id_0039, wingFeather.id_3793, wingFeather.id_3794);
+        matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var2 * var3));
+        matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var2 * wingFeather.id_3795));
+        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(wingFeather.id_3796));
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
-        this.id_2112(var1, var2, 1.22F, id_3790(var5, 48), id_3790(var5, 0));
-        this.id_2112(var1, var2, 0.84F, id_3790(var6, 57), id_3790(var6, 0));
+        this.render(matrices, var2, 1.22F, withAlpha(argb3, 48), withAlpha(argb3, 0));
+        this.render(matrices, var2, 0.84F, withAlpha(argb4, 57), withAlpha(argb4, 0));
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA);
-        this.id_2112(var1, var2, 1.0F, id_3790(var4, 220), id_3790(var4, 10));
+        this.render(matrices, var2, 1.0F, withAlpha(argb, 220), withAlpha(argb, 10));
         RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
-        this.id_3788(var1, var2, 1.0F, id_3790(var7, 136));
-        this.id_3789(var1, var2, 0.96F, id_3790(var5, 44));
-        var1.pop();
+        this.render(matrices, var2, 1.0F, withAlpha(argb2, 136));
+        this.id_3789(matrices, var2, 0.96F, withAlpha(argb3, 44));
+        matrices.pop();
     }
 
-    private static float id_3797(float var0, float var1, float var2) {
-        float var3 = MathHelper.wrapDegrees(var1 - var0);
-        var3 = MathHelper.clamp(var3, -var2, var2);
-        return var0 + var3;
+    private static float id_3797(float var0, float var1, float max) {
+        float value = MathHelper.wrapDegrees(var1 - var0);
+        value = MathHelper.clamp(value, -max, max);
+        return var0 + value;
     }
 
-    public static WingsModule id_3799() {
-        return id_3727;
+    public static WingsModule getInstance() {
+        return instance;
     }
 }

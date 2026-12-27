@@ -22,91 +22,91 @@ import net.minecraft.network.packet.s2c.play.EntityDamageS2CPacket;
 import org.joml.Vector2f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "DamageMarkers", category = ModuleCategory.Cls_213, desc = "Shows dealt damage in 3D")
+@ModuleInfo(name = "DamageMarkers", category = ModuleCategory.RENDER, desc = "Shows dealt damage in 3D")
 public class DamageMarkersModule extends ModuleBase {
-    private final Cls_366 id_9077 = new Cls_366(this, "Size")
-        .id_0154(0.5F)
-        .id_0155(2.5F)
-        .id_0156(0.1F)
-        .id_0157(1.0F);
-    private final Cls_366 Cls_138 = new Cls_366(this, "Life Time")
-        .id_0154(300.0F)
-        .id_0155(2500.0F)
-        .id_0156(100.0F)
-        .id_0157(1000.0F);
-    private final Cls_214 id_8421 = new Cls_214(this, "Self Damage").id_0305(true);
-    private final Cls_214 id_9078 = new Cls_214(this, "Friend Hits").id_0305(true);
-    private final Cls_575 id_7719 = new Cls_575(this, "Color");
-    private final Cls_743 id_9079 = new Cls_743(this.id_7719, "Damage").id_1416();
-    private final Cls_743 id_3379 = new Cls_743(this.id_7719, "Custom");
-    private final Cls_208 id_8546 = new Cls_208(this, "Custom Color", this::id_9080).id_0303(Cls_349.id_1261(-48060));
-    private final Map<Integer, Float> TimerModule = new HashMap<>();
-    private final Map<Integer, Long> id_1334 = new HashMap<>();
-    private final Map<Integer, Long> id_0334 = new HashMap<>();
-    private final Map<Integer, Long> id_9081 = new HashMap<>();
-    private final ArrayList<Cls_824> id_7598 = new ArrayList<>();
-    private final Cls_255<Cls_048> id_9082 = this::id_9083;
-    private final Cls_255<Cls_261> id_9084 = this::id_9085;
-    private final Cls_255<Cls_024> NametagsModule = this::id_8411;
-    private final Cls_255<Cls_021> id_2979 = this::id_9086;
+    private final SliderSetting size = new SliderSetting(this, "Size")
+        .min(0.5F)
+        .max(2.5F)
+        .step(0.1F)
+        .defaultValue(1.0F);
+    private final SliderSetting lifeTime = new SliderSetting(this, "Life Time")
+        .min(300.0F)
+        .max(2500.0F)
+        .step(100.0F)
+        .defaultValue(1000.0F);
+    private final BooleanSetting selfDamage = new BooleanSetting(this, "Self Damage").defaultValue(true);
+    private final BooleanSetting friendHits = new BooleanSetting(this, "Friend Hits").defaultValue(true);
+    private final ModeSetting color = new ModeSetting(this, "Color");
+    private final ModeOption damage = new ModeOption(this.color, "Damage").select();
+    private final ModeOption custom = new ModeOption(this.color, "Custom");
+    private final ColorSetting customColor = new ColorSetting(this, "Custom Color", this::id_9080).defaultColor(ClientColor.fromArgb(-48060));
+    private final Map<Integer, Float> map = new HashMap<>();
+    private final Map<Integer, Long> map2 = new HashMap<>();
+    private final Map<Integer, Long> map3 = new HashMap<>();
+    private final Map<Integer, Long> map4 = new HashMap<>();
+    private final ArrayList<DamageMarker> damageMarkers = new ArrayList<>();
+    private final EventListener<AttackEntityEvent> attackEntityListener = this::onAttackEntity;
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_9087 = 954039775;
     private static final int id_9088 = 1094303023;
 
     @Override
-    public void nc() {
-        this.id_7014();
+    public void onDisable() {
+        this.reset();
     }
 
-    private boolean id_9092(LivingEntity var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private boolean id_9092(LivingEntity entity) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (var1 == mc.player) {
-            return this.id_8421.id_0179();
+        if (entity == mc.player) {
+            return this.selfDamage.isEnabled();
         }
 
-        Long var2 = (Long)this.id_1334.get(var1.getId());
-        if (var2 != null && System.currentTimeMillis() - var2 <= 2500L) {
+        Long map2 = (Long)this.map2.get(entity.getId());
+        if (map2 != null && System.currentTimeMillis() - map2 <= 2500L) {
             return true;
         }
 
-        Long var3 = (Long)this.id_0334.get(var1.getId());
-        if (var3 != null && System.currentTimeMillis() - var3 <= 2500L) {
+        Long map3 = (Long)this.map3.get(entity.getId());
+        if (map3 != null && System.currentTimeMillis() - map3 <= 2500L) {
             return true;
         }
 
-        LivingEntity var4 = var1.getAttacker();
-        if (var4 == null) {
-            var4 = var1.getPrimeAdversary();
+        LivingEntity attacker = entity.getAttacker();
+        if (attacker == null) {
+            attacker = entity.getPrimeAdversary();
         }
 
-        if (var4 == mc.player) {
+        if (attacker == mc.player) {
             return true;
         } else {
-            return this.id_9078.id_0179() && this.id_7206(var4) ? true : this.id_9078.id_0179() && this.id_7162(var1);
+            return this.friendHits.isEnabled() && this.isFriend(attacker) ? true : this.friendHits.isEnabled() && this.id_7162(entity);
         }
     }
 
     private boolean id_9080() {
-        return !this.id_3379.id_0328();
+        return !this.custom.isSelected();
     }
 
-    private boolean id_7206(Entity var1) {
-        return var1 instanceof PlayerEntity var2 && Moondlc.getInstance().getFriendManager().id_0177(var2.getGameProfile().getName());
+    private boolean isFriend(Entity attacker) {
+        return attacker instanceof PlayerEntity player && Moondlc.getInstance().getFriendManager().isFriend(player.getGameProfile().getName());
     }
 
-    private boolean id_7162(LivingEntity var1) {
-        if (Cls_834.id_0025()) {
+    private boolean id_7162(LivingEntity entity) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        long var2 = System.currentTimeMillis();
+        long now = System.currentTimeMillis();
 
-        for (Entry<Integer, Long> var5 : this.id_9081.entrySet()) {
-            if (var2 - (Long)var5.getValue() <= 2500L) {
-                Entity var6 = mc.world != null ? mc.world.getEntityById((int)((Integer)var5.getKey())) : null;
-                if (this.id_7206(var6) && var6.squaredDistanceTo(var1) <= 16.0) {
+        for (Entry<Integer, Long> entry : this.map4.entrySet()) {
+            if (now - (Long)entry.getValue() <= 2500L) {
+                Entity attacker = mc.world != null ? mc.world.getEntityById((int)((Integer)entry.getKey())) : null;
+                if (this.isFriend(attacker) && attacker.squaredDistanceTo(entity) <= 16.0) {
                     return true;
                 }
             }
@@ -115,187 +115,187 @@ public class DamageMarkersModule extends ModuleBase {
         return false;
     }
 
-    private void id_9083(Cls_048 var1) {
-        if (var1.id_0453() instanceof LivingEntity var2 && var2 != mc.player) {
-            this.id_1334.put(var2.getId(), System.currentTimeMillis());
+    private void onAttackEntity(AttackEntityEvent event) {
+        if (event.getTarget() instanceof LivingEntity entity && entity != mc.player) {
+            this.map2.put(entity.getId(), System.currentTimeMillis());
         }
     }
 
-    private void id_8411(Cls_024 var1) {
+    private void onTick(TickEvent event) {
         if (mc.player != null && mc.world != null) {
-            long var2 = System.currentTimeMillis();
-            this.id_1334.entrySet().removeIf(var -> id_9099(var2, var));
-            this.id_0334.entrySet().removeIf(var -> id_9100(var2, var));
-            this.id_9081.entrySet().removeIf(var -> id_9101(var2, var));
+            long now = System.currentTimeMillis();
+            this.map2.entrySet().removeIf(var -> id_9099(now, var));
+            this.map3.entrySet().removeIf(var -> id_9100(now, var));
+            this.map4.entrySet().removeIf(var -> id_9101(now, var));
 
-            for (Entity var5 : mc.world.getEntities()) {
-                if (var5 instanceof LivingEntity var6
-                    && !(var5.squaredDistanceTo(mc.player) > 144.0)) {
-                    int var7 = var5.getId();
-                    float var8 = var6.getHealth();
-                    Float var9 = this.TimerModule.put(var7, var8);
+            for (Entity entity2 : mc.world.getEntities()) {
+                if (entity2 instanceof LivingEntity entity
+                    && !(entity2.squaredDistanceTo(mc.player) > 144.0)) {
+                    int id = entity2.getId();
+                    float health = entity.getHealth();
+                    Float var9 = this.map.put(id, health);
                     if (var9 != null) {
-                        float var10 = var9 - var8;
-                        if (!(var10 <= 0.0F) && this.id_9092(var6)) {
-                            this.id_3569(var6, var10);
+                        float var10 = var9 - health;
+                        if (!(var10 <= 0.0F) && this.id_9092(entity)) {
+                            this.id_3569(entity, var10);
                         }
                     }
                 }
             }
 
-            this.id_7598.removeIf(var -> id_8015(var2, var));
+            this.damageMarkers.removeIf(var -> isRemoved(now, var));
         } else {
-            this.id_7014();
+            this.reset();
         }
     }
 
-    private void id_9086(Cls_021 var1) {
-        if (mc.player != null && mc.world != null && !this.id_7598.isEmpty()) {
-            long var2 = System.currentTimeMillis();
-            Iterator var4 = this.id_7598.iterator();
+    private void onRender2D(Render2DEvent event) {
+        if (mc.player != null && mc.world != null && !this.damageMarkers.isEmpty()) {
+            long now = System.currentTimeMillis();
+            Iterator iterator = this.damageMarkers.iterator();
 
-            while (var4.hasNext()) {
-                Cls_824 var5 = (Cls_824)var4.next();
-                float var6 = MathHelper.clamp((float)(var2 - var5.id_9102) / (float)var5.id_0075, 0.0F, 1.0F);
+            while (iterator.hasNext()) {
+                DamageMarker damageMarker = (DamageMarker)iterator.next();
+                float var6 = MathHelper.clamp((float)(now - damageMarker.lastTime) / (float)damageMarker.lifeTime, 0.0F, 1.0F);
                 if (var6 >= 1.0F) {
-                    var4.remove();
+                    iterator.remove();
                 } else {
-                    Vec3d var7 = var5.id_9103.add(0.0, var6 * 0.55, 0.0);
-                    Vector2f var8 = Cls_602.FlameHandsModule(var7);
-                    if (var8.x != 3.4028235E38F
-                        && var8.y != 3.4028235E38F) {
+                    Vec3d position = damageMarker.position.add(0.0, var6 * 0.55, 0.0);
+                    Vector2f vector2f = ScreenProjector.computeVector2f(position);
+                    if (vector2f.x != 3.4028235E38F
+                        && vector2f.y != 3.4028235E38F) {
                         float var9 = 1.0F - var6;
-                        float var10 = this.id_9077.id_0175() * (1.0F + (1.0F - var6) * 0.12F);
-                        float var11 = 8.0F * var10;
-                        Color var12 = this.id_7550(this.id_9104(var5.id_9105), Math.round(255.0F * var9));
-                        float var13 = Cls_121.id_1879.id_1795(var5.id_9106, var11);
-                        var1.id_0821().getMatrices().push();
-                        var1.id_0821().getMatrices().translate(var8.x, var8.y, 0.0F);
-                        Cls_121.id_1879.id_1789(var1.id_0821().getMatrices(), var5.id_9106, -var13 / 2.0F, 0.0F, var11, var12, 0.0F);
-                        var1.id_0821().getMatrices().pop();
+                        float var10 = this.size.getValue() * (1.0F + (1.0F - var6) * 0.12F);
+                        float size = 8.0F * var10;
+                        Color color = this.computeColor(this.computeColor(damageMarker.id_9105), Math.round(255.0F * var9));
+                        float width = Fonts.PRODUCT_SANS_BOLD.getWidth(damageMarker.plainString, size);
+                        event.getContext().getMatrices().push();
+                        event.getContext().getMatrices().translate(vector2f.x, vector2f.y, 0.0F);
+                        Fonts.PRODUCT_SANS_BOLD.draw(event.getContext().getMatrices(), damageMarker.plainString, -width / 2.0F, 0.0F, size, color, 0.0F);
+                        event.getContext().getMatrices().pop();
                     }
                 }
             }
         }
     }
 
-    private void id_9085(Cls_261 var1) {
+    private void onPacketReceive(PacketReceiveEvent event) {
         if (mc.player != null && mc.world != null) {
-            if (var1.id_1704() instanceof EntityDamageS2CPacket var6) {
-                Entity var9 = var6.createDamageSource(mc.world).getAttacker();
-                if (var9 == mc.player || this.id_7206(var9) || var6.entityId() == mc.player.getId()) {
-                    this.id_0334.put(var6.entityId(), System.currentTimeMillis());
+            if (event.getPacket() instanceof EntityDamageS2CPacket packet) {
+                Entity attacker = packet.createDamageSource(mc.world).getAttacker();
+                if (attacker == mc.player || this.isFriend(attacker) || packet.entityId() == mc.player.getId()) {
+                    this.map3.put(packet.entityId(), System.currentTimeMillis());
                 }
             } else {
-                if (var1.id_1704() instanceof EntityAnimationS2CPacket var2 && (var2.getAnimationId() == 0 || var2.getAnimationId() == 3)) {
-                    Entity var8 = mc.world.getEntityById(var2.getEntityId());
-                    if (this.id_7206(var8)) {
-                        this.id_9081.put(var2.getEntityId(), System.currentTimeMillis());
+                if (event.getPacket() instanceof EntityAnimationS2CPacket packet2 && (packet2.getAnimationId() == 0 || packet2.getAnimationId() == 3)) {
+                    Entity entityById = mc.world.getEntityById(packet2.getEntityId());
+                    if (this.isFriend(entityById)) {
+                        this.map4.put(packet2.getEntityId(), System.currentTimeMillis());
                     }
                 }
             }
         }
     }
 
-    private void id_3569(LivingEntity var1, float var2) {
-        double var5 = 0.0;
-        double var7 = 0.0;
-        double var9 = 0.0;
+    private void id_3569(LivingEntity entity, float var2) {
+        double x = 0.0;
+        double y = 0.0;
+        double z = 0.0;
 
-        if (!Cls_834.id_0025()) {
-            String var3 = BigDecimal.valueOf(var2).setScale(1, RoundingMode.HALF_UP).toPlainString();
-            ThreadLocalRandom var4 = ThreadLocalRandom.current();
-            var5 = var1.getX()
-                + var4.nextDouble(
+        if (!LauncherSession.isTampered()) {
+            String plainString = BigDecimal.valueOf(var2).setScale(1, RoundingMode.HALF_UP).toPlainString();
+            ThreadLocalRandom current = ThreadLocalRandom.current();
+            x = entity.getX()
+                + current.nextDouble(
                     -0.25, 0.25
                 );
-            var7 = var1.getBoundingBox().minY
-                + var1.getHeight() * 0.62
-                + var4.nextDouble(
+            y = entity.getBoundingBox().minY
+                + entity.getHeight() * 0.62
+                + current.nextDouble(
                     -0.05,
                     0.12
                 );
-            var9 = var1.getZ()
-                + var4.nextDouble(
+            z = entity.getZ()
+                + current.nextDouble(
                     -0.25,
                     0.25
                 );
-            this.id_7598.add(new Cls_824(var1, var3, var2, new Vec3d(var5, var7, var9), System.currentTimeMillis(), Math.round(this.Cls_138.id_0175())));
+            this.damageMarkers.add(new DamageMarker(entity, plainString, var2, new Vec3d(x, y, z), System.currentTimeMillis(), Math.round(this.lifeTime.getValue())));
             return;
         }
 
         throw null;
     }
 
-    private Color id_9104(float var1) {
-        Color var2 = null;
+    private Color computeColor(float var1) {
+        Color color = null;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (!this.id_3379.id_0328()) {
+        if (!this.custom.isSelected()) {
             if (!(var1 >= 5.0F)) {
                 if (var1 >= 3.0F) {
-                    var2 = new Color(-22016, true);
+                    color = new Color(-22016, true);
                 } else if (!(var1 >= 1.0F)) {
-                    var2 = new Color(-11141291, true);
+                    color = new Color(-11141291, true);
                 } else {
-                    var2 = new Color(-171, true);
+                    color = new Color(-171, true);
                 }
             } else {
-                var2 = new Color(-48060, true);
+                color = new Color(-48060, true);
             }
         } else {
-            var2 = new Color(this.id_8546.id_0337().Cls_623(), true);
+            color = new Color(this.customColor.getColor().toArgb(), true);
         }
 
-        return var2;
+        return color;
     }
 
-    private Color id_7550(Color var1, int var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private Color computeColor(Color color, int value) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), MathHelper.clamp(var2, 0, 255));
+            return new Color(color.getRed(), color.getGreen(), color.getBlue(), MathHelper.clamp(value, 0, 255));
         }
     }
 
-    private static boolean id_9100(long var0, Entry var2) {
-        int var8 = var0 - (Long)var2.getValue() > 2500L ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+    private static boolean id_9100(long now, Entry entry) {
+        int var8 = now - (Long)entry.getValue() > 2500L ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var8 ^= 61087;
         }
 
         return var8 != 0;
     }
 
-    private void id_7014() {
-        if (Cls_834.id_0025()) {
+    private void reset() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_7598.clear();
-        this.TimerModule.clear();
-        this.id_1334.clear();
-        this.id_0334.clear();
-        this.id_9081.clear();
+        this.damageMarkers.clear();
+        this.map.clear();
+        this.map2.clear();
+        this.map3.clear();
+        this.map4.clear();
     }
 
-    private static boolean id_9099(long var0, Entry var2) {
-        return var0 - (Long)var2.getValue() > 2500L;
+    private static boolean id_9099(long now, Entry entry) {
+        return now - (Long)entry.getValue() > 2500L;
     }
 
-    private static boolean id_8015(long var0, Cls_824 var2) {
-        return var0 - var2.id_9102 >= var2.id_0075 || var2.JumpEffectModule.isRemoved();
+    private static boolean isRemoved(long now, DamageMarker damageMarker) {
+        return now - damageMarker.lastTime >= damageMarker.lifeTime || damageMarker.entity.isRemoved();
     }
 
-    private static boolean id_9101(long var0, Entry var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private static boolean id_9101(long now, Entry entry) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return var0 - (Long)var2.getValue() > 2500L;
+        return now - (Long)entry.getValue() > 2500L;
     }
 }

@@ -16,315 +16,315 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.text.MutableText;
 import net.minecraft.client.network.ClientPlayerEntity;
 
-@ModuleInfo(name = "Physics Auditor", category = ModuleCategory.id_2772, desc = "Enterprise-grade real-time Polar AntiCheat & ML behavioral auditor for Aura debugging")
+@ModuleInfo(name = "Physics Auditor", category = ModuleCategory.COMBAT, desc = "Enterprise-grade real-time Polar AntiCheat & ML behavioral auditor for Aura debugging")
 public class PhysicsAuditorModule extends ModuleBase {
-    public final Cls_214 id_5321 = new Cls_214(this, "Aim Kinematics (Jerk/Bézier)").id_0305(true);
-    public final Cls_214 id_5322 = new Cls_214(this, "Post-Attack (post(default))").id_0305(true);
-    public final Cls_214 Cls_770 = new Cls_214(this, "GCD & Sensitivity").id_0305(true);
-    public final Cls_214 id_3757 = new Cls_214(this, "ML & Entropy / Lock").id_0305(true);
-    public final Cls_214 id_0069 = new Cls_214(this, "Combat / Reach / Raycast").id_0305(true);
-    public final Cls_214 id_5323 = new Cls_214(this, "Clicker Distribution").id_0305(true);
-    public final Cls_214 id_5324 = new Cls_214(this, "Protocol & Order").id_0305(true);
-    public final Cls_214 id_5325 = new Cls_214(this, "Movement & Gravity").id_0305(true);
-    public final Cls_575 id_4005 = new Cls_575(this, "Strictness Profile");
-    public final Cls_743 id_5326 = new Cls_743(this.id_4005, "Polar Enterprise").id_1416();
-    public final Cls_743 id_1473 = new Cls_743(this.id_4005, "Strict");
-    public final Cls_743 id_5327 = new Cls_743(this.id_4005, "Standard");
-    public final Cls_743 id_0065 = new Cls_743(this.id_4005, "Lenient");
-    public final Cls_214 id_5328 = new Cls_214(this, "Chat Alerts").id_0305(true);
-    public final Cls_214 id_0236 = new Cls_214(this, "Sound Alert").id_0305(true);
-    public final Cls_214 id_5329 = new Cls_214(this, "Telemetry HUD").id_0305(true);
-    public final Cls_214 id_5330 = new Cls_214(this, "Fix Advice in Chat").id_0305(true);
-    public final Cls_366 id_5331 = new Cls_366(this, "VL Buffer Threshold").id_0154(1.0F).id_0155(5.0F).id_0156(1.0F).id_0157(1.0F);
-    private final Cls_467 TracersModule = new Cls_467();
-    private final Cls_655 id_5332 = new Cls_655();
-    private final Cls_174 id_0830 = new Cls_174();
-    private final Cls_814 id_0072 = new Cls_814();
-    private final Cls_262 id_5333 = new Cls_262();
-    private final Cls_649 id_5334 = new Cls_649();
-    private float id_5335 = 0.0F;
-    private float AnticheatDetectModule = 0.0F;
+    public final BooleanSetting aimKinematicsJerkBZier = new BooleanSetting(this, "Aim Kinematics (Jerk/Bézier)").defaultValue(true);
+    public final BooleanSetting postAttackPostDefault = new BooleanSetting(this, "Post-Attack (post(default))").defaultValue(true);
+    public final BooleanSetting gcdSensitivity = new BooleanSetting(this, "GCD & Sensitivity").defaultValue(true);
+    public final BooleanSetting mlEntropyLock = new BooleanSetting(this, "ML & Entropy / Lock").defaultValue(true);
+    public final BooleanSetting combatReachRaycast = new BooleanSetting(this, "Combat / Reach / Raycast").defaultValue(true);
+    public final BooleanSetting clickerDistribution = new BooleanSetting(this, "Clicker Distribution").defaultValue(true);
+    public final BooleanSetting protocolOrder = new BooleanSetting(this, "Protocol & Order").defaultValue(true);
+    public final BooleanSetting movementGravity = new BooleanSetting(this, "Movement & Gravity").defaultValue(true);
+    public final ModeSetting strictnessProfile = new ModeSetting(this, "Strictness Profile");
+    public final ModeOption polarEnterprise = new ModeOption(this.strictnessProfile, "Polar Enterprise").select();
+    public final ModeOption strict = new ModeOption(this.strictnessProfile, "Strict");
+    public final ModeOption standard = new ModeOption(this.strictnessProfile, "Standard");
+    public final ModeOption lenient = new ModeOption(this.strictnessProfile, "Lenient");
+    public final BooleanSetting chatAlerts = new BooleanSetting(this, "Chat Alerts").defaultValue(true);
+    public final BooleanSetting soundAlert = new BooleanSetting(this, "Sound Alert").defaultValue(true);
+    public final BooleanSetting telemetryHud = new BooleanSetting(this, "Telemetry HUD").defaultValue(true);
+    public final BooleanSetting fixAdviceInChat = new BooleanSetting(this, "Fix Advice in Chat").defaultValue(true);
+    public final SliderSetting vlBufferThreshold = new SliderSetting(this, "VL Buffer Threshold").min(1.0F).max(5.0F).step(1.0F).defaultValue(1.0F);
+    private final AimSnapCheck aimSnapCheck = new AimSnapCheck();
+    private final SensitivityGcdCheck sensitivityGcdCheck = new SensitivityGcdCheck();
+    private final NeuralAimCheck neuralAimCheck = new NeuralAimCheck();
+    private final PacketOrderCheck packetOrderCheck = new PacketOrderCheck();
+    private final ClickPatternCheck clickPatternCheck = new ClickPatternCheck();
+    private final MovementCheck movementCheck = new MovementCheck();
+    private float yaw = 0.0F;
+    private float pitch = 0.0F;
     private boolean id_5336 = false;
-    private final Map<String, Float> id_5337 = new HashMap<>();
-    private final Map id_5338 = new HashMap();
-    private final Cls_255<Cls_024> id_4691 = this::id_5339;
-    private final Cls_255<Cls_729> id_1426 = this::id_5340;
-    private final Cls_255<Cls_021> id_4917 = this::id_5341;
+    private final Map<String, Float> map = new HashMap<>();
+    private final Map map2 = new HashMap();
+    private final EventListener<TickEvent> tickListener = this::onTick;
+    private final EventListener<PacketSendEvent> packetSendListener = this::onPacketSend;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_5342 = 234282884;
     private static final int id_5343 = -1237121080;
 
     @Override
-    public void nt() {
-        this.id_5346();
-        this.id_5345("§aEnabled§f. Polar Enterprise ML, Kinematics, Protocol & Statistical Auditing active.");
+    public void onEnable() {
+        this.resetChecks();
+        this.sendMessage("§aEnabled§f. Polar Enterprise ML, Kinematics, Protocol & Statistical Auditing active.");
     }
 
     @Override
-    public void nc() {
-        this.id_5346();
+    public void onDisable() {
+        this.resetChecks();
     }
 
-    private void id_5339(Cls_024 var1) {
-        ClientPlayerEntity var2 = mc.player;
-        if (var2 != null && mc.world != null) {
+    private void onTick(TickEvent event) {
+        ClientPlayerEntity player = mc.player;
+        if (player != null && mc.world != null) {
             if (!this.id_5336) {
-                this.id_5335 = var2.getYaw();
-                this.AnticheatDetectModule = var2.getPitch();
+                this.yaw = player.getYaw();
+                this.pitch = player.getPitch();
                 this.id_5336 = true;
             }
 
-            this.id_0072.id_5348(var2);
-            if (!this.id_5337.isEmpty()) {
-                this.id_5337.entrySet().removeIf(PhysicsAuditorModule::id_5349);
+            this.packetOrderCheck.id_5348(player);
+            if (!this.map.isEmpty()) {
+                this.map.entrySet().removeIf(PhysicsAuditorModule::id_5349);
             }
         }
     }
 
-    private void id_5340(Cls_729 var1) {
-        ClientPlayerEntity var2 = mc.player;
-        if (var2 != null && mc.world != null && this.id_5336) {
-            Packet var3 = var1.id_2280();
-            String var4 = this.id_4005.id_0343() != null ? this.id_4005.id_0343().getName() : "Polar Enterprise";
-            if (var3 instanceof PlayerMoveC2SPacket var5) {
-                if (var5.changesLook()) {
-                    float var6 = var5.getYaw(this.id_5335);
-                    float var7 = var5.getPitch(this.AnticheatDetectModule);
-                    float var8 = MathHelper.wrapDegrees(var6 - this.id_5335);
-                    float var9 = var7 - this.AnticheatDetectModule;
-                    if (this.id_5321.id_0179() || this.id_5322.id_0179()) {
-                        List var10 = this.TracersModule.id_5350(var2, var8, var9, var4, false);
-                        this.id_5351(var10);
+    private void onPacketSend(PacketSendEvent event) {
+        ClientPlayerEntity player = mc.player;
+        if (player != null && mc.world != null && this.id_5336) {
+            Packet packet = event.getPacket();
+            String text = this.strictnessProfile.getSelected() != null ? this.strictnessProfile.getSelected().getName() : "Polar Enterprise";
+            if (packet instanceof PlayerMoveC2SPacket packet2) {
+                if (packet2.changesLook()) {
+                    float yaw = packet2.getYaw(this.yaw);
+                    float pitch = packet2.getPitch(this.pitch);
+                    float var8 = MathHelper.wrapDegrees(yaw - this.yaw);
+                    float var9 = pitch - this.pitch;
+                    if (this.aimKinematicsJerkBZier.isEnabled() || this.postAttackPostDefault.isEnabled()) {
+                        List list = this.aimSnapCheck.id_5350(player, var8, var9, text, false);
+                        this.accumulateViolations(list);
                     }
 
-                    if (this.Cls_770.id_0179()) {
-                        List var17 = this.id_5332.id_0009(mc, var8, var9, var4);
-                        this.id_5351(var17);
+                    if (this.gcdSensitivity.isEnabled()) {
+                        List list = this.sensitivityGcdCheck.id_0009(mc, var8, var9, text);
+                        this.accumulateViolations(list);
                     }
 
-                    if (this.id_3757.id_0179()) {
-                        LivingEntity var18 = this.Cls_587();
-                        List var11 = this.id_0830.id_3315(var2, var18, var6, var7, var8, var9, var4);
-                        this.id_5351(var11);
+                    if (this.mlEntropyLock.isEnabled()) {
+                        LivingEntity entity = this.getEntity();
+                        List list = this.neuralAimCheck.id_3315(player, entity, yaw, pitch, var8, var9, text);
+                        this.accumulateViolations(list);
                     }
 
-                    this.id_5335 = var6;
-                    this.AnticheatDetectModule = var7;
+                    this.yaw = yaw;
+                    this.pitch = pitch;
                 }
 
-                if (this.id_5325.id_0179()) {
-                    List var16 = this.id_5334.id_5352(mc, var2, var5, var4);
-                    this.id_5351(var16);
-                }
-            }
-
-            if (var3 instanceof PlayerInteractEntityC2SPacket) {
-                this.TracersModule.id_5353(this.id_5335, this.AnticheatDetectModule);
-                this.id_0830.id_3314(this.id_5335);
-                if (this.id_5323.id_0179()) {
-                    List var14 = this.id_5333.id_5214(var4);
-                    this.id_5351(var14);
+                if (this.movementGravity.isEnabled()) {
+                    List list = this.movementCheck.id_5352(mc, player, packet2, text);
+                    this.accumulateViolations(list);
                 }
             }
 
-            if (this.id_0069.id_0179() || this.id_5324.id_0179()) {
-                List var15 = this.id_0072.id_5354(mc, var3, var4);
-                this.id_5351(var15);
+            if (packet instanceof PlayerInteractEntityC2SPacket) {
+                this.aimSnapCheck.id_5353(this.yaw, this.pitch);
+                this.neuralAimCheck.id_3314(this.yaw);
+                if (this.clickerDistribution.isEnabled()) {
+                    List list = this.clickPatternCheck.id_5214(text);
+                    this.accumulateViolations(list);
+                }
+            }
+
+            if (this.combatReachRaycast.isEnabled() || this.protocolOrder.isEnabled()) {
+                List list = this.packetOrderCheck.id_5354(mc, packet, text);
+                this.accumulateViolations(list);
             }
         }
     }
 
-    private void id_5341(Cls_021 var1) {
-        if (Cls_834.id_0025()) {
+    private void onRender2D(Render2DEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        if (this.id_5329.id_0179() && mc.player != null && mc.textRenderer != null) {
-            Cls_721 var2 = var1.id_0821();
-            int var3 = 6;
-            int var4 = 50;
+        if (this.telemetryHud.isEnabled() && mc.player != null && mc.textRenderer != null) {
+            ClientDrawContext context = event.getContext();
+            int x = 6;
+            int y = 50;
             int var5 = 210;
             int var6 = 138;
-            var2.fill(var3, var4, var3 + var5, var4 + var6, -804121574);
-            var2.fill(var3, var4, var3 + var5, var4 + 1, -11905688);
-            var2.fill(var3, var4, var3 + 1, var4 + var6, -11905688);
-            var2.fill(var3 + var5 - 1, var4, var3 + var5, var4 + var6, -11905688);
-            var2.fill(var3, var4 + var6 - 1, var3 + var5, var4 + var6, -11905688);
-            var2.drawText(
+            context.fill(x, y, x + var5, y + var6, -804121574);
+            context.fill(x, y, x + var5, y + 1, -11905688);
+            context.fill(x, y, x + 1, y + var6, -11905688);
+            context.fill(x + var5 - 1, y, x + var5, y + var6, -11905688);
+            context.fill(x, y + var6 - 1, x + var5, y + var6, -11905688);
+            context.drawText(
                 mc.textRenderer,
                 "§6[Polar ML Auditor] §7Telemetry",
-                var3 + 6,
-                var4 + 5,
+                x + 6,
+                y + 5,
                 16777215,
                 true
             );
-            var2.drawText(
+            context.drawText(
                 mc.textRenderer,
-                "§8Profile: §f" + (this.id_4005.id_0343() != null ? this.id_4005.id_0343().getName() : "Polar"),
-                var3 + 120,
-                var4 + 5,
+                "§8Profile: §f" + (this.strictnessProfile.getSelected() != null ? this.strictnessProfile.getSelected().getName() : "Polar"),
+                x + 120,
+                y + 5,
                 16777215,
                 true
             );
-            var2.fill(
-                var3 + 4, var4 + 16, var3 + var5 - 4, var4 + -801809706 + 801809723, -13813944
+            context.fill(
+                x + 4, y + 16, x + var5 - 4, y + -801809706 + 801809723, -13813944
             );
-            int var7 = var4 + 556415562 + -556415541;
+            int y2 = y + 556415562 + -556415541;
             int var8 = 11;
-            float var9 = this.TracersModule.id_5355;
-            String var10 = var9 > 120.0F
+            float y3 = this.aimSnapCheck.y;
+            String text = y3 > 120.0F
                 ? "§c"
-                : (var9 > 80.0F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Angular Jerk (j):", var3 + 6, var7, 13421772, true);
-            var2.drawText(
-                mc.textRenderer, String.format("%s%.1f°/t²", var10, var9), var3 + 130, var7, 16777215, true
+                : (y3 > 80.0F ? "§e" : "§a");
+            context.drawText(mc.textRenderer, "Angular Jerk (j):", x + 6, y2, 13421772, true);
+            context.drawText(
+                mc.textRenderer, String.format("%s%.1f°/t²", text, y3), x + 130, y2, 16777215, true
             );
-            var7 += var8;
-            float var11 = this.TracersModule.id_4380;
-            String var12 = var11 > 0.99F
+            y2 += var8;
+            float y22 = this.aimSnapCheck.y2;
+            String text2 = y22 > 0.99F
                 ? "§c"
-                : (var11 > 0.97F ? "§e" : "§a");
-            var2.drawText(
+                : (y22 > 0.97F ? "§e" : "§a");
+            context.drawText(
                 mc.textRenderer,
                 "Bézier Linearity (R²):",
-                var3 + 6,
-                var7,
+                x + 6,
+                y2,
                 13421772,
                 true
             );
-            var2.drawText(
-                mc.textRenderer, String.format("%s%.4f", var12, var11), var3 + 130, var7, 16777215, true
+            context.drawText(
+                mc.textRenderer, String.format("%s%.4f", text2, y22), x + 130, y2, 16777215, true
             );
-            var7 += var8;
-            float var13 = this.TracersModule.id_3314;
-            String var14 = var13 < 0.15F
+            y2 += var8;
+            float y222 = this.aimSnapCheck.y22;
+            String text3 = y222 < 0.15F
                 ? "§c"
-                : (var13 < 0.35F ? "§e" : "§a");
-            var2.drawText(
-                mc.textRenderer, "Post-Attack Ratio (R):", var3 + 6, var7, 13421772, true
+                : (y222 < 0.35F ? "§e" : "§a");
+            context.drawText(
+                mc.textRenderer, "Post-Attack Ratio (R):", x + 6, y2, 13421772, true
             );
-            var2.drawText(
-                mc.textRenderer, String.format("%s%.3f", var14, var13), var3 + 130, var7, 16777215, true
+            context.drawText(
+                mc.textRenderer, String.format("%s%.3f", text3, y222), x + 130, y2, 16777215, true
             );
-            var7 += var8;
-            float var15 = this.id_5332.id_2068 * 100.0F;
-            String var16 = var15 > 10.0F
+            y2 += var8;
+            float var15 = this.sensitivityGcdCheck.y * 100.0F;
+            String text4 = var15 > 10.0F
                 ? "§c"
                 : (var15 > 5.0F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "GCD Error (%):", var3 + 6, var7, 13421772, true);
-            var2.drawText(mc.textRenderer, String.format("%s%.1f%%", var16, var15), var3 + 130, var7, 16777215, true);
-            var7 += var8;
-            float var17 = this.id_0830.Cls_340;
-            String var18 = var17 > 2.8F ? "§c" : (var17 > 2.5F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Noise Entropy (H):", var3 + 6, var7, 13421772, true);
-            var2.drawText(mc.textRenderer, String.format("%s%.2f", var18, var17), var3 + 130, var7, 16777215, true);
-            var7 += var8;
-            float var19 = this.id_0830.id_3303;
-            String var20 = var19 < 0.025F
+            context.drawText(mc.textRenderer, "GCD Error (%):", x + 6, y2, 13421772, true);
+            context.drawText(mc.textRenderer, String.format("%s%.1f%%", text4, var15), x + 130, y2, 16777215, true);
+            y2 += var8;
+            float y23 = this.neuralAimCheck.y2;
+            String text5 = y23 > 2.8F ? "§c" : (y23 > 2.5F ? "§e" : "§a");
+            context.drawText(mc.textRenderer, "Noise Entropy (H):", x + 6, y2, 13421772, true);
+            context.drawText(mc.textRenderer, String.format("%s%.2f", text5, y23), x + 130, y2, 16777215, true);
+            y2 += var8;
+            float y32 = this.neuralAimCheck.y3;
+            String text6 = y32 < 0.025F
                 ? "§c"
-                : (var19 < 0.06F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Target Lock Var (σ²):", var3 + 6, var7, 13421772, true);
-            var2.drawText(
+                : (y32 < 0.06F ? "§e" : "§a");
+            context.drawText(mc.textRenderer, "Target Lock Var (σ²):", x + 6, y2, 13421772, true);
+            context.drawText(
                 mc.textRenderer,
-                String.format("%s%.4f", var20, var19),
-                var3 + 130,
-                var7,
+                String.format("%s%.4f", text6, y32),
+                x + 130,
+                y2,
                 16777215,
                 true
             );
-            var7 += var8;
-            double var21 = this.id_5333.id_5202;
-            double var23 = this.id_5333.id_2070;
-            String var25 = var21 < -1.0 ? "§c" : (var21 < 0.0 ? "§e" : "§a");
-            var2.drawText(
-                mc.textRenderer, "Kurtosis / Skew:", var3 + 590895201 + -590895195, var7, 13421772, true
+            y2 += var8;
+            double var21 = this.clickPatternCheck.id_5202;
+            double var23 = this.clickPatternCheck.id_2070;
+            String text7 = var21 < -1.0 ? "§c" : (var21 < 0.0 ? "§e" : "§a");
+            context.drawText(
+                mc.textRenderer, "Kurtosis / Skew:", x + 590895201 + -590895195, y2, 13421772, true
             );
-            var2.drawText(
-                mc.textRenderer, String.format("%s%.2f §7/ §f%.2f", var25, var21, var23), var3 + 130, var7, 16777215, true
+            context.drawText(
+                mc.textRenderer, String.format("%s%.2f §7/ §f%.2f", text7, var21, var23), x + 130, y2, 16777215, true
             );
-            var7 += var8;
-            long var26 = this.id_0072.id_1226;
-            String var28 = var26 > 0L && var26 < 30L
+            y2 += var8;
+            long y4 = this.packetOrderCheck.y;
+            String text8 = y4 > 0L && y4 < 30L
                 ? "§c"
-                : (var26 < 55L && var26 > 0L ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Bot-8 Delay (ms):", var3 + 6, var7, 13421772, true);
-            var2.drawText(mc.textRenderer, String.format("%s%dms", var28, var26), var3 + 1242248632 + -1242248502, var7, 16777215, true);
-            var7 += var8;
-            double var29 = this.id_0072.id_5356;
-            String var31 = var29 > 45.0
+                : (y4 < 55L && y4 > 0L ? "§e" : "§a");
+            context.drawText(mc.textRenderer, "Bot-8 Delay (ms):", x + 6, y2, 13421772, true);
+            context.drawText(mc.textRenderer, String.format("%s%dms", text8, y4), x + 1242248632 + -1242248502, y2, 16777215, true);
+            y2 += var8;
+            double y232 = this.packetOrderCheck.y23;
+            String text9 = y232 > 45.0
                 ? "§c"
-                : (var29 > 15.0 ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Silent Move Angle:", var3 + 6, var7, 13421772, true);
-            var2.drawText(
+                : (y232 > 15.0 ? "§e" : "§a");
+            context.drawText(mc.textRenderer, "Silent Move Angle:", x + 6, y2, 13421772, true);
+            context.drawText(
                 mc.textRenderer,
-                String.format("%s%.1f°", var31, var29),
-                var3 + 130,
-                var7,
+                String.format("%s%.1f°", text9, y232),
+                x + 130,
+                y2,
                 16777215,
                 true
             );
         }
     }
 
-    private void id_5346() {
-        if (!Cls_834.id_0025()) {
+    private void resetChecks() {
+        if (!LauncherSession.isTampered()) {
             this.id_5336 = false;
-            this.TracersModule.id_5357();
-            this.id_5332.id_5371();
-            this.id_0830.id_3333();
-            this.id_0072.id_5372();
-            this.id_5333.id_5211();
-            this.id_5334.id_5361();
-            this.id_5337.clear();
-            this.id_5338.clear();
+            this.aimSnapCheck.reset();
+            this.sensitivityGcdCheck.reset();
+            this.neuralAimCheck.reset();
+            this.packetOrderCheck.reset();
+            this.clickPatternCheck.reset();
+            this.movementCheck.reset();
+            this.map.clear();
+            this.map2.clear();
             return;
         }
 
         throw null;
     }
 
-    private LivingEntity Cls_587() {
-        AuraModule var1 = AuraModule.id_4217();
-        return var1 != null && var1.id_0007() ? var1.id_4673() : null;
+    private LivingEntity getEntity() {
+        AuraModule auraModule = AuraModule.getInstance();
+        return auraModule != null && auraModule.isEnabled() ? auraModule.getTarget() : null;
     }
 
-    private void id_5351(List<Cls_640> var1) {
-        if (var1 != null && !var1.isEmpty()) {
-            float var2 = this.id_5331.id_1840();
+    private void accumulateViolations(List<AuditorViolation> auditorViolations) {
+        if (auditorViolations != null && !auditorViolations.isEmpty()) {
+            float vlBufferThreshold = this.vlBufferThreshold.getCurrentValue();
 
-            for (Cls_640 var4 : var1) {
-                String var5 = var4.id_5363();
-                float var6 = this.id_5337.getOrDefault(var5, 0.0F) + var4.id_5370();
-                this.id_5337.put(var5, var6);
-                if (var6 >= var2) {
-                    this.id_4046(var4, var6);
+            for (AuditorViolation auditorViolation : auditorViolations) {
+                String text = auditorViolation.getText();
+                float var6 = this.map.getOrDefault(text, 0.0F) + auditorViolation.id_5370();
+                this.map.put(text, var6);
+                if (var6 >= vlBufferThreshold) {
+                    this.alertViolation(auditorViolation, var6);
                 }
             }
         }
     }
 
-    private void id_5345(String var1) {
+    private void sendMessage(String text) {
         if (mc.player != null) {
-            mc.player.sendMessage(Text.literal("§8[§6PhysicsAuditor§8] §f" + var1), false);
+            mc.player.sendMessage(Text.literal("§8[§6PhysicsAuditor§8] §f" + text), false);
         }
     }
 
-    private void id_4046(Cls_640 var1, float var2) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void alertViolation(AuditorViolation auditorViolation, float var2) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         }
 
-        long var3 = System.currentTimeMillis();
-        String var5 = var1.id_5363() + "_" + var1.id_2593();
-        Long var6 = (Long)this.id_5338.get(var5);
-        if (var6 == null || var3 - var6 >= 1400L) {
-            this.id_5338.put(var5, var3);
-            if (this.id_5328.id_0179() && mc.player != null) {
-                String var7 = var1.id_5373(this.id_5330.id_0179());
-                mc.player.sendMessage(Text.literal(var7), false);
+        long now = System.currentTimeMillis();
+        String text = auditorViolation.getText() + "_" + auditorViolation.getViolationSeverity();
+        Long map2 = (Long)this.map2.get(text);
+        if (map2 == null || now - map2 >= 1400L) {
+            this.map2.put(text, now);
+            if (this.chatAlerts.isEnabled() && mc.player != null) {
+                String string = auditorViolation.computeBuilder(this.fixAdviceInChat.isEnabled());
+                mc.player.sendMessage(Text.literal(string), false);
             }
 
-            if (this.id_0236.id_0179() && mc.player != null && mc.world != null) {
+            if (this.soundAlert.isEnabled() && mc.player != null && mc.world != null) {
                 mc.world
                     .playSound(
                         mc.player,
@@ -340,13 +340,13 @@ public class PhysicsAuditorModule extends ModuleBase {
         }
     }
 
-    private static boolean id_5349(Entry var0) {
-        float var1 = (Float)var0.getValue() - 0.05F;
+    private static boolean id_5349(Entry entry) {
+        float var1 = (Float)entry.getValue() - 0.05F;
         if (var1 <= 0.0F) {
             return true;
         }
 
-        var0.setValue(var1);
+        entry.setValue(var1);
         return false;
     }
 }

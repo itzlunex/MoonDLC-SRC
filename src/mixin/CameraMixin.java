@@ -49,8 +49,8 @@ public abstract class CameraMixin {
         float tickDelta
     ) {
         this.moondlc$lastTickDelta = tickDelta;
-        F5ControllerModule f5 = F5ControllerModule.id_1448();
-        if (f5 != null && f5.id_0406(thirdPerson)) {
+        F5ControllerModule f5 = F5ControllerModule.getInstance();
+        if (f5 != null && f5.shouldControl(thirdPerson)) {
             this.setRotation(f5.id_1024(tickDelta), f5.id_1419(tickDelta));
             return;
         }
@@ -72,16 +72,16 @@ public abstract class CameraMixin {
         boolean inverseView,
         float tickDelta
     ) {
-        FreeCamModule fc = FreeCamModule.id_1990();
-        if (fc != null && fc.id_0007()) {
+        FreeCamModule fc = FreeCamModule.getInstance();
+        if (fc != null && fc.isEnabled()) {
             this.setPos(x, y, z);
             return;
         }
-        SmoothCameraModule sc = SmoothCameraModule.id_5272();
+        SmoothCameraModule sc = SmoothCameraModule.getInstance();
         if (sc != null) {
-            sc.Cls_740(x, y, z, thirdPerson);
-            if (sc.id_0007()) {
-                this.setPos(sc.id_5277(), sc.id_5276(), sc.id_5278());
+            sc.updateThirdPerson(x, y, z, thirdPerson);
+            if (sc.isEnabled()) {
+                this.setPos(sc.getX(), sc.getY(), sc.getZ());
                 return;
             }
         }
@@ -97,9 +97,9 @@ public abstract class CameraMixin {
         float tickDelta,
         CallbackInfo ci
     ) {
-        FreeCamModule fc = FreeCamModule.id_1990();
-        if (fc != null && fc.id_0007()) {
-            Vec3d pos = fc.id_2144();
+        FreeCamModule fc = FreeCamModule.getInstance();
+        if (fc != null && fc.isEnabled()) {
+            Vec3d pos = fc.getPosition();
             if (pos != null) {
                 this.setPos(pos.x, pos.y, pos.z);
                 this.setRotation(fc.id_2138(), fc.id_2139());
@@ -109,22 +109,22 @@ public abstract class CameraMixin {
 
     @Inject(method = "clipToSpace", at = @At("HEAD"), cancellable = true)
     private void moondlc$onClipToSpace(float desiredCameraDistance, CallbackInfoReturnable<Float> cir) {
-        F5ControllerModule f5 = F5ControllerModule.id_1448();
-        float dist = (f5 != null && f5.id_0406(this.thirdPerson)) ? f5.id_1451(this.moondlc$lastTickDelta) : desiredCameraDistance;
-        CameraClipModule clip = CameraClipModule.id_5918();
-        if (clip != null && clip.id_0007()) {
-            cir.setReturnValue(clip.id_5916());
+        F5ControllerModule f5 = F5ControllerModule.getInstance();
+        float dist = (f5 != null && f5.shouldControl(this.thirdPerson)) ? f5.id_1451(this.moondlc$lastTickDelta) : desiredCameraDistance;
+        CameraClipModule clip = CameraClipModule.getInstance();
+        if (clip != null && clip.isEnabled()) {
+            cir.setReturnValue(clip.getDistance());
             return;
         }
-        if (f5 != null && f5.id_0406(this.thirdPerson) && dist != desiredCameraDistance) {
+        if (f5 != null && f5.shouldControl(this.thirdPerson) && dist != desiredCameraDistance) {
             cir.setReturnValue(dist);
         }
     }
 
     @Inject(method = "isThirdPerson", at = @At("HEAD"), cancellable = true)
     private void moondlc$onIsThirdPerson(CallbackInfoReturnable<Boolean> cir) {
-        FreeCamModule fc = FreeCamModule.id_1990();
-        if (fc != null && fc.id_0007()) {
+        FreeCamModule fc = FreeCamModule.getInstance();
+        if (fc != null && fc.isEnabled()) {
             cir.setReturnValue(true);
         }
     }

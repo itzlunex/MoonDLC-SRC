@@ -16,247 +16,247 @@ import net.minecraft.network.packet.s2c.play.ProfilelessChatMessageS2CPacket;
 import net.minecraft.network.packet.BrandCustomPayload;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "Anticheat Detect", category = ModuleCategory.id_2774, desc = "Detects server anticheat from packets, brand and text hints")
+@ModuleInfo(name = "Anticheat Detect", category = ModuleCategory.PLAYER, desc = "Detects server anticheat from packets, brand and text hints")
 public class AnticheatDetectModule extends ModuleBase {
-    private final Cls_366 id_1298 = new Cls_366(this, "Samples")
-        .id_0154(4.0F)
-        .id_0155(16.0F)
-        .id_0156(1.0F)
-        .id_0157(8.0F);
-    private final Cls_214 id_9333 = new Cls_214(this, "Brand").id_0305(true);
-    private final Cls_214 id_8312 = new Cls_214(this, "Text Hints").id_0305(true);
-    private final Cls_214 id_10389 = new Cls_214(this, "Notify").id_0305(true);
-    private final Cls_214 id_10390 = new Cls_214(this, "Auto Disable").id_0305(false);
-    private final List<Integer> id_10391 = new ArrayList<>();
-    private String id_10392 = "";
-    private String id_7461 = "";
+    private final SliderSetting samples = new SliderSetting(this, "Samples")
+        .min(4.0F)
+        .max(16.0F)
+        .step(1.0F)
+        .defaultValue(8.0F);
+    private final BooleanSetting brand = new BooleanSetting(this, "Brand").defaultValue(true);
+    private final BooleanSetting textHints = new BooleanSetting(this, "Text Hints").defaultValue(true);
+    private final BooleanSetting notify = new BooleanSetting(this, "Notify").defaultValue(true);
+    private final BooleanSetting autoDisable = new BooleanSetting(this, "Auto Disable").defaultValue(false);
+    private final List<Integer> list = new ArrayList<>();
+    private String address = "";
+    private String name2 = "";
     private int id_4750;
     private boolean id_10393;
-    private final Cls_255<Cls_261> id_3745 = this::id_10394;
+    private final EventListener<PacketReceiveEvent> packetReceiveListener = this::onPacketReceive;
     private static final int id_10395 = 591688510;
     private static final int id_10396 = -758776351;
 
     @Override
-    public void nt() {
-        if (Cls_834.id_0025()) {
+    public void onEnable() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_10398();
+        this.reset();
         this.id_10393 = mc.player != null && mc.world != null;
-        this.id_2587();
+        this.reportAnticheat();
     }
 
     @Override
-    public void nc() {
-        this.id_10398();
+    public void onDisable() {
+        this.reset();
     }
 
-    private void id_9208(String var1, int var2) {
-        if (var1 != null && !var1.isBlank()) {
-            if (var2 >= this.id_4750 || !this.id_7461.equals(var1)) {
-                boolean var3 = !this.id_7461.equals(var1) || var2 > this.id_4750;
-                this.id_7461 = var1;
-                this.id_4750 = Math.max(this.id_4750, var2);
-                if (var3 && this.id_10389.id_0179()) {
-                    String var4 = var1 + " (" + this.id_4750 + "%)";
+    private void reportAnticheat(String name, int confidence) {
+        if (name != null && !name.isBlank()) {
+            if (confidence >= this.id_4750 || !this.name2.equals(name)) {
+                boolean var3 = !this.name2.equals(name) || confidence > this.id_4750;
+                this.name2 = name;
+                this.id_4750 = Math.max(this.id_4750, confidence);
+                if (var3 && this.notify.isEnabled()) {
+                    String message = name + " (" + this.id_4750 + "%)";
                     if (mc.player != null) {
-                        mc.player.sendMessage(Text.literal(Formatting.GRAY + "Anticheat detected: " + Formatting.WHITE + var4), false);
+                        mc.player.sendMessage(Text.literal(Formatting.GRAY + "Anticheat detected: " + Formatting.WHITE + message), false);
                     }
 
-                    Moondlc.getInstance().getNotificationManager().id_1397(Cls_754.id_3476, var4);
+                    Moondlc.getInstance().getNotificationManager().add(NotificationType.INFO, message);
                 }
 
-                if (this.id_10390.id_0179() && this.id_4750 >= 80) {
-                    this.id_2790();
+                if (this.autoDisable.isEnabled() && this.id_4750 >= 80) {
+                    this.disable();
                 }
             }
         }
     }
 
-    private Cls_164 id_5936() {
-        if (this.id_10391.size() < 5) {
+    private AnticheatMatch getAnticheatMatch() {
+        if (this.list.size() < 5) {
             return null;
         }
 
-        ArrayList var1 = new ArrayList();
+        ArrayList list = new ArrayList();
 
-        for (int var2 = 1; var2 < this.id_10391.size(); var2++) {
-            var1.add((Integer)this.id_10391.get(var2) - (Integer)this.id_10391.get(var2 - 1));
+        for (int i = 1; i < this.list.size(); i++) {
+            list.add((Integer)this.list.get(i) - (Integer)this.list.get(i - 1));
         }
 
-        int var5 = (Integer)this.id_10391.get(0);
-        if (this.id_10402(var1, 1)) {
-            if (this.id_5012(var5, -23780, -23750)) {
-                return new Cls_164("Vulcan", 88);
-            } else if (this.id_5012(var5, 90, 110)
-                || this.id_5012(var5, -20010, -19990)) {
-                return new Cls_164("Matrix", 86);
-            } else if (this.id_5012(var5, -32780, -32750)) {
-                return new Cls_164("Grizzly", 82);
+        int list2 = (Integer)this.list.get(0);
+        if (this.allEqual(list, 1)) {
+            if (this.isBetween(list2, -23780, -23750)) {
+                return new AnticheatMatch("Vulcan", 88);
+            } else if (this.isBetween(list2, 90, 110)
+                || this.isBetween(list2, -20010, -19990)) {
+                return new AnticheatMatch("Matrix", 86);
+            } else if (this.isBetween(list2, -32780, -32750)) {
+                return new AnticheatMatch("Grizzly", 82);
             } else {
-                return this.id_5012(var5, -30780, -30750)
-                    ? new Cls_164("Vulcan", 78)
-                    : new Cls_164("Verus", 68);
+                return this.isBetween(list2, -30780, -30750)
+                    ? new AnticheatMatch("Vulcan", 78)
+                    : new AnticheatMatch("Verus", 68);
             }
-        } else if (this.id_10402(var1, -1)) {
-            if (this.id_5012(var5, -8, 2)) {
-                return new Cls_164("Grim", 85);
-            } else if (this.id_5012(var5, -3005, -2990)) {
-                return new Cls_164("Karhu", 82);
+        } else if (this.allEqual(list, -1)) {
+            if (this.isBetween(list2, -8, 2)) {
+                return new AnticheatMatch("Grim", 85);
+            } else if (this.isBetween(list2, -3005, -2990)) {
+                return new AnticheatMatch("Karhu", 82);
             } else {
-                return var5 < (-3000)
-                    ? new Cls_164("Intave", 78)
-                    : new Cls_164("Polar", 70);
+                return list2 < (-3000)
+                    ? new AnticheatMatch("Intave", 78)
+                    : new AnticheatMatch("Polar", 70);
             }
-        } else if (((Integer)this.id_10391.get(0)).equals(this.id_10391.get(1)) && this.id_6891(2, 1)) {
-            return new Cls_164("Verus", 82);
-        } else if ((Integer)var1.get(0) >= 100 && (Integer)var1.get(1) == -1 && this.id_10403(2, -1)) {
-            return new Cls_164("Grim / Polar", 75);
-        } else if (var5 < -3000 && this.id_10391.contains(0)) {
-            return new Cls_164("Intave", 70);
+        } else if (((Integer)this.list.get(0)).equals(this.list.get(1)) && this.id_6891(2, 1)) {
+            return new AnticheatMatch("Verus", 82);
+        } else if ((Integer)list.get(0) >= 100 && (Integer)list.get(1) == -1 && this.id_10403(2, -1)) {
+            return new AnticheatMatch("Grim / Polar", 75);
+        } else if (list2 < -3000 && this.list.contains(0)) {
+            return new AnticheatMatch("Intave", 70);
         } else {
-            return this.id_10391.size() >= 4
-                    && this.id_10391.get(0) == -30767
-                    && this.id_10391.get(1) == -30766
-                    && this.id_10391.get(2) == -25767
+            return this.list.size() >= 4
+                    && this.list.get(0) == -30767
+                    && this.list.get(1) == -30766
+                    && this.list.get(2) == -25767
                     && this.id_6891(3, 1)
-                ? new Cls_164("Old Vulcan", 88)
+                ? new AnticheatMatch("Old Vulcan", 88)
                 : null;
         }
     }
 
-    private void id_2587() {
-        if (Cls_834.id_0025()) {
+    private void reportAnticheat() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        String var1 = mc.getCurrentServerEntry() != null ? this.id_10404(mc.getCurrentServerEntry().address) : "";
-        if (!var1.isEmpty()) {
-            if (var1.contains("hypixel")) {
-                this.id_9208("Watchdog", 90);
-            } else if (!var1.contains("grim") && !var1.contains("grimac")) {
-                if (var1.contains("vulcan")) {
-                    this.id_9208("Vulcan", 85);
-                } else if (var1.contains("matrix")) {
-                    this.id_9208("Matrix", 85);
-                } else if (var1.contains("polar")) {
-                    this.id_9208("Polar", 80);
+        String text = mc.getCurrentServerEntry() != null ? this.normalizeAddress(mc.getCurrentServerEntry().address) : "";
+        if (!text.isEmpty()) {
+            if (text.contains("hypixel")) {
+                this.reportAnticheat("Watchdog", 90);
+            } else if (!text.contains("grim") && !text.contains("grimac")) {
+                if (text.contains("vulcan")) {
+                    this.reportAnticheat("Vulcan", 85);
+                } else if (text.contains("matrix")) {
+                    this.reportAnticheat("Matrix", 85);
+                } else if (text.contains("polar")) {
+                    this.reportAnticheat("Polar", 80);
                 }
             } else {
-                this.id_9208("Grim", 85);
+                this.reportAnticheat("Grim", 85);
             }
         }
     }
 
-    private boolean id_5012(int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
+    private boolean isBetween(int list2, int var2, int var3) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return var1 >= var2 && var1 <= var3;
+            return list2 >= var2 && list2 <= var3;
         }
     }
 
-    private void id_10409(String var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private void reportAnticheat(String address) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        String var2 = this.id_10404(var1);
-        if (!var2.isEmpty()) {
-            if (var2.contains("grimac") || var2.contains("grim anticheat") || var2.contains("[grim")) {
-                this.id_9208("Grim", 95);
-            } else if (var2.contains("vulcan")) {
-                this.id_9208("Vulcan", 95);
-            } else if (var2.contains("matrix")) {
-                this.id_9208(
+        String text = this.normalizeAddress(address);
+        if (!text.isEmpty()) {
+            if (text.contains("grimac") || text.contains("grim anticheat") || text.contains("[grim")) {
+                this.reportAnticheat("Grim", 95);
+            } else if (text.contains("vulcan")) {
+                this.reportAnticheat("Vulcan", 95);
+            } else if (text.contains("matrix")) {
+                this.reportAnticheat(
                     "Matrix",
                     95
                 );
-            } else if (var2.contains("polar")) {
-                this.id_9208(
+            } else if (text.contains("polar")) {
+                this.reportAnticheat(
                     "Polar",
                     90
                 );
-            } else if (var2.contains("karhu")) {
-                this.id_9208("Karhu", 90);
-            } else if (var2.contains("intave")) {
-                this.id_9208("Intave", 90);
-            } else if (var2.contains("watchdog")) {
-                this.id_9208("Watchdog", 90);
-            } else if (var2.contains("verus")) {
-                this.id_9208("Verus", 85);
-            } else if (var2.contains("aac")) {
-                this.id_9208("AAC", 80);
-            } else if (var2.contains("ncp") || var2.contains("no cheat plus") || var2.contains("nocheatplus")) {
-                this.id_9208("NoCheatPlus", 80);
+            } else if (text.contains("karhu")) {
+                this.reportAnticheat("Karhu", 90);
+            } else if (text.contains("intave")) {
+                this.reportAnticheat("Intave", 90);
+            } else if (text.contains("watchdog")) {
+                this.reportAnticheat("Watchdog", 90);
+            } else if (text.contains("verus")) {
+                this.reportAnticheat("Verus", 85);
+            } else if (text.contains("aac")) {
+                this.reportAnticheat("AAC", 80);
+            } else if (text.contains("ncp") || text.contains("no cheat plus") || text.contains("nocheatplus")) {
+                this.reportAnticheat("NoCheatPlus", 80);
             }
         }
     }
 
-    private void id_10394(Cls_261 var1) {
-        if (var1.id_1704() instanceof GameJoinS2CPacket) {
-            this.id_10398();
+    private void onPacketReceive(PacketReceiveEvent event) {
+        if (event.getPacket() instanceof GameJoinS2CPacket) {
+            this.reset();
             this.id_10393 = true;
-            this.id_2587();
+            this.reportAnticheat();
         } else {
-            if (this.id_9333.id_0179() && var1.id_1704() instanceof CustomPayloadS2CPacket var2 && var2.payload() instanceof BrandCustomPayload var3) {
-                this.id_10392 = this.id_10404(var3.brand());
+            if (this.brand.isEnabled() && event.getPacket() instanceof CustomPayloadS2CPacket packet && packet.payload() instanceof BrandCustomPayload brandCustomPayload) {
+                this.address = this.normalizeAddress(brandCustomPayload.brand());
                 this.NitroFireworkModule();
             }
 
-            if (this.id_10393 && var1.id_1704() instanceof CommonPingS2CPacket var8) {
-                this.Cls_792(var8.getParameter());
+            if (this.id_10393 && event.getPacket() instanceof CommonPingS2CPacket packet2) {
+                this.reportAnticheat(packet2.getParameter());
             }
 
-            if (this.id_8312.id_0179()) {
-                if (var1.id_1704() instanceof GameMessageS2CPacket var9) {
-                    this.id_10409(var9.content().getString());
-                } else if (var1.id_1704() instanceof ProfilelessChatMessageS2CPacket var11) {
-                    this.id_10409(var11.message().getString());
-                } else if (var1.id_1704() instanceof PlayerListHeaderS2CPacket var13) {
-                    this.id_10409(var13.header().getString() + " " + var13.footer().getString());
+            if (this.textHints.isEnabled()) {
+                if (event.getPacket() instanceof GameMessageS2CPacket packet3) {
+                    this.reportAnticheat(packet3.content().getString());
+                } else if (event.getPacket() instanceof ProfilelessChatMessageS2CPacket packet4) {
+                    this.reportAnticheat(packet4.message().getString());
+                } else if (event.getPacket() instanceof PlayerListHeaderS2CPacket packet5) {
+                    this.reportAnticheat(packet5.header().getString() + " " + packet5.footer().getString());
                 }
             }
         }
     }
 
-    private void Cls_792(int var1) {
-        this.id_10391.add((Integer)var1);
-        int var2 = Math.round(this.id_1298.id_0175());
-        if (this.id_10391.size() > var2) {
-            this.id_10391.remove(0);
+    private void reportAnticheat(int parameter) {
+        this.list.add((Integer)parameter);
+        int samples = Math.round(this.samples.getValue());
+        if (this.list.size() > samples) {
+            this.list.remove(0);
         }
 
-        if (this.id_10391.size() >= Math.min(5, var2)) {
-            Cls_164 var3 = this.id_5936();
-            if (var3 != null) {
-                this.id_9208(var3.name(), var3.confidence());
+        if (this.list.size() >= Math.min(5, samples)) {
+            AnticheatMatch anticheatMatch = this.getAnticheatMatch();
+            if (anticheatMatch != null) {
+                this.reportAnticheat(anticheatMatch.name(), anticheatMatch.confidence());
             }
         }
     }
 
     private void NitroFireworkModule() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        if (!this.id_10392.isEmpty()) {
-            if (this.id_10392.contains("paper")
-                || this.id_10392.contains("purpur")
-                || this.id_10392.contains("spigot")) {
-                this.id_9208("Server brand: " + this.id_10392, 25);
+        if (!this.address.isEmpty()) {
+            if (this.address.contains("paper")
+                || this.address.contains("purpur")
+                || this.address.contains("spigot")) {
+                this.reportAnticheat("Server brand: " + this.address, 25);
             }
 
-            this.id_10409(this.id_10392);
+            this.reportAnticheat(this.address);
         }
     }
 
-    private boolean id_10403(int var1, int var2) {
-        for (int var3 = var1; var3 < this.id_10391.size() - 1; var3++) {
-            if ((Integer)this.id_10391.get(var3 + 1) - (Integer)this.id_10391.get(var3) != var2) {
+    private boolean id_10403(int i2, int var2) {
+        for (int i = i2; i < this.list.size() - 1; i++) {
+            if ((Integer)this.list.get(i + 1) - (Integer)this.list.get(i) != var2) {
                 int var9 = 0;
-                if (Cls_834.id_0661() == 0) {
+                if (LauncherSession.getStateCode() == 0) {
                     var9 = 0 ^ 16286;
                 }
 
@@ -267,12 +267,12 @@ public class AnticheatDetectModule extends ModuleBase {
         return true;
     }
 
-    private boolean id_10402(List<Integer> var1, int var2) {
-        if (var1.isEmpty()) {
+    private boolean allEqual(List<Integer> list, int var2) {
+        if (list.isEmpty()) {
             return false;
         }
 
-        for (int var4 : var1) {
+        for (int var4 : list) {
             if (var4 != var2) {
                 return false;
             }
@@ -282,10 +282,10 @@ public class AnticheatDetectModule extends ModuleBase {
     }
 
     private boolean id_6891(int var1, int var2) {
-        for (int var3 = var1 + 1; var3 < this.id_10391.size(); var3++) {
-            if ((Integer)this.id_10391.get(var3) - (Integer)this.id_10391.get(var3 - 1) != var2) {
+        for (int i = var1 + 1; i < this.list.size(); i++) {
+            if ((Integer)this.list.get(i) - (Integer)this.list.get(i - 1) != var2) {
                 int var9 = 0;
-                if (Cls_834.id_0661() == 0) {
+                if (LauncherSession.getStateCode() == 0) {
                     var9 = 0 ^ 29935;
                 }
 
@@ -296,23 +296,23 @@ public class AnticheatDetectModule extends ModuleBase {
         return true;
     }
 
-    private void id_10398() {
-        if (Cls_834.id_0025()) {
+    private void reset() {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
-        this.id_10391.clear();
-        this.id_10392 = "";
-        this.id_7461 = "";
+        this.list.clear();
+        this.address = "";
+        this.name2 = "";
         this.id_4750 = 0;
         this.id_10393 = false;
     }
 
-    private String id_10404(String var1) {
-        if (Cls_834.id_0025()) {
+    private String normalizeAddress(String address) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return var1 == null ? "" : var1.toLowerCase(Locale.ROOT).replace("§", "").trim();
+            return address == null ? "" : address.toLowerCase(Locale.ROOT).replace("§", "").trim();
         }
     }
 }

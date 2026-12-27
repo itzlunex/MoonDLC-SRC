@@ -1,14 +1,14 @@
 package us.m0vy.moondlc.m0vyguard;
 
-@ModuleInfo(name = "NoHurtCam", category = ModuleCategory.Cls_213, desc = "Disables hurt camera shake effect")
+@ModuleInfo(name = "NoHurtCam", category = ModuleCategory.RENDER, desc = "Disables hurt camera shake effect")
 public class NoHurtCamModule extends ModuleBase {
-    private static NoHurtCamModule Cls_749;
+    private static NoHurtCamModule instance;
 
     public NoHurtCamModule() {
-        Cls_749 = this;
+        instance = this;
     }
 
-    public static NoHurtCamModule id_6160() {
-        return Cls_749;
+    public static NoHurtCamModule getInstance() {
+        return instance;
     }
 }

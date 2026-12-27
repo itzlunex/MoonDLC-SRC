@@ -24,207 +24,207 @@ import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Vector2f;
 import us.movy.moondlc.Moondlc;
 
-@ModuleInfo(name = "ESP", category = ModuleCategory.Cls_213, desc = "Renders players, items, and entities through walls.")
+@ModuleInfo(name = "ESP", category = ModuleCategory.RENDER, desc = "Renders players, items, and entities through walls.")
 public class ESPModule extends ModuleBase {
-    private final Cls_019 id_4555 = new Cls_019(this, "Entities");
-    private final Cls_658 id_3399 = new Cls_658(this.id_4555, "Players").id_0577();
-    private final Cls_658 id_4556 = new Cls_658(this.id_4555, "Items").id_0577();
-    private final Cls_658 Cls_067 = new Cls_658(this.id_4555, "TNT");
-    private final Cls_019 id_4557 = new Cls_019(this, "Player Visuals", this::id_4558);
-    private final Cls_658 id_1218 = new Cls_658(this.id_4557, "Corner 2D");
-    private final Cls_658 id_4559 = new Cls_658(this.id_4557, "Full 2D").id_0577();
-    private final Cls_658 id_2471 = new Cls_658(this.id_4557, "3D Box").id_0577();
-    private final Cls_658 Cls_374 = new Cls_658(this.id_4557, "Skeleton");
-    private final Cls_658 id_4560 = new Cls_658(this.id_4557, "HP Bar").id_0577();
-    private final Cls_658 id_4561 = new Cls_658(this.id_4557, "Eye Line").id_0577();
-    private final Cls_019 id_4562 = new Cls_019(this, "Labels", this::id_4563);
-    private final Cls_658 id_4564 = new Cls_658(this.id_4562, "Item Label").id_0577();
-    private final Cls_658 id_4565 = new Cls_658(this.id_4562, "TNT Label").id_0577();
-    private final Cls_575 id_4566 = new Cls_575(this, "Color Mode", this::id_2050);
-    private final Cls_743 id_4567 = new Cls_743(this.id_4566, "Theme");
-    private final Cls_743 Cls_558 = new Cls_743(this.id_4566, "Custom");
-    private final Cls_743 id_4568 = new Cls_743(this.id_4566, "Animated");
-    private final Cls_208 id_4569 = new Cls_208(this, "Player Color", this::id_4570)
-        .id_0303(
-            new Cls_349(
+    private final MultiSelectSetting entities = new MultiSelectSetting(this, "Entities");
+    private final MultiSelectOption players = new MultiSelectOption(this.entities, "Players").select();
+    private final MultiSelectOption items = new MultiSelectOption(this.entities, "Items").select();
+    private final MultiSelectOption tnt = new MultiSelectOption(this.entities, "TNT");
+    private final MultiSelectSetting playerVisuals = new MultiSelectSetting(this, "Player Visuals", this::id_4558);
+    private final MultiSelectOption corner2d = new MultiSelectOption(this.playerVisuals, "Corner 2D");
+    private final MultiSelectOption full2d = new MultiSelectOption(this.playerVisuals, "Full 2D").select();
+    private final MultiSelectOption option3dBox = new MultiSelectOption(this.playerVisuals, "3D Box").select();
+    private final MultiSelectOption skeleton = new MultiSelectOption(this.playerVisuals, "Skeleton");
+    private final MultiSelectOption hpBar = new MultiSelectOption(this.playerVisuals, "HP Bar").select();
+    private final MultiSelectOption eyeLine = new MultiSelectOption(this.playerVisuals, "Eye Line").select();
+    private final MultiSelectSetting labels = new MultiSelectSetting(this, "Labels", this::id_4563);
+    private final MultiSelectOption itemLabel = new MultiSelectOption(this.labels, "Item Label").select();
+    private final MultiSelectOption tntLabel = new MultiSelectOption(this.labels, "TNT Label").select();
+    private final ModeSetting colorMode = new ModeSetting(this, "Color Mode", this::id_2050);
+    private final ModeOption theme = new ModeOption(this.colorMode, "Theme");
+    private final ModeOption custom = new ModeOption(this.colorMode, "Custom");
+    private final ModeOption animated = new ModeOption(this.colorMode, "Animated");
+    private final ColorSetting playerColor = new ColorSetting(this, "Player Color", this::id_4570)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 110.0F,
                 80.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_4571 = new Cls_208(this, "Secondary Color", this::id_4572)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting secondaryColor = new ColorSetting(this, "Secondary Color", this::id_4572)
+        .defaultColor(
+            new ClientColor(
                 125.0F,
                 180.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_4573 = new Cls_208(this, "Friend Color", this::id_4574)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting friendColor = new ColorSetting(this, "Friend Color", this::id_4574)
+        .defaultColor(
+            new ClientColor(
                 85.0F,
                 220.0F,
                 95.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_4575 = new Cls_208(this, "Item Color", this::id_4576)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting itemColor = new ColorSetting(this, "Item Color", this::id_4576)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 255.0F,
                 255.0F,
                 255.0F
             )
         );
-    private final Cls_208 id_4577 = new Cls_208(this, "TNT Color", this::id_4578)
-        .id_0303(
-            new Cls_349(
+    private final ColorSetting tntColor = new ColorSetting(this, "TNT Color", this::id_4578)
+        .defaultColor(
+            new ClientColor(
                 255.0F,
                 96.0F,
                 96.0F,
                 255.0F
             )
         );
-    private final Cls_214 id_4579 = new Cls_214(this, "Backdrop", this::id_1941).id_0305(true);
-    private final Cls_366 id_4580 = new Cls_366(this, "2D Fill Alpha", this::Cls_108)
-        .id_0154(0.0F)
-        .id_0155(180.0F)
-        .id_0156(1.0F)
-        .id_0157(45.0F);
-    private final Cls_366 id_4581 = new Cls_366(this, "2D Line Width", this::id_4582)
-        .id_0154(0.0F)
-        .id_0155(4.0F)
-        .id_0156(0.1F)
-        .id_0157(1.5F);
-    private final Cls_366 id_4583 = new Cls_366(this, "3D Fill Alpha", this::id_4584)
-        .id_0154(0.0F)
-        .id_0155(200.0F)
-        .id_0156(1.0F)
-        .id_0157(42.0F);
-    private final Cls_366 id_4585 = new Cls_366(this, "3D Line Width", this::id_4586)
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(2.1F);
-    private final Cls_366 id_3682 = new Cls_366(this, "Skeleton Width", this::id_4587)
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(2.8F);
-    private final Cls_366 id_4588 = new Cls_366(this, "HP Bar Width", this::id_4589)
-        .id_0154(0.0F)
-        .id_0155(5.0F)
-        .id_0156(0.1F)
-        .id_0157(2.4F);
-    private final Cls_366 id_4189 = new Cls_366(this, "Animation Speed", this::id_4590)
-        .id_0154(2.0F)
-        .id_0155(30.0F)
-        .id_0156(1.0F)
-        .id_0157(12.0F);
-    private final Cls_255<Cls_657> id_4394 = this::id_4591;
-    private final Cls_255<Cls_021> id_1630 = this::id_4592;
+    private final BooleanSetting backdrop = new BooleanSetting(this, "Backdrop", this::id_1941).defaultValue(true);
+    private final SliderSetting option2dFillAlpha = new SliderSetting(this, "2D Fill Alpha", this::Cls_108)
+        .min(0.0F)
+        .max(180.0F)
+        .step(1.0F)
+        .defaultValue(45.0F);
+    private final SliderSetting option2dLineWidth = new SliderSetting(this, "2D Line Width", this::id_4582)
+        .min(0.0F)
+        .max(4.0F)
+        .step(0.1F)
+        .defaultValue(1.5F);
+    private final SliderSetting option3dFillAlpha = new SliderSetting(this, "3D Fill Alpha", this::id_4584)
+        .min(0.0F)
+        .max(200.0F)
+        .step(1.0F)
+        .defaultValue(42.0F);
+    private final SliderSetting option3dLineWidth = new SliderSetting(this, "3D Line Width", this::id_4586)
+        .min(0.0F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(2.1F);
+    private final SliderSetting skeletonWidth = new SliderSetting(this, "Skeleton Width", this::id_4587)
+        .min(0.0F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(2.8F);
+    private final SliderSetting hpBarWidth = new SliderSetting(this, "HP Bar Width", this::id_4589)
+        .min(0.0F)
+        .max(5.0F)
+        .step(0.1F)
+        .defaultValue(2.4F);
+    private final SliderSetting animationSpeed = new SliderSetting(this, "Animation Speed", this::id_4590)
+        .min(2.0F)
+        .max(30.0F)
+        .step(1.0F)
+        .defaultValue(12.0F);
+    private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
+    private final EventListener<Render2DEvent> render2DListener = this::onRender2D;
     private static final int id_4593 = -1849859144;
     private static final int id_4594 = 999306144;
 
-    private void id_4600(MatrixStack var1, PlayerEntity var2, float var3, Cls_349 var4) {
-        Vec3d var5 = new Vec3d(
-            MathHelper.lerp(var3, var2.prevX, var2.getX()),
-            MathHelper.lerp(var3, var2.prevY, var2.getY()),
-            MathHelper.lerp(var3, var2.prevZ, var2.getZ())
+    private void drawLine(MatrixStack matrices, PlayerEntity player, float delta, ClientColor color) {
+        Vec3d position = new Vec3d(
+            MathHelper.lerp(delta, player.prevX, player.getX()),
+            MathHelper.lerp(delta, player.prevY, player.getY()),
+            MathHelper.lerp(delta, player.prevZ, player.getZ())
         );
-        float var6 = this.id_3682.id_0175();
-        if (!(var6 <= 0.0F)) {
-            float var7 = var2.limbAnimator.getPos(var3);
-            float var8 = var2.limbAnimator.getSpeed(var3);
-            float var9 = MathHelper.lerpAngleDegrees(var3, var2.prevBodyYaw, var2.bodyYaw);
+        float lineWidth = this.skeletonWidth.getValue();
+        if (!(lineWidth <= 0.0F)) {
+            float pos = player.limbAnimator.getPos(delta);
+            float speed = player.limbAnimator.getSpeed(delta);
+            float var9 = MathHelper.lerpAngleDegrees(delta, player.prevBodyYaw, player.bodyYaw);
             float var10 = (float)Math.toRadians(-var9 + 90.0F);
-            boolean var11 = var2.isSwimming() || var2.isGliding();
-            float var12 = var2.isSneaking() ? 0.2F : 0.0F;
+            boolean var11 = player.isSwimming() || player.isGliding();
+            float var12 = player.isSneaking() ? 0.2F : 0.0F;
             float var13 = var11 ? 0.6F : 0.0F;
-            Vec3d var14 = var5.add(0.0, 1.62F - var12 - var13, 0.0);
-            Vec3d var15 = var5.add(0.0, 1.4F - var12 - var13, 0.0);
-            Vec3d var16 = var5.add(0.0, 0.9F - var12 - var13, 0.0);
-            Vec3d var17 = var5.add(0.0, 0.6F - var12 - var13, 0.0);
-            this.id_4156(var1, var14, var15, var4, var6);
-            this.id_4156(var1, var15, var16, var4, var6);
-            this.id_4156(var1, var16, var17, var4, var6);
-            float var18 = MathHelper.cos(var7 * 0.6662F) * var8 * 0.5F;
-            float var19 = MathHelper.cos(var7 * 0.6662F + 3.1415927F) * var8 * 0.5F;
-            float var20 = MathHelper.cos(var7 * 0.6662F + 3.1415927F) * var8 * 0.7F;
-            float var21 = MathHelper.cos(var7 * 0.6662F) * var8 * 0.7F;
-            Vec3d var22 = var15.add(Math.sin(var10) * 0.3, -0.1, Math.cos(var10) * 0.3);
-            Vec3d var23 = var22.add(
+            Vec3d start = position.add(0.0, 1.62F - var12 - var13, 0.0);
+            Vec3d end = position.add(0.0, 1.4F - var12 - var13, 0.0);
+            Vec3d end2 = position.add(0.0, 0.9F - var12 - var13, 0.0);
+            Vec3d end3 = position.add(0.0, 0.6F - var12 - var13, 0.0);
+            this.drawLine(matrices, start, end, color, lineWidth);
+            this.drawLine(matrices, end, end2, color, lineWidth);
+            this.drawLine(matrices, end2, end3, color, lineWidth);
+            float var18 = MathHelper.cos(pos * 0.6662F) * speed * 0.5F;
+            float var19 = MathHelper.cos(pos * 0.6662F + 3.1415927F) * speed * 0.5F;
+            float var20 = MathHelper.cos(pos * 0.6662F + 3.1415927F) * speed * 0.7F;
+            float var21 = MathHelper.cos(pos * 0.6662F) * speed * 0.7F;
+            Vec3d start2 = end.add(Math.sin(var10) * 0.3, -0.1, Math.cos(var10) * 0.3);
+            Vec3d end4 = start2.add(
                 Math.sin(var10) * 0.05 + Math.sin(var10 + 1.5707963267948966) * var18 * 0.15,
                 -0.25 - Math.abs(var18) * 0.1,
                 Math.cos(var10) * 0.05 + Math.cos(var10 + 1.5707963267948966) * var18 * 0.15
             );
-            Vec3d var24 = var23.add(
+            Vec3d end5 = end4.add(
                 Math.sin(var10 + 1.5707963267948966) * var18 * 0.1, -0.25 - Math.abs(var18) * 0.05, Math.cos(var10 + 1.5707963267948966) * var18 * 0.1
             );
-            Vec3d var25 = var15.add(-Math.sin(var10) * 0.3, -0.1, -Math.cos(var10) * 0.3);
-            Vec3d var26 = var25.add(
+            Vec3d start3 = end.add(-Math.sin(var10) * 0.3, -0.1, -Math.cos(var10) * 0.3);
+            Vec3d end6 = start3.add(
                 -Math.sin(var10) * 0.05 + Math.sin(var10 + 1.5707963267948966) * var19 * 0.15,
                 -0.25 - Math.abs(var19) * 0.1,
                 -Math.cos(var10) * 0.05 + Math.cos(var10 + 1.5707963267948966) * var19 * 0.15
             );
-            Vec3d var27 = var26.add(
+            Vec3d end7 = end6.add(
                 Math.sin(var10 + 1.5707963267948966) * var19 * 0.1, -0.25 - Math.abs(var19) * 0.05, Math.cos(var10 + 1.5707963267948966) * var19 * 0.1
             );
-            Vec3d var28 = var17.add(Math.sin(var10) * 0.15, 0.0, Math.cos(var10) * 0.15);
-            Vec3d var29 = var28.add(
+            Vec3d start4 = end3.add(Math.sin(var10) * 0.15, 0.0, Math.cos(var10) * 0.15);
+            Vec3d end8 = start4.add(
                 Math.sin(var10 + 1.5707963267948966) * var20 * 0.1, -0.35 + Math.max(0.0F, var20) * 0.05, Math.cos(var10 + 1.5707963267948966) * var20 * 0.1
             );
-            Vec3d var30 = var29.add(
+            Vec3d end9 = end8.add(
                 Math.sin(var10 + 1.5707963267948966) * var20 * 0.08, -0.35 - Math.max(0.0F, -var20) * 0.05, Math.cos(var10 + 1.5707963267948966) * var20 * 0.08
             );
-            Vec3d var31 = var17.add(-Math.sin(var10) * 0.15, 0.0, -Math.cos(var10) * 0.15);
-            Vec3d var32 = var31.add(
+            Vec3d start5 = end3.add(-Math.sin(var10) * 0.15, 0.0, -Math.cos(var10) * 0.15);
+            Vec3d end10 = start5.add(
                 Math.sin(var10 + 1.5707963267948966) * var21 * 0.1, -0.35 + Math.max(0.0F, var21) * 0.05, Math.cos(var10 + 1.5707963267948966) * var21 * 0.1
             );
-            Vec3d var33 = var32.add(
+            Vec3d end11 = end10.add(
                 Math.sin(var10 + 1.5707963267948966) * var21 * 0.08, -0.35 - Math.max(0.0F, -var21) * 0.05, Math.cos(var10 + 1.5707963267948966) * var21 * 0.08
             );
-            this.id_4156(var1, var22, var23, var4, var6);
-            this.id_4156(var1, var23, var24, var4, var6);
-            this.id_4156(var1, var25, var26, var4, var6);
-            this.id_4156(var1, var26, var27, var4, var6);
-            this.id_4156(var1, var28, var29, var4, var6);
-            this.id_4156(var1, var29, var30, var4, var6);
-            this.id_4156(var1, var31, var32, var4, var6);
-            this.id_4156(var1, var32, var33, var4, var6);
-            this.id_4156(var1, var22, var25, var4, var6);
-            this.id_4156(var1, var28, var31, var4, var6);
+            this.drawLine(matrices, start2, end4, color, lineWidth);
+            this.drawLine(matrices, end4, end5, color, lineWidth);
+            this.drawLine(matrices, start3, end6, color, lineWidth);
+            this.drawLine(matrices, end6, end7, color, lineWidth);
+            this.drawLine(matrices, start4, end8, color, lineWidth);
+            this.drawLine(matrices, end8, end9, color, lineWidth);
+            this.drawLine(matrices, start5, end10, color, lineWidth);
+            this.drawLine(matrices, end10, end11, color, lineWidth);
+            this.drawLine(matrices, start2, start3, color, lineWidth);
+            this.drawLine(matrices, start4, start5, color, lineWidth);
         }
     }
 
     private boolean id_4572() {
-        return !this.id_3399.id_0525() || !this.id_4568.id_0328();
+        return !this.players.isSelected() || !this.animated.isSelected();
     }
 
     private boolean id_1941() {
-        return !this.id_1657();
+        return !this.isPlayer2dEnabled();
     }
 
-    private String id_4456(ItemEntity var1) {
-        String var2 = var1.getStack().getName().getString();
-        if (var1.getStack().getCount() > 1) {
-            var2 = var2 + " x" + var1.getStack().getCount();
+    private String id_4456(ItemEntity itemEntity) {
+        String text = itemEntity.getStack().getName().getString();
+        if (itemEntity.getStack().getCount() > 1) {
+            text = text + " x" + itemEntity.getStack().getCount();
         }
 
-        return var2;
+        return text;
     }
 
     private boolean id_4558() {
-        return !this.id_3399.id_0525();
+        return !this.players.isSelected();
     }
 
     private boolean id_4576() {
-        int var4 = !this.id_4556.id_0525() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.items.isSelected() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 40463;
         }
 
@@ -232,32 +232,32 @@ public class ESPModule extends ModuleBase {
     }
 
     private boolean id_4563() {
-        return !this.id_4556.id_0525() && !this.Cls_067.id_0525();
+        return !this.items.isSelected() && !this.tnt.isSelected();
     }
 
     private boolean id_2050() {
-        return !this.id_3399.id_0525();
+        return !this.players.isSelected();
     }
 
     private boolean id_4570() {
-        return !this.id_3399.id_0525() || this.id_4567.id_0328();
+        return !this.players.isSelected() || this.theme.isSelected();
     }
 
     private boolean id_4574() {
-        if (Cls_834.id_0025()) {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return !this.id_3399.id_0525();
+            return !this.players.isSelected();
         }
     }
 
     private boolean id_4584() {
-        return !this.id_2688();
+        return !this.isPlayerBoxEnabled();
     }
 
     private boolean id_4582() {
-        int var4 = !this.id_1657() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var4 = !this.isPlayer2dEnabled() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var4 ^= 56331;
         }
 
@@ -265,23 +265,23 @@ public class ESPModule extends ModuleBase {
     }
 
     private boolean id_4578() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        return !this.Cls_067.id_0525();
+        return !this.tnt.isSelected();
     }
 
     private boolean Cls_108() {
-        return !this.id_1657();
+        return !this.isPlayer2dEnabled();
     }
 
     private boolean id_4586() {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            return !this.id_2688();
+            return !this.isPlayerBoxEnabled();
         }
     }
 
@@ -289,123 +289,123 @@ public class ESPModule extends ModuleBase {
         return !this.id_4605();
     }
 
-    private boolean id_4606(Entity var1) {
-        if (var1 != null && var1.isAlive() && !(var1 instanceof ArmorStandEntity) && !(var1 instanceof ExperienceOrbEntity)) {
-            if (var1 == mc.player && mc.options.getPerspective() == Perspective.FIRST_PERSON) {
+    private boolean isValidEntity(Entity entity2) {
+        if (entity2 != null && entity2.isAlive() && !(entity2 instanceof ArmorStandEntity) && !(entity2 instanceof ExperienceOrbEntity)) {
+            if (entity2 == mc.player && mc.options.getPerspective() == Perspective.FIRST_PERSON) {
                 return false;
             }
 
-            if (var1 instanceof PlayerEntity var2) {
-                if (!this.id_3399.id_0525()) {
+            if (entity2 instanceof PlayerEntity entity) {
+                if (!this.players.isSelected()) {
                     return false;
                 }
 
-                AntiBotModule var3 = (AntiBotModule)Moondlc.getInstance().getModuleManager().id_0006(AntiBotModule.class);
-                return var3 == null || !var3.id_0007() || !AntiBotModule.id_3137(var2);
-            } else if (var1 instanceof ItemEntity) {
-                return this.id_4556.id_0525();
+                AntiBotModule module = (AntiBotModule)Moondlc.getInstance().getModuleManager().getModule(AntiBotModule.class);
+                return module == null || !module.isEnabled() || !AntiBotModule.isBot(entity);
+            } else if (entity2 instanceof ItemEntity) {
+                return this.items.isSelected();
             } else {
-                return var1 instanceof TntEntity ? this.Cls_067.id_0525() : false;
+                return entity2 instanceof TntEntity ? this.tnt.isSelected() : false;
             }
         } else {
             return false;
         }
     }
 
-    private void id_4607(Cls_721 var1, PlayerEntity var2, Cls_600 var3) {
-        Cls_552 var4 = this.id_4608(var2);
-        if (this.id_1218.id_0525()) {
-            this.id_4609(var1, var3, var4);
+    private void drawPlayer(ClientDrawContext context, PlayerEntity player, ScreenBounds screenBounds) {
+        ColorPair colorPair = this.computeColorPair(player);
+        if (this.corner2d.isSelected()) {
+            this.drawScreenBounds(context, screenBounds, colorPair);
         }
 
-        if (this.id_4559.id_0525()) {
-            this.id_4610(var1, var3, var4);
+        if (this.full2d.isSelected()) {
+            this.id_4610(context, screenBounds, colorPair);
         }
 
-        if (this.id_4560.id_0525()) {
-            this.id_4611(var1, var2, var3);
+        if (this.hpBar.isSelected()) {
+            this.drawRect(context, player, screenBounds);
         }
     }
 
     private boolean id_4590() {
-        return !this.id_3399.id_0525() || !this.id_4568.id_0328();
+        return !this.players.isSelected() || !this.animated.isSelected();
     }
 
-    private void id_4609(Cls_721 var1, Cls_600 var2, Cls_552 var3) {
-        float var4 = var2.id_4612;
-        float var5 = var2.id_4613;
-        float var6 = var2.id_2136;
-        float var7 = var2.id_4614;
-        float var8 = var6 - var4;
-        float var9 = var7 - var5;
+    private void drawScreenBounds(ClientDrawContext context, ScreenBounds screenBounds, ColorPair colorPair) {
+        float minX = screenBounds.minX;
+        float minY = screenBounds.minY;
+        float maxX = screenBounds.maxX;
+        float maxY = screenBounds.maxY;
+        float var8 = maxX - minX;
+        float var9 = maxY - minY;
         if (!(var8 <= 0.0F) && !(var9 <= 0.0F)) {
-            this.id_4615(var1, var4, var5, var6, var7, var3);
-            float var10 = Math.max(0.5F, this.id_4581.id_0175());
+            this.drawGradientRoundedRect(context, minX, minY, maxX, maxY, colorPair);
+            float option2dLineWidth = Math.max(0.5F, this.option2dLineWidth.getValue());
             float var11 = Math.min(var8, var9) * 0.25F;
-            Cls_349 var12 = new Cls_349(0.0F, 0.0F, 0.0F, 255.0F);
-            if (this.id_4579.id_0179()) {
-                for (int var13 = 0; var13 < 4; var13++) {
-                    float var14 = (var13 & 1) == 0 ? var4 : var6;
-                    float var15 = (var13 & 2) == 0 ? var5 : var7;
-                    float var16 = (var13 & 1) == 0 ? 1.0F : -1.0F;
-                    float var17 = (var13 & 2) == 0 ? 1.0F : -1.0F;
-                    this.id_4616(var1, var14, var15, var16 * var11, 0.0F, var10, true, var12);
-                    this.id_4616(var1, var14, var15, 0.0F, var17 * var11, var10, true, var12);
+            ClientColor color = new ClientColor(0.0F, 0.0F, 0.0F, 255.0F);
+            if (this.backdrop.isEnabled()) {
+                for (int i = 0; i < 4; i++) {
+                    float var14 = (i & 1) == 0 ? minX : maxX;
+                    float var15 = (i & 2) == 0 ? minY : maxY;
+                    float var16 = (i & 1) == 0 ? 1.0F : -1.0F;
+                    float var17 = (i & 2) == 0 ? 1.0F : -1.0F;
+                    this.drawRect(context, var14, var15, var16 * var11, 0.0F, option2dLineWidth, true, color);
+                    this.drawRect(context, var14, var15, 0.0F, var17 * var11, option2dLineWidth, true, color);
                 }
             }
 
-            for (int var19 = 0; var19 < 4; var19++) {
-                float var20 = (var19 & 1) == 0 ? var4 : var6;
-                float var21 = (var19 & 2) == 0 ? var5 : var7;
-                float var22 = (var19 & 1) == 0 ? 1.0F : -1.0F;
-                float var23 = (var19 & 2) == 0 ? 1.0F : -1.0F;
-                Cls_349 var18 = (var19 & 1) == 0 ? var3.id_4617 : var3.id_4618;
-                this.id_4616(var1, var20, var21, var22 * var11, 0.0F, var10, false, var18);
-                this.id_4616(var1, var20, var21, 0.0F, var23 * var11, var10, false, var18);
+            for (int i = 0; i < 4; i++) {
+                float var20 = (i & 1) == 0 ? minX : maxX;
+                float var21 = (i & 2) == 0 ? minY : maxY;
+                float var22 = (i & 1) == 0 ? 1.0F : -1.0F;
+                float var23 = (i & 2) == 0 ? 1.0F : -1.0F;
+                ClientColor color2 = (i & 1) == 0 ? colorPair.primary : colorPair.secondary;
+                this.drawRect(context, var20, var21, var22 * var11, 0.0F, option2dLineWidth, false, color2);
+                this.drawRect(context, var20, var21, 0.0F, var23 * var11, option2dLineWidth, false, color2);
             }
         }
     }
 
-    private void id_4592(Cls_021 var1) {
+    private void onRender2D(Render2DEvent event) {
         if (mc.player != null && mc.world != null && !mc.options.hudHidden) {
-            Cls_047.id_0648();
+            WorldToScreen.begin();
 
             try {
-                for (Entity var3 : mc.world.getEntities()) {
-                    if (this.id_4606(var3)) {
-                        Cls_600 var4 = this.id_4619(var3, var1.Cls_077());
-                        if (var4 != null) {
-                            if (var3 instanceof PlayerEntity var5) {
-                                this.id_4607(var1.id_0821(), var5, var4);
-                            } else if (var3 instanceof ItemEntity var6 && this.id_4556.id_0525() && this.id_4564.id_0525()) {
-                                this.id_4620(var1.id_0821(), this.id_4456(var6), var4, this.id_4621(this.id_4575.id_0337(), var6));
-                            } else if (var3 instanceof TntEntity && this.Cls_067.id_0525() && this.id_4565.id_0525()) {
-                                this.id_4620(var1.id_0821(), "TNT", var4, this.id_4621(this.id_4577.id_0337(), var3));
+                for (Entity entity : mc.world.getEntities()) {
+                    if (this.isValidEntity(entity)) {
+                        ScreenBounds screenBounds = this.findScreenBounds(entity, event.getTickDelta());
+                        if (screenBounds != null) {
+                            if (entity instanceof PlayerEntity player) {
+                                this.drawPlayer(event.getContext(), player, screenBounds);
+                            } else if (entity instanceof ItemEntity itemEntity && this.items.isSelected() && this.itemLabel.isSelected()) {
+                                this.drawRect(event.getContext(), this.id_4456(itemEntity), screenBounds, this.computeColor(this.itemColor.getColor(), itemEntity));
+                            } else if (entity instanceof TntEntity && this.tnt.isSelected() && this.tntLabel.isSelected()) {
+                                this.drawRect(event.getContext(), "TNT", screenBounds, this.computeColor(this.tntColor.getColor(), entity));
                             }
                         }
                     }
                 }
             } finally {
-                Cls_047.id_0657();
+                WorldToScreen.end();
             }
         }
     }
 
-    private void id_4591(Cls_657 var1) {
-        if (mc.player != null && mc.world != null && this.id_3399.id_0525()) {
-            for (Entity var3 : mc.world.getEntities()) {
-                if (var3 instanceof PlayerEntity var4 && this.id_4606(var3)) {
-                    Cls_552 var5 = this.id_4608(var4);
-                    if (this.id_2471.id_0525()) {
-                        this.id_4622(var4, var5, var1.id_0333(), var1.id_0335());
+    private void onRender3D(Render3DEvent event) {
+        if (mc.player != null && mc.world != null && this.players.isSelected()) {
+            for (Entity entity : mc.world.getEntities()) {
+                if (entity instanceof PlayerEntity player && this.isValidEntity(entity)) {
+                    ColorPair colorPair = this.computeColorPair(player);
+                    if (this.option3dBox.isSelected()) {
+                        this.drawColorPair(player, colorPair, event.getTickDelta(), event.getMatrices());
                     }
 
-                    if (this.Cls_374.id_0525()) {
-                        this.id_4600(var1.id_0335(), var4, var1.id_0333(), var5.id_4617);
+                    if (this.skeleton.isSelected()) {
+                        this.drawLine(event.getMatrices(), player, event.getTickDelta(), colorPair.primary);
                     }
 
-                    if (this.id_4561.id_0525()) {
-                        this.id_4623(var1.id_0335(), var4, var1.id_0333(), var5.id_4618);
+                    if (this.eyeLine.isSelected()) {
+                        this.id_4623(event.getMatrices(), player, event.getTickDelta(), colorPair.secondary);
                     }
                 }
             }
@@ -413,196 +413,196 @@ public class ESPModule extends ModuleBase {
     }
 
     private boolean id_4589() {
-        return !this.id_3399.id_0525() || !this.id_4560.id_0525();
+        return !this.players.isSelected() || !this.hpBar.isSelected();
     }
 
-    private void id_4622(PlayerEntity var1, Cls_552 var2, float var3, MatrixStack var4) {
-        double var5 = MathHelper.lerp(var3, var1.prevX, var1.getX());
-        double var7 = MathHelper.lerp(var3, var1.prevY, var1.getY());
-        double var9 = MathHelper.lerp(var3, var1.prevZ, var1.getZ());
-        Box var11 = var1.getBoundingBox().offset(var5 - var1.getX(), var7 - var1.getY(), var9 - var1.getZ());
-        float var12 = this.id_4585.id_0175();
-        Cls_349 var13 = var2.id_4617;
-        Cls_349 var14 = var2.id_4618.id_0249(Math.min(255.0F, var13.id_0326()));
-        Cls_349 var15 = var2.id_4617.id_0248(var2.id_4618, 0.5F).id_0249(this.id_4583.id_0175());
-        Cls_653.id_2174(false);
+    private void drawColorPair(PlayerEntity player, ColorPair colorPair, float delta, MatrixStack ms) {
+        double var5 = MathHelper.lerp(delta, player.prevX, player.getX());
+        double var7 = MathHelper.lerp(delta, player.prevY, player.getY());
+        double var9 = MathHelper.lerp(delta, player.prevZ, player.getZ());
+        Box box = player.getBoundingBox().offset(var5 - player.getX(), var7 - player.getY(), var9 - player.getZ());
+        float option3dLineWidth = this.option3dLineWidth.getValue();
+        ClientColor b2 = colorPair.primary;
+        ClientColor secondary = colorPair.secondary.withAlpha(Math.min(255.0F, b2.getAlpha()));
+        ClientColor b = colorPair.primary.interpolate(colorPair.secondary, 0.5F).withAlpha(this.option3dFillAlpha.getValue());
+        WorldRenderUtil.beginWorldRendering(false);
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
-        if (var12 > 0.0F) {
-            RenderSystem.lineWidth(var12);
+        if (option3dLineWidth > 0.0F) {
+            RenderSystem.lineWidth(option3dLineWidth);
         }
 
-        var4.push();
-        Cls_653.Cls_510(var4);
-        Tessellator var16 = Tessellator.getInstance();
-        if (var15.id_0326() > 0.0F) {
-            BufferBuilder var17 = var16.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-            id_1594.id_2175(var4, var17, var11, var15);
-            Cls_653.id_2176(var17);
+        ms.push();
+        WorldRenderUtil.translateToWorldOrigin(ms);
+        Tessellator tessellator = Tessellator.getInstance();
+        if (b.getAlpha() > 0.0F) {
+            BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+            BoxOutlineRenderer.drawBox(ms, buffer, box, b);
+            WorldRenderUtil.drawBuffer(buffer);
         }
 
-        if (var12 > 0.0F) {
-            BufferBuilder var19 = var16.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-            id_1594.id_2177(var4, var19, var11, var13);
-            Cls_653.id_2176(var19);
-            RenderSystem.lineWidth(Math.max(0.5F, var12 - 0.35F));
-            BufferBuilder var18 = var16.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
-            id_1594.id_2177(var4, var18, var11.expand(0.005), var14.id_0249(145.0F));
-            Cls_653.id_2176(var18);
+        if (option3dLineWidth > 0.0F) {
+            BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+            BoxOutlineRenderer.drawOutline(ms, buffer, box, b2);
+            WorldRenderUtil.drawBuffer(buffer);
+            RenderSystem.lineWidth(Math.max(0.5F, option3dLineWidth - 0.35F));
+            BufferBuilder buffer2 = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+            BoxOutlineRenderer.drawOutline(ms, buffer2, box.expand(0.005), secondary.withAlpha(145.0F));
+            WorldRenderUtil.drawBuffer(buffer2);
         }
 
-        var4.pop();
-        Cls_653.id_2178();
+        ms.pop();
+        WorldRenderUtil.endWorldRendering();
         RenderSystem.lineWidth(1.0F);
     }
 
-    private void id_4156(MatrixStack var1, Vec3d var2, Vec3d var3, Cls_349 var4, float var5) {
-        Vec3d var6 = mc.gameRenderer.getCamera().getPos();
-        Vec3d var7 = var2.subtract(var6);
-        Vec3d var8 = var3.subtract(var6);
+    private void drawLine(MatrixStack matrices, Vec3d start, Vec3d end, ClientColor color, float lineWidth) {
+        Vec3d vec = mc.gameRenderer.getCamera().getPos();
+        Vec3d pos1Obj = start.subtract(vec);
+        Vec3d pos2Obj = end.subtract(vec);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.disableDepthTest();
         RenderSystem.setShader(ShaderProgramKeys.RENDERTYPE_LINES);
-        RenderSystem.lineWidth(var5);
-        BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
-        id_1594.id_4624(var1, var9, var7, var8, var4);
-        BufferRenderer.drawWithGlobalProgram(var9.end());
+        RenderSystem.lineWidth(lineWidth);
+        BufferBuilder bufObj = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
+        BoxOutlineRenderer.addLine(matrices, bufObj, pos1Obj, pos2Obj, color);
+        BufferRenderer.drawWithGlobalProgram(bufObj.end());
         RenderSystem.lineWidth(1.0F);
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
     }
 
-    private void id_4623(MatrixStack var1, PlayerEntity var2, float var3, Cls_349 var4) {
-        Vec3d var5 = new Vec3d(
-            MathHelper.lerp(var3, var2.prevX, var2.getX()),
-            MathHelper.lerp(var3, var2.prevY, var2.getY()) + var2.getEyeHeight(var2.getPose()),
-            MathHelper.lerp(var3, var2.prevZ, var2.getZ())
+    private void id_4623(MatrixStack matrices, PlayerEntity player, float delta, ClientColor color) {
+        Vec3d start = new Vec3d(
+            MathHelper.lerp(delta, player.prevX, player.getX()),
+            MathHelper.lerp(delta, player.prevY, player.getY()) + player.getEyeHeight(player.getPose()),
+            MathHelper.lerp(delta, player.prevZ, player.getZ())
         );
-        Vec3d var6 = var2.getRotationVec(var3).multiply(0.85);
-        this.id_4156(var1, var5, var5.add(var6), var4, Math.max(1.0F, this.id_3682.id_0175() - 0.8F));
+        Vec3d vec = player.getRotationVec(delta).multiply(0.85);
+        this.drawLine(matrices, start, start.add(vec), color, Math.max(1.0F, this.skeletonWidth.getValue() - 0.8F));
     }
 
-    private void id_4611(Cls_721 var1, PlayerEntity var2, Cls_600 var3) {
-        float var4 = Math.max(0.5F, this.id_4588.id_0175() * 0.5F);
-        float var5 = var3.id_4614 - var3.id_4613;
+    private void drawRect(ClientDrawContext context, PlayerEntity player, ScreenBounds screenBounds) {
+        float width = Math.max(0.5F, this.hpBarWidth.getValue() * 0.5F);
+        float var5 = screenBounds.maxY - screenBounds.minY;
         if (!(var5 <= 0.0F)) {
-            float var6 = var3.id_4612 - 2.0F - var4;
-            float var7 = MathHelper.clamp(var2.getHealth() / Math.max(1.0F, var2.getMaxHealth()), 0.0F, 1.0F);
-            Cls_349 var8 = new Cls_349(0.0F, 0.0F, 0.0F, 255.0F);
-            Cls_349 var9 = new Cls_349(255.0F, 0.0F, 0.0F, 255.0F);
-            Cls_349 var10 = new Cls_349(0.0F, 255.0F, 0.0F, 255.0F);
-            Cls_349 var11 = var9.id_0248(var10, var7);
-            this.id_4625(var1, var6 - var4, var3.id_4613 - var4, 1.5F + (var4 - 0.5F), var5 + 1.5F, var8);
-            this.id_4625(var1, var6, var3.id_4613 + var5 * (1.0F - var7), var4, var5 * var7 + var4, var11);
-            if (var2.getAbsorptionAmount() > 0.0F) {
-                float var12 = MathHelper.clamp(var2.getAbsorptionAmount() / Math.max(1.0F, var2.getMaxHealth()), 0.0F, 0.4F);
+            float x = screenBounds.minX - 2.0F - width;
+            float progress = MathHelper.clamp(player.getHealth() / Math.max(1.0F, player.getMaxHealth()), 0.0F, 1.0F);
+            ClientColor color = new ClientColor(0.0F, 0.0F, 0.0F, 255.0F);
+            ClientColor color2 = new ClientColor(255.0F, 0.0F, 0.0F, 255.0F);
+            ClientColor other = new ClientColor(0.0F, 255.0F, 0.0F, 255.0F);
+            ClientColor color3 = color2.interpolate(other, progress);
+            this.drawRect(context, x - width, screenBounds.minY - width, 1.5F + (width - 0.5F), var5 + 1.5F, color);
+            this.drawRect(context, x, screenBounds.minY + var5 * (1.0F - progress), width, var5 * progress + width, color3);
+            if (player.getAbsorptionAmount() > 0.0F) {
+                float var12 = MathHelper.clamp(player.getAbsorptionAmount() / Math.max(1.0F, player.getMaxHealth()), 0.0F, 0.4F);
                 float var13 = var5 * var12;
-                this.id_4625(
-                    var1, var6, Math.max(var3.id_4613, var3.id_4613 + var5 * (1.0F - var7) - var13), var4, Math.min(var13, var5), new Cls_349(255.0F, 215.0F, 0.0F, 255.0F)
+                this.drawRect(
+                    context, x, Math.max(screenBounds.minY, screenBounds.minY + var5 * (1.0F - progress) - var13), width, Math.min(var13, var5), new ClientColor(255.0F, 215.0F, 0.0F, 255.0F)
                 );
             }
         }
     }
 
-    private void id_4615(Cls_721 var1, float var2, float var3, float var4, float var5, Cls_552 var6) {
-        float var7 = this.id_4580.id_0175();
-        if (!(var7 <= 0.0F)) {
-            float var8 = this.id_4581.id_0175();
-            float var9 = Math.max(0.0F, var4 - var2 - var8);
-            float var10 = Math.max(0.0F, var5 - var3 - var8);
-            if (!(var9 <= 0.0F) && !(var10 <= 0.0F)) {
-                this.id_4626(
-                    var1, var2 + var8 * 0.5F, var3 + var8 * 0.5F, var9, var10, var6.id_4617.id_0249(var7), var6.id_4618.id_0249(var7), var6.id_4618.id_0249(var7), var6.id_4617.id_0249(var7)
+    private void drawGradientRoundedRect(ClientDrawContext context, float minX, float minY, float maxX, float maxY, ColorPair colorPair) {
+        float alpha = this.option2dFillAlpha.getValue();
+        if (!(alpha <= 0.0F)) {
+            float option2dLineWidth = this.option2dLineWidth.getValue();
+            float width = Math.max(0.0F, maxX - minX - option2dLineWidth);
+            float height = Math.max(0.0F, maxY - minY - option2dLineWidth);
+            if (!(width <= 0.0F) && !(height <= 0.0F)) {
+                this.drawGradientRoundedRect(
+                    context, minX + option2dLineWidth * 0.5F, minY + option2dLineWidth * 0.5F, width, height, colorPair.primary.withAlpha(alpha), colorPair.secondary.withAlpha(alpha), colorPair.secondary.withAlpha(alpha), colorPair.primary.withAlpha(alpha)
                 );
             }
         }
     }
 
-    private Cls_600 id_4619(Entity var1, float var2) {
-        double var3 = MathHelper.lerp((double)var2, var1.prevX, var1.getX());
-        double var5 = MathHelper.lerp(var2, var1.prevY, var1.getY());
-        double var7 = MathHelper.lerp(var2, var1.prevZ, var1.getZ());
-        Box var9 = var1.getBoundingBox().offset(var3 - var1.getX(), var5 - var1.getY(), var7 - var1.getZ());
-        float var10 = 3.4028235E38F;
-        float var11 = 3.4028235E38F;
-        float var12 = -3.4028235E38F;
-        float var13 = -3.4028235E38F;
+    private ScreenBounds findScreenBounds(Entity entity, float delta) {
+        double var3 = MathHelper.lerp((double)delta, entity.prevX, entity.getX());
+        double var5 = MathHelper.lerp(delta, entity.prevY, entity.getY());
+        double var7 = MathHelper.lerp(delta, entity.prevZ, entity.getZ());
+        Box box = entity.getBoundingBox().offset(var3 - entity.getX(), var5 - entity.getY(), var7 - entity.getZ());
+        float minX = 3.4028235E38F;
+        float minY = 3.4028235E38F;
+        float maxX = -3.4028235E38F;
+        float maxY = -3.4028235E38F;
         boolean var14 = false;
 
-        for (int var15 = 0; var15 < 8; var15++) {
-            double var16 = (var15 & 1) == 0 ? var9.minX : var9.maxX;
-            double var18 = (var15 & 2) == 0 ? var9.minY : var9.maxY;
-            double var20 = (var15 & 4) == 0 ? var9.minZ : var9.maxZ;
-            Vector2f var22 = Cls_047.id_0701(var16, var18, var20);
-            if (var22.x != 3.4028235E38F && var22.y != 3.4028235E38F) {
+        for (int i = 0; i < 8; i++) {
+            double x = (i & 1) == 0 ? box.minX : box.maxX;
+            double y = (i & 2) == 0 ? box.minY : box.maxY;
+            double z = (i & 4) == 0 ? box.minZ : box.maxZ;
+            Vector2f vector2f = WorldToScreen.computeVector2f(x, y, z);
+            if (vector2f.x != 3.4028235E38F && vector2f.y != 3.4028235E38F) {
                 var14 = true;
-                var10 = Math.min(var10, var22.x);
-                var11 = Math.min(var11, var22.y);
-                var12 = Math.max(var12, var22.x);
-                var13 = Math.max(var13, var22.y);
+                minX = Math.min(minX, vector2f.x);
+                minY = Math.min(minY, vector2f.y);
+                maxX = Math.max(maxX, vector2f.x);
+                maxY = Math.max(maxY, vector2f.y);
             }
         }
 
-        return var14 ? new Cls_600(var10, var11, var12, var13) : null;
+        return var14 ? new ScreenBounds(minX, minY, maxX, maxY) : null;
     }
 
-    private void id_4620(Cls_721 var1, String var2, Cls_600 var3, Cls_349 var4) {
-        float var5 = 5.8F;
-        float var6 = Cls_295.id_2372.id_4633(var2, var5);
-        float var7 = var3.centerX() - var6 * 0.5F;
-        float var8 = var3.id_4613 - 9.5F;
-        this.id_4625(var1, var7 - 3.0F, var8 - 2.0F, var6 + 6.0F, 8.5F, new Cls_349(15.0F, 15.0F, 15.0F, 145.0F));
-        Cls_372.id_0860(Cls_295.id_2372, var2, var5, var4.Cls_623(), var1.getMatrices().peek().getPositionMatrix(), var7, var8, 0.0F);
+    private void drawRect(ClientDrawContext context, String text, ScreenBounds screenBounds, ClientColor color) {
+        float size = 5.8F;
+        float width = MsdfFonts.SEMIBOLD.getWidth(text, size);
+        float x = screenBounds.centerX() - width * 0.5F;
+        float y = screenBounds.minY - 9.5F;
+        this.drawRect(context, x - 3.0F, y - 2.0F, width + 6.0F, 8.5F, new ClientColor(15.0F, 15.0F, 15.0F, 145.0F));
+        MsdfTextDrawer.drawText(MsdfFonts.SEMIBOLD, text, size, color.toArgb(), context.getMatrices().peek().getPositionMatrix(), x, y, 0.0F);
     }
 
-    private void id_4626(Cls_721 var1, float var2, float var3, float var4, float var5, Cls_349 var6, Cls_349 var7, Cls_349 var8, Cls_349 var9) {
-        Cls_097.id_1974(var1.getMatrices(), var2, var3, var4, var5, Cls_691.KillEffectsModule, Cls_080.id_1609(var6, var7, var8, var9));
+    private void drawGradientRoundedRect(ClientDrawContext context, float x, float y, float width, float height, ClientColor primary, ClientColor secondary, ClientColor secondary2, ClientColor primary2) {
+        RenderUtil.drawGradientRoundedRect(context.getMatrices(), x, y, width, height, BorderRadius.BORDER_RADIUS, GradientColors.createGradientColors(primary, secondary, secondary2, primary2));
     }
 
-    private Cls_552 id_4608(Entity var1) {
-        if (Cls_834.id_0025()) {
+    private ColorPair computeColorPair(Entity entity) {
+        if (LauncherSession.isTampered()) {
             throw null;
-        } else if (var1 instanceof PlayerEntity var2 && Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString())) {
-            Cls_349 var10 = this.id_4621(this.id_4573.id_0337(), var1);
-            return new Cls_552(var10, var10.id_0248(Cls_349.Cls_121, 0.12F));
-        } else if (this.id_4567.id_0328()) {
-            Cls_349 var9 = Cls_312.AutoToolModule();
-            return new Cls_552(var9, var9.id_0248(Cls_349.id_2368, 0.15F));
-        } else if (this.id_4568.id_0328()) {
-            Cls_349 var8 = this.id_4621(this.id_4636(var1, 0.0F), var1);
-            Cls_349 var3 = this.id_4621(this.id_4636(var1, 0.28F), var1);
-            return new Cls_552(var8, var3);
+        } else if (entity instanceof PlayerEntity player && Moondlc.getInstance().getFriendManager().isFriend(player.getName().getString())) {
+            ClientColor primary = this.computeColor(this.friendColor.getColor(), entity);
+            return new ColorPair(primary, primary.interpolate(ClientColor.BLACK, 0.12F));
+        } else if (this.theme.isSelected()) {
+            ClientColor primary = ThemeColorSetting.AutoToolModule();
+            return new ColorPair(primary, primary.interpolate(ClientColor.COLOR, 0.15F));
+        } else if (this.animated.isSelected()) {
+            ClientColor primary = this.computeColor(this.computeColor(entity, 0.0F), entity);
+            ClientColor secondary = this.computeColor(this.computeColor(entity, 0.28F), entity);
+            return new ColorPair(primary, secondary);
         } else {
-            Cls_349 var7 = this.id_4621(this.id_4569.id_0337(), var1);
-            return new Cls_552(var7, var7.id_0248(Cls_349.Cls_121, 0.05F));
+            ClientColor primary = this.computeColor(this.playerColor.getColor(), entity);
+            return new ColorPair(primary, primary.interpolate(ClientColor.BLACK, 0.05F));
         }
     }
 
-    private Cls_349 id_4621(Cls_349 var1, Entity var2) {
-        if (var2 instanceof LivingEntity var3 && var3.hurtTime > 0) {
-            float var4 = MathHelper.clamp(var3.hurtTime / 8.0F, 0.0F, 1.0F);
-            return Cls_349.id_2386("#ff5050").id_0249(var1.id_0326()).id_0248(var1, var4);
+    private ClientColor computeColor(ClientColor other, Entity entity) {
+        if (entity instanceof LivingEntity entity2 && entity2.hurtTime > 0) {
+            float progress = MathHelper.clamp(entity2.hurtTime / 8.0F, 0.0F, 1.0F);
+            return ClientColor.fromHex("#ff5050").withAlpha(other.getAlpha()).interpolate(other, progress);
         } else {
-            return var1;
+            return other;
         }
     }
 
-    private Cls_349 id_4636(Entity var1, float var2) {
+    private ClientColor computeColor(Entity entity, float var2) {
         double var3 = 0.0;
         double var5 = 0.0;
         float var7 = 0.0F;
-        float var8 = 0.0F;
-        Cls_349 var9 = null;
+        float progress = 0.0F;
+        ClientColor color = null;
 
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
         }
 
-        var3 = this.id_4189.id_0175() * 0.12;
+        var3 = this.animationSpeed.getValue() * 0.12;
         var5 = System.currentTimeMillis() / 1000.0 * var3
-            + var1.getId() * 0.17
+            + entity.getId() * 0.17
             + var2;
         var7 = (float)(
             (
@@ -615,79 +615,79 @@ public class ESPModule extends ModuleBase {
                 )
                 * 0.5
         );
-        var8 = var7 * var7 * (3.0F - 2.0F * var7);
-        var9 = this.id_4569.id_0337().id_0248(this.id_4571.id_0337(), var8);
-        return var9;
+        progress = var7 * var7 * (3.0F - 2.0F * var7);
+        color = this.playerColor.getColor().interpolate(this.secondaryColor.getColor(), progress);
+        return color;
     }
 
-    private boolean id_2688() {
-        return this.id_3399.id_0525() && this.id_2471.id_0525();
+    private boolean isPlayerBoxEnabled() {
+        return this.players.isSelected() && this.option3dBox.isSelected();
     }
 
-    private boolean id_1657() {
-        if (Cls_834.id_0025()) {
+    private boolean isPlayer2dEnabled() {
+        if (LauncherSession.isTampered()) {
             throw null;
         } else {
-            return this.id_3399.id_0525() && (this.id_1218.id_0525() || this.id_4559.id_0525());
+            return this.players.isSelected() && (this.corner2d.isSelected() || this.full2d.isSelected());
         }
     }
 
     private boolean id_4605() {
-        int var6 = this.id_3399.id_0525() && this.Cls_374.id_0525() ? 1 : 0;
-        if (Cls_834.id_0661() == 0) {
+        int var6 = this.players.isSelected() && this.skeleton.isSelected() ? 1 : 0;
+        if (LauncherSession.getStateCode() == 0) {
             var6 ^= 23575;
         }
 
         return var6 != 0;
     }
 
-    private void id_4616(Cls_721 var1, float var2, float var3, float var4, float var5, float var6, boolean var7, Cls_349 var8) {
-        float var9 = Math.min(var2, var2 + var4) - (var4 == 0.0F ? 0.25F : 0.0F);
-        float var10 = Math.min(var3, var3 + var5) - (var5 == 0.0F ? 0.25F : 0.0F);
-        float var11 = var4 == 0.0F ? var6 : Math.abs(var4);
-        float var12 = var5 == 0.0F ? var6 : Math.abs(var5);
+    private void drawRect(ClientDrawContext context, float var2, float var3, float var4, float var5, float option2dLineWidth, boolean var7, ClientColor color) {
+        float x = Math.min(var2, var2 + var4) - (var4 == 0.0F ? 0.25F : 0.0F);
+        float y = Math.min(var3, var3 + var5) - (var5 == 0.0F ? 0.25F : 0.0F);
+        float width = var4 == 0.0F ? option2dLineWidth : Math.abs(var4);
+        float height = var5 == 0.0F ? option2dLineWidth : Math.abs(var5);
         if (var7) {
-            this.id_4625(var1, var9 - var6, var10 - var6, var11 + 1.0F, var12 + 1.0F, var8);
+            this.drawRect(context, x - option2dLineWidth, y - option2dLineWidth, width + 1.0F, height + 1.0F, color);
         } else {
-            this.id_4625(var1, var9, var10, var11, var12, var8);
+            this.drawRect(context, x, y, width, height, color);
         }
     }
 
-    private void id_4625(Cls_721 var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
-        var1.drawRect(var2, var3, var4, var5, var6);
+    private void drawRect(ClientDrawContext context, float x, float y, float width, float height, ClientColor color) {
+        context.drawRect(x, y, width, height, color);
     }
 
-    private void id_4610(Cls_721 var1, Cls_600 var2, Cls_552 var3) {
-        float var4 = var2.id_4612;
-        float var5 = var2.id_4613;
-        float var6 = var2.id_2136;
-        float var7 = var2.id_4614;
-        float var8 = var6 - var4;
-        float var9 = var7 - var5;
+    private void id_4610(ClientDrawContext context, ScreenBounds screenBounds, ColorPair colorPair) {
+        float minX = screenBounds.minX;
+        float minY = screenBounds.minY;
+        float maxX = screenBounds.maxX;
+        float maxY = screenBounds.maxY;
+        float var8 = maxX - minX;
+        float var9 = maxY - minY;
         if (!(var8 <= 0.0F) && !(var9 <= 0.0F)) {
-            this.id_4615(var1, var4, var5, var6, var7, var3);
-            float var10 = Math.max(0.5F, this.id_4581.id_0175());
+            this.drawGradientRoundedRect(context, minX, minY, maxX, maxY, colorPair);
+            float option2dLineWidth = Math.max(0.5F, this.option2dLineWidth.getValue());
             float var11 = Math.min(var8, var9) * 0.5F;
-            Cls_349 var12 = new Cls_349(0.0F, 0.0F, 0.0F, 255.0F);
-            if (this.id_4579.id_0179()) {
-                for (int var13 = 0; var13 < 4; var13++) {
-                    float var14 = (var13 & 1) == 0 ? var4 : var6;
-                    float var15 = (var13 & 2) == 0 ? var5 : var7;
-                    float var16 = (var13 & 1) == 0 ? 1.0F : -1.0F;
-                    float var17 = (var13 & 2) == 0 ? 1.0F : -1.0F;
-                    this.id_4616(var1, var14, var15, var16 * var11, 0.0F, var10, true, var12);
-                    this.id_4616(var1, var14, var15, 0.0F, var17 * var11, var10, true, var12);
+            ClientColor color = new ClientColor(0.0F, 0.0F, 0.0F, 255.0F);
+            if (this.backdrop.isEnabled()) {
+                for (int i = 0; i < 4; i++) {
+                    float var14 = (i & 1) == 0 ? minX : maxX;
+                    float var15 = (i & 2) == 0 ? minY : maxY;
+                    float var16 = (i & 1) == 0 ? 1.0F : -1.0F;
+                    float var17 = (i & 2) == 0 ? 1.0F : -1.0F;
+                    this.drawRect(context, var14, var15, var16 * var11, 0.0F, option2dLineWidth, true, color);
+                    this.drawRect(context, var14, var15, 0.0F, var17 * var11, option2dLineWidth, true, color);
                 }
             }
 
-            for (int var19 = 0; var19 < 4; var19++) {
-                float var20 = (var19 & 1) == 0 ? var4 : var6;
-                float var21 = (var19 & 2) == 0 ? var5 : var7;
-                float var22 = (var19 & 1) == 0 ? 1.0F : -1.0F;
-                float var23 = (var19 & 2) == 0 ? 1.0F : -1.0F;
-                Cls_349 var18 = (var19 & 1) == 0 ? var3.id_4617 : var3.id_4618;
-                this.id_4616(var1, var20, var21, var22 * var11, 0.0F, var10, false, var18);
-                this.id_4616(var1, var20, var21, 0.0F, var23 * var11, var10, false, var18);
+            for (int i = 0; i < 4; i++) {
+                float var20 = (i & 1) == 0 ? minX : maxX;
+                float var21 = (i & 2) == 0 ? minY : maxY;
+                float var22 = (i & 1) == 0 ? 1.0F : -1.0F;
+                float var23 = (i & 2) == 0 ? 1.0F : -1.0F;
+                ClientColor color2 = (i & 1) == 0 ? colorPair.primary : colorPair.secondary;
+                this.drawRect(context, var20, var21, var22 * var11, 0.0F, option2dLineWidth, false, color2);
+                this.drawRect(context, var20, var21, 0.0F, var23 * var11, option2dLineWidth, false, color2);
             }
         }
     }

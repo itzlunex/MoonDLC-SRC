@@ -14,40 +14,40 @@ import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGr
 import net.minecraft.world.RaycastContext.FluidHandling;
 import net.minecraft.world.RaycastContext.ShapeType;
 
-@ModuleInfo(name = "Boat Tp", category = ModuleCategory.id_2773, desc = "Teleports player and boat to looked block on key press")
+@ModuleInfo(name = "Boat Tp", category = ModuleCategory.MOVEMENT, desc = "Teleports player and boat to looked block on key press")
 public class BoatTpModule extends ModuleBase {
-    public final Cls_095 id_2819 = new Cls_095(this, "Teleport Key").id_1937(-1);
-    public final Cls_366 id_2820 = new Cls_366(this, "Range")
-        .id_0154(10.0F)
-        .id_0155(250.0F)
-        .id_0156(5.0F)
-        .id_0157(100.0F);
-    public final Cls_366 id_2821 = new Cls_366(this, "Step Size")
-        .id_0154(1.0F)
-        .id_0155(20.0F)
-        .id_0156(0.5F)
-        .id_0157(8.0F);
-    private final Cls_255<Cls_757> id_2822 = this::id_2823;
+    public final KeyBindSetting teleportKey = new KeyBindSetting(this, "Teleport Key").withKey(-1);
+    public final SliderSetting range = new SliderSetting(this, "Range")
+        .min(10.0F)
+        .max(250.0F)
+        .step(5.0F)
+        .defaultValue(100.0F);
+    public final SliderSetting stepSize = new SliderSetting(this, "Step Size")
+        .min(1.0F)
+        .max(20.0F)
+        .step(0.5F)
+        .defaultValue(8.0F);
+    private final EventListener<KeyEvent> keyListener = this::onKey;
     private static final int id_2824 = 112925214;
     private static final int id_2825 = -628429150;
 
-    private Vec3d id_2834(double var1) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
+    private Vec3d computePosition(double value) {
+        if (!LauncherSession.isVerified()) {
+            LauncherSession.markUnverified();
             throw null;
         } else {
-            MinecraftClient var3 = MinecraftClient.getInstance();
-            if (var3.player == null) {
+            MinecraftClient client = MinecraftClient.getInstance();
+            if (client.player == null) {
                 return null;
             } else {
-                Vec3d var4 = var3.player.getEyePos();
-                Vec3d var5 = var3.player.getRotationVec(1.0F);
-                Vec3d var6 = var4.add(var5.multiply(var1));
-                BlockHitResult var7 = var3.world.raycast(new RaycastContext(var4, var6, ShapeType.COLLIDER, FluidHandling.NONE, var3.player));
-                if (var7 != null && var7.getType() == Type.BLOCK) {
-                    BlockPos var8 = var7.getBlockPos();
-                    BlockPos var9 = var8.offset(var7.getSide());
-                    return Vec3d.ofBottomCenter(var9);
+                Vec3d eyePos = client.player.getEyePos();
+                Vec3d rotationVec = client.player.getRotationVec(1.0F);
+                Vec3d end = eyePos.add(rotationVec.multiply(value));
+                BlockHitResult blockHitResult = client.world.raycast(new RaycastContext(eyePos, end, ShapeType.COLLIDER, FluidHandling.NONE, client.player));
+                if (blockHitResult != null && blockHitResult.getType() == Type.BLOCK) {
+                    BlockPos blockPos = blockHitResult.getBlockPos();
+                    BlockPos vec = blockPos.offset(blockHitResult.getSide());
+                    return Vec3d.ofBottomCenter(vec);
                 } else {
                     return null;
                 }
@@ -55,41 +55,41 @@ public class BoatTpModule extends ModuleBase {
         }
     }
 
-    private void id_2823(Cls_757 var1) {
-        if (Cls_834.id_0025()) {
+    private void onKey(KeyEvent event) {
+        if (LauncherSession.isTampered()) {
             throw null;
         }
 
         if (mc.player != null && mc.world != null) {
-            if (var1.id_2835() == 1 && this.id_2819.id_1934() != -1 && var1.id_2836() == this.id_2819.id_1934()) {
-                Entity var2 = mc.player.getVehicle();
-                if (var2 != null) {
-                    Vec3d var3 = this.id_2834(this.id_2820.id_0175());
-                    if (var3 != null) {
-                        Vec3d var4 = var2.getPos();
-                        double var5 = var4.distanceTo(var3);
-                        double var7 = this.id_2821.id_0175();
-                        int var9 = (int)Math.ceil(var5 / var7);
+            if (event.getAction() == 1 && this.teleportKey.getKey() != -1 && event.getKey() == this.teleportKey.getKey()) {
+                Entity vehicle = mc.player.getVehicle();
+                if (vehicle != null) {
+                    Vec3d vec = this.computePosition(this.range.getValue());
+                    if (vec != null) {
+                        Vec3d pos = vehicle.getPos();
+                        double var5 = pos.distanceTo(vec);
+                        double stepSize = this.stepSize.getValue();
+                        int var9 = (int)Math.ceil(var5 / stepSize);
 
-                        for (int var10 = 1; var10 <= var9; var10++) {
-                            double var11 = (double)var10 / var9;
-                            double var13 = var4.x + (var3.x - var4.x) * var11;
-                            double var15 = var4.y + (var3.y - var4.y) * var11;
-                            double var17 = var4.z + (var3.z - var4.z) * var11;
-                            var2.setPosition(var13, var15, var17);
-                            mc.player.setPosition(var13, var15, var17);
+                        for (int i = 1; i <= var9; i++) {
+                            double var11 = (double)i / var9;
+                            double x = pos.x + (vec.x - pos.x) * var11;
+                            double y = pos.y + (vec.y - pos.y) * var11;
+                            double z = pos.z + (vec.z - pos.z) * var11;
+                            vehicle.setPosition(x, y, z);
+                            mc.player.setPosition(x, y, z);
                             mc.player
                                 .networkHandler
-                                .sendPacket(new VehicleMoveC2SPacket(var2.getPos(), var2.getYaw(), var2.getPitch(), var2.isOnGround()));
-                            mc.player.networkHandler.sendPacket(new PositionAndOnGround(var13, var15, var17, true, false));
+                                .sendPacket(new VehicleMoveC2SPacket(vehicle.getPos(), vehicle.getYaw(), vehicle.getPitch(), vehicle.isOnGround()));
+                            mc.player.networkHandler.sendPacket(new PositionAndOnGround(x, y, z, true, false));
                         }
 
-                        id_0847.id_0848(Text.of("§a[BoatTp] Teleported " + String.format("%.1f", var5) + " blocks."));
+                        ChatUtil.sendMessage(Text.of("§a[BoatTp] Teleported " + String.format("%.1f", var5) + " blocks."));
                     } else {
-                        id_0847.id_0848(Text.of("§c[BoatTp] Cannot find target block to teleport to."));
+                        ChatUtil.sendMessage(Text.of("§c[BoatTp] Cannot find target block to teleport to."));
                     }
                 } else {
-                    id_0847.id_0848(Text.of("§c[BoatTp] You must be in a boat/vehicle to teleport."));
+                    ChatUtil.sendMessage(Text.of("§c[BoatTp] You must be in a boat/vehicle to teleport."));
                 }
             }
         }

@@ -23,11 +23,11 @@ public abstract class LivingEntityRendererMixin {
     @ModifyVariable(method = "render", at = @At("HEAD"), argsOnly = true)
     private VertexConsumerProvider moondlc$onRenderVertexConsumers(VertexConsumerProvider vertexConsumers, LivingEntityRenderState state) {
         if (state instanceof PlayerEntityRenderState playerState) {
-            ChamsModule chams = ChamsModule.id_0960();
-            if (chams != null && chams.id_0007() && chams.id_2982(playerState)) {
-                VertexConsumerProvider wrapped = chams.id_6549()
+            ChamsModule chams = ChamsModule.getInstance();
+            if (chams != null && chams.isEnabled() && chams.id_2982(playerState)) {
+                VertexConsumerProvider wrapped = chams.isShaderStyle()
                     ? chams.id_6578(vertexConsumers, playerState)
-                    : chams.id_6567(vertexConsumers, playerState);
+                    : chams.computeVertexConsumerProvider(vertexConsumers, playerState);
                 if (wrapped != null) {
                     return wrapped;
                 }
@@ -52,9 +52,9 @@ public abstract class LivingEntityRendererMixin {
         CallbackInfo ci
     ) {
         if (state instanceof PlayerEntityRenderState playerState && this.getModel() instanceof PlayerEntityModel playerModel) {
-            ChamsModule chams = ChamsModule.id_0960();
-            if (chams != null && chams.id_0007() && (chams.id_6549() || chams.id_6574())) {
-                chams.id_6590(matrices, playerModel, playerState);
+            ChamsModule chams = ChamsModule.getInstance();
+            if (chams != null && chams.isEnabled() && (chams.isShaderStyle() || chams.isDetailed())) {
+                chams.drawPlayerEntityModel(matrices, playerModel, playerState);
             }
         }
     }

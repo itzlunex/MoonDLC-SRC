@@ -8,11 +8,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import us.m0vy.moondlc.m0vyguard.Cls_048;
+import us.m0vy.moondlc.m0vyguard.AttackEntityEvent;
 import us.m0vy.moondlc.m0vyguard.FakePlayerModule;
-import us.m0vy.moondlc.m0vyguard.Cls_249;
-import us.m0vy.moondlc.m0vyguard.Cls_265;
-import us.m0vy.moondlc.m0vyguard.Cls_764;
+import us.m0vy.moondlc.m0vyguard.SlotClickEvent;
+import us.m0vy.moondlc.m0vyguard.AttackPacketEvent;
+import us.m0vy.moondlc.m0vyguard.PostAttackEvent;
 import us.movy.moondlc.Moondlc;
 import us.movy.moondlc.MoondlcClientHooks;
 
@@ -20,23 +20,23 @@ import us.movy.moondlc.MoondlcClientHooks;
 public abstract class ClientPlayerInteractionManagerMixin {
     @Inject(method = "attackEntity", at = @At("HEAD"), cancellable = true)
     private void moondlc$onAttackEntity(PlayerEntity player, Entity target, CallbackInfo ci) {
-        Cls_265 limiter = new Cls_265(target);
+        AttackPacketEvent limiter = new AttackPacketEvent(target);
         MoondlcClientHooks.post(limiter);
-        if (limiter.id_4319()) {
+        if (limiter.isCancelled()) {
             ci.cancel();
             return;
         }
         if (Moondlc.INSTANCE.getEventManager() != null) {
-            Moondlc.INSTANCE.getEventManager().id_9397(new Cls_048(target));
+            Moondlc.INSTANCE.getEventManager().post(new AttackEntityEvent(target));
         }
-        if (target == FakePlayerModule.id_4805) {
+        if (target == FakePlayerModule.fakePlayer) {
             ci.cancel();
         }
     }
 
     @Inject(method = "attackEntity", at = @At("TAIL"))
     private void moondlc$afterAttackEntity(PlayerEntity player, Entity target, CallbackInfo ci) {
-        MoondlcClientHooks.post(new Cls_764(target));
+        MoondlcClientHooks.post(new PostAttackEvent(target));
     }
 
     @Inject(method = "clickSlot", at = @At("HEAD"), cancellable = true)
@@ -44,9 +44,9 @@ public abstract class ClientPlayerInteractionManagerMixin {
         if (slot < 0) {
             return;
         }
-        Cls_249 event = new Cls_249(action, slot, button, syncId);
+        SlotClickEvent event = new SlotClickEvent(action, slot, button, syncId);
         MoondlcClientHooks.post(event);
-        if (event.id_4319()) {
+        if (event.isCancelled()) {
             ci.cancel();
         }
     }

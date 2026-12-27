@@ -10,51 +10,51 @@ import java.util.Locale;
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 
 public final class OfflineDefaults implements PreLaunchEntrypoint {
-    public static URL check(URL var0) {
-        if (var0 != null) {
-            String var1 = var0.getHost().toLowerCase(Locale.ROOT);
-            String var2 = var0.getPath().toLowerCase(Locale.ROOT);
-            denyIfMoonDlc(var1, var2);
+    public static URL check(URL url) {
+        if (url != null) {
+            String host = url.getHost().toLowerCase(Locale.ROOT);
+            String path = url.getPath().toLowerCase(Locale.ROOT);
+            denyIfMoonDlc(host, path);
         }
 
-        return var0;
+        return url;
     }
 
-    public static URLConnection check(URLConnection var0) {
-        if (var0 != null) {
-            check(var0.getURL());
+    public static URLConnection check(URLConnection urlConnection) {
+        if (urlConnection != null) {
+            check(urlConnection.getURL());
         }
 
-        return var0;
+        return urlConnection;
     }
 
-    public static HttpURLConnection check(HttpURLConnection var0) {
-        if (var0 != null) {
-            check(var0.getURL());
+    public static HttpURLConnection check(HttpURLConnection httpURLConnection) {
+        if (httpURLConnection != null) {
+            check(httpURLConnection.getURL());
         }
 
-        return var0;
+        return httpURLConnection;
     }
 
-    public static HttpRequest check(HttpRequest var0) {
-        if (var0 != null) {
-            check(var0.uri());
+    public static HttpRequest check(HttpRequest httpRequest) {
+        if (httpRequest != null) {
+            check(httpRequest.uri());
         }
 
-        return var0;
+        return httpRequest;
     }
 
-    public static URI check(URI var0) {
-        if (var0 != null && isMoonDlc(var0)) {
-            throw new SecurityException("MoonDLC network destination blocked: " + var0);
+    public static URI check(URI uri) {
+        if (uri != null && isMoonDlc(uri)) {
+            throw new SecurityException("MoonDLC network destination blocked: " + uri);
         } else {
-            return var0;
+            return uri;
         }
     }
 
-    private static void setDefault(String var0, String var1) {
-        if (System.getProperty(var0) == null) {
-            System.setProperty(var0, var1);
+    private static void setDefault(String text, String text2) {
+        if (System.getProperty(text) == null) {
+            System.setProperty(text, text2);
         }
     }
 
@@ -79,34 +79,34 @@ public final class OfflineDefaults implements PreLaunchEntrypoint {
             );
     }
 
-    private static boolean isMoonDlc(URI var0) {
-        String var1 = var0.getHost();
-        if (var1 == null) {
+    private static boolean isMoonDlc(URI uri) {
+        String host = uri.getHost();
+        if (host == null) {
             return false;
         }
 
-        String var2 = var0.getPath();
-        return blocked(var1.toLowerCase(Locale.ROOT), var2 == null ? "" : var2.toLowerCase(Locale.ROOT));
+        String path = uri.getPath();
+        return blocked(host.toLowerCase(Locale.ROOT), path == null ? "" : path.toLowerCase(Locale.ROOT));
     }
 
-    private static boolean blocked(String var0, String var1) {
-        if (var0.contains("moondlc") || var0.contains("moon-dlc")) {
+    private static boolean blocked(String host, String path) {
+        if (host.contains("moondlc") || host.contains("moon-dlc")) {
             return true;
         } else {
-            return !var0.equals("movy.us") && !var0.endsWith(".movy.us")
-                ? var1.contains("/moondlc/") || var1.endsWith("/moondlc") || var1.contains("/moon-dlc/") || var1.endsWith("/moon-dlc")
+            return !host.equals("movy.us") && !host.endsWith(".movy.us")
+                ? path.contains("/moondlc/") || path.endsWith("/moondlc") || path.contains("/moon-dlc/") || path.endsWith("/moon-dlc")
                 : true;
         }
     }
 
-    private static void denyIfMoonDlc(String var0, String var1) {
-        if (blocked(var0, var1)) {
-            throw new SecurityException("MoonDLC network destination blocked: " + var0 + var1);
+    private static void denyIfMoonDlc(String host, String path) {
+        if (blocked(host, path)) {
+            throw new SecurityException("MoonDLC network destination blocked: " + host + path);
         }
     }
 
     private static void installProxyGuard() {
-        ProxySelector var0 = ProxySelector.getDefault();
-        ProxySelector.setDefault(new OfflineDefaults$1(var0));
+        ProxySelector val$previous = ProxySelector.getDefault();
+        ProxySelector.setDefault(new OfflineDefaults$1(val$previous));
     }
 }
