@@ -53,7 +53,7 @@ public class JumpEffectModule extends ModuleBase {
         this.onGround = true;
     }
 
-    private int id_1579(int var1) {
+    int getColorAt(int offset) {
         if (LauncherSession.isTampered()) {
             throw null;
         } else if (this.themeColor.isEnabled()) {
@@ -63,7 +63,7 @@ public class JumpEffectModule extends ModuleBase {
             float delta = (float)(
                 (
                         Math.sin(
-                                var1 * 0.02
+                                offset * 0.02
                                     + System.currentTimeMillis() * 0.002
                             )
                             + 1.0
@@ -95,7 +95,7 @@ public class JumpEffectModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.player == null) {
+        if (mc.player == null || mc.world == null) {
             return;
         }
 
@@ -103,12 +103,12 @@ public class JumpEffectModule extends ModuleBase {
         if (this.onGround) {
             if (!onGround) {
                 BlockPos pos = mc.player.getBlockPos().down();
-                this.jumpEffects.add(new JumpEffect(this, pos, System.currentTimeMillis()));
+                this.jumpEffects.add(new JumpEffect(this, mc.world, pos, this.radius.getValue(), this.speed.getValue()));
             }
         }
 
         this.onGround = onGround;
-        this.jumpEffects.removeIf(JumpEffect::id_11706);
+        this.jumpEffects.removeIf(JumpEffect::isExpired);
     }
 
     private void onRender3D(Render3DEvent event) {

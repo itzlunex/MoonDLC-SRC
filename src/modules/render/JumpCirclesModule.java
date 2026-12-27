@@ -16,6 +16,7 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.render.BufferRenderer;
 import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.BuiltBuffer;
 import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
@@ -30,12 +31,12 @@ import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Jump Circles", category = ModuleCategory.RENDER, desc = "Draws animated Vega circles when you jump")
 public final class JumpCirclesModule extends ModuleBase {
-    private static Identifier glowFatTexture = Moondlc.id("images/circle/glow_fat.png");
-    private static Identifier leanTexture = Moondlc.id("images/circle/lean.png");
-    private static Identifier glowFatTexture2 = Moondlc.id("images/circle/glow_fat.png");
-    private static Identifier leanTexture2 = Moondlc.id("images/circle/lean.png");
-    private static Identifier[] identifiers = new Identifier[0];
-    private static Identifier[] identifiers2 = new Identifier[0];
+    private static final Identifier circleTexture = texture("default/circle.png");
+    private static final Identifier konchalTexture = texture("default/konchal.png");
+    private static final Identifier leanTexture = Moondlc.id("images/circle/lean.png");
+    private static final Identifier glowTexture = Moondlc.id("images/circle/glow_fat.png");
+    private static final Identifier[] cubicalFrames = frames("animation1", 100);
+    private static final Identifier[] leechesFrames = frames("animation2", 200);
     private final SliderSetting maxTime = new SliderSetting(this, "Max Time", this::id_5831)
         .min(2000.0F)
         .max(8000.0F)
@@ -115,6 +116,19 @@ public final class JumpCirclesModule extends ModuleBase {
     private final EventListener<Render3DEvent> render3DListener = this::onRender3D;
     private static final int id_11063 = -2045827420;
     private static final int id_9903 = -227169343;
+
+    private static Identifier texture(String path) {
+        return Identifier.of("minecraft", "vegaline/modules/jumpcircles/" + path);
+    }
+
+    private static Identifier[] frames(String animation, int count) {
+        Identifier[] frames = new Identifier[count];
+        for (int i = 0; i < count; i++) {
+            frames[i] = texture("animated/" + animation + "/circleframe_" + (i + 1) + ".png");
+        }
+
+        return frames;
+    }
 
     @Override
     public void onDisable() {
@@ -346,7 +360,7 @@ public final class JumpCirclesModule extends ModuleBase {
         }
 
         if (!(value2 <= 0.001F)) {
-            RenderSystem.setShaderTexture(0, this.lean.isSelected() ? glowFatTexture2 : leanTexture2);
+            RenderSystem.setShaderTexture(0, this.lean.isSelected() ? leanTexture : glowTexture);
             matrices.push();
             matrices.translate(jumpCircle.position.x - pos.x, jumpCircle.position.y - pos.y, jumpCircle.position.z - pos.z);
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var4 * 0.1F));
@@ -456,16 +470,16 @@ public final class JumpCirclesModule extends ModuleBase {
             int value = (int)(
                 (this.lastTime + var1 * 30L)
                     % 1500L
-                    * identifiers.length
+                    * cubicalFrames.length
                     / 1500L
             );
-            return identifiers[MathHelper.clamp(value, 0, identifiers.length - 1)];
+            return cubicalFrames[MathHelper.clamp(value, 0, cubicalFrames.length - 1)];
         } else if (this.leeches.isSelected()) {
             float var3 = (var2 + 0.6F) % 1.0F;
-            int var4 = Math.min((int)(var3 * (identifiers2.length - 0.5F)), identifiers2.length - 1);
-            return identifiers2[Math.max(0, var4)];
+            int var4 = Math.min((int)(var3 * (leechesFrames.length - 0.5F)), leechesFrames.length - 1);
+            return leechesFrames[Math.max(0, var4)];
         } else {
-            return this.konchalEbal.isSelected() ? leanTexture : glowFatTexture;
+            return this.konchalEbal.isSelected() ? konchalTexture : circleTexture;
         }
     }
 
@@ -568,7 +582,7 @@ public final class JumpCirclesModule extends ModuleBase {
         float var6 = progress <= 0.55F ? 1.0F : 1.0F - (float)Math.pow(MathHelper.clamp((progress - 0.55F) / 0.45F, 0.0F, 1.0F), 3.0);
         float var7 = this.range.getValue() * var5 * 0.5F;
         if (!(var7 <= 0.001F) && !(var6 <= 0.001F)) {
-            RenderSystem.setShaderTexture(0, glowFatTexture);
+            RenderSystem.setShaderTexture(0, circleTexture);
             matrices.push();
             matrices.translate(jumpCircle.position.x - pos.x, jumpCircle.position.y - pos.y, jumpCircle.position.z - pos.z);
             matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees((float)(this.lastTime - jumpCircle.lastTime) * 0.018F));
@@ -591,7 +605,11 @@ public final class JumpCirclesModule extends ModuleBase {
                 }
             }
 
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
+            BuiltBuffer built = buffer.endNullable();
+            if (built != null) {
+                BufferRenderer.drawWithGlobalProgram(built);
+            }
+
             matrices.pop();
         }
     }
