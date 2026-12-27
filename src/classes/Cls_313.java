@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_313 {
     private final float id_1346;
     private final float id_4444;
@@ -12,8 +10,6 @@ public final class Cls_313 {
         this.id_4444 = y;
         this.id_5721 = size;
     }
-
-
 
     public float size() {
         return this.id_5721;

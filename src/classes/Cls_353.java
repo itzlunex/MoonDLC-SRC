@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_310;
@@ -18,10 +12,6 @@ public class Cls_353 {
     private static final Cls_353 id_6238 = new Cls_353();
     private final List<Cls_541> id_6239 = new ArrayList<>();
     private final Cls_255<Cls_021> id_6240 = this::id_1680;
-    private static final int att1czyar3b = -315007833;
-    private static final int lja45g345 = -841516187;
-
-
 
     public void id_6241() {
         this.id_6242(new Cls_231(), new Cls_087(), new Cls_749(), new Cls_282(), new Cls_698(), new Cls_304(), new Cls_571(), new Cls_390(), new Cls_475(), new Cls_351(), new Cls_543(), new Cls_332(), new Cls_347());
@@ -130,45 +120,5 @@ public class Cls_353 {
 
     public void id_6242(Cls_541... var1) {
         this.id_6239.addAll(List.of(var1));
-    }
-
-    private static CallSite d12hnnynh0va(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ att1czyar3b ^ var1.hashCode()) + var5 + lja45g345 + var8 ^ att1czyar3b, 5) + lja45g345
-                );
-            }
-
-            String[] var9 = nwbm5rrawypck9(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-    private static String[] nwbm5rrawypck9(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

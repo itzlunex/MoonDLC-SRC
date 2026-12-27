@@ -9,5 +9,4 @@ public final class id_3671 {
 
     public static void id_3719(int a, int b) {
     }
-
 }

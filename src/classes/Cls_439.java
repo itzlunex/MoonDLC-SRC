@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_332;
 import net.minecraft.class_4587;
 
@@ -14,14 +8,10 @@ public class Cls_439 extends Cls_361 {
     private final Cls_736 id_6583;
     private final Cls_054 id_2241 = new Cls_054();
     private final Cls_054 id_7467 = new Cls_054();
-    private static final int dx0k9tv1c1 = 216952872;
-    private static final int cglv6a5z = -834586042;
 
     public Cls_439(Cls_736 var1) {
         this.id_6583 = var1;
     }
-
-
 
     @Override
     public void id_1433(class_332 var1, int var2, int var3, float var4) {
@@ -80,33 +70,6 @@ public class Cls_439 extends Cls_361 {
 
     @Override
     public void id_0508(double var1, double var3, double var5, double var7) {
-    }
-
-    private static CallSite m7fndept5du(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ dx0k9tv1c1 ^ var1.hashCode() ^ var5 + cglv6a5z ^ var8 * -125558299 ^ dx0k9tv1c1, 25) ^ cglv6a5z
-                );
-            }
-
-            String[] var9 = doao5w88k(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public Cls_054 id_7470() {

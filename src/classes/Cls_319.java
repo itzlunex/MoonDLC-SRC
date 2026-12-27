@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -18,13 +12,9 @@ public class Cls_319 {
     private String Cls_720 = "?";
     private class_2960 id_5759;
     private class_2960 id_5760;
-    private static final int wjrijpwry3 = 1781663670;
-    private static final int ndweega933op = -1668679427;
 
     public Cls_319() {
     }
-
-
 
     public Cls_319 id_5755(String var1) {
         this.id_5759 = class_2960.method_60655("moondlc", "fonts/msdf/" + var1 + ".json");
@@ -42,33 +32,6 @@ public class Cls_319 {
 
     private static Cls_585 id_4543(float var0, float var1, Cls_666 var2) {
         return new Cls_585(var2, var0, var1);
-    }
-
-    private static CallSite u8ipufkjq32(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ wjrijpwry3 ^ var1.hashCode() ^ var5 + ndweega933op + var8 * -2122994945) + wjrijpwry3) ^ ndweega933op
-                );
-            }
-
-            String[] var9 = z220ympnva2o(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] z220ympnva2o(String var0) {

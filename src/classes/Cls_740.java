@@ -1,12 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
-
 public class Cls_740 {
     private long id_10741;
     private float id_10742;
@@ -16,8 +9,6 @@ public class Cls_740 {
     private float id_10139;
     private boolean id_9548;
     private boolean id_4284;
-    private static final int zn8kc4rsi4sxm = -1076032945;
-    private static final int r57oxrk9uzgpw = -1310735268;
 
     public Cls_740(long var1, float var3, Cls_546 var4) {
         this.id_10741 = var1;
@@ -32,38 +23,8 @@ public class Cls_740 {
         this(var1, 0.0F, var3);
     }
 
-
-
     public float id_0228() {
         return this.id_10742;
-    }
-
-    private static CallSite ygv0vatl7y(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateRight((var4 ^ zn8kc4rsi4sxm ^ var1.hashCode()) + var5 + r57oxrk9uzgpw + var8 ^ zn8kc4rsi4sxm, 10) + r57oxrk9uzgpw
-                );
-            }
-
-            String[] var9 = jktswal8y(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[3], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[3], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public void id_3293(float var1) {

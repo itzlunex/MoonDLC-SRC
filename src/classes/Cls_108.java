@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Objects;
 import net.minecraft.class_2561;
 import net.minecraft.class_2960;
@@ -16,8 +10,6 @@ import us.movy.moondlc.mixin.accessors.DrawContextAccessor;
 
 public class Cls_108 extends class_332 implements Cls_466 {
     private final class_332 id_2225;
-    private static final int yuhb7v97u = 244914406;
-    private static final int vtv6fd3ifc = -1665125644;
 
     public Cls_108(class_4598 var1) {
         super(mc, var1);
@@ -130,33 +122,4 @@ public class Cls_108 extends class_332 implements Cls_466 {
     private static String[] ube7tkxcp(String var0) {
         return var0.split("\u0005\u0014", -1);
     }
-
-    private static CallSite x537znpdon6(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ yuhb7v97u ^ var1.hashCode() ^ var5 + vtv6fd3ifc ^ var8 * 1062844937 ^ yuhb7v97u, 11) ^ vtv6fd3ifc
-                );
-            }
-
-            String[] var9 = ube7tkxcp(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-
 }

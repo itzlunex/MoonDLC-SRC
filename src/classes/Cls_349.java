@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.nio.ByteBuffer;
 import java.util.Objects;
 import net.minecraft.class_3532;
@@ -24,8 +18,6 @@ public class Cls_349 {
     private final float id_3292;
     private final float id_6167;
     private static final ByteBuffer id_6168 = null;
-    private static final int xirkm717v = 807729797;
-    private static final int dq6g42h = 1637771073;
 
     public Cls_349(float var1, float var2, float var3) {
         this(var1, var2, var3, 255.0F);
@@ -42,35 +34,8 @@ public class Cls_349 {
         this.id_6167 = var4;
     }
 
-
-
     public float id_0326() {
         return this.id_6167;
-    }
-
-    private static CallSite nk26xvjopd7c10(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ xirkm717v ^ var1.hashCode()) + var5 + dq6g42h + var8 ^ xirkm717v, 24) + dq6g42h);
-            }
-
-            String[] var9 = b8re4a3u69(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public Cls_349 id_0249(float var1) {
@@ -267,19 +232,6 @@ public class Cls_349 {
         float var3 = var0 >> 8 & 0xFF;
         float var4 = var0 & 0xFF;
         return new Cls_349(var2, var3, var4, var1);
-    }
-
-    private static String[] b8re4a3u69(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public String id_6173() {

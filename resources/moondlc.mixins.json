@@ -6,11 +6,14 @@
   "client": [
     "AbstractClientPlayerEntityMixin",
     "BackgroundRendererMixin",
+    "BlockStateMixin",
     "CameraMixin",
     "CapeFeatureRendererMixin",
+    "ClientConnectionMixin",
     "ClientPlayerEntityMixin",
     "ClientPlayerInteractionManagerMixin",
     "ClientWorldMixin",
+    "ConnectScreenMixin",
     "EntityMixin",
     "GameRendererMixin",
     "HeldItemRendererMixin",
@@ -22,14 +25,22 @@
     "MinecraftClientMixin",
     "MouseMixin",
     "PlayerEntityRendererMixin",
+    "TridentItemMixin",
     "WindowMixin",
+    "accessors.BossBarHudAccessor",
+    "accessors.ClientPlayerInteractionManagerAccessor",
     "accessors.DrawContextAccessor",
     "accessors.FramebufferAccessor",
     "accessors.GameRendererAccessor",
+    "accessors.MinecraftClientAccessor",
     "accessors.MultiPhaseAccessor",
     "accessors.MultiPhaseParametersAccessor",
+    "accessors.NativeImageAccessor",
+    "accessors.PlayerPositionAccessor",
+    "accessors.PostEffectProcessorAccessor",
     "accessors.ShaderProgramAccessor",
-    "accessors.TextureAccessor"
+    "accessors.TextureAccessor",
+    "client.accessor.IDrawContextAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

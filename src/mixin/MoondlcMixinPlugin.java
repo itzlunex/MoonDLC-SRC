@@ -8,9 +8,6 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 public final class MoondlcMixinPlugin implements IMixinConfigPlugin {
-    private static final String VANILLA_CHUNK_ANIMATOR = "us.movy.moondlc.mixin.minecraft.client.render.WorldRendererChunkAnimatorMixin";
-    private static final String SODIUM_CHUNK_ANIMATOR = "us.movy.moondlc.mixin.compat.sodium.SodiumDefaultChunkRendererMixin";
-
     public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
     }
 

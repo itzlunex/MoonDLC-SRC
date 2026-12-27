@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.class_1044;
@@ -21,8 +15,6 @@ public final class Cls_701 {
     private final Map id_10383;
     private final Map id_10384;
     private final ConcurrentHashMap id_2953 = new ConcurrentHashMap();
-    private static final int shm5yquit0 = -1848893676;
-    private static final int d6ylxek = -1491710068;
 
     public String getName() {
         return this.id_3220;
@@ -40,8 +32,6 @@ public final class Cls_701 {
         this.id_10383 = var5;
         this.id_10384 = var6;
     }
-
-
 
     public float id_2008(String var1, float var2) {
         var1 = var1.replace("і", "i").replace("І", "I");
@@ -97,33 +87,6 @@ public final class Cls_701 {
         return new Cls_099(this, var1);
     }
 
-    private static CallSite chsbv0fttoz1t3(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ shm5yquit0 ^ var1.hashCode() ^ var5 + d6ylxek ^ var8 * -1344394539 ^ shm5yquit0, 8) ^ d6ylxek
-                );
-            }
-
-            String[] var9 = s4vqli06(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     public static Cls_319 id_5753() {
         return new Cls_319();
     }
@@ -175,18 +138,5 @@ public final class Cls_701 {
 
     public Cls_626 id_9342() {
         return this.id_0995;
-    }
-
-    private static String[] s4vqli06(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

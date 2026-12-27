@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public class Cls_471 {
     public int id_8036;
     public int id_8037;
@@ -14,6 +12,4 @@ public class Cls_471 {
         this.id_4634 = var3;
         this.id_8038 = var4;
     }
-
-
 }

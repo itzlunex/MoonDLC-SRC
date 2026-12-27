@@ -1,6 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import net.minecraft.class_2960;
 
 public final class Cls_397 {
@@ -21,8 +20,6 @@ public final class Cls_397 {
         this.id_6957 = width;
         this.id_5149 = height;
     }
-
-
 
     public float v1() {
         return this.id_6954;

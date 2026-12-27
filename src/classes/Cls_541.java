@@ -1,35 +1,24 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_2960;
 import net.minecraft.class_4587;
 
 public abstract class Cls_541 implements Cls_595, Cls_444 {
-    private static final float id_4484 = 0.001F;
     private final Cls_381 id_8765 = Cls_381.id_4355;
     private final long id_2491 = 100L;
     private final Cls_740 id_0826 = new Cls_740(300L, 0.0F, Cls_546.id_2327);
     private final Cls_369 id_3333;
     private boolean id_8766;
     private final List id_1365 = new ArrayList();
-    private static final int h5f4fcu3y63rk = 621078332;
-    private static final int ydatpu0k9ylpd = 1711482905;
 
     public abstract String getName();
 
     protected Cls_541(float var1, float var2) {
         this.id_3333 = this.id_8767(var1, var2, this.getName());
     }
-
-
 
     public void id_6243(Cls_822 var1, boolean var2) {
         this.id_0826.id_0254(var2 ? Cls_546.id_2327 : Cls_546.id_2363);
@@ -256,49 +245,7 @@ public abstract class Cls_541 implements Cls_595, Cls_444 {
         return Cls_133.id_1797().id_1124(HUDModule.id_1874(), var3, var1, var2);
     }
 
-    private static String[] kydx5w8mi9(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public Cls_740 id_8773() {
         return this.id_0826;
-    }
-
-    private static CallSite ilyoszd9c51y(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ h5f4fcu3y63rk ^ var1.hashCode() ^ var5 + ydatpu0k9ylpd ^ var8 * 1681733915 ^ h5f4fcu3y63rk, 4)
-                        ^ ydatpu0k9ylpd
-                );
-            }
-
-            String[] var9 = kydx5w8mi9(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 }

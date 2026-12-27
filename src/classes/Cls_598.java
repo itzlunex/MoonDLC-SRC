@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_598 {
     private Cls_598() {
     }
-
-
 
     public static int id_8749(int var0) {
         return id_9358(Integer.rotateRight(var0 * -1843701179 - System.identityHashCode(Cls_598.class), 5));

@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -17,8 +11,6 @@ public class Cls_575 extends Cls_241 {
     private final List<Cls_743> id_9207 = new ArrayList<>();
     private Cls_743 id_9208;
     private boolean Cls_583 = false;
-    private static final int ch21io6i3v15 = -1547520983;
-    private static final int cudyjql8x4ue = -899350924;
 
     public Cls_575(Cls_570 var1, String var2, String var3) {
         super(var1, var2);
@@ -35,8 +27,6 @@ public class Cls_575 extends Cls_241 {
     public Cls_575(Cls_570 var1, String var2, BooleanSupplier var3) {
         super(var1, var2, var3);
     }
-
-
 
     @Override
     public void id_0470(JsonElement var1) {
@@ -73,35 +63,6 @@ public class Cls_575 extends Cls_241 {
         this.id_9207.add(var1);
         if (this.id_9208 == null) {
             this.id_9208 = var1;
-        }
-    }
-
-    private static CallSite iy6i2zj3q(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ ch21io6i3v15 ^ var1.hashCode() ^ var5 + cudyjql8x4ue ^ var8 * 2136469245 ^ ch21io6i3v15, 15)
-                        ^ cudyjql8x4ue
-                );
-            }
-
-            String[] var9 = pp1w6dr4ra(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
         }
     }
 

@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_803 {
     private final String id_2255;
     private final long id_6678;
@@ -20,8 +18,6 @@ public final class Cls_803 {
         this.id_11396 = singleplayer;
         this.id_4194 = serverIconBase64;
     }
-
-
 
     public String name() {
         return this.id_2255;

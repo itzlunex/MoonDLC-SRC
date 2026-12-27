@@ -1,15 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_162 {
     private static final int id_3141 = 1104911871;
     private static final int Cls_230 = 993759067;
 
     private Cls_162() {
     }
-
-
 
     public static boolean id_3142(int var0, int var1) {
         return ((id_3143(var0, var1) ^ (int)System.nanoTime()) * 1282286697 & 1) != 0;

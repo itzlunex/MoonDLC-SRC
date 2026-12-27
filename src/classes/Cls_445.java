@@ -14,12 +14,6 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
@@ -29,7 +23,6 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
@@ -245,16 +238,12 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private long id_7589 = -1L;
     private float id_4604 = 0.0F;
     private Cls_529 id_7101 = null;
-    private static final long id_7590 = 400L;
-    private static final float id_7591 = 0.65F;
     private static Map Cls_244 = new java.util.concurrent.ConcurrentHashMap<>();
     private static Set id_7592 = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static class_2960 id_2811;
     private static Map<String, String> id_7593 = new java.util.concurrent.ConcurrentHashMap<>();
     private static Set<String> id_7594 = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static boolean id_7595;
-    private static final int wbfaptso3k4 = -346579680;
-    private static final int lnnd14l = -1850838627;
 
     public Cls_445() {
         this.id_7515 = new LinkedList();
@@ -333,8 +322,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.id_7569 = new Cls_342(Moondlc.id("penises/search.penis"));
         this.id_7569.id_6092();
     }
-
-
 
     private static boolean deobf_lambda_new_0(Cls_480 var0, IModule var1) {
         return var1.id_2796().equals(var0.getCategory());
@@ -4391,7 +4378,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         float var114 = this.id_7571.id_0228();
         float var115 = var114 - 35.0F;
         float var21 = var108 - var115 / 2.0F;
-        float var22 = var21 + 10.0F;
         float var23 = var112 + 8.0F;
         float var24 = 22.0F;
         if (this.id_7558 && this.id_2316 != null) {
@@ -4556,7 +4542,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
             float var127 = var112 + 390.0F - 30.0F;
             float var133 = class_3532.method_15363((var114 - 35.0F) / 80.0F, 0.0F, 1.0F);
-            float var139 = (1.0F - var133) * -12.0F;
             if (var5 == Cls_402.id_0232 && Cls_066.id_1351(var21, var127 - 3.0F, var114, 27.0, var1, var3)) {
                 this.cycleProfileStatus();
             } else if (var5 == Cls_402.id_5396 && Cls_066.id_1351(var21, var127 - 3.0F, var114, 27.0, var1, var3)) {
@@ -4567,7 +4552,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 float var145 = var21 + var114 + 12.0F;
                 float var150 = 541.0F;
                 float var152 = var112 + 14.0F;
-                float var154 = var152 + 36.0F;
                 if (this.id_7587 != null
                     && this.id_7586 != null
                     && this.id_7505 == Cls_050.id_0454
@@ -4705,7 +4689,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                                         } else if (var231 instanceof Cls_366 var260) {
                                             float var316 = var145 + 10.0F;
                                             float var327 = var150 - 20.0F;
-                                            float var337 = var210 + 22.0F;
                                             if (Cls_066.id_1351(var145 + 10.0F, var210 + 16.0F, var150 - 20.0F, 14.0, var1, var3) && var5 == Cls_402.id_0232) {
                                                 float var346 = (float)((var1 - var316) / var327);
                                                 var346 = Math.max(0.0F, Math.min(1.0F, var346));
@@ -5462,33 +5445,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
     private static String[] a55folghjwioca(String var0) {
         return var0.split("\u0006\u001f", -1);
-    }
-
-    private static CallSite y7rw1c2jzq(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ wbfaptso3k4 ^ var1.hashCode() ^ var5 + lnnd14l + var8 * -1853030513) + wbfaptso3k4) ^ lnnd14l
-                );
-            }
-
-            String[] var9 = a55folghjwioca(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private Cls_008 mkField(String var1) {

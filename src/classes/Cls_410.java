@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
-
 public enum Cls_410 implements Cls_107 {
     id_0523(new Cls_349(255.0F, 255.0F, 255.0F), new Cls_349(12.0F, 12.0F, 12.0F), new Cls_349(24.0F, 24.0F, 27.0F), new Cls_349(32.0F, 32.0F, 32.0F), Cls_349.id_2368),
     id_7018(new Cls_349(10.0F, 10.0F, 10.0F), new Cls_349(229.0F, 229.0F, 229.0F), new Cls_349(255.0F, 255.0F, 255.0F), new Cls_349(32.0F, 32.0F, 32.0F), Cls_349.Cls_121);
@@ -33,8 +27,6 @@ public enum Cls_410 implements Cls_107 {
     private final float id_7030 = 1.0F;
     private final float Cls_466 = 1.0F;
     private static final Cls_410[] id_7031 = $values();
-    private static final int be28l3j1 = -1729753108;
-    private static final int olsozilxfmg = -1139096727;
 
     Cls_410(Cls_349 var3, Cls_349 var4, Cls_349 var5, Cls_349 var6, Cls_349 var7) {
         this.id_7019 = var3;
@@ -188,33 +180,6 @@ public enum Cls_410 implements Cls_107 {
     @Override
     public float getPadding() {
         return 2.0F;
-    }
-
-    private static CallSite hygo4uwd(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ be28l3j1 ^ var1.hashCode()) + var5 + olsozilxfmg + var8 ^ be28l3j1, 25) + olsozilxfmg
-                );
-            }
-
-            String[] var9 = w1g00q3m(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] w1g00q3m(String var0) {

@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.google.gson.JsonObject;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -17,8 +11,6 @@ public class Cls_329 extends Cls_211 {
     private boolean id_5881 = false;
     private boolean NightVisionModule = false;
     private final Cls_323 id_5882 = new Cls_323(250L, Cls_086.id_1740);
-    private static final int o33mlc02wkfe = 1653653585;
-    private static final int wd5dp15yn = -1684708461;
 
     public Cls_329(String var1) {
         super(var1);
@@ -30,37 +22,8 @@ public class Cls_329 extends Cls_211 {
         this.id_5880 = new ArrayList<>(Arrays.asList(var2));
     }
 
-
-
     public List id_3406() {
         return this.id_5880.stream().filter(Cls_375::Cls_128).collect(Collectors.toList());
-    }
-
-    private static CallSite rw56ok1bmoo(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ o33mlc02wkfe ^ var1.hashCode()) + var5 + wd5dp15yn + var8 ^ o33mlc02wkfe, 17) + wd5dp15yn
-                );
-            }
-
-            String[] var9 = tjiu77ypb(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public void id_5883(boolean var1) {
@@ -78,14 +41,11 @@ public class Cls_329 extends Cls_211 {
     @Override
     public void id_1210(JsonObject var1) {
         StringBuilder var2 = new StringBuilder();
-        int var3 = 0;
 
         for (Cls_375 var5 : this.id_3175()) {
             if (this.id_4546(var5.getName()).Cls_128()) {
                 var2.append(var5.getName()).append("\n");
             }
-
-            var3++;
         }
 
         var1.addProperty(this.getName(), var2.toString());

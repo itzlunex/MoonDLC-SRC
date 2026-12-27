@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,26 +13,14 @@ import net.minecraft.class_310;
 
 public class Cls_727 implements Cls_255<Cls_024> {
     public final AutoWebModule id_9970;
-    private static final int ponbinyh12 = -552520342;
-    private static final int r5wlp27cz4j = -994804827;
 
     public Cls_727(AutoWebModule var1) {
         this.id_9970 = var1;
     }
 
-
-
     @Override
     public int getPriority() {
-        int var1 = 1637931069;
-        var1 = Integer.rotateLeft(var1 * 17247769, 5) ^ -1924431068;
-        var1 = Integer.rotateRight(System.identityHashCode(this) ^ var1, 21);
-        int var2 = var1 ^ -897555210;
-        if ((var2 ^ var1) != -897555210) {
-            int var10000 = (-1423917877 ^ var1) - 1001807068;
-        }
-
-        return 1637059910 ^ 1637059874;
+        return 100;
     }
 
     private static boolean id_4652(class_310 var0, class_2338 var1) {
@@ -92,33 +74,6 @@ public class Cls_727 implements Cls_255<Cls_024> {
 
     private static boolean id_10652(class_310 var0, class_2338 var1) {
         return var0.field_1687.method_8320(var1).method_45474();
-    }
-
-    private static CallSite lztdmty371(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ ponbinyh12 ^ var1.hashCode()) + var5 + r5wlp27cz4j + var8 ^ ponbinyh12, 6) + r5wlp27cz4j
-                );
-            }
-
-            String[] var9 = t4ey8gs92akh(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] t4ey8gs92akh(String var0) {

@@ -1,6 +1,5 @@
 package us.movy.moondlc.mixin;
 
-import net.minecraft.class_10017;
 import net.minecraft.class_10039;
 import net.minecraft.class_10428;
 import net.minecraft.class_310;

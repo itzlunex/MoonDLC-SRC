@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_608 {
     private final String id_7250;
     private final String id_9409;
@@ -12,8 +10,6 @@ public final class Cls_608 {
         this.id_9409 = rawName;
         this.id_9410 = status;
     }
-
-
 
     public String name() {
         return this.id_7250;

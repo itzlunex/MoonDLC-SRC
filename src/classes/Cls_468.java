@@ -1,6 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import org.joml.Quaternionf;
 
 public final class Cls_468 {
@@ -19,6 +18,4 @@ public final class Cls_468 {
 
     public Cls_468() {
     }
-
-
 }

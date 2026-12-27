@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -28,10 +22,6 @@ import us.movy.moondlc.mixin.accessors.ShaderProgramAccessor;
 public final class Cls_535 implements Cls_412 {
     private static Cls_535 INSTANCE = new Cls_535();
     private static class_2960 id_8648;
-    private static final int Cls_306 = 4;
-    private static final int id_4608 = 96;
-    private static final float id_1360 = 1.5F;
-    private static final long Cls_506 = 10000000000L;
     private static Set<String> id_8649 = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final Matrix4f id_0183 = new Matrix4f();
     private final Matrix4f id_8650 = new Matrix4f();
@@ -46,13 +36,9 @@ public final class Cls_535 implements Cls_412 {
     private long id_8653 = -9223372036854775808L;
     private float Cls_586;
     private boolean id_4322;
-    private static final int h0zgsusct3l4 = 1819856803;
-    private static final int lny48xu4yyux5 = 1429162467;
 
     private Cls_535() {
     }
-
-
 
     private void id_2100(String var1, float var2) {
         class_284 var3 = (class_284)this.id_3825.get(var1);
@@ -136,35 +122,6 @@ public final class Cls_535 implements Cls_412 {
         }
     }
 
-    private static CallSite dohtwptbkisj(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.reverse((var4 ^ h0zgsusct3l4 ^ var1.hashCode() ^ var5 + lny48xu4yyux5 + var8 * 855192519) + h0zgsusct3l4)
-                        ^ lny48xu4yyux5
-                );
-            }
-
-            String[] var9 = zrtgdd0gzb(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[2], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[1], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[1], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     private void ClickEffectModule(MotionBlurModule var1) {
         class_310 var2 = class_310.method_1551();
         if (var2 != null && var2.field_1687 != null && var2.field_1724 != null && this.id_5369 != null) {
@@ -237,7 +194,6 @@ public final class Cls_535 implements Cls_412 {
             return var2;
         }
 
-        id_5868.id_7991();
         int var3 = Math.max(1, id_5868.id_8663());
         float var4 = Math.clamp(this.Cls_586 / var3, 1.0F, 1.5F);
         return var2 * var4;
@@ -254,19 +210,6 @@ public final class Cls_535 implements Cls_412 {
         if (var5 != null) {
             var5.method_1249(var2, var3, var4);
         }
-    }
-
-    private static String[] zrtgdd0gzb(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private Map id_8656(class_279 var1) {

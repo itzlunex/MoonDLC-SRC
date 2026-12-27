@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import us.movy.moondlc.Moondlc;
@@ -17,8 +11,6 @@ public class Cls_082 {
     private final Cls_431 id_1616 = new Cls_431("MoonDLC", new Color(190, 141, 255).getRGB(), new Color(168, 108, 255).getRGB());
     private final Cls_431 id_1617 = new Cls_431("Dark", new Color(40, 40, 40).getRGB(), new Color(20, 20, 20).getRGB());
     private final Cls_431 id_1618 = new Cls_431("Light", new Color(240, 240, 240).getRGB(), new Color(200, 200, 200).getRGB());
-    private static final int p605ys9uds = -2099194706;
-    private static final int zidcqi6jj3l = -266623923;
 
     public Cls_082() {
         this.id_1615.add(this.id_1616);
@@ -36,8 +28,6 @@ public class Cls_082 {
             Moondlc.id_0872.error("Failed to initialize ClickGUI themes", var2);
         }
     }
-
-
 
     public List<Cls_431> id_1623() {
         for (Cls_431 var2 : this.id_1615) {
@@ -87,33 +77,6 @@ public class Cls_082 {
         this.id_1615.addAll(var1);
         Cls_431 var10 = id_1629(this.id_1615, var9);
         this.id_1614 = var10 == null ? this.id_1616 : var10;
-    }
-
-    private static CallSite ncgbsusmuj(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ p605ys9uds ^ var1.hashCode() ^ var5 + zidcqi6jj3l + var8 * 334035405) + p605ys9uds) ^ zidcqi6jj3l
-                );
-            }
-
-            String[] var9 = baa5z0ich(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] baa5z0ich(String var0) {

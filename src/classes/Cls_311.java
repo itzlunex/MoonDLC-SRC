@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import us.movy.moondlc.Moondlc;
@@ -14,14 +8,10 @@ public class Cls_311 {
     private final List<Cls_417> Cls_378 = new CopyOnWriteArrayList<>();
     private final List<Cls_685> id_5689 = new CopyOnWriteArrayList<>();
     private final Cls_255<Cls_021> id_5690 = this::id_5691;
-    private static final int barxgt3wu8 = 162397690;
-    private static final int mblj8bk1 = 920107182;
 
     public Cls_311() {
         Moondlc.getInstance().getEventManager().id_3618(this);
     }
-
-
 
     public void id_0118(Cls_754 var1, String var2, String var3) {
         try {
@@ -68,33 +58,6 @@ public class Cls_311 {
 
         this.Cls_378.removeIf(Cls_417::id_5701);
         this.id_5689.removeIf(Cls_685::id_5702);
-    }
-
-    private static CallSite gg9wo7adlkomu(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ barxgt3wu8 ^ var1.hashCode() ^ var5 + mblj8bk1 + var8 * -1430937915) + barxgt3wu8) ^ mblj8bk1
-                );
-            }
-
-            String[] var9 = tkm53ktlgx(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public void id_1397(Cls_754 var1, String var2) {

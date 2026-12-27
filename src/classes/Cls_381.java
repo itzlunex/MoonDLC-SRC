@@ -1,10 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.function.Function;
 import org.apache.commons.lang3.StringUtils;
 
@@ -42,8 +37,6 @@ public enum Cls_381 {
 
     private final Function<Double, Double> id_5692;
     private static final Cls_381[] id_6620 = $values();
-    private static final int cmtlpxx2i = -530700777;
-    private static final int afs3a72 = 907077618;
 
     Cls_381(Function<Double, Double> var3) {
         this.id_5692 = var3;
@@ -216,33 +209,6 @@ public enum Cls_381 {
 
     private static Double deobf_lambda_static_17(Double var0) {
         return var0 == 0.0 ? 0.0 : Math.pow(2.0, 10.0 * var0 - 10.0);
-    }
-
-    private static CallSite lw83k1gi33obi2(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ cmtlpxx2i ^ var1.hashCode() ^ var5 + afs3a72 + var8 * -246364301) + cmtlpxx2i) ^ afs3a72
-                );
-            }
-
-            String[] var9 = m9ra238wc(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] m9ra238wc(String var0) {

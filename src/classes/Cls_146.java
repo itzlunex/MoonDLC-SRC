@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_146 {
     private final float id_2841;
     private final float id_2842;
@@ -15,8 +13,6 @@ public final class Cls_146 {
         this.id_2843 = bottomRightRadius;
         this.id_2844 = bottomLeftRadius;
     }
-
-
 
     public static Cls_146 bottom(float var0, float var1) {
         return new Cls_146(0.0F, 0.0F, var1, var0);

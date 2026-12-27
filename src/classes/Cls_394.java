@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,10 +19,6 @@ import org.joml.Matrix4f;
 
 public final class Cls_394 implements Cls_595 {
     private static Cls_394 id_6884 = new Cls_394();
-    private static final float id_6885 = 126.0F;
-    private static final float id_6886 = 6.0F;
-    private static final float id_6887 = 19.0F;
-    private static final float id_6888 = 4.0F;
     private final Cls_323 id_6889 = new Cls_323(280L, 0.0F, Cls_086.Cls_060);
     private final Map<Object, Float> id_6890 = new HashMap<>();
     private Cls_541 id_3243;
@@ -45,13 +35,9 @@ public final class Cls_394 implements Cls_595 {
     private float id_0795;
     private float id_5081;
     private long id_6894 = System.currentTimeMillis();
-    private static final int zoxocx6qaxac = 937138876;
-    private static final int wz9m2ebr = -560233131;
 
     private Cls_394() {
     }
-
-
 
     private void id_2930() {
         if (this.id_5313 != null) {
@@ -109,33 +95,6 @@ public final class Cls_394 implements Cls_595 {
                 this.id_4919 = this.id_1860;
                 this.id_2256 = true;
             }
-        }
-    }
-
-    private static CallSite knds51osr(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ zoxocx6qaxac ^ var1.hashCode()) + var5 + wz9m2ebr + var8 ^ zoxocx6qaxac, 11) + wz9m2ebr
-                );
-            }
-
-            String[] var9 = vtyrp9i3(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
         }
     }
 

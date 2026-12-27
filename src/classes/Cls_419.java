@@ -1,7 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
 import net.minecraft.class_286;
 import net.minecraft.class_287;
 import net.minecraft.class_293;
@@ -16,8 +15,6 @@ public abstract class Cls_419 {
         this.id_7162 = RenderSystem.renderThreadTesselator().method_60827(class_5596.field_27382, var1);
         id_1191 = this;
     }
-
-
 
     public static Cls_419 id_0538() {
         return id_1191;

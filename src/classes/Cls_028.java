@@ -1,14 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import net.minecraft.class_4184;
 import org.joml.Matrix4f;
 
 public final class Cls_028 {
     private Cls_028() {
     }
-
-
 
     public static boolean id_0275() {
         return false;

@@ -1,51 +1,14 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_476 {
     public static final Cls_349[] id_3753 = new Cls_349[0];
     private Cls_349 id_8219 = null;
     private Cls_410 id_3311 = Cls_410.id_0523;
-    private static final int iiufqy4i7iu = 830067972;
-    private static final int ofru6tcfwxc = 623040608;
-
-
 
     public Cls_349 Cls_772() {
         return this.id_2364().getFlatColor();
-    }
-
-    private static CallSite bw8a1lti8ypby(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ iiufqy4i7iu ^ var1.hashCode()) + var5 + ofru6tcfwxc + var8 ^ iiufqy4i7iu, 24) + ofru6tcfwxc
-                );
-            }
-
-            String[] var9 = enj51ke6lcpcxz(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] enj51ke6lcpcxz(String var0) {

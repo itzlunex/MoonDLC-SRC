@@ -1,15 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_787 {
     private static final int id_9043 = -1440547076;
     private static final int id_11260 = 527510367;
 
     private Cls_787() {
     }
-
-
 
     public static int Cls_515(int var0) {
         return id_0441(Integer.rotateRight(var0 * 907923513 - System.identityHashCode(Cls_787.class), 17) ^ id_9043);

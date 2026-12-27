@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_348 {
     private Cls_348() {
     }
-
-
 
     public static boolean id_6161(int var0, int var1) {
         return ((id_6162(var0, var1) + Thread.currentThread().hashCode()) * 1721839635 & 1) != 0;

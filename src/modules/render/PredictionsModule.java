@@ -3,12 +3,6 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.platform.GlStateManager.class_4534;
 import com.mojang.blaze3d.platform.GlStateManager.class_4535;
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -43,126 +37,41 @@ public class PredictionsModule extends ModuleBase {
     private final Cls_214 id_9272 = new Cls_214(this, "Ender Pearl").id_0305(true);
     private final Cls_214 id_4523 = new Cls_214(this, "Trident").id_0305(false);
     private final Cls_214 Cls_266 = new Cls_214(this, "Arrow").id_0305(false);
-    private final Cls_214 id_10467 = new Cls_214(this, "Through".concat(" walls")).id_0305(true);
-    private final Cls_214 id_11691 = new Cls_214(this, "Friendly i".concat("ndicator")).id_0305(false);
-    private final Cls_208 id_4839 = new Cls_208(this, "Friend C".concat("olor"), this::id_11692)
-        .id_0303(new Cls_349(0.0F, Float.intBitsToFloat(-368273813 ^ -1452042645), 0.0F, Float.intBitsToFloat(-1398888000 - 1763682752)));
+    private final Cls_214 id_10467 = new Cls_214(this, "Through walls").id_0305(true);
+    private final Cls_214 id_11691 = new Cls_214(this, "Friendly indicator").id_0305(false);
+    private final Cls_208 id_4839 = new Cls_208(this, "Friend Color", this::id_11692)
+        .id_0303(new Cls_349(0.0F, 255.0F, 0.0F, 255.0F));
     private final Cls_214 id_11693 = new Cls_214(this, "Show Thrower").id_0305(true);
     private final Cls_208 id_7757 = new Cls_208(this, "Panel Color")
         .id_0303(
             new Cls_349(
-                Float.intBitsToFloat(Integer.rotateLeft(-69214694 ^ -103588326, 5)),
-                Float.intBitsToFloat(1358023790 ^ 292146286),
-                Float.intBitsToFloat(-282618262 + 1385720214),
-                Float.intBitsToFloat(1943885392 + -818894416)
+                18.0F,
+                19.0F,
+                24.0F,
+                142.0F
             )
         );
     private final Cls_214 id_11161 = new Cls_214(this, "Liquid").id_0305(false);
     private final List<id_11693> id_3908 = new ArrayList<>();
-    private static final String id_5657 = "Unknown";
     private final Cls_255<Cls_657> id_6447 = this::id_9638;
     private final Cls_255<Cls_021> id_11030 = this::id_11191;
     private static final int id_6185 = -510387573;
     private static final int Cls_031 = -1398970839;
-    private static final int id_6559 = 1299510042;
-    private static final int id_3225 = 1428090257;
-    private static final int nlruhtf = -61023260;
-    private static final int b95wk4cy = -825608917;
-
-
 
     private void id_11191(Cls_021 var1) {
-        int var2 = 1240230346;
-        var2 = Integer.rotateLeft(var2 * 1169860151, 25) ^ 846442984;
-        var2 = Integer.rotateLeft((var1 != null ? System.identityHashCode(var1) : 0) ^ var2, 11);
-        int var3 = var2 ^ 1594508295;
-        if ((var3 ^ var2) != 1594508295) {
-            int var10000 = (384183757 ^ var2) - 1671577934;
-        }
-
         this.id_11694(var1);
     }
 
     private class_243 id_11217(class_1297 var1, class_243 var2) {
-        int var4 = 224417444;
-        var4 = Integer.rotateLeft(var4 * -1436248867, 6) ^ -548193006;
-        var4 = Integer.rotateRight(System.identityHashCode(this) ^ var4, 17);
-        var4 = (var2 != null ? System.identityHashCode(var2) : 0) ^ var4;
-        int var5 = var4 ^ 1021079961;
-        if ((var5 ^ var4) != 1021079961) {
-            int var10000 = (834414397 ^ var4) + 2043041546;
-        }
-
         class_243 var3 = var2;
         var3 = id_1283(var1)
-            ? var3.method_1021(Double.longBitsToDouble(-4090983605726410774L ^ -517789108905271696L))
-            : id_10070(var3, Double.longBitsToDouble(2962548510300691040L ^ 1653586568028659150L));
+            ? var3.method_1021(0.8)
+            : id_10070(var3, 0.99);
         if (!var1.method_5740()) {
-            var3 = var3.method_1023(0.0, Double.longBitsToDouble(7116187713551305800L ^ 6728236368658207472L), 0.0);
+            var3 = var3.method_1023(0.0, 0.03, 0.0);
         }
 
         return var3;
-    }
-
-    private static CallSite h5vnzlne(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ nlruhtf ^ var1.hashCode() ^ var5 + b95wk4cy ^ var8 * 1892271399 ^ nlruhtf, 4) ^ b95wk4cy
-                );
-            }
-
-            String[] var9 = tn2x85h4q(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-    private static CallSite id_11695(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            int var15 = -374604333;
-            var15 = Integer.rotateLeft(var15 * -951265319, 27) ^ -1174444132;
-            var15 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var15;
-            var15 = Integer.rotateLeft((var1 != null ? System.identityHashCode(var1) : 0) ^ var15, 9);
-            int var16 = var15 ^ -1638527490;
-            if ((var16 ^ var15) != -1638527490) {
-                int var10000 = (2013130797 ^ var15) + 1735904939;
-            }
-
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.reverse((var4 ^ id_6559 ^ var1.hashCode() ^ var5 + id_3225 + var8 * -1536905933) + id_6559) ^ id_3225);
-            }
-
-            String[] var9 = id_11183(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var17) {
-            throw new BootstrapMethodError(var17);
-        }
     }
 
     private void id_11696(Cls_657 var1) {
@@ -252,38 +161,14 @@ public class PredictionsModule extends ModuleBase {
     }
 
     private void id_9638(Cls_657 var1) {
-        int var2 = id_8388.id_8730(1800661578);
-        var2 = System.identityHashCode(this) ^ var2;
-        int var3 = var2 ^ -1733026249;
-        if ((var3 ^ var2) != -1733026249) {
-            int var10000 = (Integer.rotateLeft(-202902403 ^ var2, 17) - -1921762722) * -202902403;
-            var10000 = (int)(3554846712471546703L ^ var2 ^ 5327902507638837115L);
-        }
-
         this.id_11696(var1);
     }
 
     private boolean id_11692() {
-        int var1 = 569684687;
-        var1 = Integer.rotateLeft(var1 * 765310869, 26) ^ 2052389442;
-        var1 = Integer.rotateLeft(System.identityHashCode(this) ^ var1, 14);
-        int var2 = var1 ^ -1356611762;
-        if ((var2 ^ var1) != -1356611762) {
-            int var10000 = (-1898508927 ^ var1) + 318138466;
-        }
-
         return !this.id_11691.id_0179();
     }
 
     private static String[] id_11183(String var0) {
-        int var5 = 1803808731;
-        var5 = Integer.rotateLeft(var5 * -974895841, 28) ^ -1427927790;
-        var5 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var5;
-        int var6 = var5 ^ -1447301478;
-        if ((var6 ^ var5) != -1447301478) {
-            int var10000 = (-1036517055 ^ var5) + 1881132306;
-        }
-
         String[] var1 = new String[5];
         int var2 = 0;
 
@@ -297,27 +182,10 @@ public class PredictionsModule extends ModuleBase {
     }
 
     private static class_243 id_10070(class_243 var0, double var1) {
-        int var3 = -1997730775;
-        var3 = Integer.rotateLeft(var3 * -1547960529, 5) ^ 1764829461;
-        var3 = Integer.rotateRight((int)Double.doubleToLongBits(var1) ^ var3, 13);
-        int var4 = var3 ^ -429246266;
-        if ((var4 ^ var3) != -429246266) {
-            int var10000 = (1854354671 ^ var3) - -292520061;
-        }
-
         return var0.method_1021(var1);
     }
 
     private static String id_11697(String var0, int var1, int var2, int var3) {
-        int var6 = 711227103;
-        var6 = Integer.rotateLeft(var6 * -1117347159, 6) ^ -1665938388;
-        var6 = Integer.rotateLeft(var1 ^ var6, 22);
-        var6 = Integer.rotateLeft(var3 ^ var6, 21);
-        int var7 = var6 ^ -1657088721;
-        if ((var7 ^ var6) != -1657088721) {
-            int var10000 = (-1218534416 ^ var6) - 714216034;
-        }
-
         char[] var4 = var0.toCharArray();
 
         for (int var5 = 0; var5 < var4.length; var5++) {
@@ -374,14 +242,6 @@ public class PredictionsModule extends ModuleBase {
     }
 
     private static boolean id_1283(class_1297 var0) {
-        int var1 = -1544095914;
-        var1 = Integer.rotateLeft(var1 * 356762755, 18) ^ -1428862554;
-        var1 = Integer.rotateRight((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 20);
-        int var2 = var1 ^ 1992091133;
-        if ((var2 ^ var1) != 1992091133) {
-            int var10000 = (-716565845 ^ var1) + -269884182;
-        }
-
         return var0.method_5799();
     }
 }

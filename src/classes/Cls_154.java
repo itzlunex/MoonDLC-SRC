@@ -1,15 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_154 {
     private static final int id_2956 = -1894089416;
     private static final int id_2957 = -344803890;
 
     private Cls_154() {
     }
-
-
 
     public static int id_2958(int var0) {
         int var10000 = Integer.rotateLeft(var0 ^ (int)System.nanoTime(), 16) * -731376451 ^ id_2956;

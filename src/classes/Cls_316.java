@@ -1,13 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_316 {
     public static Cls_701 id_3384 = load("regular", "regular");
     public static Cls_701 id_3133 = load("medium", "medium");
     public static Cls_701 id_3020 = load("semibold", "semibold");
     public static Cls_701 id_5752 = load("icons", "icons");
     public static Cls_701 Cls_636 = load("bold", "bold");
+    public static Cls_701 roundBold = load("roundbold", "roundbold");
 
     private static boolean loaded = false;
 
@@ -21,6 +20,7 @@ public final class Cls_316 {
         id_3020 = load("semibold", "semibold");
         id_5752 = load("icons", "icons");
         Cls_636 = test;
+        roundBold = load("roundbold", "roundbold");
     }
 
     private static Cls_701 load(String name, String file) {
@@ -35,6 +35,4 @@ public final class Cls_316 {
     private Cls_316() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
-
-
 }

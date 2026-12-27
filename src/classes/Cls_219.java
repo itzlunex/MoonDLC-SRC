@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public class Cls_219 {
     public static int[] id_1416 = new int[Math.max(ModuleCategory.values().length, ModuleCategory.OTHER.ordinal() + 1)];
 
@@ -13,6 +11,4 @@ public class Cls_219 {
         id_1416[ModuleCategory.id_2775.ordinal()] = 5;
         id_1416[ModuleCategory.OTHER.ordinal()] = 5;
     }
-
-
 }

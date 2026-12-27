@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.io.File;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import net.minecraft.class_2561;
@@ -17,14 +11,10 @@ import us.movy.moondlc.Moondlc;
 
 public final class Cls_026 implements Cls_412 {
     private static boolean id_0869;
-    private static final int usk01nfbs = 221182236;
-    private static final int s9nvz6t0szdkp = 418817471;
 
     private Cls_026() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
-
-
 
     public static void Cls_695() {
         if (!id_0869) {
@@ -58,35 +48,6 @@ public final class Cls_026 implements Cls_412 {
         }
 
         return var1;
-    }
-
-    private static CallSite gplo53vlh(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ usk01nfbs ^ var1.hashCode() ^ var5 + s9nvz6t0szdkp ^ var8 * 1883300501 ^ usk01nfbs, 8)
-                        ^ s9nvz6t0szdkp
-                );
-            }
-
-            String[] var9 = w3idrqdbiq(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static void id_0871(String var0) {

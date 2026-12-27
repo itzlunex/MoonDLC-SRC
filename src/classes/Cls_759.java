@@ -1,48 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_5611;
 
 public final class Cls_759 implements Cls_596 {
-    private static final int fxomsgg09sqo = 323311645;
-    private static final int ihb4ai8d5h = 385517969;
-
     private Cls_759() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
-    }
-
-
-
-    private static CallSite vsptboq8gpcyto(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ fxomsgg09sqo ^ var1.hashCode() ^ var5 + ihb4ai8d5h + var8 * 1568994451) + fxomsgg09sqo) ^ ihb4ai8d5h
-                );
-            }
-
-            String[] var9 = hfwluiukne(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[2], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[1], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[1], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public static float id_7073(float var0, float var1, float var2, float var3, double var4) {
@@ -91,18 +53,5 @@ public final class Cls_759 implements Cls_596 {
 
     public static float id_10935(float var0, float var1, float var2, float var3, double var4) {
         return (float)(Math.min(1.0, Math.max(0.0, (var4 - var2) / var3)) * (var1 - var0)) + var0;
-    }
-
-    private static String[] hfwluiukne(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

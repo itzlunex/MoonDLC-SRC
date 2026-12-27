@@ -1,7 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.google.gson.annotations.SerializedName;
-import java.io.InputStream;
 
 public final class Cls_782 {
     @SerializedName("unicode1")
@@ -9,8 +8,6 @@ public final class Cls_782 {
     @SerializedName("unicode2")
     private int rightChar;
     private float advance;
-
-
 
     public float advance() {
         return this.advance;

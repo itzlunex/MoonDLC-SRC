@@ -1,15 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_367 {
     private static final int id_4572 = -1035971186;
     private static final int id_6405 = -1884141614;
 
     private Cls_367() {
     }
-
-
 
     public static int id_6406(int var0) {
         int var10000 = (var0 ^ Cls_367.class.getName().hashCode()) + Thread.currentThread().hashCode() ^ id_4572;

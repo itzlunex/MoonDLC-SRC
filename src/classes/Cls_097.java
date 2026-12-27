@@ -1,14 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
 import java.lang.invoke.MethodHandles.Lookup;
-import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.class_10042;
 import net.minecraft.class_10142;
@@ -50,8 +46,6 @@ public final class Cls_097 implements Cls_412, Cls_079 {
     public static Cls_201 id_1955;
     private static Cls_788 Cls_219;
     private static Set id_1956 = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    private static final int nv71989wm4 = 1123015671;
-    private static final int bhyq07xytbx4 = 892860339;
     private static volatile int jv$az4l22a6vy2k;
 
     private Cls_097() {
@@ -61,8 +55,6 @@ public final class Cls_097 implements Cls_412, Cls_079 {
     private static boolean isShaderReady(Cls_733 s) {
         return s != null && s.id_1958("Size") != null;
     }
-
-
 
     public static void id_1957(class_4587 var0, float var1, float var2, float var3, float var4, float var5, float var6, Cls_691 var7, Cls_349 var8) {
         if (!isShaderReady(id_1948)) {
@@ -831,7 +823,6 @@ public final class Cls_097 implements Cls_412, Cls_079 {
 
     private static void id_1968(float var0, float var1, float var2, float var3, boolean var4) {
         class_287 var5 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
-        byte var6 = -1;
         float var7 = var4 ? 0.0F : 1.0F;
         float var8 = var4 ? 1.0F : 0.0F;
         var5.method_22912(var0, var1, 0.0F).method_22913(0.0F, var8).method_39415(-1);
@@ -946,33 +937,6 @@ public final class Cls_097 implements Cls_412, Cls_079 {
         var1.method_22918(var13, (float)(var2 + var8), (float)(var4 + var10), (float)var6).method_22913(1.0F, 1.0F).method_39415(var12.Cls_623());
         var1.method_22918(var13, (float)(var2 + var8), (float)var4, (float)var6).method_22913(1.0F, 0.0F).method_39415(var12.Cls_623());
         var1.method_22918(var13, (float)var2, (float)var4, (float)var6).method_22913(0.0F, 0.0F).method_39415(var12.Cls_623());
-    }
-
-    private static CallSite jtlnspjdb2qfas(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ nv71989wm4 ^ var1.hashCode()) + var5 + bhyq07xytbx4 + var8 ^ nv71989wm4, 28) + bhyq07xytbx4
-                );
-            }
-
-            String[] var9 = h0ybfl5x31(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static Object jv$ul1556odzu(String var0, Object[] var1, int var2) throws Throwable {

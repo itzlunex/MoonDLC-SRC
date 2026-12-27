@@ -1,6 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import net.minecraft.class_10017;
 import net.minecraft.class_10055;
 import net.minecraft.class_1297;
@@ -20,8 +19,6 @@ public class Cls_006 extends class_3887 {
     public Cls_006(class_3883 var1) {
         super(var1);
     }
-
-
 
     @Override
     public void method_4199(class_4587 var1, class_4597 var2, int var3, class_10017 var4, float var5, float var6) {

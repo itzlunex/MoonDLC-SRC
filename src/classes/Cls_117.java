@@ -1,53 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_3532;
 
 public class Cls_117 {
-    private static final int vn9v9o2u = -1522645636;
-    private static final int lf2pkrfem = -472213217;
-
-
-
     public static Color id_2397(Color var0, Color var1) {
         return id_2398(var0, var1, 1.0F);
     }
 
     private static String[] mva54x5dbze(String var0) {
         return var0.split("\u0002\u0013", -1);
-    }
-
-    private static CallSite rzy4fzf2gefro(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ vn9v9o2u ^ var1.hashCode() ^ var5 + lf2pkrfem ^ var8 * -986990393 ^ vn9v9o2u, 18) ^ lf2pkrfem
-                );
-            }
-
-            String[] var9 = mva54x5dbze(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public static float[] id_2399(int var0) {
@@ -174,11 +136,9 @@ public class Cls_117 {
     }
 
     public static int id_2407(int var0, int var1, float var2, float var3) {
-        int var4 = var0 >> 24 & 0xFF;
         int var5 = var0 >> 16 & 0xFF;
         int var6 = var0 >> 8 & 0xFF;
         int var7 = var0 & 0xFF;
-        int var8 = var1 >> 24 & 0xFF;
         int var9 = var1 >> 16 & 0xFF;
         int var10 = var1 >> 8 & 0xFF;
         int var11 = var1 & 0xFF;

@@ -1,10 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.class_310;
@@ -130,8 +125,6 @@ public enum Cls_322 {
     private static final Map<Integer, Cls_322> id_5850 = new HashMap<>();
     public static final Map<String, Cls_322> id_5851 = new HashMap<>();
     private static final Cls_322[] id_2649 = $values$();
-    private static final int wl04opal95l7 = 1563489850;
-    private static final int cbtdj76ns1fv9 = 1618069885;
 
     Cls_322(String var3, int var4) {
         this.id_5848 = var3;
@@ -400,34 +393,5 @@ public enum Cls_322 {
 
     private static String[] aunuu6v82uw0(String var0) {
         return var0.split("\u0005\u001b", -1);
-    }
-
-    private static CallSite z2odkpxi4tf7v(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ wl04opal95l7 ^ var1.hashCode() ^ var5 + cbtdj76ns1fv9 ^ var8 * -16223363 ^ wl04opal95l7, 15)
-                        ^ cbtdj76ns1fv9
-                );
-            }
-
-            String[] var9 = aunuu6v82uw0(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[3], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[3], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 }

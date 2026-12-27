@@ -3,7 +3,6 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.platform.GlStateManager.class_4534;
 import com.mojang.blaze3d.platform.GlStateManager.class_4535;
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
 import net.minecraft.class_10142;
 import net.minecraft.class_243;
 import net.minecraft.class_286;
@@ -17,8 +16,6 @@ public final class Cls_653 implements Cls_412, Cls_079 {
     private Cls_653() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
-
-
 
     public static void Cls_640(class_4587 var0, float var1, float var2, float var3) {
         var0.method_22903();

@@ -1,12 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
-
 public class Cls_323 {
     private long id_0983;
     private float id_5852;
@@ -16,8 +9,6 @@ public class Cls_323 {
     private float id_2769;
     private boolean id_5697;
     private boolean id_5855;
-    private static final int zankzny = 2003989047;
-    private static final int yyiptqlkih2 = -774248360;
 
     public Cls_323(long var1, float var3, Cls_086 var4) {
         this.id_0983 = var1;
@@ -31,8 +22,6 @@ public class Cls_323 {
     public Cls_323(long var1, Cls_086 var3) {
         this(var1, 0.0F, var3);
     }
-
-
 
     public void id_3027(float var1) {
         this.id_5852 = var1;
@@ -76,33 +65,6 @@ public class Cls_323 {
 
     public void id_5862(float var1) {
         this.id_5854 = var1;
-    }
-
-    private static CallSite ug1icyka3(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ zankzny ^ var1.hashCode()) + var5 + yyiptqlkih2 + var8 ^ zankzny, 15) + yyiptqlkih2
-                );
-            }
-
-            String[] var9 = jj9godadgszmc(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public void id_5863(float var1) {

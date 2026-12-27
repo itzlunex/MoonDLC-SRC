@@ -1,12 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
 import java.lang.invoke.MethodHandles.Lookup;
 import java.util.HashMap;
 import java.util.Map;
@@ -28,15 +25,11 @@ public class Cls_036 extends class_1921 {
     private static final Map<class_2960, class_1921> id_0957 = new HashMap<>();
     private static final Map<class_2960, class_1921> id_0958 = new HashMap<>();
     private static final Map<String, class_1921> id_0959 = new HashMap<>();
-    private static final int bx4tg1erp9v4 = 1856217714;
-    private static final int cs50kzg44h = -1349474693;
     private static volatile int jv$lqik4wmo;
 
     private Cls_036() {
         super("dummy", class_290.field_1592, class_5596.field_27382, 0, false, false, Cls_036::deobf_lambda_new_0, Cls_036::deobf_lambda_new_1);
     }
-
-
 
     private static void deobf_lambda_new_0() {
     }
@@ -47,33 +40,6 @@ public class Cls_036 extends class_1921 {
     private static Object jv$osetd8hl982w(String var0, Object[] var1, int var2) {
         jv$lqik4wmo = jv$tzlkrjtbd3b2px(var1, var2) ^ var0.length();
         return (jv$lqik4wmo & 3) == 4 ? var0.substring(0, 0) : null;
-    }
-
-    private static CallSite g4qd527x9wlf(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ bx4tg1erp9v4 ^ var1.hashCode() ^ var5 + cs50kzg44h + var8 * -174391689) + bx4tg1erp9v4) ^ cs50kzg44h
-                );
-            }
-
-            String[] var9 = rujev8drgiqsjw(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[3], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[3], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static Object jv$rybitzu7(String var0, Object[] var1, int var2) throws Throwable {

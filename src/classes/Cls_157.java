@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_157 {
     private Cls_157() {
     }
-
-
 
     public static int id_2963(int var0, int var1) {
         return Cls_185(Integer.rotateLeft(var0 ^ var1, 17) * -97499131);

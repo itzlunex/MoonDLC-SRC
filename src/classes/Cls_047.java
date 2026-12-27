@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_243;
 import net.minecraft.class_3532;
 import net.minecraft.class_742;
@@ -16,48 +10,6 @@ import org.joml.Vector3f;
 public class Cls_047 implements Cls_412 {
     private static float id_1056;
     private static float id_1057;
-    private static final int sef2f62 = 494419791;
-    private static final int mmvbba5 = -1489380476;
-
-
-
-    private static CallSite h690gqpl2r4s(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ sef2f62 ^ var1.hashCode()) + var5 + mmvbba5 + var8 ^ sef2f62, 21) + mmvbba5);
-            }
-
-            String[] var9 = hf5tr1pzge1(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-    private static String[] hf5tr1pzge1(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 
     private static Vector2f id_1058(Vector3f var0, double var1) {
         float var3 = mc.method_22683().method_4486() / 2.0F;
@@ -70,66 +22,22 @@ public class Cls_047 implements Cls_412 {
     }
 
     public static Vector2f id_0701(double var0, double var2, double var4) {
-        int var6 = -1468290479;
-        var6 = Integer.rotateLeft(var6 * 1147695559, 9) ^ 1192932559;
-        int var7 = var6 ^ -244643373;
-        if ((var7 ^ var6) != -244643373) {
-            int var10000 = (1494262658 ^ var6) + -1538501854;
-        }
-
         return Cls_602.id_1059(var0, var2, var4);
     }
 
     public static void id_0648() {
-        int var0 = -1569758321;
-        var0 = Integer.rotateLeft(var0 * -1286635701, 15) ^ 1617546901;
-        int var1 = var0 ^ -1233010964;
-        if ((var1 ^ var0) != -1233010964) {
-            int var10000 = (351198563 ^ var0) - 168965524;
-        }
-
         Cls_602.id_1060();
     }
 
     public static void id_0657() {
-        int var0 = 194136041;
-        var0 = Integer.rotateLeft(var0 * 2078087637, 19) ^ -298110403;
-        int var1 = var0 ^ -2083632510;
-        if ((var1 ^ var0) != -2083632510) {
-            int var10000 = (-2007233173 ^ var0) + 878704153;
-        }
-
         Cls_602.id_1061();
     }
 
     private static boolean id_1062() {
-        int var0 = 1387475219;
-        var0 = Integer.rotateLeft(var0 * 1944988615, 3) ^ 1552143277;
-        int var1 = var0 ^ 820009618;
-        if ((var1 ^ var0) != 820009618) {
-            int var10000 = (1649634177 ^ var0) - 841712865;
-        }
-
         return Cls_834.id_0025();
     }
 
     public static Vector2f id_1063(class_243 var0) {
-        try {
-            int var1 = 158509973;
-            var1 = Integer.rotateLeft(var1 * -1581200249, 20) ^ 464590569;
-            var1 = Integer.rotateRight((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 15);
-            int var2 = var1 ^ -5682896;
-            if ((var2 ^ var1) != -5682896) {
-                int var10000 = (-153361755 ^ var1) + -1212109361;
-            }
-
-            if ((380 & 0) != 0) {
-                throw new RuntimeException();
-            }
-        } catch (RuntimeException var3) {
-            throw null;
-        }
-
         if (id_1062()) {
             throw null;
         } else {
@@ -138,14 +46,6 @@ public class Cls_047 implements Cls_412 {
     }
 
     private static double id_1064(class_243 var0) {
-        int var1 = -1999944446;
-        var1 = Integer.rotateLeft(var1 * 1985018685, 27) ^ 1003126908;
-        var1 = Integer.rotateLeft((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 5);
-        int var2 = var1 ^ -1288833497;
-        if ((var2 ^ var1) != -1288833497) {
-            int var10000 = (1004974885 ^ var1) + -412522364;
-        }
-
         return var0.method_10214();
     }
 

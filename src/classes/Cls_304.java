@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
@@ -25,8 +19,6 @@ import org.joml.Vector2f;
 import org.joml.Vector3f;
 
 public class Cls_304 extends Cls_248 {
-    private static final float id_5623 = 112.0F;
-    private static final float id_5624 = 36.0F;
     private class_1309 id_5625;
     private class_332 id_5626;
     private float id_5627;
@@ -46,8 +38,6 @@ public class Cls_304 extends Cls_248 {
     private final Cls_619 id_5637 = new Cls_619("Health Bar", List.of("Below", "Above"), "Below");
     private final Cls_619 id_5638 = new Cls_619("Hands items", List.of("Right", "Left"), "Right");
     private final Cls_454 id_0855 = new Cls_454("Widget Size", 0.6F, 1.5F, 0.05F, this.id_1768().getScale(), "%.1f");
-    private static final int t4txdkre = -1519700842;
-    private static final int m3gno1fq1 = 643537686;
 
     @Override
     public String getName() {
@@ -62,8 +52,6 @@ public class Cls_304 extends Cls_248 {
         this.id_1771(this.id_5638);
         this.id_1771(this.id_0855);
     }
-
-
 
     private void id_5639(
         class_4587 var1,
@@ -489,33 +477,6 @@ public class Cls_304 extends Cls_248 {
         this.id_5632 = var1;
         this.id_5633 = var2;
         this.id_0909 = true;
-    }
-
-    private static CallSite fkxw94pa2aa2(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ t4txdkre ^ var1.hashCode() ^ var5 + m3gno1fq1 + var8 * 1963998611) + t4txdkre) ^ m3gno1fq1
-                );
-            }
-
-            String[] var9 = tvbpl2wls84(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] tvbpl2wls84(String var0) {

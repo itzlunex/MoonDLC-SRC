@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -24,15 +18,11 @@ public class Cls_733 {
     private static final List<Runnable> id_9785 = new java.util.ArrayList<>();
     protected class_5944 id_8250;
     protected class_10156 id_10025;
-    private static final int ezpl7bd9ms3c = 1586603037;
-    private static final int q1887f7h7 = -1308177689;
 
     public Cls_733(class_2960 var1, class_293 var2) {
         this.id_10025 = new class_10156(var1.method_45138("core/"), var2, class_10149.field_53930);
         id_9785.add(this::id_10711);
     }
-
-
 
     public static void id_7020() {
         id_9785.forEach(Runnable::run);
@@ -43,33 +33,6 @@ public class Cls_733 {
 
     public class_10156 id_0003() {
         return this.id_10025;
-    }
-
-    private static CallSite yulghztutb(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ ezpl7bd9ms3c ^ var1.hashCode() ^ var5 + q1887f7h7 + var8 * -314217633) + ezpl7bd9ms3c) ^ q1887f7h7
-                );
-            }
-
-            String[] var9 = hdk90386rs(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] hdk90386rs(String var0) {
@@ -112,6 +75,13 @@ public class Cls_733 {
     }
 
     public class_5944 id_0986() {
-        return RenderSystem.setShader(this.id_10025);
+        class_5944 program = RenderSystem.setShader(this.id_10025);
+        // Look the uniforms up on first use and again after a resource reload creates a new program;
+        // without this every uniform stays null and the shader runs with its JSON defaults.
+        if (program != null && program != this.id_8250) {
+            this.id_8250 = program;
+            this.id_3644();
+        }
+        return program;
     }
 }

@@ -1,9 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.File;
-import java.io.InputStream;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
 
 public class Cls_096 {
     public static final String id_1939 = "MoonDLC";

@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Objects;
 
 public class Cls_641 {
@@ -13,8 +7,6 @@ public class Cls_641 {
     private final String id_4879;
     private final String id_2788;
     private final Cls_323 id_9742 = new Cls_323(250L, Cls_086.id_1740);
-    private static final int cgodrd1uvdkh = -1924671827;
-    private static final int avbug83l = 1124410458;
 
     public String getName() {
         return this.id_4879;
@@ -42,8 +34,6 @@ public class Cls_641 {
         var1.id_9537.add(this);
     }
 
-
-
     private static String[] vrdw00hg4wrr30(String var0) {
         String[] var1 = new String[5];
         int var2 = 0;
@@ -55,33 +45,6 @@ public class Cls_641 {
         }
 
         return var1;
-    }
-
-    private static CallSite hpf8evg8bm(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ cgodrd1uvdkh ^ var1.hashCode() ^ var5 + avbug83l ^ var8 * 907387561 ^ cgodrd1uvdkh, 4) ^ avbug83l
-                );
-            }
-
-            String[] var9 = vrdw00hg4wrr30(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public int id_9743() {

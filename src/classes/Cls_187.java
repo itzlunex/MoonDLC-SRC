@@ -1,14 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +9,6 @@ import net.minecraft.class_1268;
 import net.minecraft.class_1297;
 import net.minecraft.class_1303;
 import net.minecraft.class_1542;
-import net.minecraft.class_2246;
 import net.minecraft.class_2248;
 import net.minecraft.class_2338;
 import net.minecraft.class_2350;
@@ -53,21 +44,8 @@ public final class Cls_187 {
     public static Float id_3576;
     private static final int id_3577 = 1546094096;
     private static final int id_3578 = -569734110;
-    private static final int id_3579 = 2058831895;
-    private static final int id_3580 = -377963144;
-    private static final int wnmkyf00yd = 1091395361;
-    private static final int sp18e26el2t = 918660214;
-
-
 
     public static void id_3581() {
-        int var0 = -1619573604;
-        var0 = Integer.rotateLeft(var0 * -2049898427, 14) ^ -1797897123;
-        int var1 = var0 ^ 1053834672;
-        if ((var1 ^ var0) != 1053834672) {
-            int var10000 = (-1582859988 ^ var0) + 1029528917;
-        }
-
         id_3123 = null;
         id_3575 = null;
         id_3576 = null;
@@ -138,26 +116,6 @@ public final class Cls_187 {
         }
     }
 
-    private static String[] id_3589(String var0) {
-        int var5 = -1524763789;
-        var5 = Integer.rotateLeft(var5 * 855716747, 5) ^ -871741772;
-        int var6 = var5 ^ 43959181;
-        if ((var6 ^ var5) != 43959181) {
-            int var10000 = (-1484574466 ^ var5) - -1464957639;
-        }
-
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
     private static class_238 Cls_334(class_2350 var0) {
@@ -176,12 +134,6 @@ public final class Cls_187 {
     }
 
     public static void id_3592() {
-        int var2 = id_3593.id_3594(-1778944766);
-        int var3 = var2 ^ 1096382866;
-        if ((var3 ^ var2) != 1096382866) {
-            int var10000 = (Integer.rotateLeft(-726791024 ^ var2, 13) + -982440789) * -726791023;
-        }
-
         long var0 = System.currentTimeMillis();
         id_3574.entrySet().removeIf(entry -> id_3595(var0, entry));
     }
@@ -191,199 +143,20 @@ public final class Cls_187 {
         double var3 = 0.0;
         double var5 = 0.0;
         float var7 = 0.0F;
-        int var10 = 0;
-        int var8 = 1834387152;
-        var8 = Integer.rotateLeft(var8 * 579161173, 19) ^ -2066683531;
-        int var9 = (int)(850170638 + var8 ^ 6842160105192335452L ^ 6842160105192335452L);
 
-        while (true) {
-            var10 = var9 - var8;
-            if (var10 == -1235060111) {
-                int var10000 = Integer.rotateRight(1212686374 ^ var8, 12) - -988183595;
-                var9 = (int)(393725010 + var8 ^ -6458315435730385286L ^ -6458315435730385286L);
-                var10000 = (Integer.rotateLeft(-1587605923 ^ var8, 7) - -1897898882) * -1587605923;
-                var10000 = (int)(7200587714080861007L ^ var8 ^ -4778175056180581878L);
-                var9 = -17691466 + var8;
-                var10000 = (Integer.rotateLeft(352351185 ^ var8, 5) + -1888770678) * 352351185;
-                var10000 = (int)(-2904014803350262961L ^ var8 ^ 5091463527201768116L);
-                var9 = (int)(850170638 + var8 ^ 2920767876465511550L ^ 2920767876465511550L);
-                var10 -= 4;
-            } else if (var10 != 1102733972) {
-                int var46 = Integer.rotateRight(-1952960149 ^ var8, 4) + -338978000;
-                if (var10 != 1984108601) {
-                    switch (var10) {
-                        case -1722806609:
-                            var46 = (Integer.rotateLeft(-814265355 ^ var8, 12) - 600822246) * -814265355;
-                            var46 = (int)(992451940729547599L ^ var8 ^ 3954304621290829402L);
-
-                            try {
-                                if ((-1491080248854270637L ^ var8 | 1L) == 0L) {
-                                    throw new UnsupportedOperationException();
-                                }
-
-                                var9 = (int)(850170638 + var8 ^ 1681628218937905345L ^ 1681628218937905345L);
-                            } catch (UnsupportedOperationException var13) {
-                                var9 = (int)(850170638 + var8 ^ -1010922649127306516L ^ -1010922649127306516L);
-                            }
-                            break;
-                        case -1720569153:
-                            var46 = (Integer.rotateLeft(-1682475472 ^ var8, 6) + -543887605) * -1682475471;
-                            var9 = (int)(850170638 + var8 ^ -3831875404209013758L ^ -3831875404209013758L);
-                            var10++;
-                            break;
-                        case -1615385199:
-                            var46 = (Integer.rotateLeft(-534643148 ^ var8, 15) - 679176071) * -534643147;
-                            var9 = -16609129 + var8;
-                            var46 = Integer.rotateLeft(218577416 ^ var8, 4) + -1740790221;
-
-                            try {
-                                var10 -= 5;
-                                if ((-5964414386734715609L ^ var8 | 1L) == 0L) {
-                                    throw new UnsupportedOperationException();
-                                }
-
-                                var9 = 850170638 + var8 + -522383567 - -522383567;
-                            } catch (UnsupportedOperationException var14) {
-                                var9 = Integer.reverse(Integer.reverse(850170638 + var8));
-                            }
-
-                            var10--;
-                            break;
-                        case -1452927920:
-                            var46 = Integer.rotateRight(1269799466 ^ var8, 12) + 782322257;
-
-                            try {
-                                var9 = 850170638 + var8 + 977101770 - 977101770;
-                            } catch (ArithmeticException var11) {
-                                var9 = 850170638 + var8 + -1957184907 - -1957184907;
-                            }
-
-                            var10 -= 3;
-                            break;
-                        case -1243976288:
-                            return var7;
-                        case -990338581:
-                            var46 = Integer.rotateRight(422722350 ^ var8, 6) - 292735437;
-                            var9 = (int)(-834858652 + var8 ^ 6218095969871304291L ^ 6218095969871304291L);
-                            var46 = Integer.rotateRight(-232475697 ^ var8, 17) - 1456432460;
-                            var9 = Integer.reverse(Integer.reverse(850170638 + var8));
-                            var46 = Integer.rotateLeft(383553768 ^ var8, 5) + -921490605;
-                            var10 -= 5;
-                            break;
-                        case -591362677:
-                            var46 = Integer.rotateRight(601491234 ^ var8, 7) + 1539603545;
-                            var9 = (int)(850170638 + var8 ^ -3110227871732830560L ^ -3110227871732830560L);
-                            var46 = Integer.rotateRight(1505354319 ^ var8, 14) - -505411892;
-                            break;
-                        case -465274066:
-                            var46 = (Integer.rotateLeft(-451426051 ^ var8, 15) - -1036061218) * -451426051;
-                            var46 = (int)(2856802514124467023L ^ var8 ^ 3526462656690643611L);
-                            var9 = -1126190742 + var8;
-                            var46 = (Integer.rotateRight(-1600862442 ^ var8, 7) - 1986116325) * -1600862441;
-
-                            try {
-                                if ((-8328830404120247221L ^ var8 | 1L) == 0L) {
-                                    throw new IllegalStateException();
-                                }
-
-                                var9 = Integer.reverse(Integer.reverse(850170638 + var8));
-                            } catch (IllegalStateException var12) {
-                                var9 = 850170638 + var8 + 546184320 - 546184320;
-                            }
-
-                            var10 += 2;
-                            break;
-                        case 800427893:
-                            var46 = Integer.rotateRight(2039135119 ^ var8, 18) - -1138076276;
-                            var9 = 850170638 + var8 + -1482888955 - -1482888955;
-                            var46 = (Integer.rotateRight(544010686 ^ var8, 7) - -242293443) * 544010687;
-                            var10 += 3;
-                            break;
-                        case 802927893:
-                            var46 = (Integer.rotateRight(1087790815 ^ var8, 11) - -564978628) * 1087790815;
-                            var9 = -1813617513 + var8 + 2111918289 - 2111918289;
-                            var46 = Integer.rotateRight(-1723592122 ^ var8, 6) - -1818503755;
-                            var9 = 850170638 + var8 + 1141910611 - 1141910611;
-                            var10--;
-                            break;
-                        case 850170638:
-                            var46 = (Integer.rotateLeft(-2113937455 ^ var8, 3) + -1034307190) * -2113937455;
-                            var46 = (int)(4849657632842378063L ^ var8 ^ 2209159765684726603L);
-                            if (mc.field_1724 == null) {
-                                var46 = (int)(-2832761806026350345L ^ var8 ^ -488066952816223055L);
-                                var9 = Integer.reverse(Integer.reverse(1741074873 + var8));
-                                var10 -= 5;
-                            } else {
-                                try {
-                                    var10 += 3;
-                                    if ((1763747056340027171L ^ var8 | 1L) == 0L) {
-                                        throw new IllegalArgumentException();
-                                    }
-
-                                    var9 = 1984108601 + var8 + -1772758498 - -1772758498;
-                                } catch (IllegalArgumentException var16) {
-                                    var9 = Integer.reverse(Integer.reverse(1984108601 + var8));
-                                }
-
-                                var10 += 5;
-                            }
-                            break;
-                        case 1741074873:
-                            var46 = (Integer.rotateRight(930729822 ^ var8, 9) - -1138902115) * 930729823;
-                            var7 = Float.intBitsToFloat(-1382925688 + -772946569);
-
-                            try {
-                                var10 += 2;
-                                var9 = (int)(-1243976288 + var8 ^ 7992380477264084303L ^ 7992380477264084303L);
-                            } catch (IllegalStateException var15) {
-                                var9 = -1243976288 + var8 ^ -852924772 ^ -852924772;
-                            }
-
-                            var10 += 5;
-                            break;
-                        default:
-                            var46 = (Integer.rotateLeft(-908720528 ^ var8, 12) + 1967679179) * -908720527;
-                            var9 = Integer.reverse(Integer.reverse(850170638 + var8));
-                    }
-                } else {
-                    var46 = (Integer.rotateLeft(1152151537 ^ var8, 11) + 1430203754) * 1152151537;
-                    var46 = (int)(-8782369140740134065L ^ var8 ^ 9144703191835255276L);
-                    var1 = var0.field_1352 - mc.field_1724.method_23317();
-                    var3 = var0.field_1350 - id_3596(mc.field_1724);
-                    var5 = var0.field_1351 - (id_3597(mc.field_1724) + mc.field_1724.method_18381(id_3598(mc.field_1724)));
-                    var7 = (float)(var1 * var1 + var3 * var3 + var5 * var5);
-                    var9 = 2029542625 + var8;
-                    var46 = Integer.rotateRight(-632005082 ^ var8, 14) - 1955923413;
-                    var9 = (int)(-1243976288 + var8 ^ 501657575465702430L ^ 501657575465702430L);
-                }
-            } else {
-                int var73 = (Integer.rotateLeft(1988623228 ^ var8, 17) - 1591022399) * 1988623229;
-                var9 = (int)(-1933822244 + var8 ^ -2963368146984186288L ^ -2963368146984186288L);
-                var73 = Integer.rotateRight(393945519 ^ var8, 5) - -599346324;
-                var9 = 850170638 + var8;
-                var73 = Integer.rotateRight(-696680341 ^ var8, 13) + -49009616;
-                var10 += 3;
-            }
+        if (mc.field_1724 == null) {
+            var7 = 3.4028235E38F;
+        } else {
+            var1 = var0.field_1352 - mc.field_1724.method_23317();
+            var3 = var0.field_1350 - id_3596(mc.field_1724);
+            var5 = var0.field_1351 - (id_3597(mc.field_1724) + mc.field_1724.method_18381(id_3598(mc.field_1724)));
+            var7 = (float)(var1 * var1 + var3 * var3 + var5 * var5);
         }
+
+        return var7;
     }
 
     public static class_243 id_2172(class_1297 var0) {
-        try {
-            int var1 = -1543409684;
-            var1 = Integer.rotateLeft(var1 * 1900953955, 7) ^ 476680497;
-            var1 = Integer.rotateRight((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 24);
-            int var2 = var1 ^ -88518710;
-            if ((var2 ^ var1) != -88518710) {
-                int var10000 = (1589125158 ^ var1) + -1008276010;
-            }
-
-            if ((689 & 0) != 0) {
-                throw new RuntimeException();
-            }
-        } catch (RuntimeException var3) {
-            throw null;
-        }
-
         if (id_3599()) {
             throw null;
         } else {
@@ -438,13 +211,6 @@ public final class Cls_187 {
     }
 
     public static void id_3583(class_7204 var0) {
-        int var1 = id_3593.id_3594(1839238462);
-        var1 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var1;
-        int var2 = var1 ^ 481924964;
-        if ((var2 ^ var1) != 481924964) {
-            int var10000 = (Integer.rotateRight(1897470554 ^ var1, 17) + -1234710495) * 1897470555;
-        }
-
         Cls_430.id_3510(var0);
     }
 
@@ -453,28 +219,13 @@ public final class Cls_187 {
     }
 
     public static void id_0613(float var0, float var1) {
-        int var2 = -1234893226;
-        var2 = Integer.rotateLeft(var2 * -2039761233, 14) ^ -812541749;
-        var2 = Integer.rotateRight(Float.floatToIntBits(var0) ^ var2, 15);
-        var2 = Float.floatToIntBits(var1) ^ var2;
-        int var3 = var2 ^ -219670466;
-        if ((var3 ^ var2) != -219670466) {
-            int var10000 = (1150099048 ^ var2) + -964135242;
-        }
-
         id_3123 = new float[]{
-            var0, class_3532.method_15363(var1, id_3604(975761606 - 2004152518), Float.intBitsToFloat(Integer.rotateLeft(1221499225 ^ 1212936537, 7)))
+            var0, class_3532.method_15363(var1, -90.0F, 90.0F)
         };
         id_3576 = var0;
     }
 
     public static boolean id_3605(class_2338 var0) {
-        int var6 = id_3593.id_3594(-1368940117);
-        int var7 = var6 ^ 721105137;
-        if ((var7 ^ var6) != 721105137) {
-            int var10000 = (Integer.rotateRight(-2070113958 ^ var6, 3) + 324221217) * -2070113957;
-        }
-
         if (mc.field_1687 == null) {
             return false;
         }
@@ -485,7 +236,7 @@ public final class Cls_187 {
         }
 
         String var2 = id_3607(var1.method_26204().getClass());
-        if (var2.contains("SignBlock") || var2.contains(id_3608("䁓♵\uef60諅", -1342353232 - -1326902707, 932748085 ^ 1983289247, id_3609(999931995) ^ -281231823))) {
+        if (var2.contains("SignBlock") || var2.contains(id_3608("䁓♵\uef60諅", -15450525, 1101925546, id_3609(999931995) ^ -281231823))) {
             return false;
         }
 
@@ -499,7 +250,7 @@ public final class Cls_187 {
         }
 
         long var4 = Cls_496() - var3;
-        if (var4 > (4178838357107528543L ^ 4178838357107528613L)) {
+        if (var4 > (250L)) {
             if (mc.field_1687.method_8320(var0).method_45474()) {
                 id_3574.remove(var0);
             }
@@ -581,33 +332,6 @@ public final class Cls_187 {
         return new class_2885(class_1268.field_5808, var0, var1);
     }
 
-    private static CallSite fw01uq5vn(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ wnmkyf00yd ^ var1.hashCode()) + var5 + sp18e26el2t + var8 ^ wnmkyf00yd, 15) + sp18e26el2t
-                );
-            }
-
-            String[] var9 = t65sm6pacg(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     public static boolean id_3619(class_2338 var0, Cls_670 var1, boolean var2, boolean var3) {
         class_3965 var4 = id_3587(var0, var1, var2);
         return id_3582(var0, var4, var3);
@@ -645,11 +369,7 @@ public final class Cls_187 {
         if (mc.field_1724 != null && mc.field_1761 != null) {
             int var8 = mc.field_1724.method_31548().field_7545;
             if (var4 != -1) {
-                id_0432.id_3491(var4);
                 boolean var9 = id_3621(var0, var1, var2, var3, var6, var7);
-                if (var5) {
-                    id_0432.id_3491(var8);
-                }
 
                 return var9;
             } else {
@@ -904,13 +624,6 @@ public final class Cls_187 {
     }
 
     public static boolean id_3509(class_2248 var0) {
-        int var2 = id_3593.id_3594(1382587419);
-        var2 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var2;
-        int var3 = var2 ^ 1011227193;
-        if ((var3 ^ var2) != 1011227193) {
-            int var10000 = Integer.rotateRight(1848542754 ^ var2, 16) + 1543495001;
-        }
-
         if (id_3573.contains(var0)) {
             return true;
         }
@@ -924,101 +637,34 @@ public final class Cls_187 {
     }
 
     private static boolean id_3595(long var0, Entry var2) {
-        int var3 = id_3593.id_3594(-200379949);
-        var3 = (int)var0 ^ var3;
-        var3 = (var2 != null ? System.identityHashCode(var2) : 0) ^ var3;
-        int var4 = var3 ^ 714676805;
-        if ((var4 ^ var3) != 714676805) {
-            int var10000 = (Integer.rotateRight(-560501866 ^ var3, 14) - -122444187) * -560501865;
-        }
-
-        if (var0 - (Long)var2.getValue() > (-5124338906743114176L ^ -5124338906743114578L)) {
+        if (var0 - (Long)var2.getValue() > (750L)) {
             return true;
         } else {
             return mc.field_1687 == null ? false : !mc.field_1687.method_8320((class_2338)var2.getKey()).method_45474();
         }
     }
 
-    private static float id_3604(int var0) {
-        int var1 = 1240088034;
-        var1 = Integer.rotateLeft(var1 * -1862903659, 22) ^ 22867675;
-        var1 = Integer.rotateLeft(var0 ^ var1, 24);
-        int var2 = var1 ^ 1836596523;
-        if ((var2 ^ var1) != 1836596523) {
-            int var10000 = (613548233 ^ var1) + -1200523413;
-        }
-
-        return Float.intBitsToFloat(var0);
-    }
-
     private static String id_3607(Class var0) {
-        int var1 = 1122585373;
-        var1 = Integer.rotateLeft(var1 * 973199667, 9) ^ -251921177;
-        var1 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var1;
-        int var2 = var1 ^ -1729075330;
-        if ((var2 ^ var1) != -1729075330) {
-            int var10000 = (-635884445 ^ var1) - -1763929731;
-        }
-
         return var0.getSimpleName();
     }
 
     private static class_2680 id_3606(class_638 var0, class_2338 var1) {
-        int var2 = -762655742;
-        var2 = Integer.rotateLeft(var2 * 336667507, 11) ^ 1362469399;
-        var2 = Integer.rotateLeft((var1 != null ? System.identityHashCode(var1) : 0) ^ var2, 9);
-        int var3 = var2 ^ -2062864234;
-        if ((var3 ^ var2) != -2062864234) {
-            int var10000 = (1468136596 ^ var2) + -2070001822;
-        }
-
         return var0.method_8320(var1);
     }
 
     private static float id_3600(class_1297 var0, class_4050 var1) {
-        int var2 = 220196928;
-        var2 = Integer.rotateLeft(var2 * 1694190079, 7) ^ 2098339659;
-        int var3 = var2 ^ -1640658230;
-        if ((var3 ^ var2) != -1640658230) {
-            int var10000 = (-1825932662 ^ var2) + 996611726;
-        }
-
         return var0.method_18381(var1);
     }
 
     private static int id_3609(int var0) {
-        int var1 = -1564884168;
-        var1 = Integer.rotateLeft(var1 * -1980831217, 10) ^ 251176983;
-        var1 = var0 ^ var1;
-        int var2 = var1 ^ 597074437;
-        if ((var2 ^ var1) != 597074437) {
-            int var10000 = (-2127601347 ^ var1) - -2119597352;
-        }
-
         return Integer.reverse(var0);
     }
 
     private static String id_3608(String var0, int var1, int var2, int var3) {
-        int var4 = -1885069484;
-        var4 = Integer.rotateLeft(var4 * 1803351979, 16) ^ 414272961;
-        var4 = var1 ^ var4;
-        var4 = Integer.rotateLeft(var2 ^ var4, 5);
-        int var5 = var4 ^ -1196222875;
-        if ((var5 ^ var4) != -1196222875) {
-            int var10000 = (924256561 ^ var4) + -1066929762;
-        }
-
         return id_3635(var0, var1, var2, var3);
     }
 
     private static double id_3597(class_746 var0) {
-        int var1 = 1781448533;
-        var1 = Integer.rotateLeft(var1 * -1637873955, 12) ^ -681758908;
-        int var2 = var1 ^ 1807926423;
-        if ((var2 ^ var1) != 1807926423) {
-            int var10000 = (32275394 ^ var1) + 872466411;
-        }
-
         return var0.method_23318();
     }
 
@@ -1026,71 +672,15 @@ public final class Cls_187 {
         return var0.split("\u0004\u001b", -1);
     }
 
-    private static CallSite id_1048(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            int var15 = -1928448717;
-            var15 = Integer.rotateLeft(var15 * 915782207, 17) ^ 1775270144;
-            var15 = Integer.rotateLeft((var0 != null ? System.identityHashCode(var0) : 0) ^ var15, 26);
-            var15 = Integer.rotateRight(var4 ^ var15, 3);
-            int var16 = var15 ^ -835517835;
-            if ((var16 ^ var15) != -835517835) {
-                int var10000 = (1128085318 ^ var15) - 1404849609;
-            }
-
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.reverse((var4 ^ id_3579 ^ var1.hashCode() ^ var5 + id_3580 + var8 * -56246933) + id_3579) ^ id_3580);
-            }
-
-            String[] var9 = id_3589(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var17) {
-            throw new BootstrapMethodError(var17);
-        }
-    }
-
     private static long Cls_496() {
-        int var0 = id_3593.id_3594(1527298511);
-        int var1 = var0 ^ -626741703;
-        if ((var1 ^ var0) != -626741703) {
-            int var10000 = (Integer.rotateRight(-2119428106 ^ var0, 3) - -1204517371) * -2119428105;
-        }
-
         return System.currentTimeMillis();
     }
 
     private static class_4050 id_3598(class_746 var0) {
-        int var1 = 222127310;
-        var1 = Integer.rotateLeft(var1 * 982956863, 8) ^ -729206858;
-        var1 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var1;
-        int var2 = var1 ^ -583691865;
-        if ((var2 ^ var1) != -583691865) {
-            int var10000 = (-804719255 ^ var1) + -867373596;
-        }
-
         return var0.method_18376();
     }
 
     private static double id_3596(class_746 var0) {
-        int var1 = -1088121604;
-        var1 = Integer.rotateLeft(var1 * -1936067727, 28) ^ 1092146930;
-        var1 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var1;
-        int var2 = var1 ^ -1988587408;
-        if ((var2 ^ var1) != -1988587408) {
-            int var10000 = (912000140 ^ var1) + 2055426578;
-        }
-
         return var0.method_23321();
     }
 
@@ -1104,14 +694,6 @@ public final class Cls_187 {
     }
 
     private static String id_3635(String var0, int var1, int var2, int var3) {
-        int var6 = -1729675371;
-        var6 = Integer.rotateLeft(var6 * 239594797, 28) ^ 2008249505;
-        var6 = Integer.rotateRight(var3 ^ var6, 8);
-        int var7 = var6 ^ 706126605;
-        if ((var7 ^ var6) != 706126605) {
-            int var10000 = (-1292788584 ^ var6) - 1436865953;
-        }
-
         char[] var4 = var0.toCharArray();
 
         for (int var5 = 0; var5 < var4.length; var5++) {
@@ -1126,24 +708,10 @@ public final class Cls_187 {
     }
 
     private static boolean id_3599() {
-        int var0 = 1214763053;
-        var0 = Integer.rotateLeft(var0 * -214400871, 14) ^ -1140808560;
-        int var1 = var0 ^ -340626569;
-        if ((var1 ^ var0) != -340626569) {
-            int var10000 = (-1546280102 ^ var0) - -862487660;
-        }
-
         return Cls_834.id_0025();
     }
 
     private static boolean id_3610(class_2680 var0) {
-        int var1 = 1538470342;
-        var1 = Integer.rotateLeft(var1 * 655519661, 26) ^ -1699987391;
-        int var2 = var1 ^ -311337645;
-        if ((var2 ^ var1) != -311337645) {
-            int var10000 = (-1228772203 ^ var1) + 663707290;
-        }
-
         return var0.method_51367();
     }
 

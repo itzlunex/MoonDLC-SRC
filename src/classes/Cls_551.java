@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public class Cls_551 extends Cls_395 {
     private final Cls_721 Cls_653;
     private final float Cls_111;
@@ -10,8 +8,6 @@ public class Cls_551 extends Cls_395 {
         this.Cls_653 = var1;
         this.Cls_111 = var2;
     }
-
-
 
     public Cls_721 id_4565() {
         return this.Cls_653;

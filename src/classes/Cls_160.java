@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_3675;
 
 public class Cls_160 extends Cls_797 {
@@ -24,8 +18,6 @@ public class Cls_160 extends Cls_797 {
     private long id_2996 = 0L;
     private boolean id_2409 = false;
     private boolean id_2997 = false;
-    private static final int hbr42460erbp9 = 777084754;
-    private static final int eb7sfjk5 = -148012695;
 
     public Cls_160(IModule var1, Cls_539 var2) {
         this.id_2994 = var1;
@@ -36,8 +28,6 @@ public class Cls_160 extends Cls_797 {
         this.id_2991 = new Cls_740(90L, Cls_546.id_0201);
         this.id_2992 = new Cls_740(500L, Cls_546.id_0201);
     }
-
-
 
     public boolean id_2998() {
         return this.id_2997;
@@ -88,33 +78,6 @@ public class Cls_160 extends Cls_797 {
         }
     }
 
-    private static CallSite kas8w6oq8o(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ hbr42460erbp9 ^ var1.hashCode()) + var5 + eb7sfjk5 + var8 ^ hbr42460erbp9, 17) + eb7sfjk5
-                );
-            }
-
-            String[] var9 = gp3c18ekbj6(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     public void id_3004(Cls_128 var1) {
         this.id_3005(var1, 1.0F);
     }
@@ -153,7 +116,6 @@ public class Cls_160 extends Cls_797 {
         if (!var7.isEmpty()) {
             float var8 = Cls_295.id_2372.id_1295(6.5F).id_0234(var7);
             float var9 = Math.max(13.0F, var8 + 6.0F);
-            float var10 = 11.0F;
             float var11 = this.id_0245 + 6.0F;
             Cls_349 var12 = this.id_2997 ? Cls_312.id_1988 : (var4 ? new Cls_349(180.0F, 180.0F, 185.0F, 255.0F) : new Cls_349(100.0F, 100.0F, 105.0F, 255.0F));
             var1.drawCenteredText(Cls_295.id_2372.id_1295(6.5F), var7, var6 + var9 / 2.0F, var11 + 2.5F, var12.id_0251(var3));
@@ -386,18 +348,5 @@ public class Cls_160 extends Cls_797 {
 
     public Cls_539 id_3017() {
         return this.id_2995;
-    }
-
-    private static String[] gp3c18ekbj6(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

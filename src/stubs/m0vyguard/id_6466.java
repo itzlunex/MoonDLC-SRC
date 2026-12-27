@@ -10,5 +10,4 @@ public final class id_6466 {
     public static boolean UpwardPearlModule(int a, int b) {
         return false;
     }
-
 }

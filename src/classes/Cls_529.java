@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,17 +13,12 @@ import net.minecraft.class_2960;
 import net.minecraft.class_3532;
 import net.minecraft.class_7833;
 import net.minecraft.class_7923;
-import us.movy.moondlc.Moondlc;
 
 public class Cls_529 extends Cls_797 implements Cls_341 {
     public static final float id_8571 = 185.0F;
     public static final float id_8572 = 24.0F;
     public static final float id_4268 = 250.0F;
     public static final float id_8573 = 226.0F;
-    private static final float id_8574 = 8.0F;
-    private static final float id_5441 = 10.0F;
-    private static final float id_1110 = 6.0F;
-    private static final float id_5667 = 9.0F;
     private static Cls_349 id_3111 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
     private static Cls_349 id_6883 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
     private static Cls_349 id_7611 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
@@ -76,8 +65,6 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
     private boolean id_6860 = false;
     private float id_0950;
     private float id_3781;
-    private static final int bw5gsg3zpe53x = -1702690493;
-    private static final int z89oi6u = -641823139;
 
     public Cls_529(Cls_160 var1, Cls_445 var2, float var3, float var4) {
         this.id_8580 = var1;
@@ -95,8 +82,6 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
         this.id_8597.id_0260("Search blocks...");
         this.id_8597.Cls_144(new Cls_349(30.0F, 30.0F, 35.0F, 255.0F));
     }
-
-
 
     private float Cls_213(Cls_128 var1, Cls_528 var2, float var3, float var4, float var5, float var6, Cls_349 var7, boolean var8) {
         float var9 = (var2.id_3350() - var2.id_2248()) / (var2.id_2254() - var2.id_2248());
@@ -270,10 +255,6 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                     if (var34 == this.id_8591) {
                         float var36 = var30 + 16.0F;
                         float var37 = 42.0F;
-                        float var38 = 9.0F;
-                        float var15 = var36 + var37 + 5.0F;
-                        float var16 = 9.0F;
-                        float var17 = var15 + var38 + 4.0F;
                         if (this.id_8593 == 0) {
                             this.id_8592[1] = class_3532.method_15363(((float)var1 - var26) / var28, 0.0F, 1.0F);
                             this.id_8592[2] = 1.0F - class_3532.method_15363(((float)var3 - var36) / var37, 0.0F, 1.0F);
@@ -1391,33 +1372,6 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
 
     public boolean Cls_697() {
         return this.id_1130;
-    }
-
-    private static CallSite u8bnh3o4ftl13(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ bw5gsg3zpe53x ^ var1.hashCode() ^ var5 + z89oi6u + var8 * 137110573) + bw5gsg3zpe53x) ^ z89oi6u
-                );
-            }
-
-            String[] var9 = qpl6ebhcfi2(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] qpl6ebhcfi2(String var0) {

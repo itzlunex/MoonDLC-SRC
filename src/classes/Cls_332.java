@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import dev.redstones.mediaplayerinfo.IMediaSession;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.class_1044;
@@ -15,17 +9,6 @@ import net.minecraft.class_4587;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_332 extends Cls_248 {
-    private static final float id_5982 = 138.0F;
-    private static final float id_5983 = 70.0F;
-    private static final float id_5984 = 54.0F;
-    private static final float id_5985 = 38.0F;
-    private static final float id_1521 = 6.5F;
-    private static final float id_5986 = 6.5F;
-    private static final float id_5987 = 49.0F;
-    private static final float id_2370 = 7.6F;
-    private static final float id_5988 = 6.2F;
-    private static final float id_5989 = 5.8F;
-    private static final float id_5990 = 2.4F;
     private final Cls_054 id_5991 = new Cls_054();
     private final Cls_054 id_5992 = new Cls_054();
     private final Cls_054 Cls_478 = new Cls_054();
@@ -37,8 +20,6 @@ public class Cls_332 extends Cls_248 {
     private final Cls_619 id_5997;
     private final Cls_619 id_5998;
     private final Cls_454 id_5999;
-    private static final int t82whxz4awbm = -1042349365;
-    private static final int btfo12huxv = -1354923020;
 
     @Override
     public String getName() {
@@ -63,8 +44,6 @@ public class Cls_332 extends Cls_248 {
         this.id_1771(this.id_5999);
         Cls_092.id_1921().id_2266(new Cls_775(v -> this.id_6001((Cls_190)v)));
     }
-
-
 
     private void id_6002(Cls_771 var1) {
         boolean var2 = var1.id_6003.getMedia().isPlaying();
@@ -300,33 +279,6 @@ public class Cls_332 extends Cls_248 {
 
     private void id_6010(class_4587 var1, Cls_148 var2, String var3, float var4, float var5, float var6, float var7, float var8) {
         var2.id_1792(var1, var3, var4, var5 - var6 / 2.0F + 0.75F, var6, new Color(255, 255, 255, Math.round(255.0F * var7 * var8)), 0.0F);
-    }
-
-    private static CallSite m31tlvb853byg(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ t82whxz4awbm ^ var1.hashCode()) + var5 + btfo12huxv + var8 ^ t82whxz4awbm, 13) + btfo12huxv
-                );
-            }
-
-            String[] var9 = do5wmz9dp784(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] do5wmz9dp784(String var0) {

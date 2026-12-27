@@ -3,11 +3,6 @@ package us.m0vy.moondlc.m0vyguard;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,11 +19,10 @@ import net.minecraft.class_310;
 import net.minecraft.class_3298;
 import net.minecraft.class_3300;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import us.movy.moondlc.mixin.accessors.NativeImageAccessor;
 
 public class Cls_298 {
-    private static Logger id_5549;
+    private static Logger id_5549 = org.slf4j.LoggerFactory.getLogger("moondlc/atlas");
     private static List<Cls_298> id_5550 = new java.util.concurrent.CopyOnWriteArrayList<>();
     private final Map<class_2960, Cls_756> id_5551 = new HashMap<>();
     private final List<Cls_671> id_5552 = new ArrayList<>();
@@ -36,15 +30,11 @@ public class Cls_298 {
     private boolean id_1244 = false;
     private final int id_5554;
     private final int id_5555;
-    private static final int gzjrcm37ao = -2015516943;
-    private static final int bh5j9xxyo6 = 775435338;
 
     private Cls_298(int var1, int var2) {
         this.id_5554 = var1;
         this.id_5555 = var2;
     }
-
-
 
     public static Cls_298 id_5556(int var0, int var1) {
         for (Cls_298 var3 : id_5550) {
@@ -260,33 +250,6 @@ public class Cls_298 {
 
     public boolean id_5557() {
         return this.id_1244;
-    }
-
-    private static CallSite auhepkph1(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ gzjrcm37ao ^ var1.hashCode()) + var5 + bh5j9xxyo6 + var8 ^ gzjrcm37ao, 3) + bh5j9xxyo6
-                );
-            }
-
-            String[] var9 = x365snth4s(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[3], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[3], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public static Cls_756 id_5565(class_2960 var0) {

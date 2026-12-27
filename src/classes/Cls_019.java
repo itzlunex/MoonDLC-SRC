@@ -4,12 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -20,8 +14,6 @@ public class Cls_019 extends Cls_241 {
     private boolean id_0514;
     private int id_0515;
     private boolean id_0516 = false;
-    private static final int y0d4y47u = 1232132782;
-    private static final int ae1r08bl = 1472341217;
 
     public Cls_019(Cls_570 var1, String var2, String var3) {
         super(var1, var2);
@@ -38,8 +30,6 @@ public class Cls_019 extends Cls_241 {
     public Cls_019(Cls_570 var1, String var2, BooleanSupplier var3) {
         super(var1, var2, var3);
     }
-
-
 
     @Override
     public void id_0470(JsonElement var1) {
@@ -140,44 +130,6 @@ public class Cls_019 extends Cls_241 {
 
     public boolean id_0527() {
         return this.id_0516;
-    }
-
-    private static CallSite w4tcqiqpqnjyn(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ y0d4y47u ^ var1.hashCode()) + var5 + ae1r08bl + var8 ^ y0d4y47u, 19) + ae1r08bl);
-            }
-
-            String[] var9 = pyqxlmav9mr8pv(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[2], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[1], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[1], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-    private static String[] pyqxlmav9mr8pv(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public Cls_019 id_0528(boolean var1) {

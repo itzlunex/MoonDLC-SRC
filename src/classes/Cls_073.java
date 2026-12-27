@@ -4,12 +4,6 @@ import com.mojang.blaze3d.platform.GlStateManager.class_4534;
 import com.mojang.blaze3d.platform.GlStateManager.class_4535;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_10142;
 import net.minecraft.class_1309;
 import net.minecraft.class_243;
@@ -25,12 +19,6 @@ import org.joml.Quaternionf;
 public class Cls_073 extends Cls_493 {
     private float Cls_789 = 0.0F;
     private float Cls_287 = 0.0F;
-    private static final int id_1490 = 2056698235;
-    private static final int id_1491 = 1049260738;
-    private static final int ycsa13he8 = -996202227;
-    private static final int p2p0x1933g = 1318057947;
-
-
 
     private void Cls_626(class_287 var1, class_4587 var2, float var3, float var4, float var5, float var6, int var7, float var8, float var9, float var10) {
         var2.method_22903();
@@ -239,137 +227,39 @@ public class Cls_073 extends Cls_493 {
         var1.method_22918(var2, var12, var13, var14).method_1336(var15, var16, var17, var18);
     }
 
-    private static CallSite er9ehkzgdtfl(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ ycsa13he8 ^ var1.hashCode() ^ var5 + p2p0x1933g + var8 * -1289447301) + ycsa13he8) ^ p2p0x1933g
-                );
-            }
-
-            String[] var9 = j7rzlx02d5c34y(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     private static String[] j7rzlx02d5c34y(String var0) {
         return var0.split("\u0004\u0018", -1);
     }
 
     private Color id_1502(class_1309 var1) {
-        int var8 = id_0478.id_1503(-1288031223);
-        var8 = Integer.rotateLeft(System.identityHashCode(this) ^ var8, 18);
-        var8 = (var1 != null ? System.identityHashCode(var1) : 0) ^ var8;
-        int var9 = var8 ^ 659855647;
-        if ((var9 ^ var8) != 659855647) {
-            int var10000 = (Integer.rotateRight(-1804686058 ^ var8, 5) - -37448475) * -1804686057;
-        }
-
         Color var2 = id_1504().id_1505();
         if (var1.field_6235 > 0) {
             Color var3 = new Color(
-                id_1506(-528880116) ^ 813145848, -1663569127 + 1663569177, Integer.reverse(-528560443) ^ -1552712139, Integer.rotateLeft(734199212 ^ 742063532, 13)
+                id_1506(-528880116) ^ 813145848, 50, 50, 255
             );
-            float var4 = var1.field_6235 / Float.intBitsToFloat(-1426820965 - 1775530139);
+            float var4 = var1.field_6235 / 10.0F;
             int var5 = (int)(var3.getRed() * var4 + var2.getRed() * (1.0F - var4));
             int var6 = (int)(var3.getGreen() * var4 + var2.getGreen() * (1.0F - var4));
             int var7 = (int)(id_1507(var3) * var4 + var2.getBlue() * (1.0F - var4));
-            return new Color(var5, var6, var7, 1173344080 + -1173343825);
+            return new Color(var5, var6, var7, 255);
         } else {
             return var2;
         }
     }
 
     private static TargetEspModule id_1504() {
-        int var0 = id_0478.id_1503(-1174407638);
-        int var1 = var0 ^ -1628596695;
-        if ((var1 ^ var0) != -1628596695) {
-            int var10000 = Integer.rotateRight(655515651 ^ var0, 7) + -1080606824;
-        }
-
         return TargetEspModule.Cls_479();
     }
 
     private static int id_1507(Color var0) {
-        int var1 = -778346892;
-        var1 = Integer.rotateLeft(var1 * -1458915599, 5) ^ 1885983627;
-        var1 = Integer.rotateLeft((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 10);
-        int var2 = var1 ^ -360834020;
-        if ((var2 ^ var1) != -360834020) {
-            int var10000 = (1004880488 ^ var1) - -551810349;
-        }
-
         return var0.getBlue();
     }
 
-    private static CallSite id_1508(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            int var15 = -267671771;
-            var15 = Integer.rotateLeft(var15 * 1080301329, 18) ^ -748547505;
-            var15 = Integer.rotateLeft((var1 != null ? System.identityHashCode(var1) : 0) ^ var15, 27);
-            var15 = (var2 != null ? System.identityHashCode(var2) : 0) ^ var15;
-            int var16 = var15 ^ 383173611;
-            if ((var16 ^ var15) != 383173611) {
-                int var10000 = (-421698354 ^ var15) - 745800312;
-            }
-
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.reverse((var4 ^ id_1490 ^ var1.hashCode() ^ var5 + id_1491 + var8 * 1638625843) + id_1490) ^ id_1491);
-            }
-
-            String[] var9 = id_1509(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var17) {
-            throw new BootstrapMethodError(var17);
-        }
-    }
-
     private static String[] id_1509(String var0) {
-        int var1 = id_0478.id_1503(1644499358);
-        var1 = Integer.rotateLeft((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 13);
-        int var2 = var1 ^ 1751387330;
-        if ((var2 ^ var1) != 1751387330) {
-            int var10000 = (Integer.rotateLeft(174136668 ^ var1, 4) - 1176513887) * 174136669;
-        }
-
         return var0.split("\u0001\u0015", -1);
     }
 
     private static int id_1506(int var0) {
-        int var1 = 769466435;
-        var1 = Integer.rotateLeft(var1 * -914061987, 14) ^ 1424497845;
-        var1 = Integer.rotateLeft(var0 ^ var1, 3);
-        int var2 = var1 ^ 454394745;
-        if ((var2 ^ var1) != 454394745) {
-            int var10000 = (919118650 ^ var1) - 566751503;
-        }
-
         return Integer.reverse(var0);
     }
 }

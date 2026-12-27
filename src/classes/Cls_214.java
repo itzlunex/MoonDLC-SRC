@@ -2,18 +2,10 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.function.BooleanSupplier;
 
 public class Cls_214 extends Cls_241 implements Cls_527 {
     private boolean id_4414;
-    private static final int tstdhoixx0 = -1914325909;
-    private static final int lpx4f6v12bhj = -518136397;
 
     public Cls_214(Cls_570 var1, String var2) {
         super(var1, var2);
@@ -30,8 +22,6 @@ public class Cls_214 extends Cls_241 implements Cls_527 {
     public Cls_214(Cls_570 var1, String var2, String var3, BooleanSupplier var4) {
         super(var1, var2, var4);
     }
-
-
 
     @Override
     public void nt() {
@@ -81,33 +71,6 @@ public class Cls_214 extends Cls_241 implements Cls_527 {
 
     public void ESPModule(boolean var1) {
         this.id_4415(var1);
-    }
-
-    private static CallSite ecus1uo0(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ tstdhoixx0 ^ var1.hashCode() ^ var5 + lpx4f6v12bhj + var8 * -782833427) + tstdhoixx0) ^ lpx4f6v12bhj
-                );
-            }
-
-            String[] var9 = i83ztqb5hp(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public boolean id_0195() {

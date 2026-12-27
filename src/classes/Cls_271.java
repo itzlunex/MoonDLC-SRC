@@ -1,13 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_271 {
     private float lineHeight;
     private float ascender;
     private float descender;
-
-
 
     public float descender() {
         return this.descender;

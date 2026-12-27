@@ -1,29 +1,20 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import java.io.PrintStream;
-import java.lang.invoke.CallSite;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
 import java.lang.invoke.MethodHandles.Lookup;
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 
 public class Cls_686 implements PreLaunchEntrypoint {
     private static final int id_10271 = 674668991;
     private static final int id_10272 = 153997147;
-    private static final int id_3824 = 535364478;
-    private static final int id_10273 = 465896109;
-    private static final int pt4yp4079sxca = -646807711;
-    private static final int gpe47zbka = -73193553;
     private static volatile int jv$hjgzqvn2bubf0e;
-
-
 
     public void onPreLaunch() {
         System.setProperty(
-            "java.awt.headless", ndtngaz("碡영헟睹临", -146560124 + 260377633, uow0egaw90nsnoi(1755533881 ^ 1207619244, 16), -1555343165 - 1099335771)
+            "java.awt.headless", ndtngaz("碡영헟睹临", 113817509, uow0egaw90nsnoi(794401941, 16), 1640288360)
         );
         z9gxy5aj(
             System.out,
@@ -32,35 +23,19 @@ public class Cls_686 implements PreLaunchEntrypoint {
                     .concat(
                         ez837x0pk1(
                             "↵\udc1f쵇⯌吆Ͻꔭ㟱裭\ue85b냋\u0fdf惯id_10274鼂䴉皣혬욛◘",
-                            1046646920 ^ -713284553,
+                            -350309185,
                             f10bhq8zl(-598391383) ^ 478212390,
-                            Integer.reverse(-1022818915) ^ -664518485
+                            1640288360
                         )
                     )
                     .concat("ess=false to ensure t"),
-                ndtngaz("穘쑲픜猆䳃鱛id_10275徧င꿂\ue944蟥㣠\ua63did_10276嗊⻧칧\udf3b紹䊐", -1066443462 - 598956759, rr4k13yyc7iip6p(1436266047 ^ 227134475, 27), 555787573 - -1084500787)
+                ndtngaz("穘쑲픜猆䳃鱛id_10275徧င꿂\ue944蟥㣠\ua63did_10276嗊⻧칧\udf3b紹䊐", -1665400221, rr4k13yyc7iip6p(1477599796, 27), 1640288360)
             )
         );
         Cls_808.id_10277();
     }
 
     private static String ndtngaz(String var0, int var1, int var2, int var3) {
-        try {
-            int var6 = 744960220;
-            var6 = Integer.rotateLeft(var6 * 1840739657, 26) ^ 1357972112;
-            var6 = Integer.rotateRight((var0 != null ? System.identityHashCode(var0) : 0) ^ var6, 4);
-            int var7 = var6 ^ 1991534140;
-            if ((var7 ^ var6) != 1991534140) {
-                int var10000 = (1523799776 ^ var6) + -592417369;
-            }
-
-            if ((137 & 0) != 0) {
-                throw new RuntimeException();
-            }
-        } catch (RuntimeException var8) {
-            throw null;
-        }
-
         if (Cls_834.id_0025()) {
             throw null;
         }
@@ -106,35 +81,6 @@ public class Cls_686 implements PreLaunchEntrypoint {
         );
     }
 
-    private static CallSite h64ly0qns(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ pt4yp4079sxca ^ var1.hashCode() ^ var5 + gpe47zbka ^ var8 * 200860651 ^ pt4yp4079sxca, 4)
-                        ^ gpe47zbka
-                );
-            }
-
-            String[] var9 = pko9iawxd6h(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[3], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[3], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     private static String[] pko9iawxd6h(String var0) {
         return var0.split("\u0001\u001f", -1);
     }
@@ -153,40 +99,6 @@ public class Cls_686 implements PreLaunchEntrypoint {
         Object[] var2 = new Object[]{var0, var1};
         jv$wy3ami0xod5(var2, -1092770138);
         return (Integer)jv$ecgg8jjy("ߊ߶\u07b2ި߈ߎ\u07b3ߡܓ܍ܷid_10282݉id_10283\u061cid_10284ם֓ւ֑נփ\u05ecԝ՛բջԄԘԠ", var2, 799353397);
-    }
-
-    private static CallSite t1c1leiqgifx(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            int var15 = -378822583;
-            var15 = Integer.rotateLeft(var15 * -2090341123, 12) ^ 1340519845;
-            var15 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var15;
-            var15 = (var3 != null ? System.identityHashCode(var3) : 0) ^ var15;
-            int var16 = var15 ^ -903508113;
-            if ((var16 ^ var15) != -903508113) {
-                int var10000 = (592326438 ^ var15) + -619243262;
-            }
-
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.reverse((var4 ^ id_3824 ^ var1.hashCode() ^ var5 + id_10273 + var8 * -182922143) + id_3824) ^ id_10273);
-            }
-
-            String[] var9 = bv6l3god4eg0(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var17) {
-            throw new BootstrapMethodError(var17);
-        }
     }
 
     private static int uow0egaw90nsnoi(int var0, int var1) {

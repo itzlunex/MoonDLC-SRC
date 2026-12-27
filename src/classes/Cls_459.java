@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_459 {
     private Cls_459() {
     }
-
-
 
     public static int id_4537(int var0) {
         return id_7900(var0 ^ System.identityHashCode(Cls_459.class) ^ (int)Thread.currentThread().getId() * 450125997);

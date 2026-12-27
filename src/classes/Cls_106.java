@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_106 {
     private Cls_106() {
     }
-
-
 
     private static int id_2222(int var0) {
         return ((var0 ^ var0 >>> 9) * 1241668445 ^ (var0 ^ var0 >>> 9) * 1241668445 >>> 9) * -593239947

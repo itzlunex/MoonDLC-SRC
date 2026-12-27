@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_284;
 import net.minecraft.class_290;
 import net.minecraft.class_2960;
@@ -16,14 +10,10 @@ public class Cls_826 extends Cls_603 implements Cls_144 {
     private class_284 id_3233;
     private class_284 id_11617;
     private class_284 id_8048;
-    private static final int wba1n6yv6 = -468452126;
-    private static final int ykahhb173 = 670657654;
 
     public Cls_826(class_2960 var1) {
         super(var1, class_290.field_1575);
     }
-
-
 
     @Override
     protected void id_9384() {
@@ -51,33 +41,6 @@ public class Cls_826 extends Cls_603 implements Cls_144 {
         this.id_3233.method_1251(1.0F);
         this.id_11617.method_1251(0.0F);
         this.id_8048.method_1249(1.0F, 1.0F, 1.0F);
-    }
-
-    private static CallSite jw37821uk20lxp(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ wba1n6yv6 ^ var1.hashCode() ^ var5 + ykahhb173 + var8 * -2044113667) + wba1n6yv6) ^ ykahhb173
-                );
-            }
-
-            String[] var9 = a458cz60u(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] a458cz60u(String var0) {

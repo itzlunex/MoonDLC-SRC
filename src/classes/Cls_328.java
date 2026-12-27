@@ -1,14 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
 
 public class Cls_328 extends Cls_155 {
     public Cls_328() {
         super("Crimson");
     }
-
-
 
     @Override
     public Color id_0431() {

@@ -2,13 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import javax.imageio.ImageIO;
@@ -28,9 +21,6 @@ public class Cls_760 extends Cls_544 {
     public static boolean id_10938;
     private float id_8444 = 0.0F;
     private float id_0142 = 0.0F;
-    private static final float id_10939 = 22.0F;
-    private static final float id_10940 = 16.0F;
-    private static final float Cls_325 = 0.075F;
     private boolean id_10941 = false;
     private final Cls_462 id_0802 = new Cls_462(1000L, 0.0F, Cls_195.id_3847);
     private String[] id_10942;
@@ -39,22 +29,11 @@ public class Cls_760 extends Cls_544 {
     private boolean id_4589 = true;
     private boolean id_9839 = false;
     private long id_7923 = 0L;
-    private static final long id_10944 = 110L;
-    private static final long id_1998 = 55L;
-    private static final long id_10945 = 3500L;
-    private static final float id_6315 = 190.0F;
-    private static final float id_10946 = 92.0F;
-    private static final float Cls_010 = 28.0F;
-    private static final float id_10947 = 5.0F;
-    private static final int d4p6lhs2skxxx = -531440246;
-    private static final int me9jpgdfrx0i5 = -1972600776;
-
-
 
     @Override
     public void render(Cls_220 var1) {
         Cls_316.ensureLoaded();
-        Cls_099 var2 = Cls_316.Cls_636.id_9859(65.0F);
+        Cls_099 var2 = Cls_316.roundBold.id_9859(65.0F);
         Cls_099 var3 = Cls_316.id_3133.id_9859(16.0F);
         Cls_099 var4 = Cls_316.id_3020.id_9859(10.0F);
         this.id_0802.id_3998(this.id_10941);
@@ -288,32 +267,5 @@ public class Cls_760 extends Cls_544 {
 
     private static String[] ae0p4wrw5o(String var0) {
         return var0.split("\u0004\u0013", -1);
-    }
-
-    private static CallSite rf19dfukt0(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ d4p6lhs2skxxx ^ var1.hashCode()) + var5 + me9jpgdfrx0i5 + var8 ^ d4p6lhs2skxxx, 8) + me9jpgdfrx0i5
-                );
-            }
-
-            String[] var9 = ae0p4wrw5o(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 }

@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.class_1297;
@@ -24,11 +18,6 @@ import net.minecraft.class_3959.class_242;
 import net.minecraft.class_3959.class_3960;
 
 public class Cls_613 implements Cls_595 {
-    private static final int nl6lvl7gcy2h = -1734419758;
-    private static final int l4tk8awr94ck = 1248417773;
-
-
-
     private static boolean id_9475(Predicate var0, class_1297 var1) {
         return var1.method_5863() && var1.method_5805() && !var1.method_7325() && var0.test(var1);
     }
@@ -37,41 +26,7 @@ public class Cls_613 implements Cls_595 {
         return true;
     }
 
-    private static CallSite v2v42d24s1xogr(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ nl6lvl7gcy2h ^ var1.hashCode()) + var5 + l4tk8awr94ck + var8 ^ nl6lvl7gcy2h, 18) + l4tk8awr94ck
-                );
-            }
-
-            String[] var9 = hfedq8i5(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     private static class_2338 id_3043(class_3965 var0) {
-        int var1 = -1129802813;
-        var1 = Integer.rotateLeft(var1 * 877708841, 3) ^ 1744703524;
-        int var2 = var1 ^ 1956566159;
-        if ((var2 ^ var1) != 1956566159) {
-            int var10000 = (-935966900 ^ var1) + 1963500749;
-        }
-
         return var0.method_17777();
     }
 
@@ -81,13 +36,6 @@ public class Cls_613 implements Cls_595 {
     }
 
     private static class_243 id_9478(class_3965 var0) {
-        int var1 = id_9479.id_9480(91871278);
-        var1 = (var0 != null ? System.identityHashCode(var0) : 0) ^ var1;
-        int var2 = var1 ^ -1647139290;
-        if ((var2 ^ var1) != -1647139290) {
-            int var10000 = Integer.rotateLeft(-1733591544 ^ var1, 6) + -2128485837;
-        }
-
         return var0.method_17784();
     }
 
@@ -100,26 +48,10 @@ public class Cls_613 implements Cls_595 {
     }
 
     private static class_240 id_9482(class_3965 var0) {
-        int var1 = id_9479.id_9480(-203849694);
-        var1 = Integer.rotateLeft((var0 != null ? System.identityHashCode(var0) : 0) ^ var1, 6);
-        int var2 = var1 ^ -1727341756;
-        if ((var2 ^ var1) != -1727341756) {
-            int var10000 = Integer.rotateRight(1792236390 ^ var1, 16) - -202002283;
-        }
-
         return var0.method_17783();
     }
 
     private static boolean id_9483(class_243 var0, class_243 var1, class_3965 var2) {
-        int var5 = id_9479.id_9480(-331277130);
-        var5 = (var1 != null ? System.identityHashCode(var1) : 0) ^ var5;
-        var5 = (var2 != null ? System.identityHashCode(var2) : 0) ^ var5;
-        int var6 = var5 ^ 436403219;
-        if ((var6 ^ var5) != 436403219) {
-            int var10000 = Integer.rotateLeft(-163323739 ^ var5, 17) - -694824138;
-            var10000 = (int)(3814916774769781583L ^ var5 ^ 6935687574610101299L);
-        }
-
         if (var2 == null || id_9482(var2) != class_240.field_1332) {
             return false;
         } else if (mc.field_1687 == null) {
@@ -138,15 +70,6 @@ public class Cls_613 implements Cls_595 {
     }
 
     private static class_265 id_9485(class_2680 var0, class_1922 var1, class_2338 var2) {
-        int var3 = 1998812972;
-        var3 = Integer.rotateLeft(var3 * -1759403249, 9) ^ 64856082;
-        var3 = Integer.rotateRight((var0 != null ? System.identityHashCode(var0) : 0) ^ var3, 18);
-        var3 = (var2 != null ? System.identityHashCode(var2) : 0) ^ var3;
-        int var4 = var3 ^ 1553128912;
-        if ((var4 ^ var3) != 1553128912) {
-            int var10000 = (733063932 ^ var3) - 384157509;
-        }
-
         return var0.method_26220(var1, var2);
     }
 
@@ -155,13 +78,6 @@ public class Cls_613 implements Cls_595 {
     }
 
     private static boolean id_9484(class_265 var0) {
-        int var1 = -2016892606;
-        var1 = Integer.rotateLeft(var1 * -679548871, 18) ^ 799762751;
-        int var2 = var1 ^ -62925125;
-        if ((var2 ^ var1) != -62925125) {
-            int var10000 = (2079817721 ^ var1) - -408222228;
-        }
-
         return var0.method_1110();
     }
 

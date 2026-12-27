@@ -1,6 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import net.minecraft.class_332;
 import net.minecraft.class_4587;
 
@@ -14,8 +13,6 @@ public final class Cls_822 {
         this.id_0988 = matrixStack;
         this.id_2619 = partialTicks;
     }
-
-
 
     public class_332 context() {
         return this.id_11608;

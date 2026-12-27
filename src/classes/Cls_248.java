@@ -1,27 +1,16 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.io.Serializable;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Locale;
 import net.minecraft.class_408;
 
 public abstract class Cls_248 extends Cls_541 {
     private long id_4982;
     private float Cls_810;
-    private static final int iuhb2mtg3d = 1149368615;
-    private static final int ejrkmeqlva53p = 1621575632;
 
     protected Cls_248(float var1, float var2) {
         super(var1, var2);
     }
-
-
 
     protected String Cls_684(double var1) {
         return String.format(Locale.US, "%.1f", var1);
@@ -124,35 +113,6 @@ public abstract class Cls_248 extends Cls_541 {
 
     protected boolean id_0232() {
         return this.Cls_810 > 0.01F;
-    }
-
-    private static CallSite ea7mud3yjwv(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ iuhb2mtg3d ^ var1.hashCode() ^ var5 + ejrkmeqlva53p ^ var8 * -498893803 ^ iuhb2mtg3d, 4)
-                        ^ ejrkmeqlva53p
-                );
-            }
-
-            String[] var9 = lbelqtpdr(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     protected float id_1776(float var1, float var2, float var3, float var4) {

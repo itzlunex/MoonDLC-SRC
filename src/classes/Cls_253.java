@@ -1,50 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
-
 public class Cls_253 extends Cls_707 {
-    private static final int btzbhtnbbk1t = 146907339;
-    private static final int obxw2gxz = 317448471;
-
     public Cls_253(float var1, float var2) {
         super(var1, var2);
     }
 
     public Cls_253() {
-    }
-
-
-
-    private static CallSite i2l2zix8lcp1v4(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ btzbhtnbbk1t ^ var1.hashCode()) + var5 + obxw2gxz + var8 ^ btzbhtnbbk1t, 10) + obxw2gxz
-                );
-            }
-
-            String[] var9 = quv0dr4wx(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] quv0dr4wx(String var0) {

@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public class Cls_188 {
     private final Runnable id_3638;
     private final Runnable id_3639;
@@ -10,8 +8,6 @@ public class Cls_188 {
         this.id_3638 = var1;
         this.id_3639 = var2;
     }
-
-
 
     public Runnable id_0272() {
         return this.id_3639;

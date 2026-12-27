@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.google.gson.JsonObject;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -18,8 +12,6 @@ public class Cls_615 extends Cls_211 {
     private boolean id_9539 = false;
     private boolean id_9540 = false;
     private final Cls_323 id_9541 = new Cls_323(250L, Cls_086.id_1740);
-    private static final int qo5y3n4v6 = -440430063;
-    private static final int e6axfs9diw4 = 950979851;
 
     public Cls_615(String var1, String... var2) {
         super(var1);
@@ -57,35 +49,6 @@ public class Cls_615 extends Cls_211 {
         this.id_2242(var2);
     }
 
-
-
-    private static CallSite ywyda40iz9xb2(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ qo5y3n4v6 ^ var1.hashCode()) + var5 + e6axfs9diw4 + var8 ^ qo5y3n4v6, 9) + e6axfs9diw4
-                );
-            }
-
-            String[] var9 = o06oss56nt(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[2], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[1], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[1], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     public void id_9542(boolean var1) {
         this.id_9540 = var1;
     }
@@ -121,19 +84,6 @@ public class Cls_615 extends Cls_211 {
 
     private void id_9546(Cls_641 var1) {
         this.id_9538 = var1;
-    }
-
-    private static String[] o06oss56nt(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     @Override

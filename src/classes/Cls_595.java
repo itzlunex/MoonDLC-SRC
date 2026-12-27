@@ -35,6 +35,5 @@ public interface Cls_595 {
     }
 
     default void Cls_660(String var1) {
-        id_0142.id_0143(var1);
     }
 }

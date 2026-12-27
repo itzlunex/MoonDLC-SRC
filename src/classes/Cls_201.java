@@ -1,12 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_10142;
 import net.minecraft.class_10366;
 import net.minecraft.class_276;
@@ -16,12 +11,12 @@ import net.minecraft.class_290;
 import net.minecraft.class_293.class_5596;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL30;
 import us.movy.moondlc.Moondlc;
 import us.movy.moondlc.mixin.accessors.FramebufferAccessor;
 
 public class Cls_201 implements Cls_412, Cls_079 {
-    private static final float id_4020 = 0.05F;
-    private static final float id_4021 = 0.5F;
     private final Cls_788 id_4022 = new Cls_788(false).setLinear();
     private final Cls_788 Cls_370 = new Cls_788(false).setDownscale(0.5F).setLinear();
     private final Cls_788 id_4023 = new Cls_788(false).setDownscale(0.5F).setLinear();
@@ -31,10 +26,6 @@ public class Cls_201 implements Cls_412, Cls_079 {
     private Cls_189 id_4025;
     private int id_4026;
     private int id_4027;
-    private static final int gw77zaba = -2080378040;
-    private static final int na79m6qr2 = 117459397;
-
-
 
     private int id_0659(float var1, int var2) {
         this.Cls_370.setDownscale(0.5F).setLinear();
@@ -106,15 +97,13 @@ public class Cls_201 implements Cls_412, Cls_079 {
     private void id_4030(class_276 var1) {
         this.id_4022.setDownscale(1.0F).setLinear();
         this.Cls_062(this.id_4022);
-        RenderSystem.disableDepthTest();
-        RenderSystem.depthMask(false);
-        RenderSystem.disableBlend();
-        RenderSystem.setShader(class_10142.field_53880);
-        var1.method_35610();
-        RenderSystem.setShaderTexture(0, var1.method_30277());
-        this.id_4028();
-        var1.method_1242();
-        RenderSystem.setShaderTexture(0, 0);
+        // Blit instead of drawing a quad: the sky is cleared with alpha 0, and position_tex_color
+        // discards such pixels, which left black holes in the copy that then bled into the fog.
+        GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, var1.field_1476);
+        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, this.id_4022.field_1476);
+        GlStateManager._glBlitFrameBuffer(
+            0, 0, var1.field_1482, var1.field_1481, 0, 0, this.id_4022.field_1482, this.id_4022.field_1481, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST
+        );
         this.id_4022.stop();
     }
 
@@ -179,33 +168,6 @@ public class Cls_201 implements Cls_412, Cls_079 {
         var5.method_22912(var1 + var3, var2 + var4, 0.0F).method_22913(1.0F, 0.0F).method_39415(-1);
         var5.method_22912(var1 + var3, var2, 0.0F).method_22913(1.0F, 1.0F).method_39415(-1);
         class_286.method_43433(var5.method_60800());
-    }
-
-    private static CallSite pax3tprls7mn(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ gw77zaba ^ var1.hashCode() ^ var5 + na79m6qr2 ^ var8 * -1014932351 ^ gw77zaba, 23) ^ na79m6qr2
-                );
-            }
-
-            String[] var9 = fmr5fi4q0v3mob(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static String[] fmr5fi4q0v3mob(String var0) {

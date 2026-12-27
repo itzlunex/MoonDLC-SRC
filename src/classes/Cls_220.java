@@ -1,6 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import net.minecraft.class_332;
 
 public class Cls_220 extends Cls_114 {
@@ -14,8 +13,6 @@ public class Cls_220 extends Cls_114 {
         this.Cls_494 = var3;
         this.id_3127 = var4;
     }
-
-
 
     public static Cls_220 of(class_332 var0, int var1, int var2, float var3) {
         return new Cls_220(var0, var1, var2, var3);

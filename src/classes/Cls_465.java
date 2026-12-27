@@ -1,6 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
 import net.minecraft.class_1306;
 import net.minecraft.class_1799;
 import net.minecraft.class_4587;
@@ -19,8 +18,6 @@ public class Cls_465 extends Cls_384 {
         this.id_7937 = var4;
         this.id_7938 = var5;
     }
-
-
 
     public class_1799 id_7939() {
         return this.id_7936;

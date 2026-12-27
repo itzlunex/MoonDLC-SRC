@@ -1,7 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
 import java.util.Stack;
 import net.minecraft.class_4587;
 import org.joml.Matrix4f;
@@ -9,8 +8,6 @@ import org.joml.Vector4f;
 
 public class Cls_506 implements Cls_595 {
     private static Stack id_4469 = new Stack();
-
-
 
     public static void id_2733(class_4587 var0, float var1, float var2, float var3, float var4) {
         float var5 = (float)mc.method_22683().method_4495();

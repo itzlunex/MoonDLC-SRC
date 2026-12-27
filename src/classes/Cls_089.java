@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.time.Duration;
 import java.util.Locale;
 import net.minecraft.class_1306;
@@ -31,52 +25,6 @@ public class Cls_089 implements Cls_595 {
     private float id_1868 = 0.0F;
     private float id_1472;
     private boolean id_1869;
-    private static final int wgamxqot037j = -1432913867;
-    private static final int uus4ozh726 = 1327214038;
-
-
-
-    private static CallSite zuefubum7gc(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ wgamxqot037j ^ var1.hashCode() ^ var5 + uus4ozh726 ^ var8 * 486284879 ^ wgamxqot037j, 9)
-                        ^ uus4ozh726
-                );
-            }
-
-            String[] var9 = t202i6dhktrk1(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[2], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[1], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[1], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-    private static String[] t202i6dhktrk1(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 
     private void id_1870(class_332 var1, int var2, float var3, float var4) {
         if (mc.field_1690.field_1852 != null && mc.field_1690.field_1852.length > var2) {
@@ -345,7 +293,6 @@ public class Cls_089 implements Cls_595 {
                 float var6 = var5.id_1900;
                 float var7 = var5.id_1901 + 27.0F;
                 float var8 = var5.id_1902;
-                float var9 = 22.0F;
                 float var10 = var3.method_6032();
                 float var11 = var3.method_6063();
                 float var12 = var3.method_6067();

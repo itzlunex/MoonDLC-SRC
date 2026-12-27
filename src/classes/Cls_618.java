@@ -1,16 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
-
 public class Cls_618 extends Cls_723 {
-    private static final int uqqn0ue = 1930452606;
-    private static final int desrgas = 691589416;
-
     public Cls_618(float var1, float var2) {
         super(var1, var2);
     }
@@ -18,35 +8,8 @@ public class Cls_618 extends Cls_723 {
     public Cls_618() {
     }
 
-
-
     private static String[] oglzxqwwf(String var0) {
         return var0.split("\u0001\u0010", -1);
-    }
-
-    private static CallSite gumrcytm(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ uqqn0ue ^ var1.hashCode()) + var5 + desrgas + var8 ^ uqqn0ue, 4) + desrgas);
-            }
-
-            String[] var9 = oglzxqwwf(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     @Override

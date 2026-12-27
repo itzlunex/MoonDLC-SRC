@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -39,8 +33,6 @@ public class Cls_231 extends Cls_248 {
     private final Cls_650 id_2885 = new Cls_650("Hide on Lyrics", false);
     private final Cls_619 id_4753 = new Cls_619("Logo Side", List.of("Left", "Right"), "Left");
     private final Cls_454 id_4754 = new Cls_454("Widget Size", 0.6F, 1.5F, 0.05F, this.id_1768().getScale(), "%.1f");
-    private static final int i2y8m40oo = 1791641745;
-    private static final int yov3nk5r3igz2 = 220685327;
 
     @Override
     public String getName() {
@@ -56,8 +48,6 @@ public class Cls_231 extends Cls_248 {
         this.id_1771(this.id_4753);
         this.id_1771(this.id_4754);
     }
-
-
 
     private void id_4756(
         class_4587 var1,
@@ -174,15 +164,6 @@ public class Cls_231 extends Cls_248 {
     public void id_1772(class_4587 var1) {
         if (mc.field_1724 != null) {
             float var2 = this.id_1773();
-            float var3 = 15.0F;
-            float var4 = 5.0F;
-            float var5 = 6.5F;
-            float var6 = 7.5F;
-            float var7 = 2.5F;
-            float var8 = 5.0F;
-            float var9 = 1.0F;
-            float var10 = 8.0F;
-            float var11 = 4.0F;
             float var12 = this.id_1778(this.id_1768().getX());
             float var13 = this.id_1778(this.id_1768().getY());
             this.id_2186 = class_3532.method_16439(0.1F, this.id_2186, mc.method_47599());
@@ -407,35 +388,6 @@ public class Cls_231 extends Cls_248 {
             float var21 = var3 + (var4 - var17) / 2.0F;
             Color var22 = var15 == 1 ? var14 : var13;
             Cls_058.id_1192.id_1790(var1, var16, var21, var7, var17, 0.6F, var22);
-        }
-    }
-
-    private static CallSite z9ynmf42am(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ i2y8m40oo ^ var1.hashCode() ^ var5 + yov3nk5r3igz2 ^ var8 * 1536734469 ^ i2y8m40oo, 18)
-                        ^ yov3nk5r3igz2
-                );
-            }
-
-            String[] var9 = rg5gvozw(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
         }
     }
 }

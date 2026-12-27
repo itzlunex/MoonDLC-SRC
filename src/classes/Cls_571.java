@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1799;
@@ -18,18 +12,11 @@ import net.minecraft.class_408;
 import net.minecraft.class_4587;
 
 public class Cls_571 extends Cls_248 {
-    private static final float id_2244 = 4.0F;
-    private static final float id_9181 = 4.0F;
-    private static final float id_5532 = 16.0F;
-    private static final float id_6052 = 4.0F;
-    private static final float id_9182 = 13.0F;
     private final List Cls_315 = new ArrayList();
     private final Cls_619 id_9183 = new Cls_619("Orientation", List.of("Horizontal", "Vertical"), "Horizontal");
     private final Cls_619 id_9184 = new Cls_619("Durability", List.of("Percent", "Bar", "None"), "Percent");
     private final Cls_619 id_9185 = new Cls_619("Show Offhand", List.of("Enabled", "Disabled"), "Disabled");
     private final Cls_454 id_9186 = new Cls_454("Widget Size", 0.6F, 1.5F, 0.05F, this.id_1768().getScale(), "%.1f");
-    private static final int idz3at0 = -488045991;
-    private static final int kivscwoai2f7h = 1360326689;
 
     @Override
     public String getName() {
@@ -44,8 +31,6 @@ public class Cls_571 extends Cls_248 {
         this.id_1771(this.id_9185);
         this.id_1771(this.id_9186);
     }
-
-
 
     private float id_9187(class_1799 var1) {
         if (!var1.method_7960() && var1.method_7963() && var1.method_7936() > 0) {
@@ -128,46 +113,6 @@ public class Cls_571 extends Cls_248 {
             this.id_1768().setWidth(var14);
             this.id_1768().setHeight(var15);
         }
-    }
-
-    private static CallSite y8wdza9a(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ idz3at0 ^ var1.hashCode() ^ var5 + kivscwoai2f7h + var8 * 1551599545) + idz3at0) ^ kivscwoai2f7h
-                );
-            }
-
-            String[] var9 = cune8pc3(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
-    private static String[] cune8pc3(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private void id_9188(class_332 var1, class_1799 var2, float var3, float var4, float var5, float var6) {

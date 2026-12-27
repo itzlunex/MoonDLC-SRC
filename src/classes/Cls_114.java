@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_10444;
 import net.minecraft.class_128;
 import net.minecraft.class_129;
@@ -29,15 +23,11 @@ import us.movy.moondlc.mixin.accessors.DrawContextAccessor;
 
 public class Cls_114 extends class_332 implements Cls_595 {
     private final class_332 id_2295;
-    private static final int whtt406 = 1005740772;
-    private static final int ptgl43x = -79900057;
 
     protected Cls_114(class_332 var1) {
         super(class_310.method_1551(), ((DrawContextAccessor)var1).getVertexConsumers());
         this.id_2295 = var1;
     }
-
-
 
     public static Cls_114 of(class_332 var0) {
         return new Cls_114(var0);
@@ -142,7 +132,6 @@ public class Cls_114 extends class_332 implements Cls_595 {
     }
 
     public void drawClientRect(float var1, float var2, float var3, float var4, float var5, float var6, float var7) {
-        boolean var8 = true;
         this.drawSquircle(var1, var2, var3, var4, var7, Cls_146.all(6.0F), id_2313.id_2314().id_2315(178.5F));
     }
 
@@ -287,32 +276,5 @@ public class Cls_114 extends class_332 implements Cls_595 {
 
     private static String[] lfcvesp1pryrk(String var0) {
         return var0.split("\u0003\u0014", -1);
-    }
-
-    private static CallSite sqj9vzubff(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ whtt406 ^ var1.hashCode() ^ var5 + ptgl43x ^ var8 * -357052113 ^ whtt406, 10) ^ ptgl43x
-                );
-            }
-
-            String[] var9 = lfcvesp1pryrk(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 }

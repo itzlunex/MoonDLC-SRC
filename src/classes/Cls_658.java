@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
 
@@ -23,8 +17,6 @@ public class Cls_658 {
     private Cls_342 Cls_813;
     private Cls_342 id_1155;
     private boolean id_9963;
-    private static final int dxbr3s7 = 999906984;
-    private static final int pahawzi94dfa = 1849464663;
 
     public String getName() {
         return this.id_9960;
@@ -45,8 +37,6 @@ public class Cls_658 {
     public Cls_658(Cls_019 var1, String var2, String var3) {
         this(var1, var2, var3, Cls_658::id_9965);
     }
-
-
 
     public boolean id_0520() {
         return this.id_2302;
@@ -156,33 +146,6 @@ public class Cls_658 {
         }
 
         return this;
-    }
-
-    private static CallSite h1m41y8p6(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ dxbr3s7 ^ var1.hashCode()) + var5 + pahawzi94dfa + var8 ^ dxbr3s7, 11) + pahawzi94dfa
-                );
-            }
-
-            String[] var9 = qxdtc7nptjc506(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public Cls_740 id_9972() {

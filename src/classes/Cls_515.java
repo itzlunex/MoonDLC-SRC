@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.google.gson.JsonObject;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -15,15 +9,11 @@ import net.minecraft.class_2248;
 public class Cls_515 extends Cls_211 {
     private String id_8502 = "";
     private boolean id_2899;
-    private static final int cgst0f9rjin0g = 1594219671;
-    private static final int smkpnk6 = 987898430;
 
     public Cls_515(String var1, Supplier var2) {
         super(var1);
         this.id_2242(var2);
     }
-
-
 
     public List id_8503(int var1) {
         return new ArrayList();
@@ -43,33 +33,6 @@ public class Cls_515 extends Cls_211 {
 
     @Override
     public void id_1218(JsonObject var1) {
-    }
-
-    private static CallSite hvaqqjuu(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ cgst0f9rjin0g ^ var1.hashCode() ^ var5 + smkpnk6 + var8 * 1600927579) + cgst0f9rjin0g) ^ smkpnk6
-                );
-            }
-
-            String[] var9 = wnwmlh9lqc8v(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public String id_8506() {

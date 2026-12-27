@@ -1,12 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -31,8 +25,6 @@ public class Cls_698 extends Cls_248 {
     private final Cls_619 id_10335 = new Cls_619("Player Heads", List.of("Enabled", "Disabled"), "Enabled");
     private final Cls_619 Cls_196 = new Cls_619("Show Offline", List.of("Enabled", "Disabled"), "Disabled");
     private final Cls_454 id_10336 = new Cls_454("Widget Size", 0.6F, 1.5F, 0.05F, this.id_1768().getScale(), "%.1f");
-    private static final int chw0xi7 = -1281020125;
-    private static final int z9r0878n = 1894259887;
 
     @Override
     public String getName() {
@@ -47,8 +39,6 @@ public class Cls_698 extends Cls_248 {
         this.id_1771(this.Cls_196);
         this.id_1771(this.id_10336);
     }
-
-
 
     private void id_7664(Float var1) {
         this.id_1768().setScale(var1);
@@ -242,30 +232,5 @@ public class Cls_698 extends Cls_248 {
 
     private static boolean id_10341(Entry var0, Cls_608 var1) {
         return var1.rawName().equals(var0.getKey());
-    }
-
-    private static CallSite hgq1zropfpova(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ chw0xi7 ^ var1.hashCode()) + var5 + z9r0878n + var8 ^ chw0xi7, 3) + z9r0878n);
-            }
-
-            String[] var9 = i0xqrvdk(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 }

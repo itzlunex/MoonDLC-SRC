@@ -10,5 +10,4 @@ public final class id_6805 {
     public static boolean id_10479(int a, int b) {
         return a == b;
     }
-
 }

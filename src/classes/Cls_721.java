@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_10444;
 import net.minecraft.class_128;
 import net.minecraft.class_129;
@@ -31,15 +25,11 @@ import us.movy.moondlc.mixin.accessors.DrawContextAccessor;
 
 public class Cls_721 extends class_332 implements Cls_412 {
     private final class_332 id_9981;
-    private static final int j0448guqdz = -2016303036;
-    private static final int wdtpsziwsv2q8 = -1630861040;
 
     protected Cls_721(class_332 var1) {
         super(class_310.method_1551(), ((DrawContextAccessor)var1).getVertexConsumers());
         this.id_9981 = var1;
     }
-
-
 
     public static Cls_721 of(class_332 var0) {
         return new Cls_721(var0);
@@ -86,25 +76,10 @@ public class Cls_721 extends class_332 implements Cls_412 {
     }
 
     public void popMatrix() {
-        int var1 = 378848053;
-        var1 = Integer.rotateLeft(var1 * 818499343, 10) ^ -1081212004;
-        int var2 = var1 ^ 210330386;
-        if ((var2 ^ var1) != 210330386) {
-            int var10000 = (438149159 ^ var1) + -1778974560;
-        }
-
         jmbwxl5m(v7cu6s9e1(this));
     }
 
     public void pushMatrix() {
-        int var1 = -1750441119;
-        var1 = Integer.rotateLeft(var1 * 1284379593, 12) ^ 1689370811;
-        var1 = Integer.rotateRight(System.identityHashCode(this) ^ var1, 15);
-        int var2 = var1 ^ -809721025;
-        if ((var2 ^ var1) != -809721025) {
-            int var10000 = (1477886046 ^ var1) - -48031472;
-        }
-
         this.method_51448().method_22903();
     }
 
@@ -113,14 +88,6 @@ public class Cls_721 extends class_332 implements Cls_412 {
     }
 
     public class_4597 getVertexConsumerProvider() {
-        int var1 = -1017013456;
-        var1 = Integer.rotateLeft(var1 * -1189215221, 27) ^ -517640328;
-        var1 = System.identityHashCode(this) ^ var1;
-        int var2 = var1 ^ 1248184450;
-        if ((var2 ^ var1) != 1248184450) {
-            int var10000 = (-1996205134 ^ var1) + 262481008;
-        }
-
         return ((DrawContextAccessor)this).getVertexConsumers();
     }
 
@@ -142,35 +109,6 @@ public class Cls_721 extends class_332 implements Cls_412 {
 
     public void drawShadow(float var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
         Cls_097.id_0477(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
-    }
-
-    private static CallSite c9cuvq9s(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8]
-                        ^ Integer.rotateLeft(var4 ^ j0448guqdz ^ var1.hashCode() ^ var5 + wdtpsziwsv2q8 ^ var8 * -1775974761 ^ j0448guqdz, 8)
-                        ^ wdtpsziwsv2q8
-                );
-            }
-
-            String[] var9 = hxogjc5yak08(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public void drawRect(float var1, float var2, float var3, float var4, Cls_349 var5) {

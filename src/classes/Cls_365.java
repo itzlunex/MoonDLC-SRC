@@ -2,7 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
 import net.minecraft.class_10142;
 import net.minecraft.class_1657;
 import net.minecraft.class_286;
@@ -19,8 +18,6 @@ import org.joml.Vector4f;
 
 public class Cls_365 implements Cls_595 {
     private static final Cls_603 id_6394 = new Cls_603(class_2960.method_60655("moondlc", "core/texture/data"), class_290.field_1575);
-
-
 
     public void id_3068(
         class_4587 var1, float var2, float var3, float var4, float var5, float var6, Color var7, float var8, float var9, float var10, float var11, int var12

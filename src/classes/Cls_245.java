@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_245 {
     private Cls_245() {
     }
-
-
 
     public static int id_2143(int var0) {
         int var10000 = Integer.rotateLeft(var0 ^ (int)System.nanoTime(), 20) * 1660502463;

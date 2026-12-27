@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.nio.ByteBuffer;
 import java.util.Objects;
 import net.minecraft.class_3532;
@@ -23,9 +17,7 @@ public class Cls_574 {
     private final float id_9195;
     private final float id_5101;
     private final float id_7999;
-    private static ByteBuffer id_2360;
-    private static final int qpz678ub = -793557865;
-    private static final int dlt0t8gz08ns = 82763719;
+    private static ByteBuffer id_2360 = ByteBuffer.allocateDirect(4);
 
     public Cls_574(float var1, float var2, float var3) {
         this(var1, var2, var3, 255.0F);
@@ -41,8 +33,6 @@ public class Cls_574 {
         this.id_5101 = var3;
         this.id_7999 = var4;
     }
-
-
 
     public String id_4675() {
         return String.format("RGBA(%.1f, %.1f, %.1f, %.1f)", this.id_8345, this.id_9195, this.id_5101, this.id_7999);
@@ -119,33 +109,6 @@ public class Cls_574 {
         return (var1 & 0xFF) << 24 | (var2 & 0xFF) << 16 | (var3 & 0xFF) << 8 | var4 & 0xFF;
     }
 
-    private static CallSite id8op221gv(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ qpz678ub ^ var1.hashCode()) + var5 + dlt0t8gz08ns + var8 ^ qpz678ub, 8) + dlt0t8gz08ns
-                );
-            }
-
-            String[] var9 = y3nc7ekh1(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
-    }
-
     public static Cls_574 id_1757(String var0) {
         String var1 = var0.startsWith("#") ? var0.substring(1) : var0;
         if (var1.length() != 6 && var1.length() != 8) {
@@ -157,19 +120,6 @@ public class Cls_574 {
         float var4 = Integer.parseInt(var1.substring(4, 6), 16);
         float var5 = var1.length() == 8 ? Integer.parseInt(var1.substring(6, 8), 16) : 255.0F;
         return new Cls_574(var2, var3, var4, var5);
-    }
-
-    private static String[] y3nc7ekh1(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public float id_9201(Cls_574 var1) {

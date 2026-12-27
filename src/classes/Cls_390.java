@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.class_1713;
@@ -16,14 +10,6 @@ import net.minecraft.class_332;
 import net.minecraft.class_4587;
 
 public class Cls_390 extends Cls_248 {
-    private static final int id_6733 = 9;
-    private static final int id_1487 = 36;
-    private static final float id_6675 = 125.0F;
-    private static final float id_6734 = 16.0F;
-    private static final float id_5907 = 11.0F;
-    private static final float id_6735 = 13.0F;
-    private static final float id_6736 = 0.5F;
-    private static final float id_6737 = 4.0F;
     private final List id_6738 = new ArrayList();
     private final List id_6739 = new ArrayList();
     private float id_0499 = 1.0F;
@@ -35,8 +21,6 @@ public class Cls_390 extends Cls_248 {
     private final Cls_619 id_4690 = new Cls_619("Emotka", List.of("Right", "Left"), "Right");
     private final Cls_619 id_6742 = new Cls_619("Interactive", List.of("Enabled", "Disabled"), "Enabled");
     private final Cls_454 id_1312 = new Cls_454("Widget Size", 0.6F, 1.5F, 0.05F, this.id_1768().getScale(), "%.1f");
-    private static final int xg62hm5j6w = 1476588967;
-    private static final int gtopqlzp = 1222038398;
 
     @Override
     public String getName() {
@@ -52,8 +36,6 @@ public class Cls_390 extends Cls_248 {
         this.id_1771(this.id_1312);
         Cls_092.id_1921().id_2266(new Cls_775(v -> this.id_6744((Cls_190)v)));
     }
-
-
 
     private void id_3448(int var1) {
         if (this.id_6742.id_1782("Enabled") && this.Cls_412() && mc.field_1724 != null && mc.field_1761 != null) {
@@ -324,33 +306,6 @@ public class Cls_390 extends Cls_248 {
             var1.method_51427(var2, 0, 0);
             var1.method_51431(mc.field_1772, var2, 0, 0);
             var5.method_22909();
-        }
-    }
-
-    private static CallSite tbpaeicudml(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ xg62hm5j6w ^ var1.hashCode() ^ var5 + gtopqlzp ^ var8 * -516499627 ^ xg62hm5j6w, 26) ^ gtopqlzp
-                );
-            }
-
-            String[] var9 = e1s5afufnx(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
         }
     }
 }

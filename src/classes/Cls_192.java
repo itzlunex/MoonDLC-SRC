@@ -2,7 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
 import net.minecraft.class_10142;
 import net.minecraft.class_286;
 import net.minecraft.class_287;
@@ -13,8 +12,6 @@ import net.minecraft.class_293.class_5596;
 import org.joml.Matrix4f;
 
 public class Cls_192 {
-
-
     public void id_3723(class_4587 var1, float var2, float var3, float var4, float var5, int var6) {
         Matrix4f var7 = var1.method_23760().method_23761();
         RenderSystem.enableBlend();

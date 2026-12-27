@@ -1,11 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import net.minecraft.class_4587;
 
 public class Cls_431 {
@@ -18,8 +12,6 @@ public class Cls_431 {
     private int id_7303;
     private int id_7304;
     private int ElytraSwapModule;
-    private static final int f2wwkg66j9 = 166834929;
-    private static final int asj65fh = -225224321;
 
     public String getName() {
         return this.id_7302;
@@ -32,8 +24,6 @@ public class Cls_431 {
         this.id_7304 = this.id_5433;
         this.ElytraSwapModule = this.id_7303;
     }
-
-
 
     public void id_1634(int var1) {
         this.id_7303 = var1;
@@ -59,7 +49,6 @@ public class Cls_431 {
     }
 
     public int id_7307() {
-        boolean var1 = true;
         int var2 = 1;
         var2 = var2 * 59 + Float.floatToIntBits(this.id_7308());
         var2 = var2 * 59 + Float.floatToIntBits(this.id_7309());
@@ -200,33 +189,6 @@ public class Cls_431 {
         }
 
         return var1;
-    }
-
-    private static CallSite e0zfrxx4lnzw(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateLeft(var4 ^ f2wwkg66j9 ^ var1.hashCode() ^ var5 + asj65fh ^ var8 * 968682735 ^ f2wwkg66j9, 10) ^ asj65fh
-                );
-            }
-
-            String[] var9 = ooxuhxxdod(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public Cls_323 id_1624() {

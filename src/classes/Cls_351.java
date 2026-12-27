@@ -2,12 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.List;
 import net.minecraft.class_10142;
 import net.minecraft.class_286;
@@ -19,14 +13,6 @@ import net.minecraft.class_293.class_5596;
 import org.joml.Matrix4f;
 
 public class Cls_351 extends Cls_248 {
-    private static final int id_6219 = 40;
-    private static final float id_3786 = 86.0F;
-    private static final float id_6220 = 36.0F;
-    private static final float id_0507 = 16.0F;
-    private static final float id_2382 = 5.0F;
-    private static final float Cls_055 = 31.0F;
-    private static final float id_6221 = 12.0F;
-    private static final float id_6222 = 10.0F;
     private final float[] id_6223 = new float[40];
     private int id_2226;
     private long id_6224;
@@ -34,8 +20,6 @@ public class Cls_351 extends Cls_248 {
     private final Cls_619 id_6226 = new Cls_619("Emotka", List.of("Right", "Left"), "Right");
     private final Cls_619 id_6001 = new Cls_619("Speed Unit", List.of("BPS", "KM/H"), "BPS");
     private final Cls_454 Cls_328 = new Cls_454("Widget Size", 0.6F, 1.5F, 0.05F, this.id_1768().getScale(), "%.1f");
-    private static final int shk3d2e2 = -125335498;
-    private static final int kv98sgl = 15170056;
 
     @Override
     public String getName() {
@@ -49,8 +33,6 @@ public class Cls_351 extends Cls_248 {
         this.id_1771(this.id_6001);
         this.id_1771(this.Cls_328);
     }
-
-
 
     private void Cls_429(Float var1) {
         this.id_1768().setScale(var1);
@@ -157,43 +139,5 @@ public class Cls_351 extends Cls_248 {
 
         class_286.method_43433(var8.method_60800());
         RenderSystem.disableBlend();
-    }
-
-    private static String[] h53mf3tm(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static CallSite cydki5621f82s6(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ shk3d2e2 ^ var1.hashCode()) + var5 + kv98sgl + var8 ^ shk3d2e2, 13) + kv98sgl);
-            }
-
-            String[] var9 = h53mf3tm(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 }

@@ -3,12 +3,6 @@ package us.m0vy.moondlc.m0vyguard;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.function.BooleanSupplier;
 import net.minecraft.class_3532;
 import us.movy.moondlc.Moondlc;
@@ -21,16 +15,12 @@ public final class Cls_747 extends Cls_241 {
     private static float[] id_10809 = new float[0];
     private float[] id_10810;
     private float[] id_10811;
-    private static final int z523xwh012l4 = -1598599300;
-    private static final int jkqkyeqq = -924827418;
 
     public Cls_747(Cls_570 var1, String var2, BooleanSupplier var3) {
         super(var1, var2, var3);
         this.id_10810 = (float[])id_9468.clone();
         this.id_10811 = (float[])id_10809.clone();
     }
-
-
 
     @Override
     public void id_0470(JsonElement var1) {
@@ -49,46 +39,6 @@ public final class Cls_747 extends Cls_241 {
         var1.add("yaw", this.id_10813(this.id_10810));
         var1.add("pitch", this.id_10813(this.id_10811));
         return var1;
-    }
-
-    private static String[] xypr5pqsh9o(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static CallSite u8pubf0bpkbqbx(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ z523xwh012l4 ^ var1.hashCode()) + var5 + jkqkyeqq + var8 ^ z523xwh012l4, 10) + jkqkyeqq
-                );
-            }
-
-            String[] var9 = xypr5pqsh9o(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public float id_10814(id_4756 var1, int var2) {

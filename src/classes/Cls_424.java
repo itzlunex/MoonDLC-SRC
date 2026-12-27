@@ -1,26 +1,16 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.regex.Pattern;
 import net.minecraft.class_3532;
 
 public final class Cls_424 {
     public static int id_7177;
     private static Pattern id_5981 = Pattern.compile("(?i)§[0-9A-FK-OR]");
-    private static final int mquj675z = 1053085587;
-    private static final int s17so0g1pg = -950438445;
 
     private Cls_424() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
-
-
 
     public static int Cls_335(int var0, float var1) {
         return id_3733(id_5162(var0), id_5163(var0), id_5164(var0), Math.round(id_5165(var0) * var1));
@@ -40,33 +30,6 @@ public final class Cls_424 {
 
     public static int id_5163(int var0) {
         return var0 >> 8 & 0xFF;
-    }
-
-    private static CallSite kqy5dn6h(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ mquj675z ^ var1.hashCode() ^ var5 + s17so0g1pg + var8 * 1284018073) + mquj675z) ^ s17so0g1pg
-                );
-            }
-
-            String[] var9 = s630xdc1d(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public static int id_5164(int var0) {
@@ -118,19 +81,6 @@ public final class Cls_424 {
         Cls_259 var5 = var2[var4];
         Cls_259 var6 = var2[var4 == var2.length - 1 ? 0 : var4 + 1];
         return id_7188(var5, var6, var3 / 360.0F * var2.length - var4);
-    }
-
-    private static String[] s630xdc1d(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public static String id_7189(Cls_259 var0) {

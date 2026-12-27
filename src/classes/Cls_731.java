@@ -3,12 +3,6 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.platform.GlStateManager.class_4534;
 import com.mojang.blaze3d.platform.GlStateManager.class_4535;
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.util.Random;
 import net.minecraft.class_10142;
 import net.minecraft.class_1309;
@@ -25,17 +19,10 @@ import org.joml.Matrix4f;
 
 public class Cls_731 extends Cls_493 {
     private static final class_2960 id_3912 = null;
-    private static final long id_10705 = 1500L;
     private final long id_10706 = System.currentTimeMillis();
     private long id_7956 = System.nanoTime();
     private float id_4843;
     private class_1309 id_10707;
-    private static final int id_10708 = 852820163;
-    private static final int id_10709 = -1051244281;
-    private static final int aowdt5oj = -54056838;
-    private static final int xir0ffujle9q = 877181654;
-
-
 
     @Override
     public void id_0448() {
@@ -147,13 +134,6 @@ public class Cls_731 extends Cls_493 {
     }
 
     private static String[] id_8898(String var0) {
-        int var5 = -2101901778;
-        var5 = Integer.rotateLeft(var5 * 1320260967, 17) ^ 1746284494;
-        int var6 = var5 ^ 515634853;
-        if ((var6 ^ var5) != 515634853) {
-            int var10000 = (-1676906357 ^ var5) - 862896853;
-        }
-
         String[] var1 = new String[5];
         int var2 = 0;
 
@@ -179,76 +159,8 @@ public class Cls_731 extends Cls_493 {
         return var1;
     }
 
-    private static CallSite id_6981(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            int var15 = 649863251;
-            var15 = Integer.rotateLeft(var15 * -87117009, 20) ^ -1981213652;
-            var15 = Integer.rotateRight((var3 != null ? System.identityHashCode(var3) : 0) ^ var15, 17);
-            int var16 = var15 ^ -1275287784;
-            if ((var16 ^ var15) != -1275287784) {
-                int var10000 = (-1790933173 ^ var15) + -2084438134;
-            }
-
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(var7[var8] ^ Integer.rotateRight((var4 ^ id_10708 ^ var1.hashCode()) + var5 + id_10709 + var8 ^ id_10708, 9) + id_10709);
-            }
-
-            String[] var9 = id_8898(new String(var7));
-            int var10 = Integer.parseInt(var9[3]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[1], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var17) {
-            throw new BootstrapMethodError(var17);
-        }
-    }
-
     private int id_7579(int var1, float var2) {
-        int var4 = 368323079;
-        var4 = Integer.rotateLeft(var4 * -1515354503, 10) ^ 1672606089;
-        var4 = Integer.rotateRight(System.identityHashCode(this) ^ var4, 14);
-        int var5 = var4 ^ 42581106;
-        if ((var5 ^ var4) != 42581106) {
-            int var10000 = (394106485 ^ var4) - -1502884859;
-        }
-
-        int var3 = class_3532.method_15340(Math.round(var2 * Float.intBitsToFloat(-73695208 + 1206091752)), 0, -1250298660 - -1250298915);
-        return var3 << 683443539 - 683443515 | var1 & (Integer.reverse(1813212538) ^ 1581856713);
-    }
-
-    private static CallSite fu1kt02yk(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ aowdt5oj ^ var1.hashCode() ^ var5 + xir0ffujle9q + var8 * -943477619) + aowdt5oj) ^ xir0ffujle9q
-                );
-            }
-
-            String[] var9 = pyqtw695wuvf8i(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
+        int var3 = class_3532.method_15340(Math.round(var2 * 255.0F), 0, 255);
+        return var3 << 24 | var1 & (16777215);
     }
 }

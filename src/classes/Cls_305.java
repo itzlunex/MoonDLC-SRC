@@ -5,12 +5,6 @@ import com.google.gson.JsonParser;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 
 public class Cls_305 {
     private static Cls_305 INSTANCE = new Cls_305();
@@ -24,14 +18,10 @@ public class Cls_305 {
     private boolean id_0256 = false;
     private float id_5665 = 85.0F;
     public static Cls_349[] id_5666 = new Cls_349[0];
-    private static final int hgs0hd7a48 = -1390518751;
-    private static final int qu1no5tf1i = -1914637339;
 
     public Cls_305() {
         this.id_5667();
     }
-
-
 
     public void id_5668(Cls_703 var1) {
         this.id_5662 = var1;
@@ -40,46 +30,6 @@ public class Cls_305 {
 
     public static Cls_305 id_3012() {
         return INSTANCE;
-    }
-
-    private static String[] cqoyt53b8(String var0) {
-        String[] var1 = new String[4];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 4; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static CallSite sx6uui96q(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ hgs0hd7a48 ^ var1.hashCode()) + var5 + qu1no5tf1i + var8 ^ hgs0hd7a48, 28) + qu1no5tf1i
-                );
-            }
-
-            String[] var9 = cqoyt53b8(new String(var7));
-            int var10 = Integer.parseInt(var9[2]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[0], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[0], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public void id_5669(boolean var1) {

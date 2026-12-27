@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_531 {
     private Cls_531() {
     }
-
-
 
     public static int id_8619(int var0, int var1) {
         return id_8362(var1 - var0 ^ 873566198);

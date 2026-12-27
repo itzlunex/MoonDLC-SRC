@@ -1,15 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_796 {
     private static final int id_2477 = -2071442461;
     private static final int Cls_542 = 1575552902;
 
     private Cls_796() {
     }
-
-
 
     public static int id_3404(int var0, int var1) {
         return (

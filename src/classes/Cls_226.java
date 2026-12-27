@@ -1,12 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public final class Cls_226 {
     private Cls_226() {
     }
-
-
 
     public static int BlockESPModule(int var0) {
         return id_4647(Integer.rotateRight(var0 * -345841947 - System.identityHashCode(Cls_226.class), 6));

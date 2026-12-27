@@ -3,14 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -28,9 +21,7 @@ public class Cls_464 {
     private final String id_7926;
     private final File id_2711;
     private final File id_6376;
-    private static Charset id_4953;
-    private static final int p2yeey441p = 538314062;
-    private static final int hnj3f8g = -1649267616;
+    private static Charset id_4953 = java.nio.charset.StandardCharsets.UTF_8;
 
     public Cls_464(String var1) {
         this.id_7926 = var1;
@@ -42,8 +33,6 @@ public class Cls_464 {
     public Cls_464() {
         this(Cls_096.id_1943);
     }
-
-
 
     private void id_6177() {
         Cls_736[] var1 = new Cls_736[]{new Cls_736("MoonDLC"), new Cls_012().id_2961(), new Cls_287().id_2961(), new Cls_328().id_2961()};
@@ -263,33 +252,6 @@ public class Cls_464 {
         }
 
         return var1;
-    }
-
-    private static CallSite p9l1ubznirf7et(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.reverse((var4 ^ p2yeey441p ^ var1.hashCode() ^ var5 + hnj3f8g + var8 * 1059607779) + p2yeey441p) ^ hnj3f8g
-                );
-            }
-
-            String[] var9 = ci71cnxn(new String(var7));
-            int var10 = Integer.parseInt(var9[1]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[0], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[4], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[4], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     private static boolean id_7931(File var0, String var1) {

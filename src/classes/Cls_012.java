@@ -1,14 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import java.io.InputStream;
 
 public class Cls_012 extends Cls_155 {
     public Cls_012() {
         super("Lavender");
     }
-
-
 
     @Override
     public Color id_0431() {

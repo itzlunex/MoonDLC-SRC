@@ -6,5 +6,4 @@ public final class id_1209 {
     public static int id_11214(int v) {
         return v;
     }
-
 }

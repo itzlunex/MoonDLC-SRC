@@ -2,7 +2,6 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import java.io.InputStream;
 import net.minecraft.class_10142;
 import net.minecraft.class_286;
 import net.minecraft.class_287;
@@ -16,8 +15,6 @@ import org.joml.Vector4f;
 
 public class Cls_483 {
     private static final Cls_603 id_8292 = null;
-
-
 
     public void id_1888(class_4587 var1, float var2, float var3, float var4, float var5, float var6, float var7, Color var8) {
         this.id_8293(var1, var2, var3, var4, var5, new Vector4f(var6, var6, var6, var6), var7, var8);

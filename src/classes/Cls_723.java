@@ -1,7 +1,5 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import java.io.InputStream;
-
 public abstract class Cls_723 implements Cls_086 {
     private float id_0145;
     private float id_1396;
@@ -14,8 +12,6 @@ public abstract class Cls_723 implements Cls_086 {
     public Cls_723() {
         this(-1.0F, 0.0F);
     }
-
-
 
     public float id_4724() {
         return this.id_0145;

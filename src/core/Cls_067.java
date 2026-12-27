@@ -7,12 +7,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.lang.invoke.CallSite;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
-import java.lang.invoke.MutableCallSite;
-import java.lang.invoke.MethodHandles.Lookup;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -34,8 +28,6 @@ public class Cls_067 {
     private final Path id_1371;
     private String id_1372 = "default";
     private long id_1373 = System.currentTimeMillis();
-    private static final int li62ka6l6w = 53924550;
-    private static final int aym3edl9hwtc = -810607676;
 
     private Cls_067() {
         this.id_1371 = Paths.get(Cls_096.id_0220);
@@ -49,8 +41,6 @@ public class Cls_067 {
             throw new RuntimeException("Failed to create config dir", var2);
         }
     }
-
-
 
     public String id_1374() {
         Path var1 = this.id_1371.resolve("last_config.txt");
@@ -464,33 +454,6 @@ public class Cls_067 {
 
     private static String[] vb9t3mcl8v(String var0) {
         return var0.split("\u0004\u0015", -1);
-    }
-
-    private static CallSite trl5xbidbd384(Lookup var0, String var1, MethodType var2, String var3, int var4, int var5, Class var6) throws Throwable {
-        try {
-            char[] var7 = var3.toCharArray();
-
-            for (int var8 = 0; var8 < var7.length; var8++) {
-                var7[var8] = (char)(
-                    var7[var8] ^ Integer.rotateRight((var4 ^ li62ka6l6w ^ var1.hashCode()) + var5 + aym3edl9hwtc + var8 ^ li62ka6l6w, 16) + aym3edl9hwtc
-                );
-            }
-
-            String[] var9 = vb9t3mcl8v(new String(var7));
-            int var10 = Integer.parseInt(var9[0]);
-            ClassLoader var11 = var0.lookupClass().getClassLoader();
-            MethodType var12 = MethodType.fromMethodDescriptorString(var9[3], var11);
-            MethodHandle var13;
-            if (var10 == 0) {
-                var13 = var0.findStatic(var6, var9[2], var12);
-            } else {
-                var13 = var0.findVirtual(var6, var9[2], var12);
-            }
-
-            return new MutableCallSite(var13.asType(var2));
-        } catch (Throwable var15) {
-            throw new BootstrapMethodError(var15);
-        }
     }
 
     public Cls_803 id_1412(String var1) {
