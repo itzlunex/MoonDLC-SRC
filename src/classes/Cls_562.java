@@ -3,12 +3,12 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.function.Consumer;
-import net.minecraft.class_241;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
+import net.minecraft.util.math.Vec2f;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_562 implements Cls_412, Cls_341 {
@@ -61,47 +61,47 @@ public class Cls_562 implements Cls_412, Cls_341 {
         return var0.id_0854(var1, var2);
     }
 
-    private void Cls_484(Cls_021 var1, class_4587 var2) {
+    private void Cls_484(Cls_021 var1, MatrixStack var2) {
         for (Entry var4 : Moondlc.getInstance().getWayPointsManager().id_2493()) {
             String var5 = (String)var4.getKey();
-            class_243 var6 = (class_243)var4.getValue();
-            class_243 var7 = var6.method_1031(0.0, 0.5, 0.0);
-            class_241 var8 = Cls_027.id_0878(var7);
+            Vec3d var6 = (Vec3d)var4.getValue();
+            Vec3d var7 = var6.add(0.0, 0.5, 0.0);
+            Vec2f var8 = Cls_027.id_0878(var7);
             if (var8 != null) {
-                float var9 = (float)mc.field_1724.method_19538().method_1022(var6.method_1031(0.5, 0.5, 0.5));
-                float var10 = class_3532.method_15363(1.0F - var9 / 20.0F, 0.5F, 1.0F);
-                var2.method_22903();
-                var2.method_46416(var8.field_1343, var8.field_1342, 0.0F);
-                var2.method_22905(var10, var10, 1.0F);
-                int var11 = (int)Cls_295.id_2372.id_1295(11.0F).id_0234(var5 + " " + String.format("%.1f", mc.field_1724.method_19538().method_1022(var6)) + "m");
+                float var9 = (float)mc.player.getPos().distanceTo(var6.add(0.5, 0.5, 0.5));
+                float var10 = MathHelper.clamp(1.0F - var9 / 20.0F, 0.5F, 1.0F);
+                var2.push();
+                var2.translate(var8.x, var8.y, 0.0F);
+                var2.scale(var10, var10, 1.0F);
+                int var11 = (int)Cls_295.id_2372.id_1295(11.0F).id_0234(var5 + " " + String.format("%.1f", mc.player.getPos().distanceTo(var6)) + "m");
                 int var12 = -var11 / 2;
                 byte var13 = 5;
                 var1.id_0821()
                     .drawText(
-                        Cls_295.id_2372.id_1295(11.0F), var5 + " " + String.format("%.1f", mc.field_1724.method_19538().method_1022(var6)) + "m", var12, var13, Cls_349.Cls_121
+                        Cls_295.id_2372.id_1295(11.0F), var5 + " " + String.format("%.1f", mc.player.getPos().distanceTo(var6)) + "m", var12, var13, Cls_349.Cls_121
                     );
-                var2.method_22909();
+                var2.pop();
             }
         }
     }
 
-    private void id_9062(Cls_021 var1, class_4587 var2) {
+    private void id_9062(Cls_021 var1, MatrixStack var2) {
         for (Entry var4 : Moondlc.getInstance().getWayPointsManager().id_2493()) {
             String var5 = (String)var4.getKey();
-            class_243 var6 = (class_243)var4.getValue();
-            class_243 var7 = var6.method_1031(0.0, 0.5, 0.0);
-            class_241 var8 = Cls_027.id_0878(var7);
+            Vec3d var6 = (Vec3d)var4.getValue();
+            Vec3d var7 = var6.add(0.0, 0.5, 0.0);
+            Vec2f var8 = Cls_027.id_0878(var7);
             if (var8 != null) {
-                float var9 = (float)mc.field_1724.method_19538().method_1022(var6.method_1031(0.5, 0.5, 0.5));
-                float var10 = class_3532.method_15363(1.0F - var9 / 20.0F, 0.5F, 1.0F);
-                var2.method_22903();
-                var2.method_46416(var8.field_1343, var8.field_1342, 0.0F);
-                var2.method_22905(var10, var10, 1.0F);
-                int var11 = (int)Cls_295.id_2372.id_1295(11.0F).id_0234(var5 + " " + String.format("%.1f", mc.field_1724.method_19538().method_1022(var6)) + "m");
+                float var9 = (float)mc.player.getPos().distanceTo(var6.add(0.5, 0.5, 0.5));
+                float var10 = MathHelper.clamp(1.0F - var9 / 20.0F, 0.5F, 1.0F);
+                var2.push();
+                var2.translate(var8.x, var8.y, 0.0F);
+                var2.scale(var10, var10, 1.0F);
+                int var11 = (int)Cls_295.id_2372.id_1295(11.0F).id_0234(var5 + " " + String.format("%.1f", mc.player.getPos().distanceTo(var6)) + "m");
                 int var12 = -var11 / 2;
                 byte var13 = 5;
                 var1.id_0821().drawRect(var12 - 3, var13 - 3, var11 + 8, Cls_295.id_2372.id_1295(11.0F).id_0239() + 6.0F, new Cls_349(0.0F, 0.0F, 0.0F, 100.0F));
-                var2.method_22909();
+                var2.pop();
             }
         }
     }
@@ -128,14 +128,14 @@ public class Cls_562 implements Cls_412, Cls_341 {
         String var8 = var2.toLowerCase();
         if ("add".equals(var8)) {
             if (var3 == null || var4 == null || var5 == null || var6 == null) {
-                id_0847.id_0850(class_2561.method_30163("Specify name and coordinates (.way add \"name\" x y z)"));
+                id_0847.id_0850(Text.of("Specify name and coordinates (.way add \"name\" x y z)"));
                 return;
             }
 
             try {
                 id_7504(var7, var3, Integer.parseInt(var4), Integer.parseInt(var5), Integer.parseInt(var6));
             } catch (NumberFormatException var14) {
-                id_0847.id_0850(class_2561.method_30163("Coordinates must be numbers"));
+                id_0847.id_0850(Text.of("Coordinates must be numbers"));
             }
         } else if (SwingAnimationModule("\ue31e\ue51f\ue716", id_9066(1960838270) ^ -315174221, 36667355, 949371844).equals(var8)) {
             if (var3 == null) {
@@ -158,11 +158,11 @@ public class Cls_562 implements Cls_412, Cls_341 {
     }
 
     private void id_9051(Cls_021 var1) {
-        class_4587 var2 = var1.id_0821().method_51448();
-        Cls_252 var3 = new Cls_252(class_290.field_1576, var1.id_0821().method_51448());
+        MatrixStack var2 = var1.id_0821().getMatrices();
+        Cls_252 var3 = new Cls_252(VertexFormats.POSITION_COLOR, var1.id_0821().getMatrices());
         this.id_9062(var1, var2);
         var3.id_0253();
-        Cls_057 var4 = new Cls_057(class_290.field_1575, Cls_295.id_2372);
+        Cls_057 var4 = new Cls_057(VertexFormats.POSITION_TEXTURE_COLOR, Cls_295.id_2372);
         this.Cls_484(var1, var2);
         var4.id_0253();
     }
@@ -188,11 +188,11 @@ public class Cls_562 implements Cls_412, Cls_341 {
         return SwingAnimationModule(var0, var1, var2, var3);
     }
 
-    private static class_2561 id_9067(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_9067(String var0) {
+        return Text.of(var0);
     }
 
-    private static void id_2378(class_2561 var0) {
+    private static void id_2378(Text var0) {
         id_0847.id_0850(var0);
     }
 

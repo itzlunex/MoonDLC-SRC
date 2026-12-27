@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-import net.minecraft.class_2248;
+import net.minecraft.block.Block;
 
 public class Cls_515 extends Cls_211 {
     private String id_8502 = "";
@@ -19,7 +19,7 @@ public class Cls_515 extends Cls_211 {
         return new ArrayList();
     }
 
-    public String id_8504(class_2248 var1) {
+    public String id_8504(Block var1) {
         return "";
     }
 
@@ -60,7 +60,7 @@ public class Cls_515 extends Cls_211 {
     public void id_4264() {
     }
 
-    public boolean id_2719(class_2248 var1) {
+    public boolean id_2719(Block var1) {
         return false;
     }
 
@@ -68,7 +68,7 @@ public class Cls_515 extends Cls_211 {
         return 0;
     }
 
-    public void id_4547(class_2248 var1) {
+    public void id_4547(Block var1) {
     }
 
     private static String[] wnwmlh9lqc8v(String var0) {

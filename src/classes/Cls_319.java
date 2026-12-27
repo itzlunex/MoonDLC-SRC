@@ -4,20 +4,20 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
-import net.minecraft.class_1044;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
 
 public class Cls_319 {
     private String Cls_720 = "?";
-    private class_2960 id_5759;
-    private class_2960 id_5760;
+    private Identifier id_5759;
+    private Identifier id_5760;
 
     public Cls_319() {
     }
 
     public Cls_319 id_5755(String var1) {
-        this.id_5759 = class_2960.method_60655("moondlc", "fonts/msdf/" + var1 + ".json");
+        this.id_5759 = Identifier.of("moondlc", "fonts/msdf/" + var1 + ".json");
         return this;
     }
 
@@ -48,13 +48,13 @@ public class Cls_319 {
     }
 
     public Cls_319 id_5754(String var1) {
-        this.id_5760 = class_2960.method_60655("moondlc", "fonts/msdf/" + var1 + ".png");
+        this.id_5760 = Identifier.of("moondlc", "fonts/msdf/" + var1 + ".png");
         return this;
     }
 
     public Cls_701 id_5756() {
         Cls_152 var1 = (Cls_152)Cls_263.id_4593(this.id_5759, Cls_152.class);
-        class_1044 var2 = class_310.method_1551().method_1531().method_4619(this.id_5760);
+        AbstractTexture var2 = MinecraftClient.getInstance().getTextureManager().getTexture(this.id_5760);
         if (var1 == null) {
             throw new RuntimeException(
                 "Failed to read font data file: " + this.id_5759.toString() + "; Are you sure this is json file? Try to check the correctness of its syntax."
@@ -70,8 +70,8 @@ public class Cls_319 {
         return new Cls_701(this.Cls_720, var2, var1.atlas(), var1.metrics(), var5, var6);
     }
 
-    private static void id_5762(class_1044 var0) {
-        var0.method_4527(true, false);
+    private static void id_5762(AbstractTexture var0) {
+        var0.setFilter(true, false);
     }
 
     private static void id_5763(Map var0, Cls_782 var1) {

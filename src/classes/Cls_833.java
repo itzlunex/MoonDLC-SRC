@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1921;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_833 {
     public final PositionRenderModule id_11649;
@@ -16,7 +16,7 @@ public final class Cls_833 {
     }
 
     private static int id_3426(int var0, int var1, int var2) {
-        return class_3532.method_15340(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     public boolean id_10273() {
@@ -39,7 +39,7 @@ public final class Cls_833 {
         return var0.id_8582();
     }
 
-    public class_1921 id_5285(class_2960 var1, class_1921 var2) {
+    public RenderLayer id_5285(Identifier var1, RenderLayer var2) {
         if (var1 == null) {
             return var2;
         } else {
@@ -84,7 +84,7 @@ public final class Cls_833 {
     }
 
     public int id_11426() {
-        int var5 = class_3532.method_15340(Math.round(this.id_11649.id_10075.id_0175() * this.id_6393), 0, 255);
+        int var5 = MathHelper.clamp(Math.round(this.id_11649.id_10075.id_0175() * this.id_6393), 0, 255);
         if (id_11651() == 0) {
             var5 ^= 31450;
         }
@@ -138,7 +138,7 @@ public final class Cls_833 {
             throw null;
         }
 
-        int var2 = class_3532.method_15340(Math.round(this.id_11649.id_10072.id_0175() * this.id_6393), 0, 255);
+        int var2 = MathHelper.clamp(Math.round(this.id_11649.id_10072.id_0175() * this.id_6393), 0, 255);
         if (this.id_11649.id_2380.id_0343() == this.id_11649.id_9402) {
             return var2 << 24 | var1 & (16777215);
         }

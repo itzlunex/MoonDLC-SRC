@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1661;
-import net.minecraft.class_1799;
-import net.minecraft.class_746;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 public class Cls_391 extends Cls_500 {
     private final int id_6750;
@@ -17,8 +17,8 @@ public class Cls_391 extends Cls_500 {
         }
     }
 
-    private static class_1661 id_4939(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_4939(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 
     @Override
@@ -27,11 +27,11 @@ public class Cls_391 extends Cls_500 {
     }
 
     @Override
-    public class_1799 Cls_184() {
+    public ItemStack Cls_184() {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return mc.field_1724 != null && id_4939(mc.field_1724) != null ? Cls_232(mc.field_1724.method_31548(), this.id_6750) : class_1799.field_8037;
+            return mc.player != null && id_4939(mc.player) != null ? Cls_232(mc.player.getInventory(), this.id_6750) : ItemStack.EMPTY;
         }
     }
 
@@ -53,8 +53,8 @@ public class Cls_391 extends Cls_500 {
         return var0.split("\u0004\u0019", -1);
     }
 
-    private static class_1799 Cls_232(class_1661 var0, int var1) {
-        return var0.method_5438(var1);
+    private static ItemStack Cls_232(PlayerInventory var0, int var1) {
+        return var0.getStack(var1);
     }
 
     private static String[] prbjwsfjvp(String var0) {

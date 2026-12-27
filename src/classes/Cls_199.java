@@ -6,8 +6,8 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import net.minecraft.class_124;
-import net.minecraft.class_2561;
+import net.minecraft.util.Formatting;
+import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 import us.movy.moondlc.Moondlc;
 
@@ -15,7 +15,7 @@ public class Cls_199 {
     private static final int id_1482 = 1756842441;
     private static final int id_3941 = 208901134;
 
-    private static void id_3944(class_2561 var0) {
+    private static void id_3944(Text var0) {
         id_0847.id_0850(var0);
     }
 
@@ -71,8 +71,8 @@ public class Cls_199 {
         return id_3955(var0, var1, var2, var3);
     }
 
-    private static class_2561 id_3961(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_3961(String var0) {
+        return Text.of(var0);
     }
 
     private static void id_3951(List var0, Cls_142 var1) {
@@ -108,21 +108,21 @@ public class Cls_199 {
         if (var2.equalsIgnoreCase("list")) {
             List var5 = Moondlc.getInstance().getModuleManager().id_1400().stream().filter(Cls_199::id_3964).toList();
             if (var5.isEmpty()) {
-                id_0847.id_0848(class_2561.method_30163("Bind list is empty"));
+                id_0847.id_0848(Text.of("Bind list is empty"));
             } else {
                 id_0847.id_0848(id_3965("Bind list:"));
 
                 for (int var6 = 0; var6 < var5.size(); var6++) {
                     IModule var7 = (IModule)var5.get(var6);
                     id_0847.id_0848(
-                        class_2561.method_30163(
-                            id_3966(class_124.field_1080)
+                        Text.of(
+                            id_3966(Formatting.GRAY)
                                 + "["
                                 + (var6 + 1)
                                 + "] "
-                                + class_124.field_1068
+                                + Formatting.WHITE
                                 + var7.getName()
-                                + Cls_404(class_124.field_1080)
+                                + Cls_404(Formatting.GRAY)
                                 + " ("
                                 + id_3556.id_3557(var7.id_2791())
                                 + ")"
@@ -131,7 +131,7 @@ public class Cls_199 {
                 }
             }
         } else if (var3 == null) {
-            id_3944(class_2561.method_30163("Module not specified"));
+            id_3944(Text.of("Module not specified"));
         } else if (!var2.equalsIgnoreCase("add") && !id_3967(var2, "create")) {
             if (var2.equalsIgnoreCase("delete") || var2.equalsIgnoreCase("remove")) {
                 var3.id_0942(-1);
@@ -139,13 +139,13 @@ public class Cls_199 {
             }
         } else {
             if (var4 == null) {
-                id_0847.id_0850(class_2561.method_30163("Key not specified"));
+                id_0847.id_0850(Text.of("Key not specified"));
                 return;
             }
 
             int var10 = this.id_1651(var4);
             if (var10 == -1) {
-                id_3969(class_2561.method_30163("Unknown key: " + var4));
+                id_3969(Text.of("Unknown key: " + var4));
                 return;
             }
 
@@ -192,8 +192,8 @@ public class Cls_199 {
         }
     }
 
-    private static class_2561 id_3970(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_3970(String var0) {
+        return Text.of(var0);
     }
 
     private static boolean id_3967(String var0, String var1) {
@@ -208,8 +208,8 @@ public class Cls_199 {
         return var0.startsWith("GLFW_KEY_");
     }
 
-    private static class_2561 id_3965(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_3965(String var0) {
+        return Text.of(var0);
     }
 
     private static String id_3966(Object var0) {
@@ -220,11 +220,11 @@ public class Cls_199 {
         return String.valueOf(var0);
     }
 
-    private static void id_3968(class_2561 var0) {
+    private static void id_3968(Text var0) {
         id_0847.id_0848(var0);
     }
 
-    private static void id_3969(class_2561 var0) {
+    private static void id_3969(Text var0) {
         id_0847.id_0850(var0);
     }
 

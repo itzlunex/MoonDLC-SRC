@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 
 public class Cls_648 extends Cls_744 {
     private final String id_8092;
@@ -44,7 +44,7 @@ public class Cls_648 extends Cls_744 {
         float var9 = 255.0F * var3;
         float var10 = 10.0F;
         float var11 = this.id_2620 + (this.id_9858 - this.id_0948) / 2.0F;
-        var1.drawTexture(class_2960.method_60655("moondlc", this.id_8092), this.id_9857 + var10, var11, this.id_0948, this.id_0948, Cls_574.id_2298.id_2315(var9));
+        var1.drawTexture(Identifier.of("moondlc", this.id_8092), this.id_9857 + var10, var11, this.id_0948, this.id_0948, Cls_574.id_2298.id_2315(var9));
         Cls_099 var12 = Cls_316.id_3133.id_9859(12.0F);
         float var13 = this.id_9857 + var10 + this.id_0948 + 7.0F;
         float var14 = this.id_2620 + (this.id_9858 - var12.id_2010()) / 2.0F - 1.0F;

@@ -3,16 +3,16 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.class_279;
-import net.minecraft.class_283;
-import net.minecraft.class_284;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_4184;
-import net.minecraft.class_5944;
-import net.minecraft.class_757;
-import net.minecraft.class_9922;
-import net.minecraft.class_9960;
+import net.minecraft.client.gl.PostEffectProcessor;
+import net.minecraft.client.gl.PostEffectPass;
+import net.minecraft.client.gl.GlUniform;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.util.ObjectAllocator;
+import net.minecraft.client.render.DefaultFramebufferSet;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import us.movy.moondlc.Moondlc;
@@ -21,7 +21,7 @@ import us.movy.moondlc.mixin.accessors.ShaderProgramAccessor;
 
 public final class Cls_535 implements Cls_412 {
     private static Cls_535 INSTANCE = new Cls_535();
-    private static class_2960 id_8648;
+    private static Identifier id_8648;
     private static Set<String> id_8649 = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private final Matrix4f id_0183 = new Matrix4f();
     private final Matrix4f id_8650 = new Matrix4f();
@@ -29,9 +29,9 @@ public final class Cls_535 implements Cls_412 {
     private final Matrix4f id_8651 = new Matrix4f();
     private final Matrix4f id_3958 = new Matrix4f();
     private final Vector3f id_8652 = new Vector3f();
-    private class_279 Cls_275;
+    private PostEffectProcessor Cls_275;
     private Map id_3825 = Map.of();
-    private class_9922 id_5369;
+    private ObjectAllocator id_5369;
     private long id_4378;
     private long id_8653 = -9223372036854775808L;
     private float Cls_586;
@@ -41,19 +41,19 @@ public final class Cls_535 implements Cls_412 {
     }
 
     private void id_2100(String var1, float var2) {
-        class_284 var3 = (class_284)this.id_3825.get(var1);
+        GlUniform var3 = (GlUniform)this.id_3825.get(var1);
         if (var3 != null) {
-            var3.method_1251(var2);
+            var3.set(var2);
         }
     }
 
-    private class_279 id_8654(class_310 var1) {
+    private PostEffectProcessor id_8654(MinecraftClient var1) {
         if (this.Cls_275 != null) {
             return this.Cls_275;
         }
 
         try {
-            class_279 var2 = var1.method_62887().method_62941(id_8648, class_9960.field_53902);
+            PostEffectProcessor var2 = var1.getShaderLoader().loadPostEffect(id_8648, DefaultFramebufferSet.MAIN_ONLY);
             if (var2 == null) {
                 this.id_8655("load", null);
                 return null;
@@ -74,7 +74,7 @@ public final class Cls_535 implements Cls_412 {
         }
     }
 
-    public void id_7692(class_9922 var1, Matrix4f var2, Matrix4f var3, class_4184 var4, class_757 var5) {
+    public void id_7692(ObjectAllocator var1, Matrix4f var2, Matrix4f var3, Camera var4, GameRenderer var5) {
         MotionBlurModule var6 = MotionBlurModule.id_5303();
         if (var6 != null && var6.id_0007()) {
             this.id_5369 = var1;
@@ -97,18 +97,18 @@ public final class Cls_535 implements Cls_412 {
     }
 
     private void id_0541(String var1, int var2) {
-        class_284 var3 = (class_284)this.id_3825.get(var1);
+        GlUniform var3 = (GlUniform)this.id_3825.get(var1);
         if (var3 != null) {
-            var3.method_35649(var2);
+            var3.set(var2);
         }
     }
 
-    private static void id_2956(Vector3f var0, class_4184 var1) {
-        if (var1 != null && var1.method_19326() != null) {
+    private static void id_2956(Vector3f var0, Camera var1) {
+        if (var1 != null && var1.getPos() != null) {
             var0.set(
-                (float)(var1.method_19326().field_1352 % 30000.0),
-                (float)(var1.method_19326().field_1351 % 30000.0),
-                (float)(var1.method_19326().field_1350 % 30000.0)
+                (float)(var1.getPos().x % 30000.0),
+                (float)(var1.getPos().y % 30000.0),
+                (float)(var1.getPos().z % 30000.0)
             );
         } else {
             var0.zero();
@@ -116,22 +116,22 @@ public final class Cls_535 implements Cls_412 {
     }
 
     private void id_7534(String var1, float var2, float var3) {
-        class_284 var4 = (class_284)this.id_3825.get(var1);
+        GlUniform var4 = (GlUniform)this.id_3825.get(var1);
         if (var4 != null) {
-            var4.method_1255(var2, var3);
+            var4.set(var2, var3);
         }
     }
 
     private void ClickEffectModule(MotionBlurModule var1) {
-        class_310 var2 = class_310.method_1551();
-        if (var2 != null && var2.field_1687 != null && var2.field_1724 != null && this.id_5369 != null) {
-            if (var2.field_1690.method_31044().method_31034() || var1.id_5302().id_0179()) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2 != null && var2.world != null && var2.player != null && this.id_5369 != null) {
+            if (var2.options.getPerspective().isFirstPerson() || var1.id_5302().id_0179()) {
                 float var3 = var1.id_5305().id_0175();
                 if (!(var3 <= 0.0F)) {
-                    int var4 = var2.method_22683().method_4489();
-                    int var5 = var2.method_22683().method_4506();
+                    int var4 = var2.getWindow().getFramebufferWidth();
+                    int var5 = var2.getWindow().getFramebufferHeight();
                     if (var4 > 0 && var5 > 0) {
-                        class_279 var6 = this.id_8654(var2);
+                        PostEffectProcessor var6 = this.id_8654(var2);
                         if (var6 != null) {
                             this.id_8371();
                             float var7 = this.id_8658(var1, var3);
@@ -151,7 +151,7 @@ public final class Cls_535 implements Cls_412 {
                             this.id_0541("useDepth", var1.id_5307().id_0179() ? 1 : 0);
 
                             try {
-                                var6.method_1258(var2.method_1522(), this.id_5369);
+                                var6.render(var2.getFramebuffer(), this.id_5369);
                             } catch (RuntimeException var12) {
                                 this.id_5301();
                                 this.id_8655("render", var12);
@@ -173,7 +173,7 @@ public final class Cls_535 implements Cls_412 {
         return INSTANCE;
     }
 
-    public void id_8661(class_9922 var1, Matrix4f var2, Matrix4f var3, class_4184 var4, class_757 var5) {
+    public void id_8661(ObjectAllocator var1, Matrix4f var2, Matrix4f var3, Camera var4, GameRenderer var5) {
         MotionBlurModule var6 = MotionBlurModule.id_5303();
         if (var6 != null && var6.id_0007()) {
             this.id_5369 = var1;
@@ -206,21 +206,21 @@ public final class Cls_535 implements Cls_412 {
     }
 
     private void id_8660(String var1, float var2, float var3, float var4) {
-        class_284 var5 = (class_284)this.id_3825.get(var1);
+        GlUniform var5 = (GlUniform)this.id_3825.get(var1);
         if (var5 != null) {
-            var5.method_1249(var2, var3, var4);
+            var5.set(var2, var3, var4);
         }
     }
 
-    private Map id_8656(class_279 var1) {
+    private Map id_8656(PostEffectProcessor var1) {
         HashMap var2 = new HashMap(id_8649.size());
 
-        for (class_283 var4 : ((PostEffectProcessorAccessor)var1).getPasses()) {
-            class_5944 var5 = var4.method_62922();
+        for (PostEffectPass var4 : ((PostEffectProcessorAccessor)var1).getPasses()) {
+            ShaderProgram var5 = var4.getProgram();
             Map var6 = ((ShaderProgramAccessor)var5).getUniformsByName();
 
             for (String var8 : id_8649) {
-                class_284 var9 = (class_284)var6.get(var8);
+                GlUniform var9 = (GlUniform)var6.get(var8);
                 if (var9 != null) {
                     var2.putIfAbsent(var8, var9);
                 }
@@ -242,16 +242,16 @@ public final class Cls_535 implements Cls_412 {
         }
     }
 
-    private void id_8662(Matrix4f var1, Matrix4f var2, class_4184 var3) {
+    private void id_8662(Matrix4f var1, Matrix4f var2, Camera var3) {
         this.id_0183.set(var1);
         this.id_8650.set(var2);
         id_2956(this.id_8251, var3);
     }
 
     private void id_8659(String var1, Matrix4f var2) {
-        class_284 var3 = (class_284)this.id_3825.get(var1);
+        GlUniform var3 = (GlUniform)this.id_3825.get(var1);
         if (var3 != null) {
-            var3.method_1250(var2);
+            var3.set(var2);
         }
     }
 }

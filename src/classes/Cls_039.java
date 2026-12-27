@@ -3,12 +3,12 @@ package us.m0vy.moondlc.m0vyguard;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_276;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.Framebuffer;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_039 implements Cls_412, Cls_079 {
@@ -24,8 +24,8 @@ public class Cls_039 implements Cls_412, Cls_079 {
     public void id_0984() {
         if (id_0977 != null && id_0978 != null) {
             if (this.id_0976.Cls_363(25L)) {
-                class_276 var1 = mc.method_1522();
-                if (var1 != null && var1.method_30277() > 0 && var1.field_1482 > 0 && var1.field_1481 > 0) {
+                Framebuffer var1 = mc.getFramebuffer();
+                if (var1 != null && var1.getColorAttachment() > 0 && var1.textureWidth > 0 && var1.textureHeight > 0) {
                     this.id_0979 = Cls_645.id_0985();
                     float var2 = this.id_0979 - 0.5F;
                     float var3;
@@ -42,7 +42,7 @@ public class Cls_039 implements Cls_412, Cls_079 {
                             var5 = 3;
                         }
                     } else {
-                        float var6 = class_3532.method_15363(this.id_0979 / 0.5F, 0.0F, 1.0F);
+                        float var6 = MathHelper.clamp(this.id_0979 / 0.5F, 0.0F, 1.0F);
                         var4 = 1.0F - 0.5F * var6;
                         var3 = 0.005F;
                         var5 = 3;
@@ -54,13 +54,13 @@ public class Cls_039 implements Cls_412, Cls_079 {
                     var7.setDownscale(var4).setLinear();
                     RenderSystem.enableBlend();
                     RenderSystem.defaultBlendFunc();
-                    int var8 = Cls_182.method_4486();
-                    int var9 = Cls_182.method_4502();
+                    int var8 = Cls_182.getScaledWidth();
+                    int var9 = Cls_182.getScaledHeight();
                     id_0977.id_0986();
-                    id_0977.FakePlayerModule(var3, var1.field_1482, var1.field_1481);
+                    id_0977.FakePlayerModule(var3, var1.textureWidth, var1.textureHeight);
                     var16.setup();
-                    var1.method_35610();
-                    RenderSystem.setShaderTexture(0, var1.method_30277());
+                    var1.beginRead();
+                    RenderSystem.setShaderTexture(0, var1.getColorAttachment());
                     this.id_0987(0.0F, 0.0F, var8, var9);
                     var16.stop();
                     Cls_788[] var10 = this.id_0981;
@@ -73,11 +73,11 @@ public class Cls_039 implements Cls_412, Cls_079 {
                         Cls_788 var14 = var10[var13];
                         Cls_788 var15 = var10[var12];
                         var15.setup();
-                        var14.method_35610();
-                        RenderSystem.setShaderTexture(0, var14.method_30277());
-                        id_0977.FakePlayerModule(var3, var14.field_1482, var14.field_1481);
+                        var14.beginRead();
+                        RenderSystem.setShaderTexture(0, var14.getColorAttachment());
+                        id_0977.FakePlayerModule(var3, var14.textureWidth, var14.textureHeight);
                         this.id_0987(0.0F, 0.0F, var8, var9);
-                        var14.method_1242();
+                        var14.endRead();
                         var15.stop();
                     }
 
@@ -89,16 +89,16 @@ public class Cls_039 implements Cls_412, Cls_079 {
                         Cls_788 var20 = var10[var18];
                         Cls_788 var21 = var10[var19];
                         var21.setup();
-                        var20.method_35610();
-                        RenderSystem.setShaderTexture(0, var20.method_30277());
-                        id_0978.FakePlayerModule(var3, var20.field_1482, var20.field_1481);
+                        var20.beginRead();
+                        RenderSystem.setShaderTexture(0, var20.getColorAttachment());
+                        id_0978.FakePlayerModule(var3, var20.textureWidth, var20.textureHeight);
                         this.id_0987(0.0F, 0.0F, var8, var9);
-                        var20.method_1242();
+                        var20.endRead();
                         var20.stop();
                     }
 
-                    var1.method_1242();
-                    var1.method_1235(true);
+                    var1.endRead();
+                    var1.beginWrite(true);
                     RenderSystem.setShaderTexture(0, 0);
                     RenderSystem.enableBlend();
                     RenderSystem.defaultBlendFunc();
@@ -116,7 +116,7 @@ public class Cls_039 implements Cls_412, Cls_079 {
     }
 
     public static int id_0988() {
-        return ((Cls_788)id_0975.get()).method_30277();
+        return ((Cls_788)id_0975.get()).getColorAttachment();
     }
 
     public void id_0989(float var1) {
@@ -125,12 +125,12 @@ public class Cls_039 implements Cls_412, Cls_079 {
 
     private void id_0987(float var1, float var2, float var3, float var4) {
         byte var5 = -1;
-        class_287 var6 = RenderSystem.renderThreadTesselator().method_60827(class_5596.field_27382, class_290.field_1575);
-        var6.method_22912(var1, var2, 0.0F).method_22913(0.0F, 1.0F).method_39415(var5);
-        var6.method_22912(var1, var2 + var4, 0.0F).method_22913(0.0F, 0.0F).method_39415(var5);
-        var6.method_22912(var1 + var3, var2 + var4, 0.0F).method_22913(1.0F, 0.0F).method_39415(var5);
-        var6.method_22912(var1 + var3, var2, 0.0F).method_22913(1.0F, 1.0F).method_39415(var5);
-        class_286.method_43433(var6.method_60800());
+        BufferBuilder var6 = RenderSystem.renderThreadTesselator().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        var6.vertex(var1, var2, 0.0F).texture(0.0F, 1.0F).color(var5);
+        var6.vertex(var1, var2 + var4, 0.0F).texture(0.0F, 0.0F).color(var5);
+        var6.vertex(var1 + var3, var2 + var4, 0.0F).texture(1.0F, 0.0F).color(var5);
+        var6.vertex(var1 + var3, var2, 0.0F).texture(1.0F, 1.0F).color(var5);
+        BufferRenderer.drawWithGlobalProgram(var6.end());
     }
 
     private static Cls_788 id_0983() {

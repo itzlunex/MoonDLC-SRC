@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_332;
-import net.minecraft.class_4587;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_439 extends Cls_361 {
     private final Cls_736 id_6583;
@@ -14,8 +14,8 @@ public class Cls_439 extends Cls_361 {
     }
 
     @Override
-    public void id_1433(class_332 var1, int var2, int var3, float var4) {
-        class_4587 var5 = var1.method_51448();
+    public void id_1433(DrawContext var1, int var2, int var3, float var4) {
+        MatrixStack var5 = var1.getMatrices();
         boolean var6 = this.id_7468(var2, var3);
         this.id_7467.id_1128();
         this.id_7467.Cls_652(Cls_217.id_4507().getName().equals(this.id_6583.getName()) ? 1.0 : 0.7, 200L, Cls_381.id_4355);

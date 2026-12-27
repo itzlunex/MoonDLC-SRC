@@ -27,7 +27,7 @@ public class TapeMouseModule extends ModuleBase {
     }
 
     private void id_7260(Cls_024 var1) {
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             if (this.id_1688.id_0179()) {
                 this.id_7263(this.id_5080.id_0175(), this.id_7257, TapeMouseModule::id_6015);
             }

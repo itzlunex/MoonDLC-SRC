@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_241;
-import net.minecraft.class_332;
-import net.minecraft.class_3532;
-import net.minecraft.class_7833;
+import net.minecraft.util.math.Vec2f;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.RotationAxis;
 import org.joml.Vector2i;
 
 public class Cls_706 implements Cls_595 {
@@ -34,7 +34,7 @@ public class Cls_706 implements Cls_595 {
         return this.id_1637;
     }
 
-    public void id_5206(class_332 var1) {
+    public void id_5206(DrawContext var1) {
         if (this.id_1637 != null) {
             this.id_10144 = this.id_1637;
         }
@@ -53,44 +53,44 @@ public class Cls_706 implements Cls_595 {
             if (!(this.id_10464.id_1127() < 0.1) && !(this.id_10465.id_1127() < 0.1)) {
                 float var8 = (float)this.id_10465.id_1127();
                 double var9 = this.id_10464.id_1127() * var8;
-                float var11 = mc.method_22683().method_4486() / 2.0F;
-                float var12 = mc.method_22683().method_4502() / 6.0F;
+                float var11 = mc.getWindow().getScaledWidth() / 2.0F;
+                float var12 = mc.getWindow().getScaledHeight() / 6.0F;
                 float var13 = var3 ? 0.0F : this.id_10144.x;
                 float var14 = var3 ? 0.0F : this.id_10144.y;
-                float var15 = this.id_3151(new class_241(var13, var14)) - mc.field_1724.method_36454();
+                float var15 = this.id_3151(new Vec2f(var13, var14)) - mc.player.getYaw();
                 float var16 = 12.0F * var2;
-                var1.method_51448().method_22903();
-                var1.method_51448().method_46416(var11, var12, 0.0F);
-                var1.method_51448().method_22907(class_7833.field_40718.rotationDegrees(var15));
-                var1.method_51448().method_46416(-var11, -var12, 0.0F);
+                var1.getMatrices().push();
+                var1.getMatrices().translate(var11, var12, 0.0F);
+                var1.getMatrices().multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var15));
+                var1.getMatrices().translate(-var11, -var12, 0.0F);
                 Color var17 = Cls_117.id_2408(Cls_217.id_1860((int)var9), (int)(255.0 * var9));
                 Cls_349 var18 = new Cls_349(var17.getRed(), var17.getGreen(), var17.getBlue(), var17.getAlpha());
                 ArrowsModule.id_1287().id_1293(Cls_721.of(var1), var11, var12 - var16 * 1.75F, 22.0F * var2, var18, true);
-                var1.method_51448().method_22909();
+                var1.getMatrices().pop();
                 float var19 = var12 + var16 * (2.0F - var8);
-                Cls_121.id_1879.id_2495(var1.method_51448(), String.format("%.1f", var5) + "m", var11, var19, 8.0F * var2, Cls_217.id_1891((int)(255.0 * var9)));
+                Cls_121.id_1879.id_2495(var1.getMatrices(), String.format("%.1f", var5) + "m", var11, var19, 8.0F * var2, Cls_217.id_1891((int)(255.0 * var9)));
             }
         }
     }
 
-    private float id_3151(class_241 var1) {
+    private float id_3151(Vec2f var1) {
         if (!id_1200()) {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return 0.0F;
         }
 
-        double var2 = var1.field_1343 - mc.field_1724.method_19538().field_1352;
-        double var4 = var1.field_1342 - mc.field_1724.method_19538().field_1350;
+        double var2 = var1.x - mc.player.getPos().x;
+        double var4 = var1.y - mc.player.getPos().z;
         return (float)(-id_6634(Math.atan2(var2, var4)));
     }
 
     private float id_10469(Vector2i var1) {
-        double var2 = mc.field_1724.method_19538().field_1352 - var1.x;
-        double var4 = mc.field_1724.method_19538().field_1350 - var1.y;
-        return class_3532.method_15355((float)(var2 * var2 + var4 * var4));
+        double var2 = mc.player.getPos().x - var1.x;
+        double var4 = mc.player.getPos().z - var1.y;
+        return MathHelper.sqrt((float)(var2 * var2 + var4 * var4));
     }
 
     public Cls_054 id_10470() {

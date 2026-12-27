@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 
 public final class Cls_397 {
-    private final class_2960 id_5905;
+    private final Identifier id_5905;
     private final float id_6953;
     private final float id_6954;
     private final float id_6955;
@@ -11,7 +11,7 @@ public final class Cls_397 {
     private final int id_6957;
     private final int id_5149;
 
-    public Cls_397(class_2960 texture, float u1, float v1, float u2, float v2, int width, int height) {
+    public Cls_397(Identifier texture, float u1, float v1, float u2, float v2, int width, int height) {
         this.id_5905 = texture;
         this.id_6953 = u1;
         this.id_6954 = v1;
@@ -45,7 +45,7 @@ public final class Cls_397 {
         return this.id_5149;
     }
 
-    public class_2960 texture() {
+    public Identifier texture() {
         return this.id_5905;
     }
 }

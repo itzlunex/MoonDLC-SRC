@@ -2,25 +2,25 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2596;
-import net.minecraft.class_2813;
-import net.minecraft.class_2824;
-import net.minecraft.class_2828;
-import net.minecraft.class_2833;
-import net.minecraft.class_2846;
-import net.minecraft.class_2851;
-import net.minecraft.class_2868;
-import net.minecraft.class_287;
-import net.minecraft.class_2879;
-import net.minecraft.class_2885;
-import net.minecraft.class_2886;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_310;
-import net.minecraft.class_634;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.ClickSlotC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.network.packet.c2s.play.VehicleMoveC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInputC2SPacket;
+import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 
 @ModuleInfo(name = "Blink", category = ModuleCategory.id_2773, desc = "Queues movement packets and releases them later")
 public class BlinkModule extends ModuleBase {
@@ -44,8 +44,8 @@ public class BlinkModule extends ModuleBase {
     private final Cls_208 id_4720 = new Cls_208(this, "Color", this::id_4721).id_0303(Cls_312.id_4282);
     private final Queue id_4722 = new ConcurrentLinkedQueue();
     private final Cls_447 Cls_083 = new Cls_447();
-    private class_238 id_4723;
-    private class_243 id_4724 = class_243.field_1353;
+    private Box id_4723;
+    private Vec3d id_4724 = Vec3d.ZERO;
     private boolean id_4725;
     private int id_4726;
     private final Cls_255<Cls_729> id_4727 = this::id_4728;
@@ -59,7 +59,7 @@ public class BlinkModule extends ModuleBase {
         this.id_4722.clear();
         this.Cls_083.id_0237();
         id_4736(this);
-        this.id_4726 = mc.field_1724 != null ? mc.field_1724.field_6235 : 0;
+        this.id_4726 = mc.player != null ? mc.player.hurtTime : 0;
     }
 
     @Override
@@ -68,7 +68,7 @@ public class BlinkModule extends ModuleBase {
             this.id_4738();
             this.id_4722.clear();
             this.id_4723 = null;
-            this.id_4724 = class_243.field_1353;
+            this.id_4724 = Vec3d.ZERO;
             return;
         }
 
@@ -80,12 +80,12 @@ public class BlinkModule extends ModuleBase {
         var0.id_0237();
     }
 
-    private boolean id_4740(class_2596 var1) {
+    private boolean id_4740(Packet var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            boolean var2 = var1 instanceof class_2828 || var1 instanceof class_2851 || var1 instanceof class_2833;
+            boolean var2 = var1 instanceof PlayerMoveC2SPacket || var1 instanceof PlayerInputC2SPacket || var1 instanceof VehicleMoveC2SPacket;
             if (id_2780(this.id_4717)) {
                 return var2;
             } else {
@@ -93,13 +93,13 @@ public class BlinkModule extends ModuleBase {
                     ? true
                     : this.id_4718.id_0179()
                         && (
-                            var1 instanceof class_2846
-                                || var1 instanceof class_2885
-                                || var1 instanceof class_2824
-                                || var1 instanceof class_2886
-                                || var1 instanceof class_2879
-                                || var1 instanceof class_2868
-                                || var1 instanceof class_2813
+                            var1 instanceof PlayerActionC2SPacket
+                                || var1 instanceof PlayerInteractBlockC2SPacket
+                                || var1 instanceof PlayerInteractEntityC2SPacket
+                                || var1 instanceof PlayerInteractItemC2SPacket
+                                || var1 instanceof HandSwingC2SPacket
+                                || var1 instanceof UpdateSelectedSlotC2SPacket
+                                || var1 instanceof ClickSlotC2SPacket
                         );
             }
         }
@@ -121,22 +121,22 @@ public class BlinkModule extends ModuleBase {
 
         if (this.Cls_827.id_0179()) {
             if (this.id_4723 != null) {
-                if (mc.field_1724 != null) {
-                    if (this.id_4724 != class_243.field_1353) {
+                if (mc.player != null) {
+                    if (this.id_4724 != Vec3d.ZERO) {
                         Cls_349 var2 = this.id_4720.id_0337();
                         Cls_349 var3 = var2.id_0249(45.0F);
                         Cls_349 var4 = var2.id_0249(230.0F);
                         Cls_653.id_2174(false);
-                        var1.id_0335().method_22903();
+                        var1.id_0335().push();
                         Cls_653.Cls_510(var1.id_0335());
-                        class_289 var5 = class_289.method_1348();
-                        class_287 var6 = var5.method_60827(class_5596.field_27382, class_290.field_1576);
+                        Tessellator var5 = Tessellator.getInstance();
+                        BufferBuilder var6 = var5.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                         id_1594.id_2175(var1.id_0335(), var6, this.id_4723, var3);
                         Cls_653.id_2176(var6);
-                        class_287 var7 = var5.method_60827(class_5596.field_29344, class_290.field_1576);
+                        BufferBuilder var7 = var5.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
                         id_1594.id_2177(var1.id_0335(), var7, this.id_4723, var4);
                         Cls_653.id_2176(var7);
-                        var1.id_0335().method_22909();
+                        var1.id_0335().pop();
                         Cls_653.id_2178();
                         return;
                     }
@@ -146,17 +146,17 @@ public class BlinkModule extends ModuleBase {
     }
 
     private void id_4730(Cls_024 var1) {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return;
         }
 
         if (this.id_4719.id_0179()) {
-            if (mc.field_1724.field_6235 > this.id_4726) {
+            if (mc.player.hurtTime > this.id_4726) {
                 this.id_4738();
             }
         }
 
-        this.id_4726 = mc.field_1724.field_6235;
+        this.id_4726 = mc.player.hurtTime;
         if (this.id_4712.id_0172(this.id_4714)) {
             if (this.Cls_083.Cls_363((long)this.id_3163.id_0175())) {
                 this.id_4738();
@@ -190,8 +190,8 @@ public class BlinkModule extends ModuleBase {
 
                 try {
                     var6 = true;
-                    class_2596 var1;
-                    if ((var1 = (class_2596)this.id_4722.poll()) == null) {
+                    Packet var1;
+                    if ((var1 = (Packet)this.id_4722.poll()) == null) {
                         var6 = false;
                         break;
                     }
@@ -220,8 +220,8 @@ public class BlinkModule extends ModuleBase {
         var0.id_4749();
     }
 
-    private static class_634 Cls_007(class_310 var0) {
-        return var0.method_1562();
+    private static ClientPlayNetworkHandler Cls_007(MinecraftClient var0) {
+        return var0.getNetworkHandler();
     }
 
     private static void id_4736(BlinkModule var0) {
@@ -243,12 +243,12 @@ public class BlinkModule extends ModuleBase {
     }
 
     private void id_4749() {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             this.id_4723 = null;
-            this.id_4724 = class_243.field_1353;
+            this.id_4724 = Vec3d.ZERO;
         } else {
-            this.id_4723 = mc.field_1724.method_5829();
-            this.id_4724 = mc.field_1724.method_19538();
+            this.id_4723 = mc.player.getBoundingBox();
+            this.id_4724 = mc.player.getPos();
         }
     }
 
@@ -264,13 +264,13 @@ public class BlinkModule extends ModuleBase {
         var0.id_4749();
     }
 
-    private void id_4746(class_2596 var1) {
-        if (mc.method_1562() != null) {
+    private void id_4746(Packet var1) {
+        if (mc.getNetworkHandler() != null) {
             boolean var2 = Cls_768.id_4385;
             Cls_768.id_4385 = true;
 
             try {
-                Cls_007(mc).method_52787(var1);
+                Cls_007(mc).sendPacket(var1);
             } finally {
                 Cls_768.id_4385 = var2;
             }
@@ -282,8 +282,8 @@ public class BlinkModule extends ModuleBase {
     }
 
     private void id_4728(Cls_729 var1) {
-        if (!this.id_4725 && mc.field_1724 != null && !mc.method_1542()) {
-            class_2596 var2 = var1.id_2280();
+        if (!this.id_4725 && mc.player != null && !mc.isInSingleplayer()) {
+            Packet var2 = var1.id_2280();
             if (this.id_4740(var2)) {
                 this.id_4722.add(var2);
                 var1.id_4322();

@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_3532;
-import net.minecraft.class_4050;
-import net.minecraft.class_746;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.entity.EntityPose;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_802 implements Cls_412 {
@@ -51,7 +51,7 @@ public class Cls_802 implements Cls_412 {
         return this.id_8685;
     }
 
-    public void id_8973(class_1297 var1, long var2, long var4, long var6, Cls_294 var8, Cls_299 var9) {
+    public void id_8973(Entity var1, long var2, long var4, long var6, Cls_294 var8, Cls_299 var9) {
         double var10 = 0.0;
         double var12 = 0.0;
         double var14 = 0.0;
@@ -67,13 +67,13 @@ public class Cls_802 implements Cls_412 {
         }
 
         if (var1 != null) {
-            if (mc.field_1724 != null) {
-                var10 = var1.method_23317();
-                var12 = var1.method_23318() + id_11382(var1, var1.method_18376());
-                var14 = var1.method_23321();
-                var16 = var10 - mc.field_1724.method_23317();
-                var18 = var12 - (mc.field_1724.method_23318() + mc.field_1724.method_18381(id_8245(mc.field_1724)));
-                var20 = var14 - id_11383(mc.field_1724);
+            if (mc.player != null) {
+                var10 = var1.getX();
+                var12 = var1.getY() + id_11382(var1, var1.getPose());
+                var14 = var1.getZ();
+                var16 = var10 - mc.player.getX();
+                var18 = var12 - (mc.player.getY() + mc.player.getEyeHeight(id_8245(mc.player)));
+                var20 = var14 - id_11383(mc.player);
                 var22 = Math.sqrt(var16 * var16 + var20 * var20);
                 var24 = (float)Math.toDegrees(Math.atan2(var20, var16)) - 90.0F;
                 var25 = (float)(-Math.toDegrees(Math.atan2(var18, var22)));
@@ -91,7 +91,7 @@ public class Cls_802 implements Cls_412 {
         float var4 = id_0406.id_1475(var1, var2);
         float var5 = Math.abs(var4);
         if (!(var5 <= var3) && !(var3 >= 179.0F)) {
-            long var6 = mc.field_1724 != null ? mc.field_1724.field_6012 : id_4541() / (50L);
+            long var6 = mc.player != null ? mc.player.age : id_4541() / (50L);
             float var8 = 1.0F
                 + (float)id_11386(var6 * 1.7) * 0.08F;
             float var9 = (float)Math.sin(
@@ -120,10 +120,10 @@ public class Cls_802 implements Cls_412 {
     }
 
     public void id_4858(float var1) {
-        if (mc.field_1724 != null) {
-            float var2 = class_3532.method_17821(var1, this.Cls_652.id_0036(), this.id_11379.id_0036());
-            float var3 = class_3532.method_16439(var1, this.Cls_652.id_0029(), this.id_11379.id_0029());
-            var3 = class_3532.method_15363(var3, -90.0F, 90.0F);
+        if (mc.player != null) {
+            float var2 = MathHelper.lerpAngleDegrees(var1, this.Cls_652.id_0036(), this.id_11379.id_0036());
+            float var3 = MathHelper.lerp(var1, this.Cls_652.id_0029(), this.id_11379.id_0029());
+            var3 = MathHelper.clamp(var3, -90.0F, 90.0F);
             this.id_3284 = new Cls_772(var2, var3);
         }
     }
@@ -249,12 +249,12 @@ public class Cls_802 implements Cls_412 {
         var0.id_3495(var1, var2, var3, var4, var5, var6);
     }
 
-    public Cls_772 id_5378(class_1309 var1) {
+    public Cls_772 id_5378(LivingEntity var1) {
         return new Cls_772(id_10738(var1), id_11393(var1));
     }
 
     public Cls_772 id_4571() {
-        return mc.field_1724 == null ? Cls_772.id_4832 : Cls_586(this, mc.field_1724);
+        return mc.player == null ? Cls_772.id_4832 : Cls_586(this, mc.player);
     }
 
     public void id_2724(Cls_772 var1) {
@@ -277,28 +277,28 @@ public class Cls_802 implements Cls_412 {
         return var0.split("\u0003\u0013", -1);
     }
 
-    private static float id_11382(class_1297 var0, class_4050 var1) {
-        return var0.method_18381(var1);
+    private static float id_11382(Entity var0, EntityPose var1) {
+        return var0.getEyeHeight(var1);
     }
 
-    private static double id_11383(class_746 var0) {
-        return var0.method_23321();
+    private static double id_11383(ClientPlayerEntity var0) {
+        return var0.getZ();
     }
 
-    private static Cls_772 Cls_586(Cls_802 var0, class_1309 var1) {
+    private static Cls_772 Cls_586(Cls_802 var0, LivingEntity var1) {
         return var0.id_5378(var1);
     }
 
-    private static float id_10738(class_1309 var0) {
-        return var0.method_36454();
+    private static float id_10738(LivingEntity var0) {
+        return var0.getYaw();
     }
 
-    private static float id_11393(class_1309 var0) {
-        return var0.method_36455();
+    private static float id_11393(LivingEntity var0) {
+        return var0.getPitch();
     }
 
-    private static class_4050 id_8245(class_746 var0) {
-        return var0.method_18376();
+    private static EntityPose id_8245(ClientPlayerEntity var0) {
+        return var0.getPose();
     }
 
     private static long id_4541() {

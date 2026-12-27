@@ -6,23 +6,23 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
-import net.minecraft.class_10142;
-import net.minecraft.class_1044;
-import net.minecraft.class_2561;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_5944;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 public final class Cls_148 {
-    private static final Cls_603 id_2386 = new Cls_603(net.minecraft.class_2960.method_60655("moondlc", "core/msdf_font/data"), class_290.field_1575);
+    private static final Cls_603 id_2386 = new Cls_603(net.minecraft.util.Identifier.of("moondlc", "core/msdf_font/data"), VertexFormats.POSITION_TEXTURE_COLOR);
     private String id_2862;
-    private class_1044 id_1070;
+    private AbstractTexture id_1070;
     private Cls_485 id_2863;
     private Cls_753 Cls_534;
     private Map id_2864;
@@ -34,7 +34,7 @@ public final class Cls_148 {
         return new Cls_148(name, null, new Cls_485(), new Cls_753(), new java.util.HashMap<>(), new java.util.HashMap<>());
     }
 
-    public Cls_148(String var1, class_1044 var2, Cls_485 var3, Cls_753 var4, Map var5, Map var6) {
+    public Cls_148(String var1, AbstractTexture var2, Cls_485 var3, Cls_753 var4, Map var5, Map var6) {
         this.id_2862 = var1;
         this.id_1070 = var2;
         this.id_2863 = var3;
@@ -55,12 +55,12 @@ public final class Cls_148 {
         return this.Cls_534;
     }
 
-    public void id_0119(class_4587 var1, class_2561 var2, float var3, float var4, float var5, float var6) {
+    public void id_0119(MatrixStack var1, Text var2, float var3, float var4, float var5, float var6) {
         Cls_789 var7 = this.id_0980(var3, var4);
         this.id_2871(var1, var2, (Float)var7.id_2872(), (Float)var7.id_0180(), var5, var6, 0.5F, 0.0F, -1, var6);
     }
 
-    public void id_2873(class_4587 var1, String var2, float var3, float var4, float var5, Color var6) {
+    public void id_2873(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6) {
         this.id_1789(var1, var2, var3, var4, var5, var6, 0.0F);
     }
 
@@ -68,11 +68,11 @@ public final class Cls_148 {
         return var0.split("\u0004\u0019", -1);
     }
 
-    public void id_2874(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8, float var9) {
+    public void id_2874(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8, float var9) {
         this.id_1893(var1, var2, var3 - this.id_1566(var2, var5, var9) / 2.0F, var4, var5, var6, var7, var8, var9);
     }
 
-    public void id_2820(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8) {
+    public void id_2820(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8) {
         this.id_2874(var1, var2, var3, var4, var5, var6, var7, var8, 0.0F);
     }
 
@@ -80,7 +80,7 @@ public final class Cls_148 {
         return this.id_1566(var1, var2, 0.0F);
     }
 
-    public void id_1789(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, float var7) {
+    public void id_1789(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, float var7) {
         Cls_789 var8 = this.id_0980(var3, var4);
         this.id_2875(var1, var2, (Float)var8.id_2872(), (Float)var8.id_0180(), var5, var7, var6.getRGB(), -1, -1.0F, 0.5F, 0.0F, -1, var7);
     }
@@ -111,7 +111,7 @@ public final class Cls_148 {
         return var5;
     }
 
-    public void Cls_135(Matrix4f var1, class_4588 var2, List var3, float var4, float var5, float var6, float var7, float var8, float var9) {
+    public void Cls_135(Matrix4f var1, VertexConsumer var2, List var3, float var4, float var5, float var6, float var7, float var8, float var9) {
         this.id_2870();
         int var10 = -1;
 
@@ -132,7 +132,7 @@ public final class Cls_148 {
         }
     }
 
-    public void id_1792(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, float var7) {
+    public void id_1792(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, float var7) {
         this.id_1789(var1, var2, var3 - this.id_1566(var2, var5, var7) / 2.0F, var4, var5, var6, var7);
     }
 
@@ -170,7 +170,7 @@ public final class Cls_148 {
     }
 
     public void id_2881(
-        Matrix4f var1, class_4588 var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10, int var11, float var12
+        Matrix4f var1, VertexConsumer var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10, int var11, float var12
     ) {
         this.id_2870();
         int var13 = -1;
@@ -198,12 +198,12 @@ public final class Cls_148 {
         }
     }
 
-    public void id_2495(class_4587 var1, String var2, float var3, float var4, float var5, Color var6) {
+    public void id_2495(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6) {
         this.id_1792(var1, var2, var3, var4, var5, var6, 0.0F);
     }
 
     public void id_2875(
-        class_4587 var1,
+        MatrixStack var1,
         String var2,
         float var3,
         float var4,
@@ -218,13 +218,13 @@ public final class Cls_148 {
         float var13
     ) {
         if (this.id_1070 == null || id_2386 == null) {
-            us.movy.moondlc.RenderFallback.drawText(var1.method_23760().method_23761(), var2, var3, var4, var5, var7);
+            us.movy.moondlc.RenderFallback.drawText(var1.peek().getPositionMatrix(), var2, var3, var4, var5, var7);
             return;
         }
         try {
-            Matrix4f var14 = var1.method_23760().method_23761();
+            Matrix4f var14 = var1.peek().getPositionMatrix();
             this.id_2882(var13, var6, var10, var12);
-            class_287 var15 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+            BufferBuilder var15 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
             this.id_2881(
                 var14,
                 var15,
@@ -270,11 +270,11 @@ public final class Cls_148 {
         };
     }
 
-    public void id_2885(class_4587 var1, class_2561 var2, float var3, float var4, float var5) {
+    public void id_2885(MatrixStack var1, Text var2, float var3, float var4, float var5) {
         this.id_0119(var1, var2, var3, var4, var5, 0.0F);
     }
 
-    public void id_2739(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, float var7) {
+    public void id_2739(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, float var7) {
         Cls_789 var8 = this.id_0980(var3, var4);
         this.id_0920(var1, var2, (Float)var8.id_2872(), (Float)var8.id_0180(), var5, var7, var6.getRGB(), -1, -1.0F, 0.5F, 0.0F, -1, var7);
     }
@@ -291,11 +291,11 @@ public final class Cls_148 {
         return var2;
     }
 
-    public void Cls_733(class_4587 var1, String var2, float var3, float var4, float var5, Color var6) {
+    public void Cls_733(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6) {
         this.id_2739(var1, var2, var3, var4, var5, var6, 0.0F);
     }
 
-    public void Cls_708(class_4587 var1, String var2, float var3, float var4, float var5, float var6, Color var7, float var8, Duration var9, Duration var10) {
+    public void Cls_708(MatrixStack var1, String var2, float var3, float var4, float var5, float var6, Color var7, float var8, Duration var9, Duration var10) {
         if (var7.getAlpha() > 0) {
             float var11 = this.id_1795(var2, var6);
             if (var11 <= var5) {
@@ -315,7 +315,7 @@ public final class Cls_148 {
         }
     }
 
-    public float Cls_428(class_2561 var1, float var2) {
+    public float Cls_428(Text var1, float var2) {
         return this.id_2887(var1, var2, 0.0F);
     }
 
@@ -328,7 +328,7 @@ public final class Cls_148 {
         return this.id_2863;
     }
 
-    public float id_2887(class_2561 var1, float var2, float var3) {
+    public float id_2887(Text var1, float var2, float var3) {
         this.id_2870();
         if (var1 == null) {
             return 0.0F;
@@ -355,10 +355,10 @@ public final class Cls_148 {
         return var6;
     }
 
-    private void id_2883(class_287 var1) {
-        class_286.method_43433(var1.method_60800());
+    private void id_2883(BufferBuilder var1) {
+        BufferRenderer.drawWithGlobalProgram(var1.end());
         RenderSystem.setShaderTexture(0, 0);
-        RenderSystem.setShader(class_10142.field_53880);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
         RenderSystem.enableDepthTest();
@@ -388,16 +388,16 @@ public final class Cls_148 {
         return new Cls_789(var1, var2);
     }
 
-    public void id_2871(class_4587 var1, class_2561 var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9, float var10) {
+    public void id_2871(MatrixStack var1, Text var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9, float var10) {
         if (var2 != null) {
             if (this.id_1070 == null || id_2386 == null) {
-                us.movy.moondlc.RenderFallback.drawText(var1.method_23760().method_23761(), var2, var3, var4, var5, -1);
+                us.movy.moondlc.RenderFallback.drawText(var1.peek().getPositionMatrix(), var2, var3, var4, var5, -1);
                 return;
             }
             try {
-                Matrix4f var11 = var1.method_23760().method_23761();
+                Matrix4f var11 = var1.peek().getPositionMatrix();
                 this.id_2882(var10, var6, var7, var9);
-                class_287 var12 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+                BufferBuilder var12 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                 this.Cls_135(
                     var11,
                     var12,
@@ -422,24 +422,24 @@ public final class Cls_148 {
         RenderSystem.disableCull();
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
-        RenderSystem.setShaderTexture(0, this.id_1070.method_4624());
+        RenderSystem.setShaderTexture(0, this.id_1070.getGlId());
         boolean var5 = var1 > 0.0F;
-        class_5944 var6 = id_2386.id_2890();
+        ShaderProgram var6 = id_2386.id_2890();
         if (var6 != null) {
-            net.minecraft.class_284 uRange = id_2386.id_2891("Range");
-            if (uRange != null) uRange.method_1251(this.id_2888().range());
-            net.minecraft.class_284 uThickness = id_2386.id_2891("Thickness");
-            if (uThickness != null) uThickness.method_1251(var2);
-            net.minecraft.class_284 uSmoothness = id_2386.id_2891("Smoothness");
-            if (uSmoothness != null) uSmoothness.method_1251(var3);
-            net.minecraft.class_284 uOutline = id_2386.id_2891("Outline");
-            if (uOutline != null) uOutline.method_35649(var5 ? 1 : 0);
+            net.minecraft.client.gl.GlUniform uRange = id_2386.id_2891("Range");
+            if (uRange != null) uRange.set(this.id_2888().range());
+            net.minecraft.client.gl.GlUniform uThickness = id_2386.id_2891("Thickness");
+            if (uThickness != null) uThickness.set(var2);
+            net.minecraft.client.gl.GlUniform uSmoothness = id_2386.id_2891("Smoothness");
+            if (uSmoothness != null) uSmoothness.set(var3);
+            net.minecraft.client.gl.GlUniform uOutline = id_2386.id_2891("Outline");
+            if (uOutline != null) uOutline.set(var5 ? 1 : 0);
             if (var5) {
-                net.minecraft.class_284 uOutlineThickness = id_2386.id_2891("OutlineThickness");
-                if (uOutlineThickness != null) uOutlineThickness.method_1251(var1);
+                net.minecraft.client.gl.GlUniform uOutlineThickness = id_2386.id_2891("OutlineThickness");
+                if (uOutlineThickness != null) uOutlineThickness.set(var1);
                 float[] var7 = Cls_117.id_2399(var4);
-                net.minecraft.class_284 uOutlineColor = id_2386.id_2891("OutlineColor");
-                if (uOutlineColor != null) uOutlineColor.method_35657(var7[0], var7[1], var7[2], var7[3]);
+                net.minecraft.client.gl.GlUniform uOutlineColor = id_2386.id_2891("OutlineColor");
+                if (uOutlineColor != null) uOutlineColor.set(var7[0], var7[1], var7[2], var7[3]);
             }
         }
     }
@@ -456,17 +456,17 @@ public final class Cls_148 {
         return new Cls_490();
     }
 
-    public void id_1893(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8, float var9) {
+    public void id_1893(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8, float var9) {
         Cls_789 var10 = this.id_0980(var3, var4);
         this.id_2875(var1, var2, (Float)var10.id_2872(), (Float)var10.id_0180(), var5, var9, var6.getRGB(), var7.getRGB(), var8, 0.5F, 0.0F, -1, var9);
     }
 
-    public void id_0861(class_4587 var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8) {
+    public void id_0861(MatrixStack var1, String var2, float var3, float var4, float var5, Color var6, Color var7, float var8) {
         this.id_1893(var1, var2, var3, var4, var5, var6, var7, var8, 0.0F);
     }
 
     public void id_0920(
-        class_4587 var1,
+        MatrixStack var1,
         String var2,
         float var3,
         float var4,
@@ -481,13 +481,13 @@ public final class Cls_148 {
         float var13
     ) {
         if (this.id_1070 == null || id_2386 == null) {
-            us.movy.moondlc.RenderFallback.drawText(var1.method_23760().method_23761(), var2, var3, var4, var5, var7);
+            us.movy.moondlc.RenderFallback.drawText(var1.peek().getPositionMatrix(), var2, var3, var4, var5, var7);
             return;
         }
         try {
-            Matrix4f var14 = var1.method_23760().method_23761();
+            Matrix4f var14 = var1.peek().getPositionMatrix();
             this.id_2882(var13, var6, var10, var12);
-            class_287 var15 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+            BufferBuilder var15 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
             this.id_2881(
                 var14,
                 var15,

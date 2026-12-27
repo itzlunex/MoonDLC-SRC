@@ -1,23 +1,23 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10055;
-import net.minecraft.class_10142;
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_5498;
-import net.minecraft.class_572;
-import net.minecraft.class_591;
-import net.minecraft.class_7833;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.render.entity.model.BipedEntityModel;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -127,12 +127,12 @@ public class FriendRenderModule extends ModuleBase {
         return var5 != 0;
     }
 
-    public boolean id_0498(class_10055 var1) {
-        if (this.id_0007() && this.id_9449.id_0179() && var1 != null && mc.field_1724 != null && mc.field_1687 != null) {
-            if ((!var1.field_53333 || this.id_9457.id_0179()) && !var1.field_53542 && var1.field_53529 != null) {
-                return var1.field_53528 != mc.field_1724.method_5628()
-                    ? this.id_9462(var1.field_53529)
-                    : this.id_6203.id_0179() && mc.field_1690.method_31044() != class_5498.field_26664 && id_9463(this, var1.field_53529);
+    public boolean id_0498(PlayerEntityRenderState var1) {
+        if (this.id_0007() && this.id_9449.id_0179() && var1 != null && mc.player != null && mc.world != null) {
+            if ((!var1.invisible || this.id_9457.id_0179()) && !var1.spectator && var1.name != null) {
+                return var1.id != mc.player.getId()
+                    ? this.id_9462(var1.name)
+                    : this.id_6203.id_0179() && mc.options.getPerspective() != Perspective.FIRST_PERSON && id_9463(this, var1.name);
             } else {
                 return false;
             }
@@ -146,9 +146,9 @@ public class FriendRenderModule extends ModuleBase {
         }
     }
 
-    private void id_9464(class_4587 var1, float var2) {
-        class_4184 var3 = mc.field_1773.method_19418();
-        double var4 = class_3532.method_27285(this.id_9458.id_0175());
+    private void id_9464(MatrixStack var1, float var2) {
+        Camera var3 = mc.gameRenderer.getCamera();
+        double var4 = MathHelper.square(this.id_9458.id_0175());
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
@@ -159,7 +159,7 @@ public class FriendRenderModule extends ModuleBase {
             RenderSystem.enableDepthTest();
         }
 
-        for (class_1657 var7 : mc.field_1687.method_18456()) {
+        for (PlayerEntity var7 : mc.world.getPlayers()) {
             if (this.id_9465(var7, var4)) {
                 this.id_4076(var1, var7, var3, var2);
             }
@@ -172,37 +172,37 @@ public class FriendRenderModule extends ModuleBase {
         RenderSystem.disableBlend();
     }
 
-    private void id_4076(class_4587 var1, class_1657 var2, class_4184 var3, float var4) {
-        class_243 var5 = var3.method_19326();
-        double var6 = class_3532.method_16436(var4, var2.field_6014, var2.method_23317()) - var5.field_1352;
-        double var8 = class_3532.method_16436(var4, var2.field_6036, var2.method_23318()) - var5.field_1351 + var2.method_17682() + this.id_0902.id_0175();
-        double var10 = class_3532.method_16436(var4, var2.field_5969, var2.method_23321()) - var5.field_1350;
+    private void id_4076(MatrixStack var1, PlayerEntity var2, Camera var3, float var4) {
+        Vec3d var5 = var3.getPos();
+        double var6 = MathHelper.lerp(var4, var2.prevX, var2.getX()) - var5.x;
+        double var8 = MathHelper.lerp(var4, var2.prevY, var2.getY()) - var5.y + var2.getHeight() + this.id_0902.id_0175();
+        double var10 = MathHelper.lerp(var4, var2.prevZ, var2.getZ()) - var5.z;
         double var12 = (System.nanoTime() - this.id_8520) / 1.0E9;
-        double var14 = var12 * 2.15 + var2.method_5628() * 0.73;
+        double var14 = var12 * 2.15 + var2.getId() * 0.73;
         float var16 = this.id_9444.id_0175() <= 0.0F ? 0.0F : (float)Math.sin(var14) * this.id_9444.id_0175();
-        float var17 = var2.method_5628() * 19.0F;
-        float var18 = this.id_9446.id_0179() ? (float)(0.9 + 0.1 * Math.sin(var12 * 2.65 + var2.method_5628() * 0.4)) : 1.0F;
-        float var19 = this.id_9446.id_0179() ? (float)(1.0 + 0.055 * Math.sin(var12 * 2.25 + var2.method_5628() * 0.55)) : 1.0F;
+        float var17 = var2.getId() * 19.0F;
+        float var18 = this.id_9446.id_0179() ? (float)(0.9 + 0.1 * Math.sin(var12 * 2.65 + var2.getId() * 0.4)) : 1.0F;
+        float var19 = this.id_9446.id_0179() ? (float)(1.0 + 0.055 * Math.sin(var12 * 2.25 + var2.getId() * 0.55)) : 1.0F;
         Cls_349 var20 = this.id_9438.id_0337();
         float var21 = this.id_1021(var20.id_0349() / 255.0F * var18);
         float var22 = this.id_1021(var20.id_0325() / 255.0F * var18);
         float var23 = this.id_1021(var20.id_0352() / 255.0F * var18);
         float var24 = this.Cls_432.id_0175();
-        var1.method_22903();
-        var1.method_22904(var6, var8 + var16, var10);
+        var1.push();
+        var1.translate(var6, var8 + var16, var10);
         if (this.id_9412.id_0175() > 0.001F) {
             var17 += (float)(var12 * 120.0 * this.id_9412.id_0175());
-            var1.method_22907(class_7833.field_40716.rotationDegrees(var17));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var17));
         }
 
-        Matrix4f var25 = var1.method_23760().method_23761();
+        Matrix4f var25 = var1.peek().getPositionMatrix();
         float var26 = this.id_9440.id_0175() * var19;
         this.id_9466(var25, var26, var21, var22, var23, var24);
         if (this.id_9448.id_0179()) {
             this.id_9467(var25, var26, var21, var22, var23, Math.min(1.0F, var24 + 0.18F));
         }
 
-        var1.method_22909();
+        var1.pop();
     }
 
     private boolean id_9443() {
@@ -281,8 +281,8 @@ public class FriendRenderModule extends ModuleBase {
 
     private void id_9459(Cls_657 var1) {
         if (this.id_9437.id_0179()) {
-            if (mc.field_1724 != null) {
-                if (mc.field_1687 != null) {
+            if (mc.player != null) {
+                if (mc.world != null) {
                     this.id_9464(var1.id_0335(), var1.id_0333());
                 }
             }
@@ -298,7 +298,7 @@ public class FriendRenderModule extends ModuleBase {
     }
 
     private void id_9468(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -316,8 +316,8 @@ public class FriendRenderModule extends ModuleBase {
             throw null;
         }
 
-        var1.method_22918(var2, var3, var4, var5).method_22915(var9, var10, var11, var12);
-        id_9469(var1, var2, var6, var7, var8).method_22915(var9, var10, var11, var12);
+        var1.vertex(var2, var3, var4, var5).color(var9, var10, var11, var12);
+        id_9469(var1, var2, var6, var7, var8).color(var9, var10, var11, var12);
     }
 
     private float id_1021(float var1) {
@@ -328,82 +328,82 @@ public class FriendRenderModule extends ModuleBase {
         float var7 = var2 * 0.44F;
         float var8 = var2 * 0.78F;
         float var9 = -var2 * 0.64F;
-        RenderSystem.setShader(class_10142.field_53876);
-        class_287 var10 = class_289.method_1348().method_60827(class_5596.field_27379, class_290.field_1576);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        BufferBuilder var10 = Tessellator.getInstance().begin(DrawMode.TRIANGLES, VertexFormats.POSITION_COLOR);
 
         for (int var11 = 0; var11 < 4; var11++) {
             float var12 = (float)(1.5707963267948966 * var11 + 0.7853981633974483);
             float var13 = var12 + 1.5707964F;
-            float var14 = class_3532.method_15362(var12) * var7;
-            float var15 = class_3532.method_15374(var12) * var7;
-            float var16 = class_3532.method_15362(var13) * var7;
-            float var17 = class_3532.method_15374(var13) * var7;
-            var10.method_22918(var1, 0.0F, var8, 0.0F).method_22915(this.id_1021(var3 * 1.12F), this.id_1021(var4 * 1.12F), this.id_1021(var5 * 1.12F), var6);
-            var10.method_22918(var1, var14, 0.0F, var15).method_22915(var3, var4, var5, var6);
-            var10.method_22918(var1, var16, 0.0F, var17).method_22915(var3, var4, var5, var6);
-            var10.method_22918(var1, 0.0F, var9, 0.0F).method_22915(this.id_1021(var3 * 0.82F), this.id_1021(var4 * 0.82F), this.id_1021(var5 * 0.82F), var6);
-            var10.method_22918(var1, var16, 0.0F, var17).method_22915(var3, var4, var5, var6);
-            var10.method_22918(var1, var14, 0.0F, var15).method_22915(var3, var4, var5, var6);
+            float var14 = MathHelper.cos(var12) * var7;
+            float var15 = MathHelper.sin(var12) * var7;
+            float var16 = MathHelper.cos(var13) * var7;
+            float var17 = MathHelper.sin(var13) * var7;
+            var10.vertex(var1, 0.0F, var8, 0.0F).color(this.id_1021(var3 * 1.12F), this.id_1021(var4 * 1.12F), this.id_1021(var5 * 1.12F), var6);
+            var10.vertex(var1, var14, 0.0F, var15).color(var3, var4, var5, var6);
+            var10.vertex(var1, var16, 0.0F, var17).color(var3, var4, var5, var6);
+            var10.vertex(var1, 0.0F, var9, 0.0F).color(this.id_1021(var3 * 0.82F), this.id_1021(var4 * 0.82F), this.id_1021(var5 * 0.82F), var6);
+            var10.vertex(var1, var16, 0.0F, var17).color(var3, var4, var5, var6);
+            var10.vertex(var1, var14, 0.0F, var15).color(var3, var4, var5, var6);
         }
 
-        class_286.method_43433(var10.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var10.end());
     }
 
     private void id_9467(Matrix4f var1, float var2, float var3, float var4, float var5, float var6) {
         float var7 = var2 * 0.44F;
         float var8 = var2 * 0.78F;
         float var9 = -var2 * 0.64F;
-        RenderSystem.setShader(class_10142.field_53876);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         RenderSystem.lineWidth(this.id_1390.id_0175());
-        class_287 var10 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+        BufferBuilder var10 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
 
         for (int var11 = 0; var11 < 4; var11++) {
             float var12 = (float)(1.5707963267948966 * var11 + 0.7853981633974483);
             float var13 = var12 + 1.5707964F;
-            float var14 = class_3532.method_15362(var12) * var7;
-            float var15 = class_3532.method_15374(var12) * var7;
-            float var16 = class_3532.method_15362(var13) * var7;
-            float var17 = class_3532.method_15374(var13) * var7;
+            float var14 = MathHelper.cos(var12) * var7;
+            float var15 = MathHelper.sin(var12) * var7;
+            float var16 = MathHelper.cos(var13) * var7;
+            float var17 = MathHelper.sin(var13) * var7;
             this.id_9468(var10, var1, 0.0F, var8, 0.0F, var14, 0.0F, var15, var3, var4, var5, var6);
             this.id_9468(var10, var1, 0.0F, var9, 0.0F, var14, 0.0F, var15, var3, var4, var5, var6);
             this.id_9468(var10, var1, var14, 0.0F, var15, var16, 0.0F, var17, var3, var4, var5, var6);
         }
 
-        class_286.method_43433(var10.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var10.end());
     }
 
-    private boolean id_9465(class_1657 var1, double var2) {
-        if (var1 == null || var1.method_31481() || var1.method_7325()) {
+    private boolean id_9465(PlayerEntity var1, double var2) {
+        if (var1 == null || var1.isRemoved() || var1.isSpectator()) {
             return false;
-        } else if (var1.method_5767() && !this.id_9457.id_0179()) {
+        } else if (var1.isInvisible() && !this.id_9457.id_0179()) {
             return false;
         } else {
-            return var1 == mc.field_1724
-                ? this.id_6203.id_0179() && mc.field_1690.method_31044() != class_5498.field_26664 && this.id_9462(var1.method_5477().getString())
-                : this.id_9462(var1.method_5477().getString()) && mc.field_1724.method_5858(var1) <= var2;
+            return var1 == mc.player
+                ? this.id_6203.id_0179() && mc.options.getPerspective() != Perspective.FIRST_PERSON && this.id_9462(var1.getName().getString())
+                : this.id_9462(var1.getName().getString()) && mc.player.squaredDistanceTo(var1) <= var2;
         }
     }
 
-    public Cls_362 id_9471(class_4587 var1, class_572 var2) {
+    public Cls_362 id_9471(MatrixStack var1, BipedEntityModel var2) {
         if (var1 != null && var2 != null) {
             Cls_362 var3 = new Cls_362();
             float var4 = this.id_9450.id_0175();
             float var5 = this.id_4794.id_0175();
             float var6 = this.id_1479.id_0175();
             var3.id_2610(var1);
-            var1.method_46416(0.0F, 1.5F * (1.0F - var4), 0.0F);
-            var1.method_22905(var4, var4, var4);
-            var3.NoDesyncModule(var2.field_3398, this.id_7100.id_0175());
-            var3.NoDesyncModule(var2.field_3401, var5);
-            var3.NoDesyncModule(var2.field_27433, var5);
-            var3.NoDesyncModule(var2.field_3392, var6);
-            var3.NoDesyncModule(var2.field_3397, var6);
-            if (var2 instanceof class_591 var7) {
-                var3.NoDesyncModule(var7.field_3394, this.id_9453.id_0175());
-                var3.NoDesyncModule(var7.field_3486, var5);
-                var3.NoDesyncModule(var7.field_3484, var5);
-                var3.NoDesyncModule(var7.field_3479, var6);
-                var3.NoDesyncModule(var7.field_3482, var6);
+            var1.translate(0.0F, 1.5F * (1.0F - var4), 0.0F);
+            var1.scale(var4, var4, var4);
+            var3.NoDesyncModule(var2.head, this.id_7100.id_0175());
+            var3.NoDesyncModule(var2.rightArm, var5);
+            var3.NoDesyncModule(var2.leftArm, var5);
+            var3.NoDesyncModule(var2.rightLeg, var6);
+            var3.NoDesyncModule(var2.leftLeg, var6);
+            if (var2 instanceof PlayerEntityModel var7) {
+                var3.NoDesyncModule(var7.hat, this.id_9453.id_0175());
+                var3.NoDesyncModule(var7.rightSleeve, var5);
+                var3.NoDesyncModule(var7.leftSleeve, var5);
+                var3.NoDesyncModule(var7.rightPants, var6);
+                var3.NoDesyncModule(var7.leftPants, var6);
             }
 
             return var3;
@@ -434,12 +434,12 @@ public class FriendRenderModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_4588 id_9469(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_9469(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static float id_9470(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static String[] id_1673(String var0) {

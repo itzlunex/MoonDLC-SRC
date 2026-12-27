@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_431 {
     private Cls_323 Cls_013 = new Cls_323(250L, Cls_086.id_1740);
@@ -147,7 +147,7 @@ public class Cls_431 {
         return Cls_424.id_7188(new Cls_259(this.id_7304), new Cls_259(this.id_5433), var1);
     }
 
-    public void id_7314(class_4587 var1, double var2) {
+    public void id_7314(MatrixStack var1, double var2) {
         Cls_358.id_6283(
             var1,
             this.Cls_157 - 34.0F,

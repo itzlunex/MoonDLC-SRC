@@ -3,7 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_437;
+import net.minecraft.client.gui.screen.Screen;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_115 extends Cls_797 implements Cls_341, Cls_079 {
@@ -88,7 +88,7 @@ public class Cls_115 extends Cls_797 implements Cls_341, Cls_079 {
             this.id_2337 = false;
         } else {
             if (this.id_2337) {
-                Cls_349 var11 = Cls_349.id_2361((float)(var1 * id_1358.id_1359()), (float)(mc.method_22683().method_4502() - var3 * id_1358.id_1359()));
+                Cls_349 var11 = Cls_349.id_2361((float)(var1 * id_1358.id_1359()), (float)(mc.getWindow().getScaledHeight() - var3 * id_1358.id_1359()));
                 this.Cls_255(var11);
                 this.id_2337 = false;
             }
@@ -261,7 +261,7 @@ public class Cls_115 extends Cls_797 implements Cls_341, Cls_079 {
             Cls_653.id_2367(var1.getContext(), var10.id_1363() + var10.id_1364() / 2.0F, var10.AutoWebModule() + var10.id_1365() / 2.0F, 0.5F + this.id_2330.id_0228() * 0.5F);
             var1.drawBlurredRect(var10.id_1363(), var10.AutoWebModule(), var10.id_1364(), var10.id_1365(), 45.0F, 7.0F, Cls_691.all(6.0F), Cls_349.Cls_121.id_0249(255.0F * this.id_2330.id_0228()));
             var1.drawSquircle(var10.id_1363(), var10.AutoWebModule(), var10.id_1364(), var10.id_1365(), 7.0F, Cls_691.all(6.0F), Cls_312.id_2365().id_0249(255.0F * (var2 ? 0.8F : 0.7F)));
-            Cls_349 var11 = Cls_349.id_2361((float)(var1.getMouseX() * id_1358.id_1359()), (float)(mc.method_22683().method_4502() - var1.getMouseY() * id_1358.id_1359()));
+            Cls_349 var11 = Cls_349.id_2361((float)(var1.getMouseX() * id_1358.id_1359()), (float)(mc.getWindow().getScaledHeight() - var1.getMouseY() * id_1358.id_1359()));
             var1.drawRoundedRect(var10.id_1363() + 5.0F, var10.AutoWebModule() + 5.0F, var10.id_1365() - 10.0F, var10.id_1365() - 10.0F, Cls_691.all(5.0F), var11);
             var1.drawTexture(Moondlc.id("icons/colorpicker/click.png"), var10.id_1363() + var10.id_1365(), var10.AutoWebModule() + 16.0F, 6.0F, 6.0F);
             var1.drawText(
@@ -304,10 +304,10 @@ public class Cls_115 extends Cls_797 implements Cls_341, Cls_079 {
 
     @Override
     public void Cls_125(int var1, int var2, int var3) {
-        if (class_437.method_25438(var1)) {
-            mc.field_1774.method_1455(this.id_2360().id_2385());
-        } else if (class_437.method_25437(var1)) {
-            String var4 = mc.field_1774.method_1460();
+        if (Screen.isCopy(var1)) {
+            mc.keyboard.setClipboard(this.id_2360().id_2385());
+        } else if (Screen.isPaste(var1)) {
+            String var4 = mc.keyboard.getClipboard();
 
             try {
                 this.Cls_255(Cls_349.id_2386(var4));

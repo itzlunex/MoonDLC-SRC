@@ -4,15 +4,15 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
-import net.minecraft.class_1044;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_153 {
     private String id_2946 = "?";
-    private class_2960 Cls_247;
-    private class_2960 id_2947;
+    private Identifier Cls_247;
+    private Identifier id_2947;
     private static final int id_2948 = 1613722933;
     private static final int id_2949 = -1843696260;
 
@@ -27,8 +27,8 @@ public class Cls_153 {
         return var0.split("\u0004\u000f", -1);
     }
 
-    private static void id_2951(class_1044 var0) {
-        var0.method_4527(true, false);
+    private static void id_2951(AbstractTexture var0) {
+        var0.setFilter(true, false);
     }
 
     private static Cls_030 Cls_801(float var0, float var1, Cls_491 var2) {
@@ -70,18 +70,18 @@ public class Cls_153 {
             throw null;
         }
 
-        this.Cls_247 = class_2960.method_60655(Moondlc.id_2669, "fonts/msdf/" + var1 + ".json");
+        this.Cls_247 = Identifier.of(Moondlc.id_2669, "fonts/msdf/" + var1 + ".json");
         return this;
     }
 
     public Cls_153 id_0956(String var1) {
-        this.id_2947 = class_2960.method_60655(Moondlc.id_2669, "fonts/msdf/" + var1 + ".png");
+        this.id_2947 = Identifier.of(Moondlc.id_2669, "fonts/msdf/" + var1 + ".png");
         return this;
     }
 
     public Cls_258 id_2955() {
         Cls_819 var1 = (Cls_819)Cls_534.id_1736(this.Cls_247, Cls_819.class);
-        class_1044 var2 = class_310.method_1551().method_1531().method_4619(this.id_2947);
+        AbstractTexture var2 = MinecraftClient.getInstance().getTextureManager().getTexture(this.id_2947);
         if (var1 == null) {
             throw new RuntimeException(
                 "Failed to read font data file: " + this.Cls_247.toString() + "; Are you sure this is json file? Try to check the correctness of its syntax."

@@ -2,83 +2,83 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Optional;
 import java.util.function.Predicate;
-import net.minecraft.class_1297;
-import net.minecraft.class_1675;
-import net.minecraft.class_1922;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_265;
-import net.minecraft.class_2680;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_3966;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.projectile.ProjectileUtil;
+import net.minecraft.world.BlockView;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.block.BlockState;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 public class Cls_613 implements Cls_595 {
-    private static boolean id_9475(Predicate var0, class_1297 var1) {
-        return var1.method_5863() && var1.method_5805() && !var1.method_7325() && var0.test(var1);
+    private static boolean id_9475(Predicate var0, Entity var1) {
+        return var1.canHit() && var1.isAlive() && !var1.isSpectator() && var0.test(var1);
     }
 
-    private static boolean id_9476(class_1297 var0) {
+    private static boolean id_9476(Entity var0) {
         return true;
     }
 
-    private static class_2338 id_3043(class_3965 var0) {
-        return var0.method_17777();
+    private static BlockPos id_3043(BlockHitResult var0) {
+        return var0.getBlockPos();
     }
 
-    public static class_3965 id_9477(double var0, boolean var2, class_243 var3, class_243 var4, class_1297 var5) {
-        class_243 var6 = var3.method_1031(var4.field_1352 * var0, var4.field_1351 * var0, var4.field_1350 * var0);
-        return mc.field_1687.method_17742(new class_3959(var3, var6, class_3960.field_17559, var2 ? class_242.field_1347 : class_242.field_1348, var5));
+    public static BlockHitResult id_9477(double var0, boolean var2, Vec3d var3, Vec3d var4, Entity var5) {
+        Vec3d var6 = var3.add(var4.x * var0, var4.y * var0, var4.z * var0);
+        return mc.world.raycast(new RaycastContext(var3, var6, ShapeType.OUTLINE, var2 ? FluidHandling.ANY : FluidHandling.NONE, var5));
     }
 
-    private static class_243 id_9478(class_3965 var0) {
-        return var0.method_17784();
+    private static Vec3d id_9478(BlockHitResult var0) {
+        return var0.getPos();
     }
 
-    public static class_3965 id_2413(Cls_356 var0, double var1, boolean var3, float var4) {
-        return id_9477(var1, var3, mc.field_1724.method_5836(var4), var0.id_6265(), mc.field_1719);
+    public static BlockHitResult id_2413(Cls_356 var0, double var1, boolean var3, float var4) {
+        return id_9477(var1, var3, mc.player.getCameraPosVec(var4), var0.id_6265(), mc.cameraEntity);
     }
 
-    private static boolean id_9481(class_1297 var0) {
+    private static boolean id_9481(Entity var0) {
         return true;
     }
 
-    private static class_240 id_9482(class_3965 var0) {
-        return var0.method_17783();
+    private static Type id_9482(BlockHitResult var0) {
+        return var0.getType();
     }
 
-    private static boolean id_9483(class_243 var0, class_243 var1, class_3965 var2) {
-        if (var2 == null || id_9482(var2) != class_240.field_1332) {
+    private static boolean id_9483(Vec3d var0, Vec3d var1, BlockHitResult var2) {
+        if (var2 == null || id_9482(var2) != Type.BLOCK) {
             return false;
-        } else if (mc.field_1687 == null) {
+        } else if (mc.world == null) {
             return false;
         } else {
-            class_2680 var3 = mc.field_1687.method_8320(var2.method_17777());
+            BlockState var3 = mc.world.getBlockState(var2.getBlockPos());
             if (var3 == null) {
                 return false;
-            } else if (!id_9484(id_9485(var3, mc.field_1687, id_3043(var2)))) {
-                class_243 var4 = id_9478(var2);
-                return var4.method_1025(var0) < var1.method_1025(var0);
+            } else if (!id_9484(id_9485(var3, mc.world, id_3043(var2)))) {
+                Vec3d var4 = id_9478(var2);
+                return var4.squaredDistanceTo(var0) < var1.squaredDistanceTo(var0);
             } else {
                 return false;
             }
         }
     }
 
-    private static class_265 id_9485(class_2680 var0, class_1922 var1, class_2338 var2) {
-        return var0.method_26220(var1, var2);
+    private static VoxelShape id_9485(BlockState var0, BlockView var1, BlockPos var2) {
+        return var0.getCollisionShape(var1, var2);
     }
 
-    private static boolean Cls_409(Predicate var0, class_1297 var1) {
-        return var1.method_5863() && var1.method_5805() && !var1.method_7325() && var0.test(var1);
+    private static boolean Cls_409(Predicate var0, Entity var1) {
+        return var1.canHit() && var1.isAlive() && !var1.isSpectator() && var0.test(var1);
     }
 
-    private static boolean id_9484(class_265 var0) {
-        return var0.method_1110();
+    private static boolean id_9484(VoxelShape var0) {
+        return var0.isEmpty();
     }
 
     private static String[] hfedq8i5(String var0) {
@@ -94,52 +94,52 @@ public class Cls_613 implements Cls_595 {
         return var1;
     }
 
-    public static class_3966 id_9486(double var0, Cls_356 var2, boolean var3, float var4) {
-        return id_9487(var0, var2, var3, x -> Cls_613.id_9481((class_1297)x), var4);
+    public static EntityHitResult id_9486(double var0, Cls_356 var2, boolean var3, float var4) {
+        return id_9487(var0, var2, var3, x -> Cls_613.id_9481((Entity)x), var4);
     }
 
-    private static class_3966 id_9488(class_1297 var0, class_243 var1, class_243 var2, class_238 var3, Predicate var4, float var5, double var6) {
-        class_3966 var8 = null;
+    private static EntityHitResult id_9488(Entity var0, Vec3d var1, Vec3d var2, Box var3, Predicate var4, float var5, double var6) {
+        EntityHitResult var8 = null;
         double var9 = var6;
 
-        for (class_1297 var12 : mc.field_1687.method_8333(var0, var3, x -> Cls_613.id_9475(var4, x))) {
-            class_238 var13 = var12.method_5829().method_1014(var12.method_5871() + var5);
+        for (Entity var12 : mc.world.getOtherEntities(var0, var3, x -> Cls_613.id_9475(var4, x))) {
+            Box var13 = var12.getBoundingBox().expand(var12.getTargetingMargin() + var5);
             double var14;
-            class_243 var16;
-            if (var13.method_1006(var1)) {
+            Vec3d var16;
+            if (var13.contains(var1)) {
                 var14 = 0.0;
                 var16 = var1;
             } else {
-                Optional var17 = var13.method_992(var1, var2);
+                Optional var17 = var13.raycast(var1, var2);
                 if (var17.isEmpty()) {
                     continue;
                 }
 
-                var16 = (class_243)var17.get();
-                var14 = var1.method_1025(var16);
+                var16 = (Vec3d)var17.get();
+                var14 = var1.squaredDistanceTo(var16);
             }
 
             if (var14 < var9) {
                 var9 = var14;
-                var8 = new class_3966(var12, var16);
+                var8 = new EntityHitResult(var12, var16);
             }
         }
 
         return var8;
     }
 
-    public static class_3966 id_9487(double var0, Cls_356 var2, boolean var3, Predicate var4, float var5) {
-        class_1297 var6 = mc.method_1560();
+    public static EntityHitResult id_9487(double var0, Cls_356 var2, boolean var3, Predicate var4, float var5) {
+        Entity var6 = mc.getCameraEntity();
         if (var6 == null) {
             return null;
         }
 
-        class_243 var7 = var6.method_33571();
-        class_243 var8 = var2.id_6265();
-        class_243 var9 = var7.method_1031(var8.field_1352 * var0, var8.field_1351 * var0, var8.field_1350 * var0);
-        class_238 var10 = var6.method_5829().method_18804(var8.method_1021(var0)).method_1009(1.0, 1.0, 1.0);
-        class_3966 var11 = var5 <= 0.0F
-            ? class_1675.method_18075(var6, var7, var9, var10, x -> Cls_613.Cls_409(var4, x), var0 * var0)
+        Vec3d var7 = var6.getEyePos();
+        Vec3d var8 = var2.id_6265();
+        Vec3d var9 = var7.add(var8.x * var0, var8.y * var0, var8.z * var0);
+        Box var10 = var6.getBoundingBox().stretch(var8.multiply(var0)).expand(1.0, 1.0, 1.0);
+        EntityHitResult var11 = var5 <= 0.0F
+            ? ProjectileUtil.raycast(var6, var7, var9, var10, x -> Cls_613.Cls_409(var4, x), var0 * var0)
             : id_9488(var6, var7, var9, var10, var4, var5, var0 * var0);
         if (var11 == null) {
             return null;
@@ -149,14 +149,14 @@ public class Cls_613 implements Cls_595 {
             return var11;
         }
 
-        class_243 var12 = var11.method_17782().method_5829().method_992(var7, var9).orElse(var11.method_17782().method_19538());
-        class_3965 var13 = mc.field_1687 != null
-            ? mc.field_1687.method_17742(new class_3959(var7, var12, class_3960.field_17558, class_242.field_1347, mc.field_1724))
+        Vec3d var12 = var11.getEntity().getBoundingBox().raycast(var7, var9).orElse(var11.getEntity().getPos());
+        BlockHitResult var13 = mc.world != null
+            ? mc.world.raycast(new RaycastContext(var7, var12, ShapeType.COLLIDER, FluidHandling.ANY, mc.player))
             : null;
         return id_9483(var7, var12, var13) ? null : var11;
     }
 
-    public static class_3966 id_9489(double var0, Cls_356 var2, boolean var3) {
-        return id_9487(var0, var2, var3, x -> Cls_613.id_9476((class_1297)x), 0.0F);
+    public static EntityHitResult id_9489(double var0, Cls_356 var2, boolean var3) {
+        return id_9487(var0, var2, var3, x -> Cls_613.id_9476((Entity)x), 0.0F);
     }
 }

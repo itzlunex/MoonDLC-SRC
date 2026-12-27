@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_2394;
-import net.minecraft.class_2586;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.particle.ParticleEffect;
+import net.minecraft.block.entity.BlockEntity;
 
 @ModuleInfo(name = "Optimization", category = ModuleCategory.Cls_213, desc = "Reduces expensive client rendering work")
 public class OptimizationModule extends ModuleBase {
@@ -60,7 +60,7 @@ public class OptimizationModule extends ModuleBase {
         return id_6932;
     }
 
-    public boolean id_6939(class_2394 var1) {
+    public boolean id_6939(ParticleEffect var1) {
         boolean var2 = false;
 
         if (this.id_0007()) {
@@ -112,27 +112,27 @@ public class OptimizationModule extends ModuleBase {
         }
     }
 
-    public boolean id_6943(class_2586 var1) {
+    public boolean id_6943(BlockEntity var1) {
         if (!this.id_0007() || var1 == null) {
             return true;
         } else if (this.id_6815.id_0179()) {
             return false;
-        } else if (this.id_6922.id_0179() && mc.field_1724 != null) {
+        } else if (this.id_6922.id_0179() && mc.player != null) {
             double var2 = this.id_6923.id_1840();
-            return mc.field_1724.method_5707(var1.method_11016().method_46558()) <= var2 * var2;
+            return mc.player.squaredDistanceTo(var1.getPos().toCenterPos()) <= var2 * var2;
         } else {
             return true;
         }
     }
 
-    public boolean id_6944(class_1297 var1) {
-        if (!this.id_0007() || var1 == null || var1 == mc.field_1724 || var1 instanceof class_1657) {
+    public boolean id_6944(Entity var1) {
+        if (!this.id_0007() || var1 == null || var1 == mc.player || var1 instanceof PlayerEntity) {
             return true;
-        } else if (this.id_6927.id_0179() && var1.method_5767()) {
+        } else if (this.id_6927.id_0179() && var1.isInvisible()) {
             return false;
-        } else if (this.id_6925.id_0179() && mc.field_1724 != null) {
+        } else if (this.id_6925.id_0179() && mc.player != null) {
             double var2 = this.id_6926.id_1840();
-            return mc.field_1724.method_5858(var1) <= var2 * var2;
+            return mc.player.squaredDistanceTo(var1) <= var2 * var2;
         } else {
             return true;
         }

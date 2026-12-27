@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_1937;
-import net.minecraft.class_4587;
+import net.minecraft.world.World;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_543 extends Cls_248 {
     private final Cls_619 id_7618 = new Cls_619("Nether Coords", List.of("Enabled", "Disabled"), "Disabled");
@@ -21,28 +21,28 @@ public class Cls_543 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+    public void id_1772(MatrixStack var1) {
+        if (mc.player != null && mc.world != null) {
             float var2 = this.id_1773();
             float var3 = this.id_1775(true, var2);
             if (this.id_0232()) {
-                String var4 = String.valueOf((int)Math.floor(mc.field_1724.method_23317()));
-                String var5 = String.valueOf((int)Math.floor(mc.field_1724.method_23318()));
-                String var6 = String.valueOf((int)Math.floor(mc.field_1724.method_23321()));
+                String var4 = String.valueOf((int)Math.floor(mc.player.getX()));
+                String var5 = String.valueOf((int)Math.floor(mc.player.getY()));
+                String var6 = String.valueOf((int)Math.floor(mc.player.getZ()));
                 boolean var7 = this.id_7618.id_1782("Enabled");
-                boolean var8 = mc.field_1687.method_27983() == class_1937.field_25180;
-                int var9 = var8 ? (int)Math.floor(mc.field_1724.method_23317() * 8.0) : (int)Math.floor(mc.field_1724.method_23317() / 8.0);
-                int var10 = var8 ? (int)Math.floor(mc.field_1724.method_23321() * 8.0) : (int)Math.floor(mc.field_1724.method_23321() / 8.0);
+                boolean var8 = mc.world.getRegistryKey() == World.NETHER;
+                int var9 = var8 ? (int)Math.floor(mc.player.getX() * 8.0) : (int)Math.floor(mc.player.getX() / 8.0);
+                int var10 = var8 ? (int)Math.floor(mc.player.getZ() * 8.0) : (int)Math.floor(mc.player.getZ() / 8.0);
                 String var11 = var7 ? String.format(" [%s %d, %d]", var8 ? "OW:" : "N:", var9, var10) : "";
                 float var12 = var7 ? this.Cls_574().id_1795(var11, 7.0F) : 0.0F;
                 float var13 = 31.0F + this.id_8781("x", var4) + 4.0F + this.id_8781("y", var5) + 4.0F + this.id_8781("z", var6) + (var7 ? var12 + 3.0F : 0.0F);
                 float var14 = this.id_1778(this.id_1768().getX());
                 float var15 = this.id_1778(this.id_1768().getY());
-                var1.method_22903();
+                var1.push();
                 float var16 = 0.92F + 0.08F * var3;
-                var1.method_46416(var14 + var13 / 2.0F, var15 + 10.0F, 0.0F);
-                var1.method_22905(var16, var16, 1.0F);
-                var1.method_46416(-(var14 + var13 / 2.0F), -(var15 + 10.0F), 0.0F);
+                var1.translate(var14 + var13 / 2.0F, var15 + 10.0F, 0.0F);
+                var1.scale(var16, var16, 1.0F);
+                var1.translate(-(var14 + var13 / 2.0F), -(var15 + 10.0F), 0.0F);
                 Cls_373.id_4282(var1, var14, var15, var13, 20.0F, var3, 8.0F);
                 Cls_373.Cls_550(var1, var14, var15, var13, 20.0F, 8.0F, 0.22F, var3);
                 Cls_148 var17 = Cls_121.id_2593;
@@ -57,7 +57,7 @@ public class Cls_543 extends Cls_248 {
                     this.Cls_574().id_1789(var1, var11, var19 + 2.0F, var20, 7.0F, Cls_217.id_1787(Math.round(220.0F * var3)), 0.0F);
                 }
 
-                var1.method_22909();
+                var1.pop();
                 this.id_1768().setWidth(var13);
                 this.id_1768().setHeight(20.0F);
             }
@@ -74,7 +74,7 @@ public class Cls_543 extends Cls_248 {
         return var3.id_1795(var1, 7.8F) + 3.0F + var3.id_1795(var2, 7.8F);
     }
 
-    private float id_8782(class_4587 var1, float var2, float var3, String var4, String var5, float var6) {
+    private float id_8782(MatrixStack var1, float var2, float var3, String var4, String var5, float var6) {
         Cls_148 var7 = this.Cls_574();
         float var8 = var3 + 10.0F - 4.6800003F;
         var7.id_1789(var1, var4, var2, var8, 7.8F, Cls_217.id_1787(Math.round(255.0F * var6)), 0.0F);

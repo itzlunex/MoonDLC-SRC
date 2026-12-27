@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_332;
+import net.minecraft.client.gui.DrawContext;
 
 public interface Cls_140 {
-    void id_1433(class_332 var1, int var2, int var3, float var4);
+    void id_1433(DrawContext var1, int var2, int var3, float var4);
 
     void id_2777(double var1, double var3, int var5);
 

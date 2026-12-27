@@ -1,23 +1,23 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
-import net.minecraft.class_1297;
-import net.minecraft.class_1299;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_2663;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -25,9 +25,9 @@ import org.joml.Vector3f;
 @ModuleInfo(name = "Kill Effects", category = ModuleCategory.Cls_213, desc = "Displays lightning, particle bursts, or a 3D voxel Soul assembling from particles when targets die")
 public class KillEffectsModule extends ModuleBase {
     private static Random id_7073 = new Random();
-    private static class_2960 id_7074 = us.movy.moondlc.Moondlc.id("images/bloom.png");
-    private static class_2960 id_7075 = us.movy.moondlc.Moondlc.id("images/star.png");
-    private static class_2960 id_3281 = us.movy.moondlc.Moondlc.id("textures/images/particles/lightning.png");
+    private static Identifier id_7074 = us.movy.moondlc.Moondlc.id("images/bloom.png");
+    private static Identifier id_7075 = us.movy.moondlc.Moondlc.id("images/star.png");
+    private static Identifier id_3281 = us.movy.moondlc.Moondlc.id("textures/images/particles/lightning.png");
     public final Cls_575 id_7076 = new Cls_575(this, "Mode");
     public final Cls_743 id_7077 = new Cls_743(this.id_7076, "Particles");
     public final Cls_743 id_7078 = new Cls_743(this.id_7076, "Lightning");
@@ -126,7 +126,7 @@ public class KillEffectsModule extends ModuleBase {
         return id_7106(var0, var1, var2, var3);
     }
 
-    private void id_7107(class_243 var1, float var2, int var3, Cls_349 var4, long var5, boolean var7, boolean var8) {
+    private void id_7107(Vec3d var1, float var2, int var3, Cls_349 var4, long var5, boolean var7, boolean var8) {
         for (int var9 = 0; var9 < var3; var9++) {
             double var10 = id_7073.nextDouble()
                 * 3.141592653589793
@@ -164,11 +164,11 @@ public class KillEffectsModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            if (var1.id_1704() instanceof class_2663 var2
-                && var2.method_11470() == 3
-                && var2.method_11469(mc.field_1687) instanceof class_1309 var4
-                && var4 != mc.field_1724) {
+        if (mc.player != null && mc.world != null) {
+            if (var1.id_1704() instanceof EntityStatusS2CPacket var2
+                && var2.getStatus() == 3
+                && var2.getEntity(mc.world) instanceof LivingEntity var4
+                && var4 != mc.player) {
                 this.id_6619(var4);
             }
         }
@@ -192,7 +192,7 @@ public class KillEffectsModule extends ModuleBase {
         }
 
         if (this.id_7080.id_0179()) {
-            if (var1.id_0453() instanceof class_1309 var2 && var2 != mc.field_1724) {
+            if (var1.id_0453() instanceof LivingEntity var2 && var2 != mc.player) {
                 this.id_6619(var2);
             }
         }
@@ -202,15 +202,15 @@ public class KillEffectsModule extends ModuleBase {
         return var0.split("\u0001\u0017", -1);
     }
 
-    private void id_1728(class_1309 var1, Cls_349 var2) {
-        class_243 var3 = var1.method_19538();
-        float var4 = var1 instanceof class_1657 ? 0.6F : var1.method_17681();
-        float var5 = var1 instanceof class_1657 ? 1.8F : var1.method_17682();
+    private void id_1728(LivingEntity var1, Cls_349 var2) {
+        Vec3d var3 = var1.getPos();
+        float var4 = var1 instanceof PlayerEntity ? 0.6F : var1.getWidth();
+        float var5 = var1 instanceof PlayerEntity ? 1.8F : var1.getHeight();
         int var6 = Math.max(12, Math.round(this.Cls_717.id_0175()));
         long var7 = Math.max(200L, Math.round(this.Cls_610.id_0175()));
         boolean var9 = this.id_2395.id_0179();
         this.id_7107(
-            var3.method_1031(0.0, var5 - 0.18F, 0.0),
+            var3.add(0.0, var5 - 0.18F, 0.0),
             var4 * 0.36F,
             var6 / (7),
             var2,
@@ -229,7 +229,7 @@ public class KillEffectsModule extends ModuleBase {
         );
         this.id_7110(
             var3,
-            new class_243(var4 * 0.44F, var5 * 0.75F, 0.0),
+            new Vec3d(var4 * 0.44F, var5 * 0.75F, 0.0),
             var4 * 0.18F,
             var5 * 0.32F,
             var6 / 8,
@@ -239,7 +239,7 @@ public class KillEffectsModule extends ModuleBase {
         );
         this.id_7110(
             var3,
-            new class_243(
+            new Vec3d(
                 -var4 * 0.44F,
                 var5 * 0.75F,
                 0.0
@@ -253,7 +253,7 @@ public class KillEffectsModule extends ModuleBase {
         );
         this.id_7110(
             var3,
-            new class_243(
+            new Vec3d(
                 var4 * 0.16F,
                 var5 * 0.42F,
                 0.0
@@ -267,7 +267,7 @@ public class KillEffectsModule extends ModuleBase {
         );
         this.id_7110(
             var3,
-            new class_243(-var4 * 0.16F, var5 * 0.42F, 0.0),
+            new Vec3d(-var4 * 0.16F, var5 * 0.42F, 0.0),
             var4 * 0.16F,
             var5 * 0.42F,
             var6 / 7,
@@ -276,7 +276,7 @@ public class KillEffectsModule extends ModuleBase {
             var9
         );
         this.id_7107(
-            var3.method_1031(0.0, var5 * 0.58F, 0.0),
+            var3.add(0.0, var5 * 0.58F, 0.0),
             var4 * 0.42F,
             var6 / (6),
             var2,
@@ -286,11 +286,11 @@ public class KillEffectsModule extends ModuleBase {
         );
     }
 
-    private void id_6996(class_1309 var1, Cls_349 var2, Cls_349 var3) {
-        class_243 var4 = var1.method_19538();
-        float var5 = var1 instanceof class_1657 ? 0.6F : var1.method_17681();
-        float var6 = var1 instanceof class_1657 ? 1.8F : var1.method_17682();
-        float var7 = var1.field_6283 != 0.0F ? var1.field_6283 : var1.method_36454();
+    private void id_6996(LivingEntity var1, Cls_349 var2, Cls_349 var3) {
+        Vec3d var4 = var1.getPos();
+        float var5 = var1 instanceof PlayerEntity ? 0.6F : var1.getWidth();
+        float var6 = var1 instanceof PlayerEntity ? 1.8F : var1.getHeight();
+        float var7 = var1.bodyYaw != 0.0F ? var1.bodyYaw : var1.getYaw();
         int var8 = Math.max(30, Math.round(this.Cls_717.id_0175()));
         long var9 = Math.max(800L, Math.round(this.Cls_610.id_0175()));
         float var11 = this.id_7083.id_0175();
@@ -304,8 +304,8 @@ public class KillEffectsModule extends ModuleBase {
         }
 
         float var47 = (float)Math.toRadians(var7);
-        float var48 = class_3532.method_15374(var47);
-        float var18 = class_3532.method_15362(var47);
+        float var48 = MathHelper.sin(var47);
+        float var18 = MathHelper.cos(var47);
 
         for (int var19 = 0; var19 < var8; var19++) {
             float var20 = (float)var19 / var8;
@@ -321,10 +321,10 @@ public class KillEffectsModule extends ModuleBase {
                 }
             }
 
-            class_243 var49 = var22.id_7113();
-            float var50 = (float)(var49.field_1352 * var18 - var49.field_1350 * var48);
-            float var26 = (float)var49.field_1351;
-            float var27 = (float)(var49.field_1352 * var48 + var49.field_1350 * var18);
+            Vec3d var49 = var22.id_7113();
+            float var50 = (float)(var49.x * var18 - var49.z * var48);
+            float var26 = (float)var49.y;
+            float var27 = (float)(var49.x * var48 + var49.z * var18);
             double var28 = var12
                 * (
                     0.6000000238418579
@@ -342,22 +342,22 @@ public class KillEffectsModule extends ModuleBase {
             double var34 = (id_7073.nextDouble() - 0.5)
                 * var28
                 * 2.0;
-            double var36 = var4.field_1352
+            double var36 = var4.x
                 + (id_7073.nextDouble() - 0.5)
                     * var5
                     * 0.7;
-            double var38 = var4.field_1351 + id_7073.nextDouble() * var6;
-            double var40 = var4.field_1350
+            double var38 = var4.y + id_7073.nextDouble() * var6;
+            double var40 = var4.z
                 + (id_7073.nextDouble() - 0.5)
                     * var5
                     * 0.7;
-            class_2960 var42 = var19 % 3 == 0 ? id_7074 : id_7075;
+            Identifier var42 = var19 % 3 == 0 ? id_7074 : id_7075;
             long var43 = var9 + id_7073.nextInt(300);
             this.id_0253.add(new id_7114(this, var4, var36, var38, var40, var50, var26, var27, var30, var32, var34, var2, var3, var20, var13, var43, var11, var42));
         }
     }
 
-    private void id_7109(class_243 var1, float var2, float var3, int var4, Cls_349 var5, long var6, boolean var8) {
+    private void id_7109(Vec3d var1, float var2, float var3, int var4, Cls_349 var5, long var6, boolean var8) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
@@ -391,12 +391,12 @@ public class KillEffectsModule extends ModuleBase {
         }
     }
 
-    private void id_7110(class_243 var1, class_243 var2, float var3, float var4, int var5, Cls_349 var6, long var7, boolean var9) {
+    private void id_7110(Vec3d var1, Vec3d var2, float var3, float var4, int var5, Cls_349 var6, long var7, boolean var9) {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
-        class_243 var10 = var1.method_1019(var2);
+        Vec3d var10 = var1.add(var2);
 
         for (int var11 = 0; var11 < var5; var11++) {
             double var12 = (id_7073.nextDouble() - 0.5)
@@ -432,7 +432,7 @@ public class KillEffectsModule extends ModuleBase {
     }
 
     private static int id_7116(int var0, int var1, float var2) {
-        var2 = class_3532.method_15363(var2, 0.0F, 1.0F);
+        var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
         int var3 = var0 >> (24) & 255;
         int var4 = var0 >> (16) & 255;
         int var5 = var0 >> (8) & (255);
@@ -449,8 +449,8 @@ public class KillEffectsModule extends ModuleBase {
     }
 
     private static int id_7117(int var0, float var1) {
-        int var2 = class_3532.method_15340(
-            Math.round((var0 >> 24 & 255) * class_3532.method_15363(var1, 0.0F, 1.0F)),
+        int var2 = MathHelper.clamp(
+            Math.round((var0 >> 24 & 255) * MathHelper.clamp(var1, 0.0F, 1.0F)),
             0,
             255
         );
@@ -458,7 +458,7 @@ public class KillEffectsModule extends ModuleBase {
     }
 
     private static float id_7118(float var0) {
-        var0 = class_3532.method_15363(var0, 0.0F, 1.0F);
+        var0 = MathHelper.clamp(var0, 0.0F, 1.0F);
         return var0 < 0.5F
             ? 4.0F * var0 * var0 * var0
             : 1.0F
@@ -469,13 +469,13 @@ public class KillEffectsModule extends ModuleBase {
     }
 
     private void id_7108(
-        class_243 var1, double var2, double var4, double var6, double var8, double var10, double var12, Cls_349 var14, long var15, boolean var17, boolean var18
+        Vec3d var1, double var2, double var4, double var6, double var8, double var10, double var12, Cls_349 var14, long var15, boolean var17, boolean var18
     ) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        class_2960 var19 = !var18 && !id_7073.nextBoolean() ? id_7075 : id_7074;
+        Identifier var19 = !var18 && !id_7073.nextBoolean() ? id_7075 : id_7074;
         float var20 = this.id_7083.id_0175();
         float var21 = (var18 ? 1.15F : 0.95F)
             * var20
@@ -484,7 +484,7 @@ public class KillEffectsModule extends ModuleBase {
             .add(
                 new id_6582(
                     this,
-                    var1.method_1031(var2, var4, var6),
+                    var1.add(var2, var4, var6),
                     var8,
                     var10,
                     var12,
@@ -502,7 +502,7 @@ public class KillEffectsModule extends ModuleBase {
             Cls_834.id_0022();
             throw null;
         } else {
-            var0 = class_3532.method_15363(var0, 0.0F, 1.0F);
+            var0 = MathHelper.clamp(var0, 0.0F, 1.0F);
             return 1.0F - (float)Math.pow(1.0 - var0, 3.0);
         }
     }
@@ -511,7 +511,7 @@ public class KillEffectsModule extends ModuleBase {
         return var0.id_0337();
     }
 
-    private static void id_0736(KillEffectsModule var0, class_1309 var1, Cls_349 var2) {
+    private static void id_0736(KillEffectsModule var0, LivingEntity var1, Cls_349 var2) {
         var0.Cls_253(var1, var2);
     }
 
@@ -519,7 +519,7 @@ public class KillEffectsModule extends ModuleBase {
         return Integer.reverse(var0);
     }
 
-    private static void id_0979(KillEffectsModule var0, class_1309 var1, Cls_349 var2) {
+    private static void id_0979(KillEffectsModule var0, LivingEntity var1, Cls_349 var2) {
         var0.id_1728(var1, var2);
     }
 
@@ -543,12 +543,12 @@ public class KillEffectsModule extends ModuleBase {
         return id_7106(var0, var1, var2, var3);
     }
 
-    private static String id_7136(class_1299 var0) {
+    private static String id_7136(EntityType var0) {
         return var0.toString();
     }
 
-    private static float id_7137(class_1309 var0) {
-        return var0.method_17682();
+    private static float id_7137(LivingEntity var0) {
+        return var0.getHeight();
     }
 
     private static int id_7138(int var0, int var1) {
@@ -569,26 +569,26 @@ public class KillEffectsModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static int id_7139(class_1309 var0) {
-        return var0.method_5628();
+    private static int id_7139(LivingEntity var0) {
+        return var0.getId();
     }
 
-    private static class_1299 id_7140(class_1309 var0) {
-        return var0.method_5864();
+    private static EntityType id_7140(LivingEntity var0) {
+        return var0.getType();
     }
 
     private boolean id_7082() {
         return this.id_7076.id_0172(this.id_7078);
     }
 
-    private void Cls_253(class_1309 var1, Cls_349 var2) {
-        class_243 var3 = var1.method_19538().method_1031(0.0, 0.1, 0.0);
-        float var4 = var1 instanceof class_1657 ? 1.8F : var1.method_17682();
-        float var5 = var1 instanceof class_1657 ? 0.6F : var1.method_17681();
+    private void Cls_253(LivingEntity var1, Cls_349 var2) {
+        Vec3d var3 = var1.getPos().add(0.0, 0.1, 0.0);
+        float var4 = var1 instanceof PlayerEntity ? 1.8F : var1.getHeight();
+        float var5 = var1 instanceof PlayerEntity ? 0.6F : var1.getWidth();
         this.id_7092.add(new id_3908(this, var3, var4, var2));
         int var6 = Math.max(18, Math.round(this.Cls_717.id_0175() * 0.3F));
         this.id_7107(
-            var3.method_1031(0.0, var4 * 0.7F, 0.0),
+            var3.add(0.0, var4 * 0.7F, 0.0),
             var5 * 0.5F,
             var6,
             var2,
@@ -630,8 +630,8 @@ public class KillEffectsModule extends ModuleBase {
 
     private void id_7102(Cls_657 var1) {
         if (!this.id_6207.isEmpty() || !this.id_7092.isEmpty() || !this.id_0253.isEmpty()) {
-            class_4587 var2 = var1.id_0335();
-            class_4184 var3 = mc.field_1773.method_19418();
+            MatrixStack var2 = var1.id_0335();
+            Camera var3 = mc.gameRenderer.getCamera();
             float var4 = var1.id_0333();
             float var5 = this.id_7090.id_0175();
             float var6 = this.id_7086.id_0175();
@@ -660,14 +660,14 @@ public class KillEffectsModule extends ModuleBase {
 
             this.id_0253.removeIf(id_7114::id_7148);
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE_MINUS_SRC_ALPHA);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA);
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
-            Quaternionf var16 = var3.method_23767();
+            Quaternionf var16 = var3.getRotation();
             Vector3f var19 = new Vector3f(1.0F, 0.0F, 0.0F).rotate(var16);
             Vector3f var10 = new Vector3f(0.0F, 1.0F, 0.0F).rotate(var16);
-            Matrix4f var11 = var2.method_23760().method_23761();
+            Matrix4f var11 = var2.peek().getPositionMatrix();
             this.Cls_481.id_7149(var11, var19, var10);
             this.id_7093.id_7149(var11, var19, var10);
             this.id_7094.id_7149(var11, var19, var10);
@@ -678,12 +678,12 @@ public class KillEffectsModule extends ModuleBase {
         }
     }
 
-    private static List<id_1523> id_7111(class_1309 var0) {
+    private static List<id_1523> id_7111(LivingEntity var0) {
         ArrayList var1 = new ArrayList();
         String var2 = id_7136(id_7140(var0)).toLowerCase();
         float var3 = id_7137(var0);
-        float var4 = var0.method_17681();
-        if (!(var0 instanceof class_1657) && !var2.contains("player")) {
+        float var4 = var0.getWidth();
+        if (!(var0 instanceof PlayerEntity) && !var2.contains("player")) {
             float var18 = Math.max(0.35F, var3 / 1.95F);
             if (var2.contains("zombie") || var2.contains("drowned") || var2.contains("husk")) {
                 float var25 = 0.5F * var18;
@@ -1255,22 +1255,22 @@ public class KillEffectsModule extends ModuleBase {
     }
 
     private void id_2720(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            for (class_1297 var3 : mc.field_1687.method_18112()) {
-                if (var3 instanceof class_1309 var4 && var4 != mc.field_1724 && (var4.method_6032() <= 0.0F || var4.field_6213 > 0)) {
+        if (mc.player != null && mc.world != null) {
+            for (Entity var3 : mc.world.getEntities()) {
+                if (var3 instanceof LivingEntity var4 && var4 != mc.player && (var4.getHealth() <= 0.0F || var4.deathTime > 0)) {
                     this.id_6619(var4);
                 }
             }
         }
     }
 
-    private void id_6619(class_1309 var1) {
+    private void id_6619(LivingEntity var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        if (var1 != null && var1 != mc.field_1724) {
+        if (var1 != null && var1 != mc.player) {
             long var2 = System.currentTimeMillis();
             int var4 = id_7139(var1);
             if (var2 - this.id_7095.getOrDefault(var4, 0L) >= (2000L)) {
@@ -1301,8 +1301,8 @@ public class KillEffectsModule extends ModuleBase {
     }
 
     private void id_7101(Cls_235 var1) {
-        class_1309 var2 = var1.id_4797();
-        if (var2 != null && var2 != mc.field_1724) {
+        LivingEntity var2 = var1.id_4797();
+        if (var2 != null && var2 != mc.player) {
             this.id_6619(var2);
         }
     }

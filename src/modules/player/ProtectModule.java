@@ -2,8 +2,8 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
-import net.minecraft.class_310;
-import net.minecraft.class_320;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.session.Session;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Protect", category = ModuleCategory.id_2774, desc = "Protect mode for hiding identity")
@@ -106,7 +106,7 @@ public class ProtectModule extends ModuleBase {
     }
 
     public String Cls_557() {
-        return Cls_693(this) && this.InventoryMoveModule.id_0179() ? this.Cls_202.id_1111() : id_1112(mc).method_1676();
+        return Cls_693(this) && this.InventoryMoveModule.id_0179() ? this.Cls_202.id_1111() : id_1112(mc).getUsername();
     }
 
     public String id_1110(String var1) {
@@ -139,8 +139,8 @@ public class ProtectModule extends ModuleBase {
         return var0.equalsIgnoreCase(var1);
     }
 
-    private static class_320 id_1112(class_310 var0) {
-        return var0.method_1548();
+    private static Session id_1112(MinecraftClient var0) {
+        return var0.getSession();
     }
 
     private static void id_1114() {

@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2596;
+import net.minecraft.network.packet.Packet;
 
 public final class Cls_724 {
-    private final class_2596 id_4704;
+    private final Packet id_4704;
     private final Cls_184 id_10648;
 
-    public Cls_724(class_2596 packet, Cls_184 packetType) {
+    public Cls_724(Packet packet, Cls_184 packetType) {
         this.id_4704 = packet;
         this.id_10648 = packetType;
     }
@@ -28,7 +28,7 @@ public final class Cls_724 {
         return java.util.Objects.hash(this.id_4704, this.id_10648);
     }
 
-    public class_2596 packet() {
+    public Packet packet() {
         return this.id_4704;
     }
 

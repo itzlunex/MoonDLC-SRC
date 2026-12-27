@@ -1,17 +1,17 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
 
 public interface EntityAccessor {
-    static class_243 callMovementInputToVelocity(class_243 movementInput, float speed, float yaw) {
-        double d = movementInput.method_1027();
+    static Vec3d callMovementInputToVelocity(Vec3d movementInput, float speed, float yaw) {
+        double d = movementInput.lengthSquared();
         if (d < 1.0E-7) {
-            return class_243.field_1353;
+            return Vec3d.ZERO;
         }
-        class_243 vec3d = (d > 1.0 ? movementInput.method_1029() : movementInput).method_1021(speed);
-        float f = class_3532.method_15374(yaw * ((float)Math.PI / 180));
-        float g = class_3532.method_15362(yaw * ((float)Math.PI / 180));
-        return new class_243(vec3d.field_1352 * g - vec3d.field_1350 * f, vec3d.field_1351, vec3d.field_1350 * g + vec3d.field_1352 * f);
+        Vec3d vec3d = (d > 1.0 ? movementInput.normalize() : movementInput).multiply(speed);
+        float f = MathHelper.sin(yaw * ((float)Math.PI / 180));
+        float g = MathHelper.cos(yaw * ((float)Math.PI / 180));
+        return new Vec3d(vec3d.x * g - vec3d.z * f, vec3d.y, vec3d.z * g + vec3d.x * f);
     }
 }

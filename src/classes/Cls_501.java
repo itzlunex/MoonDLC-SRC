@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public class Cls_501 {
     private double id_8410;
@@ -29,14 +29,14 @@ public class Cls_501 {
         this.id_8410 = var1;
     }
 
-    public void id_8415(class_243 var1) {
+    public void id_8415(Vec3d var1) {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
-        this.id_8410 = var1.method_10216();
-        this.id_6335 = var1.method_10214();
-        this.id_8411 = var1.method_10215();
+        this.id_8410 = var1.getX();
+        this.id_6335 = var1.getY();
+        this.id_8411 = var1.getZ();
     }
 
     public void id_8416(double var1) {

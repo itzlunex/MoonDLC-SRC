@@ -32,18 +32,18 @@ import java.util.Map.Entry;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
-import net.minecraft.class_1043;
-import net.minecraft.class_156;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_304;
-import net.minecraft.class_332;
-import net.minecraft.class_3532;
-import net.minecraft.class_3675;
-import net.minecraft.class_437;
-import net.minecraft.class_640;
-import net.minecraft.class_7833;
-import net.minecraft.class_3675.class_306;
+import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.util.Util;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.util.InputUtil.Key;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
@@ -74,27 +74,27 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     public static Cls_349 id_7494 = new Cls_349(239.0F, 68.0F, 68.0F, 255.0F);
     public static Cls_349 id_0955 = new Cls_349(24.0F, 24.0F, 28.0F, 255.0F);
     public static Cls_349 id_1609 = new Cls_349(100.0F, 100.0F, 110.0F, 255.0F);
-    private static class_2960 Cls_668;
-    private static class_2960 id_7495;
-    private static class_2960 id_7496;
-    private static class_2960 id_7497;
-    private static class_2960 id_5317;
-    private static class_2960 Cls_284 = class_2960.method_60655("moondlc", "textures/iconpack/palette.png");
-    private static class_2960 id_6440;
-    private static class_2960 Cls_748 = class_2960.method_60655("moondlc", "textures/iconpack/status_dnd.png");
-    private static class_2960 id_7498 = class_2960.method_60655("moondlc", "textures/iconpack/status_invisible.png");
-    private static class_2960 id_7499;
-    private static class_2960 id_5148;
-    private static class_2960 id_7500;
-    private static class_2960 id_7501;
-    private static class_2960 id_7502;
-    private static class_2960 id_2086;
-    private static class_2960 id_3671;
-    private static class_2960 id_7503;
-    private static class_2960 id_1503;
-    private static class_2960 id_3341;
-    private static class_2960 MotionBlurModule;
-    private static class_2960 Cls_624 = class_2960.method_60655("moondlc", "textures/iconpack/logo.png");
+    private static Identifier Cls_668;
+    private static Identifier id_7495;
+    private static Identifier id_7496;
+    private static Identifier id_7497;
+    private static Identifier id_5317;
+    private static Identifier Cls_284 = Identifier.of("moondlc", "textures/iconpack/palette.png");
+    private static Identifier id_6440;
+    private static Identifier Cls_748 = Identifier.of("moondlc", "textures/iconpack/status_dnd.png");
+    private static Identifier id_7498 = Identifier.of("moondlc", "textures/iconpack/status_invisible.png");
+    private static Identifier id_7499;
+    private static Identifier id_5148;
+    private static Identifier id_7500;
+    private static Identifier id_7501;
+    private static Identifier id_7502;
+    private static Identifier id_2086;
+    private static Identifier id_3671;
+    private static Identifier id_7503;
+    private static Identifier id_1503;
+    private static Identifier id_3341;
+    private static Identifier MotionBlurModule;
+    private static Identifier Cls_624 = Identifier.of("moondlc", "textures/iconpack/logo.png");
     private final Map id_7504 = new HashMap();
     private Cls_050 id_7505 = Cls_050.id_0454;
     private Cls_480 id_7506 = Cls_480.id_7507;
@@ -143,8 +143,8 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private boolean id_4653 = false;
     private BufferedImage id_3565;
     private BufferedImage Cls_140;
-    private class_2960 id_0118;
-    private class_2960 Cls_316;
+    private Identifier id_0118;
+    private Identifier Cls_316;
     private float id_6917 = 1.0F;
     private float id_7536 = 0.0F;
     private float id_7537 = 0.0F;
@@ -200,8 +200,8 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private Cls_366 id_7562 = null;
     private boolean id_2828 = false;
     private String id_7563 = "";
-    private class_2960 id_1520;
-    private class_2960 id_7564;
+    private Identifier id_1520;
+    private Identifier id_7564;
     private BufferedImage id_7565;
     private BufferedImage id_5353;
     private float id_7566 = 1.0F;
@@ -240,7 +240,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private Cls_529 id_7101 = null;
     private static Map Cls_244 = new java.util.concurrent.ConcurrentHashMap<>();
     private static Set id_7592 = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    private static class_2960 id_2811;
+    private static Identifier id_2811;
     private static Map<String, String> id_7593 = new java.util.concurrent.ConcurrentHashMap<>();
     private static Set<String> id_7594 = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static boolean id_7595;
@@ -334,9 +334,9 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private static void deobf_lambda_new_2() {
     }
 
-    public void method_25393() {
+    public void tick() {
         this.handleMovementKeys();
-        super.method_25393();
+        super.tick();
     }
 
     @Override
@@ -377,7 +377,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
             this.id_7247 = this.id_7517.id_0266();
             float var2 = this.id_0004.id_0228();
-            float var3 = class_3532.method_15363(var2, 0.0F, 1.0F);
+            float var3 = MathHelper.clamp(var2, 0.0F, 1.0F);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var3);
             Cls_305 var4 = Cls_305.id_3012();
             Cls_703 var5 = var4.id_3555();
@@ -388,15 +388,15 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 float var9 = var3;
                 float var10 = (1.0F - var9) * -22.0F;
                 float var11 = (1.0F - var9) * 12.0F;
-                var1.method_51448().method_22903();
-                var1.method_51448().method_46416(var6 + 300.0F, var7 + 195.0F, 0.0F);
-                var1.method_51448().method_22907(class_7833.field_40716.rotationDegrees(var10));
-                var1.method_51448().method_22907(class_7833.field_40714.rotationDegrees(var11));
-                var1.method_51448().method_22905(var8, var8, 1.0F);
-                var1.method_51448().method_46416(-(var6 + 300.0F), -(var7 + 195.0F), 0.0F);
+                var1.getMatrices().push();
+                var1.getMatrices().translate(var6 + 300.0F, var7 + 195.0F, 0.0F);
+                var1.getMatrices().multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var10));
+                var1.getMatrices().multiply(RotationAxis.POSITIVE_X.rotationDegrees(var11));
+                var1.getMatrices().scale(var8, var8, 1.0F);
+                var1.getMatrices().translate(-(var6 + 300.0F), -(var7 + 195.0F), 0.0F);
             } else {
-                var1.method_51448().method_22903();
-                Cls_653.id_2367(var1.method_51448(), var6 + 300.0F, var7 + 195.0F, var8);
+                var1.getMatrices().push();
+                Cls_653.id_2367(var1.getMatrices(), var6 + 300.0F, var7 + 195.0F, var8);
             }
 
             float var23 = this.id_7571.id_0228();
@@ -512,7 +512,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 this.renderKeybindPopup(var1);
             }
 
-            var1.method_51448().method_22909();
+            var1.getMatrices().pop();
         }
     }
 
@@ -520,11 +520,11 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         return this.id_4348;
     }
 
-    public boolean method_25421() {
+    public boolean shouldPause() {
         return false;
     }
 
-    public boolean method_25404(int var1, int var2, int var3) {
+    public boolean keyPressed(int var1, int var2, int var3) {
         if (this.id_7581 != null) {
             if (var1 == 256 || var1 == 257) {
                 this.id_7581 = null;
@@ -610,7 +610,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 return true;
             }
 
-            if (!this.id_7517.id_0266() && class_437.method_25441() && var1 == 70) {
+            if (!this.id_7517.id_0266() && Screen.hasControlDown() && var1 == 70) {
                 this.id_7517.id_0236(true);
             }
 
@@ -752,7 +752,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                     }
                 }
 
-                return super.method_25404(var1, var2, var3);
+                return super.keyPressed(var1, var2, var3);
             } else {
                 this.id_7552.id_0236(false);
                 if (var1 == 257 || var1 == 335) {
@@ -780,11 +780,11 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         }
     }
 
-    public boolean method_25422() {
+    public boolean shouldCloseOnEsc() {
         return true;
     }
 
-    public void method_25419() {
+    public void close() {
         if (!this.id_0005) {
             this.id_0005 = true;
             this.id_0004.id_0254(Cls_546.id_2363);
@@ -804,7 +804,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         }
     }
 
-    protected void method_25426() {
+    protected void init() {
         this.id_0005 = false;
         this.id_2828 = false;
         this.id_7562 = null;
@@ -820,10 +820,10 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             }
         }
 
-        super.method_25426();
+        super.init();
     }
 
-    public boolean method_25401(double var1, double var3, double var5, double var7) {
+    public boolean mouseScrolled(double var1, double var3, double var5, double var7) {
         if (this.id_7534 && this.id_3565 != null) {
             this.id_6917 = Math.max(0.5F, Math.min(4.0F, this.id_6917 + (float)var7 * 0.08F));
             this.updateCroppedConfigThumbnail();
@@ -858,10 +858,10 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             }
         }
 
-        return super.method_25401(var1, var3, var5, var7);
+        return super.mouseScrolled(var1, var3, var5, var7);
     }
 
-    public boolean method_25400(char var1, int var2) {
+    public boolean charTyped(char var1, int var2) {
         boolean var3 = false;
         if (this.id_7581 != null && var1 >= ' ' && var1 != 127) {
             String var8 = this.id_7581.id_1111() != null ? this.id_7581.id_1111() : "";
@@ -954,19 +954,19 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             var10.id_0262(var1, var2);
         }
 
-        return super.method_25400(var1, var2);
+        return super.charTyped(var1, var2);
     }
 
-    public void renderTooltip(class_332 var1, int var2, int var3, float var4) {
+    public void renderTooltip(DrawContext var1, int var2, int var3, float var4) {
     }
 
-    public void method_25432() {
+    public void removed() {
         if (!this.id_0005) {
-            this.method_25419();
+            this.close();
         }
     }
 
-    private class_2960 getIcon(String var1, boolean var2) {
+    private Identifier getIcon(String var1, boolean var2) {
         return Moondlc.id("textures/iconpack/cat_" + var1 + (var2 ? "_on.png" : "_off.png"));
     }
 
@@ -994,7 +994,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             float var12 = id_1358.id_7596() / 2.0F - var10 / 2.0F;
             float var13 = id_1358.id_7597() / 2.0F - var11 / 2.0F;
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var12 + var10 / 2.0F, var13 + var11 / 2.0F, 0.9F + 0.1F * var2);
+            Cls_653.id_2367(var1.getMatrices(), var12 + var10 / 2.0F, var13 + var11 / 2.0F, 0.9F + 0.1F * var2);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var2);
             var1.drawShadow(var12, var13 + 8.0F * (1.0F - var2), var10, var11, 26.0F, Cls_691.all(8.0F), Cls_312.Cls_099.id_0251(0.26F * var2));
             var1.drawRoundedRect(var12, var13, var10, var11, Cls_691.all(8.0F), var5.id_0251(var2));
@@ -1029,9 +1029,9 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         return var1.id_3560() == var0;
     }
 
-    private static void deobf_lambda_getOrFetchFriendAvatar_22(class_2960 var0, BufferedImage var1, String var2) {
+    private static void deobf_lambda_getOrFetchFriendAvatar_22(Identifier var0, BufferedImage var1, String var2) {
         try {
-            mc.method_1531().method_4616(var0, new class_1043(Cls_120.id_1230(var1, true)));
+            mc.getTextureManager().registerTexture(var0, new NativeImageBackedTexture(Cls_120.id_1230(var1, true)));
             Cls_244.put(var2, var0);
         } catch (Exception var4) {
         }
@@ -1086,7 +1086,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
             this.id_3565 = var2;
             this.id_0118 = Moondlc.id("cfg_thumb_src_" + System.currentTimeMillis());
-            mc.method_1531().method_4616(this.id_0118, new class_1043(Cls_120.id_1230(var2, true)));
+            mc.getTextureManager().registerTexture(this.id_0118, new NativeImageBackedTexture(Cls_120.id_1230(var2, true)));
             this.id_6917 = 1.0F;
             this.id_7536 = 0.0F;
             this.id_7537 = 0.0F;
@@ -1108,7 +1108,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private void registerCroppedAvatarTexture() {
         if (this.id_5353 != null) {
             this.id_7564 = Moondlc.id("local_profile_avatar_" + System.currentTimeMillis());
-            mc.method_1531().method_4616(this.id_7564, new class_1043(Cls_120.id_1230(this.id_5353, true)));
+            mc.getTextureManager().registerTexture(this.id_7564, new NativeImageBackedTexture(Cls_120.id_1230(this.id_5353, true)));
             Cls_530.id_7608(this.id_7564);
         }
     }
@@ -1128,7 +1128,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             var2.dispose();
             this.Cls_140 = var1;
             this.Cls_316 = Moondlc.id("cfg_thumb_crop_" + System.currentTimeMillis());
-            mc.method_1531().method_4616(this.Cls_316, new class_1043(Cls_120.id_1230(this.Cls_140, true)));
+            mc.getTextureManager().registerTexture(this.Cls_316, new NativeImageBackedTexture(Cls_120.id_1230(this.Cls_140, true)));
         }
     }
 
@@ -1145,7 +1145,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 var4 = "user";
             }
 
-            class_2960 var5 = Moondlc.id("friend_avatar_" + var4);
+            Identifier var5 = Moondlc.id("friend_avatar_" + var4);
             mc.execute(() -> Cls_445.deobf_lambda_getOrFetchFriendAvatar_22(var5, var3, var1));
         } else {
             mc.execute(() -> this.deobf_lambda_getOrFetchFriendAvatar_23(var1));
@@ -1166,17 +1166,17 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         return var3.id_0228();
     }
 
-    private class_2960 getOrFetchFriendAvatar(String var1) {
+    private Identifier getOrFetchFriendAvatar(String var1) {
         if (var1 != null && !var1.trim().isEmpty()) {
-            class_2960 var2 = (class_2960)Cls_244.get(var1);
+            Identifier var2 = (Identifier)Cls_244.get(var1);
             if (var2 != null) {
                 return var2;
             }
 
-            if (mc.field_1724 != null && mc.field_1724.field_3944 != null) {
-                for (class_640 var4 : mc.field_1724.field_3944.method_2880()) {
-                    if (var4.method_2966() != null && var4.method_2966().getName() != null && var4.method_2966().getName().equalsIgnoreCase(var1)) {
-                        class_2960 var5 = var4.method_52810().comp_1626();
+            if (mc.player != null && mc.player.networkHandler != null) {
+                for (PlayerListEntry var4 : mc.player.networkHandler.getPlayerList()) {
+                    if (var4.getProfile() != null && var4.getProfile().getName() != null && var4.getProfile().getName().equalsIgnoreCase(var1)) {
+                        Identifier var5 = var4.getSkinTextures().texture();
                         if (var5 != null) {
                             Cls_244.put(var1, var5);
                             return var5;
@@ -1210,7 +1210,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         if (var12.isEmpty()) {
             this.renderEmpty(var1, var2, var3, var4, var5, id_2086, "Nothing to find here.", "Please save a configuration first.", var6);
         } else {
-            Cls_074.id_0244(var1.method_51448(), var2 - 2.0F, var3 - 4.0F, var4 + 4.0F, var5 + 8.0F);
+            Cls_074.id_0244(var1.getMatrices(), var2 - 2.0F, var3 - 4.0F, var4 + 4.0F, var5 + 8.0F);
             float var13 = 8.0F;
             float var14 = (var4 - var13 * 2.0F) / 3.0F;
             float var15 = 0.0F;
@@ -1242,7 +1242,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                         var1.drawRoundedBorder(var21, var28, var14, var16, 0.08F, Cls_691.all(6.0F), var26.id_0251(var6));
                     }
 
-                    class_2960 var29 = this.getConfigServerIcon(var20);
+                    Identifier var29 = this.getConfigServerIcon(var20);
                     float var30 = 34.0F;
                     float var31 = var21 + 7.0F;
                     float var32 = var28 + (var16 - var30) / 2.0F;
@@ -1393,7 +1393,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             var1.drawCenteredText(Cls_295.id_1147.id_1295(11.0F), "U don’t have any Friends", var44, var45 + 14.0F, var46);
             var1.drawCenteredText(Cls_295.id_1294.id_1295(7.5F), "Go find GF lmao stfu .", var44, var45 + 28.0F, var47);
         } else {
-            Cls_074.id_0244(var1.method_51448(), var2, var3, var4, var5);
+            Cls_074.id_0244(var1.getMatrices(), var2, var3, var4, var5);
             float var14 = 8.0F;
             float var15 = (var4 - var14) / 2.0F;
             float var16 = 0.0F;
@@ -1420,7 +1420,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                     float var26 = var23 + (var17 - var24) / 2.0F;
                     Cls_349 var27 = var10 ? new Cls_349(24.0F, 24.0F, 28.0F, 255.0F) : new Cls_349(180.0F, 180.0F, 180.0F, 255.0F);
                     var1.drawRoundedRect(var25, var26, var24, var24, Cls_691.all(4.0F), var27.id_0251(var6));
-                    class_2960 var28 = this.getOrFetchFriendAvatar(var20);
+                    Identifier var28 = this.getOrFetchFriendAvatar(var20);
                     if (var28 != null) {
                         var1.drawRoundedTexture(var28, var25, var26, var24, var24, Cls_691.all(4.0F), id_5039.id_0251(var6));
                     }
@@ -1521,7 +1521,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             Cls_349 var11 = var7 ? id_5039 : id_2407;
             Cls_349 var12 = var7 ? new Cls_349(32.0F, 32.0F, 36.0F, 255.0F) : id_7490;
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var3 + var5 / 2.0F, var4 + var6 / 2.0F, 0.9F + 0.1F * var2);
+            Cls_653.id_2367(var1.getMatrices(), var3 + var5 / 2.0F, var4 + var6 / 2.0F, 0.9F + 0.1F * var2);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var2);
             var1.drawShadow(var3, var4, var5, var6, 22.0F, Cls_691.all(8.0F), Cls_312.Cls_099.id_0251(0.22F * var2));
             var1.drawRoundedRect(var3, var4, var5, var6, Cls_691.all(8.0F), var10.id_0251(var2));
@@ -1687,7 +1687,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     }
 
     private void renderProfileAvatar(Cls_128 var1, float var2, float var3, float var4, float var5) {
-        class_2960 var6 = this.id_7564 != null ? this.id_7564 : Cls_530.id_1678();
+        Identifier var6 = this.id_7564 != null ? this.id_7564 : Cls_530.id_1678();
         var1.drawRoundedTexture(var6, var2, var3, var4, var4, Cls_691.all(var4 / 2.0F), id_5039.id_0251(var5));
     }
 
@@ -1737,7 +1737,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         float var29 = var27 + 4.0F;
         float var30 = 390.0F - (var29 - var3) - 14.0F + 6.0F;
         float var31 = (float)(-this.id_7514.id_1682());
-        Cls_074.id_0244(var1.method_51448(), var4, var29, var6, var30);
+        Cls_074.id_0244(var1.getMatrices(), var4, var29, var6, var30);
         float var32 = var29 + var31;
         float var33 = 0.0F;
         ArrayList<Cls_575> var34 = new ArrayList<>();
@@ -2089,7 +2089,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 var1.drawShadow(var11 - 2.0F, var17 - 2.0F, var13 + 4.0F, var16 + 4.0F, 10.0F, Cls_691.all(4.0F), Cls_312.Cls_099.id_0251(0.2F * var5 * var10));
                 var1.drawRoundedRect(var11, var17, var13, var16, Cls_691.all(4.0F), var18.id_0251(var5 * var10));
                 var1.drawRoundedBorder(var11, var17, var13, var16, 0.18F, Cls_691.all(4.0F), var19.id_0251(var5 * var10));
-                Cls_074.id_0244(var1.method_51448(), var11, var17, var13, var16);
+                Cls_074.id_0244(var1.getMatrices(), var11, var17, var13, var16);
                 float var20 = var17 + 2.0F;
 
                 for (Cls_743 var22 : var2.id_1202()) {
@@ -2167,14 +2167,14 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 Cls_008.id_0194.id_0236(false);
             }
 
-            mc.method_1507((class_437)null);
+            mc.setScreen((Screen)null);
         }
     }
 
-    private class_2960 getConfigServerIcon(Cls_060 var1) {
+    private Identifier getConfigServerIcon(Cls_060 var1) {
         String var2 = var1.id_1233();
         if (this.id_7504.containsKey(var2)) {
-            return (class_2960)this.id_7504.get(var2);
+            return (Identifier)this.id_7504.get(var2);
         }
 
         Cls_803 var3 = Moondlc.getInstance().getConfigManager().id_1412(var2);
@@ -2183,8 +2183,8 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                 byte[] var4 = Base64.getDecoder().decode(var3.serverIconBase64());
                 BufferedImage var5 = ImageIO.read(new ByteArrayInputStream(var4));
                 if (var5 != null) {
-                    class_2960 var6 = Moondlc.id("config_server_icon_" + Math.abs(var2.hashCode()));
-                    mc.method_1531().method_4616(var6, new class_1043(Cls_120.id_1230(var5, true)));
+                    Identifier var6 = Moondlc.id("config_server_icon_" + Math.abs(var2.hashCode()));
+                    mc.getTextureManager().registerTexture(var6, new NativeImageBackedTexture(Cls_120.id_1230(var5, true)));
                     this.id_7504.put(var2, var6);
                     return var6;
                 }
@@ -2215,7 +2215,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.id_7540.id_0252((long)Cls_305.id_3012().id_3553());
         this.id_7540.id_0255(this.id_7556 ? 0.0F : 1.0F);
         float var4 = this.id_7540.id_0228();
-        float var5 = class_3532.method_15363(var4, 0.0F, 1.0F);
+        float var5 = MathHelper.clamp(var4, 0.0F, 1.0F);
         if (var5 <= 0.01F && this.id_7556) {
             this.id_4525 = false;
             this.id_7556 = false;
@@ -2233,7 +2233,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             float var14 = var3 + 390.0F - 52.0F;
             float var15 = 0.5F + Math.max(0.0F, var4) * 0.5F;
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var13 + var11 / 2.0F, var14 + var12 / 2.0F, var15);
+            Cls_653.id_2367(var1.getMatrices(), var13 + var11 / 2.0F, var14 + var12 / 2.0F, var15);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var5);
             var1.drawShadow(var13, var14 + 2.0F, var11, var12, 8.0F, Cls_691.all(5.0F), Cls_312.Cls_099.id_0251(0.25F * var5));
             var1.drawRoundedRect(var13, var14, var11, var12, Cls_691.all(5.0F), var8.id_0251(var5));
@@ -2269,7 +2269,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.id_7538.id_0252((long)Cls_305.id_3012().id_3553());
         this.id_7538.id_0255(this.id_7532 ? 0.0F : 1.0F);
         float var2 = this.id_7538.id_0228();
-        float var3 = class_3532.method_15363(var2, 0.0F, 1.0F);
+        float var3 = MathHelper.clamp(var2, 0.0F, 1.0F);
         if (var3 <= 0.01F && this.id_7532) {
             this.id_4438 = false;
             this.id_7532 = false;
@@ -2290,7 +2290,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             Cls_349 var12 = var9 ? id_5039 : id_2407;
             Cls_349 var13 = var9 ? new Cls_349(22.0F, 22.0F, 25.0F, 255.0F) : new Cls_349(240.0F, 240.0F, 243.0F, 255.0F);
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var6 + var4 / 2.0F, var7 + var5 / 2.0F, var8);
+            Cls_653.id_2367(var1.getMatrices(), var6 + var4 / 2.0F, var7 + var5 / 2.0F, var8);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var3);
             var1.drawShadow(var6, var7 + 2.0F, var4, var5, 8.0F, Cls_691.all(5.0F), Cls_312.Cls_099.id_0251(0.25F * var3));
             var1.drawRoundedRect(var6, var7, var4, var5, Cls_691.all(5.0F), var11.id_0251(var3));
@@ -2379,7 +2379,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         }
     }
 
-    private class_2960 getSteveHeadTexture() {
+    private Identifier getSteveHeadTexture() {
         if (id_2811 != null) {
             return id_2811;
         }
@@ -2455,7 +2455,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             };
             var2.setRGB(0, 0, var1, var1, var3, 0, var1);
             id_2811 = Moondlc.id("friend_steve_default");
-            mc.method_1531().method_4616(id_2811, new class_1043(Cls_120.id_1230(var2, true)));
+            mc.getTextureManager().registerTexture(id_2811, new NativeImageBackedTexture(Cls_120.id_1230(var2, true)));
             return id_2811;
         } catch (Exception var4) {
             return Moondlc.id("textures/mainmenu/steve.png");
@@ -2466,7 +2466,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.id_7539.id_0254(!this.id_7533 ? Cls_546.Cls_561 : Cls_546.id_2363);
         this.id_7539.id_0255(this.id_7533 ? 0.0F : 1.0F);
         float var2 = this.id_7539.id_0228();
-        float var3 = class_3532.method_15363(var2, 0.0F, 1.0F);
+        float var3 = MathHelper.clamp(var2, 0.0F, 1.0F);
         if (var3 <= 0.01F && this.id_7533) {
             this.id_7528 = false;
         } else {
@@ -2489,7 +2489,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             Cls_349 var15 = this.id_7522.id_0266() ? var10 : (var9 ? new Cls_349(45.0F, 45.0F, 52.0F, 255.0F) : new Cls_349(210.0F, 210.0F, 214.0F, 255.0F));
             Cls_349 var16 = var9 ? new Cls_349(150.0F, 150.0F, 160.0F, 255.0F) : new Cls_349(156.0F, 163.0F, 175.0F, 255.0F);
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var6 + var4 / 2.0F, var7 + var5 / 2.0F, var8);
+            Cls_653.id_2367(var1.getMatrices(), var6 + var4 / 2.0F, var7 + var5 / 2.0F, var8);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var3);
             var1.drawShadow(var6, var7, var4, var5, 14.0F, Cls_691.all(6.0F), Cls_312.Cls_099.id_0251(0.2F * var3));
             if (!var9) {
@@ -2575,7 +2575,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         Cls_349 var21 = Cls_349.id_0686(this.id_7554[0], 1.0F, 1.0F).id_0251(var8);
         Cls_349 var22 = Cls_312.id_1988.id_0251(var8);
         Cls_349 var23 = Cls_312.Cls_099.id_0251(var8);
-        Cls_097.id_1975(var1.method_51448(), var17, var18, var19, var20, Cls_691.all(4.0F), var22, var23, var23, var21);
+        Cls_097.id_1975(var1.getMatrices(), var17, var18, var19, var20, Cls_691.all(4.0F), var22, var23, var23, var21);
         float var24 = var17 + var19 * this.id_7554[1];
         float var25 = var18 + var20 * (1.0F - this.id_7554[2]);
         var1.drawRoundedRect(var24 - 4.5F, var25 - 4.5F, 9.0F, 9.0F, Cls_691.all(4.5F), var6);
@@ -2592,7 +2592,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             var1.drawRect(var26 + var31 * (var28 / var30), var27, var28 / var30 + 0.45F, var29, var33);
         }
 
-        float var37 = class_3532.method_15363(var26 + var28 * this.id_7554[0], var26 + 2.0F, var26 + var28 - 2.0F);
+        float var37 = MathHelper.clamp(var26 + var28 * this.id_7554[0], var26 + 2.0F, var26 + var28 - 2.0F);
         var1.drawRoundedRect(var37 - 3.0F, var27 - 1.5F, 6.0F, var29 + 3.0F, Cls_691.all(3.0F), Cls_312.id_1988.id_0251(var8));
         if (var2.id_4151()) {
             float var38 = var27 + var29 + 4.0F;
@@ -2600,7 +2600,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             Cls_349 var34 = new Cls_349(var2.id_0337().id_0349(), var2.id_0337().id_0325(), var2.id_0337().id_0352(), 255.0F).id_0251(var8);
             var1.drawRoundedRect(var26, var38, var28, var39, Cls_691.all(3.0F), var34);
             float var35 = var2.id_0337().id_0326() / 255.0F;
-            float var36 = class_3532.method_15363(var26 + var28 * var35, var26 + 2.0F, var26 + var28 - 2.0F);
+            float var36 = MathHelper.clamp(var26 + var28 * var35, var26 + 2.0F, var26 + var28 - 2.0F);
             var1.drawRoundedRect(var36 - 3.0F, var38 - 1.5F, 6.0F, var39 + 3.0F, Cls_691.all(3.0F), Cls_312.id_1988.id_0251(var8));
         }
 
@@ -2843,7 +2843,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             float var11 = id_1358.id_7596() / 2.0F - var9 / 2.0F;
             float var12 = id_1358.id_7597() / 2.0F - var10 / 2.0F;
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var11 + var9 / 2.0F, var12 + var10 / 2.0F, 0.9F + 0.1F * var2);
+            Cls_653.id_2367(var1.getMatrices(), var11 + var9 / 2.0F, var12 + var10 / 2.0F, 0.9F + 0.1F * var2);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var2);
             var1.drawShadow(var11, var12 + 8.0F * (1.0F - var2), var9, var10, 26.0F, Cls_691.all(8.0F), Cls_312.Cls_099.id_0251(0.26F * var2));
             var1.drawRoundedRect(var11, var12, var9, var10, Cls_691.all(8.0F), var5.id_0251(var2));
@@ -3004,7 +3004,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     }
 
     private void renderModuleGrid(Cls_128 var1, float var2, float var3, float var4, float var5, float var6, boolean var7) {
-        Cls_074.id_0244(var1.method_51448(), var2, var3, var4, var5);
+        Cls_074.id_0244(var1.getMatrices(), var2, var3, var4, var5);
         int var8 = var7 ? 1 : 2;
         float var9 = var7 ? var4 : (var4 - 6.0F) / 2.0F;
         float var10 = 0.0F;
@@ -3048,7 +3048,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             }
         }
 
-        float var23 = class_3532.method_15363(this.id_0004.id_0228(), 0.0F, 1.0F);
+        float var23 = MathHelper.clamp(this.id_0004.id_0228(), 0.0F, 1.0F);
 
         for (Cls_160 var27 : var21) {
             var27.id_3006(var1, var23);
@@ -3062,7 +3062,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             var28.MotionBlurModule(var1, var23);
         }
 
-        Cls_057 var26 = new Cls_057(class_290.field_1575, Cls_295.id_2372);
+        Cls_057 var26 = new Cls_057(VertexFormats.POSITION_TEXTURE_COLOR, Cls_295.id_2372);
 
         for (Cls_160 var32 : var21) {
             var32.id_3005(var1, var23);
@@ -3296,7 +3296,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         if (var13 > 0.005F) {
             float var22 = var2.id_4151() ? 120.0F : 106.0F;
             float var23 = var22 * var13;
-            Cls_074.id_0244(var1.method_51448(), var3 + 10.0F, var4 + var10 + 4.0F, var5 - 20.0F, var23);
+            Cls_074.id_0244(var1.getMatrices(), var3 + 10.0F, var4 + var10 + 4.0F, var5 - 20.0F, var23);
             this.renderEmbeddedColorPicker(var1, var2, var3 + 10.0F, var4 + var10 + 4.0F, var5 - 20.0F, var8, var7, var6 * var13);
             Cls_074.id_0258();
             return var10 + 4.0F + var23;
@@ -3364,7 +3364,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.id_7559.id_0252((long)Cls_305.id_3012().id_3553());
         this.id_7559.id_0255(this.id_0097 ? 0.0F : 1.0F);
         float var2 = this.id_7559.id_0228();
-        float var3 = class_3532.method_15363(var2, 0.0F, 1.0F);
+        float var3 = MathHelper.clamp(var2, 0.0F, 1.0F);
         if (this.id_0097 && var2 <= 0.01F) {
             this.id_7558 = false;
             this.id_0097 = false;
@@ -3383,7 +3383,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             float var8 = this.id_3919;
             float var9 = 0.5F + Math.max(0.0F, var2) * 0.5F;
             var1.pushMatrix();
-            Cls_653.id_2367(var1.method_51448(), var7 + var5 / 2.0F, var8 + var6 / 2.0F, var9);
+            Cls_653.id_2367(var1.getMatrices(), var7 + var5 / 2.0F, var8 + var6 / 2.0F, var9);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var3);
             boolean var10 = Cls_305.id_3012().id_3013();
             Cls_349 var11 = var10 ? new Cls_349(13.0F, 13.0F, 14.5F, 255.0F) : id_5039;
@@ -3612,14 +3612,14 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     }
 
     public static Cls_445 getCurrentScreen() {
-        return mc.field_1755 instanceof Cls_445 var0 ? var0 : null;
+        return mc.currentScreen instanceof Cls_445 var0 ? var0 : null;
     }
 
     private void renderSidebar(Cls_128 var1, float var2, float var3, float var4, float var5) {
         Cls_295.ensureLoaded();
-        Cls_074.id_0244(var1.method_51448(), var2, var3, var4, 390.0F);
-        float var6 = class_3532.method_15363((var4 - 35.0F) / 80.0F, 0.0F, 1.0F);
-        float var7 = class_3532.method_15363(var6 * 1.6F, 0.0F, 1.0F) * var5;
+        Cls_074.id_0244(var1.getMatrices(), var2, var3, var4, 390.0F);
+        float var6 = MathHelper.clamp((var4 - 35.0F) / 80.0F, 0.0F, 1.0F);
+        float var7 = MathHelper.clamp(var6 * 1.6F, 0.0F, 1.0F) * var5;
         float var8 = (1.0F - var6) * -12.0F;
         float var9 = var2 + 30.0F + var8;
         float var10 = var2 + 17.5F;
@@ -3771,7 +3771,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             float var26 = var5;
             float var27 = 390.0F - (var26 - var3) - 10.0F;
             this.id_7587.id_7613(var24, var26, var25, var27);
-            Cls_074.id_0244(var1.method_51448(), var22 + 1.0F, var26, var25 + var12, var27);
+            Cls_074.id_0244(var1.getMatrices(), var22 + 1.0F, var26, var25 + var12, var27);
             this.id_7587.id_4707(var1);
             Cls_074.id_0258();
         }
@@ -3789,30 +3789,30 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     }
 
     private void handleMovementKeys() {
-        if (mc.field_1724 != null && !this.isTyping()) {
-            long var1 = mc.method_22683().method_4490();
-            class_304[] var3 = new class_304[]{
-                mc.field_1690.field_1894, mc.field_1690.field_1881, mc.field_1690.field_1913, mc.field_1690.field_1849, mc.field_1690.field_1903
+        if (mc.player != null && !this.isTyping()) {
+            long var1 = mc.getWindow().getHandle();
+            KeyBinding[] var3 = new KeyBinding[]{
+                mc.options.forwardKey, mc.options.backKey, mc.options.leftKey, mc.options.rightKey, mc.options.jumpKey
             };
 
-            for (class_304 var7 : var3) {
+            for (KeyBinding var7 : var3) {
                 if (var7 != null) {
                     try {
-                        String var8 = var7.method_1428();
-                        class_306 var9 = class_3675.method_15981(var8);
-                        int var10 = var9.method_1444();
-                        class_304.method_1416(var9, class_3675.method_15987(var1, var10));
+                        String var8 = var7.getBoundKeyTranslationKey();
+                        Key var9 = InputUtil.fromTranslationKey(var8);
+                        int var10 = var9.getCode();
+                        KeyBinding.setKeyPressed(var9, InputUtil.isKeyPressed(var1, var10));
                     } catch (Exception var12) {
                     }
                 }
             }
 
-            if (mc.field_1724.method_31549().field_7479) {
+            if (mc.player.getAbilities().flying) {
                 try {
-                    String var13 = mc.field_1690.field_1832.method_1428();
-                    class_306 var14 = class_3675.method_15981(var13);
-                    int var15 = var14.method_1444();
-                    class_304.method_1416(var14, class_3675.method_15987(var1, var15));
+                    String var13 = mc.options.sneakKey.getBoundKeyTranslationKey();
+                    Key var14 = InputUtil.fromTranslationKey(var13);
+                    int var15 = var14.getCode();
+                    KeyBinding.setKeyPressed(var14, InputUtil.isKeyPressed(var1, var15));
                 } catch (Exception var11) {
                 }
             }
@@ -3826,7 +3826,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         Cls_349 var12 = Cls_305.id_3012().id_3013() ? new Cls_349(32.0F, 32.0F, 36.0F, 255.0F) : id_2407;
         Cls_349 var13 = var12.id_0248(var11, var7 * 0.75F + (var7 > 0.01F ? 0.2F : 0.0F));
         var1.pushMatrix();
-        Cls_653.id_2367(var1.method_51448(), var2 + var4 / 2.0F, var3 + var5 / 2.0F, var10);
+        Cls_653.id_2367(var1.getMatrices(), var2 + var4 / 2.0F, var3 + var5 / 2.0F, var10);
         var1.drawShadow(var2, var3 - var9, var4, var5, 8.0F + 4.0F * var7, Cls_691.all(4.0F), Cls_312.Cls_099.id_0251((0.1F + 0.1F * var7) * var8));
         var1.drawRoundedRect(var2, var3 - var9, var4, var5, Cls_691.all(4.0F), var13.id_0251(var8));
         if (!var6.isEmpty()) {
@@ -3849,10 +3849,10 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.id_7560.id_3293(var1.id_3015().id_1408() ? 1.0F : 0.0F);
         float var4 = 120.0F;
         float var5 = 48.0F;
-        float var6 = mc.method_22683().method_4486();
-        float var7 = mc.method_22683().method_4502();
-        this.id_2735 = class_3532.method_15363(var2 - var4 / 2.0F, 10.0F, var6 - var4 - 10.0F);
-        this.id_3919 = class_3532.method_15363(var3 - var5 / 2.0F, 10.0F, var7 - var5 - 10.0F);
+        float var6 = mc.getWindow().getScaledWidth();
+        float var7 = mc.getWindow().getScaledHeight();
+        this.id_2735 = MathHelper.clamp(var2 - var4 / 2.0F, 10.0F, var6 - var4 - 10.0F);
+        this.id_3919 = MathHelper.clamp(var3 - var5 / 2.0F, 10.0F, var7 - var5 - 10.0F);
     }
 
     private void renderBlackButton(Cls_128 var1, float var2, float var3, float var4, float var5, String var6, float var7, float var8) {
@@ -3878,9 +3878,9 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     }
 
     private boolean isFriendOnline(String var1) {
-        if (mc.field_1724 != null && mc.field_1724.field_3944 != null && var1 != null) {
-            for (class_640 var3 : mc.field_1724.field_3944.method_2880()) {
-                if (var3.method_2966() != null && var3.method_2966().getName() != null && var3.method_2966().getName().equalsIgnoreCase(var1)) {
+        if (mc.player != null && mc.player.networkHandler != null && var1 != null) {
+            for (PlayerListEntry var3 : mc.player.networkHandler.getPlayerList()) {
+                if (var3.getProfile() != null && var3.getProfile().getName() != null && var3.getProfile().getName().equalsIgnoreCase(var1)) {
                     return true;
                 }
             }
@@ -3948,7 +3948,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
             this.id_7565 = var3;
             this.id_1520 = Moondlc.id("local_profile_source_" + System.currentTimeMillis());
-            mc.method_1531().method_4616(this.id_1520, new class_1043(Cls_120.id_1230(var3, true)));
+            mc.getTextureManager().registerTexture(this.id_1520, new NativeImageBackedTexture(Cls_120.id_1230(var3, true)));
             if (var1) {
                 this.id_7566 = 1.0F;
                 this.id_7567 = 0.0F;
@@ -3979,7 +3979,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         this.saveProfileState();
     }
 
-    private void renderEmpty(Cls_128 var1, float var2, float var3, float var4, float var5, class_2960 var6, String var7, String var8, float var9) {
+    private void renderEmpty(Cls_128 var1, float var2, float var3, float var4, float var5, Identifier var6, String var7, String var8, float var9) {
         float var10 = var2 + var4 / 2.0F;
         float var11 = var3 + var5 / 2.0F;
         boolean var12 = Cls_305.id_3012().id_3013();
@@ -4244,7 +4244,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                             float var25 = var18 + 22.0F;
                             float var26 = var15 - 20.0F;
                             if (this.id_7562 == var22 || Cls_066.id_1351(var24, var25 - 6.0, var26, 16.0, var1, var3)) {
-                                float var27 = class_3532.method_15363((float)((var1 - var24) / var26), 0.0F, 1.0F);
+                                float var27 = MathHelper.clamp((float)((var1 - var24) / var26), 0.0F, 1.0F);
                                 float var28 = var22.id_2624() + var27 * (var22.id_2625() - var22.id_2624());
                                 float var29 = var22.Cls_204();
                                 if (var29 > 0.0F) {
@@ -4261,7 +4261,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                             float var75 = var14 + 10.0F;
                             float var79 = var15 - 20.0F;
                             if (this.id_4063 == var23) {
-                                float var83 = class_3532.method_15363((float)((var1 - var75) / var79), 0.0F, 1.0F);
+                                float var83 = MathHelper.clamp((float)((var1 - var75) / var79), 0.0F, 1.0F);
                                 float var86 = var23.id_2248() + var83 * (var23.id_2254() - var23.id_2248());
                                 if (this.id_7580 == 1) {
                                     var23.id_5504(Math.min(var86, var23.id_7619()));
@@ -4290,16 +4290,16 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                             float var91 = var80;
                             float var93 = var87;
                             if (this.id_6375 == 0) {
-                                this.id_7554[1] = class_3532.method_15363(((float)var1 - var80) / var87, 0.0F, 1.0F);
-                                this.id_7554[2] = 1.0F - class_3532.method_15363(((float)var3 - var84) / var89, 0.0F, 1.0F);
+                                this.id_7554[1] = MathHelper.clamp(((float)var1 - var80) / var87, 0.0F, 1.0F);
+                                this.id_7554[2] = 1.0F - MathHelper.clamp(((float)var3 - var84) / var89, 0.0F, 1.0F);
                                 int var94 = Color.HSBtoRGB(this.id_7554[0], this.id_7554[1], this.id_7554[2]);
                                 this.id_7553.id_4152(new Cls_349(var94 >> 16 & 0xFF, var94 >> 8 & 0xFF, var94 & 0xFF, this.id_7553.id_0337().id_0326()));
                             } else if (this.id_6375 == 1) {
-                                this.id_7554[0] = class_3532.method_15363(((float)var1 - var91) / var93, 0.0F, 1.0F);
+                                this.id_7554[0] = MathHelper.clamp(((float)var1 - var91) / var93, 0.0F, 1.0F);
                                 int var95 = Color.HSBtoRGB(this.id_7554[0], this.id_7554[1], this.id_7554[2]);
                                 this.id_7553.id_4152(new Cls_349(var95 >> 16 & 0xFF, var95 >> 8 & 0xFF, var95 & 0xFF, this.id_7553.id_0337().id_0326()));
                             } else if (this.id_6375 == 2 && this.id_7553.id_4151()) {
-                                float var96 = class_3532.method_15363(((float)var1 - var91) / var93, 0.0F, 1.0F);
+                                float var96 = MathHelper.clamp(((float)var1 - var91) / var93, 0.0F, 1.0F);
                                 this.id_7553.id_4152(new Cls_349(this.id_7553.id_0337().id_0349(), this.id_7553.id_0337().id_0325(), this.id_7553.id_0337().id_0352(), var96 * 255.0F));
                             }
                         }
@@ -4541,7 +4541,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
             }
 
             float var127 = var112 + 390.0F - 30.0F;
-            float var133 = class_3532.method_15363((var114 - 35.0F) / 80.0F, 0.0F, 1.0F);
+            float var133 = MathHelper.clamp((var114 - 35.0F) / 80.0F, 0.0F, 1.0F);
             if (var5 == Cls_402.id_0232 && Cls_066.id_1351(var21, var127 - 3.0F, var114, 27.0, var1, var3)) {
                 this.cycleProfileStatus();
             } else if (var5 == Cls_402.id_5396 && Cls_066.id_1351(var21, var127 - 3.0F, var114, 27.0, var1, var3)) {
@@ -4581,7 +4581,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                                         var243.mkdirs();
                                     }
 
-                                    class_156.method_668().method_672(var243);
+                                    Util.getOperatingSystem().open(var243);
                                 } catch (Exception var100) {
                                 }
                             }
@@ -4701,7 +4701,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                                             float var326 = var150 - 20.0F;
                                             float var336 = var210 + 22.0F;
                                             if (Cls_066.id_1351(var315, var336 - 6.0, var326, 14.0, var1, var3) && var5 == Cls_402.id_0232) {
-                                                float var345 = class_3532.method_15363((float)((var1 - var315) / var326), 0.0F, 1.0F);
+                                                float var345 = MathHelper.clamp((float)((var1 - var315) / var326), 0.0F, 1.0F);
                                                 float var352 = var268.id_2248() + var345 * (var268.id_2254() - var268.id_2248());
                                                 float var357 = Math.abs(var352 - var268.id_3350());
                                                 float var362 = Math.abs(var352 - var268.id_7619());
@@ -4784,8 +4784,8 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
                                                 float var370 = 8.0F;
                                                 if (Cls_066.id_1351(var323, var333, var343, var350, var1, var3) && var5 == Cls_402.id_0232) {
                                                     this.id_6375 = 0;
-                                                    this.id_7554[1] = class_3532.method_15363(((float)var1 - var323) / var343, 0.0F, 1.0F);
-                                                    this.id_7554[2] = 1.0F - class_3532.method_15363(((float)var3 - var333) / var350, 0.0F, 1.0F);
+                                                    this.id_7554[1] = MathHelper.clamp(((float)var1 - var323) / var343, 0.0F, 1.0F);
+                                                    this.id_7554[2] = 1.0F - MathHelper.clamp(((float)var3 - var333) / var350, 0.0F, 1.0F);
                                                     int var373 = Color.HSBtoRGB(this.id_7554[0], this.id_7554[1], this.id_7554[2]);
                                                     var299.id_4152(new Cls_349(var373 >> 16 & 0xFF, var373 >> 8 & 0xFF, var373 & 0xFF, var299.id_0337().id_0326()));
                                                     return;
@@ -4793,7 +4793,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
                                                 if (Cls_066.id_1351(var355, var360, var365, var368, var1, var3) && var5 == Cls_402.id_0232) {
                                                     this.id_6375 = 1;
-                                                    this.id_7554[0] = class_3532.method_15363(((float)var1 - var355) / var365, 0.0F, 1.0F);
+                                                    this.id_7554[0] = MathHelper.clamp(((float)var1 - var355) / var365, 0.0F, 1.0F);
                                                     int var372 = Color.HSBtoRGB(this.id_7554[0], this.id_7554[1], this.id_7554[2]);
                                                     var299.id_4152(new Cls_349(var372 >> 16 & 0xFF, var372 >> 8 & 0xFF, var372 & 0xFF, var299.id_0337().id_0326()));
                                                     return;
@@ -4801,7 +4801,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
 
                                                 if (var299.id_4151() && Cls_066.id_1351(var355, var369, var365, var370, var1, var3) && var5 == Cls_402.id_0232) {
                                                     this.id_6375 = 2;
-                                                    float var371 = class_3532.method_15363(((float)var1 - var355) / var365, 0.0F, 1.0F);
+                                                    float var371 = MathHelper.clamp(((float)var1 - var355) / var365, 0.0F, 1.0F);
                                                     var299.id_4152(new Cls_349(var299.id_0337().id_0349(), var299.id_0337().id_0325(), var299.id_0337().id_0352(), var371 * 255.0F));
                                                     return;
                                                 }
@@ -5473,7 +5473,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     }
 
     private boolean isTyping() {
-        return mc.field_1755 != null && Cls_008.id_0194 != null && Cls_008.id_0194.id_0266();
+        return mc.currentScreen != null && Cls_008.id_0194 != null && Cls_008.id_0194.id_0266();
     }
 
     private void render404(Cls_128 var1, float var2, float var3, float var4, float var5, String var6, float var7) {

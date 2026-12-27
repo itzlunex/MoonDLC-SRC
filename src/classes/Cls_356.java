@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_356 {
     private float id_6259;
@@ -21,18 +21,18 @@ public class Cls_356 {
         return this.CrystalOptimizerModule;
     }
 
-    public class_243 id_6265() {
+    public Vec3d id_6265() {
         float var1 = this.CrystalOptimizerModule * 0.017453292F;
         float var2 = -this.id_6259 * 0.017453292F;
-        float var3 = class_3532.method_15362(var2);
+        float var3 = MathHelper.cos(var2);
         float var4 = id_5103(var2);
-        float var5 = class_3532.method_15362(var1);
+        float var5 = MathHelper.cos(var1);
         float var6 = Cls_476(var1);
-        return new class_243(var4 * var5, -var6, var3 * var5);
+        return new Vec3d(var4 * var5, -var6, var3 * var5);
     }
 
     private static float Cls_476(float var0) {
-        return class_3532.method_15374(var0);
+        return MathHelper.sin(var0);
     }
 
     private static float id_6266(Cls_356 var0, float var1, float var2, double var3) {
@@ -52,7 +52,7 @@ public class Cls_356 {
     }
 
     private static float id_5103(float var0) {
-        return class_3532.method_15374(var0);
+        return MathHelper.sin(var0);
     }
 
     private float id_1890(float var1, float var2, double var3) {
@@ -71,7 +71,7 @@ public class Cls_356 {
         float var5 = this.id_1890(this.CrystalOptimizerModule, var3.CrystalOptimizerModule, var1);
         return new Cls_356(
             var4,
-            class_3532.method_15363(
+            MathHelper.clamp(
                 var5, -90.0F, 90.0F
             )
         );

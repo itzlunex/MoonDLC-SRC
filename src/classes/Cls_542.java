@@ -1,22 +1,22 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1657;
-import net.minecraft.class_1799;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 
 public class Cls_542 extends Cls_395 {
-    private final class_1657 id_8774;
-    private final class_1799 id_8775;
+    private final PlayerEntity id_8774;
+    private final ItemStack id_8775;
 
-    public Cls_542(class_1657 var1, class_1799 var2) {
+    public Cls_542(PlayerEntity var1, ItemStack var2) {
         this.id_8774 = var1;
         this.id_8775 = var2;
     }
 
-    public class_1657 id_3435() {
+    public PlayerEntity id_3435() {
         return this.id_8774;
     }
 
-    public class_1799 id_7155() {
+    public ItemStack id_7155() {
         return this.id_8775;
     }
 

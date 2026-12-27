@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.lang.reflect.Field;
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 import sun.misc.Unsafe;
 
 public final class Cls_077 {
@@ -46,7 +46,7 @@ public final class Cls_077 {
         }
     }
 
-    public static void id_1546(class_310 var0) {
+    public static void id_1546(MinecraftClient var0) {
         id_1529.putObjectVolatile(HitSoundModule, id_1530, var0);
     }
 }

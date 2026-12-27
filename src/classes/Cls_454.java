@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_454 extends Cls_093 {
     private final float id_7883;
@@ -10,7 +10,7 @@ public class Cls_454 extends Cls_093 {
     private float id_5556;
 
     public Cls_454(String var1, float var2, float var3, float var4, float var5, String var6) {
-        super(var1, class_3532.method_15363(var5, var2, var3));
+        super(var1, MathHelper.clamp(var5, var2, var3));
         this.id_7883 = var2;
         this.id_7884 = var3;
         this.id_7885 = Math.max(0.001F, var4);
@@ -29,7 +29,7 @@ public class Cls_454 extends Cls_093 {
 
     public float id_2481(float var1) {
         float var2 = this.id_7887();
-        this.id_5556 = this.id_5556 + (var2 - this.id_5556) * class_3532.method_15363(var1 * 16.0F, 0.05F, 1.0F);
+        this.id_5556 = this.id_5556 + (var2 - this.id_5556) * MathHelper.clamp(var1 * 16.0F, 0.05F, 1.0F);
         if (Math.abs(var2 - this.id_5556) < 0.001F) {
             this.id_5556 = var2;
         }
@@ -46,7 +46,7 @@ public class Cls_454 extends Cls_093 {
         if (var1 != null) {
             try {
                 float var2 = Float.parseFloat(var1.trim());
-                this.id_1924(class_3532.method_15363(var2, this.id_7883, this.id_7884));
+                this.id_1924(MathHelper.clamp(var2, this.id_7883, this.id_7884));
                 this.id_5556 = this.id_7887();
             } catch (NumberFormatException var3) {
             }
@@ -54,7 +54,7 @@ public class Cls_454 extends Cls_093 {
     }
 
     public float id_7887() {
-        return this.id_7884 <= this.id_7883 ? 0.0F : class_3532.method_15363(((Float)this.id_1922 - this.id_7883) / (this.id_7884 - this.id_7883), 0.0F, 1.0F);
+        return this.id_7884 <= this.id_7883 ? 0.0F : MathHelper.clamp(((Float)this.id_1922 - this.id_7883) / (this.id_7884 - this.id_7883), 0.0F, 1.0F);
     }
 
     public float id_7888() {
@@ -83,8 +83,8 @@ public class Cls_454 extends Cls_093 {
     }
 
     public void id_6774(float var1) {
-        float var2 = this.id_7883 + (this.id_7884 - this.id_7883) * class_3532.method_15363(var1, 0.0F, 1.0F);
+        float var2 = this.id_7883 + (this.id_7884 - this.id_7883) * MathHelper.clamp(var1, 0.0F, 1.0F);
         float var3 = Math.round((var2 - this.id_7883) / this.id_7885) * this.id_7885 + this.id_7883;
-        this.id_1924(class_3532.method_15363(var3, this.id_7883, this.id_7884));
+        this.id_1924(MathHelper.clamp(var3, this.id_7883, this.id_7884));
     }
 }

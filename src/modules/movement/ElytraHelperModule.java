@@ -1,21 +1,21 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1269;
-import net.minecraft.class_1304;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_243;
-import net.minecraft.class_2848;
-import net.minecraft.class_304;
-import net.minecraft.class_3675;
-import net.minecraft.class_636;
-import net.minecraft.class_746;
-import net.minecraft.class_2848.class_2849;
-import net.minecraft.class_3675.class_306;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResult;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.network.ClientPlayerInteractionManager;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
+import net.minecraft.client.util.InputUtil.Key;
 
 @ModuleInfo(name = "ElytraHelper", category = ModuleCategory.id_2773, desc = "Provides helper utilities for safer elytra flight")
 public class ElytraHelperModule extends ModuleBase {
@@ -80,11 +80,11 @@ public class ElytraHelperModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return;
         }
 
-        if (mc.field_1687 != null) {
+        if (mc.world != null) {
             if (!this.id_11028()) {
                 var2 = this.id_11029();
                 if (!var2) {
@@ -118,20 +118,20 @@ public class ElytraHelperModule extends ModuleBase {
 
         block1: {
             if (id_11033(this.id_1096)) {
-                var1 = mc.field_1724
-                    .method_6118(
-                        class_1304.field_6174
+                var1 = mc.player
+                    .getEquippedStack(
+                        EquipmentSlot.CHEST
                     )
-                    .method_31574(
-                        class_1802.field_8833
+                    .isOf(
+                        Items.ELYTRA
                     );
                 if (var1) {
-                    if (!mc.field_1724.method_5799()) {
-                        if (!mc.field_1724.method_5869()) {
-                            if (!mc.field_1724.method_5771()) {
-                                if (!mc.field_1724.method_6128()) {
+                    if (!mc.player.isTouchingWater()) {
+                        if (!mc.player.isSubmergedInWater()) {
+                            if (!mc.player.isInLava()) {
+                                if (!mc.player.isGliding()) {
                                     if (this.id_0915) {
-                                        if (mc.field_1724.method_24828()) {
+                                        if (mc.player.isOnGround()) {
                                             var2 = true;
                                             break block1;
                                         }
@@ -147,13 +147,13 @@ public class ElytraHelperModule extends ModuleBase {
                                         break block1;
                                     }
 
-                                    if (!mc.field_1724.method_24828()) {
+                                    if (!mc.player.isOnGround()) {
                                         var2 = false;
                                         break block1;
                                     }
 
                                     if (this.id_7161.Cls_363((long)this.id_8155.id_0175())) {
-                                        id_11034(mc.field_1724);
+                                        id_11034(mc.player);
                                         this.id_0915 = true;
                                         this.Cls_719 = this.id_10360.id_0179();
                                         this.id_11023 = true;
@@ -190,10 +190,10 @@ public class ElytraHelperModule extends ModuleBase {
 
     private void id_11032(boolean var1) {
         if (this.id_2692 == Cls_228.id_4674) {
-            if (mc.field_1724 != null) {
-                if (!mc.field_1724.method_24828()) {
+            if (mc.player != null) {
+                if (!mc.player.isOnGround()) {
                     this.id_2795 = (boolean)var1;
-                    mc.field_1690.field_1903.method_23481(false);
+                    mc.options.jumpKey.setPressed(false);
                     this.id_2692 = Cls_228.id_4675;
                     return;
                 }
@@ -202,12 +202,12 @@ public class ElytraHelperModule extends ModuleBase {
     }
 
     private void id_8968() {
-        boolean var1 = id_9495(mc.field_1724.method_6118(class_1304.field_6174), class_1802.field_8833);
+        boolean var1 = id_9495(mc.player.getEquippedStack(EquipmentSlot.CHEST), Items.ELYTRA);
         if (!var1) {
             this.id_11023 = false;
-        } else if (mc.field_1724.method_24828() || mc.field_1724.method_5799() || mc.field_1724.method_5869() || mc.field_1724.method_5771()) {
+        } else if (mc.player.isOnGround() || mc.player.isTouchingWater() || mc.player.isSubmergedInWater() || mc.player.isInLava()) {
             this.id_11023 = false;
-        } else if (this.id_11019.id_0179() && !mc.field_1724.method_6128() && !(mc.field_1724.field_6017 <= 0.0F)) {
+        } else if (this.id_11019.id_0179() && !mc.player.isGliding() && !(mc.player.fallDistance <= 0.0F)) {
             id_7673(this, this.id_1535.id_0179() && !this.id_11023);
             this.id_11023 = true;
         }
@@ -218,11 +218,11 @@ public class ElytraHelperModule extends ModuleBase {
 
         block1: {
             if (this.id_2692 != Cls_228.id_4674) {
-                if (mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)) {
-                    if (!mc.field_1724.method_24828()) {
-                        if (!id_11036(mc.field_1724)) {
-                            if (!mc.field_1724.method_5869()) {
-                                if (!mc.field_1724.method_5771()) {
+                if (mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
+                    if (!mc.player.isOnGround()) {
+                        if (!id_11036(mc.player)) {
+                            if (!mc.player.isSubmergedInWater()) {
+                                if (!mc.player.isInLava()) {
                                     if (this.id_2692 != Cls_228.id_4675) {
                                         this.id_11025();
                                         this.id_2692 = Cls_228.id_4674;
@@ -230,9 +230,9 @@ public class ElytraHelperModule extends ModuleBase {
                                         break block1;
                                     }
 
-                                    mc.field_1724.method_23669();
-                                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12982));
-                                    id_8328(mc.field_1690.field_1903, true);
+                                    mc.player.startGliding();
+                                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_FALL_FLYING));
+                                    id_8328(mc.options.jumpKey, true);
                                     if (this.id_2795) {
                                         id_10626(this);
                                         this.Cls_553.id_0237();
@@ -261,16 +261,16 @@ public class ElytraHelperModule extends ModuleBase {
     }
 
     private void id_11025() {
-        if (mc.field_1690 != null) {
-            if (mc.method_22683() != null) {
-                id_5726(mc.field_1690.field_1903, id_6689(mc.method_22683().method_4490(), id_8539(mc.field_1690.field_1903.method_1429())));
+        if (mc.options != null) {
+            if (mc.getWindow() != null) {
+                id_5726(mc.options.jumpKey, id_6689(mc.getWindow().getHandle(), id_8539(mc.options.jumpKey.getDefaultKey())));
                 return;
             }
         }
     }
 
     private void id_11030() {
-        if (!mc.field_1724.method_6128()) {
+        if (!mc.player.isGliding()) {
             return;
         }
 
@@ -286,16 +286,16 @@ public class ElytraHelperModule extends ModuleBase {
 
     private void id_11031() {
         if (id_7897(this.id_3672)) {
-            if (!this.id_4956.id_0179() || mc.field_1724.method_6128()) {
-                class_1309 var1 = id_11038().id_4673();
+            if (!this.id_4956.id_0179() || mc.player.isGliding()) {
+                LivingEntity var1 = id_11038().id_4673();
                 boolean var2 = var1 != null;
                 if (!this.id_11021.id_0179() || var2) {
                     if (id_11039(this.Cls_553, (long)id_11040(this.id_4740))) {
-                        double var3 = Math.hypot(id_11041(mc.field_1724).field_1352, mc.field_1724.method_18798().field_1350)
+                        double var3 = Math.hypot(id_11041(mc.player).x, mc.player.getVelocity().z)
                             * 20.0;
                         if (var2) {
-                            double var5 = id_11042(mc.field_1724.method_19538(), var1.method_19538());
-                            double var7 = Math.hypot(var1.method_18798().field_1352, id_0495(var1).field_1350)
+                            double var5 = id_11042(mc.player.getPos(), var1.getPos());
+                            double var7 = Math.hypot(var1.getVelocity().x, id_0495(var1).z)
                                 * 20.0;
                             if (var5 < 5.0
                                 && var3 > var7 * 0.9) {
@@ -319,23 +319,23 @@ public class ElytraHelperModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1761 != null) {
+        if (mc.player != null && mc.interactionManager != null) {
             int var1 = -1;
 
             for (int var2 = 0; var2 < (9); var2++) {
-                class_1799 var3 = mc.field_1724.method_31548().method_5438(var2);
-                if (!var3.method_7960() && var3.method_7909() == class_1802.field_8639) {
+                ItemStack var3 = mc.player.getInventory().getStack(var2);
+                if (!var3.isEmpty() && var3.getItem() == Items.FIREWORK_ROCKET) {
                     var1 = var2;
                     break;
                 }
             }
 
             if (var1 != -1) {
-                int var7 = mc.field_1724.method_31548().field_7545;
-                mc.field_1724.method_31548().field_7545 = var1;
-                id_11044(mc.field_1761, mc.field_1724, class_1268.field_5808);
-                mc.field_1724.method_6104(class_1268.field_5808);
-                mc.field_1724.method_31548().field_7545 = var7;
+                int var7 = mc.player.getInventory().selectedSlot;
+                mc.player.getInventory().selectedSlot = var1;
+                id_11044(mc.interactionManager, mc.player, Hand.MAIN_HAND);
+                mc.player.swingHand(Hand.MAIN_HAND);
+                mc.player.getInventory().selectedSlot = var7;
             }
         }
     }
@@ -352,8 +352,8 @@ public class ElytraHelperModule extends ModuleBase {
         return var0.id_0179();
     }
 
-    private static class_1269 id_11044(class_636 var0, class_1657 var1, class_1268 var2) {
-        return var0.method_2919(var1, var2);
+    private static ActionResult id_11044(ClientPlayerInteractionManager var0, PlayerEntity var1, Hand var2) {
+        return var0.interactItem(var1, var2);
     }
 
     private static String Cls_775(String var0, int var1, int var2, int var3) {
@@ -371,15 +371,15 @@ public class ElytraHelperModule extends ModuleBase {
     }
 
     private static boolean id_6689(long var0, int var2) {
-        return class_3675.method_15987(var0, var2);
+        return InputUtil.isKeyPressed(var0, var2);
     }
 
-    private static boolean id_11036(class_746 var0) {
-        return var0.method_5799();
+    private static boolean id_11036(ClientPlayerEntity var0) {
+        return var0.isTouchingWater();
     }
 
-    private static int id_8539(class_306 var0) {
-        return var0.method_1444();
+    private static int id_8539(Key var0) {
+        return var0.getCode();
     }
 
     private static String[] id_7978(String var0) {
@@ -394,20 +394,20 @@ public class ElytraHelperModule extends ModuleBase {
         return AuraModule.id_4217();
     }
 
-    private static double id_11042(class_243 var0, class_243 var1) {
-        return var0.method_1022(var1);
+    private static double id_11042(Vec3d var0, Vec3d var1) {
+        return var0.distanceTo(var1);
     }
 
     private static float id_11040(Cls_366 var0) {
         return var0.id_0175();
     }
 
-    private static void id_5726(class_304 var0, boolean var1) {
-        var0.method_23481(var1);
+    private static void id_5726(KeyBinding var0, boolean var1) {
+        var0.setPressed(var1);
     }
 
-    private static class_243 id_11041(class_746 var0) {
-        return var0.method_18798();
+    private static Vec3d id_11041(ClientPlayerEntity var0) {
+        return var0.getVelocity();
     }
 
     private static boolean id_11043() {
@@ -418,20 +418,20 @@ public class ElytraHelperModule extends ModuleBase {
         return var0.id_0179();
     }
 
-    private static void id_11034(class_746 var0) {
-        var0.method_6043();
+    private static void id_11034(ClientPlayerEntity var0) {
+        var0.jump();
     }
 
     private static void id_11024(Cls_447 var0) {
         var0.id_0237();
     }
 
-    private static void id_8328(class_304 var0, boolean var1) {
-        var0.method_23481(var1);
+    private static void id_8328(KeyBinding var0, boolean var1) {
+        var0.setPressed(var1);
     }
 
-    private static boolean id_9495(class_1799 var0, class_1792 var1) {
-        return var0.method_31574(var1);
+    private static boolean id_9495(ItemStack var0, Item var1) {
+        return var0.isOf(var1);
     }
 
     private static void id_2667(ElytraHelperModule var0) {
@@ -454,7 +454,7 @@ public class ElytraHelperModule extends ModuleBase {
         var0.id_11032((boolean)var1);
     }
 
-    private static class_243 id_0495(class_1309 var0) {
-        return var0.method_18798();
+    private static Vec3d id_0495(LivingEntity var0) {
+        return var0.getVelocity();
     }
 }

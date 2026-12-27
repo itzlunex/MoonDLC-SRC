@@ -1,14 +1,14 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(class_310.class)
+@Mixin(MinecraftClient.class)
 public interface MinecraftClientAccessor {
-    @Invoker("method_1583")
+    @Invoker("doItemUse")
     void invokeDoItemUse();
 
-    @Invoker("method_1536")
+    @Invoker("doAttack")
     boolean invokeDoAttack();
 }

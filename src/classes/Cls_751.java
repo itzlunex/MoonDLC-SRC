@@ -9,9 +9,9 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.class_1011;
-import net.minecraft.class_1043;
-import net.minecraft.class_2960;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.util.Identifier;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_751 implements Cls_412 {
@@ -144,7 +144,7 @@ public class Cls_751 implements Cls_412 {
         return var0 != null && var0.getMedia() != null && (!var0.getMedia().getTitle().isEmpty() || !var0.getMedia().getArtist().isEmpty());
     }
 
-    public class_2960 Cls_107() {
+    public Identifier Cls_107() {
         try {
             if (!Cls_834.id_0021()) {
                 id_10866();
@@ -161,28 +161,28 @@ public class Cls_751 implements Cls_412 {
             int var3 = id_10867(var2);
             if (this.id_4448.containsKey(id_10868(var3))) {
                 this.id_9732 = (Cls_349)this.id_10853.get(var3);
-                return (class_2960)this.id_4448.get(var3);
+                return (Identifier)this.id_4448.get(var3);
             }
 
-            class_2960 var4 = Moondlc.id("temp/" + id_10869());
-            class_1011 var5 = id_10870(var2);
-            class_1011 var6 = var5;
+            Identifier var4 = Moondlc.id("temp/" + id_10869());
+            NativeImage var5 = id_10870(var2);
+            NativeImage var6 = var5;
             if (var1) {
-                int var7 = var5.method_4307();
-                int var8 = var5.method_4323();
+                int var7 = var5.getWidth();
+                int var8 = var5.getHeight();
                 int var9 = (int)(var7 * 0.11);
                 int var10 = (int)(var7 * 0.11);
                 int var11 = (int)(var8 * 0.22);
                 int var12 = var7 - var9 - var10;
                 int var13 = var8 - var11;
                 if (var12 > 0 && var13 > 0) {
-                    var6 = new class_1011(var5.method_4318(), var12, var13, false);
+                    var6 = new NativeImage(var5.getFormat(), var12, var13, false);
 
                     for (int var14 = 0; var14 < var13; var14++) {
                         for (int var15 = 0; var15 < var12; var15++) {
                             int var16 = var15 + var9;
                             int var17 = id_10872(var5, var16, var14);
-                            var6.method_61941(var15, var14, var17);
+                            var6.setColorArgb(var15, var14, var17);
                         }
                     }
 
@@ -190,7 +190,7 @@ public class Cls_751 implements Cls_412 {
                 }
             }
 
-            class_1011 var22 = var6;
+            NativeImage var22 = var6;
             mc.execute(() -> id_3427(var4, var22));
             this.id_9732 = this.NameProtectModule(var6, 1);
             this.id_10853.put(var3, this.id_9732);
@@ -231,13 +231,13 @@ public class Cls_751 implements Cls_412 {
         return this.id_4816;
     }
 
-    public Cls_349 NameProtectModule(class_1011 var1, int var2) {
+    public Cls_349 NameProtectModule(NativeImage var1, int var2) {
         if (!Cls_834.id_0021()) {
             id_10873();
             throw null;
         }
 
-        int var3 = var1.method_4307();
+        int var3 = var1.getWidth();
         int var4 = id_0551(var1);
         long var7 = 0L;
         long var9 = 0L;
@@ -288,9 +288,9 @@ public class Cls_751 implements Cls_412 {
         return Objects.hash(var6);
     }
 
-    private static void id_3427(class_2960 var0, class_1011 var1) {
+    private static void id_3427(Identifier var0, NativeImage var1) {
         if (!Cls_834.id_0025()) {
-            mc.method_1531().method_4616(var0, new class_1043(var1));
+            mc.getTextureManager().registerTexture(var0, new NativeImageBackedTexture(var1));
             return;
         }
 
@@ -301,17 +301,17 @@ public class Cls_751 implements Cls_412 {
         return this.id_4448;
     }
 
-    private static int id_0551(class_1011 var0) {
-        return var0.method_4323();
+    private static int id_0551(NativeImage var0) {
+        return var0.getHeight();
     }
 
     private static int id_10867(byte[] var0) {
         return Arrays.hashCode(var0);
     }
 
-    private static class_1011 id_10870(byte[] var0) {
+    private static NativeImage id_10870(byte[] var0) {
         try {
-            return class_1011.method_49277(var0);
+            return NativeImage.read(var0);
         } catch (java.io.IOException e) {
             throw new RuntimeException(e);
         }
@@ -321,12 +321,12 @@ public class Cls_751 implements Cls_412 {
         Cls_834.id_0022();
     }
 
-    private static int id_5882(class_1011 var0, int var1, int var2) {
-        return var0.method_61940(var1, var2);
+    private static int id_5882(NativeImage var0, int var1, int var2) {
+        return var0.getColorArgb(var1, var2);
     }
 
-    private static int id_10872(class_1011 var0, int var1, int var2) {
-        return var0.method_61940(var1, var2);
+    private static int id_10872(NativeImage var0, int var1, int var2) {
+        return var0.getColorArgb(var1, var2);
     }
 
     private static boolean id_10395(Object var0, Object var1) {

@@ -4,9 +4,9 @@ import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import java.util.Collection;
 import java.util.LinkedHashMap;
-import net.minecraft.class_1041;
-import net.minecraft.class_310;
-import net.minecraft.class_312;
+import net.minecraft.client.util.Window;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Mouse;
 
 public class Cls_369 implements Cls_595 {
     @Expose
@@ -217,12 +217,12 @@ public class Cls_369 implements Cls_595 {
         this.height = var1;
     }
 
-    private static int lvzk8raxiq(class_1041 var0) {
-        return var0.method_4502();
+    private static int lvzk8raxiq(Window var0) {
+        return var0.getScaledHeight();
     }
 
-    private static class_1041 gaunpvga0(class_310 var0) {
-        return var0.method_22683();
+    private static Window gaunpvga0(MinecraftClient var0) {
+        return var0.getWindow();
     }
 
     private static void f2z9jbwkqh() {
@@ -230,7 +230,7 @@ public class Cls_369 implements Cls_595 {
     }
 
     public int normaliseY() {
-        return (int)(ulhjygs4f3x4o4(mc.field_1729) / mc.method_22683().method_4495());
+        return (int)(ulhjygs4f3x4o4(mc.mouse) / mc.getWindow().getScaleFactor());
     }
 
     public final void onClick(int var1) {
@@ -278,7 +278,7 @@ public class Cls_369 implements Cls_595 {
     }
 
     public int normaliseX() {
-        return (int)(mc.field_1729.method_1603() / mc.method_22683().method_4495());
+        return (int)(mc.mouse.getX() / mc.getWindow().getScaleFactor());
     }
 
     public final void onDraw() {
@@ -369,7 +369,7 @@ public class Cls_369 implements Cls_595 {
 
         if (zi289kdbtz()) {
             var1 = 3.0F;
-            var2 = mc.method_22683().method_4486();
+            var2 = mc.getWindow().getScaledWidth();
             var3 = lvzk8raxiq(gaunpvga0(mc));
             if (this.x < var1) {
                 this.x = var1;
@@ -487,8 +487,8 @@ public class Cls_369 implements Cls_595 {
         return var0.getScaledWidth();
     }
 
-    private static double ulhjygs4f3x4o4(class_312 var0) {
-        return var0.method_1604();
+    private static double ulhjygs4f3x4o4(Mouse var0) {
+        return var0.getY();
     }
 
     private static String[] sofq4edvahjf(String var0) {

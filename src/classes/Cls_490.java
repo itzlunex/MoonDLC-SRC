@@ -4,25 +4,25 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
-import net.minecraft.class_1044;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
 
 public class Cls_490 {
     private String id_5120;
-    private class_2960 id_0303;
-    private class_2960 id_5465;
+    private Identifier id_0303;
+    private Identifier id_5465;
 
     public Cls_490 id_2603(String var1) {
         this.id_5120 = var1;
-        this.id_0303 = class_2960.method_60655("MoonDLC".toLowerCase(), "fonts/" + var1 + ".json");
-        this.id_5465 = class_2960.method_60655("MoonDLC".toLowerCase(), "fonts/" + var1 + ".png");
+        this.id_0303 = Identifier.of("MoonDLC".toLowerCase(), "fonts/" + var1 + ".json");
+        this.id_5465 = Identifier.of("MoonDLC".toLowerCase(), "fonts/" + var1 + ".png");
         return this;
     }
 
     public Cls_148 id_2604() {
         Cls_646 var1 = (Cls_646)Cls_713.id_2528(this.id_0303, Cls_646.class);
-        class_1044 var2 = class_310.method_1551().method_1531().method_4619(this.id_5465);
+        AbstractTexture var2 = MinecraftClient.getInstance().getTextureManager().getTexture(this.id_5465);
         if (var1 == null) {
             throw new RuntimeException(
                 "Failed to read font data file: " + this.id_0303.toString() + "; Are you sure this is json file? Try to check the correctness of its syntax."
@@ -38,8 +38,8 @@ public class Cls_490 {
         return new Cls_148(this.id_5120, var2, var1.atlas(), var1.metrics(), var5, var6);
     }
 
-    private static void id_8336(class_1044 var0) {
-        var0.method_4527(true, false);
+    private static void id_8336(AbstractTexture var0) {
+        var0.setFilter(true, false);
     }
 
     private static void id_8338(Map var0, Cls_836 var1) {

@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_331 implements Cls_412 {
     private double id_5920;
@@ -63,7 +63,7 @@ public class Cls_331 implements Cls_412 {
         }
     }
 
-    public void id_5930(class_4587 var1, double var2, double var4, double var6, double var8, double var10) {
+    public void id_5930(MatrixStack var1, double var2, double var4, double var6, double var8, double var10) {
         if (!(var10 <= var8)) {
             double var12 = 50.0;
             double var14 = var4 + this.id_5921 / this.id_5920 * (var8 - var12);

@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 
 @ModuleInfo(name = "Auto GApple", category = ModuleCategory.id_2772, desc = "Automatically eats golden apples when low on health")
 public class AutoGAppleModule extends ModuleBase {
@@ -15,27 +15,27 @@ public class AutoGAppleModule extends ModuleBase {
     private final Cls_255<Cls_024> onTick = this::handleTick;
 
     private void handleTick(Cls_024 event) {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return;
         }
-        if (mc.field_1724.method_6032() + mc.field_1724.method_6067() <= this.healthThreshold.id_1840()) {
+        if (mc.player.getHealth() + mc.player.getAbsorptionAmount() <= this.healthThreshold.id_1840()) {
             int gappleSlot = -1;
             for (int i = 0; i < 9; i++) {
-                class_1799 stack = mc.field_1724.method_31548().method_5438(i);
-                if (stack.method_31574(class_1802.field_8463) || stack.method_31574(class_1802.field_8367)) {
+                ItemStack stack = mc.player.getInventory().getStack(i);
+                if (stack.isOf(Items.GOLDEN_APPLE) || stack.isOf(Items.ENCHANTED_GOLDEN_APPLE)) {
                     gappleSlot = i;
                     break;
                 }
             }
             if (gappleSlot != -1) {
-                mc.field_1724.method_31548().field_7545 = gappleSlot;
-                mc.field_1690.field_1904.method_23481(true);
+                mc.player.getInventory().selectedSlot = gappleSlot;
+                mc.options.useKey.setPressed(true);
                 this.eating = true;
                 return;
             }
         }
         if (this.eating) {
-            mc.field_1690.field_1904.method_23481(false);
+            mc.options.useKey.setPressed(false);
             this.eating = false;
         }
     }

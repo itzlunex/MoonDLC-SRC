@@ -5,25 +5,25 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.ToLongFunction;
-import net.minecraft.class_10055;
-import net.minecraft.class_1007;
-import net.minecraft.class_1297;
-import net.minecraft.class_1799;
-import net.minecraft.class_1921;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_2663;
-import net.minecraft.class_2960;
-import net.minecraft.class_315;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_5498;
-import net.minecraft.class_591;
-import net.minecraft.class_742;
-import net.minecraft.class_7833;
-import net.minecraft.class_897;
-import net.minecraft.class_898;
-import net.minecraft.class_4597.class_4598;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.entity.Entity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.option.GameOptions;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.entity.EntityRenderer;
+import net.minecraft.client.render.entity.EntityRenderDispatcher;
+import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "TotemAnimation", category = ModuleCategory.id_2772, desc = "Renders a soul model when a player pops a totem")
@@ -250,7 +250,7 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public void id_6176(Cls_261 var1) {
-        if (var1.id_1704() instanceof class_2663 var2 && var2.method_11470() == 35) {
+        if (var1.id_1704() instanceof EntityStatusS2CPacket var2 && var2.getStatus() == 35) {
             mc.execute(() -> this.id_6884(var2));
         }
     }
@@ -281,8 +281,8 @@ public class TotemAnimationModule extends ModuleBase {
         }
     }
 
-    public Cls_385 id_6130(class_742 var1) {
-        if (var1 == mc.field_1724) {
+    public Cls_385 id_6130(AbstractClientPlayerEntity var1) {
+        if (var1 == mc.player) {
             return Cls_385.id_6679;
         }
 
@@ -307,31 +307,31 @@ public class TotemAnimationModule extends ModuleBase {
         return var4 != 0;
     }
 
-    private static void id_6439(class_1007 var0, class_742 var1, class_10055 var2, float var3) {
-        var0.method_62604(var1, var2, var3);
+    private static void id_6439(PlayerEntityRenderer var0, AbstractClientPlayerEntity var1, PlayerEntityRenderState var2, float var3) {
+        var0.updateRenderState(var1, var2, var3);
     }
 
     private static float AutoMessageModule(Cls_366 var0) {
         return var0.id_0175();
     }
 
-    public void Cls_072(class_1297 var1) {
+    public void Cls_072(Entity var1) {
         if (!Cls_834.id_0021()) {
             id_5628();
             throw null;
         }
 
-        if (var1 instanceof class_742 var2 && mc.field_1687 != null && mc.field_1724 != null) {
+        if (var1 instanceof AbstractClientPlayerEntity var2 && mc.world != null && mc.player != null) {
             Cls_385 var3 = this.id_6130(var2);
-            if (var3 != Cls_385.id_6679 || this.id_7601.id_0179() && (this.id_11357.id_0179() || id_9960(mc.field_1690) != class_5498.field_26664)) {
+            if (var3 != Cls_385.id_6679 || this.id_7601.id_0179() && (this.id_11357.id_0179() || id_9960(mc.options) != Perspective.FIRST_PERSON)) {
                 if (var3 != Cls_385.id_1220 || this.Cls_459.id_0179()) {
                     if (var3 != Cls_385.id_1640 || this.id_11456.id_0179()) {
-                        if (Cls_158(mc.method_1561(), var2) instanceof class_1007 var5) {
-                            class_10055 var6 = var5.method_62608();
+                        if (Cls_158(mc.getEntityRenderDispatcher(), var2) instanceof PlayerEntityRenderer var5) {
+                            PlayerEntityRenderState var6 = var5.createRenderState();
                             id_6439(var5, var2, var6, 1.0F);
-                            class_243 var7 = new class_243(var6.field_53325, var6.field_53326, var6.field_53327);
+                            Vec3d var7 = new Vec3d(var6.x, var6.y, var6.z);
                             this.id_11588(var6);
-                            this.Cls_768.add(new Cls_567(var2, var5, var6, var7, var3, var2.method_5477().getString(), System.currentTimeMillis(), this.Cls_768.size()));
+                            this.Cls_768.add(new Cls_567(var2, var5, var6, var7, var3, var2.getName().getString(), System.currentTimeMillis(), this.Cls_768.size()));
                             id_11589(this);
                         }
                     }
@@ -341,18 +341,18 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public void Cls_662(Cls_024 var1) {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             this.Cls_768.clear();
         } else {
             long var2 = System.currentTimeMillis();
             long var4 = this.id_11590();
             double var6 = this.id_11576.id_0175() * this.id_11576.id_0175();
-            class_243 var8 = mc.field_1724.method_19538();
+            Vec3d var8 = mc.player.getPos();
             Iterator var9 = this.Cls_768.iterator();
 
             while (var9.hasNext()) {
                 Cls_567 var10 = (Cls_567)var9.next();
-                if (var2 - var10.spawnTime() >= var4 || var10.position().method_1025(var8) > var6) {
+                if (var2 - var10.spawnTime() >= var4 || var10.position().squaredDistanceTo(var8) > var6) {
                     var9.remove();
                 }
             }
@@ -472,9 +472,9 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public void id_11583(Cls_657 var1) {
-        if (!this.Cls_768.isEmpty() && mc.field_1773 != null) {
-            class_243 var2 = mc.field_1773.method_19418().method_19326();
-            class_4598 var3 = mc.method_22940().method_23000();
+        if (!this.Cls_768.isEmpty() && mc.gameRenderer != null) {
+            Vec3d var2 = mc.gameRenderer.getCamera().getPos();
+            Immediate var3 = mc.getBufferBuilders().getEntityVertexConsumers();
             long var4 = System.currentTimeMillis();
             long var6 = this.id_11590();
 
@@ -482,7 +482,7 @@ public class TotemAnimationModule extends ModuleBase {
                 float var10 = var9.alphaFactor(var4, var6, this.id_0835.id_0175());
                 if (!(var10 <= 0.01F)) {
                     float var11 = (float)(var4 - var9.spawnTime()) / 1000.0F;
-                    float var12 = class_3532.method_15363((float)(var4 - var9.spawnTime()) / (float)var6, 0.0F, 1.0F);
+                    float var12 = MathHelper.clamp((float)(var4 - var9.spawnTime()) / (float)var6, 0.0F, 1.0F);
                     double var13 = this.id_9274.id_0175() * var11;
                     double var15 = Math.sin(
                             var12
@@ -492,61 +492,61 @@ public class TotemAnimationModule extends ModuleBase {
                         * this.id_4207.id_0175();
                     float var17 = this.id_7674.id_0175()
                         * (0.96F + id_9124(var12) * 0.04F);
-                    int var18 = this.id_4903.id_0179() ? 15728880 : mc.method_1561().method_23839(var9.player(), var1.id_0333());
-                    var1.id_0335().method_22903();
+                    int var18 = this.id_4903.id_0179() ? 15728880 : mc.getEntityRenderDispatcher().getLight(var9.player(), var1.id_0333());
+                    var1.id_0335().push();
                     var1.id_0335()
-                        .method_22904(
-                            var9.position().field_1352 - var2.field_1352,
-                            var9.position().field_1351 + var13 + var15 - var2.field_1351,
-                            var9.position().field_1350 - var2.field_1350
+                        .translate(
+                            var9.position().x - var2.x,
+                            var9.position().y + var13 + var15 - var2.y,
+                            var9.position().z - var2.z
                         );
                     if (this.id_3092.id_0175() != 0.0F) {
-                        var1.id_0335().method_22907(class_7833.field_40716.rotationDegrees(var11 * this.id_3092.id_0175()));
+                        var1.id_0335().multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var11 * this.id_3092.id_0175()));
                     }
 
                     if (var17 != 1.0F) {
-                        var1.id_0335().method_22905(var17, var17, var17);
+                        var1.id_0335().scale(var17, var17, var17);
                     }
 
                     this.id_8796(var9, var10);
 
                     try {
-                        var9.renderer().method_4054(var9.state(), var1.id_0335(), var3, var18);
+                        var9.renderer().render(var9.state(), var1.id_0335(), var3, var18);
                     } finally {
                         this.id_10530();
-                        var1.id_0335().method_22909();
+                        var1.id_0335().pop();
                     }
                 }
             }
 
-            var3.method_22993();
+            var3.draw();
         }
     }
 
-    public void id_11588(class_10055 var1) {
-        var1.field_53337 = null;
-        var1.field_53464 = null;
-        var1.field_53338 = null;
-        var1.field_53324 = null;
-        var1.field_53335 = false;
-        var1.field_53460 = false;
-        var1.field_53462 = false;
-        var1.field_53333 = false;
-        var1.field_53461 = false;
-        var1.field_53336 = class_243.field_1353;
-        var1.field_53539 = 0;
-        var1.field_53540 = 0;
-        var1.field_53522 = false;
-        var1.field_53532 = false;
+    public void id_11588(PlayerEntityRenderState var1) {
+        var1.displayName = null;
+        var1.customName = null;
+        var1.nameLabelPos = null;
+        var1.leashData = null;
+        var1.onFire = false;
+        var1.hurt = false;
+        var1.hasOutline = false;
+        var1.invisible = false;
+        var1.invisibleToPlayer = false;
+        var1.positionOffset = Vec3d.ZERO;
+        var1.stuckArrowCount = 0;
+        var1.stingerCount = 0;
+        var1.handSwinging = false;
+        var1.capeVisible = false;
         if (!this.id_4747.id_0179()) {
-            var1.field_55309 = class_1799.field_8037;
-            var1.field_53418 = class_1799.field_8037;
-            var1.field_53419 = class_1799.field_8037;
-            var1.field_53420 = class_1799.field_8037;
-            var1.field_55305.method_65605();
-            var1.field_55307.method_65605();
-            var1.field_53467.method_65605();
-            var1.field_55317.method_65605();
+            var1.equippedHeadStack = ItemStack.EMPTY;
+            var1.equippedChestStack = ItemStack.EMPTY;
+            var1.equippedLegsStack = ItemStack.EMPTY;
+            var1.equippedFeetStack = ItemStack.EMPTY;
+            var1.rightHandItemState.clear();
+            var1.leftHandItemState.clear();
+            var1.headItemRenderState.clear();
+            var1.spyglassState.clear();
         }
     }
 
@@ -593,14 +593,14 @@ public class TotemAnimationModule extends ModuleBase {
         return id_10758.get() != null;
     }
 
-    public void id_5881(class_4587 var1, class_591 var2, class_10055 var3) {
+    public void id_5881(MatrixStack var1, PlayerEntityModel var2, PlayerEntityRenderState var3) {
         Cls_488 var4 = (Cls_488)id_10758.get();
         if (var4 != null && var4.id_8305()) {
             this.id_11582.id_0751(var1, var2, var4);
         }
     }
 
-    public static class_1921 id_11596(class_2960 var0, class_1921 var1) {
+    public static RenderLayer id_11596(Identifier var0, RenderLayer var1) {
         Cls_488 var2 = (Cls_488)id_10758.get();
         return var2 == null ? var1 : var2.id_8323(var0, var1);
     }
@@ -630,13 +630,13 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public static float id_9124(float var0) {
-        float var1 = class_3532.method_15363(var0, 0.0F, 1.0F);
+        float var1 = MathHelper.clamp(var0, 0.0F, 1.0F);
         return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
     }
 
-    public void id_6884(class_2663 var1) {
-        if (mc.field_1687 != null) {
-            class_1297 var2 = var1.method_11469(mc.field_1687);
+    public void id_6884(EntityStatusS2CPacket var1) {
+        if (mc.world != null) {
+            Entity var2 = var1.getEntity(mc.world);
             if (var2 != null) {
                 this.Cls_072(var2);
             }
@@ -676,8 +676,8 @@ public class TotemAnimationModule extends ModuleBase {
         Cls_834.id_0022();
     }
 
-    private static class_5498 id_9960(class_315 var0) {
-        return var0.method_31044();
+    private static Perspective id_9960(GameOptions var0) {
+        return var0.getPerspective();
     }
 
     private static Cls_349 Cls_672(Cls_208 var0) {
@@ -724,16 +724,16 @@ public class TotemAnimationModule extends ModuleBase {
         return Moondlc.getInstance();
     }
 
-    private static class_2561 id_1753(class_742 var0) {
-        return var0.method_5477();
+    private static Text id_1753(AbstractClientPlayerEntity var0) {
+        return var0.getName();
     }
 
     private static Cls_349 id_11595(Cls_208 var0) {
         return var0.id_0337();
     }
 
-    private static class_897 Cls_158(class_898 var0, class_1297 var1) {
-        return var0.method_3953(var1);
+    private static EntityRenderer Cls_158(EntityRenderDispatcher var0, Entity var1) {
+        return var0.getRenderer(var1);
     }
 
     private static Cls_743 id_8671(Cls_575 var0) {

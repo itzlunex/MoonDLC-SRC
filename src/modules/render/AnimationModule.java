@@ -2,10 +2,10 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.class_1735;
-import net.minecraft.class_310;
-import net.minecraft.class_5498;
-import net.minecraft.class_9779;
+import net.minecraft.screen.slot.Slot;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.render.RenderTickCounter;
 
 @ModuleInfo(name = "Animation", category = ModuleCategory.Cls_213, desc = "Animates selected actions")
 public class AnimationModule extends ModuleBase {
@@ -30,7 +30,7 @@ public class AnimationModule extends ModuleBase {
         .id_0157(6.0F);
     private final Cls_054 id_3893 = new Cls_054();
     private boolean id_3894;
-    private class_5498 id_0898;
+    private Perspective id_0898;
     private double id_3895;
     private double PositionRenderModule;
     private double Cls_331;
@@ -61,8 +61,8 @@ public class AnimationModule extends ModuleBase {
         this.id_3902();
     }
 
-    private static class_9779 id_3903(class_310 var0) {
-        return var0.method_61966();
+    private static RenderTickCounter id_3903(MinecraftClient var0) {
+        return var0.getRenderTickCounter();
     }
 
     private static double id_3904(double var0, double var2) {
@@ -133,8 +133,8 @@ public class AnimationModule extends ModuleBase {
 
     public float id_3910(boolean var1) {
         double var2 = var1 ? 1.0 : 0.0;
-        if (this.id_0007() && id_3911(this) && mc.field_1690 != null) {
-            class_5498 var4 = mc.field_1690.method_31044();
+        if (this.id_0007() && id_3911(this) && mc.options != null) {
+            Perspective var4 = mc.options.getPerspective();
             if (this.id_0898 == null) {
                 this.id_0898 = var4;
                 this.id_3895 = var2;
@@ -145,7 +145,7 @@ public class AnimationModule extends ModuleBase {
 
             this.id_3905();
             if (var4 != this.id_0898 || var2 != this.Cls_331) {
-                boolean var5 = var4 != this.id_0898 && !var4.method_31034() && !this.id_0898.method_31034();
+                boolean var5 = var4 != this.id_0898 && !var4.isFirstPerson() && !this.id_0898.isFirstPerson();
                 if (var5) {
                     this.id_3895 = 0.0;
                 }
@@ -163,7 +163,7 @@ public class AnimationModule extends ModuleBase {
             this.Cls_331 = var2;
             this.PositionRenderModule = var2;
             this.id_0251 = 0L;
-            this.id_0898 = mc.field_1690 == null ? null : mc.field_1690.method_31044();
+            this.id_0898 = mc.options == null ? null : mc.options.getPerspective();
             return (float)var2;
         }
     }
@@ -288,7 +288,7 @@ public class AnimationModule extends ModuleBase {
         }
     }
 
-    public float id_3931(class_1735 var1, boolean var2) {
+    public float id_3931(Slot var1, boolean var2) {
         if (!Cls_834.id_0021()) {
             id_3920();
         }
@@ -296,7 +296,7 @@ public class AnimationModule extends ModuleBase {
         float var3 = this.id_2683.getOrDefault(var1, id_3917(1.0F));
         float var4 = var2 ? Float.intBitsToFloat(id_3923(1039189860) ^ 423825340) : 1.0F;
         float var5 = var2 ? 6.5F : 5.0F;
-        float var6 = mc.method_61966() != null ? id_3903(mc).method_60636() : 0.05F;
+        float var6 = mc.getRenderTickCounter() != null ? id_3903(mc).getLastFrameDuration() : 0.05F;
         float var7 = var3 + (var4 - var3) * (1.0F - (float)id_3918(-var5 * var6));
         this.id_2683.put(var1, var7);
         return var7;
@@ -315,8 +315,8 @@ public class AnimationModule extends ModuleBase {
     }
 
     public float id_3932() {
-        if (this.id_0007() && this.id_1370() && mc.field_1690 != null) {
-            boolean var1 = mc.field_1690.field_1907.method_1434();
+        if (this.id_0007() && this.id_1370() && mc.options != null) {
+            boolean var1 = mc.options.playerListKey.isPressed();
             if (var1 != this.id_3894) {
                 this.id_3894 = var1;
                 this.id_3893

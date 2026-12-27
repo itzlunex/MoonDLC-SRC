@@ -2,21 +2,21 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
-import net.minecraft.class_10149;
-import net.minecraft.class_10156;
-import net.minecraft.class_2561;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_5944;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.Defines;
+import net.minecraft.client.gl.ShaderProgramKey;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
 public final class Cls_372 {
-    public static class_10156 id_1188 = new class_10156(Moondlc.id("core/msdf_font/data"), class_290.field_1575, class_10149.field_53930);
+    public static ShaderProgramKey id_1188 = new ShaderProgramKey(Moondlc.id("core/msdf_font/data"), VertexFormats.POSITION_TEXTURE_COLOR, Defines.EMPTY);
     private static final int id_6413 = -1747392404;
     private static final int id_6414 = 992449866;
 
@@ -48,20 +48,20 @@ public final class Cls_372 {
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableCull();
             RenderSystem.setShaderTexture(0, var0.id_1187());
-            class_5944 var16 = RenderSystem.setShader(id_1188);
-            var16.method_34582("Range").method_1251(var0.id_1189().range());
-            var16.method_34582("Thickness").method_1251(var12);
-            var16.method_34582("Smoothness").method_1251(var13);
-            var16.method_34582("EnableFadeout").method_35649(var8 ? 1 : 0);
-            var16.method_34582("FadeoutStart").method_1251(var9);
-            var16.method_34582("FadeoutEnd").method_1251(var10);
-            var16.method_34582("MaxWidth").method_1251(var11);
-            var16.method_34582("TextPosX").method_1251(var5);
-            class_287 var17 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+            ShaderProgram var16 = RenderSystem.setShader(id_1188);
+            var16.getUniform("Range").set(var0.id_1189().range());
+            var16.getUniform("Thickness").set(var12);
+            var16.getUniform("Smoothness").set(var13);
+            var16.getUniform("EnableFadeout").set(var8 ? 1 : 0);
+            var16.getUniform("FadeoutStart").set(var9);
+            var16.getUniform("FadeoutEnd").set(var10);
+            var16.getUniform("MaxWidth").set(var11);
+            var16.getUniform("TextPosX").set(var5);
+            BufferBuilder var17 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
             var0.id_2748(var4, var17, var1, var2, var12 * 0.5F * var2, var14, var5, var6 + var2 * 0.7F, var7, var3);
-            class_9801 var18 = var17.method_60794();
+            BuiltBuffer var18 = var17.endNullable();
             if (var18 != null) {
-                class_286.method_43433(var18);
+                BufferRenderer.drawWithGlobalProgram(var18);
             }
 
             RenderSystem.setShaderTexture(0, 0);
@@ -70,7 +70,7 @@ public final class Cls_372 {
         }
     }
 
-    public static void Cls_380(Cls_258 var0, class_2561 var1, float var2, Matrix4f var3, float var4, float var5, float var6, boolean var7, float var8, float var9) {
+    public static void Cls_380(Cls_258 var0, Text var1, float var2, Matrix4f var3, float var4, float var5, float var6, boolean var7, float var8, float var9) {
         float var10 = var0.id_5150(var1, var2) * 2.0F;
         id_1532(var0, var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
     }
@@ -80,7 +80,7 @@ public final class Cls_372 {
     }
 
     public static void id_1532(
-        Cls_258 var0, class_2561 var1, float var2, Matrix4f var3, float var4, float var5, float var6, boolean var7, float var8, float var9, float var10
+        Cls_258 var0, Text var1, float var2, Matrix4f var3, float var4, float var5, float var6, boolean var7, float var8, float var9, float var10
     ) {
         float var11 = 0.05F;
         float var12 = 0.5F;
@@ -95,25 +95,25 @@ public final class Cls_372 {
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.setShaderTexture(0, var0.id_1187());
-        class_5944 var16 = RenderSystem.setShader(id_1188);
-        var16.method_34582("Range").method_1251(var0.id_1189().range());
-        var16.method_34582("Thickness").method_1251(var11);
-        var16.method_34582("Smoothness").method_1251(var12);
-        var16.method_34582("EnableFadeout").method_35649(var7 ? 1 : 0);
-        var16.method_34582("FadeoutStart").method_1251(var8);
-        var16.method_34582("FadeoutEnd").method_1251(var9);
-        var16.method_34582("MaxWidth").method_1251(var10);
-        var16.method_34582("TextPosX").method_1251(var4);
-        class_287 var17 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        ShaderProgram var16 = RenderSystem.setShader(id_1188);
+        var16.getUniform("Range").set(var0.id_1189().range());
+        var16.getUniform("Thickness").set(var11);
+        var16.getUniform("Smoothness").set(var12);
+        var16.getUniform("EnableFadeout").set(var7 ? 1 : 0);
+        var16.getUniform("FadeoutStart").set(var8);
+        var16.getUniform("FadeoutEnd").set(var9);
+        var16.getUniform("MaxWidth").set(var10);
+        var16.getUniform("TextPosX").set(var4);
+        BufferBuilder var17 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
         for (id_6418 var19 : var14) {
             var0.id_2748(var3, var17, var19.AnimationModule, var2, var11 * 0.5F * var2, var13 - 0.3F, var15 - 0.75F, var5 + var2 * 0.7F, var6, var19.Cls_125);
             var15 += var0.id_4633(var19.AnimationModule, var2);
         }
 
-        class_9801 var20 = var17.method_60794();
+        BuiltBuffer var20 = var17.endNullable();
         if (var20 != null) {
-            class_286.method_43433(var20);
+            BufferRenderer.drawWithGlobalProgram(var20);
         }
 
         RenderSystem.setShaderTexture(0, 0);
@@ -142,7 +142,7 @@ public final class Cls_372 {
         return new String(var4);
     }
 
-    public static void id_2480(Cls_258 var0, class_2561 var1, float var2, Matrix4f var3, float var4, float var5, float var6) {
+    public static void id_2480(Cls_258 var0, Text var1, float var2, Matrix4f var3, float var4, float var5, float var6) {
         id_1532(var0, var1, var2, var3, var4, var5, var6, false, 0.0F, 1.0F, 0.0F);
     }
 

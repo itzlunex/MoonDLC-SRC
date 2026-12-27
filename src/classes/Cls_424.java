@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
 import java.util.regex.Pattern;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_424 {
     public static int id_7177;
@@ -113,10 +113,10 @@ public final class Cls_424 {
     }
 
     private static int id_3733(int var0, int var1, int var2, int var3) {
-        return class_3532.method_15340(var3, 0, 255) << 24
-            | class_3532.method_15340(var0, 0, 255) << 16
-            | class_3532.method_15340(var1, 0, 255) << 8
-            | class_3532.method_15340(var2, 0, 255);
+        return MathHelper.clamp(var3, 0, 255) << 24
+            | MathHelper.clamp(var0, 0, 255) << 16
+            | MathHelper.clamp(var1, 0, 255) << 8
+            | MathHelper.clamp(var2, 0, 255);
     }
 
     public static boolean id_4154(String var0) {

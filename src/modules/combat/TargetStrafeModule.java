@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1309;
-import net.minecraft.class_243;
-import net.minecraft.class_304;
-import net.minecraft.class_3532;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.util.math.MathHelper;
 
 @ModuleInfo(name = "TargetStrafe", category = ModuleCategory.id_2772, desc = "Strafes around your Aura combat target")
 public class TargetStrafeModule extends ModuleBase {
@@ -50,8 +50,8 @@ public class TargetStrafeModule extends ModuleBase {
         this.id_0746 = 0;
     }
 
-    private static boolean id_7851(class_304 var0) {
-        return var0.method_1434();
+    private static boolean id_7851(KeyBinding var0) {
+        return var0.isPressed();
     }
 
     private static int id_6992() {
@@ -62,21 +62,21 @@ public class TargetStrafeModule extends ModuleBase {
         return var0.split("\u0004\u0019", -1);
     }
 
-    private class_1309 id_7852() {
+    private LivingEntity id_7852() {
         return Cls_052.id_1118();
     }
 
-    private class_243[] id_7853(class_243 var1, class_243 var2, double var3) {
-        return new class_243[]{
-            new class_243(var1.field_1352 - var3, var2.field_1351, var1.field_1350 - var3),
-            new class_243(var1.field_1352 - var3, var2.field_1351, var1.field_1350 + var3),
-            new class_243(var1.field_1352 + var3, var2.field_1351, var1.field_1350 + var3),
-            new class_243(var1.field_1352 + var3, var2.field_1351, var1.field_1350 - var3)
+    private Vec3d[] id_7853(Vec3d var1, Vec3d var2, double var3) {
+        return new Vec3d[]{
+            new Vec3d(var1.x - var3, var2.y, var1.z - var3),
+            new Vec3d(var1.x - var3, var2.y, var1.z + var3),
+            new Vec3d(var1.x + var3, var2.y, var1.z + var3),
+            new Vec3d(var1.x + var3, var2.y, var1.z - var3)
         };
     }
 
-    private static boolean id_7854(class_304 var0) {
-        return var0.method_1434();
+    private static boolean id_7854(KeyBinding var0) {
+        return var0.isPressed();
     }
 
     private static String id_7855(String var0, int var1, int var2, int var3) {
@@ -122,60 +122,60 @@ public class TargetStrafeModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (this.id_7833.id_0328()) {
-                class_1309 var2 = this.id_7852();
+                LivingEntity var2 = this.id_7852();
                 if (var2 != null
-                    && var2.method_5805()
-                    && !(mc.field_1724.method_5739(var2) > 6.0)) {
+                    && var2.isAlive()
+                    && !(mc.player.distanceTo(var2) > 6.0)) {
                     if (!this.id_3904.id_0179() || this.id_3877()) {
-                        if (this.id_7844.id_0179() && mc.field_1724.method_24828()) {
-                            mc.field_1724.method_6043();
+                        if (this.id_7844.id_0179() && mc.player.isOnGround()) {
+                            mc.player.jump();
                         }
 
-                        class_243 var3 = mc.field_1724.method_19538();
-                        class_243 var4 = var2.method_19538();
+                        Vec3d var3 = mc.player.getPos();
+                        Vec3d var4 = var2.getPos();
                         double var5 = this.id_6050.id_0175();
                         int var7 = this.id_7856();
                         double var8 = this.Cls_452.id_0175();
                         if (this.id_7845.id_0179()) {
-                            float var22 = var2.method_36454();
-                            double var23 = var4.field_1352 - Math.sin(Math.toRadians(var22)) * var5 * var7;
-                            double var25 = var4.field_1350 + Math.cos(Math.toRadians(var22)) * var5 * var7;
-                            float var15 = (float)Math.toDegrees(Math.atan2(var25 - var3.field_1350, var23 - var3.field_1352))
+                            float var22 = var2.getYaw();
+                            double var23 = var4.x - Math.sin(Math.toRadians(var22)) * var5 * var7;
+                            double var25 = var4.z + Math.cos(Math.toRadians(var22)) * var5 * var7;
+                            float var15 = (float)Math.toDegrees(Math.atan2(var25 - var3.z, var23 - var3.x))
                                 - 90.0F;
-                            mc.field_1724
-                                .method_18800(
-                                    -Math.sin(Math.toRadians(var15)) * var8, mc.field_1724.method_18798().field_1351, Math.cos(Math.toRadians(var15)) * var8
+                            mc.player
+                                .setVelocity(
+                                    -Math.sin(Math.toRadians(var15)) * var8, mc.player.getVelocity().y, Math.cos(Math.toRadians(var15)) * var8
                                 );
                         } else {
                             if (this.id_7839.id_0328()) {
-                                class_243[] var10 = this.id_7853(var4, var3, var5);
-                                if (var3.method_1022(var10[this.id_0746]) < 0.5) {
+                                Vec3d[] var10 = this.id_7853(var4, var3, var5);
+                                if (var3.distanceTo(var10[this.id_0746]) < 0.5) {
                                     this.id_0746 = (this.id_0746 + var7 + var10.length) % var10.length;
                                 }
 
-                                class_243 var11 = var10[this.id_0746];
-                                class_243 var12 = var11.method_1020(var3).method_1029();
-                                float var13 = (float)Math.toDegrees(Math.atan2(var12.field_1350, var12.field_1352))
+                                Vec3d var11 = var10[this.id_0746];
+                                Vec3d var12 = var11.subtract(var3).normalize();
+                                float var13 = (float)Math.toDegrees(Math.atan2(var12.z, var12.x))
                                     - 90.0F;
-                                mc.field_1724
-                                    .method_18800(
+                                mc.player
+                                    .setVelocity(
                                         -Math.sin(Math.toRadians(var13)) * var8,
-                                        mc.field_1724.method_18798().field_1351,
+                                        mc.player.getVelocity().y,
                                         Math.cos(Math.toRadians(var13)) * var8
                                     );
                             } else {
-                                double var20 = Math.atan2(var3.field_1350 - var4.field_1350, var3.field_1352 - var4.field_1352);
-                                var20 += var7 * var8 / Math.max(var3.method_1022(var4), var5);
-                                double var24 = var4.field_1352 + var5 * Math.cos(var20);
-                                double var14 = var4.field_1350 + var5 * Math.sin(var20);
-                                float var16 = (float)Math.toDegrees(Math.atan2(var14 - var3.field_1350, var24 - var3.field_1352))
+                                double var20 = Math.atan2(var3.z - var4.z, var3.x - var4.x);
+                                var20 += var7 * var8 / Math.max(var3.distanceTo(var4), var5);
+                                double var24 = var4.x + var5 * Math.cos(var20);
+                                double var14 = var4.z + var5 * Math.sin(var20);
+                                float var16 = (float)Math.toDegrees(Math.atan2(var14 - var3.z, var24 - var3.x))
                                     - 90.0F;
-                                mc.field_1724
-                                    .method_18800(
+                                mc.player
+                                    .setVelocity(
                                         -Math.sin(Math.toRadians(var16)) * var8,
-                                        mc.field_1724.method_18798().field_1351,
+                                        mc.player.getVelocity().y,
                                         Math.cos(Math.toRadians(var16)) * var8
                                     );
                             }
@@ -187,10 +187,10 @@ public class TargetStrafeModule extends ModuleBase {
     }
 
     private boolean id_3877() {
-        int var6 = !mc.field_1690.field_1894.method_1434()
-                && !id_7851(mc.field_1690.field_1881)
-                && !mc.field_1690.field_1913.method_1434()
-                && !id_7854(mc.field_1690.field_1849)
+        int var6 = !mc.options.forwardKey.isPressed()
+                && !id_7851(mc.options.backKey)
+                && !mc.options.leftKey.isPressed()
+                && !id_7854(mc.options.rightKey)
             ? 0
             : 1;
         if (id_6992() == 0) {
@@ -209,35 +209,35 @@ public class TargetStrafeModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (this.id_7834.id_0328()) {
-                class_1309 var2 = this.id_7852();
+                LivingEntity var2 = this.id_7852();
                 if (var2 != null
-                    && var2.method_5805()
-                    && !(mc.field_1724.method_5739(var2) > 6.0)) {
+                    && var2.isAlive()
+                    && !(mc.player.distanceTo(var2) > 6.0)) {
                     if (!this.id_3904.id_0179() || this.id_3877()) {
-                        class_243 var3 = mc.field_1724.method_19538();
-                        class_243 var4 = var2.method_19538();
+                        Vec3d var3 = mc.player.getPos();
+                        Vec3d var4 = var2.getPos();
                         double var5 = this.id_7846.id_0175();
                         int var7 = this.id_7856();
-                        class_243 var8;
+                        Vec3d var8;
                         if (this.id_7845.id_0179()) {
-                            float var9 = var2.method_36454();
+                            float var9 = var2.getYaw();
                             if (this.id_7838.id_0328()) {
-                                var8 = var4.method_1031(-Math.sin(Math.toRadians(var9)) * var5 * var7, 0.0, Math.cos(Math.toRadians(var9)) * var5 * var7);
+                                var8 = var4.add(-Math.sin(Math.toRadians(var9)) * var5 * var7, 0.0, Math.cos(Math.toRadians(var9)) * var5 * var7);
                             } else {
                                 double var10 = Math.cos(System.currentTimeMillis() / 500.0)
                                     * var5
                                     * var7;
-                                var8 = var4.method_1031(
+                                var8 = var4.add(
                                     -Math.sin(Math.toRadians(var9)) * var5 + Math.cos(Math.toRadians(var9)) * var10,
                                     0.0,
                                     Math.cos(Math.toRadians(var9)) * var5 + Math.sin(Math.toRadians(var9)) * var10
                                 );
                             }
                         } else if (this.id_7837.id_0328()) {
-                            class_243[] var17 = this.id_7853(var4, var3, var5);
-                            if (var3.method_1022(var17[this.id_0746]) < 0.5) {
+                            Vec3d[] var17 = this.id_7853(var4, var3, var5);
+                            if (var3.distanceTo(var17[this.id_0746]) < 0.5) {
                                 this.id_0746 = (this.id_0746 + var7 + var17.length) % var17.length;
                             }
 
@@ -248,14 +248,14 @@ public class TargetStrafeModule extends ModuleBase {
                                 * 4.0
                                 * 3.141592653589793;
                             double var11 = var7 > 0 ? var18 : 6.283185307179586 - var18;
-                            var8 = new class_243(var4.field_1352 + Math.cos(var11) * var5, var3.field_1351, var4.field_1350 + Math.sin(var11) * var5);
+                            var8 = new Vec3d(var4.x + Math.cos(var11) * var5, var3.y, var4.z + Math.sin(var11) * var5);
                         } else {
-                            var8 = new class_243(var4.field_1352, var3.field_1351, var4.field_1350);
+                            var8 = new Vec3d(var4.x, var3.y, var4.z);
                         }
 
-                        class_243 var19 = var8.method_1020(var3).method_1029();
-                        float var20 = (float)Math.toDegrees(Math.atan2(var19.field_1350, var19.field_1352)) - 90.0F;
-                        float var21 = class_3532.method_15393(var20 - mc.field_1724.method_36454());
+                        Vec3d var19 = var8.subtract(var3).normalize();
+                        float var20 = (float)Math.toDegrees(Math.atan2(var19.z, var19.x)) - 90.0F;
+                        float var21 = MathHelper.wrapDegrees(var20 - mc.player.getYaw());
                         float var12 = 0.0F;
                         float var13 = 0.0F;
                         if (var21 >= -22.5F && var21 < 22.5F) {
@@ -285,7 +285,7 @@ public class TargetStrafeModule extends ModuleBase {
 
                         var1.id_0511(var12);
                         var1.id_0512(var13);
-                        if (this.id_7844.id_0179() && mc.field_1724.method_24828()) {
+                        if (this.id_7844.id_0179() && mc.player.isOnGround()) {
                             var1.id_2188(true);
                         }
                     }

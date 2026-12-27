@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
-import net.minecraft.class_310;
-import net.minecraft.class_642;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ServerInfo;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_067 {
@@ -434,16 +434,16 @@ public class Cls_067 {
         var1.addProperty("serverName", "Singleplayer");
         var1.addProperty("serverAddress", "singleplayer");
         var1.addProperty("singleplayer", true);
-        class_310 var2 = class_310.method_1551();
-        if (var2 != null && var2.method_1558() != null && !var2.method_1542()) {
-            class_642 var3 = var2.method_1558();
-            String var4 = var3.field_3761 != null && !var3.field_3761.isBlank() ? var3.field_3761 : "server";
-            String var5 = var3.field_3752 != null && !var3.field_3752.isBlank() ? var3.field_3752 : var4;
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2 != null && var2.getCurrentServerEntry() != null && !var2.isInSingleplayer()) {
+            ServerInfo var3 = var2.getCurrentServerEntry();
+            String var4 = var3.address != null && !var3.address.isBlank() ? var3.address : "server";
+            String var5 = var3.name != null && !var3.name.isBlank() ? var3.name : var4;
             var1.addProperty("serverName", var5);
             var1.addProperty("serverAddress", var4);
             var1.addProperty("singleplayer", false);
-            if (var3.method_49306() != null) {
-                var1.addProperty("serverIcon", Base64.getEncoder().encodeToString(var3.method_49306()));
+            if (var3.getFavicon() != null) {
+                var1.addProperty("serverIcon", Base64.getEncoder().encodeToString(var3.getFavicon()));
             } else {
                 var1.addProperty("serverIcon", "");
             }

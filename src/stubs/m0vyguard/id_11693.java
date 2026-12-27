@@ -1,16 +1,16 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1799;
-import net.minecraft.class_243;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.Vec3d;
 
 public class id_11693 {
-    public final class_243 id_1297;
+    public final Vec3d id_1297;
     public final int id_7160;
-    public final class_1799 id_5052;
+    public final ItemStack id_5052;
     public final String id_10953;
     public final boolean id_8994;
 
-    public id_11693(class_243 pos, int ticks, boolean isFriend, class_1799 stack, String thrower) {
+    public id_11693(Vec3d pos, int ticks, boolean isFriend, ItemStack stack, String thrower) {
         this.id_1297 = pos;
         this.id_7160 = ticks;
         this.id_8994 = isFriend;

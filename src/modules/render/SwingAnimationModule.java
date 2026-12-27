@@ -1,18 +1,18 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1306;
-import net.minecraft.class_1309;
-import net.minecraft.class_1764;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_4597;
-import net.minecraft.class_4608;
-import net.minecraft.class_742;
-import net.minecraft.class_7833;
-import net.minecraft.class_811;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Arm;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.CrossbowItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.item.ModelTransformationMode;
 
 @ModuleInfo(name = "SwingAnimation", category = ModuleCategory.Cls_213, desc = "Changes first-person item swing animations")
 public class SwingAnimationModule extends ModuleBase {
@@ -151,29 +151,29 @@ public class SwingAnimationModule extends ModuleBase {
                     / 2.0F;
     }
 
-    private void id_2773(class_4587 var1, class_1306 var2, float var3) {
-        int var4 = var2 == class_1306.field_6183 ? 1 : -1;
-        var1.method_46416(var4 * 0.56F, -0.52F + var3 * -0.6F, -0.72F);
+    private void id_2773(MatrixStack var1, Arm var2, float var3) {
+        int var4 = var2 == Arm.RIGHT ? 1 : -1;
+        var1.translate(var4 * 0.56F, -0.52F + var3 * -0.6F, -0.72F);
     }
 
-    private static class_1309 Cls_806() {
+    private static LivingEntity Cls_806() {
         return Cls_052.id_1118();
     }
 
-    private void id_10991(class_4587 var1, float var2, class_1306 var3, class_1799 var4) {
-        float var5 = mc.field_1724.method_6014() - var2 + 1.0F;
-        float var6 = var5 / var4.method_7935(mc.field_1724);
+    private void id_10991(MatrixStack var1, float var2, Arm var3, ItemStack var4) {
+        float var5 = mc.player.getItemUseTimeLeft() - var2 + 1.0F;
+        float var6 = var5 / var4.getMaxUseTime(mc.player);
         if (var6 < 0.8F) {
-            float var7 = class_3532.method_15379(class_3532.method_15362(var5 / 4.0F * 3.1415927F) * 0.1F);
-            var1.method_46416(0.0F, var7, 0.0F);
+            float var7 = MathHelper.abs(MathHelper.cos(var5 / 4.0F * 3.1415927F) * 0.1F);
+            var1.translate(0.0F, var7, 0.0F);
         }
 
         float var9 = 1.0F - (float)Math.pow(var6, 27.0);
-        int var8 = var3 == class_1306.field_6183 ? 1 : -1;
-        var1.method_46416(var9 * 0.6F * var8, var9 * -0.5F, var9 * 0.0F);
-        var1.method_22907(class_7833.field_40716.rotationDegrees(var8 * var9 * 90.0F));
-        var1.method_22907(class_7833.field_40714.rotationDegrees(var9 * 10.0F));
-        var1.method_22907(class_7833.field_40718.rotationDegrees(var8 * var9 * 30.0F));
+        int var8 = var3 == Arm.RIGHT ? 1 : -1;
+        var1.translate(var9 * 0.6F * var8, var9 * -0.5F, var9 * 0.0F);
+        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var8 * var9 * 90.0F));
+        var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var9 * 10.0F));
+        var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var8 * var9 * 30.0F));
     }
 
     private static boolean id_7404(Cls_214 var0) {
@@ -204,10 +204,10 @@ public class SwingAnimationModule extends ModuleBase {
         return Math.abs(var0);
     }
 
-    public void id_3895(class_1309 var1, class_1799 var2, class_811 var3, boolean var4, class_4587 var5, class_4597 var6, int var7) {
-        if (!var2.method_7960()) {
-            mc.method_1480()
-                .method_23177(var1, var2, var3, var4, var5, var6, var1.method_37908(), var7, class_4608.field_21444, var1.method_5628() + var3.ordinal());
+    public void id_3895(LivingEntity var1, ItemStack var2, ModelTransformationMode var3, boolean var4, MatrixStack var5, VertexConsumerProvider var6, int var7) {
+        if (!var2.isEmpty()) {
+            mc.getItemRenderer()
+                .renderItem(var1, var2, var3, var4, var5, var6, var1.getWorld(), var7, OverlayTexture.DEFAULT_UV, var1.getId() + var3.ordinal());
         }
     }
 
@@ -267,52 +267,52 @@ public class SwingAnimationModule extends ModuleBase {
         }
 
         float var4 = this.id_6949(var2);
-        float var5 = class_3532.method_15363(this.id_7705.id_0175(), 0.0F, 1.0F);
+        float var5 = MathHelper.clamp(this.id_7705.id_0175(), 0.0F, 1.0F);
         return var2 + (var4 - var2) * var5;
     }
 
     public void id_10994(
-        class_742 var1, float var2, float var3, class_1268 var4, float var5, class_1799 var6, float var7, class_4587 var8, class_4597 var9, int var10
+        AbstractClientPlayerEntity var1, float var2, float var3, Hand var4, float var5, ItemStack var6, float var7, MatrixStack var8, VertexConsumerProvider var9, int var10
     ) {
-        if (!var1.method_31550()) {
-            boolean var11 = var4 == class_1268.field_5808;
-            class_1306 var12 = var11 ? var1.method_6068() : var1.method_6068().method_5928();
-            var8.method_22903();
-            if (var6.method_31574(class_1802.field_8399)) {
+        if (!var1.isUsingSpyglass()) {
+            boolean var11 = var4 == Hand.MAIN_HAND;
+            Arm var12 = var11 ? var1.getMainArm() : var1.getMainArm().getOpposite();
+            var8.push();
+            if (var6.isOf(Items.CROSSBOW)) {
                 this.id_9605(var1, var2, var4, var5, var6, var7, var8, var9, var10, var12, var11);
             } else {
                 this.id_10995(var1, var2, var4, var5, var6, var7, var8, var9, var10, var12);
             }
 
-            var8.method_22909();
+            var8.pop();
         }
     }
 
-    private void id_10996(class_4587 var1, class_1306 var2, float var3) {
-        int var4 = var2 == class_1306.field_6183 ? 1 : -1;
-        float var5 = class_3532.method_15374(var3 * var3 * 3.1415927F);
-        float var6 = class_3532.method_15374(class_3532.method_15355(var3) * 3.1415927F);
-        var1.method_22907(class_7833.field_40716.rotationDegrees(var4 * (45.0F + var5 * -20.0F)));
-        var1.method_22907(class_7833.field_40718.rotationDegrees(var4 * var6 * -20.0F));
-        var1.method_22907(class_7833.field_40714.rotationDegrees(var6 * -80.0F));
-        var1.method_22907(class_7833.field_40716.rotationDegrees(var4 * -45.0F));
+    private void id_10996(MatrixStack var1, Arm var2, float var3) {
+        int var4 = var2 == Arm.RIGHT ? 1 : -1;
+        float var5 = MathHelper.sin(var3 * var3 * 3.1415927F);
+        float var6 = MathHelper.sin(MathHelper.sqrt(var3) * 3.1415927F);
+        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var4 * (45.0F + var5 * -20.0F)));
+        var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var4 * var6 * -20.0F));
+        var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var6 * -80.0F));
+        var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var4 * -45.0F));
     }
 
     private void id_10995(
-        class_742 var1, float var2, class_1268 var3, float var4, class_1799 var5, float var6, class_4587 var7, class_4597 var8, int var9, class_1306 var10
+        AbstractClientPlayerEntity var1, float var2, Hand var3, float var4, ItemStack var5, float var6, MatrixStack var7, VertexConsumerProvider var8, int var9, Arm var10
     ) {
-        boolean var11 = var10 == class_1306.field_6183;
+        boolean var11 = var10 == Arm.RIGHT;
         this.id_10997(var7, var11);
         this.id_10998(var7, var10);
-        if (var1.method_6115() && var1.method_6014() > 0 && var1.method_6058() == var3) {
+        if (var1.isUsingItem() && var1.getItemUseTimeLeft() > 0 && var1.getActiveHand() == var3) {
             this.id_10999(var1, var2, var10, var5, var6, var7);
-        } else if (var1.method_6123()) {
+        } else if (var1.isUsingRiptide()) {
             this.id_2773(var7, var10, var6);
             int var12 = var11 ? 1 : -1;
-            var7.method_46416(var12 * -0.4F, 0.8F, 0.3F);
-            var7.method_22907(class_7833.field_40716.rotationDegrees(var12 * 65.0F));
-            var7.method_22907(class_7833.field_40718.rotationDegrees(var12 * -85.0F));
-        } else if (var10 == mc.field_1690.method_42552().method_41753() && this.id_11000()) {
+            var7.translate(var12 * -0.4F, 0.8F, 0.3F);
+            var7.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var12 * 65.0F));
+            var7.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var12 * -85.0F));
+        } else if (var10 == mc.options.getMainArm().getValue() && this.id_11000()) {
             this.id_11001(var7, var4, var10);
         } else {
             this.id_11002(var7, var10, var4);
@@ -321,37 +321,37 @@ public class SwingAnimationModule extends ModuleBase {
         }
 
         this.id_11003(var7);
-        this.id_3895(var1, var5, var11 ? class_811.field_4322 : class_811.field_4321, !var11, var7, var8, var9);
+        this.id_3895(var1, var5, var11 ? ModelTransformationMode.FIRST_PERSON_RIGHT_HAND : ModelTransformationMode.FIRST_PERSON_LEFT_HAND, !var11, var7, var8, var9);
     }
 
-    private void id_10998(class_4587 var1, class_1306 var2) {
+    private void id_10998(MatrixStack var1, Arm var2) {
         if (this.id_10980.id_0179() && this.id_11004()) {
-            if (var2 == class_1306.field_6183) {
-                var1.method_46416(this.id_7788.id_0175(), this.id_10409.id_0175(), this.id_9727.id_0175());
+            if (var2 == Arm.RIGHT) {
+                var1.translate(this.id_7788.id_0175(), this.id_10409.id_0175(), this.id_9727.id_0175());
             } else {
-                var1.method_46416(-this.id_8979.id_0175(), this.id_10985.id_0175(), this.id_9447.id_0175());
+                var1.translate(-this.id_8979.id_0175(), this.id_10985.id_0175(), this.id_9447.id_0175());
             }
         }
     }
 
-    private void id_11003(class_4587 var1) {
+    private void id_11003(MatrixStack var1) {
         if (this.id_0647.id_0179()) {
             float var2 = (float)System.nanoTime() / 1.0E9F * this.id_10414.id_0175() * 90.0F;
             if (this.id_1000.id_0343() == this.id_10987) {
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var2));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var2));
             } else if (this.id_1000.id_0343() == this.id_0082) {
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var2));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var2));
             } else {
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var2));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var2));
             }
         }
     }
 
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-    private void id_10999(class_742 var1, float var2, class_1306 var3, class_1799 var4, float var5, class_4587 var6) {
-        int var7 = var3 == class_1306.field_6183 ? 1 : -1;
-        switch (var4.method_7976().ordinal()) {
+    private void id_10999(AbstractClientPlayerEntity var1, float var2, Arm var3, ItemStack var4, float var5, MatrixStack var6) {
+        int var7 = var3 == Arm.RIGHT ? 1 : -1;
+        switch (var4.getUseAction().ordinal()) {
             case 1:
             case 2:
                 this.id_2773(var6, var3, var5);
@@ -363,41 +363,41 @@ public class SwingAnimationModule extends ModuleBase {
                 break;
             case 5:
                 this.id_2773(var6, var3, var5);
-                var6.method_46416(var7 * -0.2785682F, 0.18344387F, 0.15731531F);
-                var6.method_22907(class_7833.field_40714.rotationDegrees(-13.935F));
-                var6.method_22907(class_7833.field_40716.rotationDegrees(var7 * 35.3F));
-                var6.method_22907(class_7833.field_40718.rotationDegrees(var7 * -9.785F));
-                float var8 = var4.method_7935(mc.field_1724) - (mc.field_1724.method_6014() - var2 + 1.0F);
+                var6.translate(var7 * -0.2785682F, 0.18344387F, 0.15731531F);
+                var6.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-13.935F));
+                var6.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 35.3F));
+                var6.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -9.785F));
+                float var8 = var4.getMaxUseTime(mc.player) - (mc.player.getItemUseTimeLeft() - var2 + 1.0F);
                 float var9 = var8 / 20.0F;
                 var9 = (var9 * var9 + var9 * 2.0F) / 3.0F;
                 var9 = Math.min(var9, 1.0F);
                 if (var9 > 0.1F) {
-                    float var16 = class_3532.method_15374((var8 - 0.1F) * 1.3F);
+                    float var16 = MathHelper.sin((var8 - 0.1F) * 1.3F);
                     float var17 = var9 - 0.1F;
-                    var6.method_46416(0.0F, var16 * var17 * 0.004F, 0.0F);
+                    var6.translate(0.0F, var16 * var17 * 0.004F, 0.0F);
                 }
 
-                var6.method_46416(0.0F, 0.0F, var9 * 0.04F);
-                var6.method_22905(1.0F, 1.0F, 1.0F + var9 * 0.2F);
-                var6.method_22907(class_7833.field_40715.rotationDegrees(var7 * 45.0F));
+                var6.translate(0.0F, 0.0F, var9 * 0.04F);
+                var6.scale(1.0F, 1.0F, 1.0F + var9 * 0.2F);
+                var6.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(var7 * 45.0F));
                 break;
             case 6:
                 this.id_2773(var6, var3, var5);
-                var6.method_46416(var7 * -0.5F, 0.7F, 0.1F);
-                var6.method_22907(class_7833.field_40714.rotationDegrees(-55.0F));
-                var6.method_22907(class_7833.field_40716.rotationDegrees(var7 * 35.3F));
-                var6.method_22907(class_7833.field_40718.rotationDegrees(var7 * -9.785F));
-                float var10 = var4.method_7935(mc.field_1724) - (mc.field_1724.method_6014() - var2 + 1.0F);
+                var6.translate(var7 * -0.5F, 0.7F, 0.1F);
+                var6.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-55.0F));
+                var6.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 35.3F));
+                var6.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -9.785F));
+                float var10 = var4.getMaxUseTime(mc.player) - (mc.player.getItemUseTimeLeft() - var2 + 1.0F);
                 float var11 = Math.min(var10 / 10.0F, 1.0F);
                 if (var11 > 0.1F) {
-                    float var12 = class_3532.method_15374((var10 - 0.1F) * 1.3F);
+                    float var12 = MathHelper.sin((var10 - 0.1F) * 1.3F);
                     float var13 = var11 - 0.1F;
-                    var6.method_46416(0.0F, var12 * var13 * 0.004F, 0.0F);
+                    var6.translate(0.0F, var12 * var13 * 0.004F, 0.0F);
                 }
 
-                var6.method_46416(0.0F, 0.0F, var11 * 0.2F);
-                var6.method_22905(1.0F, 1.0F, 1.0F + var11 * 0.2F);
-                var6.method_22907(class_7833.field_40715.rotationDegrees(var7 * 45.0F));
+                var6.translate(0.0F, 0.0F, var11 * 0.2F);
+                var6.scale(1.0F, 1.0F, 1.0F + var11 * 0.2F);
+                var6.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(var7 * 45.0F));
                 break;
             case 7:
                 this.id_11006(var6, var2, var3, var4, var5);
@@ -437,33 +437,33 @@ public class SwingAnimationModule extends ModuleBase {
         return var3;
     }
 
-    private void id_11001(class_4587 var1, float var2, class_1306 var3) {
+    private void id_11001(MatrixStack var1, float var2, Arm var3) {
         float var4 = this.id_10993(var2);
-        float var5 = class_3532.method_15374(class_3532.method_15355(var4) * 3.1415927F);
+        float var5 = MathHelper.sin(MathHelper.sqrt(var4) * 3.1415927F);
         float var6 = (float)Math.sin(var4 * 3.141592653589793);
-        float var7 = var3 == class_1306.field_6182 ? -1.0F : 1.0F;
+        float var7 = var3 == Arm.LEFT ? -1.0F : 1.0F;
         float var8 = this.id_10973.id_0175() * 10.0F;
         if (this.id_10637.id_0343() == this.id_10962) {
             this.id_2773(var1, var3, 0.0F);
             this.id_10996(var1, var3, var4);
         } else if (this.id_10637.id_0343() == this.id_8514) {
             this.id_2773(var1, var3, 0.0F);
-            var1.method_22907(class_7833.field_40714.rotationDegrees(50.0F));
-            var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * -60.0F));
-            var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * (110.0F + this.id_10971.id_0175() * var5)));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(50.0F));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * -60.0F));
+            var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * (110.0F + this.id_10971.id_0175() * var5)));
         } else if (this.id_10637.id_0343() == this.id_0305) {
             this.id_2773(var1, var3, 0.0F);
-            var1.method_22907(class_7833.field_40714.rotationDegrees(50.0F));
-            var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * (-30.0F * (1.0F - var5) - 30.0F + (this.id_10971.id_0175() - 20.0F) * var5)));
-            var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * 110.0F));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(50.0F));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * (-30.0F * (1.0F - var5) - 30.0F + (this.id_10971.id_0175() - 20.0F) * var5)));
+            var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * 110.0F));
         } else if (this.id_10637.id_0343() == this.id_4458) {
             this.id_2773(var1, var3, 0.0F);
-            var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 90.0F));
-            var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * -30.0F));
-            var1.method_22907(class_7833.field_40714.rotationDegrees(-90.0F - this.id_10971.id_0175() * var6 + 10.0F));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 90.0F));
+            var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -30.0F));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-90.0F - this.id_10971.id_0175() * var6 + 10.0F));
         } else if (this.id_10637.id_0343() == this.id_10963) {
             this.id_2773(var1, var3, 0.0F);
-            var1.method_22907(class_7833.field_40714.rotationDegrees(var4 * -360.0F));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var4 * -360.0F));
         } else if (this.id_10637.id_0343() == this.id_10965) {
             this.id_11002(var1, var3, var4);
             this.id_2773(var1, var3, 0.0F);
@@ -471,182 +471,182 @@ public class SwingAnimationModule extends ModuleBase {
         } else {
             this.id_2773(var1, var3, 0.0F);
             if (this.id_10977.id_0175() > 0.0F) {
-                var1.method_46416(0.0F, -this.id_10977.id_0175() * 0.18F * var6, 0.0F);
+                var1.translate(0.0F, -this.id_10977.id_0175() * 0.18F * var6, 0.0F);
             }
 
             if (this.id_10637.id_0343() == this.id_2082) {
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * (-45.0F + var5 * -20.0F)));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * var5 * -20.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var5 * -80.0F));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 45.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-var8 * var6));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * (-45.0F + var5 * -20.0F)));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * var5 * -20.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var5 * -80.0F));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 45.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-var8 * var6));
             } else if (this.id_10637.id_0343() == this.id_4205) {
-                var1.method_46416(0.0F, 0.15F, -0.3F - this.id_10978.id_0175());
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 90.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * -60.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-this.id_10974.id_0175() - var8 * var6));
+                var1.translate(0.0F, 0.15F, -0.3F - this.id_10978.id_0175());
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 90.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -60.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-this.id_10974.id_0175() - var8 * var6));
             } else if (this.id_10637.id_0343() == this.id_10964) {
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var4 * 3.1415927F - var8 * var6));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var4 * 3.1415927F - var8 * var6));
             } else if (this.id_10637.id_0343() == this.id_10513) {
-                var1.method_46416(0.0F, 0.15F, -0.3F - this.id_10978.id_0175());
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 70.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * -30.0F));
-                var1.method_22905(0.9F, 0.9F, 0.9F);
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-this.id_10974.id_0175() - var8 * var6));
+                var1.translate(0.0F, 0.15F, -0.3F - this.id_10978.id_0175());
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 70.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -30.0F));
+                var1.scale(0.9F, 0.9F, 0.9F);
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-this.id_10974.id_0175() - var8 * var6));
             } else if (this.id_10637.id_0343() == this.id_1462) {
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 45.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var6 * -20.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * var6 * -20.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var6 * -80.0F));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * -45.0F));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 45.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var6 * -20.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * var6 * -20.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var6 * -80.0F));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * -45.0F));
             } else if (this.id_10637.id_0343() == this.id_4110) {
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * (45.0F + var6 * -20.0F)));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * var6 * -20.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var6 * -80.0F));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * -45.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-var8 * var6));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * (45.0F + var6 * -20.0F)));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * var6 * -20.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var6 * -80.0F));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * -45.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-var8 * var6));
             } else if (this.id_10637.id_0343() == this.id_9883) {
-                var1.method_46416(0.0F, 0.0F, this.id_10973.id_0175() * -0.1F * var6);
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 75.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * (-37.5F * var6 - 60.0F)));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-75.0F));
+                var1.translate(0.0F, 0.0F, this.id_10973.id_0175() * -0.1F * var6);
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 75.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * (-37.5F * var6 - 60.0F)));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-75.0F));
             } else if (this.id_10637.id_0343() == this.id_10966) {
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-360.0F * var4));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-360.0F * var4));
             } else if (this.id_10637.id_0343() == this.id_2233) {
-                var1.method_46416(0.0F, 0.0F, -0.3F * var6 - this.id_10978.id_0175() * var6);
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-35.0F * var6));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * 35.0F * var6));
+                var1.translate(0.0F, 0.0F, -0.3F * var6 - this.id_10978.id_0175() * var6);
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-35.0F * var6));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * 35.0F * var6));
             } else if (this.id_10637.id_0343() == this.id_6104) {
                 float var9 = this.id_11007(var2, var4);
-                var1.method_46416(0.0F, 0.02F * var6, -this.id_10978.id_0175() * 0.35F * var6);
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 45.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-var9));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * 10.0F * var6));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * -45.0F));
+                var1.translate(0.0F, 0.02F * var6, -this.id_10978.id_0175() * 0.35F * var6);
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 45.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-var9));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * 10.0F * var6));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * -45.0F));
             } else if (this.id_10637.id_0343() == this.id_10967) {
-                var1.method_46416(var7 * 0.18F, 0.17F, -0.35F - this.id_10978.id_0175());
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 90.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * -60.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-90.0F - var8 * var6 + this.id_6153.id_0175()));
+                var1.translate(var7 * 0.18F, 0.17F, -0.35F - this.id_10978.id_0175());
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 90.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -60.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-90.0F - var8 * var6 + this.id_6153.id_0175()));
             } else if (this.id_10637.id_0343() == this.id_10968) {
-                var1.method_46416(var7 * 0.18F, 0.17F, -0.35F - this.id_10978.id_0175());
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 90.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * -30.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-90.0F - var8 * var6 + this.id_6153.id_0175()));
+                var1.translate(var7 * 0.18F, 0.17F, -0.35F - this.id_10978.id_0175());
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 90.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * -30.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-90.0F - var8 * var6 + this.id_6153.id_0175()));
             } else if (this.id_10637.id_0343() == this.id_7395) {
                 float var10 = this.id_10973.id_0175() * 10.0F;
-                var1.method_46416(var7 * (0.22F + 0.2F * var6), -0.04F + 0.1F * var6, -0.35F - this.id_10978.id_0175() - 0.28F * var6);
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * (45.0F - var6 * var10 * 0.35F)));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * var6 * -var10 * 0.3F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(var6 * -var10));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 30.0F));
+                var1.translate(var7 * (0.22F + 0.2F * var6), -0.04F + 0.1F * var6, -0.35F - this.id_10978.id_0175() - 0.28F * var6);
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * (45.0F - var6 * var10 * 0.35F)));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * var6 * -var10 * 0.3F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var6 * -var10));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 30.0F));
             } else if (this.id_10637.id_0343() == this.id_10969) {
-                var1.method_46416(0.0F, 0.07F, -0.18F - this.id_10978.id_0175() - var6 * 0.22F);
-                var1.method_22905(1.0F, 1.0F, 1.0F + var6 * this.id_10973.id_0175() * 0.03F);
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-90.0F));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 20.0F));
+                var1.translate(0.0F, 0.07F, -0.18F - this.id_10978.id_0175() - var6 * 0.22F);
+                var1.scale(1.0F, 1.0F, 1.0F + var6 * this.id_10973.id_0175() * 0.03F);
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-90.0F));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 20.0F));
             } else if (this.id_10637.id_0343() == this.id_10970) {
-                var1.method_46416(var7 * (-0.18F * var6), 0.05F + var6 * 0.18F, -0.22F - this.id_10978.id_0175());
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 65.0F));
-                var1.method_22907(class_7833.field_40718.rotationDegrees(var7 * 5.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-110.0F - 80.0F * var6));
+                var1.translate(var7 * (-0.18F * var6), 0.05F + var6 * 0.18F, -0.22F - this.id_10978.id_0175());
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 65.0F));
+                var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var7 * 5.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-110.0F - 80.0F * var6));
             } else if (this.id_10637.id_0343() == this.id_1132) {
-                var1.method_46416(0.0F, 0.04F, -0.2F - this.id_10978.id_0175() - var6 * 0.2F);
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 35.0F));
-                var1.method_22905(1.0F, 1.0F, 1.0F + var6 * var4 * this.id_10973.id_0175() * 0.06F);
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-90.0F));
+                var1.translate(0.0F, 0.04F, -0.2F - this.id_10978.id_0175() - var6 * 0.2F);
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 35.0F));
+                var1.scale(1.0F, 1.0F, 1.0F + var6 * var4 * this.id_10973.id_0175() * 0.06F);
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-90.0F));
             } else if (this.id_10637.id_0343() == this.Cls_698) {
                 float var11 = (float)Math.sin(var4 * 3.141592653589793 * 8.0) * this.id_10973.id_0175();
-                var1.method_46416(0.0F, 0.04F * var6, -0.2F - this.id_10978.id_0175() * 0.5F);
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * (110.0F + var11)));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(-110.0F));
-                var1.method_22907(class_7833.field_40716.rotationDegrees(var7 * 75.0F));
-                var1.method_22907(class_7833.field_40714.rotationDegrees(35.0F + var11));
+                var1.translate(0.0F, 0.04F * var6, -0.2F - this.id_10978.id_0175() * 0.5F);
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * (110.0F + var11)));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-110.0F));
+                var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var7 * 75.0F));
+                var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(35.0F + var11));
             }
         }
     }
 
-    private void id_10997(class_4587 var1, boolean var2) {
+    private void id_10997(MatrixStack var1, boolean var2) {
         ViewModelModule var3 = ViewModelModule.id_3174();
         if (var3 != null) {
-            var3.id_10901(var1, var2 ? class_1306.field_6183 : class_1306.field_6182);
+            var3.id_10901(var1, var2 ? Arm.RIGHT : Arm.LEFT);
         }
     }
 
-    private void id_11002(class_4587 var1, class_1306 var2, float var3) {
-        int var4 = var2 == class_1306.field_6183 ? 1 : -1;
-        float var5 = -0.4F * class_3532.method_15374(class_3532.method_15355(var3) * 3.1415927F);
-        float var6 = 0.2F * class_3532.method_15374(class_3532.method_15355(var3) * 6.2831855F);
-        float var7 = -0.2F * class_3532.method_15374(var3 * 3.1415927F);
-        var1.method_46416(var4 * var5, var6, var7);
+    private void id_11002(MatrixStack var1, Arm var2, float var3) {
+        int var4 = var2 == Arm.RIGHT ? 1 : -1;
+        float var5 = -0.4F * MathHelper.sin(MathHelper.sqrt(var3) * 3.1415927F);
+        float var6 = 0.2F * MathHelper.sin(MathHelper.sqrt(var3) * 6.2831855F);
+        float var7 = -0.2F * MathHelper.sin(var3 * 3.1415927F);
+        var1.translate(var4 * var5, var6, var7);
     }
 
     private void id_9605(
-        class_742 var1,
+        AbstractClientPlayerEntity var1,
         float var2,
-        class_1268 var3,
+        Hand var3,
         float var4,
-        class_1799 var5,
+        ItemStack var5,
         float var6,
-        class_4587 var7,
-        class_4597 var8,
+        MatrixStack var7,
+        VertexConsumerProvider var8,
         int var9,
-        class_1306 var10,
+        Arm var10,
         boolean var11
     ) {
-        boolean var12 = class_1764.method_7781(var5);
-        boolean var13 = var10 == class_1306.field_6183;
+        boolean var12 = CrossbowItem.isCharged(var5);
+        boolean var13 = var10 == Arm.RIGHT;
         int var14 = var13 ? 1 : -1;
         this.id_10998(var7, var10);
-        if (var1.method_6115() && var1.method_6014() > 0 && var1.method_6058() == var3) {
+        if (var1.isUsingItem() && var1.getItemUseTimeLeft() > 0 && var1.getActiveHand() == var3) {
             this.id_2773(var7, var10, var6);
-            var7.method_46416(var14 * -0.4785682F, -0.094387F, 0.05731531F);
-            var7.method_22907(class_7833.field_40714.rotationDegrees(-11.935F));
-            var7.method_22907(class_7833.field_40716.rotationDegrees(var14 * 65.3F));
-            var7.method_22907(class_7833.field_40718.rotationDegrees(var14 * -9.785F));
-            float var15 = var5.method_7935(mc.field_1724) - (mc.field_1724.method_6014() - var2 + 1.0F);
-            float var16 = var15 / class_1764.method_7775(var5, mc.field_1724);
-            var16 = class_3532.method_15363(var16, 0.0F, 1.0F);
+            var7.translate(var14 * -0.4785682F, -0.094387F, 0.05731531F);
+            var7.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-11.935F));
+            var7.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var14 * 65.3F));
+            var7.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var14 * -9.785F));
+            float var15 = var5.getMaxUseTime(mc.player) - (mc.player.getItemUseTimeLeft() - var2 + 1.0F);
+            float var16 = var15 / CrossbowItem.getPullTime(var5, mc.player);
+            var16 = MathHelper.clamp(var16, 0.0F, 1.0F);
             if (var16 > 0.1F) {
-                float var17 = class_3532.method_15374((var15 - 0.1F) * 1.3F);
+                float var17 = MathHelper.sin((var15 - 0.1F) * 1.3F);
                 float var18 = var16 - 0.1F;
-                var7.method_46416(0.0F, var17 * var18 * 0.004F, 0.0F);
+                var7.translate(0.0F, var17 * var18 * 0.004F, 0.0F);
             }
 
-            var7.method_46416(0.0F, 0.0F, var16 * 0.04F);
-            var7.method_22905(1.0F, 1.0F, 1.0F + var16 * 0.2F);
-            var7.method_22907(class_7833.field_40715.rotationDegrees(var14 * 45.0F));
+            var7.translate(0.0F, 0.0F, var16 * 0.04F);
+            var7.scale(1.0F, 1.0F, 1.0F + var16 * 0.2F);
+            var7.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(var14 * 45.0F));
         } else {
             this.id_11002(var7, var10, var4);
             this.id_2773(var7, var10, var6);
             this.id_10996(var7, var10, var4);
             if (var12 && var4 < 0.001F && var11) {
-                var7.method_46416(var14 * -0.641864F, 0.0F, 0.0F);
-                var7.method_22907(class_7833.field_40716.rotationDegrees(var14 * 10.0F));
+                var7.translate(var14 * -0.641864F, 0.0F, 0.0F);
+                var7.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var14 * 10.0F));
             }
         }
 
         this.id_11003(var7);
-        this.id_3895(var1, var5, var13 ? class_811.field_4322 : class_811.field_4321, !var13, var7, var8, var9);
+        this.id_3895(var1, var5, var13 ? ModelTransformationMode.FIRST_PERSON_RIGHT_HAND : ModelTransformationMode.FIRST_PERSON_LEFT_HAND, !var13, var7, var8, var9);
     }
 
-    private void id_11006(class_4587 var1, float var2, class_1306 var3, class_1799 var4, float var5) {
+    private void id_11006(MatrixStack var1, float var2, Arm var3, ItemStack var4, float var5) {
         this.id_2773(var1, var3, var5);
-        float var6 = mc.field_1724.method_6014() % 10;
+        float var6 = mc.player.getItemUseTimeLeft() % 10;
         float var7 = var6 - var2 + 1.0F;
         float var8 = 1.0F - var7 / 10.0F;
-        float var9 = -15.0F + 75.0F * class_3532.method_15362(var8 * 2.0F * 3.1415927F);
-        if (var3 != class_1306.field_6183) {
-            var1.method_22904(0.1, 0.83, 0.35);
-            var1.method_22907(class_7833.field_40714.rotationDegrees(-80.0F));
-            var1.method_22907(class_7833.field_40716.rotationDegrees(-90.0F));
-            var1.method_22907(class_7833.field_40714.rotationDegrees(var9));
-            var1.method_22904(-0.3, 0.22, 0.35);
+        float var9 = -15.0F + 75.0F * MathHelper.cos(var8 * 2.0F * 3.1415927F);
+        if (var3 != Arm.RIGHT) {
+            var1.translate(0.1, 0.83, 0.35);
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-80.0F));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-90.0F));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var9));
+            var1.translate(-0.3, 0.22, 0.35);
         } else {
-            var1.method_22904(-0.25, 0.22, 0.35);
-            var1.method_22907(class_7833.field_40714.rotationDegrees(-80.0F));
-            var1.method_22907(class_7833.field_40716.rotationDegrees(90.0F));
-            var1.method_22907(class_7833.field_40714.rotationDegrees(var9));
+            var1.translate(-0.25, 0.22, 0.35);
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-80.0F));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(90.0F));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var9));
         }
     }
 
@@ -681,7 +681,7 @@ public class SwingAnimationModule extends ModuleBase {
     }
 
     private static float id_2389(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private boolean id_11011() {

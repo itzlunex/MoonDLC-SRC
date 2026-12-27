@@ -1,27 +1,27 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_290;
-import net.minecraft.class_293;
-import net.minecraft.class_4587;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.render.VertexFormat;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_252 extends Cls_419 {
-    private final class_4587 id_5122;
+    private final MatrixStack id_5122;
 
-    public Cls_252(class_293 var1, class_4587 var2) {
+    public Cls_252(VertexFormat var1, MatrixStack var2) {
         super(var1);
         this.id_5122 = var2;
     }
 
-    public Cls_252(class_4587 var1) {
-        super(class_290.field_1576);
+    public Cls_252(MatrixStack var1) {
+        super(VertexFormats.POSITION_COLOR);
         this.id_5122 = var1;
     }
 
     @Override
     public void id_0253() {
-        RenderSystem.setShader(class_10142.field_53876);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         Cls_097.id_1959();
         this.id_1190();
         Cls_097.id_1960();
@@ -30,7 +30,7 @@ public class Cls_252 extends Cls_419 {
         }
     }
 
-    public class_4587 id_1963() {
+    public MatrixStack id_1963() {
         return this.id_5122;
     }
 

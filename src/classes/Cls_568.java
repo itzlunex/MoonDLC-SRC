@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
-import net.minecraft.class_742;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 
 public final class Cls_568 {
     private final float[] id_9127 = new float[17];
@@ -30,13 +30,13 @@ public final class Cls_568 {
         }
 
         var2 = Cls_483(this.id_8551, this.id_9130[0], this.id_9127[0]);
-        var3 = class_3532.method_16439(this.id_8551, this.id_9130[var1], this.id_9127[var1]);
+        var3 = MathHelper.lerp(this.id_8551, this.id_9130[var1], this.id_9127[var1]);
         var4 = Math.min(0.0F, var3 - var2) / 16.0F;
         return var4;
     }
 
     private static float id_9136(float var0) {
-        return class_3532.method_15374(var0);
+        return MathHelper.sin(var0);
     }
 
     private void id_1815() {
@@ -54,52 +54,52 @@ public final class Cls_568 {
         }
     }
 
-    private boolean id_9139(class_742 var1) {
+    private boolean id_9139(AbstractClientPlayerEntity var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        double var2 = Cls_560(var1) - var1.field_6014;
-        double var4 = var1.method_23318() - var1.field_6036;
-        double var6 = var1.method_23321() - var1.field_5969;
+        double var2 = Cls_560(var1) - var1.prevX;
+        double var4 = var1.getY() - var1.prevY;
+        double var6 = var1.getZ() - var1.prevZ;
         return var2 * var2 + var4 * var4 + var6 * var6 > 25.0;
     }
 
     public void id_9140(float var1, long var2) {
-        this.id_8551 = class_3532.method_15363(var1, 0.0F, 1.0F);
+        this.id_8551 = MathHelper.clamp(var1, 0.0F, 1.0F);
         this.id_9133 = var2;
     }
 
-    public void id_9141(class_742 var1, float var2, float var3, float var4) {
-        int var5 = var1.field_6012;
+    public void id_9141(AbstractClientPlayerEntity var1, float var2, float var3, float var4) {
+        int var5 = var1.age;
         if (var5 != this.id_9132) {
             int var6 = var5 - this.id_9132;
             if (var6 > 0 && var6 <= 5 && !this.id_9139(var1)) {
                 System.arraycopy(this.id_9127, 0, this.id_9130, 0, 17);
                 System.arraycopy(this.id_6578, 0, this.id_9131, 0, 17);
-                double var7 = var1.field_7500 - var1.method_23317();
-                double var9 = var1.field_7499 - var1.method_23321();
-                float var11 = var1.field_6283 * 0.017453292F;
-                double var12 = class_3532.method_15374(var11);
-                double var14 = -class_3532.method_15362(var11);
-                float var16 = (float)class_3532.method_15350((var1.field_6036 - var1.method_23318()) * 4.0, 0.0, 0.35);
-                boolean var17 = var1.method_5715();
+                double var7 = var1.capeX - var1.getX();
+                double var9 = var1.capeZ - var1.getZ();
+                float var11 = var1.bodyYaw * 0.017453292F;
+                double var12 = MathHelper.sin(var11);
+                double var14 = -MathHelper.cos(var11);
+                float var16 = (float)MathHelper.clamp((var1.prevY - var1.getY()) * 4.0, 0.0, 0.35);
+                boolean var17 = var1.isSneaking();
                 float var18 = var17 && !this.id_7931 ? 0.75F : 0.0F;
                 float var19 = var17 && !this.id_7931 ? 0.25F : 0.0F;
                 this.id_7931 = var17;
-                float var20 = class_3532.method_15363((float)(var7 * var12 + var9 * var14) * 0.55F + var16 + var18, -1.75F, 1.75F);
-                double var21 = var1.method_23318() - var1.field_6036;
+                float var20 = MathHelper.clamp((float)(var7 * var12 + var9 * var14) * 0.55F + var16 + var18, -1.75F, 1.75F);
+                double var21 = var1.getY() - var1.prevY;
                 double var23 = var21 > 0.0 ? 1.15 : 2.25;
-                float var25 = class_3532.method_15363((float)(var21 * var23) + var19, -1.0F, 0.55F);
+                float var25 = MathHelper.clamp((float)(var21 * var23) + var19, -1.0F, 0.55F);
                 this.id_9127[0] = this.id_9127[0] + var20;
                 this.id_6578[0] = this.id_6578[0] + var25;
                 this.id_9128[0] = this.id_9127[0];
                 this.id_9129[0] = this.id_6578[0];
-                float var26 = class_3532.method_15363(0.72F - var4 * 0.01F, 0.52F, 0.68F);
+                float var26 = MathHelper.clamp(0.72F - var4 * 0.01F, 0.52F, 0.68F);
                 float var27 = Math.max(0.0F, var2) * 0.0035F;
-                float var28 = var1.method_5869() ? 0.045F : 0.14F;
+                float var28 = var1.isSubmergedInWater() ? 0.045F : 0.14F;
                 float var29 = var5 * Math.max(0.05F, var3) * 0.16F;
-                float var30 = class_3532.method_15363(0.008F + var4 * 5.0E-4F, 0.0095F, 0.018F);
+                float var30 = MathHelper.clamp(0.008F + var4 * 5.0E-4F, 0.0095F, 0.018F);
 
                 for (int var31 = 1; var31 < 17; var31++) {
                     float var32 = this.id_9127[var31];
@@ -107,7 +107,7 @@ public final class Cls_568 {
                     float var34 = (var32 - this.id_9128[var31]) * var26;
                     float var35 = (var33 - this.id_9129[var31]) * var26;
                     float var36 = var31 / 16.0F;
-                    float var37 = class_3532.method_15374(var29 - var31 * 0.47F) * var27 * (0.25F + var36 * 0.75F);
+                    float var37 = MathHelper.sin(var29 - var31 * 0.47F) * var27 * (0.25F + var36 * 0.75F);
                     float var38 = this.id_9127[0];
                     float var39 = this.id_6578[0] - var31 * 1.0F;
                     this.id_9128[var31] = var32;
@@ -116,8 +116,8 @@ public final class Cls_568 {
                     this.id_6578[var31] = var33 + var35 + (var39 - var33) * var30 * 0.5F - var28;
                 }
 
-                int var40 = class_3532.method_15340(Math.round(5.0F + var4 * 0.35F), 6, 12);
-                float var41 = (float)Math.toRadians(class_3532.method_15363(9.0F - var4 * 0.25F, 4.0F, 8.0F));
+                int var40 = MathHelper.clamp(Math.round(5.0F + var4 * 0.35F), 6, 12);
+                float var41 = (float)Math.toRadians(MathHelper.clamp(9.0F - var4 * 0.25F, 4.0F, 8.0F));
 
                 for (int var42 = 0; var42 < var40; var42++) {
                     this.id_9142();
@@ -155,7 +155,7 @@ public final class Cls_568 {
             var4 = this.id_6578[var1] - this.id_6578[var2];
             var5 = var3 * var3 + var4 * var4;
             if (!(var5 < 1.0E-8F)) {
-                var6 = class_3532.method_15355(var5);
+                var6 = MathHelper.sqrt(var5);
                 var7 = (var6 - 1.0F) / var6;
                 if (var2 != 0) {
                     var8 = var7 * 0.5F;
@@ -188,11 +188,11 @@ public final class Cls_568 {
                 while (true) {
                     var3 = (float)Math.atan2(this.id_6578[var2] - this.id_6578[var2 - 1], this.id_9127[var2] - this.id_9127[var2 - 1]);
                     var4 = (float)Math.atan2(this.id_6578[var2 + 1] - this.id_6578[var2], this.id_9127[var2 + 1] - this.id_9127[var2]);
-                    var5 = class_3532.method_15393((var4 - var3) * 57.295776F)
+                    var5 = MathHelper.wrapDegrees((var4 - var3) * 57.295776F)
                         * 0.017453292F;
                     if (!(id_9146(var5) <= var1)) {
                         var6 = var3 + Math.copySign(var1, var5);
-                        this.id_9127[var2 + 1] = this.id_9127[var2] + class_3532.method_15362(var6) * 1.0F;
+                        this.id_9127[var2 + 1] = this.id_9127[var2] + MathHelper.cos(var6) * 1.0F;
                         this.id_6578[var2 + 1] = this.id_6578[var2] + id_9136(var6) * 1.0F;
                     }
 
@@ -210,7 +210,7 @@ public final class Cls_568 {
             int var2 = var1 - 1;
             float var3 = this.id_9127[var1] - this.id_9127[var2];
             float var4 = this.id_6578[var1] - this.id_6578[var2];
-            float var5 = class_3532.method_15355(var3 * var3 + var4 * var4);
+            float var5 = MathHelper.sqrt(var3 * var3 + var4 * var4);
             if (var5 < 1.0E-4F) {
                 this.id_9127[var1] = this.id_9127[var2];
                 this.id_6578[var1] = this.id_6578[var2] - 1.0F;
@@ -264,8 +264,8 @@ public final class Cls_568 {
         this.id_7931 = false;
     }
 
-    private static double Cls_560(class_742 var0) {
-        return var0.method_23317();
+    private static double Cls_560(AbstractClientPlayerEntity var0) {
+        return var0.getX();
     }
 
     private static float id_9146(float var0) {
@@ -277,8 +277,8 @@ public final class Cls_568 {
             Cls_834.id_0022();
             throw null;
         } else {
-            float var2 = class_3532.method_16439(this.id_8551, this.id_9131[0], this.id_6578[0]);
-            float var3 = class_3532.method_16439(this.id_8551, this.id_9131[var1], this.id_6578[var1]);
+            float var2 = MathHelper.lerp(this.id_8551, this.id_9131[0], this.id_6578[0]);
+            float var3 = MathHelper.lerp(this.id_8551, this.id_9131[var1], this.id_6578[var1]);
             return (var2 - var3) / 16.0F;
         }
     }
@@ -292,6 +292,6 @@ public final class Cls_568 {
     }
 
     private static float Cls_483(float var0, float var1, float var2) {
-        return class_3532.method_16439(var0, var1, var2);
+        return MathHelper.lerp(var0, var1, var2);
     }
 }

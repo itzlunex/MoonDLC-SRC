@@ -14,13 +14,13 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineEvent;
 import javax.sound.sampled.FloatControl.Type;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_2663;
-import net.minecraft.class_2960;
-import net.minecraft.class_3298;
-import net.minecraft.class_3966;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
+import net.minecraft.util.Identifier;
+import net.minecraft.resource.Resource;
+import net.minecraft.util.hit.EntityHitResult;
 
 @ModuleInfo(name = "KillSound", category = ModuleCategory.id_2775, desc = "Plays sounds on kill")
 public class KillSoundModule extends ModuleBase {
@@ -32,7 +32,7 @@ public class KillSoundModule extends ModuleBase {
         .id_0157(100.0F);
     private final Random Cls_731 = new Random();
     private final Map id_6685 = new HashMap();
-    private class_1309 id_6686;
+    private LivingEntity id_6686;
     private long id_5114;
     private Clip id_6687;
     private long id_6688;
@@ -50,8 +50,8 @@ public class KillSoundModule extends ModuleBase {
         this.id_6686 = null;
     }
 
-    private static int id_6699(class_1309 var0) {
-        return var0.method_5628();
+    private static int id_6699(LivingEntity var0) {
+        return var0.getId();
     }
 
     private void Cls_553(byte[] var1, float var2) {
@@ -105,12 +105,12 @@ public class KillSoundModule extends ModuleBase {
         }
     }
 
-    private static int id_4751(class_1309 var0) {
-        return var0.method_5628();
+    private static int id_4751(LivingEntity var0) {
+        return var0.getId();
     }
 
-    private static int id_6701(class_1309 var0) {
-        return var0.method_5628();
+    private static int id_6701(LivingEntity var0) {
+        return var0.getId();
     }
 
     private static void id_5471(AudioInputStream var0) {
@@ -151,22 +151,22 @@ public class KillSoundModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_1309 id_3348(class_1309 var0) {
-        return var0.method_6124();
+    private static LivingEntity id_3348(LivingEntity var0) {
+        return var0.getPrimeAdversary();
     }
 
     private static String[] f92qu6ip3wdr6(String var0) {
         return var0.split("\u0004\u001c", -1);
     }
 
-    private void id_6706(class_1297 var1, long var2) {
+    private void id_6706(Entity var1, long var2) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && var1 instanceof class_1309 var4 && var4 != mc.field_1724 && var4 instanceof class_1657) {
+        if (mc.player != null && var1 instanceof LivingEntity var4 && var4 != mc.player && var4 instanceof PlayerEntity) {
             long var5 = System.currentTimeMillis();
-            this.id_6685.put(var4.method_5628(), var5);
+            this.id_6685.put(var4.getId(), var5);
             this.id_6686 = var4;
             this.id_5114 = var5 - ((12000L) - var2);
         }
@@ -177,11 +177,11 @@ public class KillSoundModule extends ModuleBase {
     }
 
     private void id_6693(Cls_261 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && mc.field_1724.method_5805() && mc.field_1724.field_6213 <= 0) {
-            if (var1.id_1704() instanceof class_2663 var2
-                && var2.method_11470() == 3
-                && var2.method_11469(mc.field_1687) instanceof class_1309 var4
-                && this.id_6708(var4, var4.method_6065())) {
+        if (mc.player != null && mc.world != null && mc.player.isAlive() && mc.player.deathTime <= 0) {
+            if (var1.id_1704() instanceof EntityStatusS2CPacket var2
+                && var2.getStatus() == 3
+                && var2.getEntity(mc.world) instanceof LivingEntity var4
+                && this.id_6708(var4, var4.getAttacker())) {
                 this.IgnoreEntityModule();
                 this.id_6709(var4);
             }
@@ -189,22 +189,22 @@ public class KillSoundModule extends ModuleBase {
     }
 
     private void id_6692(Cls_235 var1) {
-        class_1309 var2 = var1.id_4797();
-        if (this.id_6708(var2, var1.id_4148() != null ? var1.id_4148().method_5529() : null)) {
+        LivingEntity var2 = var1.id_4797();
+        if (this.id_6708(var2, var1.id_4148() != null ? var1.id_4148().getAttacker() : null)) {
             this.IgnoreEntityModule();
             this.id_6709(var2);
         }
     }
 
     private void id_6694(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && mc.field_1724.method_5805() && mc.field_1724.field_6213 <= 0) {
-            class_1309 var2 = Cls_052.id_1118();
+        if (mc.player != null && mc.world != null && mc.player.isAlive() && mc.player.deathTime <= 0) {
+            LivingEntity var2 = Cls_052.id_1118();
             if (var2 != null) {
                 this.id_6706(var2, 2500L);
             }
 
-            if (mc.field_1765 instanceof class_3966 var3) {
-                this.id_6706(var3.method_17782(), 2500L);
+            if (mc.crosshairTarget instanceof EntityHitResult var3) {
+                this.id_6706(var3.getEntity(), 2500L);
             }
 
             long var8 = System.currentTimeMillis();
@@ -216,8 +216,8 @@ public class KillSoundModule extends ModuleBase {
                 }
             }
 
-            if (this.id_6686 != null && (this.id_6686.method_6032() <= 0.0F || !this.id_6686.method_5805())) {
-                if (this.id_6708(this.id_6686, this.id_6686.method_6065())) {
+            if (this.id_6686 != null && (this.id_6686.getHealth() <= 0.0F || !this.id_6686.isAlive())) {
+                if (this.id_6708(this.id_6686, this.id_6686.getAttacker())) {
                     this.IgnoreEntityModule();
                 }
 
@@ -229,19 +229,19 @@ public class KillSoundModule extends ModuleBase {
         }
     }
 
-    private boolean id_6708(class_1309 var1, class_1297 var2) {
-        if (mc.field_1724 != null && var1 != null && var1 != mc.field_1724 && var1 instanceof class_1657) {
+    private boolean id_6708(LivingEntity var1, Entity var2) {
+        if (mc.player != null && var1 != null && var1 != mc.player && var1 instanceof PlayerEntity) {
             long var3 = System.currentTimeMillis();
             Long var5 = (Long)this.id_6685.get(id_4751(var1));
             if (var5 != null && var3 - var5 <= (12000L)) {
                 return true;
-            } else if (this.id_6686 != null && this.id_6686.method_5628() == id_6701(var1) && var3 - this.id_5114 <= (12000L)) {
+            } else if (this.id_6686 != null && this.id_6686.getId() == id_6701(var1) && var3 - this.id_5114 <= (12000L)) {
                 return true;
-            } else if (var2 != mc.field_1724 && id_3348(var1) != mc.field_1724) {
-                class_1309 var6 = Cls_052.id_1118();
+            } else if (var2 != mc.player && id_3348(var1) != mc.player) {
+                LivingEntity var6 = Cls_052.id_1118();
                 return var6 != null
-                    && var6.method_5628() == var1.method_5628()
-                    && mc.field_1724.method_5739(var1) < 12.0F;
+                    && var6.getId() == var1.getId()
+                    && mc.player.distanceTo(var1) < 12.0F;
             } else {
                 return true;
             }
@@ -263,11 +263,11 @@ public class KillSoundModule extends ModuleBase {
         id_6703(this, id_5033[this.Cls_731.nextInt(id_5033.length)]);
     }
 
-    private void id_6709(class_1309 var1) {
+    private void id_6709(LivingEntity var1) {
         if (var1 != null) {
-            this.id_6685.remove(var1.method_5628());
+            this.id_6685.remove(var1.getId());
             if (this.id_6686 != null) {
-                if (this.id_6686.method_5628() == id_6699(var1)) {
+                if (this.id_6686.getId() == id_6699(var1)) {
                     this.id_6686 = null;
                 }
             }
@@ -287,15 +287,15 @@ public class KillSoundModule extends ModuleBase {
                 Cls_834.id_0022();
             }
 
-            class_2960 var2 = class_2960.method_60655("moondlc", "sounds/" + var1);
-            Optional var3 = mc.method_1478().method_14486(var2);
+            Identifier var2 = Identifier.of("moondlc", "sounds/" + var1);
+            Optional var3 = mc.getResourceManager().getResource(var2);
             if (var3.isEmpty()) {
                 System.err.println("KillSound resource not found: " + var2);
                 return;
             }
 
             byte[] var4;
-            try (InputStream var5 = ((class_3298)var3.get()).method_14482()) {
+            try (InputStream var5 = ((Resource)var3.get()).getInputStream()) {
                 var4 = var5.readAllBytes();
             }
 

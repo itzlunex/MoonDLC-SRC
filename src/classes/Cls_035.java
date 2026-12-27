@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_2561;
-import net.minecraft.class_310;
+import net.minecraft.text.Text;
+import net.minecraft.client.MinecraftClient;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_035 {
     private static final int Cls_691 = -1278622601;
     private static final int id_0928 = -1661202197;
 
-    private static void Cls_676(class_310 var0, Runnable var1) {
+    private static void Cls_676(MinecraftClient var0, Runnable var1) {
         var0.execute(var1);
     }
 
@@ -22,7 +22,7 @@ public class Cls_035 {
             Cls_834.id_0022();
         }
 
-        class_310.method_1551().method_1507(new Cls_445());
+        MinecraftClient.getInstance().setScreen(new Cls_445());
     }
 
     private static int id_0934(int var0, int var1) {
@@ -33,11 +33,11 @@ public class Cls_035 {
         String var2 = var1.arguments().size() > 0 ? (String)id_0936(var1).get(0) : null;
         String var3 = id_0937(var1).size() > 1 ? (String)var1.arguments().get(1) : null;
         if (var2 == null || var2.equalsIgnoreCase("open")) {
-            Cls_676(class_310.method_1551(), Cls_035::id_0933);
+            Cls_676(MinecraftClient.getInstance(), Cls_035::id_0933);
         } else if (id_0938(var2, "bind")) {
             if (var3 == null) {
                 id_0847.id_0850(
-                    class_2561.method_30163(
+                    Text.of(
                         id_0939("Ꙟ這㶨콏飪櫔瑭Ƃ印㴞꺸塓\u05fc", 745665133, 292155862, id_0934(796566566, 7))
                             .concat("gui bind <key>")
                     )
@@ -47,7 +47,7 @@ public class Cls_035 {
 
             int var4 = Cls_119.id_0940(var3);
             if (var4 == -1) {
-                id_0941(class_2561.method_30163("Key " + var3 + " not found."));
+                id_0941(Text.of("Key " + var3 + " not found."));
                 return;
             }
 
@@ -56,7 +56,7 @@ public class Cls_035 {
                 var5.id_0942(var4);
                 id_0847.id_0848(id_0943("Click GUI bound to " + Cls_119.id_0944(var4) + "."));
             } else {
-                id_0945(class_2561.method_30163("Click GUI module not found."));
+                id_0945(Text.of("Click GUI module not found."));
             }
         }
     }
@@ -94,7 +94,7 @@ public class Cls_035 {
         return var0.equalsIgnoreCase(var1);
     }
 
-    private static void id_0945(class_2561 var0) {
+    private static void id_0945(Text var0) {
         id_0847.id_0850(var0);
     }
 
@@ -137,12 +137,12 @@ public class Cls_035 {
         return new String(var4);
     }
 
-    private static void id_0941(class_2561 var0) {
+    private static void id_0941(Text var0) {
         id_0847.id_0850(var0);
     }
 
-    private static class_2561 id_0943(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_0943(String var0) {
+        return Text.of(var0);
     }
 
     private static String id_0955(String var0, int var1, int var2, int var3) {

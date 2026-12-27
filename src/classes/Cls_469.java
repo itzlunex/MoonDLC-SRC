@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_469 {
     private final Cls_356 id_7979;
-    private final class_243 id_7980;
+    private final Vec3d id_7980;
 
-    public Cls_469(Cls_356 rotation, class_243 vec) {
+    public Cls_469(Cls_356 rotation, Vec3d vec) {
         this.id_7979 = rotation;
         this.id_7980 = vec;
     }
@@ -33,7 +33,7 @@ public final class Cls_469 {
         return java.util.Objects.hash(this.id_7979, this.id_7980);
     }
 
-    public class_243 vec() {
+    public Vec3d vec() {
         return this.id_7980;
     }
 

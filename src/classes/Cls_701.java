@@ -2,14 +2,14 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.class_1044;
-import net.minecraft.class_2561;
-import net.minecraft.class_4588;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.VertexConsumer;
 import org.joml.Matrix4f;
 
 public final class Cls_701 {
     private final String id_3220;
-    private final class_1044 id_8256;
+    private final AbstractTexture id_8256;
     private final Cls_626 id_0995;
     private final Cls_271 id_0255;
     private final Map id_10383;
@@ -24,7 +24,7 @@ public final class Cls_701 {
         return new Cls_701(name, null, new Cls_626(), null, new java.util.HashMap<>(), new java.util.HashMap<>());
     }
 
-    public Cls_701(String var1, class_1044 var2, Cls_626 var3, Cls_271 var4, Map var5, Map var6) {
+    public Cls_701(String var1, AbstractTexture var2, Cls_626 var3, Cls_271 var4, Map var5, Map var6) {
         this.id_3220 = var1;
         this.id_8256 = var2;
         this.id_0995 = var3;
@@ -52,10 +52,10 @@ public final class Cls_701 {
     }
 
     public int id_6618() {
-        return this.id_8256 != null ? this.id_8256.method_4624() : 0;
+        return this.id_8256 != null ? this.id_8256.getGlId() : 0;
     }
 
-    public void id_7583(Matrix4f var1, class_4588 var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10) {
+    public void id_7583(Matrix4f var1, VertexConsumer var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10) {
         if (this.id_8256 == null) {
             return;
         }
@@ -132,7 +132,7 @@ public final class Cls_701 {
         this.id_2953.clear();
     }
 
-    public float id_2009(class_2561 var1, float var2) {
+    public float id_2009(Text var1, float var2) {
         return this.id_2008(var1.getString(), var2);
     }
 

@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 import org.lwjgl.glfw.GLFW;
 
 public final class Cls_799 {
@@ -12,13 +12,13 @@ public final class Cls_799 {
     private Cls_799() {
     }
 
-    public static void id_8327(class_310 var0) {
-        if (var0 != null && var0.method_22683() != null) {
+    public static void id_8327(MinecraftClient var0) {
+        if (var0 != null && var0.getWindow() != null) {
             long var1 = System.currentTimeMillis();
             if (var1 >= id_11345) {
                 String var3 = id_11347();
                 if (!var3.equals(id_11346)) {
-                    GLFW.glfwSetWindowTitle(var0.method_22683().method_4490(), var3);
+                    GLFW.glfwSetWindowTitle(var0.getWindow().getHandle(), var3);
                     id_11346 = var3;
                 }
 

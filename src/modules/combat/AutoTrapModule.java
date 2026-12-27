@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_310;
-import net.minecraft.class_746;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Auto Trap", category = ModuleCategory.id_2772, desc = "Automatically places traps around targets")
@@ -56,36 +56,36 @@ public class AutoTrapModule extends Cls_672 {
         return var3;
     }
 
-    private double id_4656(class_1657 var1) {
-        class_310 var2 = id_4657();
-        if (var2.field_1724 == null) {
+    private double id_4656(PlayerEntity var1) {
+        MinecraftClient var2 = id_4657();
+        if (var2.player == null) {
             return 360.0;
         }
 
-        class_243 var3 = id_4658(var2.field_1724);
-        double var4 = var1.method_23317() - var3.field_1352;
-        double var6 = var1.method_23318()
-            + var1.method_5829().method_17940() / 2.0
-            - var3.field_1351;
-        double var8 = var1.method_23321() - var3.field_1350;
+        Vec3d var3 = id_4658(var2.player);
+        double var4 = var1.getX() - var3.x;
+        double var6 = var1.getY()
+            + var1.getBoundingBox().getLengthY() / 2.0
+            - var3.y;
+        double var8 = var1.getZ() - var3.z;
         double var10 = Math.sqrt(var4 * var4 + var8 * var8);
         float var12 = (float)Math.toDegrees(Math.atan2(var8, var4)) - 90.0F;
         float var13 = (float)(-Math.toDegrees(Math.atan2(var6, var10)));
-        float var14 = Math.abs(this.id_0974(id_4659(var2.field_1724) - var12));
-        float var15 = id_4660(var2.field_1724.method_36455() - var13);
+        float var14 = Math.abs(this.id_0974(id_4659(var2.player) - var12));
+        float var15 = id_4660(var2.player.getPitch() - var13);
         return Math.sqrt(var14 * var14 + var15 * var15);
     }
 
-    private static class_2561 id_4661(class_1657 var0) {
-        return var0.method_5477();
+    private static Text id_4661(PlayerEntity var0) {
+        return var0.getName();
     }
 
     private static float id_4660(float var0) {
         return Math.abs(var0);
     }
 
-    private static boolean id_4662(class_1657 var0) {
-        return var0.method_5805();
+    private static boolean id_4662(PlayerEntity var0) {
+        return var0.isAlive();
     }
 
     private static boolean id_4663(Cls_769 var0, String var1) {
@@ -96,15 +96,15 @@ public class AutoTrapModule extends Cls_672 {
         return var0 != null && var0.id_0007();
     }
 
-    private static class_243 id_4658(class_746 var0) {
-        return var0.method_33571();
+    private static Vec3d id_4658(ClientPlayerEntity var0) {
+        return var0.getEyePos();
     }
 
     private static Cls_769 id_4666(Moondlc var0) {
         return var0.getFriendManager();
     }
 
-    private static double id_4667(AutoTrapModule var0, class_1657 var1) {
+    private static double id_4667(AutoTrapModule var0, PlayerEntity var1) {
         return var0.id_4656(var1);
     }
 
@@ -116,12 +116,12 @@ public class AutoTrapModule extends Cls_672 {
         return Cls_834.id_0025();
     }
 
-    private static float id_4659(class_746 var0) {
-        return var0.method_36454();
+    private static float id_4659(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
-    private static class_310 id_4657() {
-        return class_310.method_1551();
+    private static MinecraftClient id_4657() {
+        return MinecraftClient.getInstance();
     }
 
     public boolean id_4669() {
@@ -136,29 +136,29 @@ public class AutoTrapModule extends Cls_672 {
         return id_0037;
     }
 
-    public class_1657 id_4672() {
-        class_310 var1 = class_310.method_1551();
-        if (var1.field_1724 != null && var1.field_1687 != null) {
+    public PlayerEntity id_4672() {
+        MinecraftClient var1 = MinecraftClient.getInstance();
+        if (var1.player != null && var1.world != null) {
             AuraModule var2 = AuraModule.id_4217();
-            if (var2.id_0007() && var2.id_4673() instanceof class_1657 var3 && id_4662(var3) && !var3.method_7325() && !AntiBotModule.id_3137(var3)) {
-                double var17 = var1.field_1724.method_5858(var3);
+            if (var2.id_0007() && var2.id_4673() instanceof PlayerEntity var3 && id_4662(var3) && !var3.isSpectator() && !AntiBotModule.id_3137(var3)) {
+                double var17 = var1.player.squaredDistanceTo(var3);
                 double var6 = this.id_3431.id_0175() + 1.0;
                 if (var17 <= var6 * var6) {
                     return var3;
                 }
             }
 
-            class_1657 var16 = null;
+            PlayerEntity var16 = null;
             double var18 = 180.0;
             double var19 = id_4668(this.id_3431) * this.id_3431.id_0175();
 
-            for (class_1657 var9 : var1.field_1687.method_18456()) {
-                if (var9 != var1.field_1724
-                    && var9.method_5805()
-                    && !var9.method_7325()
+            for (PlayerEntity var9 : var1.world.getPlayers()) {
+                if (var9 != var1.player
+                    && var9.isAlive()
+                    && !var9.isSpectator()
                     && !AntiBotModule.id_3137(var9)
                     && !id_4663(id_4666(Moondlc.getInstance()), id_4661(var9).getString())) {
-                    double var10 = var1.field_1724.method_5858(var9);
+                    double var10 = var1.player.squaredDistanceTo(var9);
                     if (var10 <= var19) {
                         double var12 = id_4667(this, var9);
                         if (var12 < var18) {

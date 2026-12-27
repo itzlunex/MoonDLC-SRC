@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1713;
-import net.minecraft.class_1735;
-import net.minecraft.class_1792;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.screen.slot.Slot;
+import net.minecraft.item.Item;
 
 @ModuleInfo(name = "Mouse Tweaks", category = ModuleCategory.id_2774, desc = "Enhances inventory management")
 public class MouseTweaksModule extends ModuleBase {
@@ -36,18 +36,18 @@ public class MouseTweaksModule extends ModuleBase {
 
         if ((Cls_119.id_0080(340) || Cls_119.id_0080(344))
             && (Cls_119.id_0080(341) || Cls_119.id_0080(345))
-            && var1.Cls_279() == class_1713.field_7795
+            && var1.Cls_279() == SlotActionType.THROW
             && !this.Cls_701) {
-            if (mc.field_1724 == null || mc.field_1724.field_7512 == null || mc.field_1761 == null) {
+            if (mc.player == null || mc.player.currentScreenHandler == null || mc.interactionManager == null) {
                 return;
             }
 
-            class_1792 var2 = ((class_1735)mc.field_1724.field_7512.field_7761.get(var1.id_0165())).method_7677().method_7909();
+            Item var2 = ((Slot)mc.player.currentScreenHandler.slots.get(var1.id_0165())).getStack().getItem();
             this.Cls_701 = true;
 
-            for (int var3 = 0; var3 < mc.field_1724.field_7512.field_7761.size(); var3++) {
-                if (((class_1735)mc.field_1724.field_7512.field_7761.get(var3)).method_7677().method_7909() == var2) {
-                    mc.field_1761.method_2906(mc.field_1724.field_7512.field_7763, var3, 1, class_1713.field_7795, mc.field_1724);
+            for (int var3 = 0; var3 < mc.player.currentScreenHandler.slots.size(); var3++) {
+                if (((Slot)mc.player.currentScreenHandler.slots.get(var3)).getStack().getItem() == var2) {
+                    mc.interactionManager.clickSlot(mc.player.currentScreenHandler.syncId, var3, 1, SlotActionType.THROW, mc.player);
                 }
             }
 

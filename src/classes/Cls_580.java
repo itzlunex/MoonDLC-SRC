@@ -1,68 +1,68 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1109;
-import net.minecraft.class_1144;
-import net.minecraft.class_2378;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3414;
-import net.minecraft.class_7923;
+import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.client.sound.SoundManager;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.registry.Registries;
 
 public class Cls_580 {
-    private static class_2960 id_9234;
-    public static class_3414 id_3823;
-    private static class_2960 id_5490;
-    public static class_3414 Cls_640;
-    private static class_2960 id_1363;
-    public static class_3414 id_9235;
-    private static class_2960 id_9236;
-    public static class_3414 id_9237;
-    private static class_2960 id_1683;
-    public static class_3414 id_9238;
-    private static class_2960 id_9239;
-    public static class_3414 id_9240;
-    private static class_2960 Cls_772;
-    public static class_3414 id_9241;
-    private static class_2960 id_9242;
-    public static class_3414 id_9243;
-    private static class_2960 id_3087;
-    public static class_3414 id_1908;
-    private static class_2960 id_3275;
-    public static class_3414 id_9244;
-    private static class_2960 id_9245;
-    public static class_3414 id_7291;
-    private static class_2960 id_8236;
-    public static class_3414 id_1111;
-    private static class_2960 id_2489;
-    public static class_3414 id_9246;
-    private static class_2960 id_9247;
-    public static class_3414 id_9248;
-    private static class_2960 id_7754;
-    public static class_3414 id_8303;
-    private static class_2960 id_9249;
-    public static class_3414 id_9250;
-    private static class_2960 id_9251;
-    public static class_3414 id_9252;
-    private static class_2960 id_7293;
-    public static class_3414 id_2663;
-    private static class_2960 id_9253;
-    public static class_3414 id_0632;
-    private static class_2960 id_4940;
-    public static class_3414 id_5195;
-    private static class_2960 Cls_258;
-    public static class_3414 id_9254;
-    private static class_2960 id_6544;
-    public static class_3414 id_9255;
-    private static class_2960 id_7105;
-    public static class_3414 id_2397;
-    private static class_2960 id_9256;
-    public static class_3414 id_9257;
-    private static class_2960 id_9258;
-    public static class_3414 id_9259;
-    private static class_2960 id_9260;
-    public static class_3414 id_9261;
-    private static class_2960 id_0330;
-    public static class_3414 id_6764;
+    private static Identifier id_9234;
+    public static SoundEvent id_3823;
+    private static Identifier id_5490;
+    public static SoundEvent Cls_640;
+    private static Identifier id_1363;
+    public static SoundEvent id_9235;
+    private static Identifier id_9236;
+    public static SoundEvent id_9237;
+    private static Identifier id_1683;
+    public static SoundEvent id_9238;
+    private static Identifier id_9239;
+    public static SoundEvent id_9240;
+    private static Identifier Cls_772;
+    public static SoundEvent id_9241;
+    private static Identifier id_9242;
+    public static SoundEvent id_9243;
+    private static Identifier id_3087;
+    public static SoundEvent id_1908;
+    private static Identifier id_3275;
+    public static SoundEvent id_9244;
+    private static Identifier id_9245;
+    public static SoundEvent id_7291;
+    private static Identifier id_8236;
+    public static SoundEvent id_1111;
+    private static Identifier id_2489;
+    public static SoundEvent id_9246;
+    private static Identifier id_9247;
+    public static SoundEvent id_9248;
+    private static Identifier id_7754;
+    public static SoundEvent id_8303;
+    private static Identifier id_9249;
+    public static SoundEvent id_9250;
+    private static Identifier id_9251;
+    public static SoundEvent id_9252;
+    private static Identifier id_7293;
+    public static SoundEvent id_2663;
+    private static Identifier id_9253;
+    public static SoundEvent id_0632;
+    private static Identifier id_4940;
+    public static SoundEvent id_5195;
+    private static Identifier Cls_258;
+    public static SoundEvent id_9254;
+    private static Identifier id_6544;
+    public static SoundEvent id_9255;
+    private static Identifier id_7105;
+    public static SoundEvent id_2397;
+    private static Identifier id_9256;
+    public static SoundEvent id_9257;
+    private static Identifier id_9258;
+    public static SoundEvent id_9259;
+    private static Identifier id_9260;
+    public static SoundEvent id_9261;
+    private static Identifier id_0330;
+    public static SoundEvent id_6764;
     private static final int Cls_309 = -60474471;
     private static final int id_9262 = 529922540;
 
@@ -88,19 +88,19 @@ public class Cls_580 {
         return id_6279(var0, var1, var2, var3);
     }
 
-    private static class_1144 id_9269(class_310 var0) {
-        return var0.method_1483();
+    private static SoundManager id_9269(MinecraftClient var0) {
+        return var0.getSoundManager();
     }
 
-    private static Object id_9270(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_9270(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static Object id_7356(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_7356(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static void id_9271(class_3414 var0, float var1, float var2) {
+    private static void id_9271(SoundEvent var0, float var1, float var2) {
         id_9272(var0, var1, var2);
     }
 
@@ -115,16 +115,16 @@ public class Cls_580 {
     private static void id_9274(String var0, int var1) {
     }
 
-    private static Object id_2530(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_2530(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static Object id_7656(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_7656(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static Object id_6181(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_6181(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
     private static String id_9275(String var0, int var1, int var2, int var3) {
@@ -138,28 +138,28 @@ public class Cls_580 {
     private static void id_9277(String var0, int var1) {
     }
 
-    private static Object id_9278(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_9278(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static Object id_9279(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_9279(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static Object id_2507(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_2507(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    private static Object id_0544(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_0544(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
     private static String id_8531(String var0, int var1, int var2, int var3) {
         return id_6279(var0, var1, var2, var3);
     }
 
-    private static Object id_9280(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_9280(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
     private static String id_6279(String var0, int var1, int var2, int var3) {
@@ -176,8 +176,8 @@ public class Cls_580 {
         return new String(var4);
     }
 
-    private static Object id_9281(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_9281(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
     private static ToggleSoundsModule id_9282() {
@@ -192,11 +192,11 @@ public class Cls_580 {
         return id_6279(var0, var1, var2, var3);
     }
 
-    private static Object id_4384(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_4384(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
-    public static void id_9272(class_3414 var0, float var1, float var2) {
+    public static void id_9272(SoundEvent var0, float var1, float var2) {
         if (var0 != null) {
             float var3 = id_9282() != null && id_9273(ToggleSoundsModule.id_9283()) ? ToggleSoundsModule.id_9283().id_8748.id_1840() / 100.0F : 1.0F;
             float var4 = Math.max(0.0F, var3 * Math.max(0.0F, var1));
@@ -221,24 +221,24 @@ public class Cls_580 {
             } else if (var0 == id_6764) {
                 id_9266("hit4.wav", var5);
             } else {
-                id_9269(class_310.method_1551()).method_4873(class_1109.method_4757(var0, Math.max(0.01F, var2), var4));
+                id_9269(MinecraftClient.getInstance()).play(PositionedSoundInstance.master(var0, Math.max(0.01F, var2), var4));
             }
         }
     }
 
-    public static void id_2662(class_3414 var0) {
+    public static void id_2662(SoundEvent var0) {
         id_9271(var0, 1.0F, 1.0F);
     }
 
-    private static Object id_9285(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object id_9285(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 
     public static void id_9286(float var0) {
         id_9272(id_2397, 0.45F, var0);
     }
 
-    public static void id_3035(class_3414 var0) {
+    public static void id_3035(SoundEvent var0) {
         id_9272(var0, 1.0F, 1.0F);
     }
 
@@ -251,36 +251,36 @@ public class Cls_580 {
     }
 
     public static void id_8885() {
-        id_9270(class_7923.field_41172, id_9234, id_3823);
-        class_2378.method_10230(class_7923.field_41172, id_5490, Cls_640);
-        class_2378.method_10230(class_7923.field_41172, id_1363, id_9235);
-        class_2378.method_10230(class_7923.field_41172, id_9236, id_9237);
-        Cls_377(class_7923.field_41172, id_1683, id_9238);
-        id_4384(class_7923.field_41172, id_9239, id_9240);
-        id_7656(class_7923.field_41172, Cls_772, id_9241);
-        class_2378.method_10230(class_7923.field_41172, id_9242, id_9243);
-        class_2378.method_10230(class_7923.field_41172, id_3087, id_1908);
-        class_2378.method_10230(class_7923.field_41172, id_3275, id_9244);
-        id_9285(class_7923.field_41172, id_9245, id_7291);
-        id_2530(class_7923.field_41172, id_8236, id_1111);
-        class_2378.method_10230(class_7923.field_41172, id_2489, id_9246);
-        id_9278(class_7923.field_41172, id_9247, id_9248);
-        class_2378.method_10230(class_7923.field_41172, id_7754, id_8303);
-        class_2378.method_10230(class_7923.field_41172, id_9249, id_9250);
-        class_2378.method_10230(class_7923.field_41172, id_9251, id_9252);
-        class_2378.method_10230(class_7923.field_41172, id_7293, id_2663);
-        id_2507(class_7923.field_41172, id_9253, id_0632);
-        class_2378.method_10230(class_7923.field_41172, id_4940, id_5195);
-        class_2378.method_10230(class_7923.field_41172, Cls_258, id_9254);
-        id_9281(class_7923.field_41172, id_6544, id_9255);
-        id_7356(class_7923.field_41172, id_7105, id_2397);
-        id_9279(class_7923.field_41172, id_9256, id_9257);
-        id_9280(class_7923.field_41172, id_9258, id_9259);
-        id_6181(class_7923.field_41172, id_9260, id_9261);
-        id_0544(class_7923.field_41172, id_0330, id_6764);
+        id_9270(Registries.SOUND_EVENT, id_9234, id_3823);
+        Registry.register(Registries.SOUND_EVENT, id_5490, Cls_640);
+        Registry.register(Registries.SOUND_EVENT, id_1363, id_9235);
+        Registry.register(Registries.SOUND_EVENT, id_9236, id_9237);
+        Cls_377(Registries.SOUND_EVENT, id_1683, id_9238);
+        id_4384(Registries.SOUND_EVENT, id_9239, id_9240);
+        id_7656(Registries.SOUND_EVENT, Cls_772, id_9241);
+        Registry.register(Registries.SOUND_EVENT, id_9242, id_9243);
+        Registry.register(Registries.SOUND_EVENT, id_3087, id_1908);
+        Registry.register(Registries.SOUND_EVENT, id_3275, id_9244);
+        id_9285(Registries.SOUND_EVENT, id_9245, id_7291);
+        id_2530(Registries.SOUND_EVENT, id_8236, id_1111);
+        Registry.register(Registries.SOUND_EVENT, id_2489, id_9246);
+        id_9278(Registries.SOUND_EVENT, id_9247, id_9248);
+        Registry.register(Registries.SOUND_EVENT, id_7754, id_8303);
+        Registry.register(Registries.SOUND_EVENT, id_9249, id_9250);
+        Registry.register(Registries.SOUND_EVENT, id_9251, id_9252);
+        Registry.register(Registries.SOUND_EVENT, id_7293, id_2663);
+        id_2507(Registries.SOUND_EVENT, id_9253, id_0632);
+        Registry.register(Registries.SOUND_EVENT, id_4940, id_5195);
+        Registry.register(Registries.SOUND_EVENT, Cls_258, id_9254);
+        id_9281(Registries.SOUND_EVENT, id_6544, id_9255);
+        id_7356(Registries.SOUND_EVENT, id_7105, id_2397);
+        id_9279(Registries.SOUND_EVENT, id_9256, id_9257);
+        id_9280(Registries.SOUND_EVENT, id_9258, id_9259);
+        id_6181(Registries.SOUND_EVENT, id_9260, id_9261);
+        id_0544(Registries.SOUND_EVENT, id_0330, id_6764);
     }
 
-    private static Object Cls_377(class_2378 var0, class_2960 var1, Object var2) {
-        return class_2378.method_10230(var0, var1, var2);
+    private static Object Cls_377(Registry var0, Identifier var1, Object var2) {
+        return Registry.register(var0, var1, var2);
     }
 }

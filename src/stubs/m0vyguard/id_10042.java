@@ -1,14 +1,14 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Comparator;
-import net.minecraft.class_2338;
-import net.minecraft.class_243;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 
-public class id_10042 implements Comparator<class_2338> {
-    public id_10042(class_243 pos, class_243 dir) {}
+public class id_10042 implements Comparator<BlockPos> {
+    public id_10042(Vec3d pos, Vec3d dir) {}
 
     @Override
-    public int compare(class_2338 a, class_2338 b) {
+    public int compare(BlockPos a, BlockPos b) {
         return 0;
     }
 }

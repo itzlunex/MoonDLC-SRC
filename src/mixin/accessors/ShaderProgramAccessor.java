@@ -1,13 +1,13 @@
 package us.movy.moondlc.mixin.accessors;
 
 import java.util.Map;
-import net.minecraft.class_284;
-import net.minecraft.class_5944;
+import net.minecraft.client.gl.GlUniform;
+import net.minecraft.client.gl.ShaderProgram;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(class_5944.class)
+@Mixin(ShaderProgram.class)
 public interface ShaderProgramAccessor {
-    @Accessor("field_53841")
-    Map<String, class_284> getUniformsByName();
+    @Accessor("uniformsByName")
+    Map<String, GlUniform> getUniformsByName();
 }

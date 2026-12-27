@@ -3,9 +3,9 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_3532;
-import net.minecraft.class_408;
-import net.minecraft.class_4587;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.util.math.MatrixStack;
 
 public final class Cls_521 implements Cls_595 {
     private static Cls_521 Cls_056 = new Cls_521();
@@ -88,13 +88,13 @@ public final class Cls_521 implements Cls_595 {
         this.id_7857 = this.id_8543();
         this.id_8539 = this.id_8535.size() * 11.0F;
         float var1 = 17.0F + this.id_8539 + 7.0F;
-        float var2 = mc.method_22683().method_4486();
-        float var3 = mc.method_22683().method_4502();
+        float var2 = mc.getWindow().getScaledWidth();
+        float var3 = mc.getWindow().getScaledHeight();
         float var4 = Math.max(57.0F, var3 - 10.0F);
         this.id_8537 = Math.min(var1, var4);
         this.id_8538 = Math.max(11.0F, this.id_8537 - 17.0F - 7.0F);
-        this.id_2060 = class_3532.method_15363(this.id_2060, 5.0F, Math.max(5.0F, var2 - this.id_7857 - 5.0F));
-        this.id_7017 = class_3532.method_15363(this.id_7017, 5.0F, Math.max(5.0F, var3 - this.id_8537 - 5.0F));
+        this.id_2060 = MathHelper.clamp(this.id_2060, 5.0F, Math.max(5.0F, var2 - this.id_7857 - 5.0F));
+        this.id_7017 = MathHelper.clamp(this.id_7017, 5.0F, Math.max(5.0F, var3 - this.id_8537 - 5.0F));
         if (!this.id_4377) {
             this.id_8377 = this.id_2060;
             this.id_8536 = this.id_7017;
@@ -114,16 +114,16 @@ public final class Cls_521 implements Cls_595 {
 
     private void id_8544() {
         float var1 = Math.max(0.0F, this.id_8539 - this.id_8538);
-        this.id_4881 = class_3532.method_15363(this.id_4881, 0.0F, var1);
-        this.id_6445 = class_3532.method_15363(this.id_6445, 0.0F, var1);
+        this.id_4881 = MathHelper.clamp(this.id_4881, 0.0F, var1);
+        this.id_6445 = MathHelper.clamp(this.id_6445, 0.0F, var1);
     }
 
     private float id_8545() {
-        return (float)(mc.field_1729.method_1604() / mc.method_22683().method_4495());
+        return (float)(mc.mouse.getY() / mc.getWindow().getScaleFactor());
     }
 
     private boolean id_8546() {
-        return mc.field_1724 != null && mc.field_1687 != null && mc.field_1755 instanceof class_408 && HUDModule.id_1874().id_0007();
+        return mc.player != null && mc.world != null && mc.currentScreen instanceof ChatScreen && HUDModule.id_1874().id_0007();
     }
 
     private float id_8543() {
@@ -193,7 +193,7 @@ public final class Cls_521 implements Cls_595 {
         }
     }
 
-    private void Cls_465(class_4587 var1, float var2) {
+    private void Cls_465(MatrixStack var1, float var2) {
         if (!(this.id_8539 <= this.id_8538 + 0.5F)) {
             float var3 = Math.max(18.0F, this.id_8538 * (this.id_8538 / this.id_8539));
             float var4 = Math.max(1.0F, this.id_8539 - this.id_8538);
@@ -209,7 +209,7 @@ public final class Cls_521 implements Cls_595 {
     }
 
     private float id_2491() {
-        return (float)(mc.field_1729.method_1603() / mc.method_22683().method_4495());
+        return (float)(mc.mouse.getX() / mc.getWindow().getScaleFactor());
     }
 
     public boolean id_8550(double var1, double var3) {
@@ -230,7 +230,7 @@ public final class Cls_521 implements Cls_595 {
         return Cls_056;
     }
 
-    public void id_6247(class_4587 var1) {
+    public void id_6247(MatrixStack var1) {
         if (!this.Cls_085) {
             if (!this.id_8546()) {
                 this.id_6899();
@@ -238,7 +238,7 @@ public final class Cls_521 implements Cls_595 {
 
             this.id_6850.id_3998(this.id_6462);
             float var2 = this.id_6850.id_2732();
-            float var3 = class_3532.method_15363(var2, 0.0F, 1.0F);
+            float var3 = MathHelper.clamp(var2, 0.0F, 1.0F);
             if (!this.id_6462 && var3 <= 0.02F && this.id_6850.id_6788()) {
                 this.Cls_085 = true;
                 this.id_4377 = false;
@@ -247,9 +247,9 @@ public final class Cls_521 implements Cls_595 {
                 this.id_8541();
                 this.id_8544();
                 this.id_6445 = this.id_6445 + (this.id_4881 - this.id_6445) * 0.22F;
-                float var4 = class_3532.method_15363(0.5F + var2 * 0.5F, 0.5F, 1.06F);
-                var1.method_22903();
-                var1.method_46416(0.0F, 0.0F, 2000.0F);
+                float var4 = MathHelper.clamp(0.5F + var2 * 0.5F, 0.5F, 1.06F);
+                var1.push();
+                var1.translate(0.0F, 0.0F, 2000.0F);
                 Cls_058.id_1197.id_3724(var1, this.id_8377 + this.id_7857 / 6.0F, this.id_8536 + this.id_8537 / 6.0F, var4);
 
                 try {
@@ -280,7 +280,7 @@ public final class Cls_521 implements Cls_595 {
                     this.Cls_465(var1, var3);
                 } finally {
                     Cls_058.id_1197.id_3304(var1);
-                    var1.method_22909();
+                    var1.pop();
                 }
             }
         }

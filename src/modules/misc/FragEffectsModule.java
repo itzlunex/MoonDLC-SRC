@@ -1,39 +1,39 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_3966;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_746;
-import net.minecraft.class_7833;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 @ModuleInfo(name = "FragEffects", category = ModuleCategory.id_2775, desc = "Vega frag strike effect")
 public class FragEffectsModule extends ModuleBase {
     private static FragEffectsModule id_8021;
-    private static class_2960 id_9892 = us.movy.moondlc.Moondlc.id("images/bloom.png");
+    private static Identifier id_9892 = us.movy.moondlc.Moondlc.id("images/bloom.png");
     private final Cls_214 id_8103 = new Cls_214(this, "NoMobsDetect").id_0305(true);
     private final List<Cls_359> id_9620 = new ArrayList<>();
     private final List<id_6954> id_8398 = new ArrayList<>();
-    private class_1309 id_9895;
+    private LivingEntity id_9895;
     private long id_4112;
     private boolean id_4705;
     private boolean id_4826;
@@ -63,47 +63,47 @@ public class FragEffectsModule extends ModuleBase {
         this.id_4826 = false;
     }
 
-    private void id_9901(class_287 var1, class_4587 var2, class_4184 var3, class_243 var4, float var5, int var6) {
-        var2.method_22903();
-        var2.method_22904(var4.field_1352, var4.field_1351, var4.field_1350);
-        var2.method_22907(class_7833.field_40716.rotationDegrees(180.0F - var3.method_19330()));
-        var2.method_22907(class_7833.field_40714.rotationDegrees(-var3.method_19329()));
-        Matrix4f var7 = var2.method_23760().method_23761();
-        var1.method_22918(var7, -var5, -var5, 0.0F).method_39415(var6);
-        var1.method_22918(var7, -var5, var5, 0.0F).method_39415(var6);
-        var1.method_22918(var7, var5, var5, 0.0F).method_39415(var6);
-        var1.method_22918(var7, var5, -var5, 0.0F).method_39415(var6);
-        var2.method_22909();
+    private void id_9901(BufferBuilder var1, MatrixStack var2, Camera var3, Vec3d var4, float var5, int var6) {
+        var2.push();
+        var2.translate(var4.x, var4.y, var4.z);
+        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - var3.getYaw()));
+        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-var3.getPitch()));
+        Matrix4f var7 = var2.peek().getPositionMatrix();
+        var1.vertex(var7, -var5, -var5, 0.0F).color(var6);
+        var1.vertex(var7, -var5, var5, 0.0F).color(var6);
+        var1.vertex(var7, var5, var5, 0.0F).color(var6);
+        var1.vertex(var7, var5, -var5, 0.0F).color(var6);
+        var2.pop();
     }
 
-    private void id_9115(class_287 var1, boolean var2) {
-        class_9801 var3 = var1.method_60794();
+    private void id_9115(BufferBuilder var1, boolean var2) {
+        BuiltBuffer var3 = var1.endNullable();
         if (var2 && var3 != null) {
-            class_286.method_43433(var3);
+            BufferRenderer.drawWithGlobalProgram(var3);
         }
     }
 
     private void id_3042(Cls_657 var1) {
         float var2 = this.id_0007() ? 1.0F : 0.0F;
-        if (var2 != 0.0F && !this.id_8398.isEmpty() && mc.field_1773 != null) {
-            class_4587 var3 = var1.id_0335();
-            class_4184 var4 = mc.field_1773.method_19418();
-            class_243 var5 = var4.method_19326();
+        if (var2 != 0.0F && !this.id_8398.isEmpty() && mc.gameRenderer != null) {
+            MatrixStack var3 = var1.id_0335();
+            Camera var4 = mc.gameRenderer.getCamera();
+            Vec3d var5 = var4.getPos();
             boolean var6 = this.id_4705 && System.currentTimeMillis() - this.id_4112 < 260L;
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
-            RenderSystem.setShader(class_10142.field_53876);
-            class_287 var7 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+            BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
             boolean var8 = false;
 
             for (id_6954 var10 : this.id_8398) {
-                float var11 = class_3532.method_15363(Math.min(var10.id_8916() * 3.0F, 1.0F) * var10.id_1323(), 0.0F, 1.0F) * var2;
+                float var11 = MathHelper.clamp(Math.min(var10.id_8916() * 3.0F, 1.0F) * var10.id_1323(), 0.0F, 1.0F) * var2;
                 if (!(var11 <= 0.0F)) {
                     int var12 = this.id_0899(var11, var10.Cls_145);
-                    class_243 var13 = var10.id_9902().method_1020(var5);
+                    Vec3d var13 = var10.id_9902().subtract(var5);
                     float var14 = var6 ? 0.022F : 0.014F + 0.018F * var10.id_1323();
                     this.id_9901(var7, var3, var4, var13, var14, var12);
                     var8 = true;
@@ -124,8 +124,8 @@ public class FragEffectsModule extends ModuleBase {
         }
     }
 
-    private void id_9903(class_1309 var1) {
-        if (this.id_9904(var1) && var1.field_6012 >= 2 && !(var1.method_6032() <= 0.0F)) {
+    private void id_9903(LivingEntity var1) {
+        if (this.id_9904(var1) && var1.age >= 2 && !(var1.getHealth() <= 0.0F)) {
             for (Cls_359 var3 : this.id_9620) {
                 if (id_3578(var3) && id_9905(var3, var1)) {
                     var3.id_6320(var1, 1000L);
@@ -149,15 +149,15 @@ public class FragEffectsModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static void Cls_694(FragEffectsModule var0, class_1309 var1, int var2, float var3) {
+    private static void Cls_694(FragEffectsModule var0, LivingEntity var1, int var2, float var3) {
         var0.id_9908(var1, var2, var3);
     }
 
-    private void id_9908(class_1309 var1, int var2, float var3) {
+    private void id_9908(LivingEntity var1, int var2, float var3) {
         if (var1 != null) {
             float var4 = 0.1F;
             float var5 = var4 / 2.0F;
-            class_243 var6 = id_9909(var1.method_19538(), 0.0, var1.method_17682() * 0.45F, 0.0);
+            Vec3d var6 = id_9909(var1.getPos(), 0.0, var1.getHeight() * 0.45F, 0.0);
 
             for (int var7 = 0; var7 < var2; var7++) {
                 float var8 = (float)var7 / var2;
@@ -171,7 +171,7 @@ public class FragEffectsModule extends ModuleBase {
                 this.id_8398
                     .add(
                         new id_6954(
-                            var6.method_1031(0.0, var9, 0.0),
+                            var6.add(0.0, var9, 0.0),
                             var8 * 360.0F,
                             Float.intBitsToFloat(id_9910(8064, 17)),
                             0.5F + var10,
@@ -184,19 +184,19 @@ public class FragEffectsModule extends ModuleBase {
         }
     }
 
-    private boolean id_9904(class_1309 var1) {
-        return var1 != null && var1 != mc.field_1724 ? !this.id_8103.id_0179() || var1 instanceof class_1657 : false;
+    private boolean id_9904(LivingEntity var1) {
+        return var1 != null && var1 != mc.player ? !this.id_8103.id_0179() || var1 instanceof PlayerEntity : false;
     }
 
     private void id_0547() {
     }
 
     private void id_8811(Cls_235 var1) {
-        class_1309 var2 = var1.id_4797();
+        LivingEntity var2 = var1.id_4797();
         if (this.id_9904(var2)) {
             boolean var3 = this.id_9912(var2);
-            class_1297 var4 = var1.id_4148() != null ? var1.id_4148().method_5529() : null;
-            boolean var5 = var4 == mc.field_1724;
+            Entity var4 = var1.id_4148() != null ? var1.id_4148().getAttacker() : null;
+            boolean var5 = var4 == mc.player;
             if (var3 || var5) {
                 this.id_6364(var2);
                 this.Cls_774(var2);
@@ -204,12 +204,12 @@ public class FragEffectsModule extends ModuleBase {
         }
     }
 
-    private static float id_8904(class_1297 var0) {
-        return var0.method_17682();
+    private static float id_8904(Entity var0) {
+        return var0.getHeight();
     }
 
     private void id_5284(Cls_048 var1) {
-        if (var1.id_0453() instanceof class_1309 var2) {
+        if (var1.id_0453() instanceof LivingEntity var2) {
             this.id_9903(var2);
         }
     }
@@ -218,7 +218,7 @@ public class FragEffectsModule extends ModuleBase {
         this.id_9913(var1);
     }
 
-    private void Cls_774(class_1309 var1) {
+    private void Cls_774(LivingEntity var1) {
         this.id_9620.removeIf(x -> FragEffectsModule.id_9914(var1, x));
     }
 
@@ -226,22 +226,22 @@ public class FragEffectsModule extends ModuleBase {
         this.id_3042(var1);
     }
 
-    private void id_9906(class_1309 var1) {
+    private void id_9906(LivingEntity var1) {
         this.id_6364(var1);
     }
 
-    private static boolean id_9914(class_1309 var0, Cls_359 var1) {
+    private static boolean id_9914(LivingEntity var0, Cls_359 var1) {
         return var1.id_6318(var0);
     }
 
     private void id_9915() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            class_1309 var1 = Cls_052.id_1118();
+        if (mc.player != null && mc.world != null) {
+            LivingEntity var1 = Cls_052.id_1118();
             if (var1 != null) {
                 this.id_9903(var1);
             }
 
-            if (mc.field_1765 instanceof class_3966 var2 && var2.method_17782() instanceof class_1309 var3) {
+            if (mc.crosshairTarget instanceof EntityHitResult var2 && var2.getEntity() instanceof LivingEntity var3) {
                 this.id_9903(var3);
             }
 
@@ -264,7 +264,7 @@ public class FragEffectsModule extends ModuleBase {
         this.id_4561();
     }
 
-    private boolean id_9912(class_1309 var1) {
+    private boolean id_9912(LivingEntity var1) {
         if (!id_9918()) {
             Cls_834.id_0022();
             throw null;
@@ -341,7 +341,7 @@ public class FragEffectsModule extends ModuleBase {
         }
     }
 
-    private void id_6364(class_1309 var1) {
+    private void id_6364(LivingEntity var1) {
         if (var1 != null) {
             this.id_9920();
             this.id_0547();
@@ -361,64 +361,64 @@ public class FragEffectsModule extends ModuleBase {
         }
     }
 
-    private void id_3744(class_1297 var1) {
-        if (mc.field_1724 != null && var1 != null) {
-            class_243 var2 = mc.field_1724.method_33571();
-            class_243 var3 = var1.method_19538().method_1031(0.0, id_8904(var1) * 0.5, 0.0);
-            class_243 var4 = id_5808(var3, var2);
-            double var5 = Math.sqrt(var4.field_1352 * var4.field_1352 + var4.field_1350 * var4.field_1350);
-            float var7 = (float)class_3532.method_15338(
-                Math.toDegrees(Math.atan2(var4.field_1350, var4.field_1352)) - 90.0
+    private void id_3744(Entity var1) {
+        if (mc.player != null && var1 != null) {
+            Vec3d var2 = mc.player.getEyePos();
+            Vec3d var3 = var1.getPos().add(0.0, id_8904(var1) * 0.5, 0.0);
+            Vec3d var4 = id_5808(var3, var2);
+            double var5 = Math.sqrt(var4.x * var4.x + var4.z * var4.z);
+            float var7 = (float)MathHelper.wrapDegrees(
+                Math.toDegrees(Math.atan2(var4.z, var4.x)) - 90.0
             );
-            float var8 = (float)(-Math.toDegrees(Math.atan2(var4.field_1351, var5)));
-            if (Math.abs(class_3532.method_15393(id_9925(mc.field_1724) - var7)) > Float.intBitsToFloat(id_9926(1207959568, 26))
-                || Math.abs(class_3532.method_15393(mc.field_1724.method_36455() - var8)) > 5.0F) {
-                mc.field_1724.method_36456(var7);
-                mc.field_1724.method_36457(var8);
+            float var8 = (float)(-Math.toDegrees(Math.atan2(var4.y, var5)));
+            if (Math.abs(MathHelper.wrapDegrees(id_9925(mc.player) - var7)) > Float.intBitsToFloat(id_9926(1207959568, 26))
+                || Math.abs(MathHelper.wrapDegrees(mc.player.getPitch() - var8)) > 5.0F) {
+                mc.player.setYaw(var7);
+                mc.player.setPitch(var8);
             }
         }
     }
 
     private int id_0899(float var1, float var2) {
-        int var3 = class_3532.method_15340(
+        int var3 = MathHelper.clamp(
             (int)(255.0F * var1), 0, 255
         );
-        int var4 = class_3532.method_15340((int)(255.0F * var2), 0, 255);
-        int var5 = class_3532.method_15340((int)(255.0F * var1 * var2), 0, id_9927(66846720, 14));
+        int var4 = MathHelper.clamp((int)(255.0F * var2), 0, 255);
+        int var5 = MathHelper.clamp((int)(255.0F * var1 * var2), 0, id_9927(66846720, 14));
         return var3 << (24) | var4 << 16 | var5 << (8) | var5;
     }
 
     private void id_9913(Cls_021 var1) {
         float var2 = this.id_4162(true);
         if (var2 != 0.0F) {
-            int var3 = mc.method_22683().method_4486();
-            int var4 = mc.method_22683().method_4502();
+            int var3 = mc.getWindow().getScaledWidth();
+            int var4 = mc.getWindow().getScaledHeight();
             float var5 = var3 / 2.0F * (1.0F - var2) * (1.0F - var2);
             float var6 = var4 / 2.0F * (1.0F - var2) * (1.0F - var2);
-            int var7 = class_3532.method_15340((int)(255.0F * (1.0F - var2 / 1.25F)), 0, 255);
-            int var8 = class_3532.method_15340((int)(190.0F * var2), 0, 255);
+            int var7 = MathHelper.clamp((int)(255.0F * (1.0F - var2 / 1.25F)), 0, 255);
+            int var8 = MathHelper.clamp((int)(190.0F * var2), 0, 255);
             int var9 = var8 << 24 | 0xFF0000 | var7 << 8 | var7;
             RenderSystem.enableBlend();
-            RenderSystem.blendFuncSeparate(class_4535.SRC_ALPHA, class_4534.ONE_MINUS_SRC_ALPHA, class_4535.ONE, class_4534.ZERO);
+            RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA, SrcFactor.ONE, DstFactor.ZERO);
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
             RenderSystem.setShaderTexture(0, id_9892);
-            RenderSystem.setShader(class_10142.field_53880);
-            class_4587 var10 = var1.id_0821().method_51448();
-            Matrix4f var11 = var10.method_23760().method_23761();
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
+            MatrixStack var10 = var1.id_0821().getMatrices();
+            Matrix4f var11 = var10.peek().getPositionMatrix();
             float var12 = -var5;
             float var13 = -var6;
             float var14 = var3 + var5;
             float var15 = var4 + var6;
-            class_287 var16 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
-            var16.method_22918(var11, var12, var13, 0.0F).method_22913(0.0F, 0.0F).method_39415(var9);
-            var16.method_22918(var11, var12, var15, 0.0F).method_22913(0.0F, 1.0F).method_39415(var9);
-            var16.method_22918(var11, var14, var15, 0.0F).method_22913(1.0F, 1.0F).method_39415(var9);
-            var16.method_22918(var11, var14, var13, 0.0F).method_22913(1.0F, 0.0F).method_39415(var9);
-            class_9801 var17 = var16.method_60794();
+            BufferBuilder var16 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            var16.vertex(var11, var12, var13, 0.0F).texture(0.0F, 0.0F).color(var9);
+            var16.vertex(var11, var12, var15, 0.0F).texture(0.0F, 1.0F).color(var9);
+            var16.vertex(var11, var14, var15, 0.0F).texture(1.0F, 1.0F).color(var9);
+            var16.vertex(var11, var14, var13, 0.0F).texture(1.0F, 0.0F).color(var9);
+            BuiltBuffer var17 = var16.endNullable();
             if (var17 != null) {
-                class_286.method_43433(var17);
+                BufferRenderer.drawWithGlobalProgram(var17);
             }
 
             RenderSystem.depthMask(true);
@@ -430,7 +430,7 @@ public class FragEffectsModule extends ModuleBase {
     }
 
     private float id_9921(float var1) {
-        var1 = class_3532.method_15363(var1, 0.0F, 1.0F);
+        var1 = MathHelper.clamp(var1, 0.0F, 1.0F);
         return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
     }
 
@@ -442,7 +442,7 @@ public class FragEffectsModule extends ModuleBase {
         Cls_834.id_0022();
     }
 
-    private static boolean id_9905(Cls_359 var0, class_1309 var1) {
+    private static boolean id_9905(Cls_359 var0, LivingEntity var1) {
         return var0.id_6318(var1);
     }
 
@@ -450,16 +450,16 @@ public class FragEffectsModule extends ModuleBase {
         return Cls_834.id_0025();
     }
 
-    private static class_243 id_9909(class_243 var0, double var1, double var3, double var5) {
-        return var0.method_1031(var1, var3, var5);
+    private static Vec3d id_9909(Vec3d var0, double var1, double var3, double var5) {
+        return var0.add(var1, var3, var5);
     }
 
     private static float id_6994(FragEffectsModule var0, float var1) {
         return var0.id_9921(var1);
     }
 
-    private static float id_9925(class_746 var0) {
-        return var0.method_36454();
+    private static float id_9925(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
     private static boolean id_9918() {
@@ -470,8 +470,8 @@ public class FragEffectsModule extends ModuleBase {
         return var0.id_6315();
     }
 
-    private static class_243 id_5808(class_243 var0, class_243 var1) {
-        return var0.method_1020(var1);
+    private static Vec3d id_5808(Vec3d var0, Vec3d var1) {
+        return var0.subtract(var1);
     }
 
     private static String[] fzwa75r9(String var0) {

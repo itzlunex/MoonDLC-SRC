@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3675;
+import net.minecraft.client.util.InputUtil;
 
 public class Cls_160 extends Cls_797 {
     private final Cls_740 id_2989;
@@ -219,7 +219,7 @@ public class Cls_160 extends Cls_797 {
                     var13 = var15 * var12;
                 }
 
-                Cls_074.id_0244(var1.method_51448(), this.id_0233 + 8.0F, this.id_0245 + 19.0F, var7, 14.0F);
+                Cls_074.id_0244(var1.getMatrices(), this.id_0233 + 8.0F, this.id_0245 + 19.0F, var7, 14.0F);
                 var1.drawText(Cls_295.id_1294.id_1295(7.0F), var6, this.id_0233 + 8.0F - var13, this.id_0245 + 21.0F, var5.id_0251(var3));
                 Cls_074.id_0258();
             } else {
@@ -274,7 +274,7 @@ public class Cls_160 extends Cls_797 {
             String var1 = Cls_322.getKeyName(var0);
             if (var1 == null || var1.equals("KEY_NONE") || var1.equalsIgnoreCase("none")) {
                 try {
-                    var1 = class_3675.method_15985(var0, -1).method_1441();
+                    var1 = InputUtil.fromKeyCode(var0, -1).getTranslationKey();
                     var1 = var1.replace("key.keyboard.", "").replace("key.", "").replace(".", "");
                 } catch (Exception var3) {
                     var1 = String.valueOf(var0);

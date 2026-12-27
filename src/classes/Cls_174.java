@@ -4,9 +4,9 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
-import net.minecraft.class_1309;
-import net.minecraft.class_3532;
-import net.minecraft.class_746;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 public class Cls_174 {
     private final Deque id_3297 = new ArrayDeque();
@@ -52,7 +52,7 @@ public class Cls_174 {
         }
     }
 
-    public List id_3315(class_746 var1, class_1309 var2, float var3, float var4, float var5, float var6, String var7) {
+    public List id_3315(ClientPlayerEntity var1, LivingEntity var2, float var3, float var4, float var5, float var6, String var7) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
@@ -147,9 +147,9 @@ public class Cls_174 {
             }
         }
 
-        if (var2 != null && var2.method_5805()) {
-            float var24 = id_3325(id_0406.id_3326(var2.method_5829().method_1005()));
-            float var27 = id_0406.id_3326(var2.method_5829().method_1005()).id_0029();
+        if (var2 != null && var2.isAlive()) {
+            float var24 = id_3325(id_0406.id_3326(var2.getBoundingBox().getCenter()));
+            float var27 = id_0406.id_3326(var2.getBoundingBox().getCenter()).id_0029();
             float var29 = (float)Math.hypot(id_0406.id_1475(var3, var24), var4 - var27);
             this.id_3299.add(var29);
             if (this.id_3299.size() > 20) {
@@ -159,8 +159,8 @@ public class Cls_174 {
             if (this.id_3299.size() >= 15) {
                 float var13 = this.id_2584(this.id_3299);
                 this.id_3303 = var13;
-                boolean var14 = var1.method_18798().method_1027() > 0.005
-                    || var2.method_18798().method_1027() > 0.005;
+                boolean var14 = var1.getVelocity().lengthSquared() > 0.005
+                    || var2.getVelocity().lengthSquared() > 0.005;
 
                 double var15;
                 if (id_3312(
@@ -251,7 +251,7 @@ public class Cls_174 {
 
         for (float var7 : var1) {
             int var8 = (int)((var7 - var3) / (var4 - var3) * (var2 - 1));
-            var8 = class_3532.method_15340(var8, 0, var2 - 1);
+            var8 = MathHelper.clamp(var8, 0, var2 - 1);
             var13[var8]++;
         }
 

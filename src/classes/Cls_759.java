@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_5611;
+import net.minecraft.client.util.math.Vector2f;
 
 public final class Cls_759 implements Cls_596 {
     private Cls_759() {
@@ -43,11 +43,11 @@ public final class Cls_759 implements Cls_596 {
         return id_10930(var0, var2, var4, var6, var8.getMouseX(), var8.getMouseY());
     }
 
-    public static class_5611 id_10934() {
-        return mc.method_22683() == null
-            ? new class_5611(0.0F, 0.0F)
-            : new class_5611(
-                (float)(mc.field_1729.method_1603() / mc.method_22683().method_4495()), (float)(mc.field_1729.method_1604() / mc.method_22683().method_4495())
+    public static Vector2f id_10934() {
+        return mc.getWindow() == null
+            ? new Vector2f(0.0F, 0.0F)
+            : new Vector2f(
+                (float)(mc.mouse.getX() / mc.getWindow().getScaleFactor()), (float)(mc.mouse.getY() / mc.getWindow().getScaleFactor())
             );
     }
 

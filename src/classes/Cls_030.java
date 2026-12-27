@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_4588;
+import net.minecraft.client.render.VertexConsumer;
 import org.joml.Matrix4f;
 
 public final class Cls_030 {
@@ -45,14 +45,14 @@ public final class Cls_030 {
         return this.id_0891 * var1;
     }
 
-    public float id_0898(Matrix4f var1, class_4588 var2, float var3, float var4, float var5, float var6, int var7) {
+    public float id_0898(Matrix4f var1, VertexConsumer var2, float var3, float var4, float var5, float var6, int var7) {
         var5 -= this.id_0892 * var3;
         float var8 = this.id_0893 * var3;
         float var9 = this.id_0894 * var3;
-        var2.method_22918(var1, var4, var5, var6).method_22913(this.id_0887, this.id_0889).method_39415(var7);
-        var2.method_22918(var1, var4, var5 + var9, var6).method_22913(this.id_0887, this.id_0890).method_39415(var7);
-        var2.method_22918(var1, var4 + var8, var5 + var9, var6).method_22913(this.id_0888, this.id_0890).method_39415(var7);
-        var2.method_22918(var1, var4 + var8, var5, var6).method_22913(this.id_0888, this.id_0889).method_39415(var7);
+        var2.vertex(var1, var4, var5, var6).texture(this.id_0887, this.id_0889).color(var7);
+        var2.vertex(var1, var4, var5 + var9, var6).texture(this.id_0887, this.id_0890).color(var7);
+        var2.vertex(var1, var4 + var8, var5 + var9, var6).texture(this.id_0888, this.id_0890).color(var7);
+        var2.vertex(var1, var4 + var8, var5, var6).texture(this.id_0888, this.id_0889).color(var7);
         return this.id_0891 * var3;
     }
 }

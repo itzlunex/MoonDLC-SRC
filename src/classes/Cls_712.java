@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
-import net.minecraft.class_2960;
-import net.minecraft.class_3300;
+import net.minecraft.util.Identifier;
+import net.minecraft.resource.ResourceManager;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_712 implements SimpleSynchronousResourceReloadListener {
@@ -12,7 +12,7 @@ public class Cls_712 implements SimpleSynchronousResourceReloadListener {
     public Cls_712(Moondlc var1) {
     }
 
-    public void method_14491(class_3300 var1) {
+    public void reload(ResourceManager var1) {
         id_10517(id_10518());
         Cls_733.id_7020();
         id_0050();
@@ -36,7 +36,7 @@ public class Cls_712 implements SimpleSynchronousResourceReloadListener {
         return id_9235(var0, var1, var2, var3);
     }
 
-    public class_2960 getFabricId() {
+    public Identifier getFabricId() {
         return id_4026("after_shader_load");
     }
 
@@ -44,7 +44,7 @@ public class Cls_712 implements SimpleSynchronousResourceReloadListener {
         Cls_603.id_9382();
     }
 
-    private static class_2960 id_4026(String var0) {
+    private static Identifier id_4026(String var0) {
         return Moondlc.id(var0);
     }
 

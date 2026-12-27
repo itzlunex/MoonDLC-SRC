@@ -8,28 +8,28 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Predicate;
-import net.minecraft.class_1297;
-import net.minecraft.class_1937;
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_2533;
-import net.minecraft.class_2561;
-import net.minecraft.class_265;
-import net.minecraft.class_2680;
-import net.minecraft.class_337;
-import net.minecraft.class_345;
-import net.minecraft.class_3532;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.Block;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.block.TrapdoorBlock;
+import net.minecraft.text.Text;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.block.BlockState;
+import net.minecraft.client.gui.hud.BossBarHud;
+import net.minecraft.client.gui.hud.ClientBossBar;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 public final class Cls_478 implements Cls_412 {
     private static double[] id_8234 = new double[65536];
@@ -70,34 +70,34 @@ public final class Cls_478 implements Cls_412 {
         return var4[var3];
     }
 
-    private static class_243 id_8236(class_238 var0) {
-        return var0.method_1005();
+    private static Vec3d id_8236(Box var0) {
+        return var0.getCenter();
     }
 
-    public static class_239 id_8237(double var0, float var2, float var3, class_1297 var4) {
-        class_243 var5 = mc.field_1724.method_5836(1.0F);
-        class_243 var6 = id_8238(var3, var2);
-        class_243 var7 = var5.method_1031(var6.field_1352 * var0, var6.field_1351 * var0, var6.field_1350 * var0);
-        return mc.field_1687.method_17742(new class_3959(var5, var7, class_3960.field_17559, class_242.field_1348, var4));
+    public static HitResult id_8237(double var0, float var2, float var3, Entity var4) {
+        Vec3d var5 = mc.player.getCameraPosVec(1.0F);
+        Vec3d var6 = id_8238(var3, var2);
+        Vec3d var7 = var5.add(var6.x * var0, var6.y * var0, var6.z * var0);
+        return mc.world.raycast(new RaycastContext(var5, var7, ShapeType.OUTLINE, FluidHandling.NONE, var4));
     }
 
-    private static class_2680 id_5379(class_638 var0, class_2338 var1) {
-        return var0.method_8320(var1);
+    private static BlockState id_5379(ClientWorld var0, BlockPos var1) {
+        return var0.getBlockState(var1);
     }
 
-    public static boolean id_8239(class_1297 var0, class_243 var1, class_243 var2, class_238 var3, Predicate var4, double var5, class_1297 var7) {
+    public static boolean id_8239(Entity var0, Vec3d var1, Vec3d var2, Box var3, Predicate var4, double var5, Entity var7) {
         if (!Cls_834.id_0021()) {
             Cls_607();
             throw null;
         }
 
-        class_1937 var8 = var0.method_37908();
+        World var8 = var0.getWorld();
         double var9 = var5;
 
-        for (class_1297 var12 : var8.method_8333(var0, var3, (java.util.function.Predicate<class_1297>)var4)) {
-            class_238 var13 = var12.method_5829().method_1014(id_8240(var12));
+        for (Entity var12 : var8.getOtherEntities(var0, var3, (java.util.function.Predicate<Entity>)var4)) {
+            Box var13 = var12.getBoundingBox().expand(id_8240(var12));
             Optional var14 = id_7684(var13, var1, var2);
-            if (var13.method_1006(var1)) {
+            if (var13.contains(var1)) {
                 if (var9 >= 0.0) {
                     if (var12 == var7) {
                         return true;
@@ -106,9 +106,9 @@ public final class Cls_478 implements Cls_412 {
                     var9 = 0.0;
                 }
             } else if (var14.isPresent()) {
-                class_243 var15 = (class_243)var14.get();
-                double var16 = var1.method_1025(var15);
-                if (var12.method_5668() == id_7581(var0)) {
+                Vec3d var15 = (Vec3d)var14.get();
+                double var16 = var1.squaredDistanceTo(var15);
+                if (var12.getRootVehicle() == id_7581(var0)) {
                     if (var9 == 0.0 && var12 == var7) {
                         return true;
                     }
@@ -126,7 +126,7 @@ public final class Cls_478 implements Cls_412 {
     }
 
     private static float id_7419(float var0) {
-        return class_3532.method_15362(var0);
+        return MathHelper.cos(var0);
     }
 
     private static int TimerModule(int var0) {
@@ -153,8 +153,8 @@ public final class Cls_478 implements Cls_412 {
         return Cls_834.id_0021();
     }
 
-    private static Optional id_7684(class_238 var0, class_243 var1, class_243 var2) {
-        return var0.method_992(var1, var2);
+    private static Optional id_7684(Box var0, Vec3d var1, Vec3d var2) {
+        return var0.raycast(var1, var2);
     }
 
     public static float Cls_010(float var0, float var1) {
@@ -168,8 +168,8 @@ public final class Cls_478 implements Cls_412 {
         return var2;
     }
 
-    private static class_243 id_2511(class_243 var0, class_243 var1) {
-        return var0.method_1019(var1);
+    private static Vec3d id_2511(Vec3d var0, Vec3d var1) {
+        return var0.add(var1);
     }
 
     public static float id_0264(double var0, double var2) {
@@ -183,8 +183,8 @@ public final class Cls_478 implements Cls_412 {
         return var4;
     }
 
-    private static class_3965 id_7094(class_638 var0, class_3959 var1) {
-        return var0.method_17742(var1);
+    private static BlockHitResult id_7094(ClientWorld var0, RaycastContext var1) {
+        return var0.raycast(var1);
     }
 
     public static float id_3554(double var0, double var2, double var4) {
@@ -218,25 +218,25 @@ public final class Cls_478 implements Cls_412 {
         return var0.split("\u0006\u000f", -1);
     }
 
-    private static class_243 id_2687(class_243 var0, double var1) {
-        return var0.method_1021(var1);
+    private static Vec3d id_2687(Vec3d var0, double var1) {
+        return var0.multiply(var1);
     }
 
-    private static class_1297 id_7581(class_1297 var0) {
-        return var0.method_5668();
+    private static Entity id_7581(Entity var0) {
+        return var0.getRootVehicle();
     }
 
-    private static class_240 id_7288(class_239 var0) {
-        return var0.method_17783();
+    private static Type id_7288(HitResult var0) {
+        return var0.getType();
     }
 
     private static int id_2844(String var0) {
         return var0.length();
     }
 
-    public static boolean id_8251(class_243 var0) {
-        return mc.field_1687.method_17742(new class_3959(id_8252(mc.field_1724), var0, class_3960.field_17558, class_242.field_1348, mc.field_1724)).method_17783()
-            == class_240.field_1333;
+    public static boolean id_8251(Vec3d var0) {
+        return mc.world.raycast(new RaycastContext(id_8252(mc.player), var0, ShapeType.COLLIDER, FluidHandling.NONE, mc.player)).getType()
+            == Type.MISS;
     }
 
     public static String id_8253(String var0) {
@@ -254,8 +254,8 @@ public final class Cls_478 implements Cls_412 {
         }
     }
 
-    private static boolean id_8256(class_265 var0) {
-        return var0.method_1110();
+    private static boolean id_8256(VoxelShape var0) {
+        return var0.isEmpty();
     }
 
     private static String[] dowbr979xnho22(String var0) {
@@ -271,27 +271,27 @@ public final class Cls_478 implements Cls_412 {
         return var1;
     }
 
-    public static boolean id_8258(class_243 var0) {
-        class_243 var1 = mc.field_1724.method_33571();
-        class_243 var2 = var0.method_1020(var1);
+    public static boolean id_8258(Vec3d var0) {
+        Vec3d var1 = mc.player.getEyePos();
+        Vec3d var2 = var0.subtract(var1);
         double var3 = id_8259(var2);
-        var2 = var2.method_1029();
+        var2 = var2.normalize();
         HashSet var5 = new HashSet();
         int var6 = 0;
         double var7 = 0.25;
 
         for (double var9 = 0.0; var9 <= var3; var9 += var7) {
-            class_243 var11 = var1.method_1019(var2.method_1021(var9));
-            class_2338 var12 = class_2338.method_49638(var11);
+            Vec3d var11 = var1.add(var2.multiply(var9));
+            BlockPos var12 = BlockPos.ofFloored(var11);
             if (!var5.contains(var12)) {
                 var5.add(var12);
-                class_2680 var13 = id_5379(mc.field_1687, var12);
-                if (!var13.method_26215()) {
-                    class_2248 var14 = var13.method_26204();
-                    if (!var13.method_27852(class_2246.field_10033)
-                        && !var13.method_27852(class_2246.field_10285)
-                        && !(var13.method_26204() instanceof class_2533)) {
-                        class_265 var15 = var13.method_26220(mc.field_1687, var12);
+                BlockState var13 = id_5379(mc.world, var12);
+                if (!var13.isAir()) {
+                    Block var14 = var13.getBlock();
+                    if (!var13.isOf(Blocks.GLASS)
+                        && !var13.isOf(Blocks.GLASS_PANE)
+                        && !(var13.getBlock() instanceof TrapdoorBlock)) {
+                        VoxelShape var15 = var13.getCollisionShape(mc.world, var12);
                         if (!id_8256(var15)) {
                             var6++;
                         }
@@ -301,27 +301,27 @@ public final class Cls_478 implements Cls_412 {
         }
 
         AtomicBoolean var22 = new AtomicBoolean(false);
-        class_337 var10 = mc.field_1705.method_1740();
+        BossBarHud var10 = mc.inGameHud.getBossBarHud();
         if (var10 != null) {
-            Class<class_337> var23 = class_337.class;
+            Class<BossBarHud> var23 = BossBarHud.class;
 
             try {
                 Field var24 = var23.getDeclaredField("byName");
-                Map<UUID, class_345> var25 = (Map<UUID, class_345>)var24.get(var10);
+                Map<UUID, ClientBossBar> var25 = (Map<UUID, ClientBossBar>)var24.get(var10);
 
                 for (UUID var27 : var25.keySet()) {
-                    class_345 var16 = (class_345)var25.get(var27);
-                    List<class_2561> var17 = var16.method_5414().method_10855();
+                    ClientBossBar var16 = (ClientBossBar)var25.get(var27);
+                    List<Text> var17 = var16.getName().getSiblings();
                     var17.stream().allMatch(x -> Cls_478.id_8264(var22, x));
                 }
             } catch (Exception var20) {
             }
         }
 
-        return var6 <= (var22.get() ? 3 : (mc.field_1724.method_31548().field_7545 == 0 ? 2 : 1));
+        return var6 <= (var22.get() ? 3 : (mc.player.getInventory().selectedSlot == 0 ? 2 : 1));
     }
 
-    private static boolean id_8264(AtomicBoolean var0, class_2561 var1) {
+    private static boolean id_8264(AtomicBoolean var0, Text var1) {
         if (var1.getString().contains("룳ꈣꈃ룲ꈣꈅ")) {
             var0.set(true);
         }
@@ -329,54 +329,54 @@ public final class Cls_478 implements Cls_412 {
         return true;
     }
 
-    public static class_243 id_8238(float var0, float var1) {
+    public static Vec3d id_8238(float var0, float var1) {
         float var2 = -var1 * 0.017453292F - 3.1415927F;
         float var3 = -var0 * 0.017453292F;
         float var4 = id_7419(var2);
         float var5 = id_8265(var2);
-        float var6 = -class_3532.method_15362(var3);
-        float var7 = class_3532.method_15374(var3);
-        return new class_243(var5 * var6, var7, var4 * var6);
+        float var6 = -MathHelper.cos(var3);
+        float var7 = MathHelper.sin(var3);
+        return new Vec3d(var5 * var6, var7, var4 * var6);
     }
 
-    private static class_243 id_8266(class_239 var0) {
-        return var0.method_17784();
+    private static Vec3d id_8266(HitResult var0) {
+        return var0.getPos();
     }
 
-    private static boolean id_8267(class_1297 var0) {
-        return !var0.method_7325() && var0.method_5863();
+    private static boolean id_8267(Entity var0) {
+        return !var0.isSpectator() && var0.canHit();
     }
 
     private static void id_8241() {
         Cls_834.id_0022();
     }
 
-    private static class_243 id_8252(class_746 var0) {
-        return var0.method_33571();
+    private static Vec3d id_8252(ClientPlayerEntity var0) {
+        return var0.getEyePos();
     }
 
     private static boolean id_8247() {
         return Cls_834.id_0021();
     }
 
-    private static class_243 id_8268(float var0, float var1) {
+    private static Vec3d id_8268(float var0, float var1) {
         return id_8238(var0, var1);
     }
 
-    private static class_238 id_8269(class_1297 var0) {
-        return var0.method_5829();
+    private static Box id_8269(Entity var0) {
+        return var0.getBoundingBox();
     }
 
-    private static class_238 id_8270(class_238 var0, class_243 var1) {
-        return var0.method_18804(var1);
+    private static Box id_8270(Box var0, Vec3d var1) {
+        return var0.stretch(var1);
     }
 
     private static float id_8265(float var0) {
-        return class_3532.method_15374(var0);
+        return MathHelper.sin(var0);
     }
 
-    private static double id_8259(class_243 var0) {
-        return var0.method_1033();
+    private static double id_8259(Vec3d var0) {
+        return var0.length();
     }
 
     private static void Cls_607() {
@@ -397,24 +397,24 @@ public final class Cls_478 implements Cls_412 {
         return new String(var4);
     }
 
-    private static float id_8240(class_1297 var0) {
-        return var0.method_5871();
+    private static float id_8240(Entity var0) {
+        return var0.getTargetingMargin();
     }
 
     private static int id_8244(int var0, int var1) {
         return Integer.rotateLeft(var0, var1);
     }
 
-    public static boolean id_8271(double var0, float var2, float var3, class_1297 var4, class_1297 var5, boolean var6) {
-        if (var5 != null && var4 != null && mc.field_1687 != null) {
-            float var7 = mc.method_61966().method_60637(false);
-            class_243 var8 = var4.method_5836(var7);
-            class_243 var9 = id_8236(var5.method_5829());
+    public static boolean id_8271(double var0, float var2, float var3, Entity var4, Entity var5, boolean var6) {
+        if (var5 != null && var4 != null && mc.world != null) {
+            float var7 = mc.getRenderTickCounter().getTickDelta(false);
+            Vec3d var8 = var4.getCameraPosVec(var7);
+            Vec3d var9 = id_8236(var5.getBoundingBox());
             if (var6) {
-                class_3965 var10 = id_7094(mc.field_1687, new class_3959(var8, var9, class_3960.field_17558, class_242.field_1348, var4));
-                if (var10 != null && id_7288(var10) == class_240.field_1332) {
-                    double var11 = id_8266(var10).method_1025(var8);
-                    double var13 = var9.method_1025(var8);
+                BlockHitResult var10 = id_7094(mc.world, new RaycastContext(var8, var9, ShapeType.COLLIDER, FluidHandling.NONE, var4));
+                if (var10 != null && id_7288(var10) == Type.BLOCK) {
+                    double var11 = id_8266(var10).squaredDistanceTo(var8);
+                    double var13 = var9.squaredDistanceTo(var8);
                     if (var11 < var13) {
                         int var22 = 0;
                         if (Cls_834.id_0661() == 0) {
@@ -426,10 +426,10 @@ public final class Cls_478 implements Cls_412 {
                 }
             }
 
-            class_243 var17 = id_8268(var3, var2);
-            class_243 var18 = id_2511(var8, var17.method_1021(var0));
-            class_238 var12 = id_8270(id_8269(var4), id_2687(var17, var0)).method_1014(1.0);
-            return id_8239(var4, var8, var18, var12, e -> Cls_478.id_8267((class_1297)e), var0 * var0, var5);
+            Vec3d var17 = id_8268(var3, var2);
+            Vec3d var18 = id_2511(var8, var17.multiply(var0));
+            Box var12 = id_8270(id_8269(var4), id_2687(var17, var0)).expand(1.0);
+            return id_8239(var4, var8, var18, var12, e -> Cls_478.id_8267((Entity)e), var0 * var0, var5);
         } else {
             return false;
         }

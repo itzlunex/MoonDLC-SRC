@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 
 @ModuleInfo(name = "Ambience", category = ModuleCategory.Cls_213, desc = "Custom world time, weather and fog")
 public class AmbienceModule extends ModuleBase {
@@ -33,7 +33,7 @@ public class AmbienceModule extends ModuleBase {
         long var3 = 0L;
 
         block1: {
-            if (mc.field_1687 != null) {
+            if (mc.world != null) {
                 if (this.id_0007()) {
                     if (this.id_3494.id_1907("Dawn")) {
                         var3 = 23041L;
@@ -88,7 +88,7 @@ public class AmbienceModule extends ModuleBase {
         return Cls_349.Cls_121;
     }
 
-    public class_2960 id_0194() {
+    public Identifier id_0194() {
         return null;
     }
 

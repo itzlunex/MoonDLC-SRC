@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_816 {
@@ -12,7 +12,7 @@ public class Cls_816 {
         return id_11547(var0, var1, var2, var3);
     }
 
-    private static void id_7323(class_2561 var0) {
+    private static void id_7323(Text var0) {
         id_0847.id_0850(var0);
     }
 
@@ -26,7 +26,7 @@ public class Cls_816 {
         Cls_812 var4 = id_7153().getCommandManager();
         String var5 = var4.id_4970();
         if (var2 == null) {
-            id_0847.id_0848(class_2561.method_30163(Cls_681.id_3153("commands.prefix.current", var5)));
+            id_0847.id_0848(Text.of(Cls_681.id_3153("commands.prefix.current", var5)));
         } else {
             String var6 = var2.toLowerCase();
             String var7 = var6;
@@ -71,7 +71,7 @@ public class Cls_816 {
                 case 2:
                 case 3:
                     var4.id_4958(".");
-                    id_0847.id_0848(class_2561.method_30163(Cls_681.id_1398("commands.prefix.reset")));
+                    id_0847.id_0848(Text.of(Cls_681.id_1398("commands.prefix.reset")));
                     break;
                 case 4:
                 case 5:
@@ -113,8 +113,8 @@ public class Cls_816 {
         return Integer.reverse(var0);
     }
 
-    private static class_2561 id_0583(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_0583(String var0) {
+        return Text.of(var0);
     }
 
     private void id_3201(Cls_104 var1) {
@@ -176,7 +176,7 @@ public class Cls_816 {
         return id_11547(var0, var1, var2, var3);
     }
 
-    private static void id_11555(class_2561 var0) {
+    private static void id_11555(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -192,8 +192,8 @@ public class Cls_816 {
         return var0.equals(var1);
     }
 
-    private static class_2561 id_11556(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_11556(String var0) {
+        return Text.of(var0);
     }
 
     private static boolean id_11551(String var0) {
@@ -229,8 +229,8 @@ public class Cls_816 {
         return id_11547(var0, var1, var2, var3);
     }
 
-    private static class_2561 id_11552(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_11552(String var0) {
+        return Text.of(var0);
     }
 
     private static String id_11554(String var0, String var1) {

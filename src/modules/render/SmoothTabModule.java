@@ -21,9 +21,9 @@ public class SmoothTabModule extends ModuleBase {
     private void id_9479(Cls_024 var1) {
         boolean var2 = false;
 
-        if (mc.field_1690 != null) {
+        if (mc.options != null) {
             block1: {
-                var2 = mc.field_1690.field_1907.method_1434();
+                var2 = mc.options.playerListKey.isPressed();
                 if (var2) {
                     if (!this.id_9845) {
                         this.id_9845 = true;

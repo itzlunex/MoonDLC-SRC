@@ -11,8 +11,8 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.class_1657;
-import net.minecraft.class_310;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.MinecraftClient;
 
 @ModuleInfo(name = "Auto Message", category = ModuleCategory.id_2773, desc = "Sends configurable messages for kills, deaths and timer spam")
 public class AutoMessageModule extends ModuleBase {
@@ -110,11 +110,11 @@ public class AutoMessageModule extends ModuleBase {
         }
 
         this.id_6650();
-        if (this.id_6627.id_0179() && mc.field_1724 != null && mc.field_1687 != null) {
+        if (this.id_6627.id_0179() && mc.player != null && mc.world != null) {
             long var2 = System.currentTimeMillis();
             long var4 = (long)(this.id_5699.id_0175() * 1000.0F);
             if (var2 - this.id_6633 >= var4) {
-                this.id_6651(this.id_6642(), mc.field_1724.method_5477().getString());
+                this.id_6651(this.id_6642(), mc.player.getName().getString());
                 this.id_6633 = var2;
             }
         }
@@ -125,24 +125,24 @@ public class AutoMessageModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            if (var1.id_4797() instanceof class_1657 var2) {
-                if (var2 == mc.field_1724) {
+        if (mc.player != null) {
+            if (var1.id_4797() instanceof PlayerEntity var2) {
+                if (var2 == mc.player) {
                     if (this.id_6625.id_0179()) {
                         String var10 = "";
-                        if (var1.id_4148().method_5529() instanceof class_1657 var4) {
-                            var10 = var4.method_5477().getString();
+                        if (var1.id_4148().getAttacker() instanceof PlayerEntity var4) {
+                            var10 = var4.getName().getString();
                         } else {
-                            var10 = mc.field_1724.method_5477().getString();
+                            var10 = mc.player.getName().getString();
                         }
 
                         this.id_6651(this.id_6626.id_1111(), var10);
                     }
                 } else if (this.id_6623.id_0179()) {
-                    Long var9 = (Long)this.id_6630.get(var2.method_5667());
+                    Long var9 = (Long)this.id_6630.get(var2.getUuid());
                     if (var9 != null && System.currentTimeMillis() - var9 <= (12000L)) {
-                        this.id_6651(this.id_6624.id_1111(), var2.method_5477().getString());
-                        this.id_6630.remove(var2.method_5667());
+                        this.id_6651(this.id_6624.id_1111(), var2.getName().getString());
+                        this.id_6630.remove(var2.getUuid());
                     }
                 }
             }
@@ -150,8 +150,8 @@ public class AutoMessageModule extends ModuleBase {
     }
 
     private void id_6635(Cls_048 var1) {
-        if (var1.id_0453() instanceof class_1657 var2 && mc.field_1724 != null && var2 != mc.field_1724) {
-            this.id_6630.put(var2.method_5667(), System.currentTimeMillis());
+        if (var1.id_0453() instanceof PlayerEntity var2 && mc.player != null && var2 != mc.player) {
+            this.id_6630.put(var2.getUuid(), System.currentTimeMillis());
         }
     }
 
@@ -184,7 +184,7 @@ public class AutoMessageModule extends ModuleBase {
     }
 
     private void id_6651(String var1, String var2) {
-        if (mc.field_1724 != null && mc.method_1562() != null) {
+        if (mc.player != null && mc.getNetworkHandler() != null) {
             long var3 = id_6655();
             if (var3 - this.id_6632 >= (900L)) {
                 String var5 = var2 == null ? "" : var2;
@@ -194,7 +194,7 @@ public class AutoMessageModule extends ModuleBase {
                         var6 = var6 + " [" + id_6657(this) + "]";
                     }
 
-                    mc.field_1724.field_3944.method_45729(var6);
+                    mc.player.networkHandler.sendChatMessage(var6);
                     this.id_6632 = var3;
                 }
             }
@@ -296,8 +296,8 @@ public class AutoMessageModule extends ModuleBase {
     }
 
     private Path id_6643() {
-        return class_310.method_1551()
-            .field_1697
+        return MinecraftClient.getInstance()
+            .runDirectory
             .toPath()
             .resolve(id_2505(id_4404("焙姚\u20f8ட튶뵐葽", id_6658(-670984590) ^ -780484400, 1777246874, 2085280825)))
             .resolve("spammer.txt");

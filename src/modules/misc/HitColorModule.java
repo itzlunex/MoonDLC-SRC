@@ -3,9 +3,9 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.class_10042;
-import net.minecraft.class_1309;
-import net.minecraft.class_3532;
+import net.minecraft.client.render.entity.state.LivingEntityRenderState;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.MathHelper;
 
 @ModuleInfo(name = "Hit Color", category = ModuleCategory.id_2775, desc = "Changes the hurt color overlay when entities are hit")
 public class HitColorModule extends ModuleBase {
@@ -75,14 +75,14 @@ public class HitColorModule extends ModuleBase {
     }
 
     private static int id_8789(int var0, int var1, int var2) {
-        return class_3532.method_15340(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static float id_7685(Cls_366 var0) {
         return var0.id_0175();
     }
 
-    private float id_9662(class_10042 var1) {
+    private float id_9662(LivingEntityRenderState var1) {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
@@ -97,13 +97,13 @@ public class HitColorModule extends ModuleBase {
                     this.id_6836.remove(var2);
                     return 0.0F;
                 } else {
-                    return class_3532.method_15363(1.0F - (float)var4 / (float)var6, 0.0F, 1.0F);
+                    return MathHelper.clamp(1.0F - (float)var4 / (float)var6, 0.0F, 1.0F);
                 }
             }
         }
     }
 
-    public int id_9664(class_10042 var1, int var2) {
+    public int id_9664(LivingEntityRenderState var1, int var2) {
         float var3 = this.id_9662(var1);
         Cls_349 var4 = this.id_9657.id_0337();
         float var5 = 1.0F - this.id_9658.id_0175() + this.id_9658.id_0175() * var3;
@@ -122,28 +122,28 @@ public class HitColorModule extends ModuleBase {
             var5 *= 0.72F + var6 * Float.intBitsToFloat(id_9665(1364280496) ^ 867030691);
         }
 
-        int var13 = class_3532.method_15340(Math.round(this.id_1131.id_0175() * var5), 0, 255);
+        int var13 = MathHelper.clamp(Math.round(this.id_1131.id_0175() * var5), 0, 255);
         float var7 = Cls_330(this.id_9659);
         int var8 = id_8789(Math.round(var4.id_0349() * var7), 0, id_9666(2139095040, 9));
-        int var9 = class_3532.method_15340(Math.round(var4.id_0325() * var7), 0, 255);
-        int var10 = class_3532.method_15340(Math.round(var4.id_0352() * var7), 0, 255);
+        int var9 = MathHelper.clamp(Math.round(var4.id_0325() * var7), 0, 255);
+        int var10 = MathHelper.clamp(Math.round(var4.id_0352() * var7), 0, 255);
         return var13 << 24 | var8 << (16) | var9 << 8 | var10;
     }
 
-    public void id_9667(class_1309 var1, class_10042 var2) {
+    public void id_9667(LivingEntity var1, LivingEntityRenderState var2) {
         if (var1 != null && var2 != null) {
-            int var3 = var1.method_5628();
+            int var3 = var1.getId();
             this.id_9660.put(var2, var3);
             id_3043 var4 = (id_3043)this.id_6836.get(var3);
             long var5 = System.currentTimeMillis();
-            if (var1.field_6235 <= 0) {
+            if (var1.hurtTime <= 0) {
                 if (var4 != null && var5 - var4.id_1037 > this.id_9663()) {
                     this.id_6836.remove(var3);
                 }
             } else {
-                boolean var7 = var4 == null || var1.field_6235 > var4.id_4932 || var5 - var4.id_1037 > this.id_9663();
+                boolean var7 = var4 == null || var1.hurtTime > var4.id_4932 || var5 - var4.id_1037 > this.id_9663();
                 long var8 = var7 ? var5 : var4.id_1037;
-                this.id_6836.put(var3, new id_3043(var1.field_6235, var8, var5));
+                this.id_6836.put(var3, new id_3043(var1.hurtTime, var8, var5));
             }
         }
     }
@@ -158,11 +158,11 @@ public class HitColorModule extends ModuleBase {
         );
     }
 
-    public boolean id_9670(class_10042 var1, int var2) {
+    public boolean id_9670(LivingEntityRenderState var1, int var2) {
         return id_2374(this, var1) > 0.0F;
     }
 
-    private static float id_2374(HitColorModule var0, class_10042 var1) {
+    private static float id_2374(HitColorModule var0, LivingEntityRenderState var1) {
         return var0.id_9662(var1);
     }
 

@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_7833;
+import net.minecraft.util.math.RotationAxis;
 
 public class Cls_180 extends Cls_797 {
     private static Cls_349 id_3535 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
@@ -105,13 +105,13 @@ public class Cls_180 extends Cls_797 {
             if (var3.id_3555() == Cls_703.MultiTaskModule) {
                 float var9 = (1.0F - var4) * -18.0F;
                 float var10 = (1.0F - var4) * 10.0F;
-                var1.method_51448().method_46416(var6 + 84.0F, var7 + var5 / 2.0F, 0.0F);
-                var1.method_51448().method_22907(class_7833.field_40716.rotationDegrees(var9));
-                var1.method_51448().method_22907(class_7833.field_40714.rotationDegrees(var10));
-                var1.method_51448().method_22905(var8, var8, 1.0F);
-                var1.method_51448().method_46416(-(var6 + 84.0F), -(var7 + var5 / 2.0F), 0.0F);
+                var1.getMatrices().translate(var6 + 84.0F, var7 + var5 / 2.0F, 0.0F);
+                var1.getMatrices().multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var9));
+                var1.getMatrices().multiply(RotationAxis.POSITIVE_X.rotationDegrees(var10));
+                var1.getMatrices().scale(var8, var8, 1.0F);
+                var1.getMatrices().translate(-(var6 + 84.0F), -(var7 + var5 / 2.0F), 0.0F);
             } else {
-                Cls_653.id_2367(var1.method_51448(), var6 + 84.0F, var7 + var5 / 2.0F, var8);
+                Cls_653.id_2367(var1.getMatrices(), var6 + 84.0F, var7 + var5 / 2.0F, var8);
             }
 
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var4);
@@ -148,7 +148,7 @@ public class Cls_180 extends Cls_797 {
             }
 
             if (var5 > 27.0F) {
-                Cls_074.id_0244(var1.method_51448(), var6, var7 + 25.0F, 168.0F, var5 - 25.0F);
+                Cls_074.id_0244(var1.getMatrices(), var6, var7 + 25.0F, 168.0F, var5 - 25.0F);
                 var1.drawRect(var6, var7 + 25.0F, 168.0F, 0.5F, var13.id_0251(var4));
                 int var26 = this.id_3545.id_3015().id_2791();
                 String var27 = this.id_3549 ? "Press key..." : (var26 == -1 ? "n/a" : id_3556.id_3557(var26));

@@ -8,33 +8,33 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.class_10055;
-import net.minecraft.class_10142;
-import net.minecraft.class_10156;
-import net.minecraft.class_10444;
-import net.minecraft.class_1921;
-import net.minecraft.class_243;
-import net.minecraft.class_276;
-import net.minecraft.class_284;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_4597;
-import net.minecraft.class_572;
-import net.minecraft.class_591;
-import net.minecraft.class_5944;
-import net.minecraft.class_630;
-import net.minecraft.class_6367;
-import net.minecraft.class_742;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_4587.class_4665;
-import net.minecraft.class_630.class_628;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.gl.ShaderProgramKey;
+import net.minecraft.client.render.item.ItemRenderState;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.gl.Framebuffer;
+import net.minecraft.client.gl.GlUniform;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.entity.model.BipedEntityModel;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.model.ModelPart;
+import net.minecraft.client.gl.SimpleFramebuffer;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.client.util.math.MatrixStack.Entry;
+import net.minecraft.client.model.ModelPart.Cuboid;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
@@ -45,14 +45,14 @@ import us.movy.moondlc.Moondlc;
 @ModuleInfo(name = "Chams", category = ModuleCategory.Cls_213, desc = "Highlights player models with configurable overlays")
 public class ChamsModule extends ModuleBase {
     public static ChamsModule id_3561;
-    public static Cls_733 HatModule = new Cls_733(Moondlc.id("chams/mirror"), class_290.field_1575);
-    private static class_10156 id_6499 = HatModule.id_10025;
-    public static Cls_733 id_0733 = new Cls_733(Moondlc.id("chams/liquid"), class_290.field_1575);
-    private static class_10156 id_6500 = id_0733.id_10025;
-    public static Cls_733 id_0734 = new Cls_733(Moondlc.id("chams/glass"), class_290.field_1575);
-    private static class_10156 id_6501 = id_0734.id_10025;
-    public static Cls_733 id_0735 = new Cls_733(Moondlc.id("chams/smoke"), class_290.field_1575);
-    private static class_10156 Cls_201 = id_0735.id_10025;
+    public static Cls_733 HatModule = new Cls_733(Moondlc.id("chams/mirror"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey id_6499 = HatModule.id_10025;
+    public static Cls_733 id_0733 = new Cls_733(Moondlc.id("chams/liquid"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey id_6500 = id_0733.id_10025;
+    public static Cls_733 id_0734 = new Cls_733(Moondlc.id("chams/glass"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey id_6501 = id_0734.id_10025;
+    public static Cls_733 id_0735 = new Cls_733(Moondlc.id("chams/smoke"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey Cls_201 = id_0735.id_10025;
     private final Cls_575 id_6502 = new Cls_575(this, "Style");
     private final Cls_743 id_6079 = new Cls_743(this.id_6502, "Classic");
     private final Cls_743 id_6503 = new Cls_743(this.id_6502, "Detailed");
@@ -168,7 +168,7 @@ public class ChamsModule extends ModuleBase {
         .id_0157(0.55F);
     private final Cls_214 id_6534 = new Cls_214(this, "Through Walls").id_0305(true);
     private final Map Cls_146 = Collections.synchronizedMap(new WeakHashMap());
-    private class_6367 id_6535;
+    private SimpleFramebuffer id_6535;
     private long id_6536 = -9223372036854775808L;
     private static float id_6537;
     private static Map id_6538 = new java.util.concurrent.ConcurrentHashMap<>();
@@ -200,27 +200,27 @@ public class ChamsModule extends ModuleBase {
         return id_6543(var0, var1, var2, var3);
     }
 
-    private void id_6544(class_4587 var1, class_630 var2, boolean var3, float var4, int var5, Color var6, float var7) {
-        if (var2 != null && !var2.field_38456 && var2.field_3665) {
-            var1.method_22903();
-            var2.method_22703(var1);
-            class_4665 var8 = var1.method_23760();
+    private void id_6544(MatrixStack var1, ModelPart var2, boolean var3, float var4, int var5, Color var6, float var7) {
+        if (var2 != null && !var2.hidden && var2.visible) {
+            var1.push();
+            var2.rotate(var1);
+            Entry var8 = var1.peek();
 
-            for (class_628 var10 : this.id_6545(var2)) {
-                float var11 = var10.field_3645 / 16.0F - var4;
-                float var12 = var10.field_3644 / 16.0F - var4;
-                float var13 = var10.field_3643 / 16.0F - var4;
-                float var14 = var10.field_3648 / 16.0F + var4;
-                float var15 = var10.field_3647 / 16.0F + var4;
-                float var16 = var10.field_3646 / 16.0F + var4;
+            for (Cuboid var10 : this.id_6545(var2)) {
+                float var11 = var10.minX / 16.0F - var4;
+                float var12 = var10.minY / 16.0F - var4;
+                float var13 = var10.minZ / 16.0F - var4;
+                float var14 = var10.maxX / 16.0F + var4;
+                float var15 = var10.maxY / 16.0F + var4;
+                float var16 = var10.maxZ / 16.0F + var4;
                 this.id_6546(var8, var11, var12, var13, var14, var15, var16, var3, var5, var6, var7);
             }
 
-            for (class_630 var18 : this.id_6547(var2)) {
+            for (ModelPart var18 : this.id_6547(var2)) {
                 this.id_6544(var1, var18, var3, var4, var5, var6, var7);
             }
 
-            var1.method_22909();
+            var1.pop();
         }
     }
 
@@ -228,22 +228,22 @@ public class ChamsModule extends ModuleBase {
         return var0.id_0343();
     }
 
-    public boolean id_6548(class_10055 var1) {
+    public boolean id_6548(PlayerEntityRenderState var1) {
         return this.Cls_180(var1) && this.Cls_329.id_0179();
     }
 
-    public boolean id_4534(class_10444 var1, class_4587 var2, class_10055 var3, int var4, int var5) {
+    public boolean id_4534(ItemRenderState var1, MatrixStack var2, PlayerEntityRenderState var3, int var4, int var5) {
         if (!this.id_6548(var3) || var1 == null || !this.id_6549() || !this.Cls_538()) {
             return false;
         }
 
-        if (mc.method_1561().field_4686 == null) {
+        if (mc.getEntityRenderDispatcher().camera == null) {
             return false;
         }
 
         boolean var6 = !this.id_6534.id_0179();
-        int var7 = class_3532.method_15340(Math.round(this.id_6512.id_0175()), 0, 255);
-        class_243 var8 = mc.method_1561().field_4686.method_19326();
+        int var7 = MathHelper.clamp(Math.round(this.id_6512.id_0175()), 0, 255);
+        Vec3d var8 = mc.getEntityRenderDispatcher().camera.getPos();
         Color var9 = this.id_6550(var3);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -258,16 +258,16 @@ public class ChamsModule extends ModuleBase {
         GL11.glEnable(32823);
         GL11.glPolygonOffset(-1.2F, -1.2F);
         RenderSystem.depthMask(false);
-        RenderSystem.setShaderTexture(0, this.id_6535.method_30277());
-        class_5944 var10 = RenderSystem.setShader(this.id_6278());
+        RenderSystem.setShaderTexture(0, this.id_6535.getColorAttachment());
+        ShaderProgram var10 = RenderSystem.setShader(this.id_6278());
         this.id_2120(var10, var9, this.id_6517.id_0175());
-        class_287 var11 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        BufferBuilder var11 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         id_4169 var12 = new id_4169(this, var11, var8, var9, var7);
-        var1.method_65604(var2, var12, var4, var5);
+        var1.render(var2, var12, var4, var5);
         if (var12.hasVertices()) {
-            class_286.method_43433(var11.method_60800());
+            BufferRenderer.drawWithGlobalProgram(var11.end());
         } else {
-            class_9801 var13 = var11.method_60794();
+            BuiltBuffer var13 = var11.endNullable();
             if (var13 != null) {
                 var13.close();
             }
@@ -287,25 +287,25 @@ public class ChamsModule extends ModuleBase {
         return var12.hasVertices();
     }
 
-    private static class_284 Cls_422(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform Cls_422(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
-    public void id_6551(class_742 var1, class_10055 var2) {
+    public void id_6551(AbstractClientPlayerEntity var1, PlayerEntityRenderState var2) {
         if (var1 != null && var2 != null) {
             this.Cls_146
                 .put(
                     var2,
-                    new Cls_370(var1.method_5477().getString(), Moondlc.getInstance().getFriendManager().id_0177(var1.method_5477().getString()), var1 == mc.field_1724)
+                    new Cls_370(var1.getName().getString(), Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString()), var1 == mc.player)
                 );
         }
     }
 
-    public void id_2120(class_5944 var1, Color var2, float var3) {
+    public void id_2120(ShaderProgram var1, Color var2, float var3) {
         if (var1 != null) {
-            if (var1.method_34582("TintColor") != null) {
-                var1.method_34582("TintColor")
-                    .method_1249(
+            if (var1.getUniform("TintColor") != null) {
+                var1.getUniform("TintColor")
+                    .set(
                         id_3660(var2) / 255.0F,
                         id_6552(var2) / 255.0F,
                         var2.getBlue() / 255.0F
@@ -313,10 +313,10 @@ public class ChamsModule extends ModuleBase {
             }
 
             if (id_6553(var1, "TintStrength") != null) {
-                var1.method_34582("TintStrength").method_1251(var3);
+                var1.getUniform("TintStrength").set(var3);
             }
 
-            if (var1.method_34582("TintOpacity") != null) {
+            if (var1.getUniform("TintOpacity") != null) {
                 float var4 = var2.getAlpha() / Float.intBitsToFloat(id_6554(642916462) ^ 897272420);
                 id_5393(
                         var1,
@@ -327,20 +327,20 @@ public class ChamsModule extends ModuleBase {
                             -1040875018
                         )
                     )
-                    .method_1251(id_5356(this.id_6519) * var4);
+                    .set(id_5356(this.id_6519) * var4);
             }
 
-            if ((this.id_6556() || id_6557(this) || this.id_6558()) && var1.method_34582("Time") != null) {
+            if ((this.id_6556() || id_6557(this) || this.id_6558()) && var1.getUniform("Time") != null) {
                 float var8 = this.id_6558() ? this.id_6533.id_0175() : id_4855(this.id_6522);
                 float var5 = (float)(
                     System.currentTimeMillis() % (1000000L)
                         / 1000.0
                 );
-                id_6559(var1.method_34582("Time"), var5 * var8);
+                id_6559(var1.getUniform("Time"), var5 * var8);
             }
 
-            if (this.id_6556() && var1.method_34582("Distortion") != null) {
-                var1.method_34582("Distortion").method_1251(this.CrystalTapModule.id_0175());
+            if (this.id_6556() && var1.getUniform("Distortion") != null) {
+                var1.getUniform("Distortion").set(this.CrystalTapModule.id_0175());
             }
 
             if (id_6560(this)) {
@@ -357,37 +357,37 @@ public class ChamsModule extends ModuleBase {
                     Cls_642(Cls_422(var1, "BlurSize"), this.id_6524.id_0175());
                 }
 
-                if (var1.method_34582("Quality") != null) {
-                    id_6564(var1, "Quality").method_1251(id_6565(this.id_6526));
+                if (var1.getUniform("Quality") != null) {
+                    id_6564(var1, "Quality").set(id_6565(this.id_6526));
                 }
 
-                if (var1.method_34582("Refraction") != null) {
+                if (var1.getUniform("Refraction") != null) {
                     id_6566(var1, id_6543("\ue6a4偼뗅ઝ\ude65科耊╼\uf3c4与", 2015968595, 1045228708, id_3455(-1338058690, 19)))
-                        .method_1251(this.id_5464.id_0175());
+                        .set(this.id_5464.id_0175());
                 }
 
-                if (var1.method_34582("Brightness") != null) {
-                    var1.method_34582("Brightness").method_1251(this.id_6486.id_0175());
+                if (var1.getUniform("Brightness") != null) {
+                    var1.getUniform("Brightness").set(this.id_6486.id_0175());
                 }
 
-                if (var1.method_34582("EnableChromatic") != null) {
-                    var1.method_34582("EnableChromatic").method_35649(this.id_2306.id_0179() ? 1 : 0);
+                if (var1.getUniform("EnableChromatic") != null) {
+                    var1.getUniform("EnableChromatic").set(this.id_2306.id_0179() ? 1 : 0);
                 }
             }
 
             if (this.id_6558()) {
                 Color var9 = this.id_6550(null);
-                if (var1.method_34582("SmokeColor") != null) {
-                    var1.method_34582("SmokeColor")
-                        .method_1249(
+                if (var1.getUniform("SmokeColor") != null) {
+                    var1.getUniform("SmokeColor")
+                        .set(
                             var9.getRed() / 255.0F,
                             var9.getGreen() / 255.0F,
                             var9.getBlue() / 255.0F
                         );
                 }
 
-                if (var1.method_34582("SmokeIntensity") != null) {
-                    var1.method_34582("SmokeIntensity").method_1251(this.id_6532.id_0175());
+                if (var1.getUniform("SmokeIntensity") != null) {
+                    var1.getUniform("SmokeIntensity").set(this.id_6532.id_0175());
                 }
             }
         }
@@ -411,9 +411,9 @@ public class ChamsModule extends ModuleBase {
         return var0.id_0175();
     }
 
-    public class_4597 id_6567(class_4597 var1, class_10055 var2) {
+    public VertexConsumerProvider id_6567(VertexConsumerProvider var1, PlayerEntityRenderState var2) {
         int var3 = 0;
-        class_4597 var4 = null;
+        VertexConsumerProvider var4 = null;
 
         block1: {
             if (var1 != null) {
@@ -541,16 +541,16 @@ public class ChamsModule extends ModuleBase {
         return this.id_6502.id_0343() == this.id_6503;
     }
 
-    public boolean id_6260(class_10055 var1) {
+    public boolean id_6260(PlayerEntityRenderState var1) {
         return this.Cls_180(var1) && this.id_0408.id_0179();
     }
 
-    public boolean Cls_180(class_10055 var1) {
+    public boolean Cls_180(PlayerEntityRenderState var1) {
         if (this.id_0007() && var1 != null) {
             Cls_370 var2 = (Cls_370)this.Cls_146.get(var1);
             if (var2 == null) {
                 return false;
-            } else if (var2.self() && mc.field_1724 != null && mc.field_1690.method_31044().method_31034()) {
+            } else if (var2.self() && mc.player != null && mc.options.getPerspective().isFirstPerson()) {
                 return false;
             } else if (this.id_2763.id_0343() == this.id_6506) {
                 return !var2.friend();
@@ -562,7 +562,7 @@ public class ChamsModule extends ModuleBase {
         }
     }
 
-    public boolean id_2982(class_10055 var1) {
+    public boolean id_2982(PlayerEntityRenderState var1) {
         return this.Cls_180(var1) && this.id_6508.id_0179();
     }
 
@@ -594,8 +594,8 @@ public class ChamsModule extends ModuleBase {
         return this.id_6502.id_0343() == this.id_1934;
     }
 
-    public class_4597 id_6578(class_4597 var1, class_10055 var2) {
-        class_4597 var3 = null;
+    public VertexConsumerProvider id_6578(VertexConsumerProvider var1, PlayerEntityRenderState var2) {
+        VertexConsumerProvider var3 = null;
 
         block1: {
             if (var1 != null) {
@@ -615,13 +615,13 @@ public class ChamsModule extends ModuleBase {
         return this.id_6574() || id_6580(this);
     }
 
-    private class_4588 id_6569(class_4597 var1, int var2, class_1921 var3) {
-        class_2960 var4 = id_0315.getTexture(var3);
-        class_1921 var5 = var4 == null ? var3 : (this.id_6576() ? id_0315.getChamsThroughWalls(var4) : id_0315.getChamsNormal(var4));
+    private VertexConsumer id_6569(VertexConsumerProvider var1, int var2, RenderLayer var3) {
+        Identifier var4 = id_0315.getTexture(var3);
+        RenderLayer var5 = var4 == null ? var3 : (this.id_6576() ? id_0315.getChamsThroughWalls(var4) : id_0315.getChamsNormal(var4));
         return new id_6581(var1.getBuffer(var5), var2);
     }
 
-    public int id_6582(class_10055 var1) {
+    public int id_6582(PlayerEntityRenderState var1) {
         if (this.id_6549()) {
             return 16777215;
         }
@@ -632,13 +632,13 @@ public class ChamsModule extends ModuleBase {
         return var4.Cls_623();
     }
 
-    private class_4588 id_6579(class_4597 var1, class_1921 var2) {
+    private VertexConsumer id_6579(VertexConsumerProvider var1, RenderLayer var2) {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
-        class_2960 var3 = id_0315.getTexture(var2);
-        class_1921 var4 = var3 == null ? var2 : id_0315.getDepthOnlyLayer(var3, this.id_6576());
+        Identifier var3 = id_0315.getTexture(var2);
+        RenderLayer var4 = var3 == null ? var2 : id_0315.getDepthOnlyLayer(var3, this.id_6576());
         return var1.getBuffer(var4);
     }
 
@@ -655,23 +655,23 @@ public class ChamsModule extends ModuleBase {
         return var1;
     }
 
-    private static void id_6559(class_284 var0, float var1) {
-        var0.method_1251(var1);
+    private static void id_6559(GlUniform var0, float var1) {
+        var0.set(var1);
     }
 
-    private class_4588 id_6583(float var1, class_10055 var2, class_4597 var3, class_1921 var4) {
-        class_2960 var5 = id_0315.getTexture(var4);
-        class_1921 var6 = var5 == null ? var4 : id_0315.getReflectionLayer(var5, this.id_6584(), this.id_6576(), var1);
+    private VertexConsumer id_6583(float var1, PlayerEntityRenderState var2, VertexConsumerProvider var3, RenderLayer var4) {
+        Identifier var5 = id_0315.getTexture(var4);
+        RenderLayer var6 = var5 == null ? var4 : id_0315.getReflectionLayer(var5, this.id_6584(), this.id_6576(), var1);
         int var7 = this.id_6585(var2);
         return new id_6581(var3.getBuffer(var6), var7);
     }
 
-    public class_4597 id_6586(class_4597 var1, class_10055 var2) {
+    public VertexConsumerProvider id_6586(VertexConsumerProvider var1, PlayerEntityRenderState var2) {
         return this.id_6587(var1, var2, 0.0F);
     }
 
-    public class_4597 id_6587(class_4597 var1, class_10055 var2, float var3) {
-        class_4597 var4 = null;
+    public VertexConsumerProvider id_6587(VertexConsumerProvider var1, PlayerEntityRenderState var2, float var3) {
+        VertexConsumerProvider var4 = null;
 
         block1: {
             if (var1 != null) {
@@ -687,20 +687,20 @@ public class ChamsModule extends ModuleBase {
         return var4;
     }
 
-    public int id_6585(class_10055 var1) {
+    public int id_6585(PlayerEntityRenderState var1) {
         Color var2 = id_6588(this, var1);
         float var3 = var2.getAlpha() / Float.intBitsToFloat(id_6589(865389982) ^ 986458572);
         Cls_349 var4 = Cls_349.id_1261(var2.getRGB()).id_0249(id_6234(this.id_6512) * var3);
         return var4.Cls_623();
     }
 
-    public void id_6590(class_4587 var1, class_591 var2, class_10055 var3) {
+    public void id_6590(MatrixStack var1, PlayerEntityModel var2, PlayerEntityRenderState var3) {
         if (this.id_2982(var3) && var2 != null) {
             this.id_6591(var1, var2, var3);
         }
     }
 
-    private void id_6591(class_4587 var1, class_572 var2, class_10055 var3) {
+    private void id_6591(MatrixStack var1, BipedEntityModel var2, PlayerEntityRenderState var3) {
         if (this.id_6549()) {
             this.id_6592(var1, var2, var3);
         } else if (this.id_6574()) {
@@ -713,11 +713,11 @@ public class ChamsModule extends ModuleBase {
     }
 
     public int id_0962() {
-        return this.id_6535 != null ? this.id_6535.method_30277() : -1;
+        return this.id_6535 != null ? this.id_6535.getColorAttachment() : -1;
     }
 
-    public class_10156 id_6278() {
-        class_10156 var1 = null;
+    public ShaderProgramKey id_6278() {
+        ShaderProgramKey var1 = null;
 
         if (!this.id_6556()) {
             if (this.id_6575()) {
@@ -735,7 +735,7 @@ public class ChamsModule extends ModuleBase {
     }
 
     private boolean Cls_538() {
-        class_276 var1 = mc.method_1522();
+        Framebuffer var1 = mc.getFramebuffer();
         if (var1 == null) {
             return false;
         }
@@ -745,27 +745,27 @@ public class ChamsModule extends ModuleBase {
             return true;
         }
 
-        this.id_6595(var1.field_1482, var1.field_1481);
-        this.id_6535.method_1235(false);
-        GL30.glBindFramebuffer(36008, var1.field_1476);
+        this.id_6595(var1.textureWidth, var1.textureHeight);
+        this.id_6535.beginWrite(false);
+        GL30.glBindFramebuffer(36008, var1.fbo);
         GL30.glBlitFramebuffer(
             0,
             0,
-            var1.field_1482,
-            var1.field_1481,
+            var1.textureWidth,
+            var1.textureHeight,
             0,
             0,
-            this.id_6535.field_1482,
-            this.id_6535.field_1481,
+            this.id_6535.textureWidth,
+            this.id_6535.textureHeight,
             16384,
             9729
         );
-        var1.method_1235(false);
+        var1.beginWrite(false);
         this.id_6536 = var2;
         return true;
     }
 
-    private Color id_6550(class_10055 var1) {
+    private Color id_6550(PlayerEntityRenderState var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
@@ -783,31 +783,31 @@ public class ChamsModule extends ModuleBase {
         }
     }
 
-    private void id_6596(class_4587 var1, class_630 var2, int var3, int var4, boolean var5, float var6, float var7) {
-        if (var2 != null && !var2.field_38456 && var2.field_3665) {
-            var1.method_22903();
-            var2.method_22703(var1);
-            class_4665 var8 = var1.method_23760();
+    private void id_6596(MatrixStack var1, ModelPart var2, int var3, int var4, boolean var5, float var6, float var7) {
+        if (var2 != null && !var2.hidden && var2.visible) {
+            var1.push();
+            var2.rotate(var1);
+            Entry var8 = var1.peek();
 
-            for (class_628 var10 : this.id_6545(var2)) {
-                float var11 = var10.field_3645 / 16.0F - var7;
-                float var12 = var10.field_3644 / 16.0F - var7;
-                float var13 = var10.field_3643 / 16.0F - var7;
-                float var14 = var10.field_3648 / 16.0F + var7;
-                float var15 = var10.field_3647 / 16.0F + var7;
-                float var16 = var10.field_3646 / 16.0F + var7;
+            for (Cuboid var10 : this.id_6545(var2)) {
+                float var11 = var10.minX / 16.0F - var7;
+                float var12 = var10.minY / 16.0F - var7;
+                float var13 = var10.minZ / 16.0F - var7;
+                float var14 = var10.maxX / 16.0F + var7;
+                float var15 = var10.maxY / 16.0F + var7;
+                float var16 = var10.maxZ / 16.0F + var7;
                 this.id_3625(var8, var11, var12, var13, var14, var15, var16, var3, var4, var5, var6);
             }
 
-            for (class_630 var18 : this.id_6547(var2)) {
+            for (ModelPart var18 : this.id_6547(var2)) {
                 this.id_6596(var1, var18, var3, var4, var5, var6, var7);
             }
 
-            var1.method_22909();
+            var1.pop();
         }
     }
 
-    private void id_3625(class_4665 var1, float var2, float var3, float var4, float var5, float var6, float var7, int var8, int var9, boolean var10, float var11) {
+    private void id_3625(Entry var1, float var2, float var3, float var4, float var5, float var6, float var7, int var8, int var9, boolean var10, float var11) {
         int var12 = var8 >> 24 & 0xFF;
         int var13 = var8 >> 16 & 0xFF;
         int var14 = var8 >> 8 & 0xFF;
@@ -816,7 +816,7 @@ public class ChamsModule extends ModuleBase {
         int var17 = var9 >> 16 & 0xFF;
         int var18 = var9 >> 8 & 0xFF;
         int var19 = var9 & 0xFF;
-        Matrix4f var20 = var1.method_23761();
+        Matrix4f var20 = var1.getPositionMatrix();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableCull();
@@ -830,40 +830,40 @@ public class ChamsModule extends ModuleBase {
         GL11.glEnable(32823);
         GL11.glPolygonOffset(-1.0F, -1.0F);
         RenderSystem.depthMask(false);
-        RenderSystem.setShader(class_10142.field_53876);
-        class_287 var21 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
-        var21.method_22918(var20, var2, var3, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var3, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var3, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var3, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var6, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var6, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var6, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var6, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var3, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var6, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var6, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var3, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var3, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var3, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var6, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var6, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var3, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var3, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var6, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var2, var6, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var3, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var6, var4).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var6, var7).method_1336(var17, var18, var19, var16);
-        var21.method_22918(var20, var5, var3, var7).method_1336(var17, var18, var19, var16);
-        class_286.method_43433(var21.method_60800());
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        BufferBuilder var21 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        var21.vertex(var20, var2, var3, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var3, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var3, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var3, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var6, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var6, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var6, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var6, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var3, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var6, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var6, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var3, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var3, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var3, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var6, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var6, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var3, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var3, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var6, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var2, var6, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var3, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var6, var4).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var6, var7).color(var17, var18, var19, var16);
+        var21.vertex(var20, var5, var3, var7).color(var17, var18, var19, var16);
+        BufferRenderer.drawWithGlobalProgram(var21.end());
         RenderSystem.depthMask(true);
         if (var11 > 0.0F) {
             GL11.glPolygonOffset(-2.0F, -2.0F);
             GL11.glEnable(2848);
-            RenderSystem.setShader(class_10142.field_53876);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
             RenderSystem.lineWidth(var11);
-            class_287 var22 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+            BufferBuilder var22 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
             this.id_6597(var22, var1, var2, var3, var4, var5, var3, var4, var13, var14, var15, var12);
             this.id_6597(var22, var1, var5, var3, var4, var5, var3, var7, var13, var14, var15, var12);
             this.id_6597(var22, var1, var5, var3, var7, var2, var3, var7, var13, var14, var15, var12);
@@ -876,7 +876,7 @@ public class ChamsModule extends ModuleBase {
             this.id_6597(var22, var1, var5, var3, var4, var5, var6, var4, var13, var14, var15, var12);
             this.id_6597(var22, var1, var5, var3, var7, var5, var6, var7, var13, var14, var15, var12);
             this.id_6597(var22, var1, var2, var3, var7, var2, var6, var7, var13, var14, var15, var12);
-            class_286.method_43433(var22.method_60800());
+            BufferRenderer.drawWithGlobalProgram(var22.end());
             RenderSystem.lineWidth(1.0F);
             GL11.glDisable(2848);
             GL11.glDisable(32823);
@@ -893,7 +893,7 @@ public class ChamsModule extends ModuleBase {
         RenderSystem.disableBlend();
     }
 
-    private List<class_628> id_6545(class_630 var1) {
+    private List<Cuboid> id_6545(ModelPart var1) {
         List var2 = (List)id_6538.get(var1);
         if (var2 != null) {
             return var2;
@@ -913,16 +913,16 @@ public class ChamsModule extends ModuleBase {
         }
     }
 
-    public void id_3290(class_4587 var1, class_572 var2, class_10055 var3) {
+    public void id_3290(MatrixStack var1, BipedEntityModel var2, PlayerEntityRenderState var3) {
         if (this.id_6260(var3) && var2 != null) {
             this.id_6591(var1, var2, var3);
         }
     }
 
-    private void id_6546(class_4665 var1, float var2, float var3, float var4, float var5, float var6, float var7, boolean var8, int var9, Color var10, float var11) {
+    private void id_6546(Entry var1, float var2, float var3, float var4, float var5, float var6, float var7, boolean var8, int var9, Color var10, float var11) {
         if (this.id_6535 != null && var9 > 0) {
-            if (mc.method_1561().field_4686 != null) {
-                class_243 var12 = mc.method_1561().field_4686.method_19326();
+            if (mc.getEntityRenderDispatcher().camera != null) {
+                Vec3d var12 = mc.getEntityRenderDispatcher().camera.getPos();
                 Cls_804 var13 = this.id_6598(var1, var2, var3, var4, var12);
                 Cls_804 var14 = this.id_6598(var1, var2, var3, var7, var12);
                 Cls_804 var15 = this.id_6598(var1, var2, var6, var4, var12);
@@ -944,11 +944,11 @@ public class ChamsModule extends ModuleBase {
                 GL11.glEnable(32823);
                 GL11.glPolygonOffset(-1.2F, -1.2F);
                 RenderSystem.depthMask(false);
-                RenderSystem.setShaderTexture(0, this.id_6535.method_30277());
-                class_5944 var21 = RenderSystem.setShader(this.id_6278());
+                RenderSystem.setShaderTexture(0, this.id_6535.getColorAttachment());
+                ShaderProgram var21 = RenderSystem.setShader(this.id_6278());
                 this.id_2120(var21, var10, var11);
-                class_287 var22 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
-                Matrix4f var23 = var1.method_23761();
+                BufferBuilder var22 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+                Matrix4f var23 = var1.getPositionMatrix();
                 boolean var24 = false;
                 var24 |= this.id_6599(var22, var23, var13, var17, var18, var14, var10, var9);
                 var24 |= this.id_6599(var22, var23, var15, var16, var20, var19, var10, var9);
@@ -957,9 +957,9 @@ public class ChamsModule extends ModuleBase {
                 var24 |= this.id_6599(var22, var23, var13, var14, var16, var15, var10, var9);
                 var24 |= this.id_6599(var22, var23, var17, var19, var20, var18, var10, var9);
                 if (var24) {
-                    class_286.method_43433(var22.method_60800());
+                    BufferRenderer.drawWithGlobalProgram(var22.end());
                 } else {
-                    class_9801 var25 = var22.method_60794();
+                    BuiltBuffer var25 = var22.endNullable();
                     if (var25 != null) {
                         var25.close();
                     }
@@ -980,7 +980,7 @@ public class ChamsModule extends ModuleBase {
         }
     }
 
-    private void id_6593(class_4587 var1, class_572 var2, class_10055 var3) {
+    private void id_6593(MatrixStack var1, BipedEntityModel var2, PlayerEntityRenderState var3) {
         boolean var4 = !this.id_6534.id_0179();
         float var5 = this.id_5372.id_0175();
         int var6 = Math.max(1, Math.round(this.id_6516.id_0175()));
@@ -998,18 +998,18 @@ public class ChamsModule extends ModuleBase {
             Color var11 = this.id_6550(var3);
             int var12 = Cls_349.id_1261(var11.getRGB()).id_0249(var9).Cls_623();
             int var13 = Cls_349.id_1261(var11.getRGB()).id_0249(var10).Cls_623();
-            this.id_6596(var1, var2.field_3398, var12, var13, var4, var5, var8);
-            this.id_6596(var1, var2.field_3391, var12, var13, var4, var5, var8);
-            this.id_6596(var1, var2.field_3401, var12, var13, var4, var5, var8);
-            this.id_6596(var1, var2.field_27433, var12, var13, var4, var5, var8);
-            this.id_6596(var1, var2.field_3392, var12, var13, var4, var5, var8);
-            this.id_6596(var1, var2.field_3397, var12, var13, var4, var5, var8);
+            this.id_6596(var1, var2.head, var12, var13, var4, var5, var8);
+            this.id_6596(var1, var2.body, var12, var13, var4, var5, var8);
+            this.id_6596(var1, var2.rightArm, var12, var13, var4, var5, var8);
+            this.id_6596(var1, var2.leftArm, var12, var13, var4, var5, var8);
+            this.id_6596(var1, var2.rightLeg, var12, var13, var4, var5, var8);
+            this.id_6596(var1, var2.leftLeg, var12, var13, var4, var5, var8);
         }
 
         GL11.glDisable(2960);
     }
 
-    private void id_6592(class_4587 var1, class_572 var2, class_10055 var3) {
+    private void id_6592(MatrixStack var1, BipedEntityModel var2, PlayerEntityRenderState var3) {
         if (this.Cls_538()) {
             boolean var4 = !this.id_6534.id_0179();
             int var5 = Math.max(1, Math.round(this.id_6516.id_0175()));
@@ -1025,19 +1025,19 @@ public class ChamsModule extends ModuleBase {
             for (int var8 = 0; var8 < var5; var8++) {
                 float var9 = var8 * 0.011F;
                 int var10 = Math.max(24, Math.round(this.id_6512.id_0175() / (1.0F + var8 * 0.95F)));
-                this.id_6544(var1, var2.field_3398, var4, var9, var10, var6, var7);
-                this.id_6544(var1, var2.field_3391, var4, var9, var10, var6, var7);
-                this.id_6544(var1, var2.field_3401, var4, var9, var10, var6, var7);
-                this.id_6544(var1, var2.field_27433, var4, var9, var10, var6, var7);
-                this.id_6544(var1, var2.field_3392, var4, var9, var10, var6, var7);
-                this.id_6544(var1, var2.field_3397, var4, var9, var10, var6, var7);
+                this.id_6544(var1, var2.head, var4, var9, var10, var6, var7);
+                this.id_6544(var1, var2.body, var4, var9, var10, var6, var7);
+                this.id_6544(var1, var2.rightArm, var4, var9, var10, var6, var7);
+                this.id_6544(var1, var2.leftArm, var4, var9, var10, var6, var7);
+                this.id_6544(var1, var2.rightLeg, var4, var9, var10, var6, var7);
+                this.id_6544(var1, var2.leftLeg, var4, var9, var10, var6, var7);
             }
 
             GL11.glDisable(2960);
         }
     }
 
-    private List<class_630> id_6547(class_630 var1) {
+    private List<ModelPart> id_6547(ModelPart var1) {
         List var2 = (List)id_6539.get(var1);
         if (var2 != null) {
             return var2;
@@ -1053,7 +1053,7 @@ public class ChamsModule extends ModuleBase {
                 ArrayList var4 = new ArrayList(var3.size());
 
                 for (Object var6 : var3.values()) {
-                    if (var6 instanceof class_630 var7) {
+                    if (var6 instanceof ModelPart var7) {
                         var4.add(var7);
                     }
                 }
@@ -1088,7 +1088,7 @@ public class ChamsModule extends ModuleBase {
         return var1;
     }
 
-    private boolean id_6599(class_287 var1, Matrix4f var2, Cls_804 var3, Cls_804 var4, Cls_804 var5, Cls_804 var6, Color var7, int var8) {
+    private boolean id_6599(BufferBuilder var1, Matrix4f var2, Cls_804 var3, Cls_804 var4, Cls_804 var5, Cls_804 var6, Color var7, int var8) {
         int var9 = 0;
         int var10 = 0;
         int var11 = 0;
@@ -1103,14 +1103,14 @@ public class ChamsModule extends ModuleBase {
                             var9 = var7.getRed();
                             var10 = var7.getGreen();
                             var11 = var7.getBlue();
-                            var12 = class_3532.method_15340(var8, 0, 255) << 24
+                            var12 = MathHelper.clamp(var8, 0, 255) << 24
                                 | var9 << 16
                                 | var10 << (8)
                                 | var11;
-                            var1.method_22918(var2, var3.x(), var3.y(), var3.z()).method_22913(var5.u(), var5.v()).method_39415(var12);
-                            var1.method_22918(var2, var4.x(), var4.y(), var4.z()).method_22913(var6.u(), var6.v()).method_39415(var12);
-                            var1.method_22918(var2, var5.x(), var5.y(), var5.z()).method_22913(var3.u(), var3.v()).method_39415(var12);
-                            var1.method_22918(var2, var6.x(), var6.y(), var6.z()).method_22913(var4.u(), var4.v()).method_39415(var12);
+                            var1.vertex(var2, var3.x(), var3.y(), var3.z()).texture(var5.u(), var5.v()).color(var12);
+                            var1.vertex(var2, var4.x(), var4.y(), var4.z()).texture(var6.u(), var6.v()).color(var12);
+                            var1.vertex(var2, var5.x(), var5.y(), var5.z()).texture(var3.u(), var3.v()).color(var12);
+                            var1.vertex(var2, var6.x(), var6.y(), var6.z()).texture(var4.u(), var4.v()).color(var12);
                             var13 = true;
                             break block1;
                         }
@@ -1124,27 +1124,27 @@ public class ChamsModule extends ModuleBase {
         return var13;
     }
 
-    private Cls_804 id_6598(class_4665 var1, float var2, float var3, float var4, class_243 var5) {
-        Vector3f var6 = var1.method_23761().transformPosition(var2, var3, var4, new Vector3f());
-        double var7 = var6.x + var5.field_1352;
-        double var9 = var6.y + var5.field_1351;
-        double var11 = var6.z + var5.field_1350;
+    private Cls_804 id_6598(Entry var1, float var2, float var3, float var4, Vec3d var5) {
+        Vector3f var6 = var1.getPositionMatrix().transformPosition(var2, var3, var4, new Vector3f());
+        double var7 = var6.x + var5.x;
+        double var9 = var6.y + var5.y;
+        double var11 = var6.z + var5.z;
         Vector2f var13 = Cls_047.id_0701(var7, var9, var11);
         return !this.id_6601(var13) ? new Cls_804(var2, var3, var4, 0.0F, 0.0F, false) : new Cls_804(var2, var3, var4, this.id_2485(var13), this.id_6602(var13), true);
     }
 
     private void id_6597(
-        class_287 var1, class_4665 var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9, int var10, int var11, int var12
+        BufferBuilder var1, Entry var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9, int var10, int var11, int var12
     ) {
         float var13 = var6 - var3;
         float var14 = var7 - var4;
         float var15 = var8 - var5;
         float var16 = (float)Math.sqrt(var13 * var13 + var14 * var14 + var15 * var15);
         if (var16 != 0.0F) {
-            Vector3f var17 = var2.method_56820(var13 / var16, var14 / var16, var15 / var16, new Vector3f());
-            Matrix4f var18 = var2.method_23761();
-            var1.method_22918(var18, var3, var4, var5).method_1336(var9, var10, var11, var12).method_22914(var17.x, var17.y, var17.z);
-            var1.method_22918(var18, var6, var7, var8).method_1336(var9, var10, var11, var12).method_22914(var17.x, var17.y, var17.z);
+            Vector3f var17 = var2.transformNormal(var13 / var16, var14 / var16, var15 / var16, new Vector3f());
+            Matrix4f var18 = var2.getPositionMatrix();
+            var1.vertex(var18, var3, var4, var5).color(var9, var10, var11, var12).normal(var17.x, var17.y, var17.z);
+            var1.vertex(var18, var6, var7, var8).color(var9, var10, var11, var12).normal(var17.x, var17.y, var17.z);
         }
     }
 
@@ -1152,15 +1152,15 @@ public class ChamsModule extends ModuleBase {
         if (Cls_834.id_0021()) {
             block1: {
                 if (this.id_6535 == null) {
-                    this.id_6535 = new class_6367(var1, var2, false);
+                    this.id_6535 = new SimpleFramebuffer(var1, var2, false);
                 } else {
-                    if (this.id_6535.field_1482 == var1) {
-                        if (this.id_6535.field_1481 == var2) {
+                    if (this.id_6535.textureWidth == var1) {
+                        if (this.id_6535.textureHeight == var2) {
                             break block1;
                         }
                     }
 
-                    this.id_6535.method_1234(var1, var2);
+                    this.id_6535.resize(var1, var2);
                 }
             }
 
@@ -1177,7 +1177,7 @@ public class ChamsModule extends ModuleBase {
         }
 
         if (this.id_6535 != null) {
-            this.id_6535.method_1238();
+            this.id_6535.delete();
             this.id_6535 = null;
         }
 
@@ -1197,16 +1197,16 @@ public class ChamsModule extends ModuleBase {
     }
 
     private float id_2485(Vector2f var1) {
-        float var2 = Math.max(1.0F, mc.method_22683().method_4486());
-        return class_3532.method_15363(var1.x / var2, 0.0F, 1.0F);
+        float var2 = Math.max(1.0F, mc.getWindow().getScaledWidth());
+        return MathHelper.clamp(var1.x / var2, 0.0F, 1.0F);
     }
 
     private float id_6602(Vector2f var1) {
         float var2 = 0.0F;
 
         if (Cls_834.id_0021()) {
-            var2 = Math.max(1.0F, mc.method_22683().method_4502());
-            return class_3532.method_15363(1.0F - var1.y / var2, 0.0F, 1.0F);
+            var2 = Math.max(1.0F, mc.getWindow().getScaledHeight());
+            return MathHelper.clamp(1.0F - var1.y / var2, 0.0F, 1.0F);
         }
 
         Cls_834.id_0022();
@@ -1214,16 +1214,16 @@ public class ChamsModule extends ModuleBase {
     }
 
     private long id_6594() {
-        long var1 = mc.field_1687 != null ? mc.field_1687.method_8510() : 0L;
-        int var3 = Math.round(mc.method_61966().method_60637(false) * 10000.0F);
+        long var1 = mc.world != null ? mc.world.getTime() : 0L;
+        int var3 = Math.round(mc.getRenderTickCounter().getTickDelta(false) * 10000.0F);
         return var1 << 16 ^ var3 & (65535L);
     }
 
-    private static int id_6568(ChamsModule var0, class_10055 var1) {
+    private static int id_6568(ChamsModule var0, PlayerEntityRenderState var1) {
         return var0.id_6585(var1);
     }
 
-    private static Color id_6588(ChamsModule var0, class_10055 var1) {
+    private static Color id_6588(ChamsModule var0, PlayerEntityRenderState var1) {
         return var0.id_6550(var1);
     }
 
@@ -1255,16 +1255,16 @@ public class ChamsModule extends ModuleBase {
         return var0.getGreen();
     }
 
-    private static class_284 id_6553(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform id_6553(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
     private static int id_6554(int var0) {
         return Integer.reverse(var0);
     }
 
-    private static class_284 id_5393(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform id_5393(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
     private static boolean id_6557(ChamsModule var0) {
@@ -1279,12 +1279,12 @@ public class ChamsModule extends ModuleBase {
         return id_6543(var0, var1, var2, var3);
     }
 
-    private static class_284 id_6566(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform id_6566(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
-    private static class_284 id_6561(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform id_6561(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
     private static boolean id_6560(ChamsModule var0) {
@@ -1295,8 +1295,8 @@ public class ChamsModule extends ModuleBase {
         return id_6543(var0, var1, var2, var3);
     }
 
-    private static class_284 id_6564(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform id_6564(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
     private static String id_6606(String var0, int var1, int var2, int var3) {
@@ -1315,7 +1315,7 @@ public class ChamsModule extends ModuleBase {
         return id_6543(var0, var1, var2, var3);
     }
 
-    private static void Cls_642(class_284 var0, float var1) {
-        var0.method_1251(var1);
+    private static void Cls_642(GlUniform var0, float var1) {
+        var0.set(var1);
     }
 }

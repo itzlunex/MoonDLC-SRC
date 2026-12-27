@@ -36,7 +36,7 @@ public class NoWebModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && id_2373.id_4439() && !this.id_4999()) {
+        if (mc.player != null && id_2373.id_4439() && !this.id_4999()) {
             double var2 = this.id_4991.id_0175();
             double var4 = Math.max(
                 0.18,
@@ -54,13 +54,13 @@ public class NoWebModule extends ModuleBase {
                 var8 = var12[1];
             }
 
-            if (mc.field_1690.field_1903.method_1434()) {
+            if (mc.options.jumpKey.isPressed()) {
                 var10 = var4;
-            } else if (mc.field_1690.field_1832.method_1434()) {
+            } else if (mc.options.sneakKey.isPressed()) {
                 var10 = -var4;
             }
 
-            mc.field_1724.method_18800(var6, var10, var8);
+            mc.player.setVelocity(var6, var10, var8);
         }
     }
 

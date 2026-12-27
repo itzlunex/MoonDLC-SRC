@@ -1,28 +1,28 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1921;
-import net.minecraft.class_2960;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.Identifier;
 
 public final class id_0315 {
     private id_0315() {}
 
-    public static class_1921 getChamsThroughWalls(class_2960 id) {
-        return class_1921.method_23578(id);
+    public static RenderLayer getChamsThroughWalls(Identifier id) {
+        return RenderLayer.getEntityCutoutNoCull(id);
     }
 
-    public static class_1921 getChamsNormal(class_2960 id) {
-        return class_1921.method_23578(id);
+    public static RenderLayer getChamsNormal(Identifier id) {
+        return RenderLayer.getEntityCutoutNoCull(id);
     }
 
-    public static class_2960 getTexture(Object obj) {
+    public static Identifier getTexture(Object obj) {
         return null;
     }
 
-    public static class_1921 getDepthOnlyLayer(class_2960 id, Object a) {
-        return class_1921.method_23578(id);
+    public static RenderLayer getDepthOnlyLayer(Identifier id, Object a) {
+        return RenderLayer.getEntityCutoutNoCull(id);
     }
 
-    public static class_1921 getReflectionLayer(class_2960 id, Object a, Object b, Object c) {
-        return class_1921.method_23578(id);
+    public static RenderLayer getReflectionLayer(Identifier id, Object a, Object b, Object c) {
+        return RenderLayer.getEntityCutoutNoCull(id);
     }
 }

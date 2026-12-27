@@ -17,8 +17,8 @@ public class TimerModule extends ModuleBase {
     }
 
     private void id_9412(Cls_024 var1) {
-        if (mc.field_1724 != null) {
-            if (mc.field_1687 != null) {
+        if (mc.player != null) {
+            if (mc.world != null) {
                 Cls_557.id_5332(this.id_6809.id_0175());
                 return;
             }

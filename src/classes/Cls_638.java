@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Objects;
 import java.util.SplittableRandom;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_638 {
     private static final Cls_147 id_9632 = Cls_147.defaultConfig();
@@ -33,7 +33,7 @@ public final class Cls_638 {
             Cls_834.id_0022();
         }
 
-        var2 = var1 * this.id_0564.wristPitchCoupling() * class_3532.method_15374(this.id_9636);
+        var2 = var1 * this.id_0564.wristPitchCoupling() * MathHelper.sin(this.id_9636);
         return var2;
     }
 
@@ -110,7 +110,7 @@ public final class Cls_638 {
 
         var3.AntiBotModule--;
         float var8 = this.id_0564.gainAdjustmentPerTick();
-        var3.id_7902 = var3.id_7902 + class_3532.method_15363(var3.id_0646 - var3.id_7902, -var8, var8);
+        var3.id_7902 = var3.id_7902 + MathHelper.clamp(var3.id_0646 - var3.id_7902, -var8, var8);
         if (!var2) {
             return var3.id_7902;
         }
@@ -140,7 +140,7 @@ public final class Cls_638 {
 
     public void id_0404() {
         if (this.id_6454.nextDouble() < this.id_0564.wristUpdateChance()) {
-            this.id_9636 = class_3532.method_15363(
+            this.id_9636 = MathHelper.clamp(
                 this.id_9636 + this.id_9642(-this.id_0564.wristAngleChange(), this.id_0564.wristAngleChange()), -this.id_0564.wristLimit(), this.id_0564.wristLimit()
             );
         }
@@ -232,11 +232,11 @@ public final class Cls_638 {
     }
 
     private static float id_9644(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static float id_9646(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     public void id_0426() {

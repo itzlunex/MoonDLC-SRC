@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
 import java.util.concurrent.CopyOnWriteArrayList;
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_321 {
     public static CopyOnWriteArrayList<Cls_473> id_5767 = new CopyOnWriteArrayList<>();
@@ -20,7 +20,7 @@ public class Cls_321 {
     }
 
     private static void id_5771(
-        class_4587 var0,
+        MatrixStack var0,
         float var1,
         float var2,
         float var3,
@@ -72,7 +72,7 @@ public class Cls_321 {
         id_5768();
     }
 
-    public static void id_5773(class_4587 var0, float var1, float var2) {
+    public static void id_5773(MatrixStack var0, float var1, float var2) {
         float var3 = HUDModule.id_4128();
         Cls_148 var4 = Cls_121.id_1890;
         float var5 = 6.8F * var3;
@@ -94,7 +94,7 @@ public class Cls_321 {
         id_5768();
     }
 
-    public static void id_5774(class_4587 var0, float var1, float var2) {
+    public static void id_5774(MatrixStack var0, float var1, float var2) {
         if (!id_5767.isEmpty()) {
             float var3 = HUDModule.id_4128();
             float var4 = var2;

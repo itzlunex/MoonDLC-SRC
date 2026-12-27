@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_1542;
-import net.minecraft.class_243;
+import net.minecraft.entity.ItemEntity;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_748 {
-    public final List<class_1542> id_6807;
-    public final class_243 id_6856;
+    public final List<ItemEntity> id_6807;
+    public final Vec3d id_6856;
     public final double id_6857;
 
-    public Cls_748(List<class_1542> items, class_243 anchor, double distance) {
+    public Cls_748(List<ItemEntity> items, Vec3d anchor, double distance) {
         this.id_6807 = items;
         this.id_6856 = anchor;
         this.id_6857 = distance;
@@ -32,7 +32,7 @@ public final class Cls_748 {
         return java.util.Objects.hash(this.id_6807, this.id_6856, this.id_6857);
     }
 
-    public class_243 anchor() {
+    public Vec3d anchor() {
         return this.id_6856;
     }
 

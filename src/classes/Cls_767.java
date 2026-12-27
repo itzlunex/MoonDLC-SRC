@@ -1,11 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1309;
-import net.minecraft.class_241;
-import net.minecraft.class_2708;
-import net.minecraft.class_2828;
-import net.minecraft.class_3532;
-import net.minecraft.class_746;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec2f;
+import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.mixin.accessors.EntityAccessor;
 
 public class Cls_767 implements Cls_595 {
@@ -24,7 +24,7 @@ public class Cls_767 implements Cls_595 {
     }
 
     private float id_9956(float var1, float var2) {
-        return class_3532.method_15393(var1 - var2);
+        return MathHelper.wrapDegrees(var1 - var2);
     }
 
     private static Object Cls_588(Cls_389 var0) {
@@ -47,14 +47,14 @@ public class Cls_767 implements Cls_595 {
         if (!Cls_834.id_0021()) {
             id_8850();
             throw null;
-        } else if (mc.field_1724 == null) {
+        } else if (mc.player == null) {
             return Cls_356.id_6260;
         } else {
-            return this.id_7477 != null ? this.id_7477 : Cls_449.id_6030(id_11107(mc.field_1724));
+            return this.id_7477 != null ? this.id_7477 : Cls_449.id_6030(id_11107(mc.player));
         }
     }
 
-    private static Cls_356 id_7629(class_241 var0) {
+    private static Cls_356 id_7629(Vec2f var0) {
         return Cls_449.id_6030(var0);
     }
 
@@ -101,7 +101,7 @@ public class Cls_767 implements Cls_595 {
 
     private void id_11108(Cls_356 var1) {
         this.id_11102 = var1 == null
-            ? (this.id_7477 != null ? this.id_7477 : (mc.field_1724 != null ? new Cls_356(mc.field_1724.method_36454(), id_11109(mc.field_1724)) : Cls_356.id_6260))
+            ? (this.id_7477 != null ? this.id_7477 : (mc.player != null ? new Cls_356(mc.player.getYaw(), id_11109(mc.player)) : Cls_356.id_6260))
             : this.id_7477;
         this.id_7477 = var1;
     }
@@ -113,18 +113,18 @@ public class Cls_767 implements Cls_595 {
 
         if (var1.isSend()) {
             Cls_356 var2;
-            if (var1.packet() instanceof class_2828 var4) {
-                if (!var4.method_36172()) {
+            if (var1.packet() instanceof PlayerMoveC2SPacket var4) {
+                if (!var4.changesLook()) {
                     return;
                 }
 
-                var2 = new Cls_356(var4.method_12271(1.0F), var4.method_12270(1.0F));
+                var2 = new Cls_356(var4.getYaw(1.0F), var4.getPitch(1.0F));
             } else {
-                if (!(var1.packet() instanceof class_2708 var3)) {
+                if (!(var1.packet() instanceof PlayerPositionLookS2CPacket var3)) {
                     return;
                 }
 
-                var2 = new Cls_356(var3.comp_3228().comp_3150(), var3.comp_3228().comp_3151());
+                var2 = new Cls_356(var3.change().yaw(), var3.change().pitch());
             }
 
             if (!Cls_628.id_9597().id_9595()) {
@@ -134,7 +134,7 @@ public class Cls_767 implements Cls_595 {
     }
 
     private void id_8588(Cls_426 var1) {
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             this.id_10585();
             return;
         }
@@ -149,7 +149,7 @@ public class Cls_767 implements Cls_595 {
         throw null;
     }
 
-    public void id_8583(Cls_469 var1, class_1309 var2, Cls_642 var3, Cls_084 var4, Object var5) {
+    public void id_8583(Cls_469 var1, LivingEntity var2, Cls_642 var3, Cls_084 var4, Object var5) {
         this.id_11110(var3.id_4612(id_2500(var1), var1.vec(), var2, var5), var4, var5);
     }
 
@@ -165,19 +165,19 @@ public class Cls_767 implements Cls_595 {
 
         Cls_335 var2 = this.id_11106();
         if (var2 != null) {
-            Cls_356 var3 = id_7629(mc.field_1724.method_5802());
+            Cls_356 var3 = id_7629(mc.player.getRotationClient());
             Cls_335 var4 = (Cls_335)this.id_4218.id_4105();
             if (var4 == null) {
                 double var5 = id_11113(this, this.id_4666, var3);
                 if (var5 < var2.id_6031()) {
                     if (this.id_7477 != null) {
                         float var7 = Cls_009.id_0282();
-                        float var8 = id_11114(mc.field_1724) - this.id_7477.id_4529();
-                        float var9 = mc.field_1724.method_36455() - this.id_7477.id_6263();
+                        float var8 = id_11114(mc.player) - this.id_7477.id_4529();
+                        float var9 = mc.player.getPitch() - this.id_7477.id_6263();
                         long var10 = id_11115(var8 / var7);
                         long var12 = Math.round(var9 / var7);
-                        mc.field_1724.method_36456(this.id_7477.id_4529() + (float)var10 * var7);
-                        mc.field_1724.method_36457(id_11048(this.id_7477) + (float)var12 * var7);
+                        mc.player.setYaw(this.id_7477.id_4529() + (float)var10 * var7);
+                        mc.player.setPitch(id_11048(this.id_7477) + (float)var12 * var7);
                     }
 
                     this.id_11108(null);
@@ -189,8 +189,8 @@ public class Cls_767 implements Cls_595 {
             Cls_356 var16 = id_11116(id_11117(var2, this.id_7477 != null ? this.id_7477 : var3, var4 == null));
             this.id_11108(var16);
             if (var2.id_6029()) {
-                mc.field_1724.method_36456(var16.id_4529());
-                mc.field_1724.method_36457(var16.id_6263());
+                mc.player.setYaw(var16.id_4529());
+                mc.player.setPitch(var16.id_6263());
             }
 
             this.id_11083 = var2;
@@ -201,7 +201,7 @@ public class Cls_767 implements Cls_595 {
     }
 
     public void id_8683() {
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             this.id_11112(false);
             return;
         }
@@ -248,7 +248,7 @@ public class Cls_767 implements Cls_595 {
     }
 
     private double id_11125(Cls_356 var1, Cls_356 var2) {
-        return Math.hypot(class_3532.method_15379(this.id_9956(id_11126(var1), var2.id_4529())), id_11127(this.id_9956(var1.id_6263(), var2.id_6263())));
+        return Math.hypot(MathHelper.abs(this.id_9956(id_11126(var1), var2.id_4529())), id_11127(this.id_9956(var1.id_6263(), var2.id_6263())));
     }
 
     public void id_11128(Cls_356 var1) {
@@ -259,12 +259,12 @@ public class Cls_767 implements Cls_595 {
         this.id_7477 = var1;
     }
 
-    private static float id_11109(class_746 var0) {
-        return var0.method_36455();
+    private static float id_11109(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
-    private static class_241 id_11107(class_746 var0) {
-        return var0.method_5802();
+    private static Vec2f id_11107(ClientPlayerEntity var0) {
+        return var0.getRotationClient();
     }
 
     private static void id_2742(Cls_767 var0, Cls_335 var1, Cls_084 var2, Object var3) {
@@ -288,11 +288,11 @@ public class Cls_767 implements Cls_595 {
     }
 
     private static float id_11127(float var0) {
-        return class_3532.method_15379(var0);
+        return MathHelper.abs(var0);
     }
 
-    private static float id_11114(class_746 var0) {
-        return var0.method_36454();
+    private static float id_11114(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
     private static void id_11118(Cls_389 var0, int var1) {
@@ -320,10 +320,10 @@ public class Cls_767 implements Cls_595 {
     }
 
     public Cls_356 id_11131() {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return Cls_356.id_6260;
         } else {
-            return this.id_11102 != null ? this.id_11102 : Cls_449.id_6030(mc.field_1724.method_5802());
+            return this.id_11102 != null ? this.id_11102 : Cls_449.id_6030(mc.player.getRotationClient());
         }
     }
 }

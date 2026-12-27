@@ -3,15 +3,15 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.concurrent.CopyOnWriteArrayList;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.lwjgl.glfw.GLFW;
 import us.movy.moondlc.Moondlc;
@@ -138,7 +138,7 @@ public class ClickEffectModule extends ModuleBase {
         int var4 = (int)this.id_4642.id_0175();
         this.id_10226.removeIf(varE -> ClickEffectModule.id_9190(var2, var4, varE));
         if (!this.id_10226.isEmpty()) {
-            class_4587 var5 = var1.id_0821().method_51448();
+            MatrixStack var5 = var1.id_0821().getMatrices();
             float var6 = this.id_1518.id_0175();
 
             for (Cls_793 var8 : this.id_10226) {
@@ -158,36 +158,36 @@ public class ClickEffectModule extends ModuleBase {
                     float var19 = Math.max(0.5F, this.id_10836.id_0175() * (1.0F - var9));
                     Cls_097.id_1973(var5, var8.id_10851 - var10, var8.id_3370 - var10, var18, var18, var19, Cls_691.all(var10), var17);
                 } else if (this.Cls_533.id_0328()) {
-                    RenderSystem.setShader(class_10142.field_53880);
+                    RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
                     RenderSystem.setShaderTexture(0, Moondlc.id("textures/images/particles/bloom.png"));
                     RenderSystem.enableBlend();
                     RenderSystem.defaultBlendFunc();
-                    Matrix4f var25 = var5.method_23760().method_23761();
-                    class_287 var20 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+                    Matrix4f var25 = var5.peek().getPositionMatrix();
+                    BufferBuilder var20 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                     float var21 = var10;
                     int var22 = var17.Cls_623();
-                    var20.method_22918(var25, var8.id_10851 - var21, var8.id_3370 + var21, 0.0F).method_22913(0.0F, 1.0F).method_39415(var22);
-                    var20.method_22918(var25, var8.id_10851 + var21, var8.id_3370 + var21, 0.0F).method_22913(1.0F, 1.0F).method_39415(var22);
-                    var20.method_22918(var25, var8.id_10851 + var21, var8.id_3370 - var21, 0.0F).method_22913(1.0F, 0.0F).method_39415(var22);
-                    var20.method_22918(var25, var8.id_10851 - var21, var8.id_3370 - var21, 0.0F).method_22913(0.0F, 0.0F).method_39415(var22);
-                    class_286.method_43433(var20.method_60800());
+                    var20.vertex(var25, var8.id_10851 - var21, var8.id_3370 + var21, 0.0F).texture(0.0F, 1.0F).color(var22);
+                    var20.vertex(var25, var8.id_10851 + var21, var8.id_3370 + var21, 0.0F).texture(1.0F, 1.0F).color(var22);
+                    var20.vertex(var25, var8.id_10851 + var21, var8.id_3370 - var21, 0.0F).texture(1.0F, 0.0F).color(var22);
+                    var20.vertex(var25, var8.id_10851 - var21, var8.id_3370 - var21, 0.0F).texture(0.0F, 0.0F).color(var22);
+                    BufferRenderer.drawWithGlobalProgram(var20.end());
                 }
             }
         }
     }
 
     private void id_10844(Cls_024 var1) {
-        boolean var2 = GLFW.glfwGetMouseButton(mc.method_22683().method_4490(), 0) == 1;
+        boolean var2 = GLFW.glfwGetMouseButton(mc.getWindow().getHandle(), 0) == 1;
         if (var2 && !this.id_10843) {
             float var3;
             float var4;
-            if (mc.field_1755 == null) {
-                var3 = mc.method_22683().method_4486() / 2.0F;
-                var4 = mc.method_22683().method_4502() / 2.0F;
+            if (mc.currentScreen == null) {
+                var3 = mc.getWindow().getScaledWidth() / 2.0F;
+                var4 = mc.getWindow().getScaledHeight() / 2.0F;
             } else {
-                double var5 = mc.method_22683().method_4495();
-                var3 = (float)(mc.field_1729.method_1603() / var5);
-                var4 = (float)(mc.field_1729.method_1604() / var5);
+                double var5 = mc.getWindow().getScaleFactor();
+                var3 = (float)(mc.mouse.getX() / var5);
+                var4 = (float)(mc.mouse.getY() / var5);
             }
 
             this.id_10226.add(new Cls_793(var3, var4, System.currentTimeMillis()));
@@ -216,10 +216,10 @@ public class ClickEffectModule extends ModuleBase {
 
     private void id_9193(Cls_048 var1) {
         if (this.id_10838.id_0179()) {
-            class_1297 var2 = var1.id_0453();
-            if (var2 instanceof class_1309) {
-                float var3 = mc.method_22683().method_4486() / 2.0F;
-                float var4 = mc.method_22683().method_4502() / 2.0F;
+            Entity var2 = var1.id_0453();
+            if (var2 instanceof LivingEntity) {
+                float var3 = mc.getWindow().getScaledWidth() / 2.0F;
+                float var4 = mc.getWindow().getScaledHeight() / 2.0F;
                 this.id_10226.add(new Cls_793(var3, var4, System.currentTimeMillis()));
             }
         }

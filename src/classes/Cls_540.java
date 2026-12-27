@@ -14,24 +14,24 @@ import javax.sound.sampled.LineEvent.Type;
 import javazoom.jl.player.Player;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3298;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.resource.Resource;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_540 {
     private static final int Cls_692 = -1289887015;
     private static final int id_8746 = 912323919;
 
-    private static void id_8748(class_2960 var0) {
+    private static void id_8748(Identifier var0) {
         try {
-            Optional var1 = class_310.method_1551().method_1478().method_14486(var0);
+            Optional var1 = MinecraftClient.getInstance().getResourceManager().getResource(var0);
             if (var1.isEmpty()) {
                 System.err.println("Sound resource not found: " + var0);
                 return;
             }
 
-            class_3298 var2 = (class_3298)var1.get();
+            Resource var2 = (Resource)var1.get();
             new Thread(() -> Cls_408(var2)).start();
         } catch (Exception var5) {
             System.err.println("Error loading sound resource: " + var5.getMessage());
@@ -72,7 +72,7 @@ public class Cls_540 {
     }
 
     public static void id_0454(String var0, int var1) {
-        class_2960 var2 = class_2960.method_60655("moondlc", "sounds/" + var0);
+        Identifier var2 = Identifier.of("moondlc", "sounds/" + var0);
         id_6998().execute(() -> id_8752(var2, var1));
     }
 
@@ -81,8 +81,8 @@ public class Cls_540 {
             throw null;
         }
 
-        class_2960 var1 = id_8755("moondlc", "sounds/" + var0);
-        class_310.method_1551().execute(() -> id_8748(var1));
+        Identifier var1 = id_8755("moondlc", "sounds/" + var0);
+        MinecraftClient.getInstance().execute(() -> id_8748(var1));
     }
 
     public static void id_4976(String var0) {
@@ -163,8 +163,8 @@ public class Cls_540 {
     }
 
     public static void id_8761(String var0) {
-        class_2960 var1 = class_2960.method_60655("moondlc", "sounds/" + var0);
-        class_310.method_1551().execute(() -> id_8762(var1));
+        Identifier var1 = Identifier.of("moondlc", "sounds/" + var0);
+        MinecraftClient.getInstance().execute(() -> id_8762(var1));
     }
 
     private static void id_8763(Throwable var0, Throwable var1) {
@@ -198,17 +198,17 @@ public class Cls_540 {
         }
     }
 
-    private static void id_8762(class_2960 var0) {
+    private static void id_8762(Identifier var0) {
         try {
-            Optional var1 = class_310.method_1551().method_1478().method_14486(var0);
+            Optional var1 = MinecraftClient.getInstance().getResourceManager().getResource(var0);
             if (var1.isEmpty()) {
                 System.err.println("Sound resource not found: " + var0);
                 return;
             }
 
-            class_3298 var2 = (class_3298)var1.get();
+            Resource var2 = (Resource)var1.get();
 
-            try (InputStream var3 = var2.method_14482()) {
+            try (InputStream var3 = var2.getInputStream()) {
                 byte[] var4 = var3.readAllBytes();
                 float var5 = 1.0F;
                 new Thread(() -> id_7639(var4, var5)).start();
@@ -233,25 +233,25 @@ public class Cls_540 {
         Cls_834.id_0022();
     }
 
-    private static class_2960 id_8755(String var0, String var1) {
-        return class_2960.method_60655(var0, var1);
+    private static Identifier id_8755(String var0, String var1) {
+        return Identifier.of(var0, var1);
     }
 
-    private static class_310 id_6998() {
-        return class_310.method_1551();
+    private static MinecraftClient id_6998() {
+        return MinecraftClient.getInstance();
     }
 
-    private static void id_8752(class_2960 var0, int var1) {
+    private static void id_8752(Identifier var0, int var1) {
         try {
-            Optional var2 = class_310.method_1551().method_1478().method_14486(var0);
+            Optional var2 = MinecraftClient.getInstance().getResourceManager().getResource(var0);
             if (var2.isEmpty()) {
                 System.err.println("Sound resource not found: " + var0);
                 return;
             }
 
-            class_3298 var3 = (class_3298)var2.get();
+            Resource var3 = (Resource)var2.get();
 
-            try (InputStream var4 = var3.method_14482()) {
+            try (InputStream var4 = var3.getInputStream()) {
                 byte[] var5 = var4.readAllBytes();
                 float var6 = Math.max(0.01F, var1 / 100.0F);
                 new Thread(() -> id_6686(var5, var6)).start();
@@ -262,13 +262,13 @@ public class Cls_540 {
         }
     }
 
-    private static void Cls_408(class_3298 var0) {
+    private static void Cls_408(Resource var0) {
         try {
             if (Cls_834.id_0025()) {
                 throw null;
             }
 
-            try (InputStream var1 = var0.method_14482()) {
+            try (InputStream var1 = var0.getInputStream()) {
                 Player var2 = new Player(var1);
                 var2.play();
             }

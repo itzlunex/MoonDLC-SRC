@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_332;
+import net.minecraft.client.gui.DrawContext;
 
 public abstract class Cls_361 implements Cls_140 {
     private float id_6325;
@@ -22,7 +22,7 @@ public abstract class Cls_361 implements Cls_140 {
     }
 
     @Override
-    public void id_1433(class_332 var1, int var2, int var3, float var4) {
+    public void id_1433(DrawContext var1, int var2, int var3, float var4) {
     }
 
     @Override

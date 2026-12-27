@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1294;
+import net.minecraft.entity.effect.StatusEffects;
 
 @ModuleInfo(name = "Sprint", category = ModuleCategory.id_2773, desc = "Automatically enables sprint when moving")
 public class SprintModule extends ModuleBase {
@@ -20,19 +20,19 @@ public class SprintModule extends ModuleBase {
     }
 
     private void id_4989(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (!this.id_4689.id_0328()) {
-                boolean var2 = mc.field_1724.field_3913 != null
-                    && mc.field_1724.field_3913.field_3905 > 0.0F
-                    && !mc.field_1724.method_5715()
-                    && !mc.field_1724.method_6059(class_1294.field_5919)
-                    && (mc.field_1724.method_31549().field_7480 || mc.field_1724.method_7344().method_7586() > (6));
+                boolean var2 = mc.player.input != null
+                    && mc.player.input.movementForward > 0.0F
+                    && !mc.player.isSneaking()
+                    && !mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
+                    && (mc.player.getAbilities().invulnerable || mc.player.getHungerManager().getFoodLevel() > (6));
                 if (this.id_5377.id_0328()) {
-                    var2 = var2 && !mc.field_1724.field_5976 && !mc.field_1724.method_6115();
+                    var2 = var2 && !mc.player.horizontalCollision && !mc.player.isUsingItem();
                 }
 
                 if (var2 && !AuraModule.id_4446) {
-                    mc.field_1724.method_5728(true);
+                    mc.player.setSprinting(true);
                 }
             }
         }
@@ -43,13 +43,13 @@ public class SprintModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (!this.id_4689.id_0328()) {
                 if (var1.id_0506() > 0.0F && !var1.id_5386() && !AuraModule.id_4446) {
-                    boolean var2 = mc.field_1724.method_31549().field_7480
-                        || mc.field_1724.method_7344().method_7586() > 6;
-                    boolean var3 = !mc.field_1724.method_6059(class_1294.field_5919);
-                    if (var2 && var3 && (!this.id_5377.id_0328() || !mc.field_1724.field_5976 && !mc.field_1724.method_6115())) {
+                    boolean var2 = mc.player.getAbilities().invulnerable
+                        || mc.player.getHungerManager().getFoodLevel() > 6;
+                    boolean var3 = !mc.player.hasStatusEffect(StatusEffects.BLINDNESS);
+                    if (var2 && var3 && (!this.id_5377.id_0328() || !mc.player.horizontalCollision && !mc.player.isUsingItem())) {
                         var1.id_0494(true);
                     }
                 }
@@ -58,9 +58,9 @@ public class SprintModule extends ModuleBase {
     }
 
     public void id_5387(boolean var1) {
-        if (mc.field_1724 != null) {
-            mc.field_1690.field_1867.method_23481((boolean)var1);
-            mc.field_1724.method_5728((boolean)var1);
+        if (mc.player != null) {
+            mc.options.sprintKey.setPressed((boolean)var1);
+            mc.player.setSprinting((boolean)var1);
             return;
         }
     }

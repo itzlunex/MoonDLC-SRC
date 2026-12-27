@@ -1,30 +1,30 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
 @ModuleInfo(name = "3D Cube", category = ModuleCategory.id_2775, desc = "Floating 3D cubes around you")
 public class M3DCubeModule extends ModuleBase {
     private static M3DCubeModule id_7809;
-    private static class_238 id_7810 = new class_238(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5);
+    private static Box id_7810 = new Box(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5);
     private final Cls_366 Cls_752 = new Cls_366(this, "Max Particles")
         .id_0154(10.0F)
         .id_0155(200.0F)
@@ -61,7 +61,7 @@ public class M3DCubeModule extends ModuleBase {
         );
     private final List<Cls_065> id_7815 = new ArrayList<>(200);
     private final Quaternionf id_6152 = new Quaternionf();
-    private static class_2960 id_3005 = class_2960.method_60655("moondlc", "textures/images/bloom.png");
+    private static Identifier id_3005 = Identifier.of("moondlc", "textures/images/bloom.png");
     private final Cls_255<Cls_024> id_7816 = this::id_7817;
     private final Cls_255<Cls_657> id_7818 = this::id_7819;
     private static final int id_7820 = -1860835872;
@@ -81,78 +81,78 @@ public class M3DCubeModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            class_4587 var2 = var1.id_0335();
-            class_4184 var3 = mc.field_1773.method_19418();
-            class_243 var4 = var3.method_19326();
+        if (mc.player != null && mc.world != null) {
+            MatrixStack var2 = var1.id_0335();
+            Camera var3 = mc.gameRenderer.getCamera();
+            Vec3d var4 = var3.getPos();
             float var5 = var1.id_0333();
             int var6 = this.id_7812.id_0179()
                 ? Cls_217.id_1860(0).getRGB()
                 : this.id_7813.id_0337().id_0248(this.id_1288.id_0337(), 0.5F).Cls_623();
-            var2.method_22903();
+            var2.push();
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
             RenderSystem.setShaderTexture(0, id_3005);
-            RenderSystem.setShader(class_10142.field_53880);
-            class_287 var7 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
+            BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
             for (Cls_065 var9 : this.id_7815) {
                 float var10 = 4.0F * var9.id_1327;
-                double var11 = var9.id_1318.field_1352 + (var9.id_1320.field_1352 - var9.id_1318.field_1352) * var5 - var4.field_1352;
-                double var13 = var9.id_1318.field_1351 + (var9.id_1320.field_1351 - var9.id_1318.field_1351) * var5 - var4.field_1351;
-                double var15 = var9.id_1318.field_1350 + (var9.id_1320.field_1350 - var9.id_1318.field_1350) * var5 - var4.field_1350;
-                var2.method_22903();
-                var2.method_22904(var11, var13, var15);
-                var2.method_22907(var3.method_23767());
+                double var11 = var9.id_1318.x + (var9.id_1320.x - var9.id_1318.x) * var5 - var4.x;
+                double var13 = var9.id_1318.y + (var9.id_1320.y - var9.id_1318.y) * var5 - var4.y;
+                double var15 = var9.id_1318.z + (var9.id_1320.z - var9.id_1318.z) * var5 - var4.z;
+                var2.push();
+                var2.translate(var11, var13, var15);
+                var2.multiply(var3.getRotation());
                 int var17 = id_7823(var6, var9.id_1328 * 0.4F);
                 this.id_7824(var2, var7, -var10 / 2.0F, -var10 / 2.0F, var10, var10, var17);
-                var2.method_22909();
+                var2.pop();
             }
 
-            class_9801 var26 = var7.method_60794();
+            BuiltBuffer var26 = var7.endNullable();
             if (var26 != null) {
-                class_286.method_43433(var26);
+                BufferRenderer.drawWithGlobalProgram(var26);
             }
 
             RenderSystem.depthMask(true);
             RenderSystem.disableBlend();
             RenderSystem.enableCull();
             RenderSystem.disableDepthTest();
-            var2.method_22909();
+            var2.pop();
             RenderSystem.enableBlend();
             RenderSystem.disableDepthTest();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
-            RenderSystem.setShader(class_10142.field_53876);
-            class_287 var27 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+            BufferBuilder var27 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
 
             for (Cls_065 var30 : this.id_7815) {
                 var30.id_1332();
-                double var12 = var30.id_1318.field_1352 + (var30.id_1320.field_1352 - var30.id_1318.field_1352) * var5 - var4.field_1352;
-                double var14 = var30.id_1318.field_1351 + (var30.id_1320.field_1351 - var30.id_1318.field_1351) * var5 - var4.field_1351;
-                double var16 = var30.id_1318.field_1350 + (var30.id_1320.field_1350 - var30.id_1318.field_1350) * var5 - var4.field_1350;
-                float var18 = (float)(var30.id_1319.field_1352 + (var30.id_1321.field_1352 - var30.id_1319.field_1352) * var5);
-                float var19 = (float)(var30.id_1319.field_1351 + (var30.id_1321.field_1351 - var30.id_1319.field_1351) * var5);
-                float var20 = (float)(var30.id_1319.field_1350 + (var30.id_1321.field_1350 - var30.id_1319.field_1350) * var5);
-                var2.method_22903();
-                var2.method_22904(var12, var14, var16);
-                var2.method_22907(this.id_6152.rotationXYZ(var18, var19, var20));
-                var2.method_22905(var30.id_1327, var30.id_1327, var30.id_1327);
+                double var12 = var30.id_1318.x + (var30.id_1320.x - var30.id_1318.x) * var5 - var4.x;
+                double var14 = var30.id_1318.y + (var30.id_1320.y - var30.id_1318.y) * var5 - var4.y;
+                double var16 = var30.id_1318.z + (var30.id_1320.z - var30.id_1318.z) * var5 - var4.z;
+                float var18 = (float)(var30.id_1319.x + (var30.id_1321.x - var30.id_1319.x) * var5);
+                float var19 = (float)(var30.id_1319.y + (var30.id_1321.y - var30.id_1319.y) * var5);
+                float var20 = (float)(var30.id_1319.z + (var30.id_1321.z - var30.id_1319.z) * var5);
+                var2.push();
+                var2.translate(var12, var14, var16);
+                var2.multiply(this.id_6152.rotationXYZ(var18, var19, var20));
+                var2.scale(var30.id_1327, var30.id_1327, var30.id_1327);
                 int var21 = id_7823(var6, var30.id_1328 * 0.4F);
                 int var22 = id_7823(var6, var30.id_1328 * 0.8F);
                 this.id_7825(var2, var27, id_7810, var21);
                 this.id_7826(var2, var27, id_7810, var22);
-                var2.method_22909();
+                var2.pop();
             }
 
-            class_9801 var29 = var27.method_60794();
+            BuiltBuffer var29 = var27.endNullable();
             if (var29 != null) {
-                class_286.method_43433(var29);
+                BufferRenderer.drawWithGlobalProgram(var29);
             }
 
             RenderSystem.depthMask(true);
@@ -167,16 +167,16 @@ public class M3DCubeModule extends ModuleBase {
         return var0.id_1328 <= 0.0F && var0.id_1333() >= var0.id_1324;
     }
 
-    private void id_7824(class_4587 var1, class_287 var2, float var3, float var4, float var5, float var6, int var7) {
+    private void id_7824(MatrixStack var1, BufferBuilder var2, float var3, float var4, float var5, float var6, int var7) {
         float var8 = (var7 >> 16 & 0xFF) / 255.0F;
         float var9 = (var7 >> 8 & 0xFF) / 255.0F;
         float var10 = (var7 & 0xFF) / 255.0F;
         float var11 = (var7 >> 24 & 0xFF) / 255.0F;
-        Matrix4f var12 = var1.method_23760().method_23761();
-        var2.method_22918(var12, var3, var4 + var6, 0.0F).method_22913(0.0F, 1.0F).method_22915(var8, var9, var10, var11);
-        var2.method_22918(var12, var3 + var5, var4 + var6, 0.0F).method_22913(1.0F, 1.0F).method_22915(var8, var9, var10, var11);
-        var2.method_22918(var12, var3 + var5, var4, 0.0F).method_22913(1.0F, 0.0F).method_22915(var8, var9, var10, var11);
-        var2.method_22918(var12, var3, var4, 0.0F).method_22913(0.0F, 0.0F).method_22915(var8, var9, var10, var11);
+        Matrix4f var12 = var1.peek().getPositionMatrix();
+        var2.vertex(var12, var3, var4 + var6, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
+        var2.vertex(var12, var3 + var5, var4 + var6, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
+        var2.vertex(var12, var3 + var5, var4, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
+        var2.vertex(var12, var3, var4, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
     }
 
     private boolean id_2376() {
@@ -207,7 +207,7 @@ public class M3DCubeModule extends ModuleBase {
     }
 
     private void id_7817(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             this.id_7815.removeIf(M3DCubeModule::id_7827);
 
             for (Cls_065 var3 : this.id_7815) {
@@ -221,16 +221,16 @@ public class M3DCubeModule extends ModuleBase {
                 this.id_7815
                     .add(
                         new Cls_065(
-                            mc.field_1724
-                                .method_19538()
-                                .method_1031(id_7832(-var7, var7), id_7832(0.0, 5.0), id_7832(-var7, var7)),
-                            class_243.field_1353,
-                            new class_243(
+                            mc.player
+                                .getPos()
+                                .add(id_7832(-var7, var7), id_7832(0.0, 5.0), id_7832(-var7, var7)),
+                            Vec3d.ZERO,
+                            new Vec3d(
                                 id_7832(-1.0, 1.0),
                                 id_7832(0.0, 2.0),
                                 id_7832(-1.0, 1.0)
                             ),
-                            new class_243(
+                            new Vec3d(
                                 id_7832(-1.0, 1.0),
                                 id_7832(-1.0, 1.0),
                                 id_7832(-1.0, 1.0)
@@ -254,68 +254,68 @@ public class M3DCubeModule extends ModuleBase {
         return this.id_7812.id_0179();
     }
 
-    private void id_7826(class_4587 var1, class_287 var2, class_238 var3, int var4) {
+    private void id_7826(MatrixStack var1, BufferBuilder var2, Box var3, int var4) {
         float var5 = (var4 >> 16 & 0xFF) / 255.0F;
         float var6 = (var4 >> 8 & 0xFF) / 255.0F;
         float var7 = (var4 & 0xFF) / 255.0F;
         float var8 = (var4 >> 24 & 0xFF) / 255.0F;
-        Matrix4f var9 = var1.method_23760().method_23761();
-        float var10 = (float)var3.field_1323;
-        float var11 = (float)var3.field_1322;
-        float var12 = (float)var3.field_1321;
-        float var13 = (float)var3.field_1320;
-        float var14 = (float)var3.field_1325;
-        float var15 = (float)var3.field_1324;
-        var2.method_22918(var9, var10, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var15).method_22915(var5, var6, var7, var8);
+        Matrix4f var9 = var1.peek().getPositionMatrix();
+        float var10 = (float)var3.minX;
+        float var11 = (float)var3.minY;
+        float var12 = (float)var3.minZ;
+        float var13 = (float)var3.maxX;
+        float var14 = (float)var3.maxY;
+        float var15 = (float)var3.maxZ;
+        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
     }
 
     private static int id_4974(int var0) {
         return Integer.reverse(var0);
     }
 
-    private void id_7825(class_4587 var1, class_287 var2, class_238 var3, int var4) {
+    private void id_7825(MatrixStack var1, BufferBuilder var2, Box var3, int var4) {
         float var5 = (var4 >> 16 & 0xFF) / 255.0F;
         float var6 = (var4 >> 8 & 0xFF) / 255.0F;
         float var7 = (var4 & 0xFF) / 255.0F;
         float var8 = (var4 >> 24 & 0xFF) / 255.0F;
-        Matrix4f var9 = var1.method_23760().method_23761();
-        float var10 = (float)var3.field_1323;
-        float var11 = (float)var3.field_1322;
-        float var12 = (float)var3.field_1321;
-        float var13 = (float)var3.field_1320;
-        float var14 = (float)var3.field_1325;
-        float var15 = (float)var3.field_1324;
-        var2.method_22918(var9, var10, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var14, var12).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var13, var11, var15).method_22915(var5, var6, var7, var8);
-        var2.method_22918(var9, var10, var14, var12).method_22915(var5, var6, var7, var8);
+        Matrix4f var9 = var1.peek().getPositionMatrix();
+        float var10 = (float)var3.minX;
+        float var11 = (float)var3.minY;
+        float var12 = (float)var3.minZ;
+        float var13 = (float)var3.maxX;
+        float var14 = (float)var3.maxY;
+        float var15 = (float)var3.maxZ;
+        var2.vertex(var9, var10, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var14, var12).color(var5, var6, var7, var8);
+        var2.vertex(var9, var13, var11, var15).color(var5, var6, var7, var8);
+        var2.vertex(var9, var10, var14, var12).color(var5, var6, var7, var8);
     }
 
     private static double id_7832(double var0, double var2) {

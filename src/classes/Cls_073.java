@@ -1,18 +1,18 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import net.minecraft.class_10142;
-import net.minecraft.class_1309;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
@@ -20,12 +20,12 @@ public class Cls_073 extends Cls_493 {
     private float Cls_789 = 0.0F;
     private float Cls_287 = 0.0F;
 
-    private void Cls_626(class_287 var1, class_4587 var2, float var3, float var4, float var5, float var6, int var7, float var8, float var9, float var10) {
-        var2.method_22903();
-        var2.method_46416(var3, var4, var5);
-        var2.method_22907(new Quaternionf().rotationY((float)Math.toRadians(var9)));
-        var2.method_22907(new Quaternionf().rotationX((float)Math.toRadians(var10)));
-        Matrix4f var11 = var2.method_23760().method_23761();
+    private void Cls_626(BufferBuilder var1, MatrixStack var2, float var3, float var4, float var5, float var6, int var7, float var8, float var9, float var10) {
+        var2.push();
+        var2.translate(var3, var4, var5);
+        var2.multiply(new Quaternionf().rotationY((float)Math.toRadians(var9)));
+        var2.multiply(new Quaternionf().rotationX((float)Math.toRadians(var10)));
+        Matrix4f var11 = var2.peek().getPositionMatrix();
         int var12 = var7 >> 16 & 0xFF;
         int var13 = var7 >> 8 & 0xFF;
         int var14 = var7 & 0xFF;
@@ -132,7 +132,7 @@ public class Cls_073 extends Cls_493 {
             (int)(var14 * 0.7),
             var15
         );
-        var2.method_22909();
+        var2.pop();
     }
 
     @Override
@@ -142,7 +142,7 @@ public class Cls_073 extends Cls_493 {
     @Override
     public void Cls_562(Cls_657 var1) {
         if (this.id_1493() != null && !(this.id_1494() <= 0.0F)) {
-            class_1309 var2 = this.id_1493();
+            LivingEntity var2 = this.id_1493();
             TargetEspModule var3 = TargetEspModule.Cls_479();
             float var4 = var3.id_1495().id_0175();
             float var5 = var3.id_1496().id_0175();
@@ -151,37 +151,37 @@ public class Cls_073 extends Cls_493 {
             float var8 = var3.id_1499().id_0175();
             this.Cls_789 += var6;
             this.Cls_287 += var6 * 0.375F;
-            class_4587 var9 = var1.id_0335();
+            MatrixStack var9 = var1.id_0335();
             float var10 = var1.id_0333();
-            class_243 var11 = this.id_1500(var2);
-            class_243 var12 = mc.field_1773.method_19418().method_19326();
-            class_243 var13 = var11.method_1020(var12);
-            var9.method_22903();
-            var9.method_22904(var13.field_1352, var13.field_1351, var13.field_1350);
+            Vec3d var11 = this.id_1500(var2);
+            Vec3d var12 = mc.gameRenderer.getCamera().getPos();
+            Vec3d var13 = var11.subtract(var12);
+            var9.push();
+            var9.translate(var13.x, var13.y, var13.z);
             RenderSystem.enableBlend();
-            RenderSystem.blendFuncSeparate(class_4535.SRC_ALPHA, class_4534.ONE, class_4535.ONE, class_4534.ZERO);
+            RenderSystem.blendFuncSeparate(SrcFactor.SRC_ALPHA, DstFactor.ONE, SrcFactor.ONE, DstFactor.ZERO);
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
-            RenderSystem.setShader(class_10142.field_53876);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
             int var14 = (int)var4;
             float var15 = this.id_1501(var10);
             float var16 = var5 * var15;
-            float var17 = (mc.field_1724.field_6012 + var10) * 0.15F;
-            float var18 = var2.method_17682();
-            float var19 = var2.method_17681();
+            float var17 = (mc.player.age + var10) * 0.15F;
+            float var18 = var2.getHeight();
+            float var19 = var2.getWidth();
             float var20 = var19 * 0.5F;
             int var21 = this.id_1502(var2).getRGB();
             float var22 = this.id_1494();
-            class_289 var23 = class_289.method_1348();
-            class_287 var24 = var23.method_60827(class_5596.field_27379, class_290.field_1576);
+            Tessellator var23 = Tessellator.getInstance();
+            BufferBuilder var24 = var23.begin(DrawMode.TRIANGLES, VertexFormats.POSITION_COLOR);
 
             for (int var25 = 0; var25 < var14; var25++) {
                 float var26 = (float)Math.sin(var25 * 1.7F + 0.3F) * 0.5F + 0.5F;
                 float var27 = (float)Math.cos(var25 * 2.3F + 0.7F) * 0.5F + 0.5F;
                 float var28 = (float)Math.sin(var25 * 3.1F + 1.1F) * 0.5F + 0.5F;
                 float var29 = var25 * (360.0F / var14) + var26 * 12.0F;
-                float var30 = (var17 + mc.field_1724.field_6012) * var7 + var29;
+                float var30 = (var17 + mc.player.age) * var7 + var29;
                 float var31 = (var20 + 0.25F + var28 * 0.15F) * var8 * var15;
                 float var32 = var31 * (float)Math.cos(Math.toRadians(var30));
                 float var33 = var31 * (float)Math.sin(Math.toRadians(var30));
@@ -190,17 +190,17 @@ public class Cls_073 extends Cls_493 {
                 this.Cls_626(var24, var9, var32, var35, var33, var16, var21, var22 * 0.5F, this.Cls_789, this.Cls_287);
             }
 
-            class_286.method_43433(var24.method_60800());
+            BufferRenderer.drawWithGlobalProgram(var24.end());
             RenderSystem.defaultBlendFunc();
             RenderSystem.depthMask(true);
             RenderSystem.enableDepthTest();
             RenderSystem.enableCull();
-            var9.method_22909();
+            var9.pop();
         }
     }
 
     private void id_1492(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -219,25 +219,25 @@ public class Cls_073 extends Cls_493 {
         int var17,
         int var18
     ) {
-        var1.method_22918(var2, var3, var4, var5).method_1336(var15, var16, var17, var18);
-        var1.method_22918(var2, var6, var7, var8).method_1336(var15, var16, var17, var18);
-        var1.method_22918(var2, var9, var10, var11).method_1336(var15, var16, var17, var18);
-        var1.method_22918(var2, var3, var4, var5).method_1336(var15, var16, var17, var18);
-        var1.method_22918(var2, var9, var10, var11).method_1336(var15, var16, var17, var18);
-        var1.method_22918(var2, var12, var13, var14).method_1336(var15, var16, var17, var18);
+        var1.vertex(var2, var3, var4, var5).color(var15, var16, var17, var18);
+        var1.vertex(var2, var6, var7, var8).color(var15, var16, var17, var18);
+        var1.vertex(var2, var9, var10, var11).color(var15, var16, var17, var18);
+        var1.vertex(var2, var3, var4, var5).color(var15, var16, var17, var18);
+        var1.vertex(var2, var9, var10, var11).color(var15, var16, var17, var18);
+        var1.vertex(var2, var12, var13, var14).color(var15, var16, var17, var18);
     }
 
     private static String[] j7rzlx02d5c34y(String var0) {
         return var0.split("\u0004\u0018", -1);
     }
 
-    private Color id_1502(class_1309 var1) {
+    private Color id_1502(LivingEntity var1) {
         Color var2 = id_1504().id_1505();
-        if (var1.field_6235 > 0) {
+        if (var1.hurtTime > 0) {
             Color var3 = new Color(
                 id_1506(-528880116) ^ 813145848, 50, 50, 255
             );
-            float var4 = var1.field_6235 / 10.0F;
+            float var4 = var1.hurtTime / 10.0F;
             int var5 = (int)(var3.getRed() * var4 + var2.getRed() * (1.0F - var4));
             int var6 = (int)(var3.getGreen() * var4 + var2.getGreen() * (1.0F - var4));
             int var7 = (int)(id_1507(var3) * var4 + var2.getBlue() * (1.0F - var4));

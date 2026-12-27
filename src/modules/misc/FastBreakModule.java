@@ -7,10 +7,10 @@ public class FastBreakModule extends ModuleBase {
     private final Cls_255<Cls_024> id_1067 = FastBreakModule::id_1068;
 
     private static void id_1068(Cls_024 var0) {
-        if (mc.field_1761 == null) {
+        if (mc.interactionManager == null) {
             return;
         }
 
-        ((ClientPlayerInteractionManagerAccessor)mc.field_1761).setBlockBreakingCooldown(0);
+        ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).setBlockBreakingCooldown(0);
     }
 }

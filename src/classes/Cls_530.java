@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 
 public final class Cls_530 {
-    private static class_2960 id_6229 = class_2960.method_60655("moondlc", "textures/images/avatar.png");
-    private static class_2960 id_5547;
+    private static Identifier id_6229 = Identifier.of("moondlc", "textures/images/avatar.png");
+    private static Identifier id_5547;
 
     private Cls_530() {
     }
@@ -12,11 +12,11 @@ public final class Cls_530 {
     public static void id_7652() {
     }
 
-    public static class_2960 id_1678() {
+    public static Identifier id_1678() {
         return id_5547 != null ? id_5547 : id_6229;
     }
 
-    public static void id_7608(class_2960 var0) {
+    public static void id_7608(Identifier var0) {
         id_5547 = var0;
     }
 

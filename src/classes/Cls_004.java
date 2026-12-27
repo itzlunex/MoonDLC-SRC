@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
+import net.minecraft.util.Hand;
 
 public class Cls_004 implements Cls_412 {
     private int id_0008;
@@ -83,8 +83,8 @@ public class Cls_004 implements Cls_412 {
 
         if (this.id_0011) {
             long var3 = System.currentTimeMillis() - this.id_0012;
-            if (mc.field_1724 != null && this.id_0014 == 0 && var3 >= 60L) {
-                mc.field_1724.method_6104(class_1268.field_5808);
+            if (mc.player != null && this.id_0014 == 0 && var3 >= 60L) {
+                mc.player.swingHand(Hand.MAIN_HAND);
                 this.id_0014++;
             }
 

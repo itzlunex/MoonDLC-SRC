@@ -11,9 +11,9 @@ public class Cls_343 implements Cls_595 {
 
     private static void id_1139(Cls_800 var0) {
         if (var0.Cls_758.startsWith("/")) {
-            mc.field_1724.field_3944.method_45730(var0.Cls_758.replace("/", ""));
+            mc.player.networkHandler.sendChatCommand(var0.Cls_758.replace("/", ""));
         } else {
-            mc.field_1724.field_3944.method_45729(var0.Cls_758);
+            mc.player.networkHandler.sendChatMessage(var0.Cls_758);
         }
     }
 
@@ -69,7 +69,7 @@ public class Cls_343 implements Cls_595 {
     }
 
     public void id_1488(int var1) {
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             this.id_6102.stream().filter(x -> Cls_343.id_6110(var1, x)).findFirst().ifPresent(Cls_343::id_1139);
         }
     }

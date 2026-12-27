@@ -1,7 +1,7 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_310;
-import net.minecraft.class_4011;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.resource.ResourceReload;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 public interface SplashOverlayAccessor {
@@ -12,8 +12,8 @@ public interface SplashOverlayAccessor {
     long getReloadCompleteTime();
 
     @Accessor("reload")
-    class_4011 getReload();
+    ResourceReload getReload();
 
     @Accessor("client")
-    class_310 getClient();
+    MinecraftClient getClient();
 }

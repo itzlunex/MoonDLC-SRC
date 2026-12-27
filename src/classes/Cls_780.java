@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_4587;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.client.util.math.MatrixStack;
 
 public final class Cls_780 {
-    private final class_2338 id_10399;
+    private final BlockPos id_10399;
     private final Color Cls_228;
     private final int id_11211;
     private final Color id_11212;
@@ -14,7 +14,7 @@ public final class Cls_780 {
     private final Cls_489 id_11213;
     public final long id_1912;
 
-    public Cls_780(class_2338 pos, Color lineColor, int lineWidth, Color fillColor, Cls_352 animationMode, Cls_489 renderMode, long effectDuration) {
+    public Cls_780(BlockPos pos, Color lineColor, int lineWidth, Color fillColor, Cls_352 animationMode, Cls_489 renderMode, long effectDuration) {
         this.id_10399 = pos;
         this.Cls_228 = lineColor;
         this.id_11211 = lineWidth;
@@ -24,7 +24,7 @@ public final class Cls_780 {
         this.id_1912 = effectDuration;
     }
 
-    public class_2338 pos() {
+    public BlockPos pos() {
         return this.id_10399;
     }
 
@@ -36,31 +36,31 @@ public final class Cls_780 {
         return new Color(var0.getRed(), var0.getGreen(), var0.getBlue(), Math.max(0, Math.min(255, var1)));
     }
 
-    public void renderWithTime(Long var1, class_4587 var2) {
+    public void renderWithTime(Long var1, MatrixStack var2) {
         float var3 = (float)var1.longValue();
         float var4 = (float)this.id_1912;
         switch (this.Cls_447) {
             case id_6230:
-                class_238 var17 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var17 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
                 renderBox(var3, var4, var2, var17, this.id_11213, this.Cls_228, this.id_11211, this.id_11212);
                 break;
             case id_6231:
                 float var16 = var3 / var4;
                 float var23 = var16 * 0.3F;
-                class_238 var29 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264() + var23,
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1 + var23,
-                    this.id_10399.method_10260() + 1
+                Box var29 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY() + var23,
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1 + var23,
+                    this.id_10399.getZ() + 1
                 );
                 queueBox(
                     var29,
@@ -73,27 +73,27 @@ public final class Cls_780 {
             case id_6232:
                 float var15 = var3 / var4;
                 float var22 = 1.0F - var15;
-                class_238 var28 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var28 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
                 double var31 = (1.0 - var22) * 0.5;
-                class_238 var38 = new class_238(
-                    var28.field_1323 + var31,
-                    var28.field_1322 + var31,
-                    var28.field_1321 + var31,
-                    var28.field_1320 - var31,
-                    var28.field_1325 - var31,
-                    var28.field_1324 - var31
+                Box var38 = new Box(
+                    var28.minX + var31,
+                    var28.minY + var31,
+                    var28.minZ + var31,
+                    var28.maxX - var31,
+                    var28.maxY - var31,
+                    var28.maxZ - var31
                 );
                 queueBox(var38, this.id_11213, this.Cls_228, this.id_11211, injectAlpha(this.id_11212, (int)(this.id_11212.getAlpha() * var22)));
                 break;
             case id_5098:
-                queueBox(new class_238(this.id_10399), this.id_11213, this.Cls_228, this.id_11211, this.id_11212);
+                queueBox(new Box(this.id_10399), this.id_11213, this.Cls_228, this.id_11211, this.id_11212);
                 break;
             case id_6233:
                 float var21 = var4 / 3.0F;
@@ -105,21 +105,21 @@ public final class Cls_780 {
                 }
 
                 double var27 = (1.0 - var14) * 0.5;
-                class_238 var35 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var35 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
-                class_238 var37 = new class_238(
-                    var35.field_1323 + var27,
-                    var35.field_1322 + var27,
-                    var35.field_1321 + var27,
-                    var35.field_1320 - var27,
-                    var35.field_1325 - var27,
-                    var35.field_1324 - var27
+                Box var37 = new Box(
+                    var35.minX + var27,
+                    var35.minY + var27,
+                    var35.minZ + var27,
+                    var35.maxX - var27,
+                    var35.maxY - var27,
+                    var35.maxZ - var27
                 );
                 queueBox(var37, this.id_11213, this.Cls_228, this.id_11211, injectAlpha(this.id_11212, (int)(this.id_11212.getAlpha() * var14)));
                 break;
@@ -127,21 +127,21 @@ public final class Cls_780 {
                 float var13 = var3 / var4;
                 float var20 = var13;
                 double var26 = (1.0 - var20) * 0.5;
-                class_238 var34 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var34 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
-                class_238 var36 = new class_238(
-                    var34.field_1323 + var26,
-                    var34.field_1322 + var26,
-                    var34.field_1321 + var26,
-                    var34.field_1320 - var26,
-                    var34.field_1325 - var26,
-                    var34.field_1324 - var26
+                Box var36 = new Box(
+                    var34.minX + var26,
+                    var34.minY + var26,
+                    var34.minZ + var26,
+                    var34.maxX - var26,
+                    var34.maxY - var26,
+                    var34.maxZ - var26
                 );
                 queueBox(var36, this.id_11213, this.Cls_228, this.id_11211, injectAlpha(this.id_11212, (int)(this.id_11212.getAlpha() * (1.0F - var13))));
                 break;
@@ -149,21 +149,21 @@ public final class Cls_780 {
                 float var12 = var3 / var4;
                 float var19 = var12;
                 double var25 = (1.0 - var19) * 0.5;
-                class_238 var33 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var33 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
-                class_238 var10 = new class_238(
-                    var33.field_1323 + var25,
-                    var33.field_1322 + var25,
-                    var33.field_1321 + var25,
-                    var33.field_1320 - var25,
-                    var33.field_1325 - var25,
-                    var33.field_1324 - var25
+                Box var10 = new Box(
+                    var33.minX + var25,
+                    var33.minY + var25,
+                    var33.minZ + var25,
+                    var33.maxX - var25,
+                    var33.maxY - var25,
+                    var33.maxZ - var25
                 );
                 queueBox(var10, this.id_11213, this.Cls_228, this.id_11211, injectAlpha(this.id_11212, (int)(this.id_11212.getAlpha() * var19)));
                 break;
@@ -176,21 +176,21 @@ public final class Cls_780 {
                     var18 = (var3 - var11) / (var4 - var11) * 0.5F;
                 }
 
-                class_238 var24 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var24 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
-                class_238 var30 = new class_238(
-                    var24.field_1323 - var18,
-                    var24.field_1322 - var18,
-                    var24.field_1321 - var18,
-                    var24.field_1320 + var18,
-                    var24.field_1325 + var18,
-                    var24.field_1324 + var18
+                Box var30 = new Box(
+                    var24.minX - var18,
+                    var24.minY - var18,
+                    var24.minZ - var18,
+                    var24.maxX + var18,
+                    var24.maxY + var18,
+                    var24.maxZ + var18
                 );
                 float var32 = Math.max(0.0F, 1.0F - var3 / var4);
                 queueBox(var30, this.id_11213, this.Cls_228, this.id_11211, injectAlpha(this.id_11212, (int)(this.id_11212.getAlpha() * var32)));
@@ -204,21 +204,21 @@ public final class Cls_780 {
                     var6 = 0.0F;
                 }
 
-                class_238 var7 = new class_238(
-                    this.id_10399.method_10263(),
-                    this.id_10399.method_10264(),
-                    this.id_10399.method_10260(),
-                    this.id_10399.method_10263() + 1,
-                    this.id_10399.method_10264() + 1,
-                    this.id_10399.method_10260() + 1
+                Box var7 = new Box(
+                    this.id_10399.getX(),
+                    this.id_10399.getY(),
+                    this.id_10399.getZ(),
+                    this.id_10399.getX() + 1,
+                    this.id_10399.getY() + 1,
+                    this.id_10399.getZ() + 1
                 );
-                class_238 var8 = new class_238(
-                    var7.field_1323 - var6,
-                    var7.field_1322 - var6,
-                    var7.field_1321 - var6,
-                    var7.field_1320 + var6,
-                    var7.field_1325 + var6,
-                    var7.field_1324 + var6
+                Box var8 = new Box(
+                    var7.minX - var6,
+                    var7.minY - var6,
+                    var7.minZ - var6,
+                    var7.maxX + var6,
+                    var7.maxY + var6,
+                    var7.maxZ + var6
                 );
                 float var9 = Math.max(0.0F, 1.0F - var3 / var4);
                 queueBox(var8, this.id_11213, this.Cls_228, this.id_11211, injectAlpha(this.id_11212, (int)(this.id_11212.getAlpha() * var9)));
@@ -237,7 +237,7 @@ public final class Cls_780 {
         return this.Cls_228;
     }
 
-    private static void renderBox(float var0, float var1, class_4587 var2, class_238 var3, Cls_489 var4, Color var5, int var6, Color var7) {
+    private static void renderBox(float var0, float var1, MatrixStack var2, Box var3, Cls_489 var4, Color var5, int var6, Color var7) {
         float var8 = Math.max(0.0F, 1.0F - var0 / var1);
         queueBox(var3, var4, injectAlpha(var5, (int)(var5.getAlpha() * var8)), var6, injectAlpha(var7, (int)(var7.getAlpha() * var8)));
     }
@@ -246,16 +246,16 @@ public final class Cls_780 {
         return var0.split("\u0004\u001d", -1);
     }
 
-    private static void queueBox(class_238 var0, Cls_489 var1, Color var2, int var3, Color var4) {
+    private static void queueBox(Box var0, Cls_489 var1, Color var2, int var3, Color var4) {
         if (var1 == Cls_489.id_8177 || var1 == Cls_489.id_8334) {
             Cls_058.id_1199
                 .id_10178(
-                    (float)var0.field_1323,
-                    (float)var0.field_1322,
-                    (float)var0.field_1321,
-                    (float)var0.field_1320,
-                    (float)var0.field_1325,
-                    (float)var0.field_1324,
+                    (float)var0.minX,
+                    (float)var0.minY,
+                    (float)var0.minZ,
+                    (float)var0.maxX,
+                    (float)var0.maxY,
+                    (float)var0.maxZ,
                     1.0F,
                     var4,
                     Cls_274.id_5374,
@@ -266,12 +266,12 @@ public final class Cls_780 {
         if (var1 == Cls_489.id_8177 || var1 == Cls_489.id_8335) {
             Cls_058.id_1199
                 .id_10178(
-                    (float)var0.field_1323,
-                    (float)var0.field_1322,
-                    (float)var0.field_1321,
-                    (float)var0.field_1320,
-                    (float)var0.field_1325,
-                    (float)var0.field_1324,
+                    (float)var0.minX,
+                    (float)var0.minY,
+                    (float)var0.minZ,
+                    (float)var0.maxX,
+                    (float)var0.maxY,
+                    (float)var0.maxZ,
                     var3,
                     var2,
                     Cls_274.id_4411,

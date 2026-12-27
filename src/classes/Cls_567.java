@@ -1,16 +1,16 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10055;
-import net.minecraft.class_1007;
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
-import net.minecraft.class_742;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 
 public final class Cls_567 {
-    private final class_742 id_7091;
-    private final class_1007 id_4792;
-    private final class_10055 id_9118;
-    private final class_243 id_9119;
+    private final AbstractClientPlayerEntity id_7091;
+    private final PlayerEntityRenderer id_4792;
+    private final PlayerEntityRenderState id_9118;
+    private final Vec3d id_9119;
     private final Cls_385 id_2961;
     private final String id_9120;
     private final long id_9121;
@@ -20,7 +20,7 @@ public final class Cls_567 {
         return this.id_9122;
     }
 
-    public Cls_567(class_742 player, class_1007 renderer, class_10055 state, class_243 position, Cls_385 target, String name, long spawnTime, int index) {
+    public Cls_567(AbstractClientPlayerEntity player, PlayerEntityRenderer renderer, PlayerEntityRenderState state, Vec3d position, Cls_385 target, String name, long spawnTime, int index) {
         this.id_7091 = player;
         this.id_4792 = renderer;
         this.id_9118 = state;
@@ -56,19 +56,19 @@ public final class Cls_567 {
         return java.util.Objects.hash(this.id_7091, this.id_4792, this.id_9118, this.id_9119, this.id_2961, this.id_9120, this.id_9121, this.id_9122);
     }
 
-    public class_243 position() {
+    public Vec3d position() {
         return this.id_9119;
     }
 
-    public class_10055 state() {
+    public PlayerEntityRenderState state() {
         return this.id_9118;
     }
 
-    public class_742 player() {
+    public AbstractClientPlayerEntity player() {
         return this.id_7091;
     }
 
-    public class_1007 renderer() {
+    public PlayerEntityRenderer renderer() {
         return this.id_4792;
     }
 
@@ -77,7 +77,7 @@ public final class Cls_567 {
         float var7 = Math.max(0.0F, (float)var3 - var6);
         float var8 = mqjwxc38i(1.0F, var5);
         float var9 = var5 <= 0.0F ? 1.0F : jp7dixvudwc(var6 / var8, 0.0F, 1.0F);
-        float var10 = var5 <= 0.0F ? 1.0F : class_3532.method_15363(var7 / var8, 0.0F, 1.0F);
+        float var10 = var5 <= 0.0F ? 1.0F : MathHelper.clamp(var7 / var8, 0.0F, 1.0F);
         return TotemAnimationModule.id_9124(Math.min(var9, var10));
     }
 
@@ -86,7 +86,7 @@ public final class Cls_567 {
     }
 
     private static float jp7dixvudwc(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static String[] azpi8ts333tyi5(String var0) {

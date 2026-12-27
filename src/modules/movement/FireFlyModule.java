@@ -1,25 +1,25 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 @ModuleInfo(name = "FireFly", category = ModuleCategory.id_2773, desc = "Animated fireflies with glowing trails")
@@ -58,7 +58,7 @@ public class FireFlyModule extends ModuleBase {
             )
         );
     private final List<Cls_285> id_9690 = new ArrayList<>(300);
-    private final class_2960 id_8988 = class_2960.method_60655("moondlc", "images/particles/firefly.png");
+    private final Identifier id_8988 = Identifier.of("moondlc", "images/particles/firefly.png");
     private final Cls_255<Cls_024> id_9691 = this::id_9118;
     private final Cls_255<Cls_657> id_9692 = this::id_9693;
     private static final int id_9694 = -20082759;
@@ -79,7 +79,7 @@ public class FireFlyModule extends ModuleBase {
     }
 
     private static void id_9700(
-        class_287 var0,
+        BufferBuilder var0,
         Matrix4f var1,
         double var2,
         double var4,
@@ -110,9 +110,9 @@ public class FireFlyModule extends ModuleBase {
         var21 = var9 * var12;
         var22 = var8 * var11 + var21 * var10;
         var23 = -var8 * var10 + var21 * var11;
-        var0.method_22918(var1, (float)var2 + var22, (float)var4 + var20, (float)var6 + var23)
-            .method_22913(var14, var15)
-            .method_22915(var16, var17, var18, var19);
+        var0.vertex(var1, (float)var2 + var22, (float)var4 + var20, (float)var6 + var23)
+            .texture(var14, var15)
+            .color(var16, var17, var18, var19);
     }
 
     private void id_9693(Cls_657 var1) {
@@ -120,14 +120,14 @@ public class FireFlyModule extends ModuleBase {
     }
 
     private void id_9703() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             int var1 = (int)this.id_3517.id_0175();
 
             while (this.id_9690.size() > var1) {
                 this.id_9690.removeFirst();
             }
 
-            class_243 var2 = mc.field_1724.method_19538();
+            Vec3d var2 = mc.player.getPos();
             float var3 = this.id_8934.id_0175();
             int var4 = (int)this.id_9688.id_0175();
             Iterator var5 = this.id_9690.iterator();
@@ -156,18 +156,18 @@ public class FireFlyModule extends ModuleBase {
     }
 
     private void id_9705(
-        class_287 var1, Matrix4f var2, Cls_285 var3, class_243 var4, float var5, float var6, float var7, float var8, int var9, float var10, float var11
+        BufferBuilder var1, Matrix4f var2, Cls_285 var3, Vec3d var4, float var5, float var6, float var7, float var8, int var9, float var10, float var11
     ) {
-        double var12 = var3.id_5485.field_1352 + (var3.id_5486.field_1352 - var3.id_5485.field_1352) * var11 - var4.field_1352;
-        double var14 = var3.id_5485.field_1351 + (var3.id_5486.field_1351 - var3.id_5485.field_1351) * var11 - var4.field_1351;
-        double var16 = var3.id_5485.field_1350 + (var3.id_5486.field_1350 - var3.id_5485.field_1350) * var11 - var4.field_1350;
+        double var12 = var3.id_5485.x + (var3.id_5486.x - var3.id_5485.x) * var11 - var4.x;
+        double var14 = var3.id_5485.y + (var3.id_5486.y - var3.id_5485.y) * var11 - var4.y;
+        double var16 = var3.id_5485.z + (var3.id_5486.z - var3.id_5485.z) * var11 - var4.z;
         id_6259(var1, var2, var12, var14, var16, var5, var6, var7, var8, 0.34F, this.id_9706(var9, var10 * 0.45F));
         id_6259(var1, var2, var12, var14, var16, var5, var6, var7, var8, 0.2F, this.id_9706(var9, var10));
         id_6259(var1, var2, var12, var14, var16, var5, var6, var7, var8, 0.09F, this.id_9706(16777215, var10));
     }
 
     private static void id_6259(
-        class_287 var0, Matrix4f var1, double var2, double var4, double var6, float var8, float var9, float var10, float var11, float var12, int var13
+        BufferBuilder var0, Matrix4f var1, double var2, double var4, double var6, float var8, float var9, float var10, float var11, float var12, int var13
     ) {
         float var14 = (var13 >> 16 & 255) / Float.intBitsToFloat(id_9707(-1387998202) ^ 592716469);
         float var15 = (var13 >> 8 & 255)
@@ -180,13 +180,13 @@ public class FireFlyModule extends ModuleBase {
         id_9700(var0, var1, var2, var4, var6, -var12, -var12, var8, var9, var10, var11, 0.0F, 0.0F, var14, var15, var16, var17);
     }
 
-    private void id_7209(class_287 var1, Matrix4f var2, Cls_285 var3, class_243 var4, float var5, float var6, float var7, float var8, int var9, float var10) {
+    private void id_7209(BufferBuilder var1, Matrix4f var2, Cls_285 var3, Vec3d var4, float var5, float var6, float var7, float var8, int var9, float var10) {
         if (var3.id_1826.size() >= 2) {
             int var11 = var3.id_1826.size();
             int var12 = Math.max(1, (var11 + 20 - 1) / 20);
             int var13 = 0;
 
-            for (class_243 var15 : var3.id_1826) {
+            for (Vec3d var15 : var3.id_1826) {
                 if (var13 % var12 != 0 && var13 != var11 - 1) {
                     var13++;
                 } else {
@@ -197,9 +197,9 @@ public class FireFlyModule extends ModuleBase {
                         id_6259(
                             var1,
                             var2,
-                            var15.field_1352 - var4.field_1352,
-                            var15.field_1351 - var4.field_1351,
-                            var15.field_1350 - var4.field_1350,
+                            var15.x - var4.x,
+                            var15.y - var4.y,
+                            var15.z - var4.z,
                             var5,
                             var6,
                             var7,
@@ -213,9 +213,9 @@ public class FireFlyModule extends ModuleBase {
                                 id_6259(
                                     var1,
                                     var2,
-                                    var15.field_1352 - var4.field_1352 + Math.sin(var20) * 0.11,
-                                    var15.field_1351 - var4.field_1351 + Math.cos(var20 * 1.37) * 0.08,
-                                    var15.field_1350 - var4.field_1350 + Math.sin(var20 * 0.77) * 0.11,
+                                    var15.x - var4.x + Math.sin(var20) * 0.11,
+                                    var15.y - var4.y + Math.cos(var20 * 1.37) * 0.08,
+                                    var15.z - var4.z + Math.sin(var20 * 0.77) * 0.11,
                                     var5,
                                     var6,
                                     var7,
@@ -246,7 +246,7 @@ public class FireFlyModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             ThreadLocalRandom var1 = ThreadLocalRandom.current();
             double var2 = var1.nextDouble(5.0, this.id_9687.id_0175());
             double var4 = Math.toRadians(var1.nextDouble(0.0, 360.0));
@@ -263,35 +263,35 @@ public class FireFlyModule extends ModuleBase {
                     30.0
                 )
             );
-            class_243 var18 = new class_243(
+            Vec3d var18 = new Vec3d(
                 -Math.sin(var14) * Math.cos(var16) * var12,
                 id_3844(var16) * var12 * 0.5,
                 Math.cos(var14) * Math.cos(var16) * var12
             );
-            class_243 var19 = mc.field_1724.method_19538().method_1031(var6, var10, var8);
+            Vec3d var19 = mc.player.getPos().add(var6, var10, var8);
             this.id_9690.add(new Cls_285(var19, var18, this.id_9690.size(), this.id_9713().getRGB()));
         }
     }
 
-    private void id_9702(class_4587 var1, float var2) {
-        if (!this.id_9690.isEmpty() && mc.field_1773 != null) {
-            class_4184 var3 = mc.field_1773.method_19418();
-            class_243 var4 = var3.method_19326();
-            float var5 = (float)Math.toRadians(-var3.method_19330());
-            float var6 = (float)Math.toRadians(var3.method_19329());
-            float var7 = class_3532.method_15374(var5);
-            float var8 = class_3532.method_15362(var5);
-            float var9 = class_3532.method_15374(var6);
-            float var10 = class_3532.method_15362(var6);
-            Matrix4f var11 = var1.method_23760().method_23761();
+    private void id_9702(MatrixStack var1, float var2) {
+        if (!this.id_9690.isEmpty() && mc.gameRenderer != null) {
+            Camera var3 = mc.gameRenderer.getCamera();
+            Vec3d var4 = var3.getPos();
+            float var5 = (float)Math.toRadians(-var3.getYaw());
+            float var6 = (float)Math.toRadians(var3.getPitch());
+            float var7 = MathHelper.sin(var5);
+            float var8 = MathHelper.cos(var5);
+            float var9 = MathHelper.sin(var6);
+            float var10 = MathHelper.cos(var6);
+            Matrix4f var11 = var1.peek().getPositionMatrix();
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
-            RenderSystem.setShader(class_10142.field_53880);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
             RenderSystem.setShaderTexture(0, this.id_8988);
-            class_287 var12 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+            BufferBuilder var12 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
             for (Cls_285 var14 : this.id_9690) {
                 float var15 = var14.id_5491();
@@ -302,9 +302,9 @@ public class FireFlyModule extends ModuleBase {
                 }
             }
 
-            class_9801 var17 = var12.method_60794();
+            BuiltBuffer var17 = var12.endNullable();
             if (var17 != null) {
-                class_286.method_43433(var17);
+                BufferRenderer.drawWithGlobalProgram(var17);
             }
 
             RenderSystem.depthMask(true);
@@ -334,7 +334,7 @@ public class FireFlyModule extends ModuleBase {
     }
 
     private int id_9706(int var1, float var2) {
-        int var3 = class_3532.method_15340(Math.round(var2 * 255.0F), 0, 255);
+        int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
         return var3 << (24) | var1 & 16777215;
     }
 
@@ -355,7 +355,7 @@ public class FireFlyModule extends ModuleBase {
     }
 
     private static void Cls_150(
-        class_287 var0,
+        BufferBuilder var0,
         Matrix4f var1,
         double var2,
         double var4,

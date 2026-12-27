@@ -3,17 +3,17 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.class_124;
-import net.minecraft.class_2561;
-import net.minecraft.class_2658;
-import net.minecraft.class_2678;
-import net.minecraft.class_2772;
-import net.minecraft.class_310;
-import net.minecraft.class_6373;
-import net.minecraft.class_642;
-import net.minecraft.class_7439;
-import net.minecraft.class_7827;
-import net.minecraft.class_8709;
+import net.minecraft.util.Formatting;
+import net.minecraft.text.Text;
+import net.minecraft.network.packet.s2c.common.CustomPayloadS2CPacket;
+import net.minecraft.network.packet.s2c.play.GameJoinS2CPacket;
+import net.minecraft.network.packet.s2c.play.PlayerListHeaderS2CPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.network.packet.s2c.common.CommonPingS2CPacket;
+import net.minecraft.client.network.ServerInfo;
+import net.minecraft.network.packet.s2c.play.GameMessageS2CPacket;
+import net.minecraft.network.packet.s2c.play.ProfilelessChatMessageS2CPacket;
+import net.minecraft.network.packet.BrandCustomPayload;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Anticheat Detect", category = ModuleCategory.id_2774, desc = "Detects server anticheat from packets, brand and text hints")
@@ -43,7 +43,7 @@ public class AnticheatDetectModule extends ModuleBase {
         }
 
         this.id_10398();
-        this.id_10393 = mc.field_1724 != null && mc.field_1687 != null;
+        this.id_10393 = mc.player != null && mc.world != null;
         id_10399(this);
     }
 
@@ -68,8 +68,8 @@ public class AnticheatDetectModule extends ModuleBase {
                 this.id_4750 = Math.max(this.id_4750, var2);
                 if (var3 && this.id_10389.id_0179()) {
                     String var4 = var1 + " (" + this.id_4750 + "%)";
-                    if (mc.field_1724 != null) {
-                        mc.field_1724.method_7353(class_2561.method_43470(class_124.field_1080 + "Anticheat detected: " + class_124.field_1068 + var4), false);
+                    if (mc.player != null) {
+                        mc.player.sendMessage(Text.literal(Formatting.GRAY + "Anticheat detected: " + Formatting.WHITE + var4), false);
                     }
 
                     Moondlc.getInstance().getNotificationManager().id_1397(Cls_754.id_3476, var4);
@@ -139,7 +139,7 @@ public class AnticheatDetectModule extends ModuleBase {
             throw null;
         }
 
-        String var1 = id_7936(mc) != null ? this.id_10404(mc.method_1558().field_3761) : "";
+        String var1 = id_7936(mc) != null ? this.id_10404(mc.getCurrentServerEntry().address) : "";
         if (!var1.isEmpty()) {
             if (var1.contains("hypixel")) {
                 this.id_9208("Watchdog", 90);
@@ -232,27 +232,27 @@ public class AnticheatDetectModule extends ModuleBase {
     }
 
     private void id_10394(Cls_261 var1) {
-        if (var1.id_1704() instanceof class_2678) {
+        if (var1.id_1704() instanceof GameJoinS2CPacket) {
             this.id_10398();
             this.id_10393 = true;
             this.id_2587();
         } else {
-            if (this.id_9333.id_0179() && var1.id_1704() instanceof class_2658 var2 && var2.comp_1646() instanceof class_8709 var3) {
-                this.id_10392 = this.id_10404(var3.comp_1677());
+            if (this.id_9333.id_0179() && var1.id_1704() instanceof CustomPayloadS2CPacket var2 && var2.payload() instanceof BrandCustomPayload var3) {
+                this.id_10392 = this.id_10404(var3.brand());
                 this.NitroFireworkModule();
             }
 
-            if (this.id_10393 && var1.id_1704() instanceof class_6373 var8) {
-                this.Cls_792(var8.method_36950());
+            if (this.id_10393 && var1.id_1704() instanceof CommonPingS2CPacket var8) {
+                this.Cls_792(var8.getParameter());
             }
 
             if (this.id_8312.id_0179()) {
-                if (var1.id_1704() instanceof class_7439 var9) {
-                    this.id_10409(var9.comp_763().getString());
-                } else if (var1.id_1704() instanceof class_7827 var11) {
-                    this.id_10409(var11.comp_1097().getString());
-                } else if (var1.id_1704() instanceof class_2772 var13) {
-                    this.id_10409(var13.comp_2282().getString() + " " + var13.comp_2283().getString());
+                if (var1.id_1704() instanceof GameMessageS2CPacket var9) {
+                    this.id_10409(var9.content().getString());
+                } else if (var1.id_1704() instanceof ProfilelessChatMessageS2CPacket var11) {
+                    this.id_10409(var11.message().getString());
+                } else if (var1.id_1704() instanceof PlayerListHeaderS2CPacket var13) {
+                    this.id_10409(var13.header().getString() + " " + var13.footer().getString());
                 }
             }
         }
@@ -407,8 +407,8 @@ public class AnticheatDetectModule extends ModuleBase {
         var0.id_9208(var1, var2);
     }
 
-    private static class_642 id_7936(class_310 var0) {
-        return var0.method_1558();
+    private static ServerInfo id_7936(MinecraftClient var0) {
+        return var0.getCurrentServerEntry();
     }
 
     private static Integer id_6224(int var0) {

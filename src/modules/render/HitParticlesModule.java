@@ -1,22 +1,22 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_1309;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
-import net.minecraft.class_7833;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -89,70 +89,70 @@ public class HitParticlesModule extends ModuleBase {
         }
     }
 
-    private void id_2927(class_4587 var1, Cls_632 var2, float var3) {
-        double var4 = this.id_2928(var2.id_2929, var2.id_2930, var3) - mc.field_1773.method_19418().method_19326().field_1352;
-        double var6 = this.id_2928(var2.id_2931, var2.id_0517, var3) - mc.field_1773.method_19418().method_19326().field_1351 + 0.1;
-        double var8 = this.id_2928(var2.id_2932, var2.id_0852, var3) - mc.field_1773.method_19418().method_19326().field_1350;
+    private void id_2927(MatrixStack var1, Cls_632 var2, float var3) {
+        double var4 = this.id_2928(var2.id_2929, var2.id_2930, var3) - mc.gameRenderer.getCamera().getPos().x;
+        double var6 = this.id_2928(var2.id_2931, var2.id_0517, var3) - mc.gameRenderer.getCamera().getPos().y + 0.1;
+        double var8 = this.id_2928(var2.id_2932, var2.id_0852, var3) - mc.gameRenderer.getCamera().getPos().z;
         float var10 = var2.Cls_789();
         if (!(var10 <= 0.001F)) {
             Color var11 = var2.id_2933(var10 * 0.4F);
-            var1.method_22903();
-            var1.method_22904(var4, var6, var8);
-            var1.method_22905(this.id_2910.id_0175(), this.id_2910.id_0175(), this.id_2910.id_0175());
-            var1.method_22907(class_7833.field_40716.rotationDegrees(-mc.field_1773.method_19418().method_19330()));
-            var1.method_22907(class_7833.field_40714.rotationDegrees(mc.field_1773.method_19418().method_19329()));
+            var1.push();
+            var1.translate(var4, var6, var8);
+            var1.scale(this.id_2910.id_0175(), this.id_2910.id_0175(), this.id_2910.id_0175());
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
-            RenderSystem.setShader(class_10142.field_53876);
-            Matrix4f var12 = var1.method_23760().method_23761();
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+            Matrix4f var12 = var1.peek().getPositionMatrix();
 
             for (double var16 : new double[]{0.3, 0.5, 0.7}) {
-                class_287 var18 = class_289.method_1348().method_60827(class_5596.field_27381, class_290.field_1576);
+                BufferBuilder var18 = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
 
                 for (int var19 = 0; var19 <= 20; var19++) {
                     float var20 = (float)(Math.sin(var19 * 56.548656F / 180.0F) * var16);
                     float var21 = (float)(Math.cos(var19 * 56.548656F / 180.0F) * var16);
-                    var18.method_22918(var12, var20, var21, 0.0F)
-                        .method_22915(var11.getRed() / 255.0F, var11.getGreen() / 255.0F, var11.getBlue() / 255.0F, var11.getAlpha() / 255.0F);
+                    var18.vertex(var12, var20, var21, 0.0F)
+                        .color(var11.getRed() / 255.0F, var11.getGreen() / 255.0F, var11.getBlue() / 255.0F, var11.getAlpha() / 255.0F);
                 }
 
-                class_286.method_43433(var18.method_60800());
+                BufferRenderer.drawWithGlobalProgram(var18.end());
             }
 
             RenderSystem.disableBlend();
-            var1.method_22909();
+            var1.pop();
         }
     }
 
-    private void id_2934(class_4587 var1, Cls_632 var2, float var3) {
-        double var4 = this.id_2928(var2.id_2929, var2.id_2930, var3) - mc.field_1773.method_19418().method_19326().field_1352;
-        double var6 = this.id_2928(var2.id_2931, var2.id_0517, var3) - mc.field_1773.method_19418().method_19326().field_1351 + 0.1;
-        double var8 = this.id_2928(var2.id_2932, var2.id_0852, var3) - mc.field_1773.method_19418().method_19326().field_1350;
+    private void id_2934(MatrixStack var1, Cls_632 var2, float var3) {
+        double var4 = this.id_2928(var2.id_2929, var2.id_2930, var3) - mc.gameRenderer.getCamera().getPos().x;
+        double var6 = this.id_2928(var2.id_2931, var2.id_0517, var3) - mc.gameRenderer.getCamera().getPos().y + 0.1;
+        double var8 = this.id_2928(var2.id_2932, var2.id_0852, var3) - mc.gameRenderer.getCamera().getPos().z;
         float var10 = var2.Cls_789();
         if (!(var10 <= 0.001F)) {
             Color var11 = var2.id_2933(var10);
             float var12 = this.id_2910.id_0175() / 2.0F;
-            var1.method_22903();
-            var1.method_22904(var4, var6, var8);
-            var1.method_22907(class_7833.field_40716.rotationDegrees(-mc.field_1773.method_19418().method_19330()));
-            var1.method_22907(class_7833.field_40714.rotationDegrees(mc.field_1773.method_19418().method_19329()));
-            var1.method_22907(class_7833.field_40718.rotationDegrees(var2.id_2935));
-            Matrix4f var13 = var1.method_23760().method_23761();
-            class_287 var14 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
-            var14.method_22918(var13, -var12, var12, 0.0F)
-                .method_22913(0.0F, 1.0F)
-                .method_1336(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
-            var14.method_22918(var13, var12, var12, 0.0F)
-                .method_22913(1.0F, 1.0F)
-                .method_1336(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
-            var14.method_22918(var13, var12, -var12, 0.0F)
-                .method_22913(1.0F, 0.0F)
-                .method_1336(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
-            var14.method_22918(var13, -var12, -var12, 0.0F)
-                .method_22913(0.0F, 0.0F)
-                .method_1336(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
-            class_286.method_43433(var14.method_60800());
-            var1.method_22909();
+            var1.push();
+            var1.translate(var4, var6, var8);
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+            var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var2.id_2935));
+            Matrix4f var13 = var1.peek().getPositionMatrix();
+            BufferBuilder var14 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            var14.vertex(var13, -var12, var12, 0.0F)
+                .texture(0.0F, 1.0F)
+                .color(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
+            var14.vertex(var13, var12, var12, 0.0F)
+                .texture(1.0F, 1.0F)
+                .color(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
+            var14.vertex(var13, var12, -var12, 0.0F)
+                .texture(1.0F, 0.0F)
+                .color(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
+            var14.vertex(var13, -var12, -var12, 0.0F)
+                .texture(0.0F, 0.0F)
+                .color(var11.getRed(), var11.getGreen(), var11.getBlue(), var11.getAlpha());
+            BufferRenderer.drawWithGlobalProgram(var14.end());
+            var1.pop();
         }
     }
 
@@ -161,12 +161,12 @@ public class HitParticlesModule extends ModuleBase {
             throw null;
         }
 
-        if (var1.id_0453() instanceof class_1309 var2 && var2.method_5805()) {
-            this.id_2936(var2.method_19538().method_1031(0.0, var2.method_17682() / 2.0, 0.0));
+        if (var1.id_0453() instanceof LivingEntity var2 && var2.isAlive()) {
+            this.id_2936(var2.getPos().add(0.0, var2.getHeight() / 2.0, 0.0));
         }
     }
 
-    private void id_2936(class_243 var1) {
+    private void id_2936(Vec3d var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
@@ -180,9 +180,9 @@ public class HitParticlesModule extends ModuleBase {
                 .add(
                     new Cls_632(
                         this,
-                        var1.field_1352,
-                        var1.field_1351,
-                        var1.field_1350,
+                        var1.x,
+                        var1.y,
+                        var1.z,
                         var2.nextDouble(-var4, var4),
                         var2.nextDouble(-var4, var4),
                         var2.nextDouble(-var4, var4),
@@ -199,13 +199,13 @@ public class HitParticlesModule extends ModuleBase {
     }
 
     private void id_2939(Cls_657 var1) {
-        if (!this.id_0750.isEmpty() && mc.field_1773 != null && mc.field_1773.method_19418() != null) {
+        if (!this.id_0750.isEmpty() && mc.gameRenderer != null && mc.gameRenderer.getCamera() != null) {
             if (this.id_2145.id_0328()) {
                 for (Cls_632 var6 : this.id_0750) {
                     this.id_2927(var1.id_0335(), var6, var1.id_0333());
                 }
             } else {
-                class_2960 var2;
+                Identifier var2;
                 if (this.id_2906.id_0328()) {
                     var2 = Moondlc.id("images/particles/heart.png");
                 } else if (this.id_2907.id_0328()) {
@@ -215,10 +215,10 @@ public class HitParticlesModule extends ModuleBase {
                 }
 
                 RenderSystem.enableBlend();
-                RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+                RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
                 RenderSystem.enableDepthTest();
                 RenderSystem.depthMask(false);
-                RenderSystem.setShader(class_10142.field_53880);
+                RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
                 RenderSystem.setShaderTexture(0, var2);
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
@@ -244,12 +244,12 @@ public class HitParticlesModule extends ModuleBase {
         }
 
         this.id_2924();
-        if (mc.field_1724 != null && mc.field_1724.field_6235 == 10 && mc.field_1724.field_6012 != this.id_2694) {
-            this.id_2694 = mc.field_1724.field_6012;
+        if (mc.player != null && mc.player.hurtTime == 10 && mc.player.age != this.id_2694) {
+            this.id_2694 = mc.player.age;
             this.id_2936(
-                mc.field_1724
-                    .method_19538()
-                    .method_1031(0.0, mc.field_1724.method_17682() / 2.0, 0.0)
+                mc.player
+                    .getPos()
+                    .add(0.0, mc.player.getHeight() / 2.0, 0.0)
             );
         }
     }

@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_315;
-import net.minecraft.class_3532;
-import net.minecraft.class_5498;
-import net.minecraft.class_746;
+import net.minecraft.client.option.GameOptions;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "FreeLook", category = ModuleCategory.id_2775, desc = "Look around freely without changing player rotation")
 public class FreeLookModule extends ModuleBase {
@@ -19,7 +19,7 @@ public class FreeLookModule extends ModuleBase {
     private final Cls_214 id_2472 = new Cls_214(this, "SpeedModule Pitch Limit").id_0305(false);
     private float id_4198 = 0.0F;
     private float Cls_352 = 0.0F;
-    private class_5498 id_0643;
+    private Perspective id_0643;
     private final Cls_255<Cls_024> id_5187 = this::id_5188;
     private static final int id_5189 = 313103667;
     private static final int id_5190 = 935586335;
@@ -35,10 +35,10 @@ public class FreeLookModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            this.id_4198 = mc.field_1724.method_36454();
-            this.Cls_352 = id_5192(mc.field_1724);
-            this.id_0643 = mc.field_1690.method_31044();
+        if (mc.player != null) {
+            this.id_4198 = mc.player.getYaw();
+            this.Cls_352 = id_5192(mc.player);
+            this.id_0643 = mc.options.getPerspective();
             this.id_5193();
         }
     }
@@ -50,7 +50,7 @@ public class FreeLookModule extends ModuleBase {
         }
 
         if (this.id_0643 != null) {
-            Cls_492(mc.field_1690, this.id_0643);
+            Cls_492(mc.options, this.id_0643);
             this.id_0643 = null;
         }
     }
@@ -76,7 +76,7 @@ public class FreeLookModule extends ModuleBase {
 
     private void id_5188(Cls_024 var1) {
         if (Cls_834.id_0021()) {
-            if (mc.field_1724 != null) {
+            if (mc.player != null) {
                 this.id_5193();
                 this.id_5196();
                 return;
@@ -89,8 +89,8 @@ public class FreeLookModule extends ModuleBase {
         throw null;
     }
 
-    private static void Cls_492(class_315 var0, class_5498 var1) {
-        var0.method_31043(var1);
+    private static void Cls_492(GameOptions var0, Perspective var1) {
+        var0.setPerspective(var1);
     }
 
     private static String id_5200(String var0, int var1, int var2, int var3) {
@@ -109,15 +109,15 @@ public class FreeLookModule extends ModuleBase {
 
     private void id_5196() {
         if (!this.id_2472.id_0179()) {
-            this.Cls_352 = class_3532.method_15363(
+            this.Cls_352 = MathHelper.clamp(
                 this.Cls_352, -90.0F, 90.0F
             );
         }
     }
 
     private void id_5193() {
-        if (mc.field_1690 != null) {
-            mc.field_1690.method_31043(this.id_5185.id_0328() ? class_5498.field_26666 : class_5498.field_26665);
+        if (mc.options != null) {
+            mc.options.setPerspective(this.id_5185.id_0328() ? Perspective.THIRD_PERSON_FRONT : Perspective.THIRD_PERSON_BACK);
         }
     }
 
@@ -129,8 +129,8 @@ public class FreeLookModule extends ModuleBase {
         return Cls_834.id_0025();
     }
 
-    private static float id_5192(class_746 var0) {
-        return var0.method_36455();
+    private static float id_5192(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
     private static String[] id_5199(String var0) {

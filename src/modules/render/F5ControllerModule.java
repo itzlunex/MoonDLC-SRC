@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
-import net.minecraft.class_746;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "F5 Controller", category = ModuleCategory.Cls_213, desc = "Smooth third-person camera")
 public class F5ControllerModule extends ModuleBase {
@@ -68,9 +68,9 @@ public class F5ControllerModule extends ModuleBase {
     public void nt() {
         this.FireFlyModule = true;
         this.Cls_549 = false;
-        if (mc.field_1724 != null) {
-            if (mc.field_1690 != null) {
-                if (!mc.field_1690.method_31044().method_31034()) {
+        if (mc.player != null) {
+            if (mc.options != null) {
+                if (!mc.options.getPerspective().isFirstPerson()) {
                     this.id_1443();
                     this.Cls_549 = true;
                 }
@@ -94,12 +94,12 @@ public class F5ControllerModule extends ModuleBase {
     }
 
     public float id_1419(float var1) {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return 0.0F;
         } else {
             return id_1447(this.id_1422)
-                ? class_3532.method_15363(this.id_1434 + (this.id_1433 - this.id_1434) * var1, -90.0F, 90.0F)
-                : mc.field_1724.method_5695(var1);
+                ? MathHelper.clamp(this.id_1434 + (this.id_1433 - this.id_1434) * var1, -90.0F, 90.0F)
+                : mc.player.getPitch(var1);
         }
     }
 
@@ -125,14 +125,14 @@ public class F5ControllerModule extends ModuleBase {
             id_1452();
         }
 
-        return this.id_0007() && var1 && mc.field_1724 != null && mc.field_1687 != null;
+        return this.id_0007() && var1 && mc.player != null && mc.world != null;
     }
 
     public float id_1024(float var1) {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return 0.0F;
         } else {
-            return Cls_298(this.id_1422) ? this.id_1432 + (this.Cls_626 - this.id_1432) * var1 : mc.field_1724.method_5705(var1);
+            return Cls_298(this.id_1422) ? this.id_1432 + (this.Cls_626 - this.id_1432) * var1 : mc.player.getYaw(var1);
         }
     }
 
@@ -145,7 +145,7 @@ public class F5ControllerModule extends ModuleBase {
     }
 
     private void id_1454() {
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             if (this.FireFlyModule) {
                 this.id_1443();
             } else {
@@ -155,21 +155,21 @@ public class F5ControllerModule extends ModuleBase {
                 this.id_1436 = this.id_1435;
                 float var1 = this.id_1455(this.id_0289.id_0175());
                 if (this.id_1422.id_0179()) {
-                    this.Cls_626 = this.Cls_626 + class_3532.method_15393(mc.field_1724.method_36454() - this.Cls_626) * var1;
-                    this.id_1433 = class_3532.method_15363(this.id_1433 + (mc.field_1724.method_36455() - this.id_1433) * var1, -90.0F, 90.0F);
+                    this.Cls_626 = this.Cls_626 + MathHelper.wrapDegrees(mc.player.getYaw() - this.Cls_626) * var1;
+                    this.id_1433 = MathHelper.clamp(this.id_1433 + (mc.player.getPitch() - this.id_1433) * var1, -90.0F, 90.0F);
                 } else {
-                    this.Cls_626 = mc.field_1724.method_36454();
-                    this.id_1433 = mc.field_1724.method_36455();
+                    this.Cls_626 = mc.player.getYaw();
+                    this.id_1433 = mc.player.getPitch();
                 }
 
                 this.id_1430 = this.id_1423.id_0179() ? this.id_1430 + (this.id_1421.id_0175() - this.id_1430) * this.id_1455(this.id_1420.id_0175()) : this.id_1421.id_0175();
                 float var2 = 0.0F;
-                if (this.id_1424.id_0179() && mc.field_1724.method_5715()) {
+                if (this.id_1424.id_0179() && mc.player.isSneaking()) {
                     var2 = -this.id_1425.id_0175();
                 }
 
-                if (this.id_1427.id_0179() && !mc.field_1724.method_24828()) {
-                    var2 += (float)(-mc.field_1724.method_18798().field_1351 * this.id_1428.id_0175());
+                if (this.id_1427.id_0179() && !mc.player.isOnGround()) {
+                    var2 += (float)(-mc.player.getVelocity().y * this.id_1428.id_0175());
                 }
 
                 this.id_1435 = this.id_1435 + (var2 - this.id_1435) * this.id_1429.id_0175();
@@ -182,9 +182,9 @@ public class F5ControllerModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            this.Cls_626 = this.id_1432 = mc.field_1724.method_36454();
-            this.id_1433 = this.id_1434 = id_1456(mc.field_1724);
+        if (mc.player != null) {
+            this.Cls_626 = this.id_1432 = mc.player.getYaw();
+            this.id_1433 = this.id_1434 = id_1456(mc.player);
             this.id_1430 = this.id_1431 = Cls_208(this.id_1421);
             this.id_1435 = 0.0F;
             this.id_1436 = 0.0F;
@@ -256,8 +256,8 @@ public class F5ControllerModule extends ModuleBase {
         return Cls_834.id_0021();
     }
 
-    private static float id_1456(class_746 var0) {
-        return var0.method_36455();
+    private static float id_1456(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
     private float id_1455(float var1) {
@@ -314,8 +314,8 @@ public class F5ControllerModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null && mc.field_1690 != null) {
-            boolean var2 = !mc.field_1690.method_31044().method_31034();
+        if (mc.player != null && mc.world != null && mc.options != null) {
+            boolean var2 = !mc.options.getPerspective().isFirstPerson();
             if (var2 && !this.Cls_549) {
                 this.id_1443();
             }

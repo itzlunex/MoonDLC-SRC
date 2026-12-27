@@ -1,13 +1,13 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1282;
-import net.minecraft.class_1309;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.LivingEntity;
 
 public class Cls_235 extends Cls_395 {
-    private final class_1309 id_4728;
-    private final class_1282 id_4793;
+    private final LivingEntity id_4728;
+    private final DamageSource id_4793;
 
-    public Cls_235(class_1309 var1, class_1282 var2) {
+    public Cls_235(LivingEntity var1, DamageSource var2) {
         this.id_4728 = var1;
         this.id_4793 = var2;
     }
@@ -16,15 +16,15 @@ public class Cls_235 extends Cls_395 {
         return var0.split("\b\u000e", -1);
     }
 
-    public class_1282 id_4148() {
+    public DamageSource id_4148() {
         return this.id_4793;
     }
 
-    public class_1309 id_4794() {
-        return this.id_4728.method_6124();
+    public LivingEntity id_4794() {
+        return this.id_4728.getPrimeAdversary();
     }
 
-    public class_1309 id_4797() {
+    public LivingEntity id_4797() {
         return this.id_4728;
     }
 }

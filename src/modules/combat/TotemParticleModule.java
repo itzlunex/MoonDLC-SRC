@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
@@ -11,21 +11,21 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_243;
-import net.minecraft.class_2663;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_7833;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 @ModuleInfo(name = "Totem Particle", category = ModuleCategory.id_2772, desc = "Custom burst when a totem pops")
@@ -76,13 +76,13 @@ public class TotemParticleModule extends ModuleBase {
     private final Cls_658 id_1667 = new Cls_658(this.id_1662, "Snowflake");
     private final Cls_658 Cls_800 = new Cls_658(this.id_1662, "Heart");
     private final Cls_658 id_1668 = new Cls_658(this.id_1662, "Rhombus");
-    private final class_2960 id_1669 = class_2960.method_60655("moondlc", "images/particles/glow.png");
-    private final class_2960 id_1670 = class_2960.method_60655("moondlc", "images/particles/star.png");
-    private final class_2960 id_1593 = class_2960.method_60655("moondlc", "images/particles/spark.png");
-    private final class_2960 id_1304 = class_2960.method_60655("moondlc", "images/particles/bloom.png");
-    private final class_2960 id_1671 = class_2960.method_60655("moondlc", "images/particles/snowflake.png");
-    private final class_2960 id_1672 = class_2960.method_60655("moondlc", "images/particles/heart.png");
-    private final class_2960 id_1673 = class_2960.method_60655("moondlc", "images/particles/rhombus.png");
+    private final Identifier id_1669 = Identifier.of("moondlc", "images/particles/glow.png");
+    private final Identifier id_1670 = Identifier.of("moondlc", "images/particles/star.png");
+    private final Identifier id_1593 = Identifier.of("moondlc", "images/particles/spark.png");
+    private final Identifier id_1304 = Identifier.of("moondlc", "images/particles/bloom.png");
+    private final Identifier id_1671 = Identifier.of("moondlc", "images/particles/snowflake.png");
+    private final Identifier id_1672 = Identifier.of("moondlc", "images/particles/heart.png");
+    private final Identifier id_1673 = Identifier.of("moondlc", "images/particles/rhombus.png");
     private final List id_1674 = Collections.synchronizedList(new ArrayList());
     private final Cls_255<Cls_261> id_1675 = this::id_0735;
     private final Cls_255<Cls_024> id_1676 = this::id_1677;
@@ -108,10 +108,10 @@ public class TotemParticleModule extends ModuleBase {
         return var0.equals(var1);
     }
 
-    private void id_1685(class_287 var1, class_4587 var2, Cls_497 var3, class_243 var4, float var5, float var6, float var7, long var8) {
+    private void id_1685(BufferBuilder var1, MatrixStack var2, Cls_497 var3, Vec3d var4, float var5, float var6, float var7, long var8) {
         float var10 = var3.Cls_289(var8);
         if (!(var10 <= 0.01F)) {
-            class_243 var11 = var3.id_0891(var7).method_1020(var4);
+            Vec3d var11 = var3.id_0891(var7).subtract(var4);
             float var12 = 0.75F + var3.id_1686(var8) * 0.45F;
             float var13 = this.id_1655.id_0175() * var12;
             int var14 = this.Cls_086(var3);
@@ -121,21 +121,21 @@ public class TotemParticleModule extends ModuleBase {
         }
     }
 
-    private void id_1687(class_287 var1, class_4587 var2, class_243 var3, float var4, float var5, float var6, int var7) {
+    private void id_1687(BufferBuilder var1, MatrixStack var2, Vec3d var3, float var4, float var5, float var6, int var7) {
         float var8 = (var7 >> 16 & 0xFF) / 255.0F;
         float var9 = (var7 >> 8 & 0xFF) / 255.0F;
         float var10 = (var7 & 0xFF) / 255.0F;
         float var11 = (var7 >> 24 & 0xFF) / 255.0F;
-        var2.method_22903();
-        var2.method_22904(var3.field_1352, var3.field_1351, var3.field_1350);
-        var2.method_22907(class_7833.field_40716.rotationDegrees(var4));
-        var2.method_22907(class_7833.field_40714.rotationDegrees(var5));
-        Matrix4f var12 = var2.method_23760().method_23761();
-        var1.method_22918(var12, -var6, var6, 0.0F).method_22913(0.0F, 1.0F).method_22915(var8, var9, var10, var11);
-        var1.method_22918(var12, var6, var6, 0.0F).method_22913(1.0F, 1.0F).method_22915(var8, var9, var10, var11);
-        var1.method_22918(var12, var6, -var6, 0.0F).method_22913(1.0F, 0.0F).method_22915(var8, var9, var10, var11);
-        var1.method_22918(var12, -var6, -var6, 0.0F).method_22913(0.0F, 0.0F).method_22915(var8, var9, var10, var11);
-        var2.method_22909();
+        var2.push();
+        var2.translate(var3.x, var3.y, var3.z);
+        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var4));
+        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var5));
+        Matrix4f var12 = var2.peek().getPositionMatrix();
+        var1.vertex(var12, -var6, var6, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
+        var1.vertex(var12, var6, var6, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
+        var1.vertex(var12, var6, -var6, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
+        var1.vertex(var12, -var6, -var6, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
+        var2.pop();
     }
 
     private Color NoSlowModule() {
@@ -162,9 +162,9 @@ public class TotemParticleModule extends ModuleBase {
     }
 
     private void id_1692() {
-        if (mc.field_1687 != null && mc.field_1724 != null) {
+        if (mc.world != null && mc.player != null) {
             long var1 = Math.max(1L, Math.round(this.id_1656.id_0175() * 1000.0F));
-            class_243 var3 = mc.field_1724.method_19538();
+            Vec3d var3 = mc.player.getPos();
             synchronized (this.id_1674) {
                 Iterator var5 = this.id_1674.iterator();
 
@@ -180,7 +180,7 @@ public class TotemParticleModule extends ModuleBase {
         }
     }
 
-    public void id_1694(class_1297 var1) {
+    public void id_1694(Entity var1) {
         ThreadLocalRandom var2 = ThreadLocalRandom.current();
         float var3 = this.Cls_008.id_0175();
         List var4 = id_1695(this);
@@ -189,8 +189,8 @@ public class TotemParticleModule extends ModuleBase {
                 this.id_1674
                     .add(
                         new Cls_497(
-                            new class_243(var1.method_23317(), var1.method_23318() + var2.nextDouble(0.0, var1.method_17682()), var1.method_23321()),
-                            new class_243(
+                            new Vec3d(var1.getX(), var1.getY() + var2.nextDouble(0.0, var1.getHeight()), var1.getZ()),
+                            new Vec3d(
                                 var2.nextDouble(-var3, var3),
                                 id_1688(
                                     var2,
@@ -212,7 +212,7 @@ public class TotemParticleModule extends ModuleBase {
         this.id_1692();
     }
 
-    private static List<Cls_497> id_1698(class_2960 var0) {
+    private static List<Cls_497> id_1698(Identifier var0) {
         return new ArrayList();
     }
 
@@ -231,8 +231,8 @@ public class TotemParticleModule extends ModuleBase {
     }
 
     private void id_0735(Cls_261 var1) {
-        if (var1.id_1704() instanceof class_2663 var2) {
-            if (var2.method_11470() == (35)) {
+        if (var1.id_1704() instanceof EntityStatusS2CPacket var2) {
+            if (var2.getStatus() == (35)) {
                 mc.execute(() -> this.id_1705(var2));
             }
         }
@@ -242,8 +242,8 @@ public class TotemParticleModule extends ModuleBase {
         this.id_1706(var1.id_0335(), var1.id_0333());
     }
 
-    private void id_1706(class_4587 var1, float var2) {
-        if (mc.field_1773 != null) {
+    private void id_1706(MatrixStack var1, float var2) {
+        if (mc.gameRenderer != null) {
             ArrayList<Cls_497> var3;
             synchronized (this.id_1674) {
                 if (this.id_1674.isEmpty()) {
@@ -253,34 +253,34 @@ public class TotemParticleModule extends ModuleBase {
                 var3 = new ArrayList<Cls_497>(this.id_1674);
             }
 
-            class_4184 var17 = mc.field_1773.method_19418();
-            class_243 var5 = var17.method_19326();
-            float var6 = -var17.method_19330();
-            float var7 = var17.method_19329();
+            Camera var17 = mc.gameRenderer.getCamera();
+            Vec3d var5 = var17.getPos();
+            float var6 = -var17.getYaw();
+            float var7 = var17.getPitch();
             long var8 = Math.max(1L, Math.round(this.id_1656.id_0175() * 1000.0F));
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.disableCull();
             RenderSystem.depthMask(false);
-            RenderSystem.setShader(class_10142.field_53880);
-            LinkedHashMap<class_2960, List<Cls_497>> var10 = new LinkedHashMap<>();
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
+            LinkedHashMap<Identifier, List<Cls_497>> var10 = new LinkedHashMap<>();
 
             for (Cls_497 var12 : var3) {
                 var10.computeIfAbsent(var12.id_1707, TotemParticleModule::id_1698).add(var12);
             }
 
-            for (Entry<class_2960, List<Cls_497>> var19 : var10.entrySet()) {
+            for (Entry<Identifier, List<Cls_497>> var19 : var10.entrySet()) {
                 RenderSystem.setShaderTexture(0, var19.getKey());
-                class_287 var13 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+                BufferBuilder var13 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
                 for (Cls_497 var15 : var19.getValue()) {
                     this.id_1685(var13, var1, var15, var5, var6, var7, var2, var8);
                 }
 
-                class_9801 var20 = var13.method_60794();
+                BuiltBuffer var20 = var13.endNullable();
                 if (var20 != null) {
-                    class_286.method_43433(var20);
+                    BufferRenderer.drawWithGlobalProgram(var20);
                 }
             }
 
@@ -293,11 +293,11 @@ public class TotemParticleModule extends ModuleBase {
     }
 
     private int id_1083(int var1, float var2) {
-        int var3 = class_3532.method_15340(Math.round(var2 * 255.0F), 0, 255);
+        int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
         return var3 << 24 | var1 & 16777215;
     }
 
-    private class_2960 id_1708(String var1) {
+    private Identifier id_1708(String var1) {
         String var2 = var1;
         byte var3 = -1;
         switch (var2.hashCode()) {
@@ -434,7 +434,7 @@ public class TotemParticleModule extends ModuleBase {
         return id_1709(var0, var1, var2, var3);
     }
 
-    private static class_2960 id_1697(TotemParticleModule var0, String var1) {
+    private static Identifier id_1697(TotemParticleModule var0, String var1) {
         return var0.id_1708(var1);
     }
 
@@ -454,9 +454,9 @@ public class TotemParticleModule extends ModuleBase {
         return var0.Cls_481();
     }
 
-    private void id_1705(class_2663 var1) {
-        if (mc.field_1687 != null) {
-            class_1297 var2 = var1.method_11469(mc.field_1687);
+    private void id_1705(EntityStatusS2CPacket var1) {
+        if (mc.world != null) {
+            Entity var2 = var1.getEntity(mc.world);
             if (var2 != null) {
                 this.id_1694(var2);
             }

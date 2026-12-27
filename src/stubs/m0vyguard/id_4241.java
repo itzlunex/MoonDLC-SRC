@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_746;
+import net.minecraft.entity.Entity;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 public final class id_4241 {
     private id_4241() {}
@@ -14,6 +14,6 @@ public final class id_4241 {
         return v;
     }
 
-    public static void id_1822(Object a, class_746 b, class_1297 c, Cls_772 d, Cls_772 e, float f, float g, Object h, boolean i) {
+    public static void id_1822(Object a, ClientPlayerEntity b, Entity c, Cls_772 d, Cls_772 e, float f, float g, Object h, boolean i) {
     }
 }

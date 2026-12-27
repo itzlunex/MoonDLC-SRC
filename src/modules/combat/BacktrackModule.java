@@ -6,42 +6,42 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10264;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2547;
-import net.minecraft.class_2596;
-import net.minecraft.class_2661;
-import net.minecraft.class_2664;
-import net.minecraft.class_2675;
-import net.minecraft.class_2684;
-import net.minecraft.class_2708;
-import net.minecraft.class_2716;
-import net.minecraft.class_2726;
-import net.minecraft.class_2739;
-import net.minecraft.class_2743;
-import net.minecraft.class_2749;
-import net.minecraft.class_2767;
-import net.minecraft.class_2777;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_310;
-import net.minecraft.class_3417;
-import net.minecraft.class_3532;
-import net.minecraft.class_5894;
-import net.minecraft.class_634;
-import net.minecraft.class_6373;
-import net.minecraft.class_6374;
-import net.minecraft.class_6880;
-import net.minecraft.class_7422;
-import net.minecraft.class_7438;
-import net.minecraft.class_7439;
-import net.minecraft.class_7827;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.network.packet.s2c.play.EntityPositionSyncS2CPacket;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.listener.PacketListener;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.s2c.common.DisconnectS2CPacket;
+import net.minecraft.network.packet.s2c.play.ExplosionS2CPacket;
+import net.minecraft.network.packet.s2c.play.ParticleS2CPacket;
+import net.minecraft.network.packet.s2c.play.EntityS2CPacket;
+import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
+import net.minecraft.network.packet.s2c.play.EntitiesDestroyS2CPacket;
+import net.minecraft.network.packet.s2c.play.EntitySetHeadYawS2CPacket;
+import net.minecraft.network.packet.s2c.play.EntityTrackerUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.HealthUpdateS2CPacket;
+import net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket;
+import net.minecraft.network.packet.s2c.play.EntityPositionS2CPacket;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.network.packet.s2c.play.OverlayMessageS2CPacket;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.network.packet.s2c.common.CommonPingS2CPacket;
+import net.minecraft.network.packet.c2s.common.CommonPongC2SPacket;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.entity.TrackedPosition;
+import net.minecraft.network.packet.s2c.play.ChatMessageS2CPacket;
+import net.minecraft.network.packet.s2c.play.GameMessageS2CPacket;
+import net.minecraft.network.packet.s2c.play.ProfilelessChatMessageS2CPacket;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Backtrack", category = ModuleCategory.id_2772, desc = "Delays incoming target packets so enemies stay hittable for longer")
@@ -123,8 +123,8 @@ public class BacktrackModule extends ModuleBase {
     private final Queue id_4288 = new ConcurrentLinkedQueue();
     private final Set id_4289 = new LinkedHashSet();
     private final Cls_762 id_4290 = new Cls_762();
-    private class_1297 id_4201;
-    private class_7422 id_4291;
+    private Entity id_4201;
+    private TrackedPosition id_4291;
     private boolean id_4292;
     private boolean id_4293;
     private boolean id_4294;
@@ -169,9 +169,9 @@ public class BacktrackModule extends ModuleBase {
     }
 
     public void id_4318(Cls_729 var1) {
-        if (!this.id_4293 && !var1.id_4319() && mc.field_1724 != null && mc.field_1687 != null && id_4320(mc) != null && !mc.method_1542()) {
-            class_2596 var2 = var1.id_2280();
-            if (var2 instanceof class_6374 && this.id_4321()) {
+        if (!this.id_4293 && !var1.id_4319() && mc.player != null && mc.world != null && id_4320(mc) != null && !mc.isInSingleplayer()) {
+            Packet var2 = var1.id_2280();
+            if (var2 instanceof CommonPongC2SPacket && this.id_4321()) {
                 this.id_4288.add(var2);
                 var1.id_4322();
             }
@@ -186,16 +186,16 @@ public class BacktrackModule extends ModuleBase {
         var0.id_4315(var1, (boolean)var2, var3);
     }
 
-    private static class_243 id_1943(class_1297 var0) {
-        return var0.method_19538();
+    private static Vec3d id_1943(Entity var0) {
+        return var0.getPos();
     }
 
     private boolean id_4284() {
         return !this.id_4254.id_0172(this.id_4255);
     }
 
-    private void id_4310(class_2596 var1, class_2547 var2) {
-        var1.method_65081(var2);
+    private void id_4310(Packet var1, PacketListener var2) {
+        var1.apply(var2);
     }
 
     private boolean id_1739() {
@@ -276,28 +276,28 @@ public class BacktrackModule extends ModuleBase {
 
         if (this.id_4254.id_0172(this.id_4255)) {
             this.id_4326(var1);
-        } else if (this.id_4201 != null && this.id_4201.method_5805() && !this.id_4277.id_0172(this.id_0769) && !this.id_4290.id_4327().equals(class_243.field_1353)) {
-            class_238 var2 = this.id_4201.method_5864().method_18386().method_30757(this.id_4290.id_4327());
+        } else if (this.id_4201 != null && this.id_4201.isAlive() && !this.id_4277.id_0172(this.id_0769) && !this.id_4290.id_4327().equals(Vec3d.ZERO)) {
+            Box var2 = this.id_4201.getType().getDimensions().getBoxAt(this.id_4290.id_4327());
             Cls_349 var3 = this.id_4280.id_0337();
             Cls_349 var4 = var3.id_0249(225.0F);
             Cls_349 var5 = var3.id_0249(45.0F);
             Cls_653.id_2174(false);
-            var1.id_0335().method_22903();
+            var1.id_0335().push();
             Cls_653.Cls_510(var1.id_0335());
-            class_289 var6 = class_289.method_1348();
+            Tessellator var6 = Tessellator.getInstance();
             if (this.id_4277.id_0172(this.Cls_823) || this.id_4277.id_0172(this.id_4279)) {
-                class_287 var7 = var6.method_60827(class_5596.field_27382, class_290.field_1576);
+                BufferBuilder var7 = var6.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                 id_1594.id_2175(var1.id_0335(), var7, var2, var5);
                 Cls_653.id_2176(var7);
             }
 
             if (this.id_4277.id_0172(this.Cls_823) || this.id_4277.id_0172(this.id_4278)) {
-                class_287 var10 = var6.method_60827(class_5596.field_29344, class_290.field_1576);
+                BufferBuilder var10 = var6.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
                 id_1594.id_2177(var1.id_0335(), var10, var2, var4);
                 Cls_653.id_2176(var10);
             }
 
-            var1.id_0335().method_22909();
+            var1.id_0335().pop();
             Cls_653.id_2178();
         }
     }
@@ -310,7 +310,7 @@ public class BacktrackModule extends ModuleBase {
             this.id_4315(false, true, false);
         } else {
             if (this.id_4272.id_0172(this.id_4275)) {
-                class_1297 var2 = this.id_4330();
+                Entity var2 = this.id_4330();
                 if (var2 == null) {
                     this.id_4315(true, false, true);
                 } else {
@@ -336,8 +336,8 @@ public class BacktrackModule extends ModuleBase {
     }
 
     public void id_4336(Cls_261 var1) {
-        if (!this.id_4293 && !var1.id_4319() && mc.field_1724 != null && mc.field_1687 != null && mc.method_1562() != null && !id_4337(mc)) {
-            class_2596 var2 = var1.id_1704();
+        if (!this.id_4293 && !var1.id_4319() && mc.player != null && mc.world != null && mc.getNetworkHandler() != null && !id_4337(mc)) {
+            Packet var2 = var1.id_1704();
             if (!this.id_4338(var2)) {
                 if (this.id_2845(var2)) {
                     this.id_4315(true, false, true);
@@ -345,7 +345,7 @@ public class BacktrackModule extends ModuleBase {
                     boolean var3 = id_4339(this);
                     boolean var4 = id_1089(this);
                     if (var4 || var3) {
-                        class_1297 var5 = this.id_4201;
+                        Entity var5 = this.id_4201;
                         boolean var6 = this.id_4340(var2);
                         if (!var4 && !var6) {
                             id_3933(this, var2, var5);
@@ -365,7 +365,7 @@ public class BacktrackModule extends ModuleBase {
                                 this.id_4342(var2, var5);
                             } else {
                                 if (var5 != null) {
-                                    class_243 var9 = this.id_4290.id_4343(var2, mc.field_1687, var5);
+                                    Vec3d var9 = this.id_4290.id_4343(var2, mc.world, var5);
                                     if (var9 != null && id_4344(this, var5, var9)) {
                                         id_4345(this);
                                         return;
@@ -399,12 +399,12 @@ public class BacktrackModule extends ModuleBase {
     }
 
     public void Cls_172(Cls_261 var1) {
-        if (this.id_4293 || mc.field_1724 == null || mc.field_1687 == null) {
+        if (this.id_4293 || mc.player == null || mc.world == null) {
             this.id_4316(true, true);
         } else if (!var1.id_4319()) {
-            class_2596 var2 = id_4347(var1);
-            if (!(var2 instanceof class_2708) && !(var2 instanceof class_2661)) {
-                if (var2 instanceof class_2749 var3 && var3.method_11833() <= 0.0F) {
+            Packet var2 = id_4347(var1);
+            if (!(var2 instanceof PlayerPositionLookS2CPacket) && !(var2 instanceof DisconnectS2CPacket)) {
+                if (var2 instanceof HealthUpdateS2CPacket var3 && var3.getHealth() <= 0.0F) {
                     this.id_4316(true, false);
                 } else if (!this.id_4289.isEmpty() || this.id_4348()) {
                     id_4349(this, var2);
@@ -430,8 +430,8 @@ public class BacktrackModule extends ModuleBase {
         }
 
         if (!var1.id_4319()) {
-            if (mc.field_1724 != null) {
-                if (mc.field_1687 != null) {
+            if (mc.player != null) {
+                if (mc.world != null) {
                     if (id_4353(this.id_4254, this.id_4255)) {
                         return;
                     }
@@ -441,7 +441,7 @@ public class BacktrackModule extends ModuleBase {
     }
 
     private void id_4328() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (this.id_4348()) {
                 this.id_4355(false);
             } else {
@@ -452,7 +452,7 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private void id_2357(class_1297 var1) {
+    private void id_2357(Entity var1) {
         if (!id_4356()) {
             id_4358();
         }
@@ -461,8 +461,8 @@ public class BacktrackModule extends ModuleBase {
             if (this.id_4357(var1)) {
                 if (var1 != this.id_4201) {
                     this.id_4316(true, false);
-                    this.id_4291 = new class_7422();
-                    this.id_4291.method_43494(id_1943(var1));
+                    this.id_4291 = new TrackedPosition();
+                    this.id_4291.setPos(id_1943(var1));
                 }
 
                 this.id_4201 = var1;
@@ -473,43 +473,43 @@ public class BacktrackModule extends ModuleBase {
 
     private void id_4326(Cls_657 var1) {
         if (this.id_4201 != null && this.id_4291 != null && !this.id_4277.id_0172(this.id_0769)) {
-            class_238 var2 = this.id_4359();
+            Box var2 = this.id_4359();
             if (var2 != null) {
                 Cls_349 var3 = this.id_4280.id_0337();
                 Cls_349 var4 = var3.id_0249(225.0F);
                 Cls_349 var5 = var3.id_0249(45.0F);
                 Cls_653.id_2174(false);
-                var1.id_0335().method_22903();
+                var1.id_0335().push();
                 Cls_653.Cls_510(var1.id_0335());
-                class_289 var6 = class_289.method_1348();
+                Tessellator var6 = Tessellator.getInstance();
                 if (this.id_4277.id_0172(this.Cls_823) || this.id_4277.id_0172(this.id_4279)) {
-                    class_287 var7 = var6.method_60827(class_5596.field_27382, class_290.field_1576);
+                    BufferBuilder var7 = var6.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                     id_1594.id_2175(var1.id_0335(), var7, var2, var5);
                     Cls_653.id_2176(var7);
                 }
 
                 if (this.id_4277.id_0172(this.Cls_823) || this.id_4277.id_0172(this.id_4278)) {
-                    class_287 var8 = var6.method_60827(class_5596.field_29344, class_290.field_1576);
+                    BufferBuilder var8 = var6.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
                     id_1594.id_2177(var1.id_0335(), var8, var2, var4);
                     Cls_653.id_2176(var8);
                 }
 
-                var1.id_0335().method_22909();
+                var1.id_0335().pop();
                 Cls_653.id_2178();
             }
         }
     }
 
-    private boolean id_4350(class_2596 var1) {
-        return var1 instanceof class_2767 || var1 instanceof class_2749 || var1 instanceof class_2739;
+    private boolean id_4350(Packet var1) {
+        return var1 instanceof PlaySoundS2CPacket || var1 instanceof HealthUpdateS2CPacket || var1 instanceof EntityTrackerUpdateS2CPacket;
     }
 
-    private void id_4331(class_1297 var1) {
+    private void id_4331(Entity var1) {
         if (id_4360()) {
             throw null;
         }
 
-        this.id_4292 = var1 instanceof class_1309 var2 && var2.field_6235 >= this.AutoWebModule.id_0175();
+        this.id_4292 = var1 instanceof LivingEntity var2 && var2.hurtTime >= this.AutoWebModule.id_0175();
         if (id_4361(this, var1)) {
             if (var1 != this.id_4201) {
                 this.id_4315(true, false, false);
@@ -520,31 +520,31 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private boolean id_1800(class_2596 var1) {
+    private boolean id_1800(Packet var1) {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return var1 instanceof class_6373
-                || var1 instanceof class_2726
-                || var1 instanceof class_2777
-                || var1 instanceof class_10264
-                || var1 instanceof class_2743
-                || var1 instanceof class_2684
-                || var1 instanceof class_2675
-                || var1 instanceof class_2664;
+            return var1 instanceof CommonPingS2CPacket
+                || var1 instanceof EntitySetHeadYawS2CPacket
+                || var1 instanceof EntityPositionS2CPacket
+                || var1 instanceof EntityPositionSyncS2CPacket
+                || var1 instanceof EntityVelocityUpdateS2CPacket
+                || var1 instanceof EntityS2CPacket
+                || var1 instanceof ParticleS2CPacket
+                || var1 instanceof ExplosionS2CPacket;
         }
     }
 
-    private boolean id_4357(class_1297 var1) {
-        if (mc.field_1724 == null) {
+    private boolean id_4357(Entity var1) {
+        if (mc.player == null) {
             int var13 = 0;
             if (id_4363() == 0) {
                 var13 = 0 ^ '\udded';
             }
 
             return var13 != 0;
-        } else if (var1 instanceof class_1657 && var1 != mc.field_1724) {
-            double var2 = id_4364(this, mc.field_1724.method_19538(), var1.method_5829());
+        } else if (var1 instanceof PlayerEntity && var1 != mc.player) {
+            double var2 = id_4364(this, mc.player.getPos(), var1.getBoundingBox());
             double var4 = Math.min(this.id_4283.id_2246(), this.id_4283.id_2250());
             double var6 = Math.max(this.id_4283.id_2246(), id_4365(this.id_4283));
             return var2 >= var4 * var4 && var2 <= var6 * var6;
@@ -554,30 +554,30 @@ public class BacktrackModule extends ModuleBase {
     }
 
     private boolean id_4348() {
-        return this.id_4201 != null && this.id_4201.method_5805() && id_4366(this, this.id_4201);
+        return this.id_4201 != null && this.id_4201.isAlive() && id_4366(this, this.id_4201);
     }
 
-    private void id_4367(class_2596 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && this.id_4201 != null) {
-            class_243 var2 = null;
-            if (var1 instanceof class_2684 var3 && var3.method_22826() && var3.method_11645(mc.field_1687) == this.id_4201 && this.id_4291 != null) {
-                var2 = this.id_4291.method_43489(var3.method_36150(), var3.method_36151(), var3.method_36152());
-            } else if (var1 instanceof class_2777 var4 && var4.comp_3237() == this.id_4201.method_5628()) {
-                var2 = var4.comp_3238().comp_3148();
-            } else if (var1 instanceof class_10264 var5 && var5.comp_3223() == this.id_4201.method_5628()) {
-                var2 = var5.comp_3224().comp_3148();
+    private void id_4367(Packet var1) {
+        if (mc.player != null && mc.world != null && this.id_4201 != null) {
+            Vec3d var2 = null;
+            if (var1 instanceof EntityS2CPacket var3 && var3.isPositionChanged() && var3.getEntity(mc.world) == this.id_4201 && this.id_4291 != null) {
+                var2 = this.id_4291.withDelta(var3.getDeltaX(), var3.getDeltaY(), var3.getDeltaZ());
+            } else if (var1 instanceof EntityPositionS2CPacket var4 && var4.entityId() == this.id_4201.getId()) {
+                var2 = var4.change().position();
+            } else if (var1 instanceof EntityPositionSyncS2CPacket var5 && var5.id() == this.id_4201.getId()) {
+                var2 = var5.values().position();
             }
 
             if (var2 != null) {
                 if (this.id_4291 == null) {
-                    this.id_4291 = new class_7422();
+                    this.id_4291 = new TrackedPosition();
                 }
 
-                this.id_4291.method_43494(var2);
+                this.id_4291.setPos(var2);
                 if (this.id_3878.id_0179()) {
-                    class_238 var8 = this.id_4201.method_5829().method_997(var2.method_1020(this.id_4201.method_19538()));
-                    double var9 = this.id_4368(mc.field_1724.method_19538(), var8);
-                    double var6 = this.id_4368(mc.field_1724.method_19538(), this.id_4201.method_5829());
+                    Box var8 = this.id_4201.getBoundingBox().offset(var2.subtract(this.id_4201.getPos()));
+                    double var9 = this.id_4368(mc.player.getPos(), var8);
+                    double var6 = this.id_4368(mc.player.getPos(), this.id_4201.getBoundingBox());
                     if (var9 < var6) {
                         this.id_4355(true);
                     }
@@ -586,19 +586,19 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private boolean id_4338(class_2596 var1) {
-        if (var1 instanceof class_7438 || var1 instanceof class_7439 || var1 instanceof class_7827 || var1 instanceof class_5894) {
+    private boolean id_4338(Packet var1) {
+        if (var1 instanceof ChatMessageS2CPacket || var1 instanceof GameMessageS2CPacket || var1 instanceof ProfilelessChatMessageS2CPacket || var1 instanceof OverlayMessageS2CPacket) {
             return true;
         } else {
-            return var1 instanceof class_2767 var2 ? id_4369(var2).comp_349() == class_3417.field_15115 : false;
+            return var1 instanceof PlaySoundS2CPacket var2 ? id_4369(var2).value() == SoundEvents.ENTITY_PLAYER_HURT : false;
         }
     }
 
-    private boolean id_2845(class_2596 var1) {
-        if (!(var1 instanceof class_2708) && !(var1 instanceof class_2661)) {
-            return var1 instanceof class_2749 var2 && id_4370(var2) <= 0.0F
+    private boolean id_2845(Packet var1) {
+        if (!(var1 instanceof PlayerPositionLookS2CPacket) && !(var1 instanceof DisconnectS2CPacket)) {
+            return var1 instanceof HealthUpdateS2CPacket var2 && id_4370(var2) <= 0.0F
                 ? true
-                : var1 instanceof class_2716 var5 && this.id_4201 != null && var5.method_36548().contains(id_4371(this.id_4201));
+                : var1 instanceof EntitiesDestroyS2CPacket var5 && this.id_4201 != null && var5.getEntityIds().contains(id_4371(this.id_4201));
         } else {
             return true;
         }
@@ -612,13 +612,13 @@ public class BacktrackModule extends ModuleBase {
         return !this.id_4287.isEmpty();
     }
 
-    private boolean id_4340(class_2596 var1) {
-        return var1 instanceof class_6373;
+    private boolean id_4340(Packet var1) {
+        return var1 instanceof CommonPingS2CPacket;
     }
 
-    private void id_4342(class_2596 var1, class_1297 var2) {
-        if (var2 != null && mc.field_1687 != null) {
-            this.id_4290.id_4343(var1, mc.field_1687, var2);
+    private void id_4342(Packet var1, Entity var2) {
+        if (var2 != null && mc.world != null) {
+            this.id_4290.id_4343(var1, mc.world, var2);
         }
     }
 
@@ -633,11 +633,11 @@ public class BacktrackModule extends ModuleBase {
     }
 
     public boolean id_4332() {
-        return this.id_4254.id_0172(this.id_4255) ? id_4376(this) : this.id_4201 != null && this.id_4201.method_5805() && this.id_4377(this.id_4201);
+        return this.id_4254.id_0172(this.id_4255) ? id_4376(this) : this.id_4201 != null && this.id_4201.isAlive() && this.id_4377(this.id_4201);
     }
 
-    private boolean id_4377(class_1297 var1) {
-        if (mc.field_1724 != null && var1 != null) {
+    private boolean id_4377(Entity var1) {
+        if (mc.player != null && var1 != null) {
             boolean var2 = this.id_4378(var1);
             long var3 = System.currentTimeMillis();
             if (var2) {
@@ -646,7 +646,7 @@ public class BacktrackModule extends ModuleBase {
 
             return (var2 || var3 - this.id_4296 <= (long)this.id_4264.id_0175())
                 && this.id_4379(var1)
-                && mc.field_1724.field_6012 > (10)
+                && mc.player.age > (10)
                 && this.id_4300 < this.id_4267.id_0175()
                 && var3 >= this.Cls_671
                 && !id_4380(this)
@@ -686,7 +686,7 @@ public class BacktrackModule extends ModuleBase {
                 this.id_4292 = false;
                 this.id_4298 = 0L;
                 this.id_4294 = false;
-                this.id_4290.id_4381(class_243.field_1353);
+                this.id_4290.id_4381(Vec3d.ZERO);
                 return;
             }
 
@@ -697,7 +697,7 @@ public class BacktrackModule extends ModuleBase {
         this.id_4292 = false;
         this.id_4298 = 0L;
         this.id_4294 = false;
-        this.id_4290.id_4381(class_243.field_1353);
+        this.id_4290.id_4381(Vec3d.ZERO);
     }
 
     private void id_4382() {
@@ -707,8 +707,8 @@ public class BacktrackModule extends ModuleBase {
                 throw null;
             }
 
-            class_2596 var1;
-            if ((var1 = (class_2596)this.id_4288.poll()) == null) {
+            Packet var1;
+            if ((var1 = (Packet)this.id_4288.poll()) == null) {
                 return;
             }
 
@@ -718,7 +718,7 @@ public class BacktrackModule extends ModuleBase {
 
     private void id_4334() {
         if (!this.id_4287.isEmpty() || !this.id_4288.isEmpty()) {
-            if (mc.method_1562() == null) {
+            if (mc.getNetworkHandler() == null) {
                 this.id_4287.clear();
                 this.id_4288.clear();
                 this.id_4294 = false;
@@ -730,7 +730,7 @@ public class BacktrackModule extends ModuleBase {
 
                     id_2179 var1;
                     while ((var1 = (id_2179)this.id_4287.poll()) != null) {
-                        this.id_4310(var1.id_4384, mc.method_1562());
+                        this.id_4310(var1.id_4384, mc.getNetworkHandler());
                     }
                 } finally {
                     this.id_4293 = false;
@@ -740,18 +740,18 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private void id_4383(class_2596 var1) {
+    private void id_4383(Packet var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        if (mc.method_1562() != null) {
+        if (mc.getNetworkHandler() != null) {
             boolean var2 = Cls_768.id_4385;
             Cls_768.id_4385 = true;
 
             try {
-                mc.method_1562().method_52787(var1);
+                mc.getNetworkHandler().sendPacket(var1);
             } finally {
                 Cls_768.id_4385 = var2;
             }
@@ -776,13 +776,13 @@ public class BacktrackModule extends ModuleBase {
         this.id_4291 = null;
     }
 
-    private class_238 id_4359() {
-        class_238 var1 = null;
+    private Box id_4359() {
+        Box var1 = null;
 
         block1: {
             if (this.id_4201 != null) {
                 if (this.id_4291 != null) {
-                    var1 = this.id_4201.method_5829().method_997(this.id_4291.method_60933().method_1020(this.id_4201.method_19538()));
+                    var1 = this.id_4201.getBoundingBox().offset(this.id_4291.getPos().subtract(this.id_4201.getPos()));
                     break block1;
                 }
             }
@@ -794,7 +794,7 @@ public class BacktrackModule extends ModuleBase {
     }
 
     private void id_4355(boolean var1) {
-        if (mc.method_1562() == null) {
+        if (mc.getNetworkHandler() == null) {
             synchronized (this.id_4289) {
                 this.id_4289.clear();
             }
@@ -807,7 +807,7 @@ public class BacktrackModule extends ModuleBase {
                     id_1392 var6 = (id_1392)var5.next();
                     if (var1 || var2 - var6.id_4386 >= (long)this.id_2737.id_0175()) {
                         try {
-                            this.id_4310(var6.id_4387, mc.method_1562());
+                            this.id_4310(var6.id_4387, mc.getNetworkHandler());
                         } catch (Exception var12) {
                         }
 
@@ -818,11 +818,11 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private double id_4368(class_243 var1, class_238 var2) {
-        double var3 = class_3532.method_15350(var1.field_1352, var2.field_1323, var2.field_1320);
-        double var5 = class_3532.method_15350(var1.field_1351, var2.field_1322, var2.field_1325);
-        double var7 = class_3532.method_15350(var1.field_1350, var2.field_1321, var2.field_1324);
-        return var1.method_1025(new class_243(var3, var5, var7));
+    private double id_4368(Vec3d var1, Box var2) {
+        double var3 = MathHelper.clamp(var1.x, var2.minX, var2.maxX);
+        double var5 = MathHelper.clamp(var1.y, var2.minY, var2.maxY);
+        double var7 = MathHelper.clamp(var1.z, var2.minZ, var2.maxZ);
+        return var1.squaredDistanceTo(new Vec3d(var3, var5, var7));
     }
 
     public void id_2586() {
@@ -834,7 +834,7 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private boolean id_4378(class_1297 var1) {
+    private boolean id_4378(Entity var1) {
         double var2 = this.id_4388(var1);
         double var4 = Math.min(this.id_4256.id_2246(), this.id_4256.id_2250());
         double var6 = Math.max(this.id_4256.id_2246(), this.id_4256.id_2250());
@@ -846,18 +846,18 @@ public class BacktrackModule extends ModuleBase {
         return var12 != 0;
     }
 
-    private class_1297 id_4330() {
+    private Entity id_4330() {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             double var1 = Math.max(this.id_4256.id_2246(), this.id_4256.id_2250());
-            class_238 var3 = mc.field_1724.method_5829().method_1014(var1 + 1.0);
-            class_1297 var4 = null;
+            Box var3 = mc.player.getBoundingBox().expand(var1 + 1.0);
+            Entity var4 = null;
             double var5 = 1.7976931348623157E308;
 
-            for (class_1297 var8 : mc.field_1687.method_8333(mc.field_1724, var3, this::id_4379)) {
+            for (Entity var8 : mc.world.getOtherEntities(mc.player, var3, this::id_4379)) {
                 double var9 = this.id_4388(var8);
                 if (var9 >= Math.min(this.id_4256.id_2246(), this.id_4256.id_2250()) && var9 <= var1 && var9 < var5) {
                     var4 = var8;
@@ -871,20 +871,20 @@ public class BacktrackModule extends ModuleBase {
         }
     }
 
-    private boolean id_4379(class_1297 var1) {
-        if (!(var1 instanceof class_1309 var2 && mc.field_1724 != null && var1 != mc.field_1724)) {
+    private boolean id_4379(Entity var1) {
+        if (!(var1 instanceof LivingEntity var2 && mc.player != null && var1 != mc.player)) {
             return false;
-        } else if (!var2.method_5805() || var2.method_31481() || var2.method_7325() || !var2.method_5863()) {
+        } else if (!var2.isAlive() || var2.isRemoved() || var2.isSpectator() || !var2.canHit()) {
             return false;
-        } else if (!(var1 instanceof class_1657 var3)) {
+        } else if (!(var1 instanceof PlayerEntity var3)) {
             return true;
         } else {
-            String var4 = var3.method_7334().getName();
+            String var4 = var3.getGameProfile().getName();
             return !Moondlc.getInstance().getFriendManager().id_0177(var4) && !AntiBotModule.id_3137(var3);
         }
     }
 
-    private double Cls_436(class_238 var1, class_238 var2) {
+    private double Cls_436(Box var1, Box var2) {
         double var3 = 0.0;
         double var5 = 0.0;
         double var7 = 0.0;
@@ -894,34 +894,34 @@ public class BacktrackModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        var3 = Math.max(0.0, Math.max(var1.field_1323 - var2.field_1320, var2.field_1323 - var1.field_1320));
-        var5 = Math.max(0.0, Math.max(var1.field_1322 - var2.field_1325, var2.field_1322 - var1.field_1325));
-        var7 = Math.max(0.0, Math.max(var1.field_1321 - var2.field_1324, var2.field_1321 - var1.field_1324));
+        var3 = Math.max(0.0, Math.max(var1.minX - var2.maxX, var2.minX - var1.maxX));
+        var5 = Math.max(0.0, Math.max(var1.minY - var2.maxY, var2.minY - var1.maxY));
+        var7 = Math.max(0.0, Math.max(var1.minZ - var2.maxZ, var2.minZ - var1.maxZ));
         var9 = var3 * var3 + var5 * var5 + var7 * var7;
         return var9;
     }
 
-    private boolean id_4390(class_1297 var1, class_243 var2) {
+    private boolean id_4390(Entity var1, Vec3d var2) {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
-        class_238 var3 = var1.method_5864().method_18386().method_30757(var2);
-        double var4 = this.Cls_436(mc.field_1724.method_5829(), var3);
-        double var6 = this.Cls_436(mc.field_1724.method_5829(), var1.method_5829());
+        Box var3 = var1.getType().getDimensions().getBoxAt(var2);
+        double var4 = this.Cls_436(mc.player.getBoundingBox(), var3);
+        double var6 = this.Cls_436(mc.player.getBoundingBox(), var1.getBoundingBox());
         return var4 < var6;
     }
 
-    private double id_4388(class_1297 var1) {
+    private double id_4388(Entity var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        return Math.sqrt(this.Cls_436(mc.field_1724.method_5829(), var1.method_5829()));
+        return Math.sqrt(this.Cls_436(mc.player.getBoundingBox(), var1.getBoundingBox()));
     }
 
     private boolean id_4329() {
-        int var4 = mc.field_1724 != null && mc.field_1687 != null ? 1 : 0;
+        int var4 = mc.player != null && mc.world != null ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var4 ^= 49241;
         }
@@ -971,7 +971,7 @@ public class BacktrackModule extends ModuleBase {
         return var0.id_4335(var1);
     }
 
-    private static boolean id_4344(BacktrackModule var0, class_1297 var1, class_243 var2) {
+    private static boolean id_4344(BacktrackModule var0, Entity var1, Vec3d var2) {
         return var0.id_4390(var1, var2);
     }
 
@@ -987,23 +987,23 @@ public class BacktrackModule extends ModuleBase {
         return Cls_834.id_0021();
     }
 
-    private static class_6880 id_4369(class_2767 var0) {
-        return var0.method_11894();
+    private static RegistryEntry id_4369(PlaySoundS2CPacket var0) {
+        return var0.getSound();
     }
 
     private static void id_4345(BacktrackModule var0) {
         var0.id_4334();
     }
 
-    private static double id_4364(BacktrackModule var0, class_243 var1, class_238 var2) {
+    private static double id_4364(BacktrackModule var0, Vec3d var1, Box var2) {
         return var0.id_4368(var1, var2);
     }
 
-    private static float id_4370(class_2749 var0) {
-        return var0.method_11833();
+    private static float id_4370(HealthUpdateS2CPacket var0) {
+        return var0.getHealth();
     }
 
-    private static class_2596 id_4347(Cls_261 var0) {
+    private static Packet id_4347(Cls_261 var0) {
         return var0.id_1704();
     }
 
@@ -1011,7 +1011,7 @@ public class BacktrackModule extends ModuleBase {
         return var0.id_4335(var1);
     }
 
-    private static boolean id_4351(BacktrackModule var0, class_2596 var1) {
+    private static boolean id_4351(BacktrackModule var0, Packet var1) {
         return var0.id_1800(var1);
     }
 
@@ -1019,8 +1019,8 @@ public class BacktrackModule extends ModuleBase {
         Cls_834.id_0022();
     }
 
-    private static int id_4371(class_1297 var0) {
-        return var0.method_5628();
+    private static int id_4371(Entity var0) {
+        return var0.getId();
     }
 
     private static boolean id_4380(BacktrackModule var0) {
@@ -1031,8 +1031,8 @@ public class BacktrackModule extends ModuleBase {
         return var0.id_0175();
     }
 
-    private static class_634 id_4320(class_310 var0) {
-        return var0.method_1562();
+    private static ClientPlayNetworkHandler id_4320(MinecraftClient var0) {
+        return var0.getNetworkHandler();
     }
 
     private static boolean id_1089(BacktrackModule var0) {
@@ -1063,15 +1063,15 @@ public class BacktrackModule extends ModuleBase {
         return var0.id_4332();
     }
 
-    private static void id_3933(BacktrackModule var0, class_2596 var1, class_1297 var2) {
+    private static void id_3933(BacktrackModule var0, Packet var1, Entity var2) {
         var0.id_4342(var1, var2);
     }
 
-    private static void id_4349(BacktrackModule var0, class_2596 var1) {
+    private static void id_4349(BacktrackModule var0, Packet var1) {
         var0.id_4367(var1);
     }
 
-    private static boolean id_4366(BacktrackModule var0, class_1297 var1) {
+    private static boolean id_4366(BacktrackModule var0, Entity var1) {
         return var0.id_4357(var1);
     }
 
@@ -1105,11 +1105,11 @@ public class BacktrackModule extends ModuleBase {
         return var1;
     }
 
-    private static boolean id_4361(BacktrackModule var0, class_1297 var1) {
+    private static boolean id_4361(BacktrackModule var0, Entity var1) {
         return var0.id_4377(var1);
     }
 
-    private static boolean id_4337(class_310 var0) {
-        return var0.method_1542();
+    private static boolean id_4337(MinecraftClient var0) {
+        return var0.isInSingleplayer();
     }
 }

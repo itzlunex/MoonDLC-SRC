@@ -3,12 +3,12 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_1297;
-import net.minecraft.class_1308;
-import net.minecraft.class_1309;
-import net.minecraft.class_1429;
-import net.minecraft.class_1541;
-import net.minecraft.class_1657;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.passive.AnimalEntity;
+import net.minecraft.entity.TntEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Nametags", category = ModuleCategory.Cls_213, desc = "Shows custom nametags for players and world entities")
@@ -109,8 +109,8 @@ public class NametagsModule extends ModuleBase {
         return this.id_6204.id_0524("Hand Items");
     }
 
-    public boolean id_9458(class_1657 var1) {
-        if (var1 != null && var1 != mc.field_1724 && var1.method_5805()) {
+    public boolean id_9458(PlayerEntity var1) {
+        if (var1 != null && var1 != mc.player && var1.isAlive()) {
             if (((AntiBotModule)Moondlc.getInstance().getModuleManager().id_0006(AntiBotModule.class)).id_0007() && AntiBotModule.id_3137(var1)) {
                 return false;
             }
@@ -142,22 +142,22 @@ public class NametagsModule extends ModuleBase {
         return true;
     }
 
-    public boolean id_6869(class_1297 var1) {
-        if (!(var1 instanceof class_1309 var2 && var1 != mc.field_1724 && var2.method_5805())) {
+    public boolean id_6869(Entity var1) {
+        if (!(var1 instanceof LivingEntity var2 && var1 != mc.player && var2.isAlive())) {
             return false;
-        } else if (var1 instanceof class_1657 var3) {
+        } else if (var1 instanceof PlayerEntity var3) {
             return this.id_9458(var3);
         } else {
-            return var1 instanceof class_1429 ? this.id_6831.id_0524("Animals") : var1 instanceof class_1308 && this.id_6831.id_0524("Mobs");
+            return var1 instanceof AnimalEntity ? this.id_6831.id_0524("Animals") : var1 instanceof MobEntity && this.id_6831.id_0524("Mobs");
         }
     }
 
-    public boolean id_6870(class_1297 var1) {
-        return var1 instanceof class_1541 && this.id_6831.id_0524("TNT");
+    public boolean id_6870(Entity var1) {
+        return var1 instanceof TntEntity && this.id_6831.id_0524("TNT");
     }
 
-    public boolean id_6871(class_1657 var1) {
-        return id_10444(Moondlc.getInstance()).id_0177(var1.method_7334().getName());
+    public boolean id_6871(PlayerEntity var1) {
+        return id_10444(Moondlc.getInstance()).id_0177(var1.getGameProfile().getName());
     }
 
     private void id_10436(Cls_563 var1) {
@@ -166,7 +166,7 @@ public class NametagsModule extends ModuleBase {
             throw null;
         }
 
-        if (!mc.field_1690.field_1842) {
+        if (!mc.options.hudHidden) {
             this.id_9843.id_6830(var1.id_2258(), var1.id_4535());
             return;
         }

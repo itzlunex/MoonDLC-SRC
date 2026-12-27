@@ -20,13 +20,13 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_3532;
-import net.minecraft.class_3966;
-import net.minecraft.class_746;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.Moondlc;
 
 public final class Cls_209 implements Cls_412 {
@@ -55,7 +55,7 @@ public final class Cls_209 implements Cls_412 {
     private int id_4176;
     private int id_0670 = 40;
     private int id_4177;
-    private class_1309 id_4178;
+    private LivingEntity id_4178;
     private int id_4179 = -2147483648;
     private float Cls_718;
     private float id_4180;
@@ -98,11 +98,11 @@ public final class Cls_209 implements Cls_412 {
     }
 
     private static void id_2825(String var0) {
-        id_0847.id_0848(class_2561.method_30163(var0));
+        id_0847.id_0848(Text.of(var0));
     }
 
     private static void id_4188(String var0) {
-        id_0847.id_0850(class_2561.method_30163(var0));
+        id_0847.id_0850(Text.of(var0));
     }
 
     public float id_2612() {
@@ -544,22 +544,22 @@ public final class Cls_209 implements Cls_412 {
         return this.id_4168;
     }
 
-    private class_1309 id_4236() {
-        if (mc.field_1765 instanceof class_3966 var1 && var1.method_17782() instanceof class_1309 var2 && this.id_4237(var2)) {
+    private LivingEntity id_4236() {
+        if (mc.crosshairTarget instanceof EntityHitResult var1 && var1.getEntity() instanceof LivingEntity var2 && this.id_4237(var2)) {
             return var2;
         } else {
-            class_746 var19 = mc.field_1724;
-            class_1309 var20 = null;
+            ClientPlayerEntity var19 = mc.player;
+            LivingEntity var20 = null;
             double var22 = Double.longBitsToDouble(9218868437227405312L);
 
-            for (class_1297 var6 : mc.field_1687.method_18112()) {
-                if (var6 instanceof class_1309 var7 && this.id_4237(var7)) {
-                    class_243 var8 = var7.method_5829().method_1005();
-                    double var9 = var19.method_33571().method_1025(var8);
+            for (Entity var6 : mc.world.getEntities()) {
+                if (var6 instanceof LivingEntity var7 && this.id_4237(var7)) {
+                    Vec3d var8 = var7.getBoundingBox().getCenter();
+                    double var9 = var19.getEyePos().squaredDistanceTo(var8);
                     if (!(var9 > 64.0)) {
                         Cls_772 var11 = id_0406.id_3326(var8);
-                        float var12 = Math.abs(id_0406.id_1475(var19.method_36454(), var11.id_0036()));
-                        float var13 = Math.abs(var11.id_0029() - var19.method_36455());
+                        float var12 = Math.abs(id_0406.id_1475(var19.getYaw(), var11.id_0036()));
+                        float var13 = Math.abs(var11.id_0029() - var19.getPitch());
                         if (!(var12 > 72.0F)
                             && !(var13 > 55.0F)) {
                             double var14 = var12
@@ -579,25 +579,25 @@ public final class Cls_209 implements Cls_412 {
     }
 
     private void id_4238() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (AuraModule.id_4217().id_0007()) {
                 this.id_4239();
                 if (!this.id_1163) {
                     this.id_1163 = true;
-                    id_0847.id_4240(class_2561.method_30163("Neuro: nagrywanie wstrzymane, ponieważ Aura jest włączona."));
+                    id_0847.id_4240(Text.of("Neuro: nagrywanie wstrzymane, ponieważ Aura jest włączona."));
                 }
             } else {
-                class_1309 var1 = this.id_4177 > 0 && this.id_4237(this.id_4178) ? this.id_4178 : this.id_4236();
+                LivingEntity var1 = this.id_4177 > 0 && this.id_4237(this.id_4178) ? this.id_4178 : this.id_4236();
                 if (var1 == null) {
                     this.id_4239();
                 } else {
-                    class_746 var2 = mc.field_1724;
-                    float var3 = var2.method_36454();
-                    float var4 = var2.method_36455();
-                    float var5 = this.id_2253 ? class_3532.method_15393(var3 - this.Cls_718) : 0.0F;
+                    ClientPlayerEntity var2 = mc.player;
+                    float var3 = var2.getYaw();
+                    float var4 = var2.getPitch();
+                    float var5 = this.id_2253 ? MathHelper.wrapDegrees(var3 - this.Cls_718) : 0.0F;
                     float var6 = this.id_2253 ? var4 - this.id_4180 : 0.0F;
                     if (this.id_2253
-                        && this.id_4179 == var1.method_5628()
+                        && this.id_4179 == var1.getId()
                         && Float.isFinite(var5)
                         && Float.isFinite(var6)
                         && Math.abs(var5) <= 120.0F
@@ -606,15 +606,15 @@ public final class Cls_209 implements Cls_412 {
                         if (this.id_4177 > 0 && this.id_4178 == var1) {
                             this.id_4244(var7);
                         } else {
-                            this.id_4245(var1.method_5628(), var7);
+                            this.id_4245(var1.getId(), var7);
                         }
                     }
 
                     Cls_772 var9 = new Cls_772(var3, var4);
-                    Cls_772 var8 = id_0406.id_3326(var1.method_5829().method_1005());
-                    id_4241.id_1822(this.Cls_222, var2, var1, var9, var8, var5, var6, this.id_0670, var2.method_7261(0.0F) >= 0.9F);
+                    Cls_772 var8 = id_0406.id_3326(var1.getBoundingBox().getCenter());
+                    id_4241.id_1822(this.Cls_222, var2, var1, var9, var8, var5, var6, this.id_0670, var2.getAttackCooldownProgress(0.0F) >= 0.9F);
                     System.arraycopy(this.Cls_222, 0, this.id_3381, 0, 22);
-                    this.id_4179 = var1.method_5628();
+                    this.id_4179 = var1.getId();
                     this.Cls_718 = var3;
                     this.id_4180 = var4;
                     this.id_2253 = true;
@@ -629,8 +629,8 @@ public final class Cls_209 implements Cls_412 {
         }
     }
 
-    private void id_4199(class_1297 var1) {
-        if (var1 instanceof class_1309 var2 && mc.field_1724 != null) {
+    private void id_4199(Entity var1) {
+        if (var1 instanceof LivingEntity var2 && mc.player != null) {
             if (this.id_4168) {
                 this.id_0670 = 0;
             }
@@ -642,7 +642,7 @@ public final class Cls_209 implements Cls_412 {
                 this.id_4176++;
 
                 for (id_4246 var4 : (Iterable<id_4246>)this.id_1352) {
-                    if (var4.id_4247 == var2.method_5628()) {
+                    if (var4.id_4247 == var2.getId()) {
                         this.id_4244(var4.Cls_210);
                     }
                 }
@@ -652,13 +652,13 @@ public final class Cls_209 implements Cls_412 {
         }
     }
 
-    private boolean id_4237(class_1309 var1) {
+    private boolean id_4237(LivingEntity var1) {
         int var7 = var1 != null
-                && var1 != mc.field_1724
-                && var1.method_5805()
-                && !var1.method_7325()
-                && var1.method_37908() == mc.field_1687
-                && mc.field_1724.method_5858(var1) <= 64.0
+                && var1 != mc.player
+                && var1.isAlive()
+                && !var1.isSpectator()
+                && var1.getWorld() == mc.world
+                && mc.player.squaredDistanceTo(var1) <= 64.0
             ? 1
             : 0;
         if (Cls_834.id_0661() == 0) {

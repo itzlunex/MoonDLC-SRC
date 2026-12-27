@@ -6,42 +6,42 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_1268;
-import net.minecraft.class_1309;
-import net.minecraft.class_1511;
-import net.minecraft.class_1657;
-import net.minecraft.class_1661;
-import net.minecraft.class_1713;
-import net.minecraft.class_1735;
-import net.minecraft.class_1747;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2596;
-import net.minecraft.class_2824;
-import net.minecraft.class_2848;
-import net.minecraft.class_286;
-import net.minecraft.class_2868;
-import net.minecraft.class_287;
-import net.minecraft.class_2885;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_310;
-import net.minecraft.class_3965;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_636;
-import net.minecraft.class_7439;
-import net.minecraft.class_746;
-import net.minecraft.class_7827;
-import net.minecraft.class_2828.class_2830;
-import net.minecraft.class_2848.class_2849;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.decoration.EndCrystalEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.screen.slot.Slot;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.Block;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.network.ClientPlayerInteractionManager;
+import net.minecraft.network.packet.s2c.play.GameMessageS2CPacket;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.network.packet.s2c.play.ProfilelessChatMessageS2CPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -148,7 +148,7 @@ public abstract class Cls_178 extends ModuleBase {
         .id_0157(4.2F);
     public final Cls_214 id_3433 = new Cls_214(this, "Through Walls").id_0305(true);
     public final Cls_214 id_3434 = new Cls_214(this, "Alternative Block").id_0305(false);
-    public final Cls_350 id_3435 = new Cls_350(this, "Alternative Blocks", this::Cls_788).id_3436(class_2246.field_10161);
+    public final Cls_350 id_3435 = new Cls_350(this, "Alternative Blocks", this::Cls_788).id_3436(Blocks.OAK_PLANKS);
     public final Cls_019 id_3437 = new Cls_019(this, "Pause");
     public final Cls_658 id_3438 = new Cls_658(this.id_3437, "Mining").id_0577();
     public final Cls_658 id_1842 = new Cls_658(this.id_3437, "Eating").id_0577();
@@ -217,7 +217,7 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     private void id_2772(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         double var3,
         double var5,
@@ -237,10 +237,10 @@ public abstract class Cls_178 extends ModuleBase {
         int var29 = (int)var27.id_0325();
         int var30 = (int)var27.id_0352();
         int var31 = (int)id_3468(var27);
-        var1.method_22918(var2, (float)var3, (float)var5, (float)var7).method_1336(var28, var29, var30, var31);
-        var1.method_22918(var2, (float)var9, (float)var11, (float)var13).method_1336(var28, var29, var30, var31);
-        id_2348(var1, var2, (float)var15, (float)var17, (float)var19).method_1336(var28, var29, var30, var31);
-        var1.method_22918(var2, (float)var21, (float)var23, (float)var25).method_1336(var28, var29, var30, var31);
+        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var28, var29, var30, var31);
+        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var28, var29, var30, var31);
+        id_2348(var1, var2, (float)var15, (float)var17, (float)var19).color(var28, var29, var30, var31);
+        var1.vertex(var2, (float)var21, (float)var23, (float)var25).color(var28, var29, var30, var31);
     }
 
     private boolean id_3399() {
@@ -252,8 +252,8 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     public static void id_3192() {
-        class_310 var0 = id_3471();
-        if (var0.field_1724 != null && var0.field_1761 != null) {
+        MinecraftClient var0 = id_3471();
+        if (var0.player != null && var0.interactionManager != null) {
             if (id_3455 != -1) {
                 int var1 = id_3455;
                 id_3455 = -1;
@@ -337,8 +337,8 @@ public abstract class Cls_178 extends ModuleBase {
         return !this.id_3434.id_0179();
     }
 
-    private static boolean Cls_362(class_1309 var0) {
-        int var5 = !var0.method_7325() && var0.method_5805() ? 1 : 0;
+    private static boolean Cls_362(LivingEntity var0) {
+        int var5 = !var0.isSpectator() && var0.isAlive() ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var5 ^= 49515;
         }
@@ -346,20 +346,20 @@ public abstract class Cls_178 extends ModuleBase {
         return var5 != 0;
     }
 
-    private class_1511 id_3473(class_2338 var1) {
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1687 == null) {
+    private EndCrystalEntity id_3473(BlockPos var1) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.world == null) {
             return null;
         }
 
-        class_238 var3 = new class_238(var1);
-        List var4 = var2.field_1687.method_8390(class_1511.class, var3, Cls_178::id_3474);
-        return var4.isEmpty() ? null : (class_1511)var4.get(0);
+        Box var3 = new Box(var1);
+        List var4 = var2.world.getEntitiesByClass(EndCrystalEntity.class, var3, Cls_178::id_3474);
+        return var4.isEmpty() ? null : (EndCrystalEntity)var4.get(0);
     }
 
-    protected boolean id_3475(class_2338 var1) {
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1687 == null) {
+    protected boolean id_3475(BlockPos var1) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.world == null) {
             int var10 = 0;
             if (Cls_834.id_0661() == 0) {
                 var10 = 0 ^ 28979;
@@ -367,13 +367,13 @@ public abstract class Cls_178 extends ModuleBase {
 
             return var10 != 0;
         } else {
-            class_238 var3 = new class_238(var1);
-            List var4 = var2.field_1687.method_8390(class_1309.class, var3, Cls_178::Cls_362);
+            Box var3 = new Box(var1);
+            List var4 = var2.world.getEntitiesByClass(LivingEntity.class, var3, Cls_178::Cls_362);
             return !var4.isEmpty();
         }
     }
 
-    private static boolean id_3474(class_1511 var0) {
+    private static boolean id_3474(EndCrystalEntity var0) {
         return true;
     }
 
@@ -383,18 +383,18 @@ public abstract class Cls_178 extends ModuleBase {
             throw null;
         }
 
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1724 != null) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.player != null) {
             String var3 = null;
-            if (var1.id_1704() instanceof class_7439 var4) {
-                var3 = var4.comp_763().getString();
-            } else if (var1.id_1704() instanceof class_7827 var5) {
-                var3 = var5.comp_1097().getString();
+            if (var1.id_1704() instanceof GameMessageS2CPacket var4) {
+                var3 = var4.content().getString();
+            } else if (var1.id_1704() instanceof ProfilelessChatMessageS2CPacket var5) {
+                var3 = var5.message().getString();
             }
 
             if (var3 != null) {
                 String var10 = var3.toLowerCase(Locale.ROOT);
-                String var11 = var2.field_1724.method_5477().getString().toLowerCase(Locale.ROOT);
+                String var11 = var2.player.getName().getString().toLowerCase(Locale.ROOT);
                 if (var10.contains(var11) && (var10.contains("failed") || var10.contains("flagged")) && this.id_3440.id_0525()) {
                     long var13 = System.currentTimeMillis();
                     if (var13 - this.id_3459 > (10000L)) {
@@ -420,31 +420,31 @@ public abstract class Cls_178 extends ModuleBase {
             throw null;
         }
 
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1687 != null && !this.id_3441.id_1907("None")) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.world != null && !this.id_3441.id_1907("None")) {
             long var3 = System.currentTimeMillis();
             long var5 = 500L;
             this.id_3453.removeIf(x -> Cls_178.id_3477(var3, var5, x));
-            class_4587 var7 = var1.id_0335();
-            class_243 var8 = var2.field_1773.method_19418().method_19326();
-            Matrix4f var9 = var7.method_23760().method_23761();
+            MatrixStack var7 = var1.id_0335();
+            Vec3d var8 = var2.gameRenderer.getCamera().getPos();
+            Matrix4f var9 = var7.peek().getPositionMatrix();
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
-            RenderSystem.setShader(class_10142.field_53876);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
             for (Cls_354 var11 : this.id_3453) {
                 double var12 = var3 - var11.id_1982;
                 double var14 = var12 / var5;
                 float var16 = var11.id_3478 && this.id_3446.id_0328() ? (float)(1.0 - var14) : 1.0F;
-                class_238 var17 = new class_238(var11.id_3479);
+                Box var17 = new Box(var11.id_3479);
                 if (var11.id_3478 && this.id_3447.id_0328()) {
                     double var18 = 0.5 * var14;
-                    var17 = var17.method_1002(var18, var18, var18);
+                    var17 = var17.shrink(var18, var18, var18);
                 }
 
-                class_238 var24 = var17.method_989(-var8.field_1352, -var8.field_1351, -var8.field_1350);
+                Box var24 = var17.offset(-var8.x, -var8.y, -var8.z);
                 Cls_349 var19 = var11.id_3480;
                 Cls_349 var20 = var11.id_3481;
                 if (var16 < 1.0F) {
@@ -453,128 +453,128 @@ public abstract class Cls_178 extends ModuleBase {
                 }
 
                 if (var19.id_0326() > 0.0F) {
-                    class_287 var21 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
+                    BufferBuilder var21 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                     this.id_2772(
                         var21,
                         var9,
-                        var24.field_1323,
-                        var24.field_1322,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1322,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1325,
-                        var24.field_1321,
-                        var24.field_1323,
-                        var24.field_1325,
-                        var24.field_1321,
+                        var24.minX,
+                        var24.minY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.minY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.maxY,
+                        var24.minZ,
+                        var24.minX,
+                        var24.maxY,
+                        var24.minZ,
                         var19
                     );
                     this.id_2772(
                         var21,
                         var9,
-                        var24.field_1323,
-                        var24.field_1322,
-                        var24.field_1324,
-                        var24.field_1320,
-                        var24.field_1322,
-                        var24.field_1324,
-                        var24.field_1320,
-                        var24.field_1325,
-                        var24.field_1324,
-                        var24.field_1323,
-                        var24.field_1325,
-                        var24.field_1324,
+                        var24.minX,
+                        var24.minY,
+                        var24.maxZ,
+                        var24.maxX,
+                        var24.minY,
+                        var24.maxZ,
+                        var24.maxX,
+                        var24.maxY,
+                        var24.maxZ,
+                        var24.minX,
+                        var24.maxY,
+                        var24.maxZ,
                         var19
                     );
                     this.id_2772(
                         var21,
                         var9,
-                        var24.field_1323,
-                        var24.field_1322,
-                        var24.field_1321,
-                        var24.field_1323,
-                        var24.field_1322,
-                        var24.field_1324,
-                        var24.field_1323,
-                        var24.field_1325,
-                        var24.field_1324,
-                        var24.field_1323,
-                        var24.field_1325,
-                        var24.field_1321,
+                        var24.minX,
+                        var24.minY,
+                        var24.minZ,
+                        var24.minX,
+                        var24.minY,
+                        var24.maxZ,
+                        var24.minX,
+                        var24.maxY,
+                        var24.maxZ,
+                        var24.minX,
+                        var24.maxY,
+                        var24.minZ,
                         var19
                     );
                     this.id_2772(
                         var21,
                         var9,
-                        var24.field_1320,
-                        var24.field_1322,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1322,
-                        var24.field_1324,
-                        var24.field_1320,
-                        var24.field_1325,
-                        var24.field_1324,
-                        var24.field_1320,
-                        var24.field_1325,
-                        var24.field_1321,
+                        var24.maxX,
+                        var24.minY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.minY,
+                        var24.maxZ,
+                        var24.maxX,
+                        var24.maxY,
+                        var24.maxZ,
+                        var24.maxX,
+                        var24.maxY,
+                        var24.minZ,
                         var19
                     );
                     this.id_2772(
                         var21,
                         var9,
-                        var24.field_1323,
-                        var24.field_1322,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1322,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1322,
-                        var24.field_1324,
-                        var24.field_1323,
-                        var24.field_1322,
-                        var24.field_1324,
+                        var24.minX,
+                        var24.minY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.minY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.minY,
+                        var24.maxZ,
+                        var24.minX,
+                        var24.minY,
+                        var24.maxZ,
                         var19
                     );
                     this.id_2772(
                         var21,
                         var9,
-                        var24.field_1323,
-                        var24.field_1325,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1325,
-                        var24.field_1321,
-                        var24.field_1320,
-                        var24.field_1325,
-                        var24.field_1324,
-                        var24.field_1323,
-                        var24.field_1325,
-                        var24.field_1324,
+                        var24.minX,
+                        var24.maxY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.maxY,
+                        var24.minZ,
+                        var24.maxX,
+                        var24.maxY,
+                        var24.maxZ,
+                        var24.minX,
+                        var24.maxY,
+                        var24.maxZ,
                         var19
                     );
-                    class_286.method_43433(var21.method_60800());
+                    BufferRenderer.drawWithGlobalProgram(var21.end());
                 }
 
                 if (var20.id_0326() > 0.0F) {
                     RenderSystem.lineWidth(1.5F);
-                    class_287 var25 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
-                    this.id_3482(var25, var9, var24.field_1323, var24.field_1322, var24.field_1321, var24.field_1320, var24.field_1322, var24.field_1321, var20);
-                    this.id_3482(var25, var9, var24.field_1320, var24.field_1322, var24.field_1321, var24.field_1320, var24.field_1322, var24.field_1324, var20);
-                    this.id_3482(var25, var9, var24.field_1320, var24.field_1322, var24.field_1324, var24.field_1323, var24.field_1322, var24.field_1324, var20);
-                    this.id_3482(var25, var9, var24.field_1323, var24.field_1322, var24.field_1324, var24.field_1323, var24.field_1322, var24.field_1321, var20);
-                    this.id_3482(var25, var9, var24.field_1323, var24.field_1325, var24.field_1321, var24.field_1320, var24.field_1325, var24.field_1321, var20);
-                    this.id_3482(var25, var9, var24.field_1320, var24.field_1325, var24.field_1321, var24.field_1320, var24.field_1325, var24.field_1324, var20);
-                    this.id_3482(var25, var9, var24.field_1320, var24.field_1325, var24.field_1324, var24.field_1323, var24.field_1325, var24.field_1324, var20);
-                    this.id_3482(var25, var9, var24.field_1323, var24.field_1325, var24.field_1324, var24.field_1323, var24.field_1325, var24.field_1321, var20);
-                    this.id_3482(var25, var9, var24.field_1323, var24.field_1322, var24.field_1321, var24.field_1323, var24.field_1325, var24.field_1321, var20);
-                    this.id_3482(var25, var9, var24.field_1320, var24.field_1322, var24.field_1321, var24.field_1320, var24.field_1325, var24.field_1321, var20);
-                    this.id_3482(var25, var9, var24.field_1323, var24.field_1322, var24.field_1324, var24.field_1323, var24.field_1325, var24.field_1324, var20);
-                    this.id_3482(var25, var9, var24.field_1320, var24.field_1322, var24.field_1324, var24.field_1320, var24.field_1325, var24.field_1324, var20);
-                    class_286.method_43433(var25.method_60800());
+                    BufferBuilder var25 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+                    this.id_3482(var25, var9, var24.minX, var24.minY, var24.minZ, var24.maxX, var24.minY, var24.minZ, var20);
+                    this.id_3482(var25, var9, var24.maxX, var24.minY, var24.minZ, var24.maxX, var24.minY, var24.maxZ, var20);
+                    this.id_3482(var25, var9, var24.maxX, var24.minY, var24.maxZ, var24.minX, var24.minY, var24.maxZ, var20);
+                    this.id_3482(var25, var9, var24.minX, var24.minY, var24.maxZ, var24.minX, var24.minY, var24.minZ, var20);
+                    this.id_3482(var25, var9, var24.minX, var24.maxY, var24.minZ, var24.maxX, var24.maxY, var24.minZ, var20);
+                    this.id_3482(var25, var9, var24.maxX, var24.maxY, var24.minZ, var24.maxX, var24.maxY, var24.maxZ, var20);
+                    this.id_3482(var25, var9, var24.maxX, var24.maxY, var24.maxZ, var24.minX, var24.maxY, var24.maxZ, var20);
+                    this.id_3482(var25, var9, var24.minX, var24.maxY, var24.maxZ, var24.minX, var24.maxY, var24.minZ, var20);
+                    this.id_3482(var25, var9, var24.minX, var24.minY, var24.minZ, var24.minX, var24.maxY, var24.minZ, var20);
+                    this.id_3482(var25, var9, var24.maxX, var24.minY, var24.minZ, var24.maxX, var24.maxY, var24.minZ, var20);
+                    this.id_3482(var25, var9, var24.minX, var24.minY, var24.maxZ, var24.minX, var24.maxY, var24.maxZ, var20);
+                    this.id_3482(var25, var9, var24.maxX, var24.minY, var24.maxZ, var24.maxX, var24.maxY, var24.maxZ, var20);
+                    BufferRenderer.drawWithGlobalProgram(var25.end());
                     RenderSystem.lineWidth(1.0F);
                 }
             }
@@ -592,8 +592,8 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     protected boolean id_3483() {
-        class_310 var1 = class_310.method_1551();
-        if (var1.field_1724 != null && var1.field_1687 != null) {
+        MinecraftClient var1 = MinecraftClient.getInstance();
+        if (var1.player != null && var1.world != null) {
             if (this.id_3440.id_0525() && this.id_0511) {
                 if (System.currentTimeMillis() - this.id_3459 <= 5000L) {
                     return true;
@@ -604,10 +604,10 @@ public abstract class Cls_178 extends ModuleBase {
                 Moondlc.getInstance().getNotificationManager().id_1397(Cls_754.id_0119, "Resuming placement after flag cooldown.");
             }
 
-            if (this.id_3439.id_0525() && var1.field_1755 != null) {
+            if (this.id_3439.id_0525() && var1.currentScreen != null) {
                 return true;
             } else {
-                return this.id_1842.id_0525() && Cls_766.id_2260() ? true : this.id_3438.id_0525() && var1.field_1761 != null && var1.field_1761.method_2923();
+                return this.id_1842.id_0525() && Cls_766.id_2260() ? true : this.id_3438.id_0525() && var1.interactionManager != null && var1.interactionManager.isBreakingBlock();
             }
         } else {
             return true;
@@ -615,32 +615,32 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     private void id_3484() {
-        class_310 var1 = class_310.method_1551();
-        if (var1.field_1724 != null) {
-            var1.field_1724
-                .field_3944
-                .method_52787(
-                    new class_2830(
-                        var1.field_1724.method_23317(),
-                        var1.field_1724.method_23318(),
-                        id_3485(var1.field_1724),
-                        id_3486(var1.field_1724),
-                        var1.field_1724.method_36455(),
-                        var1.field_1724.method_24828(),
-                        var1.field_1724.field_5976
+        MinecraftClient var1 = MinecraftClient.getInstance();
+        if (var1.player != null) {
+            var1.player
+                .networkHandler
+                .sendPacket(
+                    new Full(
+                        var1.player.getX(),
+                        var1.player.getY(),
+                        id_3485(var1.player),
+                        id_3486(var1.player),
+                        var1.player.getPitch(),
+                        var1.player.isOnGround(),
+                        var1.player.horizontalCollision
                     )
                 );
         }
     }
 
     protected boolean id_3487(List var1, List var2, boolean var3) {
-        class_310 var4 = class_310.method_1551();
-        if (var4.field_1724 == null || var4.field_1687 == null) {
+        MinecraftClient var4 = MinecraftClient.getInstance();
+        if (var4.player == null || var4.world == null) {
             return false;
         }
 
         if (!var1.isEmpty() && !var2.isEmpty() && !this.id_3483()) {
-            long var5 = var4.field_1687.method_8510();
+            long var5 = var4.world.getTime();
             if (var5 < this.id_3452) {
                 this.id_3452 = 0L;
             }
@@ -649,11 +649,11 @@ public abstract class Cls_178 extends ModuleBase {
                 return false;
             }
 
-            int var7 = var4.field_1724.method_31548().field_7545;
+            int var7 = var4.player.getInventory().selectedSlot;
             int var8 = var7;
             int var9 = 0;
             boolean var10 = false;
-            ArrayList<class_2338> var11 = new ArrayList<class_2338>(var1);
+            ArrayList<BlockPos> var11 = new ArrayList<BlockPos>(var1);
             ArrayList var12 = new ArrayList();
 
             boolean var13;
@@ -661,19 +661,19 @@ public abstract class Cls_178 extends ModuleBase {
                 var13 = false;
                 ArrayList var14 = new ArrayList();
 
-                for (class_2338 var16 : var11) {
+                for (BlockPos var16 : var11) {
                     if (var9 >= this.id_3393.id_0175() || var3 && this.id_0036.id_1907("Grim Silent") && !this.id_3390.id_1907("Instant") && var9 >= 1) {
                         break;
                     }
 
-                    if (!var4.field_1687.method_8320(var16).method_45474()) {
+                    if (!var4.world.getBlockState(var16).isReplaceable()) {
                         var14.add(var16);
                     } else {
-                        class_1511 var17 = this.id_3473(var16);
+                        EndCrystalEntity var17 = this.id_3473(var16);
                         if (var17 != null) {
-                            class_2824 var40 = class_2824.method_34206(var17, var4.field_1724.method_5715());
-                            var4.field_1724.field_3944.method_52787(var40);
-                            var4.field_1724.method_6104(class_1268.field_5808);
+                            PlayerInteractEntityC2SPacket var40 = PlayerInteractEntityC2SPacket.attack(var17, var4.player.isSneaking());
+                            var4.player.networkHandler.sendPacket(var40);
+                            var4.player.swingHand(Hand.MAIN_HAND);
                         } else {
                             List var18 = var2;
                             if (this.id_3434.id_0179() && !id_0306.id_3418(var16)) {
@@ -716,9 +716,9 @@ public abstract class Cls_178 extends ModuleBase {
                                         } else if (this.id_0036.id_1907("Custom")) {
                                             float var42 = var22.yaw();
                                             float var24 = var22.pitch();
-                                            if (var4.field_1724 != null) {
-                                                float var25 = var4.field_1724.method_36454();
-                                                float var26 = var4.field_1724.method_36455();
+                                            if (var4.player != null) {
+                                                float var25 = var4.player.getYaw();
+                                                float var26 = var4.player.getPitch();
                                                 float var27 = id_0406.id_1475(var25, var42);
                                                 float var28 = var24 - var26;
                                                 float var29 = this.Cls_528.id_0175();
@@ -803,7 +803,7 @@ public abstract class Cls_178 extends ModuleBase {
                                     var12.add(var16);
                                     var14.add(var16);
                                     if (var3 && (this.id_0036.id_1907("Packet") || this.id_0036.id_1907("Custom") && this.id_3398.id_1907("Packet"))) {
-                                        this.id_3498(var4.field_1724.method_36454(), var4.field_1724.method_36455());
+                                        this.id_3498(var4.player.getYaw(), var4.player.getPitch());
                                     }
 
                                     if (!this.id_3441.id_1907("None")) {
@@ -842,8 +842,8 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     private int id_3502(List var1) {
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1724 == null) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.player == null) {
             int var10 = -1;
             if (Cls_834.id_0661() == 0) {
                 var10 = ~'꧙';
@@ -852,8 +852,8 @@ public abstract class Cls_178 extends ModuleBase {
             return var10;
         } else {
             for (int var3 = 9; var3 <= 44; var3++) {
-                class_1799 var4 = id_3503(var2.field_1724.field_7512.method_7611(var3));
-                if (!var4.method_7960() && var4.method_7909() instanceof class_1747 var5 && var1.contains(var5.method_7711())) {
+                ItemStack var4 = id_3503(var2.player.currentScreenHandler.getSlot(var3));
+                if (!var4.isEmpty() && var4.getItem() instanceof BlockItem var5 && var1.contains(var5.getBlock())) {
                     return var3;
                 }
             }
@@ -863,23 +863,23 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     private void id_3492(int var1, List var2) {
-        class_310 var3 = class_310.method_1551();
-        if (var3.field_1724 != null && var3.field_1761 != null) {
+        MinecraftClient var3 = MinecraftClient.getInstance();
+        if (var3.player != null && var3.interactionManager != null) {
             if (this.id_3427.id_1907("Alternative")) {
                 int var4 = this.id_3502(var2);
                 if (var4 != -1) {
-                    id_3504(var3.field_1761, var3.field_1724.field_7512.field_7763, var4, 0, class_1713.field_7791, var3.field_1724);
-                    id_3505(var3.field_1724).field_7545 = 0;
+                    id_3504(var3.interactionManager, var3.player.currentScreenHandler.syncId, var4, 0, SlotActionType.SWAP, var3.player);
+                    id_3505(var3.player).selectedSlot = 0;
                 }
             } else {
-                var3.field_1724.method_31548().field_7545 = var1;
-                var3.field_1724.field_3944.method_52787(new class_2868(var1));
+                var3.player.getInventory().selectedSlot = var1;
+                var3.player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(var1));
             }
         }
     }
 
-    private static class_2596 id_3506(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3506(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
     private void Cls_807(int var1) {
@@ -887,35 +887,35 @@ public abstract class Cls_178 extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1724 != null && var2.field_1761 != null) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.player != null && var2.interactionManager != null) {
             if (id_3507(this.id_3427, "Alternative")) {
-                var2.field_1761.method_2906(var2.field_1724.field_7512.field_7763, var1, 0, class_1713.field_7791, var2.field_1724);
+                var2.interactionManager.clickSlot(var2.player.currentScreenHandler.syncId, var1, 0, SlotActionType.SWAP, var2.player);
             } else {
-                id_3508(var2.field_1724).field_7545 = var1;
-                var2.field_1724.field_3944.method_52787(new class_2868(var1));
+                id_3508(var2.player).selectedSlot = var1;
+                var2.player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(var1));
             }
         }
     }
 
-    private void id_3500(class_3965 var1) {
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1724 != null && var2.field_1761 != null) {
-            class_2248 var3 = var2.field_1687.method_8320(var1.method_17777()).method_26204();
-            boolean var4 = Cls_187.id_3509(var3) && !var2.field_1724.method_5715();
+    private void id_3500(BlockHitResult var1) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.player != null && var2.interactionManager != null) {
+            Block var3 = var2.world.getBlockState(var1.getBlockPos()).getBlock();
+            boolean var4 = Cls_187.id_3509(var3) && !var2.player.isSneaking();
             if (var4) {
-                var2.field_1724.field_3944.method_52787(new class_2848(var2.field_1724, class_2849.field_12979));
+                var2.player.networkHandler.sendPacket(new ClientCommandC2SPacket(var2.player, Mode.PRESS_SHIFT_KEY));
             }
 
             if (!this.id_3420.id_1907("Packet") && !this.id_3427.id_1907("Silent")) {
-                var2.field_1761.method_2896(var2.field_1724, class_1268.field_5808, var1);
+                var2.interactionManager.interactBlock(var2.player, Hand.MAIN_HAND, var1);
             } else {
                 Cls_430.id_3510(varSeq -> id_3506(var1, varSeq));
             }
 
-            var2.field_1724.method_6104(class_1268.field_5808);
+            var2.player.swingHand(Hand.MAIN_HAND);
             if (var4) {
-                var2.field_1724.field_3944.method_52787(new class_2848(var2.field_1724, class_2849.field_12984));
+                var2.player.networkHandler.sendPacket(new ClientCommandC2SPacket(var2.player, Mode.RELEASE_SHIFT_KEY));
             }
         }
     }
@@ -925,14 +925,14 @@ public abstract class Cls_178 extends ModuleBase {
             throw null;
         }
 
-        class_310 var2 = class_310.method_1551();
-        if (var2.field_1724 == null) {
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        if (var2.player == null) {
             return -1;
         }
 
         for (int var3 = 0; var3 <= (8); var3++) {
-            class_1799 var4 = id_3512(var2.field_1724.method_31548(), var3);
-            if (!var4.method_7960() && id_3513(var4) instanceof class_1747 var5 && var1.contains(id_3514(var5))) {
+            ItemStack var4 = id_3512(var2.player.getInventory(), var3);
+            if (!var4.isEmpty() && id_3513(var4) instanceof BlockItem var5 && var1.contains(id_3514(var5))) {
                 return var3;
             }
         }
@@ -941,31 +941,31 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     private void id_3498(float var1, float var2) {
-        class_310 var3 = class_310.method_1551();
-        if (var3.field_1724 != null) {
-            var3.field_1724
-                .field_3944
-                .method_52787(
-                    new class_2830(
-                        var3.field_1724.method_23317(),
-                        var3.field_1724.method_23318(),
-                        var3.field_1724.method_23321(),
+        MinecraftClient var3 = MinecraftClient.getInstance();
+        if (var3.player != null) {
+            var3.player
+                .networkHandler
+                .sendPacket(
+                    new Full(
+                        var3.player.getX(),
+                        var3.player.getY(),
+                        var3.player.getZ(),
                         var1,
                         var2,
-                        id_3515(var3.field_1724),
-                        var3.field_1724.field_5976
+                        id_3515(var3.player),
+                        var3.player.horizontalCollision
                     )
                 );
         }
     }
 
-    private void id_3482(class_287 var1, Matrix4f var2, double var3, double var5, double var7, double var9, double var11, double var13, Cls_349 var15) {
+    private void id_3482(BufferBuilder var1, Matrix4f var2, double var3, double var5, double var7, double var9, double var11, double var13, Cls_349 var15) {
         int var16 = (int)var15.id_0349();
         int var17 = (int)var15.id_0325();
         int var18 = (int)var15.id_0352();
         int var19 = (int)var15.id_0326();
-        var1.method_22918(var2, (float)var3, (float)var5, (float)var7).method_1336(var16, var17, var18, var19);
-        var1.method_22918(var2, (float)var9, (float)var11, (float)var13).method_1336(var16, var17, var18, var19);
+        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var16, var17, var18, var19);
+        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var16, var17, var18, var19);
     }
 
     private static String id_3516(String var0, int var1, int var2, int var3) {
@@ -984,24 +984,24 @@ public abstract class Cls_178 extends ModuleBase {
         return id_3517(var0, var1, var2, var3);
     }
 
-    private static class_1799 id_3512(class_1661 var0, int var1) {
-        return var0.method_5438(var1);
+    private static ItemStack id_3512(PlayerInventory var0, int var1) {
+        return var0.getStack(var1);
     }
 
     private static float id_3468(Cls_349 var0) {
         return var0.id_0326();
     }
 
-    private static void id_3504(class_636 var0, int var1, int var2, int var3, class_1713 var4, class_1657 var5) {
-        var0.method_2906(var1, var2, var3, var4, var5);
+    private static void id_3504(ClientPlayerInteractionManager var0, int var1, int var2, int var3, SlotActionType var4, PlayerEntity var5) {
+        var0.clickSlot(var1, var2, var3, var4, var5);
     }
 
-    private static class_1661 id_3505(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_3505(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 
-    private static class_1661 id_3508(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_3508(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 
     private static String id_3517(String var0, int var1, int var2, int var3) {
@@ -1018,39 +1018,39 @@ public abstract class Cls_178 extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_1792 id_3513(class_1799 var0) {
-        return var0.method_7909();
+    private static Item id_3513(ItemStack var0) {
+        return var0.getItem();
     }
 
-    private static float id_3486(class_746 var0) {
-        return var0.method_36454();
+    private static float id_3486(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
-    private static class_310 id_3471() {
-        return class_310.method_1551();
+    private static MinecraftClient id_3471() {
+        return MinecraftClient.getInstance();
     }
 
     private static boolean id_3511() {
         return Cls_834.id_0025();
     }
 
-    private static class_2248 id_3514(class_1747 var0) {
-        return var0.method_7711();
+    private static Block id_3514(BlockItem var0) {
+        return var0.getBlock();
     }
 
-    private static class_1799 id_3503(class_1735 var0) {
-        return var0.method_7677();
+    private static ItemStack id_3503(Slot var0) {
+        return var0.getStack();
     }
 
     private static void id_3472(int var0) {
     }
 
-    private static boolean id_3515(class_746 var0) {
-        return var0.method_24828();
+    private static boolean id_3515(ClientPlayerEntity var0) {
+        return var0.isOnGround();
     }
 
-    private static double id_3485(class_746 var0) {
-        return var0.method_23321();
+    private static double id_3485(ClientPlayerEntity var0) {
+        return var0.getZ();
     }
 
     private static boolean id_3519(Cls_575 var0, String var1) {
@@ -1065,8 +1065,8 @@ public abstract class Cls_178 extends ModuleBase {
         return var0 - var4.id_1982 > var2;
     }
 
-    private static class_4588 id_2348(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_2348(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static boolean id_2099() {

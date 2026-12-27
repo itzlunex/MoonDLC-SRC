@@ -1,17 +1,17 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 
 public class Cls_756 {
-    public final class_2960 Cls_428;
+    public final Identifier Cls_428;
     public final Cls_828 id_6089;
     public final int id_1596;
     public final int id_5563;
-    public class_2960 id_5562;
+    public Identifier id_5562;
     public List id_5564;
 
-    public Cls_756(class_2960 var1, Cls_828 var2, int var3, int var4, class_2960 var5) {
+    public Cls_756(Identifier var1, Cls_828 var2, int var3, int var4, Identifier var5) {
         this.Cls_428 = var1;
         this.id_6089 = var2;
         this.id_1596 = var3;

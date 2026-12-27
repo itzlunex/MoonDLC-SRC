@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_742;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 
 @ModuleInfo(name = "AutoLeave", category = ModuleCategory.id_2774, desc = "Automatically leaves server when a player is nearby")
 public class AutoLeaveModule extends ModuleBase {
@@ -22,9 +22,9 @@ public class AutoLeaveModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            for (class_742 var3 : mc.field_1687.method_18456()) {
-                if (var3 != mc.field_1724 && var3.method_19538().method_1022(mc.field_1724.method_19538()) <= this.id_9332.id_0175()) {
+        if (mc.player != null && mc.world != null) {
+            for (AbstractClientPlayerEntity var3 : mc.world.getPlayers()) {
+                if (var3 != mc.player && var3.getPos().distanceTo(mc.player.getPos()) <= this.id_9332.id_0175()) {
                     this.id_9334();
                     this.id_2790();
                     break;
@@ -39,13 +39,13 @@ public class AutoLeaveModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             if (this.id_8929.id_0328()) {
-                mc.field_1724.field_3944.method_45730("hub");
+                mc.player.networkHandler.sendChatCommand("hub");
             } else if (this.Cls_477.id_0328()) {
-                mc.field_1724.field_3944.method_45730("spawn");
+                mc.player.networkHandler.sendChatCommand("spawn");
             } else if (id_9335(this.id_2764)) {
-                mc.field_1724.field_3944.method_45730("home home");
+                mc.player.networkHandler.sendChatCommand("home home");
             }
         }
     }

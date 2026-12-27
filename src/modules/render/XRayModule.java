@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2680;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 
 @ModuleInfo(name = "XRay", category = ModuleCategory.Cls_213, desc = "Allows you to see ores through walls")
 public class XRayModule extends ModuleBase {
@@ -23,28 +23,28 @@ public class XRayModule extends ModuleBase {
     public XRayModule() {
         id_10452 = this;
         Cls_350 var10000 = this.Cls_711;
-        class_2248[] var10001 = new class_2248[21];
-        var10001[0] = class_2246.field_10442;
-        var10001[1] = class_2246.field_29029;
-        var10001[2] = class_2246.field_22109;
-        var10001[3] = class_2246.field_10013;
-        var10001[4] = class_2246.field_29220;
-        var10001[5] = class_2246.field_10571;
-        var10001[6] = class_2246.field_29026;
-        var10001[7] = class_2246.field_10212;
-        var10001[8] = class_2246.field_29027;
-        var10001[9] = class_2246.field_10090;
-        var10001[10] = class_2246.field_29028;
-        var10001[11] = class_2246.field_10080;
-        var10001[12] = class_2246.field_29030;
-        var10001[13] = class_2246.field_10418;
-        var10001[14] = class_2246.field_29219;
-        var10001[15] = class_2246.field_27120;
-        var10001[16] = class_2246.field_29221;
-        var10001[17] = class_2246.field_10260;
-        var10001[18] = class_2246.field_10034;
-        var10001[19] = class_2246.field_10443;
-        var10001[20] = class_2246.field_10380;
+        Block[] var10001 = new Block[21];
+        var10001[0] = Blocks.DIAMOND_ORE;
+        var10001[1] = Blocks.DEEPSLATE_DIAMOND_ORE;
+        var10001[2] = Blocks.ANCIENT_DEBRIS;
+        var10001[3] = Blocks.EMERALD_ORE;
+        var10001[4] = Blocks.DEEPSLATE_EMERALD_ORE;
+        var10001[5] = Blocks.GOLD_ORE;
+        var10001[6] = Blocks.DEEPSLATE_GOLD_ORE;
+        var10001[7] = Blocks.IRON_ORE;
+        var10001[8] = Blocks.DEEPSLATE_IRON_ORE;
+        var10001[9] = Blocks.LAPIS_ORE;
+        var10001[10] = Blocks.DEEPSLATE_LAPIS_ORE;
+        var10001[11] = Blocks.REDSTONE_ORE;
+        var10001[12] = Blocks.DEEPSLATE_REDSTONE_ORE;
+        var10001[13] = Blocks.COAL_ORE;
+        var10001[14] = Blocks.DEEPSLATE_COAL_ORE;
+        var10001[15] = Blocks.COPPER_ORE;
+        var10001[16] = Blocks.DEEPSLATE_COPPER_ORE;
+        var10001[17] = Blocks.SPAWNER;
+        var10001[18] = Blocks.CHEST;
+        var10001[19] = Blocks.ENDER_CHEST;
+        var10001[20] = Blocks.TRAPPED_CHEST;
         var10000.id_3436(var10001);
     }
 
@@ -91,11 +91,11 @@ public class XRayModule extends ModuleBase {
         return this.id_0007();
     }
 
-    public boolean id_10461(class_2680 var1) {
+    public boolean id_10461(BlockState var1) {
         if (!this.id_0007() || var1 == null) {
             return true;
         } else {
-            return var1.method_26215() ? this.id_10453.id_0179() : this.Cls_711.id_5811(var1.method_26204());
+            return var1.isAir() ? this.id_10453.id_0179() : this.Cls_711.id_5811(var1.getBlock());
         }
     }
 
@@ -111,8 +111,8 @@ public class XRayModule extends ModuleBase {
 
     private void id_10458() {
         if (!id_6735()) {
-            if (mc.field_1769 != null) {
-                mc.field_1769.method_3279();
+            if (mc.worldRenderer != null) {
+                mc.worldRenderer.reload();
             }
 
             this.id_7693 = false;

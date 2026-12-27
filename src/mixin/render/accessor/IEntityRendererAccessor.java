@@ -1,12 +1,12 @@
 package us.movy.moondlc.mixin.render.accessor;
 
-import net.minecraft.class_10017;
-import net.minecraft.class_2561;
-import net.minecraft.class_4587;
-import net.minecraft.class_4597;
+import net.minecraft.client.render.entity.state.EntityRenderState;
+import net.minecraft.text.Text;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumerProvider;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-public interface IEntityRendererAccessor<S extends class_10017> {
+public interface IEntityRendererAccessor<S extends EntityRenderState> {
     @Invoker("renderLabelIfPresent")
-    void callRenderLabelIfPresent(S var1, class_2561 var2, class_4587 var3, class_4597 var4, int var5);
+    void callRenderLabelIfPresent(S var1, Text var2, MatrixStack var3, VertexConsumerProvider var4, int var5);
 }

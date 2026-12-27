@@ -2,11 +2,11 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import net.minecraft.class_1267;
-import net.minecraft.class_1937;
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2338;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.World;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.Block;
+import net.minecraft.util.math.BlockPos;
 
 public final class Cls_238 implements Cls_412 {
     public static boolean id_3784;
@@ -122,7 +122,7 @@ public final class Cls_238 implements Cls_412 {
         String[] var3 = var13;
         Arrays.stream(var3).forEach(s -> id_4883(var2, s));
         Arrays.stream(new Cls_215[]{new Cls_215("mc", "MC", "-MC"), new Cls_215("hvh", "HVH", "-HVH"), new Cls_215("pvp", "PVP", "PVP")}).forEach(var2::add);
-        if (mc.method_1542() && !var1) {
+        if (mc.isInSingleplayer() && !var1) {
             var0 = "LocalHost";
         }
 
@@ -159,8 +159,8 @@ public final class Cls_238 implements Cls_412 {
             Cls_834.id_0022();
             throw null;
         } else {
-            return mc.field_1724 != null && mc.field_1724.field_3944.method_45734() != null
-                ? mc.field_1724.field_3944.method_45734().field_3761
+            return mc.player != null && mc.player.networkHandler.getServerInfo() != null
+                ? mc.player.networkHandler.getServerInfo().address
                 : id_4880("\udde0ꖫൟ\uf500岺②", -1947631799, id_4905(1211209029, 23), 614101335);
         }
     }
@@ -210,16 +210,16 @@ public final class Cls_238 implements Cls_412 {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            class_2338 var0 = mc.field_1724.method_24515();
-            class_2248 var1 = mc.field_1687.method_8320(var0.method_10087(1)).method_26204();
-            class_2248 var2 = mc.field_1687.method_8320(new class_2338(var0.method_10263(), 0, var0.method_10260())).method_26204();
-            if (id_0625() && mc.field_1687.method_8407() == class_1267.field_5802) {
+        if (mc.player != null && mc.world != null) {
+            BlockPos var0 = mc.player.getBlockPos();
+            Block var1 = mc.world.getBlockState(var0.down(1)).getBlock();
+            Block var2 = mc.world.getBlockState(new BlockPos(var0.getX(), 0, var0.getZ())).getBlock();
+            if (id_0625() && mc.world.getDifficulty() == Difficulty.NORMAL) {
                 return false;
             } else if (!id_0625() && !id_4908()) {
-                return mc.field_1687.method_27983() != class_1937.field_25179 ? false : var2 == class_2246.field_9987 || var1 == class_2246.field_9987;
+                return mc.world.getRegistryKey() != World.OVERWORLD ? false : var2 == Blocks.BEDROCK || var1 == Blocks.BEDROCK;
             } else {
-                return var1 == class_2246.field_10124 || var2 == class_2246.field_10124;
+                return var1 == Blocks.AIR || var2 == Blocks.AIR;
             }
         } else {
             return false;
@@ -301,7 +301,7 @@ public final class Cls_238 implements Cls_412 {
     public static String id_1029(boolean var0) {
         String var1 = id_4904();
         String[] var2 = var1.split("\\.");
-        if (mc.method_1542()) {
+        if (mc.isInSingleplayer()) {
             return id_4896(var1, var0);
         } else if (var2.length == 3) {
             return id_4896(var2[1], var0);

@@ -1,9 +1,9 @@
 package us.movy.moondlc.protection.client;
 
-import net.minecraft.class_1113;
-import net.minecraft.class_2960;
-import net.minecraft.class_3414;
-import net.minecraft.class_3417;
+import net.minecraft.client.sound.SoundInstance;
+import net.minecraft.util.Identifier;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import us.m0vy.moondlc.m0vyguard.Cls_011;
 import us.m0vy.moondlc.m0vyguard.Cls_250;
@@ -12,15 +12,15 @@ import us.m0vy.moondlc.m0vyguard.Cls_658;
 import us.movy.moondlc.Moondlc;
 
 public class SoundSystemMixinProtection {
-    public static void playSound(class_1113 var0, CallbackInfo var1) {
+    public static void playSound(SoundInstance var0, CallbackInfo var1) {
         RemovalsModule var2 = (RemovalsModule)q36d6vijhsyeit(Moondlc.getInstance()).id_0006(RemovalsModule.class);
         if (var2.id_0007()
             && nm7f8vt1n6(r5crhve2eo(var2))
             && (
-                var0.method_4775().equals(q4d6z14imgk9w(class_3417.field_14703))
-                    || var0.method_4775().equals(class_3417.field_15045.comp_3319())
-                    || var0.method_4775().equals(class_3417.field_14891.comp_3319())
-                    || var0.method_4775().equals(xh8wm3ms9xok4(class_3417.field_19344))
+                var0.getId().equals(q4d6z14imgk9w(SoundEvents.BLOCK_BEACON_ACTIVATE))
+                    || var0.getId().equals(SoundEvents.BLOCK_BEACON_AMBIENT.id())
+                    || var0.getId().equals(SoundEvents.BLOCK_BEACON_POWER_SELECT.id())
+                    || var0.getId().equals(xh8wm3ms9xok4(SoundEvents.BLOCK_BEACON_DEACTIVATE))
             )) {
             var1.cancel();
         }
@@ -28,9 +28,9 @@ public class SoundSystemMixinProtection {
         if (var2.id_0007()
             && hcm131mvz(var2).id_0525()
             && (
-                pl5noki9ikeqe(var0.method_4775(), class_3417.field_14946.comp_3319())
-                    || var0.method_4775().equals(zpzt0azg43qwizw(class_3417.field_15020))
-                    || qhsx4u34iol8nxj(var0.method_4775(), class_3417.field_14865.comp_3319())
+                pl5noki9ikeqe(var0.getId(), SoundEvents.WEATHER_RAIN.id())
+                    || var0.getId().equals(zpzt0azg43qwizw(SoundEvents.WEATHER_RAIN_ABOVE))
+                    || qhsx4u34iol8nxj(var0.getId(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER.id())
             )) {
             var1.cancel();
         }
@@ -38,13 +38,13 @@ public class SoundSystemMixinProtection {
         if (var2.id_0007()
             && var2.id_9453().id_0525()
             && (
-                var0.method_4775().equals(gss2jnca98(class_3417.field_14957))
-                    || uouhgx0j2abf(var0.method_4775(), class_3417.field_14813.comp_3319())
-                    || var0.method_4775().equals(class_3417.field_14729.comp_3319())
-                    || var0.method_4775().equals(v0qt17z4ogkcq3v(class_3417.field_14869))
-                    || var0.method_4775().equals(class_3417.field_14974.comp_3319())
-                    || u2lnp1c54ehr9yw(var0.method_4775(), class_3417.field_15149.comp_3319())
-                    || kxckhq0x(var0.method_4775(), pfj2bufvl2(class_3417.field_15238))
+                var0.getId().equals(gss2jnca98(SoundEvents.ENTITY_PARROT_IMITATE_PHANTOM))
+                    || uouhgx0j2abf(var0.getId(), SoundEvents.ENTITY_PHANTOM_AMBIENT.id())
+                    || var0.getId().equals(SoundEvents.ENTITY_PHANTOM_BITE.id())
+                    || var0.getId().equals(v0qt17z4ogkcq3v(SoundEvents.ENTITY_PHANTOM_FLAP))
+                    || var0.getId().equals(SoundEvents.ENTITY_PHANTOM_DEATH.id())
+                    || u2lnp1c54ehr9yw(var0.getId(), SoundEvents.ENTITY_PHANTOM_HURT.id())
+                    || kxckhq0x(var0.getId(), pfj2bufvl2(SoundEvents.ENTITY_PHANTOM_SWOOP))
             )) {
             zt4z84adlrp(var1);
         }
@@ -52,19 +52,19 @@ public class SoundSystemMixinProtection {
         Moondlc.getInstance().getEventManager().id_9397(new Cls_011(var0));
     }
 
-    private static boolean u2lnp1c54ehr9yw(class_2960 var0, Object var1) {
+    private static boolean u2lnp1c54ehr9yw(Identifier var0, Object var1) {
         return var0.equals(var1);
     }
 
-    private static boolean qhsx4u34iol8nxj(class_2960 var0, Object var1) {
+    private static boolean qhsx4u34iol8nxj(Identifier var0, Object var1) {
         return var0.equals(var1);
     }
 
-    private static boolean uouhgx0j2abf(class_2960 var0, Object var1) {
+    private static boolean uouhgx0j2abf(Identifier var0, Object var1) {
         return var0.equals(var1);
     }
 
-    private static boolean pl5noki9ikeqe(class_2960 var0, Object var1) {
+    private static boolean pl5noki9ikeqe(Identifier var0, Object var1) {
         return var0.equals(var1);
     }
 
@@ -81,20 +81,20 @@ public class SoundSystemMixinProtection {
         return var1;
     }
 
-    private static class_2960 v0qt17z4ogkcq3v(class_3414 var0) {
-        return var0.comp_3319();
+    private static Identifier v0qt17z4ogkcq3v(SoundEvent var0) {
+        return var0.id();
     }
 
-    private static class_2960 q4d6z14imgk9w(class_3414 var0) {
-        return var0.comp_3319();
+    private static Identifier q4d6z14imgk9w(SoundEvent var0) {
+        return var0.id();
     }
 
-    private static class_2960 zpzt0azg43qwizw(class_3414 var0) {
-        return var0.comp_3319();
+    private static Identifier zpzt0azg43qwizw(SoundEvent var0) {
+        return var0.id();
     }
 
-    private static class_2960 xh8wm3ms9xok4(class_3414 var0) {
-        return var0.comp_3319();
+    private static Identifier xh8wm3ms9xok4(SoundEvent var0) {
+        return var0.id();
     }
 
     private static Cls_250 q36d6vijhsyeit(Moondlc var0) {
@@ -117,15 +117,15 @@ public class SoundSystemMixinProtection {
         return var0.id_9790();
     }
 
-    private static class_2960 gss2jnca98(class_3414 var0) {
-        return var0.comp_3319();
+    private static Identifier gss2jnca98(SoundEvent var0) {
+        return var0.id();
     }
 
-    private static class_2960 pfj2bufvl2(class_3414 var0) {
-        return var0.comp_3319();
+    private static Identifier pfj2bufvl2(SoundEvent var0) {
+        return var0.id();
     }
 
-    private static boolean kxckhq0x(class_2960 var0, Object var1) {
+    private static boolean kxckhq0x(Identifier var0, Object var1) {
         return var0.equals(var1);
     }
 }

@@ -1,27 +1,27 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Hat", category = ModuleCategory.Cls_213, desc = "Renders cosmetic hats (Crown / China Hat / Santa Hat) on players")
 public final class HatModule extends ModuleBase {
-    private static final class_2960 GLOW_TEXTURE = class_2960.method_60655("moondlc", "textures/images/particles/glow.png");
+    private static final Identifier GLOW_TEXTURE = Identifier.of("moondlc", "textures/images/particles/glow.png");
     private static final int SEGMENTS_HIGH = 48;
     private static final int SEGMENTS_LOW = 24;
     private static final int LAYERS_HIGH = 6;
@@ -95,16 +95,16 @@ public final class HatModule extends ModuleBase {
     }
 
     private void renderChinaHats(Cls_657 event) {
-        if (mc.field_1724 == null || mc.field_1687 == null) {
+        if (mc.player == null || mc.world == null) {
             return;
         }
         if (!this.onSelf.id_0179() && !this.onFriends.id_0179() && !this.onPlayers.id_0179()) {
             return;
         }
 
-        class_4184 camera = mc.field_1773.method_19418();
-        class_243 camPos = camera.method_19326();
-        float tickDelta = class_3532.method_15363(event.id_0333(), 0.0F, 1.0F);
+        Camera camera = mc.gameRenderer.getCamera();
+        Vec3d camPos = camera.getPos();
+        float tickDelta = MathHelper.clamp(event.id_0333(), 0.0F, 1.0F);
         float maxDistSq = this.range.id_0175() * this.range.id_0175();
 
         RenderSystem.enableBlend();
@@ -112,12 +112,12 @@ public final class HatModule extends ModuleBase {
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
-        RenderSystem.setShader(class_10142.field_53876);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         try {
             long now = System.currentTimeMillis();
-            for (class_1657 player : mc.field_1687.method_18456()) {
+            for (PlayerEntity player : mc.world.getPlayers()) {
                 if (this.shouldRenderFor(player, camPos, maxDistSq)) {
                     this.renderPlayerChinaHat(event.id_0335(), player, camPos, tickDelta, now);
                 }
@@ -131,61 +131,61 @@ public final class HatModule extends ModuleBase {
         }
     }
 
-    private void renderPlayerChinaHat(class_4587 matrices, class_1657 player, class_243 camPos, float tickDelta, long timeMs) {
-        double x = class_3532.method_16436(tickDelta, player.field_6014, player.method_23317());
-        double y = class_3532.method_16436(tickDelta, player.field_6036, player.method_23318());
-        double z = class_3532.method_16436(tickDelta, player.field_5969, player.method_23321());
-        double distSq = camPos.method_1028(x, y, z);
+    private void renderPlayerChinaHat(MatrixStack matrices, PlayerEntity player, Vec3d camPos, float tickDelta, long timeMs) {
+        double x = MathHelper.lerp(tickDelta, player.prevX, player.getX());
+        double y = MathHelper.lerp(tickDelta, player.prevY, player.getY());
+        double z = MathHelper.lerp(tickDelta, player.prevZ, player.getZ());
+        double distSq = camPos.squaredDistanceTo(x, y, z);
 
         int segments = this.highDetail.id_0179() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
         float scaleVal = this.scale.id_0175();
         float radius = 0.58F * scaleVal;
         float height = 0.28F * scaleVal;
-        float baseY = player.method_17682() + 0.02F;
+        float baseY = player.getHeight() + 0.02F;
 
         int c1 = this.color1.id_0337().Cls_623();
         int c2 = this.color2.id_0337().Cls_623();
 
-        matrices.method_22903();
-        matrices.method_22904(x - camPos.field_1352, y - camPos.field_1351 + baseY, z - camPos.field_1350);
-        Matrix4f m = matrices.method_23760().method_23761();
+        matrices.push();
+        matrices.translate(x - camPos.x, y - camPos.y + baseY, z - camPos.z);
+        Matrix4f m = matrices.peek().getPositionMatrix();
 
-        class_287 cone = class_289.method_1348().method_60827(class_5596.field_27381, class_290.field_1576);
+        BufferBuilder cone = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
         int tipColor = withAlpha(lerpAnimatedColor(c1, c2, 0.0F, timeMs), 0.72F);
-        cone.method_22918(m, 0.0F, height, 0.0F).method_39415(tipColor);
+        cone.vertex(m, 0.0F, height, 0.0F).color(tipColor);
         for (int i = 0; i <= segments; i++) {
             float angle = (float) (i * (Math.PI * 2.0) / segments);
-            float px = class_3532.method_15374(angle) * radius;
-            float pz = class_3532.method_15362(angle) * radius;
+            float px = MathHelper.sin(angle) * radius;
+            float pz = MathHelper.cos(angle) * radius;
             int rimColor = withAlpha(lerpAnimatedColor(c1, c2, (float) i / segments, timeMs), 0.42F);
-            cone.method_22918(m, px, 0.0F, pz).method_39415(rimColor);
+            cone.vertex(m, px, 0.0F, pz).color(rimColor);
         }
-        class_286.method_43433(cone.method_60800());
+        BufferRenderer.drawWithGlobalProgram(cone.end());
 
-        class_287 rim = class_289.method_1348().method_60827(class_5596.field_29345, class_290.field_1576);
+        BufferBuilder rim = Tessellator.getInstance().begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
         for (int i = 0; i <= segments; i++) {
             float angle = (float) (i * (Math.PI * 2.0) / segments);
-            float px = class_3532.method_15374(angle) * radius;
-            float pz = class_3532.method_15362(angle) * radius;
+            float px = MathHelper.sin(angle) * radius;
+            float pz = MathHelper.cos(angle) * radius;
             int lineColor = withAlpha(lerpAnimatedColor(c1, c2, (float) i / segments, timeMs), 0.92F);
-            rim.method_22918(m, px, 0.0F, pz).method_39415(lineColor);
+            rim.vertex(m, px, 0.0F, pz).color(lineColor);
         }
-        class_286.method_43433(rim.method_60800());
+        BufferRenderer.drawWithGlobalProgram(rim.end());
 
-        matrices.method_22909();
+        matrices.pop();
     }
 
     private void renderSantaHats(Cls_657 event) {
-        if (mc.field_1724 == null || mc.field_1687 == null) {
+        if (mc.player == null || mc.world == null) {
             return;
         }
         if (!this.onSelf.id_0179() && !this.onFriends.id_0179() && !this.onPlayers.id_0179()) {
             return;
         }
 
-        class_4184 camera = mc.field_1773.method_19418();
-        class_243 camPos = camera.method_19326();
-        float tickDelta = class_3532.method_15363(event.id_0333(), 0.0F, 1.0F);
+        Camera camera = mc.gameRenderer.getCamera();
+        Vec3d camPos = camera.getPos();
+        float tickDelta = MathHelper.clamp(event.id_0333(), 0.0F, 1.0F);
         float maxDistSq = this.range.id_0175() * this.range.id_0175();
 
         RenderSystem.enableBlend();
@@ -193,11 +193,11 @@ public final class HatModule extends ModuleBase {
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
-        RenderSystem.setShader(class_10142.field_53876);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         try {
-            for (class_1657 player : mc.field_1687.method_18456()) {
+            for (PlayerEntity player : mc.world.getPlayers()) {
                 if (this.shouldRenderFor(player, camPos, maxDistSq)) {
                     this.renderPlayerSantaHat(event.id_0335(), player, camPos, tickDelta);
                 }
@@ -211,90 +211,90 @@ public final class HatModule extends ModuleBase {
         }
     }
 
-    private void renderPlayerSantaHat(class_4587 matrices, class_1657 player, class_243 camPos, float tickDelta) {
-        double x = class_3532.method_16436(tickDelta, player.field_6014, player.method_23317());
-        double y = class_3532.method_16436(tickDelta, player.field_6036, player.method_23318());
-        double z = class_3532.method_16436(tickDelta, player.field_5969, player.method_23321());
-        double distSq = camPos.method_1028(x, y, z);
+    private void renderPlayerSantaHat(MatrixStack matrices, PlayerEntity player, Vec3d camPos, float tickDelta) {
+        double x = MathHelper.lerp(tickDelta, player.prevX, player.getX());
+        double y = MathHelper.lerp(tickDelta, player.prevY, player.getY());
+        double z = MathHelper.lerp(tickDelta, player.prevZ, player.getZ());
+        double distSq = camPos.squaredDistanceTo(x, y, z);
 
         int segments = this.highDetail.id_0179() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
         float scaleVal = this.scale.id_0175();
         float radius = 0.36F * scaleVal;
         float brimHeight = 0.09F * scaleVal;
         float coneHeight = 0.44F * scaleVal;
-        float baseY = player.method_17682() + 0.01F;
+        float baseY = player.getHeight() + 0.01F;
         float tipX = -0.10F * scaleVal;
         float tipZ = 0.08F * scaleVal;
 
-        matrices.method_22903();
-        matrices.method_22904(x - camPos.field_1352, y - camPos.field_1351 + baseY, z - camPos.field_1350);
-        Matrix4f m = matrices.method_23760().method_23761();
+        matrices.push();
+        matrices.translate(x - camPos.x, y - camPos.y + baseY, z - camPos.z);
+        Matrix4f m = matrices.peek().getPositionMatrix();
 
         // White fur brim band
         int furColor = 0xEEF8FAFF;
-        class_287 brim = class_289.method_1348().method_60827(class_5596.field_27380, class_290.field_1576);
+        BufferBuilder brim = Tessellator.getInstance().begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         for (int i = 0; i <= segments; i++) {
             float angle = (float) (i * (Math.PI * 2.0) / segments);
-            float px = class_3532.method_15374(angle) * radius;
-            float pz = class_3532.method_15362(angle) * radius;
-            brim.method_22918(m, px, brimHeight, pz).method_39415(furColor);
-            brim.method_22918(m, px, 0.0F, pz).method_39415(furColor);
+            float px = MathHelper.sin(angle) * radius;
+            float pz = MathHelper.cos(angle) * radius;
+            brim.vertex(m, px, brimHeight, pz).color(furColor);
+            brim.vertex(m, px, 0.0F, pz).color(furColor);
         }
-        class_286.method_43433(brim.method_60800());
+        BufferRenderer.drawWithGlobalProgram(brim.end());
 
         // Red Santa hat cone
         int redTip = 0xE6B81620;
         int redBase = 0xE6DC2430;
-        class_287 cone = class_289.method_1348().method_60827(class_5596.field_27381, class_290.field_1576);
-        cone.method_22918(m, tipX, coneHeight, tipZ).method_39415(redTip);
+        BufferBuilder cone = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
+        cone.vertex(m, tipX, coneHeight, tipZ).color(redTip);
         for (int i = 0; i <= segments; i++) {
             float angle = (float) (i * (Math.PI * 2.0) / segments);
-            float px = class_3532.method_15374(angle) * (radius * 0.94F);
-            float pz = class_3532.method_15362(angle) * (radius * 0.94F);
-            cone.method_22918(m, px, brimHeight, pz).method_39415(redBase);
+            float px = MathHelper.sin(angle) * (radius * 0.94F);
+            float pz = MathHelper.cos(angle) * (radius * 0.94F);
+            cone.vertex(m, px, brimHeight, pz).color(redBase);
         }
-        class_286.method_43433(cone.method_60800());
+        BufferRenderer.drawWithGlobalProgram(cone.end());
 
         // White pom-pom at tip
         float pomR = 0.065F * scaleVal;
-        class_287 pom = class_289.method_1348().method_60827(class_5596.field_27381, class_290.field_1576);
-        pom.method_22918(m, tipX, coneHeight + pomR, tipZ).method_39415(0xFFFFFFFF);
+        BufferBuilder pom = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
+        pom.vertex(m, tipX, coneHeight + pomR, tipZ).color(0xFFFFFFFF);
         for (int i = 0; i <= 16; i++) {
             float angle = (float) (i * (Math.PI * 2.0) / 16);
-            pom.method_22918(m, tipX + class_3532.method_15374(angle) * pomR, coneHeight - pomR * 0.3F, tipZ + class_3532.method_15362(angle) * pomR).method_39415(0xEEF0F4FF);
+            pom.vertex(m, tipX + MathHelper.sin(angle) * pomR, coneHeight - pomR * 0.3F, tipZ + MathHelper.cos(angle) * pomR).color(0xEEF0F4FF);
         }
-        class_286.method_43433(pom.method_60800());
+        BufferRenderer.drawWithGlobalProgram(pom.end());
 
-        matrices.method_22909();
+        matrices.pop();
     }
 
     private void renderCrowns(Cls_657 event) {
-        if (mc.field_1724 == null || mc.field_1687 == null) {
+        if (mc.player == null || mc.world == null) {
             return;
         }
         if (!this.onSelf.id_0179() && !this.onFriends.id_0179() && !this.onPlayers.id_0179()) {
             return;
         }
 
-        class_4184 camera = mc.field_1773.method_19418();
-        class_243 camPos = camera.method_19326();
-        float tickDelta = class_3532.method_15363(event.id_0333(), 0.0F, 1.0F);
+        Camera camera = mc.gameRenderer.getCamera();
+        Vec3d camPos = camera.getPos();
+        float tickDelta = MathHelper.clamp(event.id_0333(), 0.0F, 1.0F);
         float maxDistSq = this.range.id_0175() * this.range.id_0175();
 
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableCull();
-        RenderSystem.setShader(class_10142.field_53880);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderTexture(0, GLOW_TEXTURE);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         try {
             long now = System.currentTimeMillis();
-            Quaternionf camRot = new Quaternionf(camera.method_23767());
+            Quaternionf camRot = new Quaternionf(camera.getRotation());
 
-            for (class_1657 player : mc.field_1687.method_18456()) {
+            for (PlayerEntity player : mc.world.getPlayers()) {
                 if (this.shouldRenderFor(player, camPos, maxDistSq)) {
                     this.renderPlayerCrown(event.id_0335(), player, camPos, camRot, tickDelta, now);
                 }
@@ -315,25 +315,25 @@ public final class HatModule extends ModuleBase {
         }
     }
 
-    private boolean shouldRenderFor(class_1657 player, class_243 camPos, float maxDistSq) {
-        if (!player.method_5805() || player.method_7325() || player.method_5767() || player.method_6128()) {
+    private boolean shouldRenderFor(PlayerEntity player, Vec3d camPos, float maxDistSq) {
+        if (!player.isAlive() || player.isSpectator() || player.isInvisible() || player.isGliding()) {
             return false;
         }
-        if (camPos.method_1025(player.method_19538()) > maxDistSq) {
+        if (camPos.squaredDistanceTo(player.getPos()) > maxDistSq) {
             return false;
         }
-        if (player == mc.field_1724) {
-            return this.onSelf.id_0179() && !mc.field_1690.method_31044().method_31034();
+        if (player == mc.player) {
+            return this.onSelf.id_0179() && !mc.options.getPerspective().isFirstPerson();
         }
-        boolean isFriend = Moondlc.getInstance().getFriendManager().id_0177(player.method_5477().getString());
+        boolean isFriend = Moondlc.getInstance().getFriendManager().id_0177(player.getName().getString());
         return isFriend ? this.onFriends.id_0179() : this.onPlayers.id_0179();
     }
 
-    private void renderPlayerCrown(class_4587 matrices, class_1657 player, class_243 camPos, Quaternionf camRot, float tickDelta, long timeMs) {
-        double x = class_3532.method_16436(tickDelta, player.field_6014, player.method_23317());
-        double y = class_3532.method_16436(tickDelta, player.field_6036, player.method_23318());
-        double z = class_3532.method_16436(tickDelta, player.field_5969, player.method_23321());
-        double distSq = camPos.method_1028(x, y, z);
+    private void renderPlayerCrown(MatrixStack matrices, PlayerEntity player, Vec3d camPos, Quaternionf camRot, float tickDelta, long timeMs) {
+        double x = MathHelper.lerp(tickDelta, player.prevX, player.getX());
+        double y = MathHelper.lerp(tickDelta, player.prevY, player.getY());
+        double z = MathHelper.lerp(tickDelta, player.prevZ, player.getZ());
+        double distSq = camPos.squaredDistanceTo(x, y, z);
 
         int segments = this.highDetail.id_0179() && distSq < 1024.0 ? SEGMENTS_HIGH : SEGMENTS_LOW;
         int layers = this.highDetail.id_0179() && distSq < 1024.0 ? LAYERS_HIGH : LAYERS_LOW;
@@ -341,15 +341,15 @@ public final class HatModule extends ModuleBase {
         float scaleVal = this.scale.id_0175();
         float radius = BASE_RADIUS * scaleVal;
         float glowVal = this.glow.id_0175();
-        float headOffset = player.method_17682() + 0.25F;
+        float headOffset = player.getHeight() + 0.25F;
 
         int c1 = this.color1.id_0337().Cls_623();
         int c2 = this.color2.id_0337().Cls_623();
 
-        matrices.method_22903();
-        matrices.method_22904(x - camPos.field_1352, y - camPos.field_1351 + headOffset, z - camPos.field_1350);
-        Matrix4f baseMatrix = new Matrix4f(matrices.method_23760().method_23761());
-        class_287 buffer = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        matrices.push();
+        matrices.translate(x - camPos.x, y - camPos.y + headOffset, z - camPos.z);
+        Matrix4f baseMatrix = new Matrix4f(matrices.peek().getPositionMatrix());
+        BufferBuilder buffer = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
         for (int seg = 0; seg < segments; seg++) {
             int tableIdx = seg * SEGMENTS_HIGH / segments;
@@ -369,29 +369,29 @@ public final class HatModule extends ModuleBase {
             }
         }
 
-        class_286.method_43433(buffer.method_60800());
-        matrices.method_22909();
+        BufferRenderer.drawWithGlobalProgram(buffer.end());
+        matrices.pop();
     }
 
-    private static void drawBillboardQuad(class_287 buffer, Matrix4f matrix, float size, int color) {
+    private static void drawBillboardQuad(BufferBuilder buffer, Matrix4f matrix, float size, int color) {
         float half = size * 0.5F;
-        buffer.method_22918(matrix, -half, -half, 0.0F).method_22913(0.0F, 1.0F).method_39415(color);
-        buffer.method_22918(matrix, half, -half, 0.0F).method_22913(1.0F, 1.0F).method_39415(color);
-        buffer.method_22918(matrix, half, half, 0.0F).method_22913(1.0F, 0.0F).method_39415(color);
-        buffer.method_22918(matrix, -half, half, 0.0F).method_22913(0.0F, 0.0F).method_39415(color);
+        buffer.vertex(matrix, -half, -half, 0.0F).texture(0.0F, 1.0F).color(color);
+        buffer.vertex(matrix, half, -half, 0.0F).texture(1.0F, 1.0F).color(color);
+        buffer.vertex(matrix, half, half, 0.0F).texture(1.0F, 0.0F).color(color);
+        buffer.vertex(matrix, -half, half, 0.0F).texture(0.0F, 0.0F).color(color);
     }
 
     private static int lerpAnimatedColor(int c1, int c2, float phase, long timeMs) {
         float t = (phase + (float) (timeMs % 4000L) / 4000.0F) % 1.0F;
         float blend = t <= 0.5F ? t * 2.0F : (1.0F - t) * 2.0F;
-        int r = Math.round(class_3532.method_48781(blend, (c1 >> 16) & 0xFF, (c2 >> 16) & 0xFF));
-        int g = Math.round(class_3532.method_48781(blend, (c1 >> 8) & 0xFF, (c2 >> 8) & 0xFF));
-        int b = Math.round(class_3532.method_48781(blend, c1 & 0xFF, c2 & 0xFF));
+        int r = Math.round(MathHelper.lerp(blend, (c1 >> 16) & 0xFF, (c2 >> 16) & 0xFF));
+        int g = Math.round(MathHelper.lerp(blend, (c1 >> 8) & 0xFF, (c2 >> 8) & 0xFF));
+        int b = Math.round(MathHelper.lerp(blend, c1 & 0xFF, c2 & 0xFF));
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
     private static int withAlpha(int argb, float alphaScale) {
-        int a = class_3532.method_15340(Math.round((argb >>> 24) * class_3532.method_15363(alphaScale, 0.0F, 1.0F)), 0, 255);
+        int a = MathHelper.clamp(Math.round((argb >>> 24) * MathHelper.clamp(alphaScale, 0.0F, 1.0F)), 0, 255);
         return (a << 24) | (argb & 0xFFFFFF);
     }
 
@@ -399,7 +399,7 @@ public final class HatModule extends ModuleBase {
         float[] table = new float[SEGMENTS_HIGH];
         for (int i = 0; i < table.length; i++) {
             float angle = (float) (i * (Math.PI * 2.0) / table.length);
-            table[i] = sin ? class_3532.method_15374(angle) : class_3532.method_15362(angle);
+            table[i] = sin ? MathHelper.sin(angle) : MathHelper.cos(angle);
         }
         return table;
     }

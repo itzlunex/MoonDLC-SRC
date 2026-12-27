@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
 import java.util.Locale;
-import net.minecraft.class_408;
+import net.minecraft.client.gui.screen.ChatScreen;
 
 public abstract class Cls_248 extends Cls_541 {
     private long id_4982;
@@ -21,7 +21,7 @@ public abstract class Cls_248 extends Cls_541 {
     }
 
     protected boolean Cls_412() {
-        return mc.field_1755 instanceof class_408;
+        return mc.currentScreen instanceof ChatScreen;
     }
 
     protected float id_1775(boolean var1, float var2) {

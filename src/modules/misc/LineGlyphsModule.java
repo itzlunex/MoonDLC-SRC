@@ -1,22 +1,22 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import net.minecraft.class_10142;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_746;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 @ModuleInfo(name = "Line Glyphs", category = ModuleCategory.id_2775, desc = "Floating angular glyph lines in front of the player")
@@ -57,8 +57,8 @@ public class LineGlyphsModule extends ModuleBase {
         return Math.min(var0, var1);
     }
 
-    private static class_243 id_7770(class_746 var0) {
-        return var0.method_33571();
+    private static Vec3d id_7770(ClientPlayerEntity var0) {
+        return var0.getEyePos();
     }
 
     public int[] id_7771() {
@@ -76,9 +76,9 @@ public class LineGlyphsModule extends ModuleBase {
         int var11 = 0;
         int[] var13 = null;
 
-        var1 = ((Number)mc.field_1690.method_41808().method_41753()).doubleValue();
-        var3 = Math.round((float)(id_4107(mc.field_1724) - var1 * 0.75));
-        var4 = Math.round((float)(mc.field_1724.method_36454() + var1 * 0.75)) + 1;
+        var1 = ((Number)mc.options.getFov().getValue()).doubleValue();
+        var3 = Math.round((float)(id_4107(mc.player) - var1 * 0.75));
+        var4 = Math.round((float)(mc.player.getYaw() + var1 * 0.75)) + 1;
         if (var4 <= var3) {
             var4 = var3 + 1;
         }
@@ -88,8 +88,8 @@ public class LineGlyphsModule extends ModuleBase {
         var9 = (int)(-(Math.sin(var5) * var7));
         var10 = this.id_6598.nextInt(0, 12);
         var11 = (int)(Math.cos(var5) * var7);
-        class_243 var12 = id_7770(mc.field_1724);
-        var13 = new int[]{(int)var12.field_1352 + var9, (int)var12.field_1351 + var10, (int)var12.field_1350 + var11};
+        Vec3d var12 = id_7770(mc.player);
+        var13 = new int[]{(int)var12.x + var9, (int)var12.y + var10, (int)var12.z + var11};
         return var13;
     }
 
@@ -143,38 +143,38 @@ public class LineGlyphsModule extends ModuleBase {
         return var1;
     }
 
-    private static float id_4107(class_746 var0) {
-        return var0.method_36454();
+    private static float id_4107(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
-    private static double id_7777(class_243 var0, class_243 var1) {
-        return var0.method_1022(var1);
+    private static double id_7777(Vec3d var0, Vec3d var1) {
+        return var0.distanceTo(var1);
     }
 
-    private void id_7779(class_4587 var1, List var2, Cls_522 var3, class_243 var4, int var5, float var6, float var7) {
+    private void id_7779(MatrixStack var1, List var2, Cls_522 var3, Vec3d var4, int var5, float var6, float var7) {
         if (!(var6 <= 0.01F)) {
             RenderSystem.lineWidth(var6);
-            class_287 var8 = class_289.method_1348().method_60827(class_5596.field_29345, class_290.field_1576);
-            Matrix4f var9 = var1.method_23760().method_23761();
+            BufferBuilder var8 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINE_STRIP, VertexFormats.POSITION_COLOR);
+            Matrix4f var9 = var1.peek().getPositionMatrix();
             int var10 = var5;
 
             for (int var11 = 0; var11 < var2.size(); var11++) {
-                class_243 var12 = (class_243)var2.get(var11);
+                Vec3d var12 = (Vec3d)var2.get(var11);
                 float var13 = var3.id_7780() * (0.25F + (float)var11 / var2.size() / 1.75F) * var7;
                 Color var14 = this.id_7781(var10, var13);
-                var8.method_22918(
+                var8.vertex(
                         var9,
-                        (float)(var12.field_1352 - var4.field_1352),
-                        (float)(var12.field_1351 - var4.field_1351),
-                        (float)(var12.field_1350 - var4.field_1350)
+                        (float)(var12.x - var4.x),
+                        (float)(var12.y - var4.y),
+                        (float)(var12.z - var4.z)
                     )
-                    .method_1336(var14.getRed(), var14.getGreen(), var14.getBlue(), var14.getAlpha());
+                    .color(var14.getRed(), var14.getGreen(), var14.getBlue(), var14.getAlpha());
                 var10 += 180;
             }
 
-            class_9801 var15 = var8.method_60794();
+            BuiltBuffer var15 = var8.endNullable();
             if (var15 != null) {
-                class_286.method_43433(var15);
+                BufferRenderer.drawWithGlobalProgram(var15);
             }
         }
     }
@@ -208,7 +208,7 @@ public class LineGlyphsModule extends ModuleBase {
     }
 
     private void id_7786() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             this.id_7763.removeIf(Cls_522::id_7787);
             int var1 = (int)this.id_0234.id_1840();
 
@@ -228,15 +228,15 @@ public class LineGlyphsModule extends ModuleBase {
         }
     }
 
-    private void id_6716(class_4587 var1, float var2) {
-        if (!this.id_7763.isEmpty() && mc.field_1773 != null) {
-            class_243 var3 = mc.field_1773.method_19418().method_19326();
+    private void id_6716(MatrixStack var1, float var2) {
+        if (!this.id_7763.isEmpty() && mc.gameRenderer != null) {
+            Vec3d var3 = mc.gameRenderer.getCamera().getPos();
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.disableCull();
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
-            RenderSystem.setShader(class_10142.field_53876);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
             int var4 = 0;
 
             for (Cls_522 var6 : this.id_7763) {
@@ -268,7 +268,7 @@ public class LineGlyphsModule extends ModuleBase {
         this.id_7786();
     }
 
-    private float id_7789(Cls_522 var1, class_243 var2) {
+    private float id_7789(Cls_522 var1, Vec3d var2) {
         double var5 = 0.0;
         float var7 = 0.0F;
         float var8 = 0.0F;
@@ -277,7 +277,7 @@ public class LineGlyphsModule extends ModuleBase {
             var8 = 1.0F;
         } else {
             int[] var3 = (int[])var1.id_7308.getFirst();
-            class_243 var4 = new class_243(var3[0], var3[1], var3[2]);
+            Vec3d var4 = new Vec3d(var3[0], var3[1], var3[2]);
             var5 = id_7777(var2, var4);
             var7 = (float)id_7790(0.0, id_3556(1.0, 1.0 - var5 / 20.0));
             var8 = 0.15F + 2.85F * var7;

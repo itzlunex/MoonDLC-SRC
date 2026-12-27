@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1297;
-import net.minecraft.class_2561;
-import net.minecraft.class_310;
-import net.minecraft.class_746;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.Entity;
+import net.minecraft.text.Text;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "Vehicle Control", category = ModuleCategory.id_2773, desc = "Control your vehicle with increased speed and glide options")
 public class VehicleControlModule extends ModuleBase {
@@ -63,7 +63,7 @@ public class VehicleControlModule extends ModuleBase {
     @Override
     public void nt() {
         id_0847.id_0848(
-            class_2561.method_30163(
+            Text.of(
                 id_10636(
                     id_10637(
                         "澙\ud900请䑍㘧\ue0e1劙ཛྷ金ꯈ摗혬胤犅⽊餈䯂ш\uf67cꃞኁ콜륀毼⑾阴䃢㊇\uef1a太்쑮",
@@ -89,8 +89,8 @@ public class VehicleControlModule extends ModuleBase {
         super.nc();
     }
 
-    private static class_2561 id_10632(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_10632(String var0) {
+        return Text.of(var0);
     }
 
     private boolean id_3616() {
@@ -112,11 +112,11 @@ public class VehicleControlModule extends ModuleBase {
         }
 
         if (this.id_0007()) {
-            class_310 var2 = class_310.method_1551();
-            if (var2.field_1724 != null) {
-                class_1297 var3 = var2.field_1724.method_5854();
+            MinecraftClient var2 = MinecraftClient.getInstance();
+            if (var2.player != null) {
+                Entity var3 = var2.player.getVehicle();
                 if (var3 != null || this.id_7953 >= 0) {
-                    boolean var4 = var3 != null && (var3.method_24828() || var3.method_5799());
+                    boolean var4 = var3 != null && (var3.isOnGround() || var3.isTouchingWater());
                     var1.id_1468(var1.id_5287() && var4);
                     if (var1.id_5287()) {
                         this.id_7953 = -1;
@@ -143,42 +143,42 @@ public class VehicleControlModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            class_1297 var2 = mc.field_1724.method_5854();
+        if (mc.player != null && mc.world != null) {
+            Entity var2 = mc.player.getVehicle();
             if (var2 == null) {
                 this.id_10488 = false;
                 this.Cls_381();
             } else {
                 if (!this.id_10488) {
                     this.id_10488 = true;
-                    id_0847.id_0848(class_2561.method_30163("§e[VehicleControl] Controlling vehicle: " + var2.method_5864().method_5897().getString()));
+                    id_0847.id_0848(Text.of("§e[VehicleControl] Controlling vehicle: " + var2.getType().getName().getString()));
                 }
 
-                boolean var3 = mc.field_1690.field_1867.method_1434() && this.Cls_535.id_0179();
+                boolean var3 = mc.options.sprintKey.isPressed() && this.Cls_535.id_0179();
                 double var4 = var3 ? this.id_10626.id_0175() : this.Cls_212.id_0175();
                 double var6 = var3 ? this.id_5495.id_0175() : this.id_10625.id_0175();
-                double var8 = mc.field_1724.field_6250 == 0.0F && mc.field_1724.field_6212 == 0.0F ? 0.0 : var4;
+                double var8 = mc.player.forwardSpeed == 0.0F && mc.player.sidewaysSpeed == 0.0F ? 0.0 : var4;
                 if (this.id_8733.id_0179()) {
-                    var2.method_36456(mc.field_1724.method_36454());
+                    var2.setYaw(mc.player.getYaw());
                 }
 
-                boolean var10 = mc.field_1690.field_1832.method_1434()
+                boolean var10 = mc.options.sneakKey.isPressed()
                     || Cls_119.id_0080(341)
                     || Cls_119.id_0080(345);
                 double var11 = 0.0;
-                if (mc.field_1690.field_1903.method_1434()) {
+                if (mc.options.jumpKey.isPressed()) {
                     var11 = var6;
                 } else if (var10) {
                     var11 = -var6;
-                } else if (!var2.method_5799() && (!var3 || !this.id_10628.id_0179())) {
+                } else if (!var2.isTouchingWater() && (!var3 || !this.id_10628.id_0179())) {
                     var11 = this.Cls_057.id_0175();
                 }
 
-                float var13 = mc.field_1724.field_3913.field_3905;
-                float var14 = mc.field_1724.field_3913.field_3907;
-                float var15 = this.id_8733.id_0179() ? mc.field_1724.method_36454() : var2.method_36454();
+                float var13 = mc.player.input.movementForward;
+                float var14 = mc.player.input.movementSideways;
+                float var15 = this.id_8733.id_0179() ? mc.player.getYaw() : var2.getYaw();
                 if (var13 == 0.0F && var14 == 0.0F) {
-                    var2.method_18800(0.0, var11, 0.0);
+                    var2.setVelocity(0.0, var11, 0.0);
                 } else {
                     if (var13 != 0.0F) {
                         if (var14 > 0.0F) {
@@ -199,7 +199,7 @@ public class VehicleControlModule extends ModuleBase {
                     double var18 = Math.cos(Math.toRadians(var15 + 90.0F));
                     double var20 = var13 * var8 * var18 + var14 * var8 * var16;
                     double var22 = var13 * var8 * var16 - var14 * var8 * var18;
-                    var2.method_18800(var20, var11, var22);
+                    var2.setVelocity(var20, var11, var22);
                 }
 
                 this.Cls_381();
@@ -220,32 +220,32 @@ public class VehicleControlModule extends ModuleBase {
             this.id_7953 = -1;
             this.id_10631 = false;
         } else {
-            class_310 var1 = class_310.method_1551();
-            if (var1.field_1724 != null && var1.field_1687 != null) {
-                class_1297 var2 = var1.field_1724.method_5854();
+            MinecraftClient var1 = MinecraftClient.getInstance();
+            if (var1.player != null && var1.world != null) {
+                Entity var2 = var1.player.getVehicle();
                 if (var2 != null) {
                     this.id_4000++;
                     this.id_10632 = 0;
                     this.id_10631 = false;
                     if (this.id_4000 >= (int)this.Cls_676.id_0175()) {
-                        this.id_7953 = var2.method_5628();
-                        var1.field_1724.method_5848();
+                        this.id_7953 = var2.getId();
+                        var1.player.stopRiding();
                         this.id_4000 = 0;
                     }
                 } else if (this.id_7953 != -1) {
                     this.id_10632++;
                     this.id_4000 = 0;
                     if (this.id_10632 >= (int)this.id_5668.id_0175()) {
-                        class_1297 var3 = var1.field_1687.method_8469(this.id_7953);
-                        if (var3 != null && !var3.method_31481()) {
-                            double var4 = var1.field_1724.method_5858(var3);
-                            double var6 = id_10641(var1.field_1724);
+                        Entity var3 = var1.world.getEntityById(this.id_7953);
+                        if (var3 != null && !var3.isRemoved()) {
+                            double var4 = var1.player.squaredDistanceTo(var3);
+                            double var6 = id_10641(var1.player);
                             if (var4 <= var6 * var6) {
                                 if (!this.id_10631) {
-                                    var1.field_1761.method_2905(var1.field_1724, var3, class_1268.field_5808);
+                                    var1.interactionManager.interactEntity(var1.player, var3, Hand.MAIN_HAND);
                                     this.id_10631 = true;
                                 } else {
-                                    var1.field_1724.method_5873(var3, true);
+                                    var1.player.startRiding(var3, true);
                                     this.id_7953 = -1;
                                 }
                             } else {
@@ -286,16 +286,16 @@ public class VehicleControlModule extends ModuleBase {
         return id_7631(var0, var1, var2, var3);
     }
 
-    private static double id_10641(class_746 var0) {
-        return var0.method_55755();
+    private static double id_10641(ClientPlayerEntity var0) {
+        return var0.getEntityInteractionRange();
     }
 
     private static int id_10286(int var0, int var1) {
         return Integer.rotateLeft(var0, var1);
     }
 
-    private static class_2561 id_10642(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_10642(String var0) {
+        return Text.of(var0);
     }
 
     private static String id_6236(String var0, int var1, int var2, int var3) {

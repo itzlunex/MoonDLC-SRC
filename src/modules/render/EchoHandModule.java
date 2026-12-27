@@ -1,23 +1,23 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10156;
-import net.minecraft.class_10366;
-import net.minecraft.class_1799;
-import net.minecraft.class_1806;
-import net.minecraft.class_276;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_5498;
-import net.minecraft.class_5944;
-import net.minecraft.class_6367;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKey;
+import com.mojang.blaze3d.systems.ProjectionType;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.FilledMapItem;
+import net.minecraft.client.gl.Framebuffer;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.gl.SimpleFramebuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import us.movy.moondlc.Moondlc;
@@ -28,10 +28,10 @@ public class EchoHandModule extends ModuleBase {
     private final Cls_575 id_3171 = new Cls_575(this, "Mode");
     private final Cls_743 ElytraHelperModule = new Cls_743(this.id_3171, "Echo Trail");
     private final Cls_743 id_3172 = new Cls_743(this.id_3171, "Flame");
-    public static Cls_733 id_3173 = new Cls_733(Moondlc.id("hand_echo_trail"), class_290.field_1575);
-    private static class_10156 id_3174 = id_3173.id_10025;
-    public static Cls_733 id_0086 = new Cls_733(Moondlc.id("hand_flame_trail"), class_290.field_1575);
-    private static class_10156 Cls_566 = id_0086.id_10025;
+    public static Cls_733 id_3173 = new Cls_733(Moondlc.id("hand_echo_trail"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey id_3174 = id_3173.id_10025;
+    public static Cls_733 id_0086 = new Cls_733(Moondlc.id("hand_flame_trail"), VertexFormats.POSITION_TEXTURE_COLOR);
+    private static ShaderProgramKey Cls_566 = id_0086.id_10025;
     private final Cls_214 Cls_491 = new Cls_214(this, "Echo Trail", this::Cls_488).id_0305(true);
     private final Cls_366 id_3175 = new Cls_366(this, "Strength", this::id_3172)
         .id_0154(0.05F)
@@ -105,10 +105,10 @@ public class EchoHandModule extends ModuleBase {
         .id_0156(0.05F)
         .id_0157(1.0F);
     private final Cls_214 id_0703 = new Cls_214(this, "Only Items", this::id_3206).id_0305(false);
-    private class_6367 Cls_267;
-    private class_6367 id_3207;
-    private class_6367 id_3208;
-    private class_6367 id_3209;
+    private SimpleFramebuffer Cls_267;
+    private SimpleFramebuffer id_3207;
+    private SimpleFramebuffer id_3208;
+    private SimpleFramebuffer id_3209;
     private float id_3210;
     private float id_1073;
     private float id_2141;
@@ -129,12 +129,12 @@ public class EchoHandModule extends ModuleBase {
         this.id_3218();
     }
 
-    private class_6367 id_3219(class_6367 var1, int var2, int var3, boolean var4) {
+    private SimpleFramebuffer id_3219(SimpleFramebuffer var1, int var2, int var3, boolean var4) {
         if (var1 == null) {
-            var1 = new class_6367(var2, var3, (boolean)var4);
+            var1 = new SimpleFramebuffer(var2, var3, (boolean)var4);
             this.id_3220(var1);
-        } else if (var1.field_1482 != var2 || var1.field_1481 != var3) {
-            var1.method_1234(var2, var3);
+        } else if (var1.textureWidth != var2 || var1.textureHeight != var3) {
+            var1.resize(var2, var3);
             this.id_3220(var1);
         }
 
@@ -175,8 +175,8 @@ public class EchoHandModule extends ModuleBase {
         return var5 != 0;
     }
 
-    private static void id_3224(class_6367 var0, boolean var1) {
-        var0.method_1235(var1);
+    private static void id_3224(SimpleFramebuffer var0, boolean var1) {
+        var0.beginWrite(var1);
     }
 
     private static int Cls_487(int var0, int var1) {
@@ -238,14 +238,14 @@ public class EchoHandModule extends ModuleBase {
 
     public void Cls_530() {
         if (this.id_3227()) {
-            class_276 var1 = mc.method_1522();
+            Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
-                int var2 = var1.field_1482;
-                int var3 = var1.field_1481;
+                int var2 = var1.textureWidth;
+                int var3 = var1.textureHeight;
                 this.id_3226(var2, var3);
                 id_3224(this.Cls_267, true);
                 Cls_467(var1, var2, var3);
-                this.Cls_267.method_29329(var1);
+                this.Cls_267.copyDepthFrom(var1);
                 id_3228(var1, true);
                 this.id_3229(var1, var2, var3);
             }
@@ -334,15 +334,15 @@ public class EchoHandModule extends ModuleBase {
         return !this.id_3172.id_0328();
     }
 
-    private void id_3229(class_276 var1, int var2, int var3) {
+    private void id_3229(Framebuffer var1, int var2, int var3) {
         this.id_3234();
         boolean var4 = this.id_3172.id_0328();
-        class_10156 var5 = var4 ? Cls_566 : id_3174;
-        this.id_3209.method_1235(true);
+        ShaderProgramKey var5 = var4 ? Cls_566 : id_3174;
+        this.id_3209.beginWrite(true);
         RenderSystem.disableBlend();
         RenderSystem.disableDepthTest();
         this.id_3235();
-        class_5944 var6 = RenderSystem.setShader(var5);
+        ShaderProgram var6 = RenderSystem.setShader(var5);
         if (var6 != null) {
             if (var4) {
                 this.Cls_804(var6, var2, var3, 0.0F);
@@ -350,17 +350,17 @@ public class EchoHandModule extends ModuleBase {
                 this.id_3236(var6, var2, var3, 0.0F);
             }
 
-            this.id_3237(this.id_3209.field_1482, this.id_3209.field_1481);
+            this.id_3237(this.id_3209.textureWidth, this.id_3209.textureHeight);
         }
 
-        class_6367 var7 = this.id_3208;
+        SimpleFramebuffer var7 = this.id_3208;
         this.id_3208 = this.id_3209;
         this.id_3209 = var7;
-        var1.method_1235(true);
+        var1.beginWrite(true);
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         this.id_3235();
-        class_5944 var8 = RenderSystem.setShader(var5);
+        ShaderProgram var8 = RenderSystem.setShader(var5);
         if (var8 != null) {
             if (var4) {
                 this.Cls_804(var8, var2, var3, 1.0F);
@@ -383,10 +383,10 @@ public class EchoHandModule extends ModuleBase {
         }
 
         RenderSystem.setShaderTexture(0, id_3239(this.Cls_267));
-        id_3240(1, this.id_3207.method_30277());
-        RenderSystem.setShaderTexture(2, this.id_3208.method_30277());
-        RenderSystem.setShaderTexture(3, this.Cls_267.method_30278());
-        RenderSystem.setShaderTexture(4, this.id_3207.method_30278());
+        id_3240(1, this.id_3207.getColorAttachment());
+        RenderSystem.setShaderTexture(2, this.id_3208.getColorAttachment());
+        RenderSystem.setShaderTexture(3, this.Cls_267.getDepthAttachment());
+        RenderSystem.setShaderTexture(4, this.id_3207.getDepthAttachment());
     }
 
     public void id_3242() {
@@ -395,13 +395,13 @@ public class EchoHandModule extends ModuleBase {
         }
 
         if (this.id_3227()) {
-            class_276 var1 = mc.method_1522();
+            Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
-                id_3225(this, var1.field_1482, var1.field_1481);
-                this.id_3207.method_1235(true);
-                var1.method_1237(this.id_3207.field_1482, this.id_3207.field_1481);
-                this.id_3207.method_29329(var1);
-                var1.method_1235(true);
+                id_3225(this, var1.textureWidth, var1.textureHeight);
+                this.id_3207.beginWrite(true);
+                var1.draw(this.id_3207.textureWidth, this.id_3207.textureHeight);
+                this.id_3207.copyDepthFrom(var1);
+                var1.beginWrite(true);
             }
         }
     }
@@ -416,16 +416,16 @@ public class EchoHandModule extends ModuleBase {
             return var5 != 0;
         } else if (this.ElytraHelperModule.id_0328() && !this.Cls_491.id_0179()) {
             return false;
-        } else if (mc.field_1724 == null || mc.field_1690.method_31044() != class_5498.field_26664) {
+        } else if (mc.player == null || mc.options.getPerspective() != Perspective.FIRST_PERSON) {
             return false;
         } else if (this.id_3244()) {
             return false;
         } else {
-            return this.id_3172.id_0328() && this.id_0703.id_0179() ? !mc.field_1724.method_6047().method_7960() || !mc.field_1724.method_6079().method_7960() : true;
+            return this.id_3172.id_0328() && this.id_0703.id_0179() ? !mc.player.getMainHandStack().isEmpty() || !mc.player.getOffHandStack().isEmpty() : true;
         }
     }
 
-    private void id_3236(class_5944 var1, int var2, int var3, float var4) {
+    private void id_3236(ShaderProgram var1, int var2, int var3, float var4) {
         this.id_3245(var1, "Resolution", var2, var3);
         Cls_723(this, var1, "Strength", this.id_3175.id_0175());
         this.id_3246(var1, "Radius", this.id_3176.id_0175());
@@ -446,7 +446,7 @@ public class EchoHandModule extends ModuleBase {
         this.id_3246(var1, "OuterOnly", this.id_3184.id_0179() ? 1.0F : 0.0F);
     }
 
-    private void Cls_804(class_5944 var1, int var2, int var3, float var4) {
+    private void Cls_804(ShaderProgram var1, int var2, int var3, float var4) {
         this.id_3245(var1, "Resolution", var2, var3);
         this.id_3246(var1, "Strength", this.id_3192.id_0175());
         this.id_3246(var1, "RiseSpeed", this.id_3194.id_0175());
@@ -470,29 +470,29 @@ public class EchoHandModule extends ModuleBase {
     }
 
     private void id_3234() {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             this.id_3218();
         } else {
-            float var1 = mc.field_1724.method_36454();
-            float var2 = mc.field_1724.method_36455();
+            float var1 = mc.player.getYaw();
+            float var2 = mc.player.getPitch();
             if (!this.id_1492) {
                 this.id_3210 = var1;
                 this.id_1073 = var2;
                 this.id_1492 = true;
             } else {
-                float var3 = class_3532.method_15393(var1 - this.id_3210);
+                float var3 = MathHelper.wrapDegrees(var1 - this.id_3210);
                 float var4 = var2 - this.id_1073;
                 this.id_3210 = var1;
                 this.id_1073 = var2;
                 float var5 = this.id_3172.id_0328() ? 1.0F : this.id_3180.id_0175();
-                float var6 = class_3532.method_15363(var3 * 0.002F * var5, -0.065F, 0.065F);
-                float var7 = class_3532.method_15363(-var4 * 0.002F * var5, -0.065F, 0.065F);
+                float var6 = MathHelper.clamp(var3 * 0.002F * var5, -0.065F, 0.065F);
+                float var7 = MathHelper.clamp(-var4 * 0.002F * var5, -0.065F, 0.065F);
                 this.id_3211 = this.id_3211 + (var6 - this.id_2141) * 0.18F;
                 this.id_3212 = this.id_3212 + (var7 - this.id_1447) * 0.18F;
                 this.id_3211 *= 0.74F;
                 this.id_3212 *= 0.74F;
-                this.id_2141 = class_3532.method_15363((this.id_2141 + this.id_3211) * 0.92F, -0.075F, 0.075F);
-                this.id_1447 = class_3532.method_15363((this.id_1447 + this.id_3212) * 0.92F, -0.075F, 0.075F);
+                this.id_2141 = MathHelper.clamp((this.id_2141 + this.id_3211) * 0.92F, -0.075F, 0.075F);
+                this.id_1447 = MathHelper.clamp((this.id_1447 + this.id_3212) * 0.92F, -0.075F, 0.075F);
             }
         }
     }
@@ -507,27 +507,27 @@ public class EchoHandModule extends ModuleBase {
         this.id_3212 = 0.0F;
     }
 
-    private void id_3245(class_5944 var1, String var2, float var3, float var4) {
-        if (var1.method_34582(var2) != null) {
-            var1.method_34582(var2).method_1255(var3, var4);
+    private void id_3245(ShaderProgram var1, String var2, float var3, float var4) {
+        if (var1.getUniform(var2) != null) {
+            var1.getUniform(var2).set(var3, var4);
         }
     }
 
-    private void id_3246(class_5944 var1, String var2, float var3) {
+    private void id_3246(ShaderProgram var1, String var2, float var3) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        if (var1.method_34582(var2) != null) {
-            var1.method_34582(var2).method_1251(var3);
+        if (var1.getUniform(var2) != null) {
+            var1.getUniform(var2).set(var3);
         }
     }
 
-    private void id_3254(class_5944 var1, String var2, Cls_349 var3) {
-        if (var1.method_34582(var2) != null) {
-            var1.method_34582(var2)
-                .method_35657(
+    private void id_3254(ShaderProgram var1, String var2, Cls_349 var3) {
+        if (var1.getUniform(var2) != null) {
+            var1.getUniform(var2)
+                .set(
                     var3.id_0349() / 255.0F,
                     var3.id_0325() / 255.0F,
                     var3.id_0352() / 255.0F,
@@ -536,17 +536,17 @@ public class EchoHandModule extends ModuleBase {
         }
     }
 
-    private void id_3221(class_6367 var1) {
+    private void id_3221(SimpleFramebuffer var1) {
         int var2 = -1530190903;
         var2 = Integer.rotateLeft(var2 * -1074789313, 17) ^ -478529680;
         var2 = Integer.rotateLeft(System.identityHashCode(this) ^ var2, 17);
 
-        GlStateManager._bindTexture(var1.method_30277());
+        GlStateManager._bindTexture(var1.getColorAttachment());
         GlStateManager._texParameter(3553, 10241, 9729);
         GlStateManager._texParameter(3553, 10240, 9729);
-        if (var1.method_30278() != -1) {
+        if (var1.getDepthAttachment() != -1) {
             Cls_463.id_3265(-474791648, var2);
-            GlStateManager._bindTexture(var1.method_30278());
+            GlStateManager._bindTexture(var1.getDepthAttachment());
             GlStateManager._texParameter(3553, 10241, 9729);
             GlStateManager._texParameter(3553, 10240, 9729);
         }
@@ -554,13 +554,13 @@ public class EchoHandModule extends ModuleBase {
         GlStateManager._bindTexture(0);
     }
 
-    private void id_3220(class_6367 var1) {
+    private void id_3220(SimpleFramebuffer var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        var1.method_1236(0.0F, 0.0F, 0.0F, 0.0F);
-        var1.method_1230();
+        var1.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
+        var1.clear();
     }
 
     private void id_3226(int var1, int var2) {
@@ -577,14 +577,14 @@ public class EchoHandModule extends ModuleBase {
         Matrix4fStack var3 = RenderSystem.getModelViewStack();
         var3.pushMatrix();
         var3.identity();
-        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0F, var1, var2, 0.0F, -1000.0F, 1000.0F), class_10366.field_54954);
+        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0F, var1, var2, 0.0F, -1000.0F, 1000.0F), ProjectionType.ORTHOGRAPHIC);
         Matrix4f var4 = new Matrix4f();
-        class_287 var5 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
-        var5.method_22918(var4, 0.0F, 0.0F, 0.0F).method_39415(-1);
-        var5.method_22918(var4, 0.0F, var2, 0.0F).method_39415(-1);
-        var5.method_22918(var4, var1, var2, 0.0F).method_39415(-1);
-        var5.method_22918(var4, var1, 0.0F, 0.0F).method_39415(-1);
-        class_286.method_43433(var5.method_60800());
+        BufferBuilder var5 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        var5.vertex(var4, 0.0F, 0.0F, 0.0F).color(-1);
+        var5.vertex(var4, 0.0F, var2, 0.0F).color(-1);
+        var5.vertex(var4, var1, var2, 0.0F).color(-1);
+        var5.vertex(var4, var1, 0.0F, 0.0F).color(-1);
+        BufferRenderer.drawWithGlobalProgram(var5.end());
         var3.popMatrix();
     }
 
@@ -609,9 +609,9 @@ public class EchoHandModule extends ModuleBase {
         this.id_3209 = null;
     }
 
-    private void id_3267(class_6367 var1) {
+    private void id_3267(SimpleFramebuffer var1) {
         if (var1 != null) {
-            var1.method_1238();
+            var1.delete();
         }
     }
 
@@ -620,16 +620,16 @@ public class EchoHandModule extends ModuleBase {
             Cls_834.id_0022();
             throw null;
         } else {
-            return mc.field_1724 == null ? false : this.id_3268(mc.field_1724.method_6047()) || this.id_3268(mc.field_1724.method_6079());
+            return mc.player == null ? false : this.id_3268(mc.player.getMainHandStack()) || this.id_3268(mc.player.getOffHandStack());
         }
     }
 
-    private boolean id_3268(class_1799 var1) {
+    private boolean id_3268(ItemStack var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            return !var1.method_7960() && var1.method_7909() instanceof class_1806;
+            return !var1.isEmpty() && var1.getItem() instanceof FilledMapItem;
         }
     }
 
@@ -645,7 +645,7 @@ public class EchoHandModule extends ModuleBase {
         return id_3223(var0, var1, var2, var3);
     }
 
-    private static void id_3247(EchoHandModule var0, class_5944 var1, String var2, float var3) {
+    private static void id_3247(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
         var0.id_3246(var1, var2, var3);
     }
 
@@ -653,7 +653,7 @@ public class EchoHandModule extends ModuleBase {
         return var0.id_0175();
     }
 
-    private static void id_3250(EchoHandModule var0, class_5944 var1, String var2, float var3) {
+    private static void id_3250(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
         var0.id_3246(var1, var2, var3);
     }
 
@@ -661,7 +661,7 @@ public class EchoHandModule extends ModuleBase {
         return id_3223(var0, var1, var2, var3);
     }
 
-    private static void Cls_505(EchoHandModule var0, class_5944 var1, String var2, float var3) {
+    private static void Cls_505(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
         var0.id_3246(var1, var2, var3);
     }
 
@@ -673,7 +673,7 @@ public class EchoHandModule extends ModuleBase {
         return var0.id_0175();
     }
 
-    private static void id_3263(EchoHandModule var0, class_5944 var1, String var2, float var3) {
+    private static void id_3263(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
         var0.id_3246(var1, var2, var3);
     }
 
@@ -687,8 +687,8 @@ public class EchoHandModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static int id_3239(class_6367 var0) {
-        return var0.method_30277();
+    private static int id_3239(SimpleFramebuffer var0) {
+        return var0.getColorAttachment();
     }
 
     private static String id_3251(String var0, String var1) {
@@ -699,15 +699,15 @@ public class EchoHandModule extends ModuleBase {
         return Integer.reverse(var0);
     }
 
-    private static void id_3228(class_276 var0, boolean var1) {
-        var0.method_1235(var1);
+    private static void id_3228(Framebuffer var0, boolean var1) {
+        var0.beginWrite(var1);
     }
 
     private static int id_3256(int var0) {
         return Integer.reverse(var0);
     }
 
-    private static void id_3255(EchoHandModule var0, class_5944 var1, String var2, float var3) {
+    private static void id_3255(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
         var0.id_3246(var1, var2, var3);
     }
 
@@ -728,7 +728,7 @@ public class EchoHandModule extends ModuleBase {
         return var1;
     }
 
-    private static void Cls_723(EchoHandModule var0, class_5944 var1, String var2, float var3) {
+    private static void Cls_723(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
         var0.id_3246(var1, var2, var3);
     }
 
@@ -740,7 +740,7 @@ public class EchoHandModule extends ModuleBase {
         RenderSystem.setShaderTexture(var0, var1);
     }
 
-    private static void id_3249(EchoHandModule var0, class_5944 var1, String var2, float var3, float var4) {
+    private static void id_3249(EchoHandModule var0, ShaderProgram var1, String var2, float var3, float var4) {
         var0.id_3245(var1, var2, var3, var4);
     }
 
@@ -752,11 +752,11 @@ public class EchoHandModule extends ModuleBase {
         return Integer.reverse(var0);
     }
 
-    private static void Cls_467(class_276 var0, int var1, int var2) {
-        var0.method_1237(var1, var2);
+    private static void Cls_467(Framebuffer var0, int var1, int var2) {
+        var0.draw(var1, var2);
     }
 
-    private static void id_3262(EchoHandModule var0, class_5944 var1, String var2, float var3, float var4) {
+    private static void id_3262(EchoHandModule var0, ShaderProgram var1, String var2, float var3, float var4) {
         var0.id_3245(var1, var2, var3, var4);
     }
 }

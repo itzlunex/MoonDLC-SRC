@@ -9,9 +9,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.imageio.ImageIO;
-import net.minecraft.class_1043;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
+import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_060 {
@@ -28,21 +28,21 @@ public class Cls_060 {
         Cls_067.id_0873().id_1227(this.id_1224);
     }
 
-    public class_2960 id_1228() {
+    public Identifier id_1228() {
         String var1 = this.id_1229();
         if (var1 != null && !var1.trim().isEmpty()) {
             File var2 = new File(var1.trim().replace("\"", ""));
             if (var2.exists() && var2.isFile()) {
                 String var3 = this.id_1224 + "_" + var2.lastModified() + "_" + var2.getAbsolutePath();
                 if (Cls_290.containsKey(var3)) {
-                    return (class_2960)Cls_290.get(var3);
+                    return (Identifier)Cls_290.get(var3);
                 }
 
                 try {
                     BufferedImage var4 = ImageIO.read(var2);
                     if (var4 != null) {
-                        class_2960 var5 = Moondlc.id("config_img_" + Math.abs(var3.hashCode()));
-                        class_310.method_1551().method_1531().method_4616(var5, new class_1043(Cls_120.id_1230(var4, true)));
+                        Identifier var5 = Moondlc.id("config_img_" + Math.abs(var3.hashCode()));
+                        MinecraftClient.getInstance().getTextureManager().registerTexture(var5, new NativeImageBackedTexture(Cls_120.id_1230(var4, true)));
                         Cls_290.put(var3, var5);
                         return var5;
                     }

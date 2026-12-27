@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_179 {
     public float id_3522;
@@ -40,7 +40,7 @@ public final class Cls_179 {
     }
 
     public float id_3529() {
-        return class_3532.method_15363(this.id_3527 / this.id_3525, 0.0F, 1.0F);
+        return MathHelper.clamp(this.id_3527 / this.id_3525, 0.0F, 1.0F);
     }
 
     public void id_3530(float var1) {

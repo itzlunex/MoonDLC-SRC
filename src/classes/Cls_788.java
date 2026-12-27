@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_276;
+import net.minecraft.client.gl.Framebuffer;
 
-public class Cls_788 extends class_276 implements Cls_412, Cls_079 {
+public class Cls_788 extends Framebuffer implements Cls_412, Cls_079 {
     private boolean id_6108;
     private float id_10829 = 1.0F;
     private int id_8248 = -1;
@@ -15,7 +15,7 @@ public class Cls_788 extends class_276 implements Cls_412, Cls_079 {
 
     public Cls_788(int var1, int var2, boolean var3) {
         super(var3);
-        this.method_1234(var1, var2);
+        this.resize(var1, var2);
     }
 
     public void setup() {
@@ -25,23 +25,23 @@ public class Cls_788 extends class_276 implements Cls_412, Cls_079 {
     public void setup(boolean var1) {
         this.resizeFramebuffer();
         if (var1) {
-            this.method_1230();
+            this.clear();
         }
 
-        this.method_1235(false);
+        this.beginWrite(false);
     }
 
     public void stop() {
-        this.method_1240();
-        mc.method_1522().method_1235(true);
+        this.endWrite();
+        mc.getFramebuffer().beginWrite(true);
     }
 
-    public void method_58226(int var1) {
-        super.method_58226(this.id_6108 ? 9729 : var1);
+    public void setTexFilter(int var1) {
+        super.setTexFilter(this.id_6108 ? 9729 : var1);
     }
 
     private boolean needsNewFramebuffer() {
-        return this.field_1482 != this.targetWidth() || this.field_1481 != this.targetHeight();
+        return this.textureWidth != this.targetWidth() || this.textureHeight != this.targetHeight();
     }
 
     public Cls_788 setLinear() {
@@ -55,13 +55,13 @@ public class Cls_788 extends class_276 implements Cls_412, Cls_079 {
     }
 
     private int targetHeight() {
-        int var1 = this.id_11262 > 0 ? this.id_11262 : Cls_182.method_4502();
+        int var1 = this.id_11262 > 0 ? this.id_11262 : Cls_182.getScaledHeight();
         return Math.max((int)Math.floor(var1 * this.id_10829), 1);
     }
 
     private void deobf_lambda_setLinear_0() {
-        if (this.method_30277() > 0) {
-            this.method_58226(9729);
+        if (this.getColorAttachment() > 0) {
+            this.setTexFilter(9729);
         }
     }
 
@@ -71,7 +71,7 @@ public class Cls_788 extends class_276 implements Cls_412, Cls_079 {
     }
 
     private int targetWidth() {
-        int var1 = this.id_8248 > 0 ? this.id_8248 : Cls_182.method_4486();
+        int var1 = this.id_8248 > 0 ? this.id_8248 : Cls_182.getScaledWidth();
         return Math.max((int)Math.floor(var1 * this.id_10829), 1);
     }
 
@@ -79,7 +79,7 @@ public class Cls_788 extends class_276 implements Cls_412, Cls_079 {
         if (this.needsNewFramebuffer()) {
             int var1 = this.targetWidth();
             int var2 = this.targetHeight();
-            this.method_1231(var1, var2);
+            this.initFbo(var1, var2);
         }
     }
 

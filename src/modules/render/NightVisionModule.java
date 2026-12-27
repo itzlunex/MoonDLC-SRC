@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1293;
-import net.minecraft.class_1294;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 
 @ModuleInfo(name = "Night Vision", category = ModuleCategory.Cls_213, desc = "Fullbright using Night Vision effect")
 public class NightVisionModule extends ModuleBase {
@@ -14,8 +14,8 @@ public class NightVisionModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            mc.field_1724.method_6016(class_1294.field_5925);
+        if (mc.player != null) {
+            mc.player.removeStatusEffect(StatusEffects.NIGHT_VISION);
         }
     }
 
@@ -29,8 +29,8 @@ public class NightVisionModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            mc.field_1724.method_6092(new class_1293(class_1294.field_5925, -1, 0, false, false, false));
+        if (mc.player != null) {
+            mc.player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, -1, 0, false, false, false));
         }
     }
 }

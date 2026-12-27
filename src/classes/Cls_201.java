@@ -2,13 +2,13 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_10366;
-import net.minecraft.class_276;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_290;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import com.mojang.blaze3d.systems.ProjectionType;
+import net.minecraft.client.gl.Framebuffer;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import org.lwjgl.opengl.GL11;
@@ -38,11 +38,11 @@ public class Cls_201 implements Cls_412, Cls_079 {
         for (int var6 = 0; var6 < var5; var6++) {
             Cls_788 var7 = var3[var6 % var3.length];
             this.Cls_062(var7);
-            var4.method_35610();
-            RenderSystem.setShaderTexture(0, var4.method_30277());
-            this.id_4024.FakePlayerModule(var1, var4.field_1482, var4.field_1481);
+            var4.beginRead();
+            RenderSystem.setShaderTexture(0, var4.getColorAttachment());
+            this.id_4024.FakePlayerModule(var1, var4.textureWidth, var4.textureHeight);
             this.id_4028();
-            var4.method_1242();
+            var4.endRead();
             var7.stop();
             var4 = var7;
         }
@@ -52,20 +52,20 @@ public class Cls_201 implements Cls_412, Cls_079 {
         for (int var8 = 0; var8 < var5; var8++) {
             Cls_788 var9 = var4 == this.Cls_370 ? this.id_4023 : this.Cls_370;
             this.Cls_062(var9);
-            var4.method_35610();
-            RenderSystem.setShaderTexture(0, var4.method_30277());
-            this.id_2096.FakePlayerModule(var1, var4.field_1482, var4.field_1481);
+            var4.beginRead();
+            RenderSystem.setShaderTexture(0, var4.getColorAttachment());
+            this.id_2096.FakePlayerModule(var1, var4.textureWidth, var4.textureHeight);
             this.id_4028();
-            var4.method_1242();
+            var4.endRead();
             var9.stop();
             var4 = var9;
         }
 
         RenderSystem.setShaderTexture(0, 0);
-        return var4.method_30277();
+        return var4.getColorAttachment();
     }
 
-    private void id_4029(class_276 var1, int var2, int var3, float var4, float var5, float var6, float var7, float var8, boolean var9) {
+    private void id_4029(Framebuffer var1, int var2, int var3, float var4, float var5, float var6, float var7, float var8, boolean var9) {
         this.outputBuffer.setDownscale(1.0F).setLinear();
         this.Cls_062(this.outputBuffer);
         RenderSystem.disableDepthTest();
@@ -73,7 +73,7 @@ public class Cls_201 implements Cls_412, Cls_079 {
         RenderSystem.disableBlend();
         this.id_4025.id_0986();
         this.id_4025.id_3645(var4, var5, 0.05F, var6, var7, Math.max(0.0F, var8), var9);
-        RenderSystem.setShaderTexture(0, this.id_4022.method_30277());
+        RenderSystem.setShaderTexture(0, this.id_4022.getColorAttachment());
         RenderSystem.setShaderTexture(1, var3);
         RenderSystem.setShaderTexture(2, var2);
         this.id_4028();
@@ -82,27 +82,27 @@ public class Cls_201 implements Cls_412, Cls_079 {
         RenderSystem.setShaderTexture(2, 0);
         this.outputBuffer.stop();
 
-        var1.method_1235(true);
+        var1.beginWrite(true);
         RenderSystem.disableDepthTest();
         RenderSystem.depthMask(false);
         RenderSystem.disableBlend();
-        RenderSystem.setShader(class_10142.field_53880);
-        RenderSystem.setShaderTexture(0, this.outputBuffer.method_30277());
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
+        RenderSystem.setShaderTexture(0, this.outputBuffer.getColorAttachment());
         this.id_4028();
         RenderSystem.setShaderTexture(0, 0);
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
     }
 
-    private void id_4030(class_276 var1) {
+    private void id_4030(Framebuffer var1) {
         this.id_4022.setDownscale(1.0F).setLinear();
         this.Cls_062(this.id_4022);
         // Blit instead of drawing a quad: the sky is cleared with alpha 0, and position_tex_color
         // discards such pixels, which left black holes in the copy that then bled into the fog.
-        GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, var1.field_1476);
-        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, this.id_4022.field_1476);
+        GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, var1.fbo);
+        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, this.id_4022.fbo);
         GlStateManager._glBlitFrameBuffer(
-            0, 0, var1.field_1482, var1.field_1481, 0, 0, this.id_4022.field_1482, this.id_4022.field_1481, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST
+            0, 0, var1.textureWidth, var1.textureHeight, 0, 0, this.id_4022.textureWidth, this.id_4022.textureHeight, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST
         );
         this.id_4022.stop();
     }
@@ -114,18 +114,18 @@ public class Cls_201 implements Cls_412, Cls_079 {
     }
 
     public void id_4031(float var1, float var2, float var3, int var4, float var5, float var6, boolean var7) {
-        class_276 var8 = mc.method_1522();
+        Framebuffer var8 = mc.getFramebuffer();
         int var9 = var8 == null ? 0 : ((FramebufferAccessor)var8).getDepthAttachment();
         if (this.id_4024 != null
             && this.id_2096 != null
             && this.id_4025 != null
             && var9 > 0
             && var8 != null
-            && var8.method_30277() > 0
-            && var8.field_1482 > 0
-            && var8.field_1481 > 0) {
-            this.id_4026 = var8.field_1482;
-            this.id_4027 = var8.field_1481;
+            && var8.getColorAttachment() > 0
+            && var8.textureWidth > 0
+            && var8.textureHeight > 0) {
+            this.id_4026 = var8.textureWidth;
+            this.id_4027 = var8.textureHeight;
             this.id_4022.setFixedSize(this.id_4026, this.id_4027);
             this.Cls_370.setFixedSize(this.id_4026, this.id_4027);
             this.id_4023.setFixedSize(this.id_4026, this.id_4027);
@@ -134,7 +134,7 @@ public class Cls_201 implements Cls_412, Cls_079 {
             Matrix4fStack var10 = RenderSystem.getModelViewStack();
             var10.pushMatrix();
             var10.translation(0.0F, 0.0F, -11000.0F);
-            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0F, this.id_4026, this.id_4027, 0.0F, 1000.0F, 21000.0F), class_10366.field_54954);
+            RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0F, this.id_4026, this.id_4027, 0.0F, 1000.0F, 21000.0F), ProjectionType.ORTHOGRAPHIC);
 
             try {
                 this.id_4030(var8);
@@ -143,18 +143,18 @@ public class Cls_201 implements Cls_412, Cls_079 {
             } finally {
                 var10.popMatrix();
                 RenderSystem.restoreProjectionMatrix();
-                var8.method_1235(true);
+                var8.beginWrite(true);
             }
         }
     }
 
     private void Cls_062(Cls_788 var1) {
         var1.setup();
-        var1.method_1235(true);
+        var1.beginWrite(true);
     }
 
     private float id_4032() {
-        return mc.field_1773 == null ? 1024.0F : Math.max(64.0F, mc.field_1773.method_32796());
+        return mc.gameRenderer == null ? 1024.0F : Math.max(64.0F, mc.gameRenderer.getFarPlaneDistance());
     }
 
     private void id_4028() {
@@ -162,12 +162,12 @@ public class Cls_201 implements Cls_412, Cls_079 {
     }
 
     private void id_4033(float var1, float var2, float var3, float var4) {
-        class_287 var5 = RenderSystem.renderThreadTesselator().method_60827(class_5596.field_27382, class_290.field_1575);
-        var5.method_22912(var1, var2, 0.0F).method_22913(0.0F, 1.0F).method_39415(-1);
-        var5.method_22912(var1, var2 + var4, 0.0F).method_22913(0.0F, 0.0F).method_39415(-1);
-        var5.method_22912(var1 + var3, var2 + var4, 0.0F).method_22913(1.0F, 0.0F).method_39415(-1);
-        var5.method_22912(var1 + var3, var2, 0.0F).method_22913(1.0F, 1.0F).method_39415(-1);
-        class_286.method_43433(var5.method_60800());
+        BufferBuilder var5 = RenderSystem.renderThreadTesselator().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        var5.vertex(var1, var2, 0.0F).texture(0.0F, 1.0F).color(-1);
+        var5.vertex(var1, var2 + var4, 0.0F).texture(0.0F, 0.0F).color(-1);
+        var5.vertex(var1 + var3, var2 + var4, 0.0F).texture(1.0F, 0.0F).color(-1);
+        var5.vertex(var1 + var3, var2, 0.0F).texture(1.0F, 1.0F).color(-1);
+        BufferRenderer.drawWithGlobalProgram(var5.end());
     }
 
     private static String[] fmr5fi4q0v3mob(String var0) {

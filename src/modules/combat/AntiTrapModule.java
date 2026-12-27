@@ -1,18 +1,18 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10255;
-import net.minecraft.class_1297;
-import net.minecraft.class_1496;
-import net.minecraft.class_1531;
-import net.minecraft.class_1533;
-import net.minecraft.class_1534;
-import net.minecraft.class_1540;
-import net.minecraft.class_1646;
-import net.minecraft.class_1688;
-import net.minecraft.class_2185;
-import net.minecraft.class_2248;
-import net.minecraft.class_2478;
-import net.minecraft.class_2680;
+import net.minecraft.entity.vehicle.AbstractBoatEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.passive.AbstractHorseEntity;
+import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.decoration.ItemFrameEntity;
+import net.minecraft.entity.decoration.painting.PaintingEntity;
+import net.minecraft.entity.FallingBlockEntity;
+import net.minecraft.entity.passive.VillagerEntity;
+import net.minecraft.entity.vehicle.AbstractMinecartEntity;
+import net.minecraft.block.AbstractBannerBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.AbstractSignBlock;
+import net.minecraft.block.BlockState;
 
 @ModuleInfo(name = "AntiTrap", category = ModuleCategory.id_2772, desc = "Makes selected entities and thin blocks non-interactive")
 public class AntiTrapModule extends ModuleBase {
@@ -48,40 +48,40 @@ public class AntiTrapModule extends ModuleBase {
         return id_2410;
     }
 
-    public boolean id_2425(class_1297 var1) {
+    public boolean id_2425(Entity var1) {
         boolean var2 = false;
 
         block1: {
             if (this.id_0007()) {
                 if (var1 != null) {
-                    if (var1 instanceof class_1534) {
+                    if (var1 instanceof PaintingEntity) {
                         var2 = this.id_2411.id_0179();
                         break block1;
                     }
 
-                    if (var1 instanceof class_1533) {
+                    if (var1 instanceof ItemFrameEntity) {
                         var2 = this.id_2412.id_0179();
                         break block1;
                     }
 
-                    if (!(var1 instanceof class_1688)) {
-                        if (!(var1 instanceof class_1540)) {
-                            if (var1 instanceof class_1531) {
+                    if (!(var1 instanceof AbstractMinecartEntity)) {
+                        if (!(var1 instanceof FallingBlockEntity)) {
+                            if (var1 instanceof ArmorStandEntity) {
                                 var2 = this.id_2414.id_0179();
                                 break block1;
                             }
 
-                            if (var1 instanceof class_1646) {
+                            if (var1 instanceof VillagerEntity) {
                                 var2 = this.id_2416.id_0179();
                                 break block1;
                             }
 
-                            if (var1 instanceof class_1496) {
+                            if (var1 instanceof AbstractHorseEntity) {
                                 var2 = this.Cls_022.id_0179();
                                 break block1;
                             }
 
-                            if (var1 instanceof class_10255) {
+                            if (var1 instanceof AbstractBoatEntity) {
                                 var2 = this.id_2417.id_0179();
                                 break block1;
                             }
@@ -105,10 +105,10 @@ public class AntiTrapModule extends ModuleBase {
         return var2;
     }
 
-    public boolean id_2426(class_2680 var1) {
+    public boolean id_2426(BlockState var1) {
         if (id_2427(this) && var1 != null) {
-            class_2248 var2 = var1.method_26204();
-            return var2 instanceof class_2185 && this.id_2415.id_0179() || var2 instanceof class_2478 && this.id_0433.id_0179();
+            Block var2 = var1.getBlock();
+            return var2 instanceof AbstractBannerBlock && this.id_2415.id_0179() || var2 instanceof AbstractSignBlock && this.id_0433.id_0179();
         } else {
             return false;
         }
@@ -123,8 +123,8 @@ public class AntiTrapModule extends ModuleBase {
     }
 
     private void id_2422() {
-        if (mc != null && mc.field_1769 != null) {
-            mc.field_1769.method_3279();
+        if (mc != null && mc.worldRenderer != null) {
+            mc.worldRenderer.reload();
         }
     }
 
@@ -155,7 +155,7 @@ public class AntiTrapModule extends ModuleBase {
         return var0.id_0007();
     }
 
-    public boolean id_2430(class_2680 var1) {
+    public boolean id_2430(BlockState var1) {
         return this.id_2426(var1);
     }
 }

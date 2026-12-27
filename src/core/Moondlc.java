@@ -9,11 +9,11 @@ import java.lang.invoke.MethodHandles.Lookup;
 import java.net.URL;
 import javax.imageio.ImageIO;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.minecraft.class_1043;
-import net.minecraft.class_1044;
-import net.minecraft.class_1060;
-import net.minecraft.class_2960;
-import net.minecraft.class_3264;
+import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.client.texture.TextureManager;
+import net.minecraft.util.Identifier;
+import net.minecraft.resource.ResourceType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import us.m0vy.moondlc.m0vyguard.Cls_002;
@@ -164,7 +164,7 @@ public enum Moondlc implements Cls_412 {
         }
 
         Cls_817.id_2913();
-        ResourceManagerHelper.get(class_3264.field_14188).registerReloadListener(new Cls_712(this));
+        ResourceManagerHelper.get(ResourceType.CLIENT_RESOURCES).registerReloadListener(new Cls_712(this));
         rfqhi3724qb58q8();
         this.id_9475 = new Cls_599();
         this.id_3670 = new Cls_821();
@@ -184,8 +184,8 @@ public enum Moondlc implements Cls_412 {
         id_0872.info("{} initialized", "Moondlc");
     }
 
-    public static class_2960 id(String var0) {
-        return class_2960.method_60655(id_2669, var0);
+    public static Identifier id(String var0) {
+        return Identifier.of(id_2669, var0);
     }
 
     private static Moondlc[] $values() {
@@ -291,8 +291,8 @@ public enum Moondlc implements Cls_412 {
                 return;
             }
 
-            class_2960 var2 = id("temp/avatar");
-            p7e1heqd610w3l(mc.method_1531(), var2, new class_1043(Cls_120.id_1230(var1, true)));
+            Identifier var2 = id("temp/avatar");
+            p7e1heqd610w3l(mc.getTextureManager(), var2, new NativeImageBackedTexture(Cls_120.id_1230(var1, true)));
         } catch (Exception var5) {
         }
     }
@@ -424,8 +424,8 @@ public enum Moondlc implements Cls_412 {
         return var1;
     }
 
-    private static void p7e1heqd610w3l(class_1060 var0, class_2960 var1, class_1044 var2) {
-        var0.method_4616(var1, var2);
+    private static void p7e1heqd610w3l(TextureManager var0, Identifier var1, AbstractTexture var2) {
+        var0.registerTexture(var1, var2);
     }
 
     private static String kin9ybjknuv(String var0, int var1, int var2, int var3) {

@@ -4,8 +4,8 @@ import dev.redstones.mediaplayerinfo.IMediaSession;
 import java.awt.Color;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.class_1044;
-import net.minecraft.class_4587;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.client.util.math.MatrixStack;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_332 extends Cls_248 {
@@ -56,10 +56,10 @@ public class Cls_332 extends Cls_248 {
         return var1 >= var5 && var1 <= var5 + var7 && var3 >= var6 && var3 <= var6 + var8;
     }
 
-    private void id_6005(class_4587 var1, Cls_771 var2, float var3, float var4, float var5) {
-        class_1044 var6 = var2.id_6006();
+    private void id_6005(MatrixStack var1, Cls_771 var2, float var3, float var4, float var5) {
+        AbstractTexture var6 = var2.id_6006();
         if (var6 != null) {
-            Cls_058.id_1196.id_3068(var1, var3, var4, 38.0F, 38.0F, 5.0F, new Color(255, 255, 255, Math.round(255.0F * var5)), 0.0F, 0.0F, 1.0F, 1.0F, var6.method_4624());
+            Cls_058.id_1196.id_3068(var1, var3, var4, 38.0F, 38.0F, 5.0F, new Color(255, 255, 255, Math.round(255.0F * var5)), 0.0F, 0.0F, 1.0F, 1.0F, var6.getGlId());
         } else {
             Color var7 = Cls_217.id_1905();
             Cls_058.id_1192.id_1790(var1, var3, var4, 38.0F, 38.0F, 5.0F, new Color(var7.getRed(), var7.getGreen(), var7.getBlue(), Math.round(42.0F * var5)));
@@ -67,7 +67,7 @@ public class Cls_332 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
         Cls_771 var2 = null;
         Cls_751 var3 = Moondlc.getInstance().getMusicTracker();
         if (var3 != null && var3.Cls_109()) {
@@ -98,8 +98,8 @@ public class Cls_332 extends Cls_248 {
 
         Cls_771 var7 = var21 ? var2 : this.id_5993;
         if (var7 != null) {
-            double var8 = mc.field_1729.method_1603() * mc.method_22683().method_4486() / mc.method_22683().method_4480();
-            double var10 = mc.field_1729.method_1604() * mc.method_22683().method_4502() / mc.method_22683().method_4507();
+            double var8 = mc.mouse.getX() * mc.getWindow().getScaledWidth() / mc.getWindow().getWidth();
+            double var10 = mc.mouse.getY() * mc.getWindow().getScaledHeight() / mc.getWindow().getHeight();
             float var12 = this.id_1768().getScale();
             double var13 = var8;
             double var15 = var10;
@@ -116,18 +116,18 @@ public class Cls_332 extends Cls_248 {
 
             this.id_2710 = this.id_1776(this.id_2710, this.id_5996.id_1782("Compact") ? 1.0F : 0.0F, var5, 12.0F);
             float var19 = 70.0F * (1.0F - this.id_2710) + 54.0F * this.id_2710;
-            var1.method_22903();
+            var1.push();
             float var20 = 0.92F + 0.08F * var6;
-            var1.method_46416(var17 + 69.0F, var18 + var19 / 2.0F, 0.0F);
-            var1.method_22905(var20, var20, 1.0F);
-            var1.method_46416(-(var17 + 69.0F), -(var18 + var19 / 2.0F), 0.0F);
+            var1.translate(var17 + 69.0F, var18 + var19 / 2.0F, 0.0F);
+            var1.scale(var20, var20, 1.0F);
+            var1.translate(-(var17 + 69.0F), -(var18 + var19 / 2.0F), 0.0F);
             Cls_373.id_4282(var1, var17, var18, 138.0F, var19, var6, 8.0F);
             Cls_373.Cls_550(var1, var17, var18, 138.0F, var19, 8.0F, 0.2F, var6);
             this.id_6005(var1, var7, var17 + 6.5F, var18 + 6.5F, var6);
             this.id_0212(var1, var7, var17, var18, var6);
             this.id_6008(var1, var7, var17, var18, var13, var15, var6);
             this.id_6009(var1, var7, var17, var18, var6);
-            var1.method_22909();
+            var1.pop();
             this.id_1768().setWidth(138.0F);
             this.id_1768().setHeight(var19);
         }
@@ -138,7 +138,7 @@ public class Cls_332 extends Cls_248 {
         Cls_133.id_1797().id_1798();
     }
 
-    private void id_6009(class_4587 var1, Cls_771 var2, float var3, float var4, float var5) {
+    private void id_6009(MatrixStack var1, Cls_771 var2, float var3, float var4, float var5) {
         boolean var6 = this.id_5997.id_1782("Enabled");
         boolean var7 = this.id_5998.id_1782("Enabled");
         if (var6 || var7) {
@@ -176,7 +176,7 @@ public class Cls_332 extends Cls_248 {
         return String.format("%d:%02d", var5, var7);
     }
 
-    private void id_6008(class_4587 var1, Cls_771 var2, float var3, float var4, double var5, double var7, float var9) {
+    private void id_6008(MatrixStack var1, Cls_771 var2, float var3, float var4, double var5, double var7, float var9) {
         Cls_148 var10 = Cls_121.id_2591;
         boolean var11 = var2.id_6003 != null && var2.id_6003.getMedia().isPlaying();
         boolean var12 = System.currentTimeMillis() - this.id_5994 < 1500L ? this.id_5995 : var11;
@@ -214,8 +214,8 @@ public class Cls_332 extends Cls_248 {
 
             if (var2 != null && var2.id_6003 != null) {
                 Cls_771 var22 = var2;
-                double var5 = mc.field_1729.method_1603() * mc.method_22683().method_4486() / mc.method_22683().method_4480();
-                double var7 = mc.field_1729.method_1604() * mc.method_22683().method_4502() / mc.method_22683().method_4507();
+                double var5 = mc.mouse.getX() * mc.getWindow().getScaledWidth() / mc.getWindow().getWidth();
+                double var7 = mc.mouse.getY() * mc.getWindow().getScaledHeight() / mc.getWindow().getHeight();
                 float var9 = this.id_1768().getScale();
                 double var10 = var5;
                 double var12 = var7;
@@ -259,7 +259,7 @@ public class Cls_332 extends Cls_248 {
         }
     }
 
-    private void id_0212(class_4587 var1, Cls_771 var2, float var3, float var4, float var5) {
+    private void id_0212(MatrixStack var1, Cls_771 var2, float var3, float var4, float var5) {
         Cls_148 var6 = Cls_121.id_2586;
         Cls_148 var7 = Cls_121.id_2587;
         float var8 = 79.0F;
@@ -277,7 +277,7 @@ public class Cls_332 extends Cls_248 {
         var0.id_6003.next();
     }
 
-    private void id_6010(class_4587 var1, Cls_148 var2, String var3, float var4, float var5, float var6, float var7, float var8) {
+    private void id_6010(MatrixStack var1, Cls_148 var2, String var3, float var4, float var5, float var6, float var7, float var8) {
         var2.id_1792(var1, var3, var4, var5 - var6 / 2.0F + 0.75F, var6, new Color(255, 255, 255, Math.round(255.0F * var7 * var8)), 0.0F);
     }
 

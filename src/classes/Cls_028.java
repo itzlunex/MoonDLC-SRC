@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_4184;
+import net.minecraft.client.render.Camera;
 import org.joml.Matrix4f;
 
 public final class Cls_028 {
@@ -14,7 +14,7 @@ public final class Cls_028 {
     public static void id_0879() {
     }
 
-    public static void id_0880(Matrix4f var0, Matrix4f var1, class_4184 var2, float var3) {
+    public static void id_0880(Matrix4f var0, Matrix4f var1, Camera var2, float var3) {
     }
 
     public static void id_0881() {

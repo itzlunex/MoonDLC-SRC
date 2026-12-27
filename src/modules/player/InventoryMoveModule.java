@@ -2,16 +2,16 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import net.minecraft.class_2596;
-import net.minecraft.class_2813;
-import net.minecraft.class_304;
-import net.minecraft.class_3675;
-import net.minecraft.class_408;
-import net.minecraft.class_465;
-import net.minecraft.class_471;
-import net.minecraft.class_481;
-import net.minecraft.class_498;
-import net.minecraft.class_3675.class_306;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.ClickSlotC2SPacket;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.client.gui.screen.ingame.AnvilScreen;
+import net.minecraft.client.gui.screen.ingame.CreativeInventoryScreen;
+import net.minecraft.client.gui.screen.ingame.SignEditScreen;
+import net.minecraft.client.util.InputUtil.Key;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "InventoryMove", category = ModuleCategory.id_2774, desc = "Lets you move while inventory screens are open")
@@ -20,7 +20,7 @@ public class InventoryMoveModule extends ModuleBase {
     private final Cls_214 id_1872 = new Cls_214(this, "Move In Click GUI").id_0305(true);
     private final Deque Cls_778 = new ArrayDeque();
     private Cls_064 id_8976 = Cls_064.id_1316;
-    private class_304[] id_1377;
+    private KeyBinding[] id_1377;
     private static InventoryMoveModule id_8977;
     private final Cls_255<Cls_024> id_8978 = this::id_8979;
     private final Cls_255<Cls_729> id_6172 = this::id_8980;
@@ -63,7 +63,7 @@ public class InventoryMoveModule extends ModuleBase {
     }
 
     private void id_8980(Cls_729 var1) {
-        if (mc.field_1724 != null && var1.id_2280() instanceof class_2813 var2) {
+        if (mc.player != null && var1.id_2280() instanceof ClickSlotC2SPacket var2) {
             if (this.id_8986() && (this.id_7321() || this.id_8976 != Cls_064.id_1316)) {
                 this.Cls_778.addLast(var2);
                 var1.id_4322();
@@ -74,8 +74,8 @@ public class InventoryMoveModule extends ModuleBase {
     }
 
     private void id_8979(Cls_024 var1) {
-        if (mc.field_1724 != null) {
-            if (mc.field_1687 != null) {
+        if (mc.player != null) {
+            if (mc.world != null) {
                 if (!this.id_8986()) {
                     if (!this.Cls_778.isEmpty()) {
                         this.id_8984();
@@ -95,7 +95,7 @@ public class InventoryMoveModule extends ModuleBase {
                 }
 
                 if (!this.id_6405()) {
-                    if (mc.field_1755 != null) {
+                    if (mc.currentScreen != null) {
                         this.id_8983();
                     }
                 } else {
@@ -120,34 +120,34 @@ public class InventoryMoveModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        return mc.field_1724 != null
-            && mc.field_1724.field_3913 != null
-            && (mc.field_1724.field_3913.field_3905 != 0.0F || mc.field_1724.field_3913.field_3907 != 0.0F);
+        return mc.player != null
+            && mc.player.input != null
+            && (mc.player.input.movementForward != 0.0F || mc.player.input.movementSideways != 0.0F);
     }
 
     private boolean id_8986() {
-        return mc.field_1755 instanceof class_465 && !(mc.field_1755 instanceof class_481) && !(mc.field_1755 instanceof class_471);
+        return mc.currentScreen instanceof HandledScreen && !(mc.currentScreen instanceof CreativeInventoryScreen) && !(mc.currentScreen instanceof AnvilScreen);
     }
 
     private void id_8983() {
         this.id_8990();
         if (this.id_1377 != null) {
-            for (class_304 var4 : this.id_1377) {
-                var4.method_23481(false);
+            for (KeyBinding var4 : this.id_1377) {
+                var4.setPressed(false);
             }
         }
     }
 
     private void id_8990() {
         if (this.id_1377 == null) {
-            if (mc.field_1690 != null) {
-                class_304[] var10001 = new class_304[6];
-                var10001[0] = mc.field_1690.field_1894;
-                var10001[1] = mc.field_1690.field_1881;
-                var10001[2] = mc.field_1690.field_1913;
-                var10001[3] = mc.field_1690.field_1849;
-                var10001[4] = mc.field_1690.field_1903;
-                var10001[5] = mc.field_1690.field_1867;
+            if (mc.options != null) {
+                KeyBinding[] var10001 = new KeyBinding[6];
+                var10001[0] = mc.options.forwardKey;
+                var10001[1] = mc.options.backKey;
+                var10001[2] = mc.options.leftKey;
+                var10001[3] = mc.options.rightKey;
+                var10001[4] = mc.options.jumpKey;
+                var10001[5] = mc.options.sprintKey;
                 this.id_1377 = var10001;
             }
         }
@@ -156,17 +156,17 @@ public class InventoryMoveModule extends ModuleBase {
     private void id_8989() {
         this.id_8990();
         if (this.id_1377 != null) {
-            long var1 = mc.method_22683().method_4490();
+            long var1 = mc.getWindow().getHandle();
 
-            for (class_304 var6 : this.id_1377) {
-                var6.method_23481(class_3675.method_15987(var1, id_8991(var6).method_1444()));
+            for (KeyBinding var6 : this.id_1377) {
+                var6.setPressed(InputUtil.isKeyPressed(var1, id_8991(var6).getCode()));
             }
         }
     }
 
     private void id_8984() {
         if (!this.Cls_778.isEmpty()) {
-            if (mc.method_1562() == null) {
+            if (mc.getNetworkHandler() == null) {
                 this.Cls_778.clear();
                 Moondlc.id_0872
                     .warn(
@@ -178,21 +178,21 @@ public class InventoryMoveModule extends ModuleBase {
                         )
                     );
             } else {
-                class_2813 var1;
-                while ((var1 = (class_2813)this.Cls_778.pollFirst()) != null) {
+                ClickSlotC2SPacket var1;
+                while ((var1 = (ClickSlotC2SPacket)this.Cls_778.pollFirst()) != null) {
                     id_8666(this, var1);
                 }
             }
         }
     }
 
-    private void id_8994(class_2596 var1) {
-        if (mc.method_1562() != null) {
+    private void id_8994(Packet var1) {
+        if (mc.getNetworkHandler() != null) {
             boolean var2 = Cls_768.id_4385;
             Cls_768.id_4385 = true;
 
             try {
-                mc.method_1562().method_52787(var1);
+                mc.getNetworkHandler().sendPacket(var1);
             } catch (RuntimeException var9) {
                 Moondlc.id_0872.error("Failed to send a delayed inventory packet", var9);
             } finally {
@@ -217,8 +217,8 @@ public class InventoryMoveModule extends ModuleBase {
         return id_8995(var0, var1, var2, var3);
     }
 
-    private static class_306 id_8991(class_304 var0) {
-        return var0.method_1429();
+    private static Key id_8991(KeyBinding var0) {
+        return var0.getDefaultKey();
     }
 
     private static boolean id_5006(Cls_214 var0) {
@@ -229,7 +229,7 @@ public class InventoryMoveModule extends ModuleBase {
         return Integer.rotateLeft(var0, var1);
     }
 
-    private static void id_8666(InventoryMoveModule var0, class_2596 var1) {
+    private static void id_8666(InventoryMoveModule var0, Packet var1) {
         var0.id_8994(var1);
     }
 
@@ -244,9 +244,9 @@ public class InventoryMoveModule extends ModuleBase {
     }
 
     private boolean id_6405() {
-        if (mc.field_1755 != null && !(mc.field_1755 instanceof class_408) && !(mc.field_1755 instanceof class_498) && !(mc.field_1755 instanceof class_471)) {
+        if (mc.currentScreen != null && !(mc.currentScreen instanceof ChatScreen) && !(mc.currentScreen instanceof SignEditScreen) && !(mc.currentScreen instanceof AnvilScreen)) {
             boolean var1 = this.id_8986() && id_8985(this.id_3803);
-            boolean var2 = mc.field_1755 instanceof Cls_716 && id_5006(this.id_1872);
+            boolean var2 = mc.currentScreen instanceof Cls_716 && id_5006(this.id_1872);
             return var1 || var2;
         } else {
             return false;

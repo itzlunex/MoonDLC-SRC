@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_610 {
@@ -107,8 +107,8 @@ public class Cls_610 {
         return var0.getFriendManager();
     }
 
-    private static class_2561 id_2592(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_2592(String var0) {
+        return Text.of(var0);
     }
 
     private static String[] kd88tobj(String var0) {
@@ -132,8 +132,8 @@ public class Cls_610 {
         var0.id_0827().id_0828(Cls_714::Cls_521);
     }
 
-    private static class_2561 id_9428(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_9428(String var0) {
+        return Text.of(var0);
     }
 
     private static int id_9427(int var0) {
@@ -154,7 +154,7 @@ public class Cls_610 {
         return new String(var4);
     }
 
-    private static class_2561 id_9429(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_9429(String var0) {
+        return Text.of(var0);
     }
 }

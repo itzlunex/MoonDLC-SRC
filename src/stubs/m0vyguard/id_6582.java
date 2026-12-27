@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
-import net.minecraft.class_2960;
-import net.minecraft.class_4184;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.render.Camera;
 
 public class id_6582 {
     public final long startTime = System.currentTimeMillis();
@@ -10,13 +10,13 @@ public class id_6582 {
 
     public id_6582(
         KillEffectsModule owner,
-        class_243 pos,
+        Vec3d pos,
         double vx, double vy, double vz,
         Cls_349 color,
         boolean b,
         long life,
         float size,
-        class_2960 tex
+        Identifier tex
     ) {
         this.life = life;
     }
@@ -24,7 +24,7 @@ public class id_6582 {
     public void id_7144() {
     }
 
-    public void id_7145(class_4184 cam, float tickDelta, Cls_813 r1, Cls_813 r2) {
+    public void id_7145(Camera cam, float tickDelta, Cls_813 r1, Cls_813 r2) {
     }
 
     public boolean id_7146() {

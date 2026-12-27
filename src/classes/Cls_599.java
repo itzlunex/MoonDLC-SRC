@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_9449;
+import net.minecraft.network.packet.c2s.play.ChatCommandSignedC2SPacket;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_599 implements Cls_412 {
@@ -13,21 +13,21 @@ public class Cls_599 implements Cls_412 {
     }
 
     private static void id_8553(Cls_729 var0) {
-        if (var0.id_2280() instanceof class_9449 var1) {
-            if (mc.field_1724 == null) {
+        if (var0.id_2280() instanceof ChatCommandSignedC2SPacket var1) {
+            if (mc.player == null) {
                 return;
             }
 
-            String var7 = var1.comp_2532();
+            String var7 = var1.command();
             if (var7.startsWith("ah me")) {
-                mc.field_1724.field_3944.method_45729("/ah " + mc.field_1724.method_5477().getString());
+                mc.player.networkHandler.sendChatMessage("/ah " + mc.player.getName().getString());
                 var0.id_4322();
             }
 
             if (var7.startsWith("ah sell ")) {
                 String var3 = var7.replaceFirst("ah sell ", "");
                 String var4 = Cls_478.id_8253(var3);
-                mc.field_1724.field_3944.method_45729("/ah sell " + Math.round(Float.parseFloat(var4)));
+                mc.player.networkHandler.sendChatMessage("/ah sell " + Math.round(Float.parseFloat(var4)));
                 var0.id_4322();
             }
         }

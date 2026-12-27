@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1309;
-import net.minecraft.class_241;
-import net.minecraft.class_3532;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec2f;
+import net.minecraft.util.math.MathHelper;
 
 @ModuleInfo(name = "ElytraBooster", category = ModuleCategory.id_2773, desc = "Adjusts firework acceleration while gliding")
 public final class ElytraBoosterModule extends ModuleBase {
@@ -29,12 +29,12 @@ public final class ElytraBoosterModule extends ModuleBase {
         }
     }
 
-    private class_241 id_6186(float var1, float var2) {
+    private Vec2f id_6186(float var1, float var2) {
         int var3 = 0;
         int var4 = 0;
         float var5 = 0.0F;
         float var6 = 0.0F;
-        class_241 var7 = null;
+        Vec2f var7 = null;
 
         var3 = id_6187(var1);
         var4 = id_6187(var2);
@@ -44,7 +44,7 @@ public final class ElytraBoosterModule extends ModuleBase {
             var5 = var6;
         }
 
-        var7 = new class_241(var5, var6);
+        var7 = new Vec2f(var5, var6);
         return var7;
     }
 
@@ -73,7 +73,7 @@ public final class ElytraBoosterModule extends ModuleBase {
 
         var2 = id_6190(var0);
         var3 = Math.abs(
-            class_3532.method_15363(
+            MathHelper.clamp(
                 var1, -90.0F, 90.0F
             )
         );
@@ -91,13 +91,13 @@ public final class ElytraBoosterModule extends ModuleBase {
         return var6;
     }
 
-    private static class_241 id_6196(float var0, float var1, float var2) {
+    private static Vec2f id_6196(float var0, float var1, float var2) {
         float var3 = id_6197(var0);
         float var4 = 1.0F - var3 / 45.0F;
         float var5 = id_6199(var1);
         float var6 = Math.min(var2 * 0.7F, 1.67F);
         float var7 = var6 + (var2 - var6) * var4 * var5;
-        return new class_241(var7, var7);
+        return new Vec2f(var7, var7);
     }
 
     private static int id_6187(float var0) {
@@ -109,7 +109,7 @@ public final class ElytraBoosterModule extends ModuleBase {
         float var1 = 0.0F;
         float var2 = 0.0F;
 
-        var1 = Math.abs(class_3532.method_15393(var0));
+        var1 = Math.abs(MathHelper.wrapDegrees(var0));
         if (var1 > 90.0F) {
             var1 = 180.0F - var1;
         }
@@ -118,12 +118,12 @@ public final class ElytraBoosterModule extends ModuleBase {
             var1 = 90.0F - var1;
         }
 
-        var2 = class_3532.method_15363(var1, 0.0F, 45.0F);
+        var2 = MathHelper.clamp(var1, 0.0F, 45.0F);
         return var2;
     }
 
     private static float id_6202(float var0) {
-        float var1 = Math.abs(class_3532.method_15393(var0));
+        float var1 = Math.abs(MathHelper.wrapDegrees(var0));
         float var2 = Math.abs(var1 - 45.0F);
         var2 = Math.min(var2, Math.abs(var1 - 135.0F));
         return Math.min(45.0F, var2);
@@ -134,7 +134,7 @@ public final class ElytraBoosterModule extends ModuleBase {
         float var2 = 0.0F;
 
         var1 = id_6206(
-            class_3532.method_15363(var0, -90.0F, 90.0F)
+            MathHelper.clamp(var0, -90.0F, 90.0F)
         );
         if (var1 <= 5.0F) {
             var2 = 1.0F;
@@ -175,19 +175,19 @@ public final class ElytraBoosterModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static float id_6210(class_1309 var0) {
-        return var0.method_36455();
+    private static float id_6210(LivingEntity var0) {
+        return var0.getPitch();
     }
 
     private static float id_3189(float var0, float var1) {
         return id_2848(var0, var1);
     }
 
-    private static class_241 id_1317(float var0, float var1, float var2) {
+    private static Vec2f id_1317(float var0, float var1, float var2) {
         return id_6196(var0, var1, var2);
     }
 
-    private static class_241 id_0929(ElytraBoosterModule var0, float var1, float var2) {
+    private static Vec2f id_0929(ElytraBoosterModule var0, float var1, float var2) {
         return var0.id_6186(var1, var2);
     }
 
@@ -195,15 +195,15 @@ public final class ElytraBoosterModule extends ModuleBase {
         return var0.id_0172(var1);
     }
 
-    private static float Cls_471(class_1309 var0) {
-        return var0.method_36454();
+    private static float Cls_471(LivingEntity var0) {
+        return var0.getYaw();
     }
 
-    private static float id_6213(class_1309 var0) {
-        return var0.method_36454();
+    private static float id_6213(LivingEntity var0) {
+        return var0.getYaw();
     }
 
-    private static class_241 id_6214(float var0, float var1, float var2) {
+    private static Vec2f id_6214(float var0, float var1, float var2) {
         return id_6196(var0, var1, var2);
     }
 
@@ -251,35 +251,35 @@ public final class ElytraBoosterModule extends ModuleBase {
         Cls_834.id_0022();
     }
 
-    public class_241 id_6215(class_1309 var1) {
+    public Vec2f id_6215(LivingEntity var1) {
         float var2 = 0.0F;
-        class_241 var3 = null;
+        Vec2f var3 = null;
 
         if (var1 != null) {
             if (!this.id_4739.id_0172(this.id_6176)) {
                 if (id_6212(this.id_4739, this.id_4449)) {
-                    var2 = id_3189(var1.method_36454(), var1.method_36455());
-                    var3 = new class_241(var2, var2);
+                    var2 = id_3189(var1.getYaw(), var1.getPitch());
+                    var3 = new Vec2f(var2, var2);
                 } else if (!this.id_4739.id_0172(this.id_6177)) {
                     if (!this.id_4739.id_0172(this.id_2869)) {
                         if (this.id_4739.id_0172(this.Cls_312)) {
-                            var3 = id_6196(var1.method_36454(), var1.method_36455(), 2.1F);
+                            var3 = id_6196(var1.getYaw(), var1.getPitch(), 2.1F);
                         } else {
-                            var3 = new class_241(
+                            var3 = new Vec2f(
                                 1.5F, 1.5F
                             );
                         }
                     } else {
-                        var3 = id_6214(id_6213(var1), var1.method_36455(), 1.66F);
+                        var3 = id_6214(id_6213(var1), var1.getPitch(), 1.66F);
                     }
                 } else {
-                    var3 = id_1317(Cls_471(var1), var1.method_36455(), 1.95F);
+                    var3 = id_1317(Cls_471(var1), var1.getPitch(), 1.95F);
                 }
             } else {
-                var3 = id_0929(this, var1.method_36454(), id_6210(var1));
+                var3 = id_0929(this, var1.getYaw(), id_6210(var1));
             }
         } else {
-            var3 = new class_241(1.5F, 1.5F);
+            var3 = new Vec2f(1.5F, 1.5F);
         }
 
         return var3;

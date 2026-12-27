@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_243;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.Vec3d;
 
 public class Cls_327 extends Cls_210 {
     private static final int id_1679 = 360372956;
@@ -12,7 +12,7 @@ public class Cls_327 extends Cls_210 {
     }
 
     @Override
-    public Cls_356 id_4398(Cls_356 var1, Cls_356 var2, class_243 var3, class_1297 var4) {
+    public Cls_356 id_4398(Cls_356 var1, Cls_356 var2, Vec3d var3, Entity var4) {
         return var2;
     }
 

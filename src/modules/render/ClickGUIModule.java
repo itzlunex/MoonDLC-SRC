@@ -11,8 +11,8 @@ public class ClickGUIModule extends ModuleBase {
 
     @Override
     public void nt() {
-        if (mc.field_1755 == null) {
-            mc.method_1507(new Cls_445());
+        if (mc.currentScreen == null) {
+            mc.setScreen(new Cls_445());
             this.Cls_368(false);
         }
     }

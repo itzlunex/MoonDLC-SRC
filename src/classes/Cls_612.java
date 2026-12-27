@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_7837;
+import net.minecraft.util.math.MatrixUtil;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -18,7 +18,7 @@ public class Cls_612 {
     }
 
     public Cls_612 id_1510(Matrix4f var1) {
-        if (class_7837.method_65174(var1)) {
+        if (MatrixUtil.isIdentity(var1)) {
             return new Cls_612(this.id_1523, this.id_1524, this.id_1525, this.Cls_183);
         }
 

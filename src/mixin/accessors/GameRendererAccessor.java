@@ -1,21 +1,21 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_4184;
-import net.minecraft.class_4599;
-import net.minecraft.class_757;
-import net.minecraft.class_765;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.BufferBuilderStorage;
+import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.render.LightmapTextureManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(class_757.class)
+@Mixin(GameRenderer.class)
 public interface GameRendererAccessor {
-    @Accessor("field_20948")
-    class_4599 buffers();
+    @Accessor("buffers")
+    BufferBuilderStorage buffers();
 
-    @Accessor("field_4028")
-    class_765 lightmapTextureManager();
+    @Accessor("lightmapTextureManager")
+    LightmapTextureManager lightmapTextureManager();
 
-    @Invoker("method_3196")
-    float callGetFov(class_4184 var1, float var2, boolean var3);
+    @Invoker("getFov")
+    float callGetFov(Camera var1, float var2, boolean var3);
 }

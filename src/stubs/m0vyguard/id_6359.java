@@ -1,14 +1,14 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_630;
+import net.minecraft.client.model.ModelPart;
 
 public class id_6359 {
-    private final class_630 part;
+    private final ModelPart part;
     private final float x;
     private final float y;
     private final float z;
 
-    public id_6359(class_630 part, float x, float y, float z) {
+    public id_6359(ModelPart part, float x, float y, float z) {
         this.part = part;
         this.x = x;
         this.y = y;
@@ -16,8 +16,8 @@ public class id_6359 {
     }
 
     public void restore() {
-        this.part.field_37938 = this.x;
-        this.part.field_37939 = this.y;
-        this.part.field_37940 = this.z;
+        this.part.xScale = this.x;
+        this.part.yScale = this.y;
+        this.part.zScale = this.z;
     }
 }

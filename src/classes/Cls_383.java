@@ -3,21 +3,21 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3300;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.resource.ResourceManager;
 
 public final class Cls_383 {
-    private final class_2960 id_6662;
+    private final Identifier id_6662;
     private int id_6663 = -1;
     private int id_6664 = -1;
 
-    public Cls_383(class_2960 var1) {
+    public Cls_383(Identifier var1) {
         this.id_6662 = var1;
     }
 
-    private static class_310 id_6667() {
-        return class_310.method_1551();
+    private static MinecraftClient id_6667() {
+        return MinecraftClient.getInstance();
     }
 
     public int id_6670() {
@@ -30,7 +30,7 @@ public final class Cls_383 {
         return var6;
     }
 
-    public class_2960 id_5624() {
+    public Identifier id_5624() {
         return this.id_6662;
     }
 
@@ -65,7 +65,7 @@ public final class Cls_383 {
         }
 
         if (this.id_6663 <= 0 || this.id_6664 <= 0) {
-            class_310 var1 = id_6667();
+            MinecraftClient var1 = id_6667();
 
             try (InputStream var2 = id_6674(var1).open(this.id_6662)) {
                 BufferedImage var3 = ImageIO.read(var2);
@@ -99,7 +99,7 @@ public final class Cls_383 {
         var0.id_6671();
     }
 
-    private static class_3300 id_6674(class_310 var0) {
-        return var0.method_1478();
+    private static ResourceManager id_6674(MinecraftClient var0) {
+        return var0.getResourceManager();
     }
 }

@@ -1,13 +1,13 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1661;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_2596;
-import net.minecraft.class_2886;
-import net.minecraft.class_746;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.Moondlc;
 import us.movy.moondlc.mixin.accessors.ClientPlayerInteractionManagerAccessor;
 
@@ -43,9 +43,9 @@ public class ClickPearlModule extends ModuleBase {
     }
 
     private void id_9696(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && mc.field_1761 != null) {
+        if (mc.player != null && mc.world != null && mc.interactionManager != null) {
             boolean var2 = this.id_10663.id_1934() != -1 && Cls_119.id_0080(this.id_10663.id_1934());
-            if (var2 && !this.Cls_406 && this.id_5926 == Cls_809.id_11193 && mc.field_1755 == null) {
+            if (var2 && !this.Cls_406 && this.id_5926 == Cls_809.id_11193 && mc.currentScreen == null) {
                 this.id_10230();
             }
 
@@ -61,7 +61,7 @@ public class ClickPearlModule extends ModuleBase {
         }
 
         if (this.id_5926 != Cls_809.id_11193) {
-            if (mc.field_1724 != null && mc.field_1687 != null && mc.field_1761 != null) {
+            if (mc.player != null && mc.world != null && mc.interactionManager != null) {
                 switch (this.id_5926) {
                     case id_11199:
                         id_3873.id_5955(this.id_1069, this.id_6446);
@@ -102,7 +102,7 @@ public class ClickPearlModule extends ModuleBase {
     private void id_10230() {
         int var1 = this.id_0380();
         if (var1 != -1) {
-            this.id_5856 = id_8913(mc.field_1724).field_7545;
+            this.id_5856 = id_8913(mc.player).selectedSlot;
             if (var1 == (45)) {
                 this.id_6446 = 45;
                 this.id_5926 = Cls_809.id_11200;
@@ -139,7 +139,7 @@ public class ClickPearlModule extends ModuleBase {
     }
 
     private void id_11201() {
-        class_1268 var1 = this.id_6446 == 45 ? class_1268.field_5810 : class_1268.field_5808;
+        Hand var1 = this.id_6446 == 45 ? Hand.OFF_HAND : Hand.MAIN_HAND;
         if (!this.id_11205(var1)) {
             id_11206(this);
         } else {
@@ -150,8 +150,8 @@ public class ClickPearlModule extends ModuleBase {
             Cls_768.id_4385 = true;
 
             try {
-                ((ClientPlayerInteractionManagerAccessor)mc.field_1761).invokeSendSequencedPacket(mc.field_1687, varSeq -> ClickPearlModule.id_4103(var1, var3, var4, varSeq));
-                mc.field_1724.method_6104(var1);
+                ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, varSeq -> ClickPearlModule.id_4103(var1, var3, var4, varSeq));
+                mc.player.swingHand(var1);
             } finally {
                 Cls_768.id_4385 = var5;
             }
@@ -166,9 +166,9 @@ public class ClickPearlModule extends ModuleBase {
         }
     }
 
-    private boolean id_11205(class_1268 var1) {
-        if (var1 == class_1268.field_5810) {
-            int var6 = id_3654(mc.field_1724.method_6079(), class_1802.field_8634) ? 1 : 0;
+    private boolean id_11205(Hand var1) {
+        if (var1 == Hand.OFF_HAND) {
+            int var6 = id_3654(mc.player.getOffHandStack(), Items.ENDER_PEARL) ? 1 : 0;
             if (id_6781() == 0) {
                 var6 ^= 3492;
             }
@@ -177,12 +177,12 @@ public class ClickPearlModule extends ModuleBase {
         } else {
             return this.id_6446 >= 0
                 && this.id_6446 < (9)
-                && mc.field_1724.method_31548().method_5438(this.id_6446).method_31574(class_1802.field_8634);
+                && mc.player.getInventory().getStack(this.id_6446).isOf(Items.ENDER_PEARL);
         }
     }
 
-    private static class_2596 id_4103(class_1268 var0, float var1, float var2, int var3) {
-        return new class_2886(var0, var3, var1, var2);
+    private static Packet id_4103(Hand var0, float var1, float var2, int var3) {
+        return new PlayerInteractItemC2SPacket(var0, var3, var1, var2);
     }
 
     private int id_0380() {
@@ -190,12 +190,12 @@ public class ClickPearlModule extends ModuleBase {
         int var2 = 0;
 
         block1: {
-            if (mc.field_1724.method_6079().method_31574(class_1802.field_8634)) {
+            if (mc.player.getOffHandStack().isOf(Items.ENDER_PEARL)) {
                 var2 = Cls_345(1474560, 17);
             } else {
                 var1 = 0;
                 while (var1 < (36)) {
-                    if (!id_0958(id_11208(mc.field_1724), var1).method_31574(class_1802.field_8634)) {
+                    if (!id_0958(id_11208(mc.player), var1).isOf(Items.ENDER_PEARL)) {
                         var1++;
                     } else {
                         var2 = var1;
@@ -211,7 +211,7 @@ public class ClickPearlModule extends ModuleBase {
 
     private int id_11209() {
         for (int var1 = 0; var1 < 9; var1++) {
-            if (id_0615(id_8448(mc.field_1724), var1).method_7960()) {
+            if (id_0615(id_8448(mc.player), var1).isEmpty()) {
                 return var1;
             }
         }
@@ -226,7 +226,7 @@ public class ClickPearlModule extends ModuleBase {
     }
 
     private void id_7090() {
-        if (this.id_5856 >= 0 && this.id_5856 <= 8 && mc.field_1724 != null) {
+        if (this.id_5856 >= 0 && this.id_5856 <= 8 && mc.player != null) {
             if (this.id_11192.id_0179()) {
                 id_7496(this.id_5856);
             } else {
@@ -241,8 +241,8 @@ public class ClickPearlModule extends ModuleBase {
             return;
         }
 
-        if (mc.field_1724 != null) {
-            if (mc.field_1761 != null) {
+        if (mc.player != null) {
+            if (mc.interactionManager != null) {
                 this.id_7090();
                 if (this.id_6121) {
                     if (this.id_1069 >= (9)) {
@@ -279,8 +279,8 @@ public class ClickPearlModule extends ModuleBase {
         return Cls_834.id_0661();
     }
 
-    private static class_1799 id_0615(class_1661 var0, int var1) {
-        return var0.method_5438(var1);
+    private static ItemStack id_0615(PlayerInventory var0, int var1) {
+        return var0.getStack(var1);
     }
 
     private static String[] id_11198(String var0) {
@@ -291,8 +291,8 @@ public class ClickPearlModule extends ModuleBase {
         return Moondlc.getInstance();
     }
 
-    private static boolean id_3654(class_1799 var0, class_1792 var1) {
-        return var0.method_31574(var1);
+    private static boolean id_3654(ItemStack var0, Item var1) {
+        return var0.isOf(var1);
     }
 
     private static String id_11210(String var0, int var1, int var2, int var3) {
@@ -305,8 +305,8 @@ public class ClickPearlModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_1661 id_8913(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_8913(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 
     private static void id_11197() {
@@ -321,8 +321,8 @@ public class ClickPearlModule extends ModuleBase {
         return Integer.rotateLeft(var0, var1);
     }
 
-    private static class_1799 id_0958(class_1661 var0, int var1) {
-        return var0.method_5438(var1);
+    private static ItemStack id_0958(PlayerInventory var0, int var1) {
+        return var0.getStack(var1);
     }
 
     private void id_5396() {
@@ -344,15 +344,15 @@ public class ClickPearlModule extends ModuleBase {
         return var0.id_0036();
     }
 
-    private static class_1661 id_11208(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_11208(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 
     private static String[] f5r880rwo1k(String var0) {
         return var0.split("\u0001\u001a", -1);
     }
 
-    private static class_1661 id_8448(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_8448(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 }

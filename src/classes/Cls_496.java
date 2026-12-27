@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_496 implements Cls_412 {
@@ -25,9 +25,9 @@ public class Cls_496 implements Cls_412 {
         id_3586.id_0255(id_0172 ? 0.0F : 1.0F);
         if (id_3586.id_0228() != 0.0F || !id_0172) {
             float var1 = 200.0F;
-            float var2 = (mc.method_22683().method_4486() - var1) / 2.0F;
-            float var3 = (mc.method_22683().method_4502() - var1) / 2.0F;
-            class_2960 var4 = Moondlc.id("icons/poshalko.png");
+            float var2 = (mc.getWindow().getScaledWidth() - var1) / 2.0F;
+            float var3 = (mc.getWindow().getScaledHeight() - var1) / 2.0F;
+            Identifier var4 = Moondlc.id("icons/poshalko.png");
             var0.id_3160().drawTexture(var4, var2, var3, var1, var1, Cls_312.id_1988.id_0249(255.0F * id_3586.id_0228()));
         }
     }

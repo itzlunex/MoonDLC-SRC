@@ -3,7 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import java.lang.reflect.Field;
 import java.util.Map;
 import java.util.Set;
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 import org.lwjgl.glfw.GLFW;
 
 public final class Cls_119 {
@@ -210,9 +210,9 @@ public final class Cls_119 {
 
     public static boolean id_0080(int var0) {
         if (var0 != -1 && var0 != -999) {
-            class_310 var1 = id_2472();
-            if (var1 != null && var1.method_22683() != null) {
-                long var2 = var1.method_22683().method_4490();
+            MinecraftClient var1 = id_2472();
+            if (var1 != null && var1.getWindow() != null) {
+                long var2 = var1.getWindow().getHandle();
                 return var0 <= -93 ? id_2473(var2, (100) + var0) == 1 : GLFW.glfwGetKey(var2, var0) == 1;
             } else {
                 return false;
@@ -222,8 +222,8 @@ public final class Cls_119 {
         }
     }
 
-    private static class_310 id_2472() {
-        return class_310.method_1551();
+    private static MinecraftClient id_2472() {
+        return MinecraftClient.getInstance();
     }
 
     private static String id_2474(String var0, int var1, int var2, int var3) {

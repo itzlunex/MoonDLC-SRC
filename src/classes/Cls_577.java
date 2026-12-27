@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1922;
-import net.minecraft.class_2338;
-import net.minecraft.class_243;
-import net.minecraft.class_265;
-import net.minecraft.class_2680;
-import net.minecraft.class_3532;
-import net.minecraft.class_638;
+import net.minecraft.world.BlockView;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.block.BlockState;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.world.ClientWorld;
 
 public class Cls_577 {
     private double id_4132;
@@ -36,16 +36,16 @@ public class Cls_577 {
         this.id_4619 = System.currentTimeMillis();
     }
 
-    public Cls_577(class_243 var1, int var2, String var3) {
-        this(var1.field_1352, var1.field_1351, var1.field_1350, var2, var3);
+    public Cls_577(Vec3d var1, int var2, String var3) {
+        this(var1.x, var1.y, var1.z, var2, var3);
     }
 
-    public class_243 id_9218() {
-        return new class_243(this.id_4132, this.id_9212, this.id_9213);
+    public Vec3d id_9218() {
+        return new Vec3d(this.id_4132, this.id_9212, this.id_9213);
     }
 
-    private static class_2680 id_9219(class_638 var0, class_2338 var1) {
-        return var0.method_8320(var1);
+    private static BlockState id_9219(ClientWorld var0, BlockPos var1) {
+        return var0.getBlockState(var1);
     }
 
     private boolean id_8142(double var1, double var3, double var5) {
@@ -53,13 +53,13 @@ public class Cls_577 {
             throw null;
         }
 
-        if (Cls_412.mc.field_1687 == null) {
+        if (Cls_412.mc.world == null) {
             return false;
         }
 
-        class_2338 var7 = class_2338.method_49637(var1, var3, var5);
-        class_2680 var8 = id_9219(Cls_412.mc.field_1687, var7);
-        return !Cls_569(id_3664(var8, Cls_412.mc.field_1687, var7));
+        BlockPos var7 = BlockPos.ofFloored(var1, var3, var5);
+        BlockState var8 = id_9219(Cls_412.mc.world, var7);
+        return !Cls_569(id_3664(var8, Cls_412.mc.world, var7));
     }
 
     public void id_0675(boolean var1, float var2) {
@@ -80,7 +80,7 @@ public class Cls_577 {
             this.id_0335 = 255.0F * ((float)var3 / var1);
         } else if (var3 > var2 - var1) {
             float var5 = (float)(var3 - (var2 - var1)) / var1;
-            this.id_0335 = 255.0F * (1.0F - class_3532.method_15363(var5, 0.0F, 1.0F));
+            this.id_0335 = 255.0F * (1.0F - MathHelper.clamp(var5, 0.0F, 1.0F));
         } else {
             this.id_0335 = 255.0F;
         }
@@ -112,18 +112,18 @@ public class Cls_577 {
 
     public boolean id_0674(int var1) {
         boolean var2 = System.currentTimeMillis() - this.id_4619 >= var1 && this.id_0335 <= 0.0F;
-        if (Cls_412.mc.field_1724 == null) {
+        if (Cls_412.mc.player == null) {
             return true;
         }
 
-        double var3 = this.id_4132 - Cls_412.mc.field_1724.method_23317();
-        double var5 = this.id_9212 - Cls_412.mc.field_1724.method_23318();
-        double var7 = this.id_9213 - Cls_412.mc.field_1724.method_23321();
+        double var3 = this.id_4132 - Cls_412.mc.player.getX();
+        double var5 = this.id_9212 - Cls_412.mc.player.getY();
+        double var7 = this.id_9213 - Cls_412.mc.player.getZ();
         return var3 * var3 + var5 * var5 + var7 * var7 >= 6400.0 || var2;
     }
 
-    private static class_265 id_3664(class_2680 var0, class_1922 var1, class_2338 var2) {
-        return var0.method_26220(var1, var2);
+    private static VoxelShape id_3664(BlockState var0, BlockView var1, BlockPos var2) {
+        return var0.getCollisionShape(var1, var2);
     }
 
     private static boolean id_6615() {
@@ -134,8 +134,8 @@ public class Cls_577 {
         return Cls_834.id_0025();
     }
 
-    private static boolean Cls_569(class_265 var0) {
-        return var0.method_1110();
+    private static boolean Cls_569(VoxelShape var0) {
+        return var0.isEmpty();
     }
 
     private static boolean id_9223() {

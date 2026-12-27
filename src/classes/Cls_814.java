@@ -2,22 +2,22 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2596;
-import net.minecraft.class_2824;
-import net.minecraft.class_2828;
-import net.minecraft.class_2879;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_814 {
@@ -46,20 +46,20 @@ public class Cls_814 {
         return id_8587(var0, var1, var2, var3);
     }
 
-    public List id_5354(class_310 var1, class_2596 var2, String var3) {
+    public List id_5354(MinecraftClient var1, Packet var2, String var3) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
         ArrayList var4 = new ArrayList();
-        class_746 var5 = var1.field_1724;
-        if (var5 != null && var1.field_1687 != null) {
-            if (var2 instanceof class_2828) {
+        ClientPlayerEntity var5 = var1.player;
+        if (var5 != null && var1.world != null) {
+            if (var2 instanceof PlayerMoveC2SPacket) {
                 this.id_10925 = true;
-            } else if (var2 instanceof class_2879) {
+            } else if (var2 instanceof HandSwingC2SPacket) {
                 this.Cls_555 = false;
-            } else if (var2 instanceof class_2824) {
+            } else if (var2 instanceof PlayerInteractEntityC2SPacket) {
                 this.id_3596++;
                 long var6 = System.currentTimeMillis();
                 if (!this.id_10925 && id_6057(var3, "Polar Enterprise")) {
@@ -143,7 +143,7 @@ public class Cls_814 {
                     if (var8 < var10) {
                         this.id_9631++;
                         if (this.id_9631 >= 2) {
-                            float var17 = class_3532.method_15363(
+                            float var17 = MathHelper.clamp(
                                 1.0F - (float)var8 / (float)(var10 + 1L), 0.75F, 0.99F
                             );
                             var4.add(
@@ -173,10 +173,10 @@ public class Cls_814 {
         }
     }
 
-    public void id_5348(class_746 var1) {
+    public void id_5348(ClientPlayerEntity var1) {
         this.id_10925 = false;
         this.id_3596 = 0;
-        if (var1.method_7261(0.5F) >= 1.0F) {
+        if (var1.getAttackCooldownProgress(0.5F) >= 1.0F) {
             if (this.Cls_793 == 0L) {
                 this.Cls_793 = System.currentTimeMillis();
             }
@@ -203,9 +203,9 @@ public class Cls_814 {
         this.id_5356 = 0.0;
     }
 
-    private void Cls_760(class_310 var1, class_746 var2, String var3, List var4) {
-        float var5 = var2.method_36454();
-        float var6 = var2.method_36455();
+    private void Cls_760(MinecraftClient var1, ClientPlayerEntity var2, String var3, List var4) {
+        float var5 = var2.getYaw();
+        float var6 = var2.getPitch();
         if (Cls_187.id_3123 != null && Cls_187.id_3123.length >= 2) {
             var5 = Cls_187.id_3123[0];
             var6 = Cls_187.id_3123[1];
@@ -217,13 +217,13 @@ public class Cls_814 {
             }
         }
 
-        class_243 var35 = var2.method_33571();
+        Vec3d var35 = var2.getEyePos();
         float var8 = var6 * 0.017453292F;
         float var9 = -var5 * 0.017453292F;
-        float var10 = class_3532.method_15362(var8);
-        class_243 var11 = new class_243(class_3532.method_15374(var9) * var10, -class_3532.method_15374(var8), class_3532.method_15362(var9) * var10);
-        class_243 var12 = var35.method_1019(var11.method_1021(6.0));
-        class_1309 var13 = null;
+        float var10 = MathHelper.cos(var8);
+        Vec3d var11 = new Vec3d(MathHelper.sin(var9) * var10, -MathHelper.sin(var8), MathHelper.cos(var9) * var10);
+        Vec3d var12 = var35.add(var11.multiply(6.0));
+        LivingEntity var13 = null;
         AuraModule var14 = AuraModule.id_4217();
         if (var14 != null && var14.id_0007() && var14.id_4673() != null) {
             var13 = var14.id_4673();
@@ -234,7 +234,7 @@ public class Cls_814 {
         }
 
         if (var13 != null) {
-            class_238 var15 = var13.method_5829();
+            Box var15 = var13.getBoundingBox();
             double var16 = this.id_11539(var35, var15);
             this.id_7068 = var16;
 
@@ -245,7 +245,7 @@ public class Cls_814 {
                 default -> 3.15;
             };
             if (var16 > var18) {
-                float var36 = class_3532.method_15363((float)(var16 / var18) - 0.2F, 0.7F, 0.99F);
+                float var36 = MathHelper.clamp((float)(var16 / var18) - 0.2F, 0.7F, 0.99F);
                 var4.add(
                     new Cls_640(
                         id_1775.id_9481,
@@ -260,13 +260,13 @@ public class Cls_814 {
                 );
             }
 
-            boolean var37 = var15.method_992(var35, var12).isPresent();
+            boolean var37 = var15.raycast(var35, var12).isPresent();
             if (!var37 && var16 > 0.4) {
-                class_243 var38 = var15.method_1005();
-                class_243 var22 = var38.method_1020(var35).method_1029();
-                double var23 = class_3532.method_15350(var11.method_1026(var22), -1.0, 1.0);
+                Vec3d var38 = var15.getCenter();
+                Vec3d var22 = var38.subtract(var35).normalize();
+                double var23 = MathHelper.clamp(var11.dotProduct(var22), -1.0, 1.0);
                 double var25 = Math.toDegrees(Math.acos(var23));
-                double var27 = Math.toDegrees(Math.atan2(Math.max(var15.method_17939(), var15.method_17941()) * 0.5, var16));
+                double var27 = Math.toDegrees(Math.atan2(Math.max(var15.getLengthX(), var15.getLengthZ()) * 0.5, var16));
                 double var29 = Math.max(0.0, var25 - var27);
                 this.id_6270 = var29;
 
@@ -277,7 +277,7 @@ public class Cls_814 {
                     default -> 5.0;
                 };
                 if (var29 > var31) {
-                    float var43 = class_3532.method_15363((float)(var29 / 15.0) + 0.6F, 0.75F, 0.99F);
+                    float var43 = MathHelper.clamp((float)(var29 / 15.0) + 0.6F, 0.75F, 0.99F);
                     var4.add(
                         new Cls_640(
                             id_1775.id_9481,
@@ -293,8 +293,8 @@ public class Cls_814 {
                 }
             }
 
-            class_3965 var39 = var1.field_1687.method_17742(new class_3959(var35, var15.method_1005(), class_3960.field_17558, class_242.field_1348, var2));
-            if (var39.method_17783() == class_240.field_1332 && var39.method_17784().method_1022(var35) < var16 - 0.1) {
+            BlockHitResult var39 = var1.world.raycast(new RaycastContext(var35, var15.getCenter(), ShapeType.COLLIDER, FluidHandling.NONE, var2));
+            if (var39.getType() == Type.BLOCK && var39.getPos().distanceTo(var35) < var16 - 0.1) {
                 var4.add(
                     new Cls_640(
                         id_1775.id_9481,
@@ -302,7 +302,7 @@ public class Cls_814 {
                         "Wall / Obstacle Occlusion Penetration",
                         0.95F,
                         String.format(
-                            "Line of sight blocked by block: %s", var1.field_1687.method_8320(var39.method_17777()).method_26204().method_9518().getString()
+                            "Line of sight blocked by block: %s", var1.world.getBlockState(var39.getBlockPos()).getBlock().getName().getString()
                         ),
                         1.0,
                         0.0,
@@ -311,12 +311,12 @@ public class Cls_814 {
                 );
             }
 
-            if (var2.field_3913 != null) {
-                float var40 = var2.field_3913.field_3905;
-                float var41 = var2.field_3913.field_3907;
+            if (var2.input != null) {
+                float var40 = var2.input.movementForward;
+                float var41 = var2.input.movementSideways;
                 if (Math.abs(var40) > 0.01F || Math.abs(var41) > 0.01F) {
-                    float var24 = var2.method_36454();
-                    float var42 = Math.abs(class_3532.method_15393(var5 - var24));
+                    float var24 = var2.getYaw();
+                    float var42 = Math.abs(MathHelper.wrapDegrees(var5 - var24));
                     this.id_5356 = var42;
                     if (var42 > 45.0F && var3.equals("Polar Enterprise")) {
                         var4.add(
@@ -338,7 +338,7 @@ public class Cls_814 {
     }
 
     private static double id_5292(double var0, double var2, double var4) {
-        return class_3532.method_15350(var0, var2, var4);
+        return MathHelper.clamp(var0, var2, var4);
     }
 
     private static boolean id_2523(String var0, Object var1) {
@@ -353,23 +353,23 @@ public class Cls_814 {
         return id_8587(var0, var1, var2, var3);
     }
 
-    private class_1309 id_11538(class_746 var1, class_243 var2, class_243 var3) {
+    private LivingEntity id_11538(ClientPlayerEntity var1, Vec3d var2, Vec3d var3) {
         if (!id_6792()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        class_1309 var4 = null;
+        LivingEntity var4 = null;
         double var5 = 1.7976931348623157E308;
-        if (var1.field_17892 == null) {
+        if (var1.clientWorld == null) {
             return null;
         }
 
-        for (class_1297 var8 : var1.field_17892.method_18112()) {
-            if (var8 != var1 && var8 instanceof class_1309 var9 && var9.method_5805()) {
-                class_238 var10 = var9.method_5829();
-                if (var10.method_992(var2, var3).isPresent() || this.id_11539(var2, var10) <= 3.8) {
-                    double var11 = var1.method_5858(var8);
+        for (Entity var8 : var1.clientWorld.getEntities()) {
+            if (var8 != var1 && var8 instanceof LivingEntity var9 && var9.isAlive()) {
+                Box var10 = var9.getBoundingBox();
+                if (var10.raycast(var2, var3).isPresent() || this.id_11539(var2, var10) <= 3.8) {
+                    double var11 = var1.squaredDistanceTo(var8);
                     if (var11 < var5) {
                         var5 = var11;
                         var4 = var9;
@@ -381,16 +381,16 @@ public class Cls_814 {
         return var4;
     }
 
-    private double id_11539(class_243 var1, class_238 var2) {
+    private double id_11539(Vec3d var1, Box var2) {
         double var3 = 0.0;
         double var5 = 0.0;
         double var7 = 0.0;
 
         if (id_0611()) {
-            var3 = id_5292(var1.field_1352, var2.field_1323, var2.field_1320);
-            var5 = class_3532.method_15350(var1.field_1351, var2.field_1322, var2.field_1325);
-            var7 = class_3532.method_15350(var1.field_1350, var2.field_1321, var2.field_1324);
-            return var1.method_1022(new class_243(var3, var5, var7));
+            var3 = id_5292(var1.x, var2.minX, var2.maxX);
+            var5 = MathHelper.clamp(var1.y, var2.minY, var2.maxY);
+            var7 = MathHelper.clamp(var1.z, var2.minZ, var2.maxZ);
+            return var1.distanceTo(new Vec3d(var3, var5, var7));
         }
 
         Cls_834.id_0022();

@@ -3,16 +3,16 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.Color;
 import java.time.Duration;
 import java.util.Locale;
-import net.minecraft.class_1306;
-import net.minecraft.class_1657;
-import net.minecraft.class_1799;
-import net.minecraft.class_2561;
-import net.minecraft.class_304;
-import net.minecraft.class_332;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_746;
-import net.minecraft.class_9779;
+import net.minecraft.util.Arm;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.text.Text;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.render.RenderTickCounter;
 import us.movy.moondlc.mixin.client.accessor.IDrawContextAccessor;
 
 public class Cls_089 implements Cls_595 {
@@ -26,13 +26,13 @@ public class Cls_089 implements Cls_595 {
     private float id_1472;
     private boolean id_1869;
 
-    private void id_1870(class_332 var1, int var2, float var3, float var4) {
-        if (mc.field_1690.field_1852 != null && mc.field_1690.field_1852.length > var2) {
-            class_304 var5 = mc.field_1690.field_1852[var2];
+    private void id_1870(DrawContext var1, int var2, float var3, float var4) {
+        if (mc.options.hotbarKeys != null && mc.options.hotbarKeys.length > var2) {
+            KeyBinding var5 = mc.options.hotbarKeys[var2];
             String var6 = this.id_1871(var5);
             if (var6 != null && !var6.isEmpty() && !var6.equalsIgnoreCase("NONE")) {
-                class_4587 var7 = var1.method_51448();
-                var7.method_22903();
+                MatrixStack var7 = var1.getMatrices();
+                var7.push();
                 float var8 = 4.5F;
 
                 while (Cls_121.Cls_028.id_1795(var6, var8) > 16.0F && var6.length() > 1) {
@@ -41,17 +41,17 @@ public class Cls_089 implements Cls_595 {
 
                 float var9 = var3 + 2.0F;
                 float var10 = var4 + 2.0F;
-                var7.method_46416(var9, var10, 250.0F);
+                var7.translate(var9, var10, 250.0F);
                 Cls_121.Cls_028.id_1789(var7, var6, 0.0F, 0.0F, var8, Cls_217.id_1872(), 0.0F);
-                var7.method_22909();
+                var7.pop();
             }
         }
     }
 
-    private void id_1873(class_332 var1, int var2, int var3, int var4, int var5, int var6, float var7, float var8) {
+    private void id_1873(DrawContext var1, int var2, int var3, int var4, int var5, int var6, float var7, float var8) {
         float var9 = Math.min(var7 / var8, 1.0F);
         int var10 = (int)(var4 * var9);
-        class_4587 var11 = var1.method_51448();
+        MatrixStack var11 = var1.getMatrices();
         HUDModule var12 = HUDModule.id_1874();
         this.id_1875(var11, var2, var3, var4, var5, var6, 179);
         if (var10 > 0) {
@@ -73,10 +73,10 @@ public class Cls_089 implements Cls_595 {
         }
     }
 
-    private void Cls_133(class_332 var1, int var2, int var3, int var4, int var5, int var6, float var7, int var8) {
-        float var9 = class_3532.method_15363(var7, 0.0F, 1.0F);
+    private void Cls_133(DrawContext var1, int var2, int var3, int var4, int var5, int var6, float var7, int var8) {
+        float var9 = MathHelper.clamp(var7, 0.0F, 1.0F);
         int var10 = (int)(var4 * var9);
-        class_4587 var11 = var1.method_51448();
+        MatrixStack var11 = var1.getMatrices();
         HUDModule var12 = HUDModule.id_1874();
         this.id_1875(var11, var2, var3, var4, var5, var6, 179);
         if (var10 > 0) {
@@ -94,8 +94,8 @@ public class Cls_089 implements Cls_595 {
         }
     }
 
-    private String id_1871(class_304 var1) {
-        String var2 = var1.method_1428();
+    private String id_1871(KeyBinding var1) {
+        String var2 = var1.getBoundKeyTranslationKey();
         if (var2 != null && !var2.isEmpty()) {
             String var7 = var2.toLowerCase(Locale.ROOT);
             if (var7.startsWith("key.keyboard.")) {
@@ -148,30 +148,30 @@ public class Cls_089 implements Cls_595 {
                 }
             };
         } else {
-            String var3 = var1.method_16007().getString();
+            String var3 = var1.getBoundKeyLocalizedText().getString();
             return var3 == null ? "" : this.id_1881(var3).toUpperCase(Locale.ROOT).replace(" ", "");
         }
     }
 
     private boolean id_1882() {
-        return HUDModule.id_1874().id_1662() && mc.field_1724 != null && !mc.field_1690.field_1842;
+        return HUDModule.id_1874().id_1662() && mc.player != null && !mc.options.hudHidden;
     }
 
-    private void id_1883(class_332 var1, class_1799 var2, float var3, float var4, float var5) {
-        if (!var2.method_7960()) {
-            class_4587 var6 = var1.method_51448();
-            var6.method_22903();
-            var6.method_46416(var3 + (var5 - 16.0F) / 2.0F, var4 + (var5 - 16.0F) / 2.0F, 0.0F);
-            var1.method_51427(var2, 0, 0);
+    private void id_1883(DrawContext var1, ItemStack var2, float var3, float var4, float var5) {
+        if (!var2.isEmpty()) {
+            MatrixStack var6 = var1.getMatrices();
+            var6.push();
+            var6.translate(var3 + (var5 - 16.0F) / 2.0F, var4 + (var5 - 16.0F) / 2.0F, 0.0F);
+            var1.drawItem(var2, 0, 0);
             ((IDrawContextAccessor)var1).callDrawItemBar(var2, 0, 0);
             ((IDrawContextAccessor)var1).callDrawCooldownProgress(var2, 0, 0);
-            var1.method_51431(mc.field_1772, var2, 0, 0);
-            var6.method_22909();
+            var1.drawStackOverlay(mc.textRenderer, var2, 0, 0);
+            var6.pop();
         }
     }
 
-    private void id_1875(class_4587 var1, float var2, float var3, float var4, float var5, float var6, int var7) {
-        int var8 = class_3532.method_15340(var7, 0, 255);
+    private void id_1875(MatrixStack var1, float var2, float var3, float var4, float var5, float var6, int var7) {
+        int var8 = MathHelper.clamp(var7, 0, 255);
         if (HUDModule.id_1884()) {
             Color var9 = new Color(12, 12, 18, var8);
             Cls_058.id_1193.id_1885(var1, var2, var3, var4, var5, var6, var9);
@@ -186,10 +186,10 @@ public class Cls_089 implements Cls_595 {
         Cls_058.id_0474.id_1888(var1, var2, var3, var4, var5, var6, 0.55F, var10);
     }
 
-    private void id_1889(class_4587 var1, String var2, float var3, float var4, float var5, float var6, int var7, boolean var8) {
+    private void id_1889(MatrixStack var1, String var2, float var3, float var4, float var5, float var6, int var7, boolean var8) {
         if (var2 != null && !var2.isEmpty()) {
             Cls_148 var9 = var8 ? Cls_121.id_1879 : Cls_121.id_1890;
-            int var10 = class_3532.method_15340(var7, 0, 255);
+            int var10 = MathHelper.clamp(var7, 0, 255);
             float var11 = var10 / 255.0F;
             float var12 = (float)((Math.sin(System.currentTimeMillis() / 260.0) + 1.0) * 0.5);
             float var13 = var4 + (1.0F - var11) * 5.0F - var12 * 0.65F;
@@ -216,10 +216,10 @@ public class Cls_089 implements Cls_595 {
         }
     }
 
-    private void id_1894(class_332 var1, class_1657 var2) {
-        class_4587 var3 = var1.method_51448();
-        int var4 = var1.method_51421();
-        int var5 = var1.method_51443();
+    private void id_1894(DrawContext var1, PlayerEntity var2) {
+        MatrixStack var3 = var1.getMatrices();
+        int var4 = var1.getScaledWindowWidth();
+        int var5 = var1.getScaledWindowHeight();
         byte var6 = 12;
         byte var7 = 81;
         byte var8 = 9;
@@ -228,12 +228,12 @@ public class Cls_089 implements Cls_595 {
         byte var11 = 91;
         int var12 = var10 - var11;
         int var13 = var5 - 55;
-        float var14 = var2.method_6063();
-        float var15 = var2.method_6067();
-        float var16 = var2.method_6096();
-        float var17 = var2.method_7344().method_7589();
-        int var18 = var2.method_5748();
-        int var19 = var2.method_5669();
+        float var14 = var2.getMaxHealth();
+        float var15 = var2.getAbsorptionAmount();
+        float var16 = var2.getArmor();
+        float var17 = var2.getHungerManager().getSaturationLevel();
+        int var18 = var2.getMaxAir();
+        int var19 = var2.getAir();
         this.id_1225(var1, var12, var13 + var6, var7, var8, var9, this.id_1864, var14, this.id_0418);
         if (var16 > 0.0F) {
             int var20 = var13 - 15;
@@ -250,7 +250,7 @@ public class Cls_089 implements Cls_595 {
 
         HUDModule var29 = HUDModule.id_1874();
         if (var29.id_1896.id_0195()) {
-            int var23 = var2.field_7520;
+            int var23 = var2.experienceLevel;
             short var24 = 182;
             byte var25 = 4;
             int var26 = var10 - var24 / 2;
@@ -284,31 +284,31 @@ public class Cls_089 implements Cls_595 {
         return id_1863;
     }
 
-    public void id_1898(class_332 var1, class_9779 var2) {
+    public void id_1898(DrawContext var1, RenderTickCounter var2) {
         if (this.id_1882()) {
-            class_746 var3 = mc.field_1724;
+            ClientPlayerEntity var3 = mc.player;
             if (var3 != null) {
-                class_4587 var4 = var1.method_51448();
+                MatrixStack var4 = var1.getMatrices();
                 Cls_631 var5 = this.id_1899(var1);
                 float var6 = var5.id_1900;
                 float var7 = var5.id_1901 + 27.0F;
                 float var8 = var5.id_1902;
-                float var10 = var3.method_6032();
-                float var11 = var3.method_6063();
-                float var12 = var3.method_6067();
-                float var13 = var3.method_6096();
-                float var14 = var3.method_7344().method_7586();
-                float var15 = var3.method_7344().method_7589();
-                int var16 = var3.method_5748();
-                int var17 = var3.method_5669();
+                float var10 = var3.getHealth();
+                float var11 = var3.getMaxHealth();
+                float var12 = var3.getAbsorptionAmount();
+                float var13 = var3.getArmor();
+                float var14 = var3.getHungerManager().getFoodLevel();
+                float var15 = var3.getHungerManager().getSaturationLevel();
+                int var16 = var3.getMaxAir();
+                int var17 = var3.getAir();
                 this.id_1864 = this.id_1864 + (var10 - this.id_1864) * 0.2F;
                 this.id_0418 = this.id_0418 + (var12 - this.id_0418) * 0.2F;
                 this.id_1865 = this.id_1865 + (var13 - this.id_1865) * 0.2F;
                 this.id_1866 = this.id_1866 + (var14 - this.id_1866) * 0.2F;
                 this.id_1867 = this.id_1867 + (var17 - this.id_1867) * 0.2F;
-                float var18 = class_3532.method_15363(var3.field_7510, 0.0F, 1.0F);
+                float var18 = MathHelper.clamp(var3.experienceProgress, 0.0F, 1.0F);
                 this.id_1868 = Cls_798.id_1903(this.id_1868, var18, 0.15F);
-                float var19 = var3.method_31548().field_7545 * 20.0F;
+                float var19 = var3.getInventory().selectedSlot * 20.0F;
                 if (!this.id_1869) {
                     this.id_1472 = var19;
                     this.id_1869 = true;
@@ -328,26 +328,26 @@ public class Cls_089 implements Cls_595 {
                 for (int var26 = 0; var26 < 9; var26++) {
                     float var27 = var6 + var26 * 20.0F + 2.0F;
                     float var28 = var7 + 2.0F;
-                    this.id_1883(var1, var3.method_31548().method_5438(var26), var27, var28, 18.0F);
+                    this.id_1883(var1, var3.getInventory().getStack(var26), var27, var28, 18.0F);
                     if (HUDModule.id_1874().id_1695.id_0195()) {
                         this.id_1870(var1, var26, var27, var28);
                     }
                 }
 
-                class_1799 var29 = var3.method_6079();
-                if (!var29.method_7960()) {
-                    boolean var30 = var3.method_6068().method_5928() == class_1306.field_6182;
+                ItemStack var29 = var3.getOffHandStack();
+                if (!var29.isEmpty()) {
+                    boolean var30 = var3.getMainArm().getOpposite() == Arm.LEFT;
                     float var32 = var30 ? var6 - 26.0F : var6 + 186.0F;
                     this.id_1875(var4, var32, var7, 22.0F, 22.0F, 3.0F, 176);
                     this.id_1883(var1, var29, var32, var7, 22.0F);
                 }
 
-                if (HUDModule.id_1874().id_1906.id_1907("Bars") && !var3.method_7337() && !var3.method_7325()) {
+                if (HUDModule.id_1874().id_1906.id_1907("Bars") && !var3.isCreative() && !var3.isSpectator()) {
                     this.id_1894(var1, var3);
                 }
 
-                if (!var3.method_7337() && !var3.method_7325() && HUDModule.id_1874().id_1906.id_1907("Bars") && HUDModule.id_1874().id_1896.id_0195()) {
-                    String var31 = String.valueOf(var3.field_7520);
+                if (!var3.isCreative() && !var3.isSpectator() && HUDModule.id_1874().id_1906.id_1907("Bars") && HUDModule.id_1874().id_1896.id_0195()) {
+                    String var31 = String.valueOf(var3.experienceLevel);
                     float var33 = 7.0F;
                     Cls_121.id_1879.id_1792(var4, var31, var6 + var8 / 2.0F, var7 - 14.0F, var33, new Color(90, 240, 90), 0.0F);
                 }
@@ -355,38 +355,38 @@ public class Cls_089 implements Cls_595 {
         }
     }
 
-    public void id_1908(class_332 var1, class_1799 var2, int var3) {
-        if (this.id_1882() && var3 > 0 && !var2.method_7960()) {
-            int var4 = class_3532.method_15340((int)(var3 * 256.0F / 10.0F), 0, 255);
+    public void id_1908(DrawContext var1, ItemStack var2, int var3) {
+        if (this.id_1882() && var3 > 0 && !var2.isEmpty()) {
+            int var4 = MathHelper.clamp((int)(var3 * 256.0F / 10.0F), 0, 255);
             if (var4 > 8) {
-                class_4587 var5 = var1.method_51448();
+                MatrixStack var5 = var1.getMatrices();
                 Cls_631 var6 = this.id_1899(var1);
-                String var7 = var2.method_7964().getString();
-                String var8 = var2.method_7947() > 1 ? "x" + var2.method_7947() : "";
+                String var7 = var2.getName().getString();
+                String var8 = var2.getCount() > 1 ? "x" + var2.getCount() : "";
                 String var9 = var8.isEmpty() ? var7 : var7 + " " + var8;
-                this.id_1889(var5, var9, var6.centerX(), var6.id_1901 - 21.5F, var1.method_51421() - 32.0F, 6.1F, var4, true);
+                this.id_1889(var5, var9, var6.centerX(), var6.id_1901 - 21.5F, var1.getScaledWindowWidth() - 32.0F, 6.1F, var4, true);
             }
         }
     }
 
-    public void id_1909(class_332 var1, class_9779 var2, class_2561 var3, int var4, boolean var5) {
+    public void id_1909(DrawContext var1, RenderTickCounter var2, Text var3, int var4, boolean var5) {
         if (this.id_1882() && var3 != null && var4 > 0) {
-            float var6 = var4 - var2.method_60637(false);
-            int var7 = class_3532.method_15340((int)(var6 * 255.0F / 20.0F), 0, 255);
+            float var6 = var4 - var2.getTickDelta(false);
+            int var7 = MathHelper.clamp((int)(var6 * 255.0F / 20.0F), 0, 255);
             if (var7 > 8) {
-                class_4587 var8 = var1.method_51448();
+                MatrixStack var8 = var1.getMatrices();
                 Cls_631 var9 = this.id_1899(var1);
                 String var10 = var3.getString();
-                this.id_1889(var8, var10, var9.centerX(), var9.id_1901 - 39.0F, var1.method_51421() - 32.0F, var5 ? 6.2F : 5.9F, var7, false);
+                this.id_1889(var8, var10, var9.centerX(), var9.id_1901 - 39.0F, var1.getScaledWindowWidth() - 32.0F, var5 ? 6.2F : 5.9F, var7, false);
             }
         }
     }
 
-    private void id_1895(class_332 var1, int var2, int var3, int var4, int var5, int var6, float var7, float var8) {
+    private void id_1895(DrawContext var1, int var2, int var3, int var4, int var5, int var6, float var7, float var8) {
         float var9 = var7 + var8;
         float var10 = Math.min(var9 / 40.0F, 1.0F);
         int var11 = (int)(var4 * var10);
-        class_4587 var12 = var1.method_51448();
+        MatrixStack var12 = var1.getMatrices();
         HUDModule var13 = HUDModule.id_1874();
         this.id_1875(var12, var2, var3, var4, var5, var6, 179);
         if (var11 > 0) {
@@ -408,18 +408,18 @@ public class Cls_089 implements Cls_595 {
         }
     }
 
-    private Cls_631 id_1899(class_332 var1) {
+    private Cls_631 id_1899(DrawContext var1) {
         float var2 = 182.0F;
         float var3 = 51.0F;
-        float var4 = var1.method_51421() / 2.0F - var2 / 2.0F;
-        float var5 = var1.method_51443() - 54.0F;
+        float var4 = var1.getScaledWindowWidth() / 2.0F - var2 / 2.0F;
+        float var5 = var1.getScaledWindowHeight() - 54.0F;
         return new Cls_631(var4, var5, var2, var3);
     }
 
-    private void Cls_540(class_332 var1, int var2, int var3, int var4, int var5, int var6, float var7) {
+    private void Cls_540(DrawContext var1, int var2, int var3, int var4, int var5, int var6, float var7) {
         float var8 = Math.min(var7 / 20.0F, 1.0F);
         int var9 = (int)(var4 * var8);
-        class_4587 var10 = var1.method_51448();
+        MatrixStack var10 = var1.getMatrices();
         HUDModule var11 = HUDModule.id_1874();
         this.id_1875(var10, var2, var3, var4, var5, var6, 179);
         if (var9 > 0) {
@@ -440,10 +440,10 @@ public class Cls_089 implements Cls_595 {
         }
     }
 
-    private void id_1225(class_332 var1, int var2, int var3, int var4, int var5, int var6, float var7, float var8, float var9) {
+    private void id_1225(DrawContext var1, int var2, int var3, int var4, int var5, int var6, float var7, float var8, float var9) {
         float var10 = Math.min(var7 / var8, 1.0F);
         int var11 = (int)(var4 * var10);
-        class_4587 var12 = var1.method_51448();
+        MatrixStack var12 = var1.getMatrices();
         HUDModule var13 = HUDModule.id_1874();
         this.id_1875(var12, var2, var3, var4, var5, var6, 179);
         if (var11 > 0) {
@@ -457,7 +457,7 @@ public class Cls_089 implements Cls_595 {
         }
 
         if (var9 > 0.0F) {
-            float var19 = mc.field_1724 != null ? mc.field_1724.method_6067() : 20.0F;
+            float var19 = mc.player != null ? mc.player.getAbsorptionAmount() : 20.0F;
             float var21 = var19 > 0.0F ? Math.min(var9 / var19, 1.0F) : 0.0F;
             int var16 = (int)(var4 * var21);
             if (var16 > 0) {

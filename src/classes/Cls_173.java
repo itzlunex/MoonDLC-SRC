@@ -1,13 +1,13 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_238;
-import net.minecraft.class_243;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_173 {
-    private final class_243 id_2264;
-    private final class_238 id_3294;
+    private final Vec3d id_2264;
+    private final Box id_3294;
 
-    public Cls_173(class_243 point, class_238 box) {
+    public Cls_173(Vec3d point, Box box) {
         this.id_2264 = point;
         this.id_3294 = box;
     }
@@ -29,11 +29,11 @@ public final class Cls_173 {
         return java.util.Objects.hash(this.id_2264, this.id_3294);
     }
 
-    public class_238 box() {
+    public Box box() {
         return this.id_3294;
     }
 
-    public class_243 point() {
+    public Vec3d point() {
         return this.id_2264;
     }
 

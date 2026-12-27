@@ -3,11 +3,11 @@ package us.m0vy.moondlc.m0vyguard;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Map;
-import net.minecraft.class_310;
-import net.minecraft.class_337;
-import net.minecraft.class_345;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.hud.BossBarHud;
+import net.minecraft.client.gui.hud.ClientBossBar;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.mixin.accessors.BossBarHudAccessor;
 
 public class Cls_470 implements Cls_595 {
@@ -26,8 +26,8 @@ public class Cls_470 implements Cls_595 {
         return id_8018(var0, var1, var2, var3);
     }
 
-    public static class_746 id_6019() {
-        return id_8019().field_1724;
+    public static ClientPlayerEntity id_6019() {
+        return id_8019().player;
     }
 
     private static int id_4559(int var0) {
@@ -112,8 +112,8 @@ public class Cls_470 implements Cls_595 {
         return var0.isAlive();
     }
 
-    public static class_638 id_8025() {
-        return class_310.method_1551().field_1687;
+    public static ClientWorld id_8025() {
+        return MinecraftClient.getInstance().world;
     }
 
     private static String id_1603(String var0, int var1, int var2, int var3) {
@@ -129,12 +129,12 @@ public class Cls_470 implements Cls_595 {
     }
 
     public static boolean id_8026() {
-        if (mc != null && mc.field_1705 != null) {
-            class_337 var0 = mc.field_1705.method_1740();
-            Map<?, class_345> var1 = ((BossBarHudAccessor)var0).getBossBars();
+        if (mc != null && mc.inGameHud != null) {
+            BossBarHud var0 = mc.inGameHud.getBossBarHud();
+            Map<?, ClientBossBar> var1 = ((BossBarHudAccessor)var0).getBossBars();
 
-            for (class_345 var3 : var1.values()) {
-                String var4 = id_8027(var3.method_5414().getString(), Locale.ROOT);
+            for (ClientBossBar var3 : var1.values()) {
+                String var4 = id_8027(var3.getName().getString(), Locale.ROOT);
                 if (var4.contains("pvp") || var4.contains("пвп")) {
                     return true;
                 }
@@ -203,8 +203,8 @@ public class Cls_470 implements Cls_595 {
         return Integer.rotateLeft(var0, var1);
     }
 
-    private static class_310 id_8019() {
-        return class_310.method_1551();
+    private static MinecraftClient id_8019() {
+        return MinecraftClient.getInstance();
     }
 
     private static String id_8028(String var0) {

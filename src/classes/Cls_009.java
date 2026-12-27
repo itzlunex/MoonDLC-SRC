@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 public class Cls_009 implements Cls_595 {
     public static float id_0282() {
-        float var0 = id_0285((Double)mc.field_1690.method_42495().method_41753()) * 0.6F
+        float var0 = id_0285((Double)mc.options.getMouseSensitivity().getValue()) * 0.6F
             + 0.2F;
         float var1 = var0 * var0 * var0 * 8.0F;
         return var1 * 0.15F;

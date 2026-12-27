@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.security.SecureRandom;
-import net.minecraft.class_1309;
-import net.minecraft.class_3532;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_200 implements Cls_288 {
     private final SecureRandom Cls_670 = new SecureRandom();
@@ -41,7 +41,7 @@ public class Cls_200 implements Cls_288 {
     }
 
     @Override
-    public void Cls_787(class_1309 var1) {
+    public void Cls_787(LivingEntity var1) {
         this.id_1227 = false;
         this.id_3983 = 0.0F;
         this.id_3984 = 0.0F;
@@ -66,7 +66,7 @@ public class Cls_200 implements Cls_288 {
     }
 
     @Override
-    public Cls_772 Cls_830(Cls_772 var1, Cls_772 var2, class_1309 var3, boolean var4, boolean var5) {
+    public Cls_772 Cls_830(Cls_772 var1, Cls_772 var2, LivingEntity var3, boolean var4, boolean var5) {
         long var6 = System.nanoTime();
         float var8 = Math.max(1.0E-4F, Math.min(0.1F, (float)(var6 - this.id_3985) / 1.0E9F));
         this.id_3985 = var6;
@@ -100,13 +100,13 @@ public class Cls_200 implements Cls_288 {
             var16 += this.id_3982;
         }
 
-        float var27 = class_3532.method_15363(1.0F - (float)Math.exp(-35.0 * var8), 0.05F, 0.95F);
-        this.id_3979 = class_3532.method_16439(var27, this.id_3979, var15);
-        this.id_3980 = class_3532.method_16439(var27 * 0.75F, this.id_3980, var16);
+        float var27 = MathHelper.clamp(1.0F - (float)Math.exp(-35.0 * var8), 0.05F, 0.95F);
+        this.id_3979 = MathHelper.lerp(var27, this.id_3979, var15);
+        this.id_3980 = MathHelper.lerp(var27 * 0.75F, this.id_3980, var16);
         float var28 = Math.max(Math.abs(var9) / var8 * 1.5F, 1.0F);
         float var21 = Math.max(Math.abs(var10) / var8 * 1.5F, 1.0F);
-        this.id_3979 = class_3532.method_15363(this.id_3979, -var28, var28);
-        this.id_3980 = class_3532.method_15363(this.id_3980, -var21, var21);
+        this.id_3979 = MathHelper.clamp(this.id_3979, -var28, var28);
+        this.id_3980 = MathHelper.clamp(this.id_3980, -var21, var21);
         float var22 = this.id_3979 * var8;
         float var23 = this.id_3980 * var8;
         float var24 = id_0406.id_2221();
@@ -115,29 +115,29 @@ public class Cls_200 implements Cls_288 {
             this.id_3984 += var23;
             float var25 = Math.round(this.id_3983 / var24) * var24;
             float var26 = Math.round(this.id_3984 / var24) * var24;
-            this.id_3983 = class_3532.method_15363(this.id_3983 - var25, -var24 * 2.0F, var24 * 2.0F);
-            this.id_3984 = class_3532.method_15363(this.id_3984 - var26, -var24 * 2.0F, var24 * 2.0F);
+            this.id_3983 = MathHelper.clamp(this.id_3983 - var25, -var24 * 2.0F, var24 * 2.0F);
+            this.id_3984 = MathHelper.clamp(this.id_3984 - var26, -var24 * 2.0F, var24 * 2.0F);
             var22 = var25;
             var23 = var26;
         }
 
         float var29 = var1.id_0036() + var22;
-        float var30 = class_3532.method_15363(var1.id_0029() + var23, -90.0F, 90.0F);
+        float var30 = MathHelper.clamp(var1.id_0029() + var23, -90.0F, 90.0F);
         return new Cls_772(var29, var30);
     }
 
-    private void id_3496(class_1309 var1, float var2) {
-        float var3 = mc.method_61966().method_60637(true);
-        double var4 = class_3532.method_16436(var3, var1.field_6014, var1.method_23317());
-        double var6 = class_3532.method_16436(var3, var1.field_6036, var1.method_23318()) + var1.method_17682() * 0.5;
-        double var8 = class_3532.method_16436(var3, var1.field_5969, var1.method_23321());
+    private void id_3496(LivingEntity var1, float var2) {
+        float var3 = mc.getRenderTickCounter().getTickDelta(true);
+        double var4 = MathHelper.lerp(var3, var1.prevX, var1.getX());
+        double var6 = MathHelper.lerp(var3, var1.prevY, var1.getY()) + var1.getHeight() * 0.5;
+        double var8 = MathHelper.lerp(var3, var1.prevZ, var1.getZ());
         if (!this.id_1227) {
             this.id_3997 = var4;
             this.id_3998 = var6;
             this.id_2884 = var8;
             this.id_1227 = true;
         } else {
-            double var10 = class_3532.method_15350(1.0 - Math.exp(-25.0 * var2), 0.05, 0.95);
+            double var10 = MathHelper.clamp(1.0 - Math.exp(-25.0 * var2), 0.05, 0.95);
             this.id_3997 = this.id_3997 + (var4 - this.id_3997) * var10;
             this.id_3998 = this.id_3998 + (var6 - this.id_3998) * var10;
             this.id_2884 = this.id_2884 + (var8 - this.id_2884) * var10;
@@ -199,13 +199,13 @@ public class Cls_200 implements Cls_288 {
         float var4 = this.id_3986 ? 7.0F : 2.5F;
         this.id_0663 = this.id_0663 + (var3 - this.id_0663) * (1.0F - (float)id_4018(-var4 * var2));
         float var5 = this.id_0663;
-        this.id_3989 = class_3532.method_15363(this.id_3989 + var2 * this.id_3994 * 0.233F, 0.0F, this.id_3995);
+        this.id_3989 = MathHelper.clamp(this.id_3989 + var2 * this.id_3994 * 0.233F, 0.0F, this.id_3995);
         var5 += this.id_3989;
         if (var1 < this.id_3996) {
             var5 *= this.id_2770;
         } else if (var1 < this.id_1175) {
             float var6 = (var1 - this.id_3996) / (this.id_1175 - this.id_3996);
-            var5 *= class_3532.method_16439(var6, this.id_2770, 1.0F);
+            var5 *= MathHelper.lerp(var6, this.id_2770, 1.0F);
         }
 
         return var5;

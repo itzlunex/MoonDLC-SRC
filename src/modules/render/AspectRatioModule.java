@@ -57,7 +57,7 @@ public class AspectRatioModule extends ModuleBase {
         float var1 = 0.0F;
 
         if (!this.id_0007()) {
-            var1 = (float)mc.method_22683().method_4489() / mc.method_22683().method_4506();
+            var1 = (float)mc.getWindow().getFramebufferWidth() / mc.getWindow().getFramebufferHeight();
         } else if (!this.id_2969.id_0328()) {
             if (this.Cls_271.id_0328()) {
                 var1 = 1.3333334F;

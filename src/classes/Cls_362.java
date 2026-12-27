@@ -2,26 +2,26 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_4587;
-import net.minecraft.class_630;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.model.ModelPart;
 
 public final class Cls_362 {
     public final List Cls_808 = new ArrayList(10);
-    public class_4587 id_6357;
+    public MatrixStack id_6357;
     public boolean id_3921;
 
-    public void id_2610(class_4587 var1) {
+    public void id_2610(MatrixStack var1) {
         this.id_6357 = var1;
         this.id_3921 = true;
-        var1.method_22903();
+        var1.push();
     }
 
-    public void NoDesyncModule(class_630 var1, float var2) {
+    public void NoDesyncModule(ModelPart var1, float var2) {
         if (var1 != null) {
-            this.Cls_808.add(new id_6359(var1, var1.field_37938, var1.field_37939, var1.field_37940));
-            var1.field_37938 *= var2;
-            var1.field_37939 *= var2;
-            var1.field_37940 *= var2;
+            this.Cls_808.add(new id_6359(var1, var1.xScale, var1.yScale, var1.zScale));
+            var1.xScale *= var2;
+            var1.yScale *= var2;
+            var1.zScale *= var2;
             return;
         }
     }
@@ -41,7 +41,7 @@ public final class Cls_362 {
         this.Cls_808.clear();
         if (this.id_3921) {
             if (this.id_6357 != null) {
-                this.id_6357.method_22909();
+                this.id_6357.pop();
             }
         }
 

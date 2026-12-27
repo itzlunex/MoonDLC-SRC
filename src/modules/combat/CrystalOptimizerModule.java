@@ -4,28 +4,28 @@ import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import net.minecraft.class_1268;
-import net.minecraft.class_1269;
-import net.minecraft.class_1297;
-import net.minecraft.class_1511;
-import net.minecraft.class_1657;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_2246;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2680;
-import net.minecraft.class_3532;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_3966;
-import net.minecraft.class_640;
-import net.minecraft.class_746;
-import net.minecraft.class_1297.class_5529;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResult;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.decoration.EndCrystalEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.block.Blocks;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.block.BlockState;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.Entity.RemovalReason;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 @ModuleInfo(name = "Crystal Optimizer", category = ModuleCategory.id_2772, desc = "Optimizes crystal placing and breaking packet flow")
 public class CrystalOptimizerModule extends ModuleBase {
@@ -92,58 +92,58 @@ public class CrystalOptimizerModule extends ModuleBase {
     private int id_6058() {
         if (Cls_834.id_0025()) {
             throw null;
-        } else if (mc.method_1562() != null && mc.field_1724 != null) {
-            class_640 var1 = mc.method_1562().method_2871(mc.field_1724.method_5667());
+        } else if (mc.getNetworkHandler() != null && mc.player != null) {
+            PlayerListEntry var1 = mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());
             return var1 == null ? 0 : id_3145(var1);
         } else {
             return 0;
         }
     }
 
-    private static boolean id_3396(CrystalOptimizerModule var0, class_2338 var1) {
+    private static boolean id_3396(CrystalOptimizerModule var0, BlockPos var1) {
         return var0.id_7018(var1);
     }
 
-    private boolean id_0863(class_2338 var1) {
-        if (mc.field_1687 == null) {
+    private boolean id_0863(BlockPos var1) {
+        if (mc.world == null) {
             return false;
         }
 
-        class_2338 var2 = var1.method_10084();
-        if (!mc.field_1687.method_22347(var2)) {
+        BlockPos var2 = var1.up();
+        if (!mc.world.isAir(var2)) {
             return false;
         }
 
-        class_238 var3 = new class_238(
-            var2.method_10263(), var2.method_10264(), var2.method_10260(), var2.method_10263() + 1.0, var2.method_10264() + 2.0, var2.method_10260() + 1.0
+        Box var3 = new Box(
+            var2.getX(), var2.getY(), var2.getZ(), var2.getX() + 1.0, var2.getY() + 2.0, var2.getZ() + 1.0
         );
-        List var4 = mc.field_1687.method_8335(null, var3);
+        List var4 = mc.world.getOtherEntities(null, var3);
         return var4.isEmpty();
     }
 
-    private boolean id_7018(class_2338 var1) {
-        if (mc.field_1687 == null) {
+    private boolean id_7018(BlockPos var1) {
+        if (mc.world == null) {
             return false;
         }
 
-        class_2680 var2 = mc.field_1687.method_8320(var1);
-        return var2.method_27852(class_2246.field_10540) || var2.method_27852(class_2246.field_9987);
+        BlockState var2 = mc.world.getBlockState(var1);
+        return var2.isOf(Blocks.OBSIDIAN) || var2.isOf(Blocks.BEDROCK);
     }
 
     private static long id_8869() {
         return System.currentTimeMillis();
     }
 
-    private static float id_11507(class_746 var0) {
-        return var0.method_36455();
+    private static float id_11507(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
-    private static float Cls_669(class_746 var0) {
-        return var0.method_36455();
+    private static float Cls_669(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
-    private static int id_3145(class_640 var0) {
-        return var0.method_2959();
+    private static int id_3145(PlayerListEntry var0) {
+        return var0.getLatency();
     }
 
     private static String[] id_0388(String var0) {
@@ -167,12 +167,12 @@ public class CrystalOptimizerModule extends ModuleBase {
         return var0.id_6058();
     }
 
-    private static boolean id_11511(CrystalOptimizerModule var0, class_1297 var1) {
+    private static boolean id_11511(CrystalOptimizerModule var0, Entity var1) {
         return var0.id_7035(var1);
     }
 
     private static float id_5743(float var0) {
-        return class_3532.method_15374(var0);
+        return MathHelper.sin(var0);
     }
 
     private static String id_10952(String var0, int var1, int var2, int var3) {
@@ -189,14 +189,14 @@ public class CrystalOptimizerModule extends ModuleBase {
         return new String(var4);
     }
 
-    private void id_6441(class_3965 var1) {
-        if (this.id_0007() && mc.field_1724 != null && mc.field_1687 != null) {
+    private void id_6441(BlockHitResult var1) {
+        if (this.id_0007() && mc.player != null && mc.world != null) {
             this.id_11501 = true;
 
             try {
-                class_1269 var2 = mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, var1);
-                if (var2.method_23665()) {
-                    mc.field_1724.method_6104(class_1268.field_5808);
+                ActionResult var2 = mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, var1);
+                if (var2.isAccepted()) {
+                    mc.player.swingHand(Hand.MAIN_HAND);
                     this.id_4109 = System.currentTimeMillis();
                 }
             } finally {
@@ -209,11 +209,11 @@ public class CrystalOptimizerModule extends ModuleBase {
     }
 
     private static float id_5666(float var0) {
-        return class_3532.method_15362(var0);
+        return MathHelper.cos(var0);
     }
 
-    private static float id_11512(class_746 var0) {
-        return var0.method_36454();
+    private static float id_11512(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
     public static CrystalOptimizerModule id_2618() {
@@ -228,16 +228,16 @@ public class CrystalOptimizerModule extends ModuleBase {
         return var0.id_0175();
     }
 
-    private static float id_11514(class_746 var0) {
-        return var0.method_36454();
+    private static float id_11514(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
     private static void id_1813() {
         Cls_834.id_0022();
     }
 
-    private static boolean id_5270(class_1799 var0, class_1792 var1) {
-        return var0.method_31574(var1);
+    private static boolean id_5270(ItemStack var0, Item var1) {
+        return var0.isOf(var1);
     }
 
     private void id_11505(Cls_235 var1) {
@@ -245,17 +245,17 @@ public class CrystalOptimizerModule extends ModuleBase {
             throw null;
         }
 
-        if (var1.id_4797() == mc.field_1724) {
+        if (var1.id_4797() == mc.player) {
             this.Cls_368(false);
         }
     }
 
     private boolean id_1477() {
-        return mc.field_1765 instanceof class_3966 var1 && this.id_7035(var1.method_17782());
+        return mc.crosshairTarget instanceof EntityHitResult var1 && this.id_7035(var1.getEntity());
     }
 
     private void id_11506(Cls_265 var1) {
-        if (this.id_0007() && mc.field_1724 != null && !this.id_4313 && this.id_7035(var1.id_5242())) {
+        if (this.id_0007() && mc.player != null && !this.id_4313 && this.id_7035(var1.id_5242())) {
             if (this.id_1344 >= this.id_3882()) {
                 var1.id_4322();
             } else {
@@ -274,26 +274,26 @@ public class CrystalOptimizerModule extends ModuleBase {
         }
     }
 
-    public class_1269 id_11517(class_1657 var1, class_1268 var2, class_3965 var3) {
-        if (this.id_0007() && var1 == mc.field_1724 && !this.id_11501 && this.id_11500.id_0179()) {
-            class_1799 var4 = var1.method_5998(var2);
-            if (!id_5270(var4, class_1802.field_8301)) {
-                return class_1269.field_5811;
+    public ActionResult id_11517(PlayerEntity var1, Hand var2, BlockHitResult var3) {
+        if (this.id_0007() && var1 == mc.player && !this.id_11501 && this.id_11500.id_0179()) {
+            ItemStack var4 = var1.getStackInHand(var2);
+            if (!id_5270(var4, Items.END_CRYSTAL)) {
+                return ActionResult.PASS;
             }
 
             if (this.id_1344 >= this.id_3882()) {
-                return class_1269.field_5814;
+                return ActionResult.FAIL;
             }
 
-            class_2338 var5 = var3.method_17777();
-            return (class_1269)(id_3396(this, var5) && this.id_0863(var5) ? class_1269.field_5811 : class_1269.field_5814);
+            BlockPos var5 = var3.getBlockPos();
+            return (ActionResult)(id_3396(this, var5) && this.id_0863(var5) ? ActionResult.PASS : ActionResult.FAIL);
         } else {
-            return class_1269.field_5811;
+            return ActionResult.PASS;
         }
     }
 
     private boolean id_1658() {
-        return mc.field_1724 != null && mc.field_1687 != null && !this.Cls_110;
+        return mc.player != null && mc.world != null && !this.Cls_110;
     }
 
     private void id_11503(Cls_024 var1) {
@@ -303,7 +303,7 @@ public class CrystalOptimizerModule extends ModuleBase {
     private void id_1868() {
         long var1 = id_8869();
         if (var1 - this.id_7376 >= Math.round(this.id_6004.id_0175())) {
-            class_1297 var3 = this.id_8593();
+            Entity var3 = this.id_8593();
             if (var3 != null) {
                 if (this.id_8688.id_0179() && this.id_1344 >= 1) {
                     this.id_11516(var3);
@@ -312,8 +312,8 @@ public class CrystalOptimizerModule extends ModuleBase {
                 this.id_4313 = true;
 
                 try {
-                    mc.field_1761.method_2918(mc.field_1724, var3);
-                    mc.field_1724.method_6104(class_1268.field_5808);
+                    mc.interactionManager.attackEntity(mc.player, var3);
+                    mc.player.swingHand(Hand.MAIN_HAND);
                 } finally {
                     this.id_4313 = false;
                 }
@@ -327,9 +327,9 @@ public class CrystalOptimizerModule extends ModuleBase {
     private void id_7339() {
         long var1 = System.currentTimeMillis();
         if (var1 - this.id_4109 >= Math.round(this.id_11498.id_0175())) {
-            class_3965 var3 = this.id_0413();
+            BlockHitResult var3 = this.id_0413();
             if (var3 != null) {
-                class_2338 var4 = var3.method_17777();
+                BlockPos var4 = var3.getBlockPos();
                 if (this.id_7018(var4) && this.id_0863(var4)) {
                     this.Cls_110 = true;
                     this.id_10439.schedule(() -> this.id_11518(var3), 10L, TimeUnit.MILLISECONDS);
@@ -338,16 +338,16 @@ public class CrystalOptimizerModule extends ModuleBase {
         }
     }
 
-    private class_3965 id_0413() {
-        class_243 var1 = mc.field_1724.method_33571();
-        class_243 var2 = this.id_11519();
-        return mc.field_1687
-            .method_17742(new class_3959(var1, var1.method_1019(var2.method_1021(4.5)), class_3960.field_17559, class_242.field_1348, mc.field_1724));
+    private BlockHitResult id_0413() {
+        Vec3d var1 = mc.player.getEyePos();
+        Vec3d var2 = this.id_11519();
+        return mc.world
+            .raycast(new RaycastContext(var1, var1.add(var2.multiply(4.5)), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
     }
 
-    private class_1297 id_8593() {
-        if (mc.field_1765 instanceof class_3966 var1) {
-            class_1297 var5 = var1.method_17782();
+    private Entity id_8593() {
+        if (mc.crosshairTarget instanceof EntityHitResult var1) {
+            Entity var5 = var1.getEntity();
             if (id_11511(this, var5)) {
                 return var5;
             }
@@ -356,15 +356,15 @@ public class CrystalOptimizerModule extends ModuleBase {
         return null;
     }
 
-    private boolean id_7035(class_1297 var1) {
-        return var1 instanceof class_1511 && this.id_7787.id_0179();
+    private boolean id_7035(Entity var1) {
+        return var1 instanceof EndCrystalEntity && this.id_7787.id_0179();
     }
 
-    private void id_11518(class_3965 var1) {
+    private void id_11518(BlockHitResult var1) {
         mc.execute(() -> this.id_6441(var1));
     }
 
-    private class_243 id_11519() {
+    private Vec3d id_11519() {
         float var1 = 0.0F;
         float var2 = 0.0F;
         float var3 = 0.0F;
@@ -378,11 +378,11 @@ public class CrystalOptimizerModule extends ModuleBase {
 
         var1 = 0.017453292F;
         var2 = 3.1415927F;
-        var3 = class_3532.method_15362(-id_11512(mc.field_1724) * var1 - var2);
-        var4 = id_5743(-id_11514(mc.field_1724) * var1 - var2);
-        var5 = -id_5666(-id_11507(mc.field_1724) * var1);
-        var6 = class_3532.method_15374(-Cls_669(mc.field_1724) * var1);
-        return new class_243(var4 * var5, var6, var3 * var5).method_1029();
+        var3 = MathHelper.cos(-id_11512(mc.player) * var1 - var2);
+        var4 = id_5743(-id_11514(mc.player) * var1 - var2);
+        var5 = -id_5666(-id_11507(mc.player) * var1);
+        var6 = MathHelper.sin(-Cls_669(mc.player) * var1);
+        return new Vec3d(var4 * var5, var6, var3 * var5).normalize();
     }
 
     private int id_3882() {
@@ -409,35 +409,35 @@ public class CrystalOptimizerModule extends ModuleBase {
         throw null;
     }
 
-    private void id_11516(class_1297 var1) {
+    private void id_11516(Entity var1) {
         if (!Cls_834.id_0021()) {
             id_1813();
         }
 
-        var1.method_31472();
-        var1.method_31745(class_5529.field_26998);
-        var1.method_36209();
+        var1.discard();
+        var1.setRemoved(RemovalReason.KILLED);
+        var1.onRemoved();
     }
 
     private void id_8282() {
         if (this.id_0007() && this.id_1658()) {
-            if (mc.field_1690.field_1886.method_1434()) {
+            if (mc.options.attackKey.isPressed()) {
                 this.id_8232++;
             } else {
                 this.id_8232 = 0;
             }
 
             if (this.id_8232 <= 2) {
-                if (!mc.field_1690.field_1904.method_1434() && !mc.field_1690.field_1886.method_1434()) {
+                if (!mc.options.useKey.isPressed() && !mc.options.attackKey.isPressed()) {
                     this.id_1344 = 0;
                 }
 
                 if (this.id_1344 < this.id_3882()) {
-                    if (this.id_1477() && mc.field_1690.field_1886.method_1434()) {
+                    if (this.id_1477() && mc.options.attackKey.isPressed()) {
                         this.id_1868();
                     }
 
-                    if (this.id_11500.id_0179() && mc.field_1724.method_6047().method_31574(class_1802.field_8301) && mc.field_1690.field_1904.method_1434()) {
+                    if (this.id_11500.id_0179() && mc.player.getMainHandStack().isOf(Items.END_CRYSTAL) && mc.options.useKey.isPressed()) {
                         this.id_7339();
                     }
                 }

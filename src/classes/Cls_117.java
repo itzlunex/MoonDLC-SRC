@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_117 {
     public static Color id_2397(Color var0, Color var1) {
@@ -68,12 +68,12 @@ public class Cls_117 {
         int var2 = var0 >> 16 & 0xFF;
         int var3 = var0 >> 8 & 0xFF;
         int var4 = var0 & 0xFF;
-        int var5 = class_3532.method_15340(var1, 0, 255);
+        int var5 = MathHelper.clamp(var1, 0, 255);
         return var5 << 24 | var2 << 16 | var3 << 8 | var4;
     }
 
     public static Color id_2404(Color var0, Color var1, float var2) {
-        float var3 = 1.0F - class_3532.method_15363(var2, 0.0F, 1.0F);
+        float var3 = 1.0F - MathHelper.clamp(var2, 0.0F, 1.0F);
         int var4 = var0.getRed();
         int var5 = var0.getGreen();
         int var6 = var0.getBlue();
@@ -107,7 +107,7 @@ public class Cls_117 {
     }
 
     public static int Cls_417(int var0, float var1) {
-        int var2 = class_3532.method_15340((int)((var0 >> 16 & 0xFF) * var1), 0, 255);
+        int var2 = MathHelper.clamp((int)((var0 >> 16 & 0xFF) * var1), 0, 255);
         int var3 = var0 >> 8 & 0xFF;
         int var4 = var0 & 0xFF;
         int var5 = var0 >> 24 & 0xFF;
@@ -115,7 +115,7 @@ public class Cls_117 {
     }
 
     public static int Cls_620(int var0, int var1, float var2) {
-        float var3 = 1.0F - class_3532.method_15363(var2, 0.0F, 1.0F);
+        float var3 = 1.0F - MathHelper.clamp(var2, 0.0F, 1.0F);
         int var4 = var0 >> 24 & 0xFF;
         int var5 = var0 >> 16 & 0xFF;
         int var6 = var0 >> 8 & 0xFF;
@@ -132,7 +132,7 @@ public class Cls_117 {
     }
 
     public static Color id_2408(Color var0, int var1) {
-        return new Color(var0.getRed(), var0.getGreen(), var0.getBlue(), class_3532.method_15340(var1, 0, 255));
+        return new Color(var0.getRed(), var0.getGreen(), var0.getBlue(), MathHelper.clamp(var1, 0, 255));
     }
 
     public static int id_2407(int var0, int var1, float var2, float var3) {

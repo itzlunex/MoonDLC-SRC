@@ -3,23 +3,23 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import net.minecraft.class_1304;
-import net.minecraft.class_1656;
-import net.minecraft.class_1802;
-import net.minecraft.class_2596;
-import net.minecraft.class_2828;
-import net.minecraft.class_2846;
-import net.minecraft.class_2848;
-import net.minecraft.class_2879;
-import net.minecraft.class_310;
-import net.minecraft.class_634;
-import net.minecraft.class_6373;
-import net.minecraft.class_6374;
-import net.minecraft.class_746;
-import net.minecraft.class_2828.class_2829;
-import net.minecraft.class_2828.class_2830;
-import net.minecraft.class_2828.class_2831;
-import net.minecraft.class_2848.class_2849;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.player.PlayerAbilities;
+import net.minecraft.item.Items;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
+import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.network.packet.s2c.common.CommonPingS2CPacket;
+import net.minecraft.network.packet.c2s.common.CommonPongC2SPacket;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGround;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.LookAndOnGround;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 
 @ModuleInfo(name = "Disabler", category = ModuleCategory.id_2774, desc = "Packet and movement spoofs for specific anticheats")
 public class DisablerModule extends ModuleBase {
@@ -69,9 +69,9 @@ public class DisablerModule extends ModuleBase {
         this.id_0786 = 0L;
         this.id_8709 = 0L;
         this.id_3165 = 0L;
-        if (mc.field_1724 != null) {
-            this.id_6374 = id_8732(mc.field_1724).field_7478;
-            this.id_8724 = mc.field_1724.method_31549().field_7479;
+        if (mc.player != null) {
+            this.id_6374 = id_8732(mc.player).allowFlying;
+            this.id_8724 = mc.player.getAbilities().flying;
         }
     }
 
@@ -82,9 +82,9 @@ public class DisablerModule extends ModuleBase {
         }
 
         id_8733(this);
-        if (mc.field_1724 != null) {
-            id_8734(mc.field_1724).field_7478 = this.id_6374;
-            Cls_703(mc.field_1724).field_7479 = this.id_8724;
+        if (mc.player != null) {
+            id_8734(mc.player).allowFlying = this.id_6374;
+            Cls_703(mc.player).flying = this.id_8724;
         }
     }
 
@@ -105,24 +105,24 @@ public class DisablerModule extends ModuleBase {
         return !this.id_4089.id_0179();
     }
 
-    private class_2596 id_8735(class_2828 var1) {
-        float var2 = this.id_8719.id_0328() ? var1.method_12271(mc.field_1724.method_36454()) + this.id_0090.id_0175() : 0.0F;
-        float var3 = this.id_8719.id_0328() ? var1.method_12270(mc.field_1724.method_36455()) : 0.0F;
-        return (class_2596)(var1.method_36171()
-            ? new class_2830(
-                var1.method_12269(mc.field_1724.method_23317()),
-                var1.method_12268(mc.field_1724.method_23318()),
-                var1.method_12274(mc.field_1724.method_23321()),
+    private Packet id_8735(PlayerMoveC2SPacket var1) {
+        float var2 = this.id_8719.id_0328() ? var1.getYaw(mc.player.getYaw()) + this.id_0090.id_0175() : 0.0F;
+        float var3 = this.id_8719.id_0328() ? var1.getPitch(mc.player.getPitch()) : 0.0F;
+        return (Packet)(var1.changesPosition()
+            ? new Full(
+                var1.getX(mc.player.getX()),
+                var1.getY(mc.player.getY()),
+                var1.getZ(mc.player.getZ()),
                 var2,
                 var3,
-                var1.method_12273(),
-                mc.field_1724.field_5976
+                var1.isOnGround(),
+                mc.player.horizontalCollision
             )
-            : new class_2831(var2, var3, var1.method_12273(), mc.field_1724.field_5976));
+            : new LookAndOnGround(var2, var3, var1.isOnGround(), mc.player.horizontalCollision));
     }
 
-    private static class_1656 Cls_703(class_746 var0) {
-        return var0.method_31549();
+    private static PlayerAbilities Cls_703(ClientPlayerEntity var0) {
+        return var0.getAbilities();
     }
 
     private void id_8736() {
@@ -141,7 +141,7 @@ public class DisablerModule extends ModuleBase {
                 id_0672 var4 = (id_0672)var3.next();
                 if (var1 >= var4.id_8738) {
                     if (id_3747(mc) != null) {
-                        id_8739(id_8740(mc), new class_6374(var4.id_8741));
+                        id_8739(id_8740(mc), new CommonPongC2SPacket(var4.id_8741));
                     }
 
                     var3.remove();
@@ -155,38 +155,38 @@ public class DisablerModule extends ModuleBase {
     }
 
     private void id_8728(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            if (this.Cls_695.id_0179() && mc.field_1724.method_24828()) {
-                double var2 = Math.floor(mc.field_1724.method_23317()) + 0.5;
-                double var4 = Math.floor(mc.field_1724.method_23321()) + 0.5;
-                mc.field_1724.method_5814(var2, mc.field_1724.method_23318(), var4);
+        if (mc.player != null && mc.world != null) {
+            if (this.Cls_695.id_0179() && mc.player.isOnGround()) {
+                double var2 = Math.floor(mc.player.getX()) + 0.5;
+                double var4 = Math.floor(mc.player.getZ()) + 0.5;
+                mc.player.setPosition(var2, mc.player.getY(), var4);
             }
 
             if (this.id_8717.id_0179()) {
-                mc.field_1724.method_31549().field_7478 = true;
+                mc.player.getAbilities().allowFlying = true;
             }
 
             if (this.id_8721.id_0179()
-                && mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833)
-                && !mc.field_1724.method_24828()
+                && mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)
+                && !mc.player.isOnGround()
                 && System.currentTimeMillis() - this.id_0786 >= (250L)) {
-                if (mc.method_1562() != null) {
-                    mc.method_1562().method_52787(new class_2848(mc.field_1724, class_2849.field_12982));
+                if (mc.getNetworkHandler() != null) {
+                    mc.getNetworkHandler().sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_FALL_FLYING));
                 }
 
                 this.id_0786 = System.currentTimeMillis();
             }
 
             if (this.id_8722.id_0179() && System.currentTimeMillis() - this.id_8709 >= (200L)) {
-                if (mc.method_1562() != null) {
-                    mc.method_1562()
-                        .method_52787(
-                            new class_2829(
-                                mc.field_1724.method_23317(),
-                                mc.field_1724.method_23318() - 0.05,
-                                mc.field_1724.method_23321(),
+                if (mc.getNetworkHandler() != null) {
+                    mc.getNetworkHandler()
+                        .sendPacket(
+                            new PositionAndOnGround(
+                                mc.player.getX(),
+                                mc.player.getY() - 0.05,
+                                mc.player.getZ(),
                                 false,
-                                mc.field_1724.field_5976
+                                mc.player.horizontalCollision
                             )
                         );
                 }
@@ -195,21 +195,21 @@ public class DisablerModule extends ModuleBase {
             }
 
             if (this.id_8723.id_0179() && System.currentTimeMillis() - this.id_3165 >= (450L)) {
-                if (mc.method_1562() != null) {
-                    mc.method_1562()
-                        .method_52787(
-                            new class_2829(
-                                mc.field_1724.method_23317(),
-                                mc.field_1724.method_23318() + 0.03,
-                                mc.field_1724.method_23321(),
+                if (mc.getNetworkHandler() != null) {
+                    mc.getNetworkHandler()
+                        .sendPacket(
+                            new PositionAndOnGround(
+                                mc.player.getX(),
+                                mc.player.getY() + 0.03,
+                                mc.player.getZ(),
                                 false,
-                                mc.field_1724.field_5976
+                                mc.player.horizontalCollision
                             )
                         );
-                    mc.method_1562()
-                        .method_52787(
-                            new class_2829(
-                                mc.field_1724.method_23317(), mc.field_1724.method_23318(), mc.field_1724.method_23321(), false, mc.field_1724.field_5976
+                    mc.getNetworkHandler()
+                        .sendPacket(
+                            new PositionAndOnGround(
+                                mc.player.getX(), mc.player.getY(), mc.player.getZ(), false, mc.player.horizontalCollision
                             )
                         );
                 }
@@ -224,33 +224,33 @@ public class DisablerModule extends ModuleBase {
     }
 
     private void id_8725(Cls_261 var1) {
-        if (!var1.id_4319() && mc.field_1724 != null) {
-            if (this.id_8715.id_0179() && var1.id_1704() instanceof class_6373 var3) {
+        if (!var1.id_4319() && mc.player != null) {
+            if (this.id_8715.id_0179() && var1.id_1704() instanceof CommonPingS2CPacket var3) {
                 BacktrackModule var4 = BacktrackModule.id_4392();
                 if (var4.id_0007() && (var4.id_4372() || var4.id_4332())) {
                     return;
                 }
 
-                this.id_3833.add(new id_0672(var3.method_36950(), System.currentTimeMillis() + (long)this.id_8716.id_0175()));
+                this.id_3833.add(new id_0672(var3.getParameter(), System.currentTimeMillis() + (long)this.id_8716.id_0175()));
                 var1.id_4322();
             }
         }
     }
 
     private void Cls_070(Cls_729 var1) {
-        if (mc.field_1724 != null) {
-            class_2596 var2 = var1.id_2280();
-            if (this.Cls_050.id_0179() && var2 instanceof class_2879) {
+        if (mc.player != null) {
+            Packet var2 = var1.id_2280();
+            if (this.Cls_050.id_0179() && var2 instanceof HandSwingC2SPacket) {
                 var1.id_4322();
-            } else if (this.id_8713.id_0179() && var2 instanceof class_2846) {
+            } else if (this.id_8713.id_0179() && var2 instanceof PlayerActionC2SPacket) {
                 var1.id_4322();
-            } else if (this.id_8714.id_0179() && var2 instanceof class_2848 var3 && var3.method_12365() == class_2849.field_12981) {
+            } else if (this.id_8714.id_0179() && var2 instanceof ClientCommandC2SPacket var3 && var3.getMode() == Mode.START_SPRINTING) {
                 var1.id_4322();
             } else {
-                if (this.id_4089.id_0179() && var2 instanceof class_2828 var6 && var6.method_36172()) {
+                if (this.id_4089.id_0179() && var2 instanceof PlayerMoveC2SPacket var6 && var6.changesLook()) {
                     var1.id_4322();
-                    if (mc.method_1562() != null) {
-                        mc.method_1562().method_52787(this.id_8735(var6));
+                    if (mc.getNetworkHandler() != null) {
+                        mc.getNetworkHandler().sendPacket(this.id_8735(var6));
                     }
                 }
             }
@@ -265,12 +265,12 @@ public class DisablerModule extends ModuleBase {
         return System.currentTimeMillis();
     }
 
-    private static class_634 id_3747(class_310 var0) {
-        return var0.method_1562();
+    private static ClientPlayNetworkHandler id_3747(MinecraftClient var0) {
+        return var0.getNetworkHandler();
     }
 
-    private static class_1656 id_8734(class_746 var0) {
-        return var0.method_31549();
+    private static PlayerAbilities id_8734(ClientPlayerEntity var0) {
+        return var0.getAbilities();
     }
 
     private static String[] ju0jg2er(String var0) {
@@ -292,16 +292,16 @@ public class DisablerModule extends ModuleBase {
         }
 
         for (id_0672 var2 : this.id_3833) {
-            if (mc.method_1562() != null) {
-                id_3612(mc).method_52787(new class_6374(var2.id_8741));
+            if (mc.getNetworkHandler() != null) {
+                id_3612(mc).sendPacket(new CommonPongC2SPacket(var2.id_8741));
             }
         }
 
         this.id_3833.clear();
     }
 
-    private static class_634 id_3612(class_310 var0) {
-        return var0.method_1562();
+    private static ClientPlayNetworkHandler id_3612(MinecraftClient var0) {
+        return var0.getNetworkHandler();
     }
 
     private static String id_8743(String var0, int var1, int var2, int var3) {
@@ -314,8 +314,8 @@ public class DisablerModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_634 id_8740(class_310 var0) {
-        return var0.method_1562();
+    private static ClientPlayNetworkHandler id_8740(MinecraftClient var0) {
+        return var0.getNetworkHandler();
     }
 
     private static void id_8737(DisablerModule var0) {
@@ -335,8 +335,8 @@ public class DisablerModule extends ModuleBase {
         return var1;
     }
 
-    private static class_1656 id_8732(class_746 var0) {
-        return var0.method_31549();
+    private static PlayerAbilities id_8732(ClientPlayerEntity var0) {
+        return var0.getAbilities();
     }
 
     private static boolean id_5623() {
@@ -347,7 +347,7 @@ public class DisablerModule extends ModuleBase {
         return Cls_834.id_0021();
     }
 
-    private static void id_8739(class_634 var0, class_2596 var1) {
-        var0.method_52787(var1);
+    private static void id_8739(ClientPlayNetworkHandler var0, Packet var1) {
+        var0.sendPacket(var1);
     }
 }

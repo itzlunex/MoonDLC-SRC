@@ -1,17 +1,17 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.UUID;
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_661 {
     public final UUID id_5060;
     public final String id_5022;
-    public final class_243 id_5023;
+    public final Vec3d id_5023;
     public final float id_2073;
     public final float id_5024;
     public final boolean id_5021;
 
-    public Cls_661(UUID uuid, String name, class_243 position, float width, float height, boolean friend) {
+    public Cls_661(UUID uuid, String name, Vec3d position, float width, float height, boolean friend) {
         this.id_5060 = uuid;
         this.id_5022 = name;
         this.id_5023 = position;
@@ -41,7 +41,7 @@ public final class Cls_661 {
         return java.util.Objects.hash(this.id_5060, this.id_5022, this.id_5023, this.id_2073, this.id_5024, this.id_5021);
     }
 
-    public class_243 position() {
+    public Vec3d position() {
         return this.id_5023;
     }
 

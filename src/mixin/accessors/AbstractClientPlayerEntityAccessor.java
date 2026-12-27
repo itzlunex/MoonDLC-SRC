@@ -1,9 +1,9 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_640;
+import net.minecraft.client.network.PlayerListEntry;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 public interface AbstractClientPlayerEntityAccessor {
     @Invoker("getPlayerListEntry")
-    class_640 invokeGetPlayerListEntry();
+    PlayerListEntry invokeGetPlayerListEntry();
 }

@@ -2,18 +2,18 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_2596;
-import net.minecraft.class_2680;
-import net.minecraft.class_2828;
-import net.minecraft.class_3532;
-import net.minecraft.class_746;
-import net.minecraft.class_2828.class_2830;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.block.BlockState;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
 
 @ModuleInfo(name = "NoClip", category = ModuleCategory.id_2773, desc = "Attempts to phase through blocks and desync position safely")
 public class NoClipModule extends ModuleBase {
-    private final List<class_2596> id_8163 = new CopyOnWriteArrayList<>();
+    private final List<Packet> id_8163 = new CopyOnWriteArrayList<>();
     private boolean id_9630 = false;
     private boolean id_3414 = false;
     private final Cls_255<Cls_729> id_9817 = this::Cls_316;
@@ -29,16 +29,16 @@ public class NoClipModule extends ModuleBase {
 
     @Override
     public void nc() {
-        if (!this.id_3414 && this.id_9630 && mc.field_1724 != null && mc.field_1724.field_3944 != null) {
-            double var1 = mc.field_1724.method_23317();
-            double var3 = mc.field_1724.method_23318();
-            double var5 = mc.field_1724.method_23321();
-            float var7 = id_10733(mc.field_1724);
-            float var8 = id_10734(mc.field_1724);
-            mc.field_1724
-                .field_3944
-                .method_52787(
-                    new class_2830(
+        if (!this.id_3414 && this.id_9630 && mc.player != null && mc.player.networkHandler != null) {
+            double var1 = mc.player.getX();
+            double var3 = mc.player.getY();
+            double var5 = mc.player.getZ();
+            float var7 = id_10733(mc.player);
+            float var8 = id_10734(mc.player);
+            mc.player
+                .networkHandler
+                .sendPacket(
+                    new Full(
                         var1 - 5000.0,
                         var3,
                         var5 - 5000.0,
@@ -48,17 +48,17 @@ public class NoClipModule extends ModuleBase {
                         false
                     )
                 );
-            mc.field_1724.field_3944.method_52787(new class_2830(var1, var3, var5, var7, var8, id_0300(mc.field_1724), false));
+            mc.player.networkHandler.sendPacket(new Full(var1, var3, var5, var7, var8, id_0300(mc.player), false));
         }
 
-        if (mc.field_1724 != null && mc.field_1724.field_3944 != null && !this.id_8163.isEmpty()) {
+        if (mc.player != null && mc.player.networkHandler != null && !this.id_8163.isEmpty()) {
             boolean var14 = Cls_768.id_4385;
 
             try {
                 Cls_768.id_4385 = true;
 
-                for (class_2596 var15 : this.id_8163) {
-                    mc.field_1724.field_3944.method_52787(var15);
+                for (Packet var15 : this.id_8163) {
+                    mc.player.networkHandler.sendPacket(var15);
                 }
             } finally {
                 Cls_768.id_4385 = var14;
@@ -68,12 +68,12 @@ public class NoClipModule extends ModuleBase {
         }
     }
 
-    private static float id_10733(class_746 var0) {
-        return var0.method_36454();
+    private static float id_10733(ClientPlayerEntity var0) {
+        return var0.getYaw();
     }
 
-    private static float id_10734(class_746 var0) {
-        return var0.method_36455();
+    private static float id_10734(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
     private static String[] id_10736(String var0) {
@@ -81,39 +81,39 @@ public class NoClipModule extends ModuleBase {
     }
 
     private void Cls_316(Cls_729 var1) {
-        if (mc.field_1724 != null) {
-            class_2596 var2 = var1.id_2280();
-            if (var2 instanceof class_2828) {
+        if (mc.player != null) {
+            Packet var2 = var1.id_2280();
+            if (var2 instanceof PlayerMoveC2SPacket) {
                 this.id_8163.add(var2);
                 var1.id_4322();
             }
         }
     }
 
-    private static boolean id_0300(class_746 var0) {
-        return var0.method_24828();
+    private static boolean id_0300(ClientPlayerEntity var0) {
+        return var0.isOnGround();
     }
 
     private void id_5186(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            mc.field_1724.method_18800(mc.field_1724.method_18798().field_1352, 0.0, mc.field_1724.method_18798().field_1350);
-            class_238 var2 = mc.field_1724.method_5829().method_1014(0.001);
-            int var3 = class_3532.method_15357(var2.field_1323);
-            int var4 = class_3532.method_15357(var2.field_1322);
-            int var5 = class_3532.method_15357(var2.field_1321);
-            int var6 = class_3532.method_15357(var2.field_1320);
-            int var7 = class_3532.method_15357(var2.field_1325);
-            int var8 = class_3532.method_15357(var2.field_1324);
+        if (mc.player != null && mc.world != null) {
+            mc.player.setVelocity(mc.player.getVelocity().x, 0.0, mc.player.getVelocity().z);
+            Box var2 = mc.player.getBoundingBox().expand(0.001);
+            int var3 = MathHelper.floor(var2.minX);
+            int var4 = MathHelper.floor(var2.minY);
+            int var5 = MathHelper.floor(var2.minZ);
+            int var6 = MathHelper.floor(var2.maxX);
+            int var7 = MathHelper.floor(var2.maxY);
+            int var8 = MathHelper.floor(var2.maxZ);
             long var9 = 0L;
             long var11 = 0L;
 
             for (int var13 = var3; var13 <= var6; var13++) {
                 for (int var14 = var4; var14 <= var7; var14++) {
                     for (int var15 = var5; var15 <= var8; var15++) {
-                        class_2338 var16 = new class_2338(var13, var14, var15);
-                        class_2680 var17 = mc.field_1687.method_8320(var16);
+                        BlockPos var16 = new BlockPos(var13, var14, var15);
+                        BlockState var17 = mc.world.getBlockState(var16);
                         var9++;
-                        if (var17.method_51367()) {
+                        if (var17.isSolid()) {
                             var11++;
                         }
                     }
@@ -123,15 +123,15 @@ public class NoClipModule extends ModuleBase {
             boolean var27 = var11 == 0L;
             boolean var28 = var11 > 0L && var11 < var9;
             if (!this.id_9630 && var28) {
-                double var29 = mc.field_1724.method_23317();
-                double var30 = mc.field_1724.method_23318();
-                double var19 = mc.field_1724.method_23321();
-                float var21 = mc.field_1724.method_36454();
-                float var22 = mc.field_1724.method_36455();
-                boolean var23 = mc.field_1724.method_24828();
+                double var29 = mc.player.getX();
+                double var30 = mc.player.getY();
+                double var19 = mc.player.getZ();
+                float var21 = mc.player.getYaw();
+                float var22 = mc.player.getPitch();
+                boolean var23 = mc.player.isOnGround();
 
                 for (int var24 = 0; var24 < 2; var24++) {
-                    mc.field_1724.field_3944.method_52787(new class_2830(var29, var30, var19, var21, var22, var23, false));
+                    mc.player.networkHandler.sendPacket(new Full(var29, var30, var19, var21, var22, var23, false));
                 }
 
                 this.id_9630 = true;

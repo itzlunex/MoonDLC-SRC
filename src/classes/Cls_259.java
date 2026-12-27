@@ -3,7 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.Color;
 import java.nio.ByteBuffer;
 import java.util.Objects;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_259 {
     public static final Cls_259 id_4219 = new Cls_259(255, 255, 255, 1.0F);
@@ -22,10 +22,10 @@ public class Cls_259 {
     private static final ByteBuffer id_5161 = ByteBuffer.allocateDirect(4);
 
     public Cls_259(int var1, int var2, int var3, float var4) {
-        var1 = class_3532.method_15340(var1, 0, 255);
-        var2 = class_3532.method_15340(var2, 0, 255);
-        var3 = class_3532.method_15340(var3, 0, 255);
-        var4 = class_3532.method_15363(var4, 0.0F, 255.0F);
+        var1 = MathHelper.clamp(var1, 0, 255);
+        var2 = MathHelper.clamp(var2, 0, 255);
+        var3 = MathHelper.clamp(var3, 0, 255);
+        var4 = MathHelper.clamp(var4, 0.0F, 255.0F);
         this.id_5158 = var1;
         this.id_5159 = var2;
         this.id_3131 = var3;
@@ -33,10 +33,10 @@ public class Cls_259 {
     }
 
     public Cls_259(int var1, int var2, int var3, int var4) {
-        var1 = class_3532.method_15340(var1, 0, 255);
-        var2 = class_3532.method_15340(var2, 0, 255);
-        var3 = class_3532.method_15340(var3, 0, 255);
-        var4 = class_3532.method_15340(var4, 0, 255);
+        var1 = MathHelper.clamp(var1, 0, 255);
+        var2 = MathHelper.clamp(var2, 0, 255);
+        var3 = MathHelper.clamp(var3, 0, 255);
+        var4 = MathHelper.clamp(var4, 0, 255);
         this.id_5158 = var1;
         this.id_5159 = var2;
         this.id_3131 = var3;
@@ -56,7 +56,7 @@ public class Cls_259 {
     }
 
     public Cls_259 id_5166(float var1) {
-        var1 = class_3532.method_15363(var1, 0.0F, 1.0F);
+        var1 = MathHelper.clamp(var1, 0.0F, 1.0F);
         return new Cls_259(
             (int)(this.id_5158 + (255.0F - this.id_5158) * var1), (int)(this.id_5159 + (255.0F - this.id_5159) * var1), (int)(this.id_3131 + (255.0F - this.id_3131) * var1), this.id_5160
         );
@@ -239,7 +239,7 @@ public class Cls_259 {
     }
 
     public Cls_259 id_5178(float var1) {
-        var1 = class_3532.method_15363(var1, 0.0F, 1.0F);
+        var1 = MathHelper.clamp(var1, 0.0F, 1.0F);
         return new Cls_259((int)(this.id_5158 * (1.0F - var1)), (int)(this.id_5159 * (1.0F - var1)), (int)(this.id_3131 * (1.0F - var1)), this.id_5160);
     }
 

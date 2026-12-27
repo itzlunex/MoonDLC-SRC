@@ -1,23 +1,23 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -151,20 +151,20 @@ public final class WorldParticlesModule extends ModuleBase {
 
     private void id_6626(Cls_657 var1) {
         if (!this.id_7220.isEmpty()) {
-            class_4184 var2 = var1.id_2095();
+            Camera var2 = var1.id_2095();
             if (var2 != null) {
-                class_243 var3 = var2.method_19326();
-                float var4 = (float)Math.toRadians(-var2.method_19330());
-                float var5 = (float)Math.toRadians(var2.method_19329());
-                Matrix4f var6 = var1.id_0335().method_23760().method_23761();
-                float var7 = class_3532.method_15374(var4);
-                float var8 = class_3532.method_15362(var4);
-                float var9 = class_3532.method_15374(var5);
-                float var10 = class_3532.method_15362(var5);
+                Vec3d var3 = var2.getPos();
+                float var4 = (float)Math.toRadians(-var2.getYaw());
+                float var5 = (float)Math.toRadians(var2.getPitch());
+                Matrix4f var6 = var1.id_0335().peek().getPositionMatrix();
+                float var7 = MathHelper.sin(var4);
+                float var8 = MathHelper.cos(var4);
+                float var9 = MathHelper.sin(var5);
+                float var10 = MathHelper.cos(var5);
                 int var11 = this.Cls_231();
                 long var12 = System.currentTimeMillis();
                 RenderSystem.enableBlend();
-                RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+                RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
                 RenderSystem.enableDepthTest();
                 RenderSystem.depthMask(false);
                 RenderSystem.disableCull();
@@ -190,7 +190,7 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private static void id_7231(
-        class_287 var0,
+        BufferBuilder var0,
         Matrix4f var1,
         double var2,
         double var4,
@@ -208,7 +208,7 @@ public final class WorldParticlesModule extends ModuleBase {
         float var17 = (var14 & 255) / 255.0F;
         float var18 = (var14 >>> (24) & 255)
             / 255.0F;
-        float var19 = class_3532.method_15374(var13);
+        float var19 = MathHelper.sin(var13);
         float var20 = id_7233(var13);
         id_7234(var0, var1, var2, var4, var6, -var12, var12, var8, var9, var10, var11, var19, var20, 0.0F, 1.0F, var15, var16, var17, var18);
         id_7235(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, var19, var20, 1.0F, 1.0F, var15, var16, var17, var18);
@@ -243,7 +243,7 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private void id_7237() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             try {
                 int var1 = Math.round(this.id_7205.id_0175());
                 this.id_3171(var1);
@@ -255,17 +255,17 @@ public final class WorldParticlesModule extends ModuleBase {
                 double var12 = this.id_7208.id_0175();
                 double var14 = this.Cls_831.id_0175();
                 int var16 = Math.max(20, Math.round(this.id_7207.id_0175() * 20.0F));
-                class_243 var17 = mc.field_1724.method_19538();
+                Vec3d var17 = mc.player.getPos();
                 Iterator var18 = this.id_7220.iterator();
 
                 while (var18.hasNext()) {
                     Cls_629 var19 = (Cls_629)var18.next();
                     if (var19.id_7240(
-                        mc.field_1687,
-                        mc.field_1724,
-                        var17.field_1352,
-                        var17.field_1351,
-                        var17.field_1350,
+                        mc.world,
+                        mc.player,
+                        var17.x,
+                        var17.y,
+                        var17.z,
                         var4,
                         var6,
                         var8,
@@ -298,7 +298,7 @@ public final class WorldParticlesModule extends ModuleBase {
         return !this.id_0666.id_0328();
     }
 
-    private void id_7241(class_243 var1, int var2) {
+    private void id_7241(Vec3d var1, int var2) {
         double var4 = 0.0;
         double var6 = 0.0;
         double var8 = 0.0;
@@ -318,13 +318,13 @@ public final class WorldParticlesModule extends ModuleBase {
             var8 = var3.nextDouble(0.0, 6.283185307179586);
             var10 = this.id_1087.id_0175();
             var12 = var3.nextDouble(0.0, 6.283185307179586);
-            var14 = var1.field_1352 + Math.cos(var8) * var6;
-            var16 = var1.field_1351
+            var14 = var1.x + Math.cos(var8) * var6;
+            var16 = var1.y
                 + var3.nextDouble(
                     2.0,
                     this.id_7044.id_0175() + 2.0
                 );
-            var18 = var1.field_1350 + Math.sin(var8) * var6;
+            var18 = var1.z + Math.sin(var8) * var6;
             var20 = Math.cos(var12) * var10;
             var22 = var3.nextDouble(
                 -var10 * 0.25,
@@ -388,9 +388,9 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private void id_7230(
-        class_2960 var1,
+        Identifier var1,
         float var2,
-        class_243 var3,
+        Vec3d var3,
         Matrix4f var4,
         float var5,
         float var6,
@@ -401,18 +401,18 @@ public final class WorldParticlesModule extends ModuleBase {
         Cls_137 var12,
         float var13
     ) {
-        RenderSystem.setShader(class_10142.field_53880);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderTexture(0, var1);
-        class_287 var14 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        BufferBuilder var14 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
         for (Cls_629 var16 : this.id_7220) {
             if (var12 == null || var16.id_7249 == var12) {
                 float var17 = var16.id_7250() * var13;
                 if (!(var17 <= 0.01F)) {
-                    double var18 = id_7251(var16.id_4410, var16.id_5695, var2) - var3.field_1352;
-                    double var20 = id_7251(var16.id_1885, var16.id_4241, var2) - var3.field_1351;
-                    double var22 = id_7251(var16.Cls_277, var16.Cls_750, var2) - var3.field_1350;
-                    float var24 = 0.92F + 0.08F * class_3532.method_15374(var16.id_7252 * 0.22F + var16.Cls_358);
+                    double var18 = id_7251(var16.id_4410, var16.id_5695, var2) - var3.x;
+                    double var20 = id_7251(var16.id_1885, var16.id_4241, var2) - var3.y;
+                    double var22 = id_7251(var16.Cls_277, var16.Cls_750, var2) - var3.z;
+                    float var24 = 0.92F + 0.08F * MathHelper.sin(var16.id_7252 * 0.22F + var16.Cls_358);
                     float var25 = this.id_7206.id_0175() * var16.id_7253 * var24 * 0.5F;
                     int var26 = this.id_0478(var9, var16, var10, var17);
                     id_7231(var14, var4, var18, var20, var22, var5, var6, var7, var8, var25, var16.id_7254, var26);
@@ -420,9 +420,9 @@ public final class WorldParticlesModule extends ModuleBase {
             }
         }
 
-        class_9801 var27 = var14.method_60794();
+        BuiltBuffer var27 = var14.endNullable();
         if (var27 != null) {
-            class_286.method_43433(var27);
+            BufferRenderer.drawWithGlobalProgram(var27);
         }
     }
 
@@ -434,7 +434,7 @@ public final class WorldParticlesModule extends ModuleBase {
         }
 
         int var11 = var6 >>> 24 & (255);
-        int var8 = class_3532.method_15340(id_5254(var11 * var5), 0, 255);
+        int var8 = MathHelper.clamp(id_5254(var11 * var5), 0, 255);
         int var15 = var8 << 24 | var6 & (16777215);
         if (Cls_834.id_0661() == 0) {
             var15 ^= 65244;
@@ -448,7 +448,7 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private static float id_7233(float var0) {
-        return class_3532.method_15362(var0);
+        return MathHelper.cos(var0);
     }
 
     private static Cls_137 id_7245(WorldParticlesModule var0, ThreadLocalRandom var1) {
@@ -478,7 +478,7 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private static void id_7234(
-        class_287 var0,
+        BufferBuilder var0,
         Matrix4f var1,
         double var2,
         double var4,
@@ -504,9 +504,9 @@ public final class WorldParticlesModule extends ModuleBase {
         float var25 = var23 * var12;
         float var26 = var22 * var11 + var25 * var10;
         float var27 = -var22 * var10 + var25 * var11;
-        var0.method_22918(var1, (float)var2 + var26, (float)var4 + var24, (float)var6 + var27)
-            .method_22913(var16, var17)
-            .method_22915(var18, var19, var20, var21);
+        var0.vertex(var1, (float)var2 + var26, (float)var4 + var24, (float)var6 + var27)
+            .texture(var16, var17)
+            .color(var18, var19, var20, var21);
     }
 
     private static float id_7246(ThreadLocalRandom var0, float var1, float var2) {
@@ -522,7 +522,7 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private static void id_7235(
-        class_287 var0,
+        BufferBuilder var0,
         Matrix4f var1,
         double var2,
         double var4,
@@ -550,7 +550,7 @@ public final class WorldParticlesModule extends ModuleBase {
     }
 
     private static void id_7236(
-        class_287 var0,
+        BufferBuilder var0,
         Matrix4f var1,
         double var2,
         double var4,

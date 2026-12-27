@@ -1,21 +1,21 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10055;
-import net.minecraft.class_1007;
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
-import net.minecraft.class_742;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 
 public final class Cls_761 {
-    public final class_742 id_1776;
-    public final class_1007 id_10948;
-    public final class_10055 id_7470;
-    public final class_243 id_8179;
+    public final AbstractClientPlayerEntity id_1776;
+    public final PlayerEntityRenderer id_10948;
+    public final PlayerEntityRenderState id_7470;
+    public final Vec3d id_8179;
     public final Cls_783 id_2952;
     public final String id_10949;
     public final long Cls_249;
 
-    public Cls_761(class_742 player, class_1007 renderer, class_10055 state, class_243 position, Cls_783 target, String name, long spawnTime) {
+    public Cls_761(AbstractClientPlayerEntity player, PlayerEntityRenderer renderer, PlayerEntityRenderState state, Vec3d position, Cls_783 target, String name, long spawnTime) {
         this.id_1776 = player;
         this.id_10948 = renderer;
         this.id_7470 = state;
@@ -50,19 +50,19 @@ public final class Cls_761 {
         return java.util.Objects.hash(this.id_1776, this.id_10948, this.id_7470, this.id_8179, this.id_2952, this.id_10949, this.Cls_249);
     }
 
-    public class_243 position() {
+    public Vec3d position() {
         return this.id_8179;
     }
 
-    public class_10055 state() {
+    public PlayerEntityRenderState state() {
         return this.id_7470;
     }
 
-    public class_742 player() {
+    public AbstractClientPlayerEntity player() {
         return this.id_1776;
     }
 
-    public class_1007 renderer() {
+    public PlayerEntityRenderer renderer() {
         return this.id_10948;
     }
 
@@ -70,7 +70,7 @@ public final class Cls_761 {
         float var6 = Math.max(0.0F, (float)(var1 - this.Cls_249));
         float var7 = Math.max(0.0F, (float)var3 - var6);
         float var8 = Math.max(1.0F, var5);
-        float var9 = var5 <= 0.0F ? 1.0F : class_3532.method_15363(var6 / var8, 0.0F, 1.0F);
+        float var9 = var5 <= 0.0F ? 1.0F : MathHelper.clamp(var6 / var8, 0.0F, 1.0F);
         float var10 = var5 <= 0.0F ? 1.0F : jhbduroi8ndcgh(var7 / var8, 0.0F, 1.0F);
         return ya4z8uqhg8h9opw(Math.min(var9, var10));
     }
@@ -80,7 +80,7 @@ public final class Cls_761 {
     }
 
     private static float jhbduroi8ndcgh(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static float ya4z8uqhg8h9opw(float var0) {

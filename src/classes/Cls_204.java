@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_204 {
-    public final class_243 id_0503;
+    public final Vec3d id_0503;
     public final float Cls_633;
     public final float id_4069;
     public final float id_4070;
     public final float id_4071;
 
-    public Cls_204(class_243 position, float size, float alpha, float bodyYaw, float spinYaw) {
+    public Cls_204(Vec3d position, float size, float alpha, float bodyYaw, float spinYaw) {
         this.id_0503 = position;
         this.Cls_633 = size;
         this.id_4069 = alpha;
@@ -38,7 +38,7 @@ public final class Cls_204 {
         return java.util.Objects.hash(this.id_0503, this.Cls_633, this.id_4069, this.id_4070, this.id_4071);
     }
 
-    public class_243 position() {
+    public Vec3d position() {
         return this.id_0503;
     }
 

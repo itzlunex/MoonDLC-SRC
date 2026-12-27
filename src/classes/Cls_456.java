@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 
 public class Cls_456 {
     private long id_7085;
@@ -35,15 +35,15 @@ public class Cls_456 {
         this.id_4899 = this.id_4899 + (int)(var5 / this.id_6397);
         this.id_7085 = this.id_7085 + this.id_4899 * this.id_6397;
 
-        for (this.id_4899 = id_2347(this.id_4899, this.id_4092 ? Math.min(this.id_0428, id_7896(class_310.method_1551())) : this.id_0428); this.id_4899 > 0; this.id_4899--) {
+        for (this.id_4899 = id_2347(this.id_4899, this.id_4092 ? Math.min(this.id_0428, id_7896(MinecraftClient.getInstance())) : this.id_0428); this.id_4899 > 0; this.id_4899--) {
             for (Cls_702 var10 : var2) {
                 var10.execute();
             }
         }
     }
 
-    private static int id_7896(class_310 var0) {
-        return var0.method_47599();
+    private static int id_7896(MinecraftClient var0) {
+        return var0.getCurrentFps();
     }
 
     private static String[] id_7895(String var0) {

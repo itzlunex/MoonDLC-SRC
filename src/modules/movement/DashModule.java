@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 @ModuleInfo(name = "Dash", category = ModuleCategory.id_2773, desc = "Charges a short timer dash while sneaking")
 public final class DashModule extends ModuleBase {
@@ -32,8 +32,8 @@ public final class DashModule extends ModuleBase {
     private void id_6768() {
         this.id_6761 = this.id_6760;
         this.id_0827 = this.id_3308;
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            if (mc.field_1724.method_5715()) {
+        if (mc.player != null && mc.world != null) {
+            if (mc.player.isSneaking()) {
                 if (this.id_6760 == 0) {
                     this.id_6762 = 3;
                 }
@@ -50,7 +50,7 @@ public final class DashModule extends ModuleBase {
                 this.id_6760 = 0;
             }
 
-            boolean var2 = this.id_6762 > 0 && mc.field_1724.method_5715();
+            boolean var2 = this.id_6762 > 0 && mc.player.isSneaking();
             if (this.id_6762 > 0) {
                 this.id_6762--;
             }
@@ -70,18 +70,18 @@ public final class DashModule extends ModuleBase {
     }
 
     private void id_5331(Cls_021 var1) {
-        if (mc.field_1724 != null && !mc.field_1690.field_1842) {
-            float var2 = class_3532.method_15363(var1.Cls_077(), 0.0F, 1.0F);
-            float var3 = class_3532.method_48781(var2, this.id_6761, this.id_6760);
-            float var4 = class_3532.method_48781(var2, this.id_0827, this.id_3308);
+        if (mc.player != null && !mc.options.hudHidden) {
+            float var2 = MathHelper.clamp(var1.Cls_077(), 0.0F, 1.0F);
+            float var3 = MathHelper.lerp(var2, this.id_6761, this.id_6760);
+            float var4 = MathHelper.lerp(var2, this.id_0827, this.id_3308);
             if (!(var3 <= 0.001F) || !(var4 <= 0.001F)) {
                 Cls_721 var5 = var1.id_0821();
                 float var6 = 70.0F;
                 float var7 = 10.0F;
-                float var8 = (mc.method_22683().method_4486() - var6) * 0.5F;
-                float var9 = mc.method_22683().method_4502() * 0.25F - var7 * 0.5F;
-                float var10 = class_3532.method_15363(var3 / 20.0F, 0.0F, 1.0F);
-                float var11 = class_3532.method_15363(var4 / 20.0F, 0.0F, 1.0F);
+                float var8 = (mc.getWindow().getScaledWidth() - var6) * 0.5F;
+                float var9 = mc.getWindow().getScaledHeight() * 0.25F - var7 * 0.5F;
+                float var10 = MathHelper.clamp(var3 / 20.0F, 0.0F, 1.0F);
+                float var11 = MathHelper.clamp(var4 / 20.0F, 0.0F, 1.0F);
                 var5.drawRect(var8, var9, var6 * var10, var7 * 0.5F, id_1378);
                 var5.drawRect(var8, var9 + var7 * 0.5F, var6 * var11, var7 * 0.5F, id_1378);
                 var5.drawRect(var8 - 1.0F, var9 - 1.0F, var6 + 2.0F, 1.0F, id_3408);

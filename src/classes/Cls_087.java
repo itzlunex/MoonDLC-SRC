@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_087 extends Cls_248 {
@@ -32,7 +32,7 @@ public class Cls_087 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
         float var2 = this.id_1773();
         List<IModule> var3 = this.id_1774(var2);
         boolean var4 = var3.isEmpty() && !this.Cls_412();
@@ -58,11 +58,11 @@ public class Cls_087 extends Cls_248 {
             }
 
             this.Cls_700 = this.id_1776(this.Cls_700, var28, var2, 24.0F);
-            var1.method_22903();
+            var1.push();
             float var29 = var5;
-            var1.method_46416(var7 + var6 / 2.0F, var8 + this.Cls_700 / 2.0F, 0.0F);
-            var1.method_22905(var29, var29, 1.0F);
-            var1.method_46416(-(var7 + var6 / 2.0F), -(var8 + this.Cls_700 / 2.0F), 0.0F);
+            var1.translate(var7 + var6 / 2.0F, var8 + this.Cls_700 / 2.0F, 0.0F);
+            var1.scale(var29, var29, 1.0F);
+            var1.translate(-(var7 + var6 / 2.0F), -(var8 + this.Cls_700 / 2.0F), 0.0F);
             Cls_373.id_1779(var1, var7, var8, var6, this.Cls_700, var5);
             Cls_373.id_0044(var1, var7, var8, var6, 16.0F, Cls_373.id_1780, 0.35F, var5);
             Cls_373.id_1781(var1, var7 + 1.0F, var8 + 16.0F, var6 - 2.0F, var5);
@@ -98,7 +98,7 @@ public class Cls_087 extends Cls_248 {
                 }
             }
 
-            var1.method_22909();
+            var1.pop();
             this.id_1768().setWidth(var6);
             this.id_1768().setHeight(this.Cls_700);
         }
@@ -134,7 +134,7 @@ public class Cls_087 extends Cls_248 {
     }
 
     private float id_1796() {
-        return mc.method_22683() == null ? 180.0F : Math.max(84.0F, mc.method_22683().method_4486() - this.id_1768().getX() - 8.0F);
+        return mc.getWindow() == null ? 180.0F : Math.max(84.0F, mc.getWindow().getScaledWidth() - this.id_1768().getX() - 8.0F);
     }
 
     private List<IModule> id_1774(float var1) {

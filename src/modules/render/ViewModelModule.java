@@ -1,31 +1,31 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10156;
-import net.minecraft.class_10366;
-import net.minecraft.class_1306;
-import net.minecraft.class_276;
-import net.minecraft.class_284;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_408;
-import net.minecraft.class_4587;
-import net.minecraft.class_5944;
-import net.minecraft.class_6367;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKey;
+import com.mojang.blaze3d.systems.ProjectionType;
+import net.minecraft.util.Arm;
+import net.minecraft.client.gl.Framebuffer;
+import net.minecraft.client.gl.GlUniform;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gl.ShaderProgram;
+import net.minecraft.client.gl.SimpleFramebuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fStack;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "View Model", category = ModuleCategory.Cls_213, desc = "Click and drag first-person 3D items directly in chat to adjust their position and size")
 public final class ViewModelModule extends ModuleBase {
-    public static Cls_733 id_3361 = new Cls_733(us.movy.moondlc.Moondlc.id("hand_drag_outline"), class_290.field_1576);
-    private static class_10156 id_10740 = id_3361.id_10025;
+    public static Cls_733 id_3361 = new Cls_733(us.movy.moondlc.Moondlc.id("hand_drag_outline"), VertexFormats.POSITION_COLOR);
+    private static ShaderProgramKey id_10740 = id_3361.id_10025;
     public final Cls_366 id_9904 = this.id_0599("Right X", 0.0F);
     public final Cls_366 id_10882 = this.id_0599("Right Y", 0.0F);
     public final Cls_366 id_8529 = this.id_0599("Right Z", 0.0F);
@@ -38,8 +38,8 @@ public final class ViewModelModule extends ModuleBase {
     private Cls_785 id_10885;
     private float id_7373;
     private float id_9478;
-    private class_6367 Cls_323;
-    private class_6367 id_9908;
+    private SimpleFramebuffer Cls_323;
+    private SimpleFramebuffer id_9908;
     private final Cls_255<Cls_551> id_10717 = this::id_10886;
     private final Cls_255<Cls_435> id_10887 = this::id_10888;
     private final Cls_255<Cls_538> id_7876 = this::id_10889;
@@ -59,11 +59,11 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private boolean Cls_655() {
-        return id_10898(this) && mc.field_1724 != null && mc.field_1755 instanceof class_408;
+        return id_10898(this) && mc.player != null && mc.currentScreen instanceof ChatScreen;
     }
 
-    private static class_284 id_0496(class_5944 var0, String var1) {
-        return var0.method_34582(var1);
+    private static GlUniform id_0496(ShaderProgram var0, String var1) {
+        return var0.getUniform(var1);
     }
 
     public boolean Cls_445() {
@@ -74,9 +74,9 @@ public final class ViewModelModule extends ModuleBase {
         return this.id_0007() && this.Cls_655() && this.id_10885 != null;
     }
 
-    private void id_10899(class_5944 var1, String var2, float var3, float var4, float var5, float var6) {
-        if (var1.method_34582(var2) != null) {
-            var1.method_34582(var2).method_35657(var3, var4, var5, var6);
+    private void id_10899(ShaderProgram var1, String var2, float var3, float var4, float var5, float var6) {
+        if (var1.getUniform(var2) != null) {
+            var1.getUniform(var2).set(var3, var4, var5, var6);
         }
     }
 
@@ -100,33 +100,33 @@ public final class ViewModelModule extends ModuleBase {
         throw null;
     }
 
-    public void id_10901(class_4587 var1, class_1306 var2) {
+    public void id_10901(MatrixStack var1, Arm var2) {
         if (this.id_0007()) {
-            float var3 = (var2 == class_1306.field_6183 ? this.id_10108 : this.id_2474).id_1840();
-            float var4 = var2 == class_1306.field_6183 ? 1.0F : -1.0F;
+            float var3 = (var2 == Arm.RIGHT ? this.id_10108 : this.id_2474).id_1840();
+            float var4 = var2 == Arm.RIGHT ? 1.0F : -1.0F;
             float var5 = var4 * 0.56F;
             float var6 = -0.52F;
             float var7 = -0.72F;
-            if (var2 == class_1306.field_6183) {
-                var1.method_46416(this.id_9904.id_1840(), this.id_10882.id_1840(), this.id_8529.id_1840());
+            if (var2 == Arm.RIGHT) {
+                var1.translate(this.id_9904.id_1840(), this.id_10882.id_1840(), this.id_8529.id_1840());
             } else {
-                var1.method_46416(-this.Cls_497.id_1840(), this.id_7771.id_1840(), this.Cls_473.id_1840());
+                var1.translate(-this.Cls_497.id_1840(), this.id_7771.id_1840(), this.Cls_473.id_1840());
             }
 
-            var1.method_46416(var5, var6, var7);
-            var1.method_22905(var3, var3, var3);
-            var1.method_46416(-var5, -var6, -var7);
+            var1.translate(var5, var6, var7);
+            var1.scale(var3, var3, var3);
+            var1.translate(-var5, -var6, -var7);
         }
     }
 
-    private void id_10902(class_276 var1, int var2, int var3) {
-        var1.method_1235(true);
+    private void id_10902(Framebuffer var1, int var2, int var3) {
+        var1.beginWrite(true);
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         RenderSystem.disableDepthTest();
-        RenderSystem.setShaderTexture(0, this.Cls_323.method_30277());
-        RenderSystem.setShaderTexture(1, this.Cls_323.method_30278());
-        class_5944 var4 = RenderSystem.setShader(id_10740);
+        RenderSystem.setShaderTexture(0, this.Cls_323.getColorAttachment());
+        RenderSystem.setShaderTexture(1, this.Cls_323.getDepthAttachment());
+        ShaderProgram var4 = RenderSystem.setShader(id_10740);
         if (var4 != null) {
             this.id_10903(var4, "Resolution", var2, var3);
             this.id_10899(var4, "GlowColor", 1.0F, 1.0F, 1.0F, 0.95F);
@@ -169,7 +169,7 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private void id_10891(Cls_024 var1) {
-        if (!(mc.field_1755 instanceof class_408)) {
+        if (!(mc.currentScreen instanceof ChatScreen)) {
             this.id_10897();
         }
     }
@@ -180,12 +180,12 @@ public final class ViewModelModule extends ModuleBase {
         }
 
         if (this.Cls_445()) {
-            class_276 var1 = mc.method_1522();
+            Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
-                this.id_10907(var1.field_1482, var1.field_1481);
+                this.id_10907(var1.textureWidth, var1.textureHeight);
                 id_9185(this.id_9908, true);
-                var1.method_1237(this.id_9908.field_1482, this.id_9908.field_1481);
-                var1.method_1235(true);
+                var1.draw(this.id_9908.textureWidth, this.id_9908.textureHeight);
+                var1.beginWrite(true);
             }
         }
     }
@@ -196,7 +196,7 @@ public final class ViewModelModule extends ModuleBase {
 
     private void id_10888(Cls_435 var1) {
         if (this.Cls_655()) {
-            Cls_785 var2 = var1.id_1817() >= mc.method_22683().method_4486() * 0.5F ? Cls_785.id_3929 : Cls_785.id_10908;
+            Cls_785 var2 = var1.id_1817() >= mc.getWindow().getScaledWidth() * 0.5F ? Cls_785.id_3929 : Cls_785.id_10908;
             if (var1.id_1928() == 2) {
                 this.id_10909(var2);
                 this.id_10897();
@@ -216,26 +216,26 @@ public final class ViewModelModule extends ModuleBase {
         }
 
         if (id_10911(this)) {
-            class_276 var1 = mc.method_1522();
+            Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
-                int var2 = var1.field_1482;
-                int var3 = var1.field_1481;
+                int var2 = var1.textureWidth;
+                int var3 = var1.textureHeight;
                 id_8113(this, var2, var3);
-                this.Cls_323.method_1235(true);
+                this.Cls_323.beginWrite(true);
                 id_2524(var1, var2, var3);
                 id_10912(this.Cls_323, var1);
-                var1.method_1235(true);
+                var1.beginWrite(true);
                 this.id_10902(var1, var2, var3);
             }
         }
     }
 
     private void id_10893(Cls_376 var1) {
-        if (this.Cls_655() && mc.field_1755 instanceof class_408) {
+        if (this.Cls_655() && mc.currentScreen instanceof ChatScreen) {
             float var2 = this.id_10824();
             Cls_785 var3 = this.id_10885 != null
                 ? this.id_10885
-                : (var2 >= mc.method_22683().method_4486() * 0.5F ? Cls_785.id_3929 : Cls_785.id_10908);
+                : (var2 >= mc.getWindow().getScaledWidth() * 0.5F ? Cls_785.id_3929 : Cls_785.id_10908);
             float var4 = Math.signum((float)var1.id_6432());
             if (var4 != 0.0F) {
                 Cls_366 var5 = this.id_8887(var3);
@@ -292,40 +292,40 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private float id_10905() {
-        return (float)(mc.field_1729.method_1604() * mc.method_22683().method_4502() / Math.max(1, mc.method_22683().method_4507()));
+        return (float)(mc.mouse.getY() * mc.getWindow().getScaledHeight() / Math.max(1, mc.getWindow().getHeight()));
     }
 
-    private void Cls_299(class_5944 var1, String var2, float var3) {
-        if (var1.method_34582(var2) != null) {
+    private void Cls_299(ShaderProgram var1, String var2, float var3) {
+        if (var1.getUniform(var2) != null) {
             id_1751(id_0496(var1, var2), var3);
         }
     }
 
     private float id_10824() {
-        return (float)(mc.field_1729.method_1603() * mc.method_22683().method_4486() / Math.max(1, mc.method_22683().method_4480()));
+        return (float)(mc.mouse.getX() * mc.getWindow().getScaledWidth() / Math.max(1, mc.getWindow().getWidth()));
     }
 
     private void id_3831(int var1, int var2) {
         Matrix4fStack var3 = RenderSystem.getModelViewStack();
         var3.pushMatrix();
         var3.identity();
-        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0F, var1, var2, 0.0F, -1000.0F, 1000.0F), class_10366.field_54954);
+        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(0.0F, var1, var2, 0.0F, -1000.0F, 1000.0F), ProjectionType.ORTHOGRAPHIC);
         Matrix4f var4 = new Matrix4f();
-        class_287 var5 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
-        var5.method_22918(var4, 0.0F, 0.0F, 0.0F).method_39415(-1);
-        var5.method_22918(var4, 0.0F, var2, 0.0F).method_39415(-1);
-        var5.method_22918(var4, var1, var2, 0.0F).method_39415(-1);
-        var5.method_22918(var4, var1, 0.0F, 0.0F).method_39415(-1);
-        class_286.method_43433(var5.method_60800());
+        BufferBuilder var5 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        var5.vertex(var4, 0.0F, 0.0F, 0.0F).color(-1);
+        var5.vertex(var4, 0.0F, var2, 0.0F).color(-1);
+        var5.vertex(var4, var1, var2, 0.0F).color(-1);
+        var5.vertex(var4, var1, 0.0F, 0.0F).color(-1);
+        BufferRenderer.drawWithGlobalProgram(var5.end());
         var3.popMatrix();
     }
 
-    private void id_10059(class_6367 var1) {
-        id_10916(var1.method_30277());
+    private void id_10059(SimpleFramebuffer var1) {
+        id_10916(var1.getColorAttachment());
         GlStateManager._texParameter(3553, 10241, id_10917(155664, 28));
         id_2027(3553, 10240, 9729);
-        if (var1.method_30278() != -1) {
-            id_10026(var1.method_30278());
+        if (var1.getDepthAttachment() != -1) {
+            id_10026(var1.getDepthAttachment());
             GlStateManager._texParameter(3553, id_4870(268436096, 4), 9729);
             GlStateManager._texParameter(3553, 10240, 9729);
         }
@@ -333,11 +333,11 @@ public final class ViewModelModule extends ModuleBase {
         GlStateManager._bindTexture(0);
     }
 
-    private class_6367 id_5791(class_6367 var1, int var2, int var3, boolean var4) {
+    private SimpleFramebuffer id_5791(SimpleFramebuffer var1, int var2, int var3, boolean var4) {
         if (var1 == null) {
-            var1 = new class_6367(var2, var3, var4);
-        } else if (var1.field_1482 != var2 || var1.field_1481 != var3) {
-            var1.method_1234(var2, var3);
+            var1 = new SimpleFramebuffer(var2, var3, var4);
+        } else if (var1.textureWidth != var2 || var1.textureHeight != var3) {
+            var1.resize(var2, var3);
         }
 
         id_10918(this, var1);
@@ -353,14 +353,14 @@ public final class ViewModelModule extends ModuleBase {
         this.id_9908 = this.id_5791(this.id_9908, var1, var2, false);
     }
 
-    private void id_10903(class_5944 var1, String var2, float var3, float var4) {
+    private void id_10903(ShaderProgram var1, String var2, float var3, float var4) {
         if (!Cls_834.id_0021()) {
             id_4101();
             throw null;
         }
 
-        if (var1.method_34582(var2) != null) {
-            var1.method_34582(var2).method_1255(var3, var4);
+        if (var1.getUniform(var2) != null) {
+            var1.getUniform(var2).set(var3, var4);
         }
     }
 
@@ -376,9 +376,9 @@ public final class ViewModelModule extends ModuleBase {
         this.id_9908 = null;
     }
 
-    private void id_10921(class_6367 var1) {
+    private void id_10921(SimpleFramebuffer var1) {
         if (var1 != null) {
-            var1.method_1238();
+            var1.delete();
         }
     }
 
@@ -431,12 +431,12 @@ public final class ViewModelModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static void id_9185(class_6367 var0, boolean var1) {
-        var0.method_1235((boolean)var1);
+    private static void id_9185(SimpleFramebuffer var0, boolean var1) {
+        var0.beginWrite((boolean)var1);
     }
 
-    private static void id_10912(class_6367 var0, class_276 var1) {
-        var0.method_29329(var1);
+    private static void id_10912(SimpleFramebuffer var0, Framebuffer var1) {
+        var0.copyDepthFrom(var1);
     }
 
     private static boolean id_4551() {
@@ -447,15 +447,15 @@ public final class ViewModelModule extends ModuleBase {
         return Cls_834.id_0021();
     }
 
-    private static class_6367 id_5816(ViewModelModule var0, class_6367 var1, int var2, int var3, boolean var4) {
+    private static SimpleFramebuffer id_5816(ViewModelModule var0, SimpleFramebuffer var1, int var2, int var3, boolean var4) {
         return var0.id_5791(var1, var2, var3, var4);
     }
 
-    private static void id_2524(class_276 var0, int var1, int var2) {
-        var0.method_1237(var1, var2);
+    private static void id_2524(Framebuffer var0, int var1, int var2) {
+        var0.draw(var1, var2);
     }
 
-    private static void id_10918(ViewModelModule var0, class_6367 var1) {
+    private static void id_10918(ViewModelModule var0, SimpleFramebuffer var1) {
         var0.id_10059(var1);
     }
 
@@ -496,8 +496,8 @@ public final class ViewModelModule extends ModuleBase {
         return var1;
     }
 
-    private static void id_1751(class_284 var0, float var1) {
-        var0.method_1251(var1);
+    private static void id_1751(GlUniform var0, float var1) {
+        var0.set(var1);
     }
 
     private static void id_10026(int var0) {
@@ -533,7 +533,7 @@ public final class ViewModelModule extends ModuleBase {
         var0.id_2628(var1);
     }
 
-    private static void id_10920(ViewModelModule var0, class_6367 var1) {
+    private static void id_10920(ViewModelModule var0, SimpleFramebuffer var1) {
         var0.id_10921(var1);
     }
 

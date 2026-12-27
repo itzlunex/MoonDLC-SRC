@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
@@ -13,8 +13,8 @@ public final class Cls_074 implements Cls_079 {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
 
-    public static void id_0244(class_4587 var0, float var1, float var2, float var3, float var4) {
-        Matrix4f var5 = var0.method_23760().method_23761();
+    public static void id_0244(MatrixStack var0, float var1, float var2, float var3, float var4) {
+        Matrix4f var5 = var0.peek().getPositionMatrix();
         Cls_612 var6 = new Cls_612(var1, var2, var3, var4).id_1510(var5);
         id_1511(var6);
     }
@@ -60,7 +60,7 @@ public final class Cls_074 implements Cls_079 {
     }
 
     @Deprecated
-    public static void id_1520(float var0, float var1, float var2, float var3, class_4587 var4) {
+    public static void id_1520(float var0, float var1, float var2, float var3, MatrixStack var4) {
         if (var4 != null) {
             id_0244(var4, var0, var1, var2, var3);
         } else {
@@ -88,8 +88,8 @@ public final class Cls_074 implements Cls_079 {
     }
 
     private static void id_1519(Cls_612 var0) {
-        int var1 = Cls_182.method_4506();
-        double var2 = Cls_182.method_4495();
+        int var1 = Cls_182.getFramebufferHeight();
+        double var2 = Cls_182.getScaleFactor();
         float var4 = var0.id_1523 * (float)var2;
         float var5 = var0.id_1524 * (float)var2;
         float var6 = (var0.id_1523 + var0.id_1525) * (float)var2;

@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-import net.minecraft.class_1923;
-import net.minecraft.class_2338;
+import net.minecraft.util.math.ChunkPos;
+import net.minecraft.util.math.BlockPos;
 
 public class Cls_363 {
     private static final Map<Object, Object> id_6365 = new java.util.concurrent.ConcurrentHashMap<>();
@@ -27,7 +27,7 @@ public class Cls_363 {
                 return null;
             }
 
-            long var5 = class_2338.method_10064(var0, var1, var2);
+            long var5 = BlockPos.asLong(var0, var1, var2);
             return id_6369(var5, var4, var1, var3);
         } else {
             id_6370();
@@ -35,10 +35,10 @@ public class Cls_363 {
         }
     }
 
-    public static void id_0174(class_1923 var0, float var1) {
+    public static void id_0174(ChunkPos var0, float var1) {
         AnimationModule var2 = AnimationModule.id_3934();
         if (var2 != null && var2.id_0007() && id_1902(var2)) {
-            id_6365.put(Cls_139(var0.method_8324()), System.currentTimeMillis());
+            id_6365.put(Cls_139(var0.toLong()), System.currentTimeMillis());
         }
     }
 
@@ -82,7 +82,7 @@ public class Cls_363 {
         return var0.id_0007();
     }
 
-    public static Float Cls_819(class_1923 var0) {
+    public static Float Cls_819(ChunkPos var0) {
         return null;
     }
 
@@ -140,16 +140,16 @@ public class Cls_363 {
         }
     }
 
-    public static Float id_6381(class_2338 var0) {
+    public static Float id_6381(BlockPos var0) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         AnimationModule var1 = id_6164();
         if (var1 != null && id_6373(var1) && var1.id_3935()) {
-            long var2 = new class_1923(var0.method_10263() >> 4, id_6382(var0) >> 4).method_8324();
+            long var2 = new ChunkPos(var0.getX() >> 4, id_6382(var0) >> 4).toLong();
             Long var4 = (Long)id_6365.get(var2);
-            return var4 == null ? null : id_6369(id_6383(var0), var4, var0.method_10264(), var1);
+            return var4 == null ? null : id_6369(id_6383(var0), var4, var0.getY(), var1);
         } else {
             id_6384();
             return null;
@@ -164,16 +164,16 @@ public class Cls_363 {
         return System.currentTimeMillis();
     }
 
-    private static int id_6382(class_2338 var0) {
-        return var0.method_10260();
+    private static int id_6382(BlockPos var0) {
+        return var0.getZ();
     }
 
     private static Long id_6377(long var0) {
         return var0;
     }
 
-    private static long id_6383(class_2338 var0) {
-        return var0.method_10063();
+    private static long id_6383(BlockPos var0) {
+        return var0.asLong();
     }
 
     private static boolean id_1902(AnimationModule var0) {

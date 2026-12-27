@@ -1,27 +1,27 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_293;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.VertexFormat;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 
 public abstract class Cls_289 {
     protected static Cls_289 id_4361;
-    protected class_287 id_5497;
+    protected BufferBuilder id_5497;
 
-    public Cls_289(class_293 var1) {
-        this.id_5497 = RenderSystem.renderThreadTesselator().method_60827(class_5596.field_27382, var1);
+    public Cls_289(VertexFormat var1) {
+        this.id_5497 = RenderSystem.renderThreadTesselator().begin(DrawMode.QUADS, var1);
         id_4361 = this;
     }
 
     public abstract void Cls_668();
 
     protected void Cls_782() {
-        class_9801 var1 = this.id_5497.method_60794();
+        BuiltBuffer var1 = this.id_5497.endNullable();
         if (var1 != null) {
-            class_286.method_43433(var1);
+            BufferRenderer.drawWithGlobalProgram(var1);
         }
     }
 
@@ -29,7 +29,7 @@ public abstract class Cls_289 {
         return id_4361;
     }
 
-    public class_287 Cls_392() {
+    public BufferBuilder Cls_392() {
         return this.id_5497;
     }
 }

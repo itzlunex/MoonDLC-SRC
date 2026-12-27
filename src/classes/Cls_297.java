@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10185;
-import net.minecraft.class_744;
+import net.minecraft.util.PlayerInput;
+import net.minecraft.client.input.Input;
 
 public final class Cls_297 {
     private boolean id_5198;
@@ -18,11 +18,11 @@ public final class Cls_297 {
         this(var1 > 0.0F, var1 < 0.0F, var2 > 0.0F, var2 < 0.0F);
     }
 
-    public Cls_297(class_10185 var1) {
-        this(var1.comp_3159(), var1.comp_3160(), var1.comp_3161(), var1.comp_3162());
+    public Cls_297(PlayerInput var1) {
+        this(var1.forward(), var1.backward(), var1.left(), var1.right());
     }
 
-    public Cls_297(class_744 var1) {
+    public Cls_297(Input var1) {
         this(((Cls_692)var1).id_5538());
     }
 

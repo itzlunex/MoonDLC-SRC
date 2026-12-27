@@ -1,11 +1,11 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2596;
+import net.minecraft.network.packet.Packet;
 
 public class id_2179 {
-    public class_2596<?> id_4384;
+    public Packet<?> id_4384;
 
-    public id_2179(class_2596<?> packet) {
+    public id_2179(Packet<?> packet) {
         this.id_4384 = packet;
     }
 }

@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_437;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.Screen;
 
 public enum Cls_126 {
     INSTANCE;
@@ -20,8 +20,8 @@ public enum Cls_126 {
         return INSTANCE;
     }
 
-    public static class_2960 id(String var0) {
-        return class_2960.method_60655("moondlc", var0);
+    public static Identifier id(String var0) {
+        return Identifier.of("moondlc", var0);
     }
 
     public void init() {
@@ -53,14 +53,14 @@ public enum Cls_126 {
 
     private static void loadShadersIfReady() {
         try {
-            if (class_310.method_1551().method_62887() != null) {
+            if (MinecraftClient.getInstance().getShaderLoader() != null) {
                 Cls_461.id_2661();
             }
         } catch (RuntimeException var3) {
         }
     }
 
-    public class_437 createMenuScreen() {
+    public Screen createMenuScreen() {
         Cls_716 var1 = null;
 
         hb3f4qkzh(this);

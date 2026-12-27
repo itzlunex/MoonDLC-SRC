@@ -7,12 +7,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.class_1934;
-import net.minecraft.class_268;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
-import net.minecraft.class_640;
-import net.minecraft.class_742;
+import net.minecraft.world.GameMode;
+import net.minecraft.scoreboard.Team;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 
 public class Cls_698 extends Cls_248 {
     private final Cls_456 id_1259 = new Cls_456(false);
@@ -50,7 +50,7 @@ public class Cls_698 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
         float var2 = this.id_1773();
         List<Cls_608> var3 = this.id_10338(var2);
         boolean var4 = var3.isEmpty() && !this.Cls_412();
@@ -76,10 +76,10 @@ public class Cls_698 extends Cls_248 {
             }
 
             this.id_9317 = this.id_1776(this.id_9317, var26, var2, 24.0F);
-            var1.method_22903();
-            var1.method_46416(var7 + var6 / 2.0F, var8 + this.id_9317 / 2.0F, 0.0F);
-            var1.method_22905(var5, var5, 1.0F);
-            var1.method_46416(-(var7 + var6 / 2.0F), -(var8 + this.id_9317 / 2.0F), 0.0F);
+            var1.push();
+            var1.translate(var7 + var6 / 2.0F, var8 + this.id_9317 / 2.0F, 0.0F);
+            var1.scale(var5, var5, 1.0F);
+            var1.translate(-(var7 + var6 / 2.0F), -(var8 + this.id_9317 / 2.0F), 0.0F);
             Cls_373.id_1779(var1, var7, var8, var6, this.id_9317, var5);
             Cls_373.id_0044(var1, var7, var8, var6, 16.0F, Cls_373.id_1780, 0.35F, var5);
             Cls_373.id_1781(var1, var7 + 1.0F, var8 + 16.0F, var6 - 2.0F, var5);
@@ -93,10 +93,10 @@ public class Cls_698 extends Cls_248 {
                 if (!(var15 < 0.05F)) {
                     float var16 = var8 + 19.6F + var12;
                     float var17 = var7 + 5.0F;
-                    if (var27 && mc.method_1562() != null) {
-                        class_640 var18 = mc.method_1562().method_2874(var14.rawName());
+                    if (var27 && mc.getNetworkHandler() != null) {
+                        PlayerListEntry var18 = mc.getNetworkHandler().getPlayerListEntry(var14.rawName());
                         if (var18 != null) {
-                            class_2960 var19 = var18.method_52810().comp_1626();
+                            Identifier var19 = var18.getSkinTextures().texture();
                             float var20 = 7.5F;
                             float var21 = var17;
                             float var22 = var16 + 0.8F;
@@ -119,14 +119,14 @@ public class Cls_698 extends Cls_248 {
                 }
             }
 
-            var1.method_22909();
+            var1.pop();
             this.id_1768().setWidth(var6);
             this.id_1768().setHeight(this.id_9317);
         }
     }
 
     private List<Cls_608> id_8808() {
-        if (mc.field_1724 != null && mc.field_1724.field_3944 != null) {
+        if (mc.player != null && mc.player.networkHandler != null) {
             this.id_1259.id_7335(15, this::id_10339);
             return this.id_8025;
         } else {
@@ -147,25 +147,25 @@ public class Cls_698 extends Cls_248 {
         return var0.split("\u0003\u0018", -1);
     }
 
-    private static boolean Cls_490(String var0, class_742 var1) {
-        return var1.method_7334().getName().equals(var0);
+    private static boolean Cls_490(String var0, AbstractClientPlayerEntity var1) {
+        return var1.getGameProfile().getName().equals(var0);
     }
 
     private void id_10339() {
         ArrayList<Cls_608> var1 = new ArrayList<>();
         HashSet var2 = new HashSet();
 
-        for (class_640 var4 : mc.field_1724.field_3944.method_2880()) {
-            String var5 = var4.method_2966().getName();
+        for (PlayerListEntry var4 : mc.player.networkHandler.getPlayerList()) {
+            String var5 = var4.getProfile().getName();
             if (Cls_766.id_3208(var5)) {
-                class_268 var6 = var4.method_2955();
-                String var7 = var6 != null ? Cls_203.id_4064(var6.method_1144().getString()) : "";
+                Team var6 = var4.getScoreboardTeam();
+                String var7 = var6 != null ? Cls_203.id_4064(var6.getPrefix().getString()) : "";
                 if (Cls_815.id_7862().id_0150(var5) || this.id_9858(var7.toLowerCase())) {
                     var2.add(var5);
                     Cls_388 var8 = Cls_388.id_4819;
-                    if (var4.method_2958() == class_1934.field_9219) {
+                    if (var4.getGameMode() == GameMode.SPECTATOR) {
                         var8 = Cls_388.id_6713;
-                    } else if (mc.field_1687 != null && mc.field_1687.method_18456().stream().anyMatch(varP -> Cls_490(var5, varP))) {
+                    } else if (mc.world != null && mc.world.getPlayers().stream().anyMatch(varP -> Cls_490(var5, varP))) {
                         var8 = Cls_388.id_5676;
                     }
 

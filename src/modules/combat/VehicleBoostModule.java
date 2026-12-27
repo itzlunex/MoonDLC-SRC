@@ -23,7 +23,7 @@ public class VehicleBoostModule extends ModuleBase {
             throw null;
         }
 
-        this.id_1554 = mc.field_1724 != null && mc.field_1724.method_5765();
+        this.id_1554 = mc.player != null && mc.player.hasVehicle();
         super.nt();
     }
 
@@ -34,19 +34,19 @@ public class VehicleBoostModule extends ModuleBase {
         double var7 = 0.0;
         double var9 = 0.0;
 
-        if (mc.field_1724 != null) {
-            var2 = mc.field_1724.method_5765();
+        if (mc.player != null) {
+            var2 = mc.player.hasVehicle();
             if (!this.id_1554) {
                 this.id_1554 = var2;
                 return;
             }
 
             if (!var2) {
-                var3 = Math.toRadians(mc.field_1724.method_36454());
+                var3 = Math.toRadians(mc.player.getYaw());
                 var5 = -Math.sin(var3) * this.id_1552.id_0175();
                 var7 = this.id_1553.id_0175();
                 var9 = Math.cos(var3) * this.id_1552.id_0175();
-                mc.field_1724.method_18800(var5, var7, var9);
+                mc.player.setVelocity(var5, var7, var9);
             }
 
             this.id_1554 = var2;

@@ -1,29 +1,29 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.function.Predicate;
-import net.minecraft.class_1713;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 public abstract class Cls_500 implements Cls_412 {
     public boolean id_3379(Predicate var1) {
         return var1.test(this.Cls_184());
     }
 
-    public class_1792 id_8401() {
+    public Item id_8401() {
         return id_7539(this.Cls_184());
     }
 
     public boolean id_3381() {
-        return this.Cls_184().method_7960();
+        return this.Cls_184().isEmpty();
     }
 
     public abstract int Cls_649();
 
-    public abstract class_1799 Cls_184();
+    public abstract ItemStack Cls_184();
 
     public int id_8402() {
-        return mc.field_1724 != null && mc.field_1724.field_7512 != null ? mc.field_1724.field_7512.field_7763 : 0;
+        return mc.player != null && mc.player.currentScreenHandler != null ? mc.player.currentScreenHandler.syncId : 0;
     }
 
     public void id_6967() {
@@ -37,21 +37,21 @@ public abstract class Cls_500 implements Cls_412 {
         return var0.split("\u0006\u0016", -1);
     }
 
-    private static class_1792 id_7539(class_1799 var0) {
-        return var0.method_7909();
+    private static Item id_7539(ItemStack var0) {
+        return var0.getItem();
     }
 
-    public boolean Cls_539(class_1792 var1) {
+    public boolean Cls_539(Item var1) {
         if (!id_1490()) {
             Cls_834.id_0022();
         }
 
-        return id_8405(this).method_7909() == var1;
+        return id_8405(this).getItem() == var1;
     }
 
     public void id_8406() {
-        if (mc.field_1761 != null) {
-            mc.field_1761.method_2906(id_8407(this), this.Cls_649(), 0, class_1713.field_7790, mc.field_1724);
+        if (mc.interactionManager != null) {
+            mc.interactionManager.clickSlot(id_8407(this), this.Cls_649(), 0, SlotActionType.PICKUP, mc.player);
         }
     }
 
@@ -62,7 +62,7 @@ public abstract class Cls_500 implements Cls_412 {
         return var0.id_8402();
     }
 
-    private static class_1799 id_8405(Cls_500 var0) {
+    private static ItemStack id_8405(Cls_500 var0) {
         return var0.Cls_184();
     }
 

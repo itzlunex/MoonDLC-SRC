@@ -2,15 +2,15 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import net.minecraft.class_1297;
-import net.minecraft.class_310;
-import net.minecraft.class_9779;
+import net.minecraft.entity.Entity;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.render.RenderTickCounter;
 
 public class Cls_798 implements Cls_595 {
     private static Cls_507 id_0226 = new Cls_507();
 
-    private static class_9779 id_5586(class_310 var0) {
-        return var0.method_61966();
+    private static RenderTickCounter id_5586(MinecraftClient var0) {
+        return var0.getRenderTickCounter();
     }
 
     public static double id_1130(double var0, double var2, double var4) {
@@ -69,12 +69,12 @@ public class Cls_798 implements Cls_595 {
         Cls_834.id_0022();
     }
 
-    public static double id_6227(class_1297 var0) {
-        return id_4408(var0.field_6014 - var0.method_23317(), var0.field_5969 - var0.method_23321()) * 20.0;
+    public static double id_6227(Entity var0) {
+        return id_4408(var0.prevX - var0.getX(), var0.prevZ - var0.getZ()) * 20.0;
     }
 
     public static float id_1904(float var0, float var1, float var2) {
-        return var1 + (var2 - var1) * Math.min(var0 * id_5586(mc).method_60637(true), 1.0F);
+        return var1 + (var2 - var1) * Math.min(var0 * id_5586(mc).getTickDelta(true), 1.0F);
     }
 
     public static float id_10845(float var0) {
@@ -101,7 +101,7 @@ public class Cls_798 implements Cls_595 {
             id_11340();
         }
 
-        return (float)(var0 + (var2 - var0) * mc.method_61966().method_60637(false));
+        return (float)(var0 + (var2 - var0) * mc.getRenderTickCounter().getTickDelta(false));
     }
 
     private static double id_4408(double var0, double var2) {

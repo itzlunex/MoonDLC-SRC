@@ -9,20 +9,20 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_1011;
-import net.minecraft.class_10142;
-import net.minecraft.class_1043;
-import net.minecraft.class_2561;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_327;
-import net.minecraft.class_4597;
-import net.minecraft.class_9801;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.BuiltBuffer;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
@@ -31,7 +31,7 @@ public final class RenderFallback {
     private static final float BASE_FONT_PX = 36.0F;
     private static final int ATLAS_SIZE = 1024;
     private static boolean atlasInitAttempted = false;
-    private static class_2960 atlasTextureId = null;
+    private static Identifier atlasTextureId = null;
     private static int atlasGlId = 0;
     private static float atlasLineHeight = 36.0F;
     private static float capTopOffset = 7.0F;
@@ -61,8 +61,8 @@ public final class RenderFallback {
         }
         atlasInitAttempted = true;
         try {
-            class_310 mc = class_310.method_1551();
-            if (mc == null || mc.method_1531() == null) {
+            MinecraftClient mc = MinecraftClient.getInstance();
+            if (mc == null || mc.getTextureManager() == null) {
                 return;
             }
             Font font = new Font("Segoe UI", Font.PLAIN, (int) BASE_FONT_PX);
@@ -114,17 +114,17 @@ public final class RenderFallback {
             }
             g.dispose();
 
-            class_1011 nativeImg = new class_1011(class_1011.class_1012.field_4997, ATLAS_SIZE, ATLAS_SIZE, false);
+            NativeImage nativeImg = new NativeImage(NativeImage.Format.RGBA, ATLAS_SIZE, ATLAS_SIZE, false);
             for (int py = 0; py < ATLAS_SIZE; py++) {
                 for (int px = 0; px < ATLAS_SIZE; px++) {
-                    nativeImg.method_61941(px, py, img.getRGB(px, py));
+                    nativeImg.setColorArgb(px, py, img.getRGB(px, py));
                 }
             }
-            class_1043 tex = new class_1043(nativeImg);
-            class_2960 id = class_2960.method_60655("moondlc", "fallback_font_atlas");
-            mc.method_1531().method_4616(id, tex);
+            NativeImageBackedTexture tex = new NativeImageBackedTexture(nativeImg);
+            Identifier id = Identifier.of("moondlc", "fallback_font_atlas");
+            mc.getTextureManager().registerTexture(id, tex);
             atlasTextureId = id;
-            atlasGlId = tex.method_4624();
+            atlasGlId = tex.getGlId();
             RenderSystem.bindTexture(atlasGlId);
             GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
             GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
@@ -166,9 +166,9 @@ public final class RenderFallback {
             }
             return w;
         }
-        class_310 mc = class_310.method_1551();
-        if (mc != null && mc.field_1772 != null) {
-            return mc.field_1772.method_1727(text) * (size / 9.0F);
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc != null && mc.textRenderer != null) {
+            return mc.textRenderer.getWidth(text) * (size / 9.0F);
         }
         return clean.length() * size * 0.55F;
     }
@@ -185,9 +185,9 @@ public final class RenderFallback {
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
             RenderSystem.disableCull();
-            RenderSystem.setShader(class_10142.field_53880);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
             RenderSystem.setShaderTexture(0, atlasGlId);
-            class_287 buf = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+            BufferBuilder buf = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
             float cx = x;
             float cy = y - capTopOffset * scale;
             boolean any = false;
@@ -201,18 +201,18 @@ public final class RenderFallback {
                 if (ch != ' ') {
                     float gw = g.width * scale;
                     float gh = g.height * scale;
-                    buf.method_22918(m, cx, cy, 0.0F).method_22913(g.u0, g.v0).method_39415(color);
-                    buf.method_22918(m, cx, cy + gh, 0.0F).method_22913(g.u0, g.v1).method_39415(color);
-                    buf.method_22918(m, cx + gw, cy + gh, 0.0F).method_22913(g.u1, g.v1).method_39415(color);
-                    buf.method_22918(m, cx + gw, cy, 0.0F).method_22913(g.u1, g.v0).method_39415(color);
+                    buf.vertex(m, cx, cy, 0.0F).texture(g.u0, g.v0).color(color);
+                    buf.vertex(m, cx, cy + gh, 0.0F).texture(g.u0, g.v1).color(color);
+                    buf.vertex(m, cx + gw, cy + gh, 0.0F).texture(g.u1, g.v1).color(color);
+                    buf.vertex(m, cx + gw, cy, 0.0F).texture(g.u1, g.v0).color(color);
                     any = true;
                 }
                 cx += g.advance * scale;
             }
             if (any) {
-                class_9801 built = buf.method_60794();
+                BuiltBuffer built = buf.endNullable();
                 if (built != null) {
-                    class_286.method_43433(built);
+                    BufferRenderer.drawWithGlobalProgram(built);
                 }
             }
             RenderSystem.setShaderTexture(0, 0);
@@ -220,20 +220,20 @@ public final class RenderFallback {
             RenderSystem.disableBlend();
             return;
         }
-        class_310 mc = class_310.method_1551();
-        if (mc == null || mc.field_1772 == null || mc.method_22940() == null) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc == null || mc.textRenderer == null || mc.getBufferBuilders() == null) {
             return;
         }
         float scale = Math.max(0.1F, size / 9.0F);
         Matrix4f m = matrix != null ? new Matrix4f(matrix) : new Matrix4f();
         m.translate(x, y, 0.0F);
         m.scale(scale, scale, 1.0F);
-        class_4597.class_4598 immediate = mc.method_22940().method_23000();
-        mc.field_1772.method_27521(text, 0.0F, 0.0F, color, false, m, immediate, class_327.class_6415.field_33993, 0, 15728880);
-        immediate.method_22993();
+        VertexConsumerProvider.Immediate immediate = mc.getBufferBuilders().getEntityVertexConsumers();
+        mc.textRenderer.draw(text, 0.0F, 0.0F, color, false, m, immediate, TextRenderer.TextLayerType.NORMAL, 0, 15728880);
+        immediate.draw();
     }
 
-    public static void drawText(Matrix4f matrix, class_2561 text, float x, float y, float size, int color) {
+    public static void drawText(Matrix4f matrix, Text text, float x, float y, float size, int color) {
         if (text == null) {
             return;
         }
@@ -291,11 +291,11 @@ public final class RenderFallback {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        RenderSystem.setShader(class_10142.field_53876);
-        class_287 buf = class_289.method_1348().method_60827(class_5596.field_27381, class_290.field_1576);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        BufferBuilder buf = Tessellator.getInstance().begin(DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
         float cx = x + w * 0.5F;
         float cy = y + h * 0.5F;
-        buf.method_22918(m, cx, cy, 0.0F).method_39415(bilerpColor(0.5F, 0.5F, cTL, cBL, cBR, cTR));
+        buf.vertex(m, cx, cy, 0.0F).color(bilerpColor(0.5F, 0.5F, cTL, cBL, cBR, cTR));
 
         // Counter-clockwise perimeter: TL -> BL -> BR -> TR -> close at TL
         addCornerArc(buf, m, x, y, w, h, x + rTL, y + rTL, rTL, (float) Math.PI * 0.5F, (float) Math.PI, cTL, cBL, cBR, cTR);
@@ -305,24 +305,24 @@ public final class RenderFallback {
         // Close fan back to first perimeter vertex (x + rTL, y)
         float firstX = x + rTL;
         float firstY = y;
-        buf.method_22918(m, firstX, firstY, 0.0F).method_39415(bilerpColor((firstX - x) / w, 0.0F, cTL, cBL, cBR, cTR));
+        buf.vertex(m, firstX, firstY, 0.0F).color(bilerpColor((firstX - x) / w, 0.0F, cTL, cBL, cBR, cTR));
 
-        class_9801 built = buf.method_60794();
+        BuiltBuffer built = buf.endNullable();
         if (built != null) {
-            class_286.method_43433(built);
+            BufferRenderer.drawWithGlobalProgram(built);
         }
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
     }
 
     private static void addCornerArc(
-        class_287 buf, Matrix4f m,
+        BufferBuilder buf, Matrix4f m,
         float x, float y, float w, float h,
         float acx, float acy, float r, float startAngle, float endAngle,
         int cTL, int cBL, int cBR, int cTR
     ) {
         if (r <= 0.25F) {
-            buf.method_22918(m, acx, acy, 0.0F).method_39415(bilerpColor((acx - x) / w, (acy - y) / h, cTL, cBL, cBR, cTR));
+            buf.vertex(m, acx, acy, 0.0F).color(bilerpColor((acx - x) / w, (acy - y) / h, cTL, cBL, cBR, cTR));
             return;
         }
         for (int i = 0; i <= CORNER_SEGMENTS; i++) {
@@ -330,7 +330,7 @@ public final class RenderFallback {
             float a = startAngle + (endAngle - startAngle) * t;
             float px = acx + (float) Math.cos(a) * r;
             float py = acy - (float) Math.sin(a) * r;
-            buf.method_22918(m, px, py, 0.0F).method_39415(bilerpColor((px - x) / w, (py - y) / h, cTL, cBL, cBR, cTR));
+            buf.vertex(m, px, py, 0.0F).color(bilerpColor((px - x) / w, (py - y) / h, cTL, cBL, cBR, cTR));
         }
     }
 
@@ -356,24 +356,24 @@ public final class RenderFallback {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        RenderSystem.setShader(class_10142.field_53876);
-        class_287 buf = class_289.method_1348().method_60827(class_5596.field_27380, class_290.field_1576);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        BufferBuilder buf = Tessellator.getInstance().begin(DrawMode.TRIANGLE_STRIP, VertexFormats.POSITION_COLOR);
         addBorderCorner(buf, m, x + rTL, y + rTL, rTL, t, (float) Math.PI * 0.5F, (float) Math.PI, argb);
         addBorderCorner(buf, m, x + rBL, y + h - rBL, rBL, t, (float) Math.PI, (float) Math.PI * 1.5F, argb);
         addBorderCorner(buf, m, x + w - rBR, y + h - rBR, rBR, t, (float) Math.PI * 1.5F, (float) Math.PI * 2.0F, argb);
         addBorderCorner(buf, m, x + w - rTR, y + rTR, rTR, t, 0.0F, (float) Math.PI * 0.5F, argb);
         // Close strip
-        buf.method_22918(m, x + rTL, y, 0.0F).method_39415(argb);
-        buf.method_22918(m, x + rTL, y + t, 0.0F).method_39415(argb);
-        class_9801 built = buf.method_60794();
+        buf.vertex(m, x + rTL, y, 0.0F).color(argb);
+        buf.vertex(m, x + rTL, y + t, 0.0F).color(argb);
+        BuiltBuffer built = buf.endNullable();
         if (built != null) {
-            class_286.method_43433(built);
+            BufferRenderer.drawWithGlobalProgram(built);
         }
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
     }
 
-    private static void addBorderCorner(class_287 buf, Matrix4f m, float acx, float acy, float r, float t, float startAngle, float endAngle, int argb) {
+    private static void addBorderCorner(BufferBuilder buf, Matrix4f m, float acx, float acy, float r, float t, float startAngle, float endAngle, int argb) {
         float ir = Math.max(0.0F, r - t);
         int steps = r <= 0.25F ? 0 : CORNER_SEGMENTS;
         for (int i = 0; i <= steps; i++) {
@@ -385,8 +385,8 @@ public final class RenderFallback {
             float oy = acy - sin * r;
             float ix = acx + cos * ir;
             float iy = acy - sin * ir;
-            buf.method_22918(m, ox, oy, 0.0F).method_39415(argb);
-            buf.method_22918(m, ix, iy, 0.0F).method_39415(argb);
+            buf.vertex(m, ox, oy, 0.0F).color(argb);
+            buf.vertex(m, ix, iy, 0.0F).color(argb);
         }
     }
 
@@ -398,15 +398,15 @@ public final class RenderFallback {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
-        RenderSystem.setShader(class_10142.field_53876);
-        class_287 buf = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
-        buf.method_22918(m, x, y, 0.0F).method_39415(tl);
-        buf.method_22918(m, x, y + h, 0.0F).method_39415(bl);
-        buf.method_22918(m, x + w, y + h, 0.0F).method_39415(br);
-        buf.method_22918(m, x + w, y, 0.0F).method_39415(tr);
-        class_9801 built = buf.method_60794();
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        BufferBuilder buf = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        buf.vertex(m, x, y, 0.0F).color(tl);
+        buf.vertex(m, x, y + h, 0.0F).color(bl);
+        buf.vertex(m, x + w, y + h, 0.0F).color(br);
+        buf.vertex(m, x + w, y, 0.0F).color(tr);
+        BuiltBuffer built = buf.endNullable();
         if (built != null) {
-            class_286.method_43433(built);
+            BufferRenderer.drawWithGlobalProgram(built);
         }
         RenderSystem.enableCull();
         RenderSystem.disableBlend();

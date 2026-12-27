@@ -1,22 +1,22 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_2338;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.BlockPos;
 
 public class Cls_408 {
-    public final class_2338 id_7013;
-    public final class_1297 id_0505;
+    public final BlockPos id_7013;
+    public final Entity id_0505;
     public final int id_7014;
     public final double id_0285;
 
-    public Cls_408(class_2338 var1, int var2, double var3) {
+    public Cls_408(BlockPos var1, int var2, double var3) {
         this.id_7013 = var1;
         this.id_0505 = null;
         this.id_7014 = var2;
         this.id_0285 = var3;
     }
 
-    public Cls_408(class_1297 var1, int var2, double var3) {
+    public Cls_408(Entity var1, int var2, double var3) {
         this.id_7013 = null;
         this.id_0505 = var1;
         this.id_7014 = var2;

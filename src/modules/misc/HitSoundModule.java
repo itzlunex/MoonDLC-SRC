@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_1429;
-import net.minecraft.class_1569;
-import net.minecraft.class_1657;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.passive.AnimalEntity;
+import net.minecraft.entity.mob.Monster;
+import net.minecraft.entity.player.PlayerEntity;
 
 @ModuleInfo(name = "Hit Sound", category = ModuleCategory.id_2775, desc = "Plays a sound when you hit an entity")
 public class HitSoundModule extends ModuleBase {
@@ -32,11 +32,11 @@ public class HitSoundModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        class_1297 var2 = var1.id_0453();
-        if (var2 != null && var2 instanceof class_1309) {
-            if (!(var2 instanceof class_1657) || this.id_0446.id_0179()) {
-                if (!(var2 instanceof class_1569) || this.id_0447.id_0179()) {
-                    if (!(var2 instanceof class_1429) || this.id_0448.id_0179()) {
+        Entity var2 = var1.id_0453();
+        if (var2 != null && var2 instanceof LivingEntity) {
+            if (!(var2 instanceof PlayerEntity) || this.id_0446.id_0179()) {
+                if (!(var2 instanceof Monster) || this.id_0447.id_0179()) {
+                    if (!(var2 instanceof AnimalEntity) || this.id_0448.id_0179()) {
                         String var3;
                         if (this.id_0439.id_0328()) {
                             var3 = "sword.wav";

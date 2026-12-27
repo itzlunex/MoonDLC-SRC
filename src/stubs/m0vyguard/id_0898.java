@@ -1,13 +1,13 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1799;
+import net.minecraft.item.ItemStack;
 
 public final class id_0898 {
     private final String name;
-    private final class_1799 stack;
+    private final ItemStack stack;
     private final float time;
 
-    public id_0898(String name, class_1799 stack, float time) {
+    public id_0898(String name, ItemStack stack, float time) {
         this.name = name;
         this.stack = stack;
         this.time = time;
@@ -17,7 +17,7 @@ public final class id_0898 {
         return this.name;
     }
 
-    public class_1799 stack() {
+    public ItemStack stack() {
         return this.stack;
     }
 

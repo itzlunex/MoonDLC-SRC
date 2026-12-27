@@ -3,13 +3,13 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_746;
-import net.minecraft.class_7833;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.math.RotationAxis;
 import org.joml.Vector2f;
 import us.movy.moondlc.Moondlc;
 
@@ -58,8 +58,8 @@ public class ArrowsModule extends ModuleBase {
         );
     private float UpwardPearlModule = this.id_1271.id_0175();
     private final Map<Object, Float> id_1275 = new HashMap<>();
-    private static class_2960 id_1276 = Moondlc.id("textures/images/pointers/arrow_gps.png");
-    private static class_2960 id_1277 = Moondlc.id("textures/images/pointers/triangle.png");
+    private static Identifier id_1276 = Moondlc.id("textures/images/pointers/arrow_gps.png");
+    private static Identifier id_1277 = Moondlc.id("textures/images/pointers/triangle.png");
     private final Cls_255<Cls_021> id_1278 = this::id_1279;
     private static final int id_1280 = -1402892554;
     private static final int id_1281 = 1411271707;
@@ -70,7 +70,7 @@ public class ArrowsModule extends ModuleBase {
 
     private float id_1284(UUID var1, float var2) {
         float var3 = id_1285(this.id_1275.getOrDefault(var1, var2));
-        float var4 = class_3532.method_15393(var2 - var3);
+        float var4 = MathHelper.wrapDegrees(var2 - var3);
         float var5 = 0.08F;
         float var6 = var3 + var4 * var5;
         this.id_1275.put(var1, id_1286(var6));
@@ -81,26 +81,26 @@ public class ArrowsModule extends ModuleBase {
         return id_1270;
     }
 
-    private void id_1292(Cls_721 var1, class_1657 var2, double var3, double var5, Cls_349 var7) {
-        int var8 = mc.method_22683().method_4486();
-        int var9 = mc.method_22683().method_4502();
-        class_4587 var10 = var1.method_51448();
+    private void id_1292(Cls_721 var1, PlayerEntity var2, double var3, double var5, Cls_349 var7) {
+        int var8 = mc.getWindow().getScaledWidth();
+        int var9 = mc.getWindow().getScaledHeight();
+        MatrixStack var10 = var1.getMatrices();
         float var11 = var8 / 2.0F;
         float var12 = var9 / 2.0F;
-        float var13 = class_3532.method_15393(this.Cls_225(new Vector2f((float)var3, (float)var5)) - mc.field_1724.method_36454());
-        float var14 = this.id_1284(var2.method_5667(), var13);
-        var10.method_22903();
-        var10.method_46416(var11, var12, 0.0F);
-        var10.method_22907(class_7833.field_40718.rotationDegrees(var14));
-        var10.method_46416(-var11, -var12, 0.0F);
-        boolean var15 = Moondlc.getInstance().getFriendManager().id_0177(var2.method_5477().getString());
-        class_1309 var16 = Cls_052.id_1118();
+        float var13 = MathHelper.wrapDegrees(this.Cls_225(new Vector2f((float)var3, (float)var5)) - mc.player.getYaw());
+        float var14 = this.id_1284(var2.getUuid(), var13);
+        var10.push();
+        var10.translate(var11, var12, 0.0F);
+        var10.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var14));
+        var10.translate(-var11, -var12, 0.0F);
+        boolean var15 = Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString());
+        LivingEntity var16 = Cls_052.id_1118();
         boolean var17 = var16 == var2;
         Cls_349 var18 = var15 ? this.id_1209.id_0337() : (var17 ? this.id_1274.id_0337() : var7);
         this.id_1293(var1, var11, var12 - this.UpwardPearlModule, this.Cls_693.id_0175(), var18, false);
-        var10.method_22909();
-        String var19 = this.id_1273.id_0179() ? var2.method_5477().getString() : "";
-        String var20 = this.Cls_318.id_0179() ? String.format("%.1fm", mc.field_1724.method_5739(var2)) : "";
+        var10.pop();
+        String var19 = this.id_1273.id_0179() ? var2.getName().getString() : "";
+        String var20 = this.Cls_318.id_0179() ? String.format("%.1fm", mc.player.distanceTo(var2)) : "";
         if (!var19.isEmpty() || !var20.isEmpty()) {
             float var21 = (float)Math.toRadians(var14);
             float var22 = var11 + (float)Math.sin(var21) * (this.UpwardPearlModule + 14.0F);
@@ -120,9 +120,9 @@ public class ArrowsModule extends ModuleBase {
         double var4 = 0.0;
         float var6 = 0.0F;
 
-        if (mc.field_1724 != null) {
-            var2 = var1.x - id_1296(mc.field_1724);
-            var4 = var1.y - mc.field_1724.method_23321();
+        if (mc.player != null) {
+            var2 = var1.x - id_1296(mc.player);
+            var4 = var1.y - mc.player.getZ();
             var6 = (float)(-(Math.atan2(var2, var4) * 57.29577951308232));
         } else {
             var6 = 0.0F;
@@ -136,27 +136,27 @@ public class ArrowsModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             float var2 = this.id_1271.id_0175();
             if (this.id_1272.id_0179()) {
-                if (mc.field_1755 != null) {
+                if (mc.currentScreen != null) {
                     var2 += 110.0F;
-                } else if (mc.field_1724.method_5624()) {
+                } else if (mc.player.isSprinting()) {
                     var2 += 30.0F;
-                } else if (mc.field_1724.method_18798().method_37268() > 0.001) {
+                } else if (mc.player.getVelocity().horizontalLengthSquared() > 0.001) {
                     var2 += 15.0F;
                 }
             }
 
-            int var3 = mc.method_22683().method_4486();
-            int var4 = mc.method_22683().method_4502();
+            int var3 = mc.getWindow().getScaledWidth();
+            int var4 = mc.getWindow().getScaledHeight();
             float var5 = Math.min(var3, var4) / 2.0F - this.Cls_693.id_0175() / 2.0F - 10.0F;
             var2 = Math.min(var2, var5);
             this.UpwardPearlModule = this.UpwardPearlModule + (var2 - this.UpwardPearlModule) * 0.1F;
 
-            for (class_1657 var7 : mc.field_1687.method_18456()) {
-                if (!var7.equals(mc.field_1724)) {
-                    this.id_1292(var1.id_0821(), var7, var7.method_23317(), var7.method_23321(), this.NoClipModule.id_0337());
+            for (PlayerEntity var7 : mc.world.getPlayers()) {
+                if (!var7.equals(mc.player)) {
+                    this.id_1292(var1.id_0821(), var7, var7.getX(), var7.getZ(), this.NoClipModule.id_0337());
                 }
             }
         }
@@ -164,16 +164,16 @@ public class ArrowsModule extends ModuleBase {
 
     public void id_1293(Cls_721 var1, float var2, float var3, float var4, Cls_349 var5, boolean var6) {
         float var7 = var4 + 8.0F;
-        class_2960 var8 = var6 ? id_1277 : id_1276;
-        Cls_097.id_1298(var1.method_51448(), var8, var2 - var7 / 2.0F, var3, var7, var7, var5);
+        Identifier var8 = var6 ? id_1277 : id_1276;
+        Cls_097.id_1298(var1.getMatrices(), var8, var2 - var7 / 2.0F, var3, var7, var7, var5);
     }
 
     private static float id_1285(Float var0) {
         return var0;
     }
 
-    private static double id_1296(class_746 var0) {
-        return var0.method_23317();
+    private static double id_1296(ClientPlayerEntity var0) {
+        return var0.getX();
     }
 
     private static String id_1299(String var0, int var1, int var2, int var3) {

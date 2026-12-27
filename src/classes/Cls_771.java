@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import dev.redstones.mediaplayerinfo.IMediaSession;
-import net.minecraft.class_1044;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_771 {
@@ -14,12 +14,12 @@ public class Cls_771 {
     public Cls_771() {
     }
 
-    public class_1044 id_6006() {
+    public AbstractTexture id_6006() {
         Cls_751 var1 = Moondlc.getInstance().getMusicTracker();
         if (var1 != null) {
-            class_2960 var2 = var1.Cls_107();
+            Identifier var2 = var1.Cls_107();
             if (var2 != null) {
-                return class_310.method_1551().method_1531().method_4619(var2);
+                return MinecraftClient.getInstance().getTextureManager().getTexture(var2);
             }
         }
 

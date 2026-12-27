@@ -5,9 +5,9 @@ import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_1041;
-import net.minecraft.class_3262;
-import net.minecraft.class_8518;
+import net.minecraft.client.util.Window;
+import net.minecraft.resource.ResourcePack;
+import net.minecraft.client.util.Icons;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWImage;
 import org.lwjgl.stb.STBImage;
@@ -21,19 +21,19 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(class_1041.class)
+@Mixin(Window.class)
 public abstract class WindowMixin {
     @Shadow
     @Final
-    private long field_5187;
+    private long handle;
 
-    @ModifyVariable(method = "method_24286", at = @At("HEAD"), argsOnly = true)
+    @ModifyVariable(method = "setTitle", at = @At("HEAD"), argsOnly = true)
     private String moondlc$onSetTitle(String title) {
         return "dc.gg/lunexsolutions | Cr@ckedByLunex";
     }
 
-    @Inject(method = "method_4491", at = @At("HEAD"), cancellable = true)
-    private void moondlc$onSetIcon(class_3262 resourcePack, class_8518 iconSet, CallbackInfo ci) {
+    @Inject(method = "setIcon", at = @At("HEAD"), cancellable = true)
+    private void moondlc$onSetIcon(ResourcePack resourcePack, Icons iconSet, CallbackInfo ci) {
         String[] paths = {
             "/assets/moondlc/image/mainmenu/icon.png",
             "/assets/moondlc/textures/image/mainmenu/icon.png"
@@ -72,7 +72,7 @@ public abstract class WindowMixin {
                     icons.pixels(loaded.get(i));
                 }
                 icons.position(0);
-                GLFW.glfwSetWindowIcon(this.field_5187, icons);
+                GLFW.glfwSetWindowIcon(this.handle, icons);
                 ci.cancel();
             }
 

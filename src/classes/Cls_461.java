@@ -2,32 +2,30 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
-import net.minecraft.class_10149;
-import net.minecraft.class_10156;
-import net.minecraft.class_284;
-import net.minecraft.class_293;
-import net.minecraft.class_2960;
-import net.minecraft.class_4668;
-import net.minecraft.class_5944;
-import net.minecraft.class_10151.class_10152;
-import net.minecraft.class_4668.class_5942;
+import net.minecraft.client.gl.Defines;
+import net.minecraft.client.gl.ShaderProgramKey;
+import net.minecraft.client.gl.GlUniform;
+import net.minecraft.client.render.VertexFormat;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.render.RenderPhase;
+import net.minecraft.client.gl.ShaderLoader.LoadException;
 import us.movy.moondlc.mixin.accessors.ShaderProgramAccessor;
 
 public class Cls_461 implements Cls_466 {
     private static List<Runnable> id_7903 = new java.util.concurrent.CopyOnWriteArrayList<>();
-    protected class_5944 id_6295;
-    protected class_10156 id_4487;
+    protected net.minecraft.client.gl.ShaderProgram id_6295;
+    protected ShaderProgramKey id_4487;
 
-    public Cls_461(class_2960 var1, class_293 var2) {
-        this.id_4487 = new class_10156(var1.method_45138("core/"), var2, class_10149.field_53930);
+    public Cls_461(Identifier var1, VertexFormat var2) {
+        this.id_4487 = new ShaderProgramKey(var1.withPrefixedPath("core/"), var2, Defines.EMPTY);
         id_7903.add(this::id_0247);
     }
 
-    public class_4668 id_7904() {
-        return new class_5942(this.id_4487);
+    public RenderPhase id_7904() {
+        return new net.minecraft.client.render.RenderPhase.ShaderProgram(this.id_4487);
     }
 
-    public class_284 id_6284(String var1) {
+    public GlUniform id_6284(String var1) {
         if (this.id_6295 == null) {
             System.err.println("[MoonDLC] Warning: Shader program not loaded, cannot find uniform: " + var1);
             return null;
@@ -45,13 +43,13 @@ public class Cls_461 implements Cls_466 {
 
     private void id_0247() {
         try {
-            this.id_6295 = mc.method_62887().method_64062(this.id_4487);
+            this.id_6295 = mc.getShaderLoader().getProgramToLoad(this.id_4487);
             this.id_3630();
-        } catch (class_10152 var2) {
+        } catch (LoadException var2) {
         }
     }
 
-    public class_5944 id_3867() {
+    public net.minecraft.client.gl.ShaderProgram id_3867() {
         if (this.id_6295 == null) {
             System.err.println("[MoonDLC] Warning: Shader program not loaded, cannot use: " + this.id_4487);
             return null;

@@ -1,19 +1,19 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2596;
+import net.minecraft.network.packet.Packet;
 
 public class Cls_729 extends Cls_384 {
-    private class_2596 id_6009;
+    private Packet id_6009;
 
-    public Cls_729(class_2596 var1) {
+    public Cls_729(Packet var1) {
         this.id_6009 = var1;
     }
 
-    public class_2596 id_2280() {
+    public Packet id_2280() {
         return this.id_6009;
     }
 
-    public void id_10689(class_2596 var1) {
+    public void id_10689(Packet var1) {
         this.id_6009 = var1;
     }
 

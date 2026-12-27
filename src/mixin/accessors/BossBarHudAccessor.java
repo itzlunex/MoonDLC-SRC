@@ -2,13 +2,13 @@ package us.movy.moondlc.mixin.accessors;
 
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.class_345;
-import net.minecraft.class_337;
+import net.minecraft.client.gui.hud.ClientBossBar;
+import net.minecraft.client.gui.hud.BossBarHud;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(class_337.class)
+@Mixin(BossBarHud.class)
 public interface BossBarHudAccessor {
-    @Accessor("field_2060")
-    Map<UUID, class_345> getBossBars();
+    @Accessor("bossBars")
+    Map<UUID, ClientBossBar> getBossBars();
 }

@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1313;
-import net.minecraft.class_1890;
-import net.minecraft.class_243;
-import net.minecraft.class_3414;
-import net.minecraft.class_3417;
-import net.minecraft.class_3419;
-import net.minecraft.class_3532;
+import net.minecraft.entity.MovementType;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.util.math.MathHelper;
 
 @ModuleInfo(name = "TridentBoost", category = ModuleCategory.id_2773, desc = "Boosts riptide trident movement")
 public class TridentBoostModule extends ModuleBase {
@@ -49,19 +49,19 @@ public class TridentBoostModule extends ModuleBase {
     }
 
     private void id_7835(Cls_791 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            if (mc.field_1724.method_6048() >= this.Cls_806.id_0175()) {
-                float var2 = class_1890.method_60123(mc.field_1724.method_6030(), mc.field_1724);
-                boolean var3 = this.id_0395.id_0179() || mc.field_1724.method_5721() || this.id_10653.id_0328();
+        if (mc.player != null && mc.world != null) {
+            if (mc.player.getItemUseTime() >= this.Cls_806.id_0175()) {
+                float var2 = EnchantmentHelper.getTridentSpinAttackStrength(mc.player.getActiveItem(), mc.player);
+                boolean var3 = this.id_0395.id_0179() || mc.player.isTouchingWaterOrRain() || this.id_10653.id_0328();
                 if (var3 && var2 > 0.0F) {
-                    float var4 = mc.field_1724.method_36454();
-                    float var5 = mc.field_1724.method_36455();
-                    float var6 = -class_3532.method_15374(var4 * 0.017453292F)
-                        * class_3532.method_15362(var5 * 0.017453292F);
-                    float var7 = -class_3532.method_15374(var5 * 0.017453292F);
-                    float var8 = class_3532.method_15362(var4 * 0.017453292F)
-                        * class_3532.method_15362(var5 * 0.017453292F);
-                    float var9 = class_3532.method_15355(var6 * var6 + var7 * var7 + var8 * var8);
+                    float var4 = mc.player.getYaw();
+                    float var5 = mc.player.getPitch();
+                    float var6 = -MathHelper.sin(var4 * 0.017453292F)
+                        * MathHelper.cos(var5 * 0.017453292F);
+                    float var7 = -MathHelper.sin(var5 * 0.017453292F);
+                    float var8 = MathHelper.cos(var4 * 0.017453292F)
+                        * MathHelper.cos(var5 * 0.017453292F);
+                    float var9 = MathHelper.sqrt(var6 * var6 + var7 * var7 + var8 * var8);
                     float var10;
                     if (this.id_10329.id_0328()) {
                         var10 = this.id_10654.id_0175()
@@ -76,15 +76,15 @@ public class TridentBoostModule extends ModuleBase {
                     var6 *= var10 / var9;
                     var7 *= var10 / var9;
                     var8 *= var10 / var9;
-                    mc.field_1724.method_5762(var6, var7, var8);
-                    mc.field_1724
-                        .method_40126(20, 8.0F, mc.field_1724.method_6030());
-                    if (mc.field_1724.method_24828()) {
-                        mc.field_1724
-                            .method_5784(class_1313.field_6308, new class_243(0.0, 1.1999999284744263, 0.0));
+                    mc.player.addVelocity(var6, var7, var8);
+                    mc.player
+                        .useRiptide(20, 8.0F, mc.player.getActiveItem());
+                    if (mc.player.isOnGround()) {
+                        mc.player
+                            .move(MovementType.SELF, new Vec3d(0.0, 1.1999999284744263, 0.0));
                     }
 
-                    mc.field_1687.method_43129(null, mc.field_1724, (class_3414)class_3417.field_14606.comp_349(), class_3419.field_15248, 1.0F, 1.0F);
+                    mc.world.playSoundFromEntity(null, mc.player, (SoundEvent)SoundEvents.ITEM_TRIDENT_RIPTIDE_1.value(), SoundCategory.PLAYERS, 1.0F, 1.0F);
                 }
             }
 

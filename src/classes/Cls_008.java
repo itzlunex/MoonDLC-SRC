@@ -6,9 +6,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_437;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.gui.screen.Screen;
 
 public class Cls_008 extends Cls_797 implements Cls_412 {
     public static Cls_008 id_0194;
@@ -87,7 +87,7 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
 
     public void id_0219(char var1) {
         this.id_0223();
-        this.id_0196.add((int)class_3532.method_53062(this.id_0203, 0L, Math.max(0, this.id_0196.size())), new Cls_053(var1));
+        this.id_0196.add((int)MathHelper.clamp(this.id_0203, 0L, Math.max(0, this.id_0196.size())), new Cls_053(var1));
         this.id_0229(1);
         id_0194 = this;
     }
@@ -137,7 +137,7 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
     }
 
     private void id_0229(int var1) {
-        this.id_0203 = class_3532.method_15340(this.id_0203 + var1, 0, this.id_0196.size());
+        this.id_0203 = MathHelper.clamp(this.id_0203 + var1, 0, this.id_0196.size());
         this.id_0209.id_0237();
     }
 
@@ -201,7 +201,7 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
         );
         this.Cls_177 = 0.0F;
         this.id_0205 = 0.0F;
-        Cls_057 var13 = new Cls_057(class_290.field_1575, this.id_0197.id_0250());
+        Cls_057 var13 = new Cls_057(VertexFormats.POSITION_TEXTURE_COLOR, this.id_0197.id_0250());
         if (this.id_0196.isEmpty()) {
             var1.drawText(
                 this.id_0197, this.id_0210, this.id_0233 + var2 + var5, this.id_0245 + var5 - 2.0F * this.id_0200.id_0228(), this.id_0217.id_0251(0.75F * (1.0F - this.id_0200.id_0228()) * this.id_0216)
@@ -275,7 +275,7 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
             var1.getContext(),
             this.id_0233 + var5 + this.id_0214 + this.id_0202.id_0228() + var6 / 2.0F,
             this.id_0245 + var5 - 1.0F,
-            class_3532.method_15363(var4 - this.id_0202.id_0228(), -20.0F, 20.0F)
+            MathHelper.clamp(var4 - this.id_0202.id_0228(), -20.0F, 20.0F)
         );
         var1.drawRect(
             this.id_0233 + var5 + this.id_0202.id_0228() + this.id_0214,
@@ -378,7 +378,7 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
                 Cls_582.id_0263.play(0.3F, 1.2F);
                 this.id_0229(0);
             } else if (var1 == 259 && this.id_0203 > 0) {
-                int var13 = class_437.method_25441() ? Math.max(1, this.id_0269(false)) : 1;
+                int var13 = Screen.hasControlDown() ? Math.max(1, this.id_0269(false)) : 1;
 
                 for (int var16 = 0; var16 < var13; var16++) {
                     this.id_0229(-1);
@@ -401,7 +401,7 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
 
                 Cls_582.id_0263.play(0.3F, 1.2F);
             } else if (var1 == 261 && this.id_0203 < this.id_0196.size()) {
-                int var12 = class_437.method_25441() ? Math.max(1, this.id_0269(true)) : 1;
+                int var12 = Screen.hasControlDown() ? Math.max(1, this.id_0269(true)) : 1;
 
                 for (int var15 = 0; var15 < var12 && this.id_0203 < this.id_0196.size(); var15++) {
                     for (int var6 = this.id_0203; var6 < this.id_0196.size(); var6++) {
@@ -417,8 +417,8 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
                 Cls_582.id_0263.play(0.3F, 1.2F);
             } else if (var1 == 263) {
                 Cls_582.id_0263.play(0.3F, 1.3F);
-                int var4 = class_437.method_25441() ? Math.max(1, this.id_0269(false)) : 1;
-                if (class_437.method_25442()) {
+                int var4 = Screen.hasControlDown() ? Math.max(1, this.id_0269(false)) : 1;
+                if (Screen.hasShiftDown()) {
                     this.id_0270(-var4);
                 } else if (this.id_0204 != null) {
                     this.id_0203 = this.id_0204.id_0221();
@@ -429,8 +429,8 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
                 this.id_0229(-var4);
             } else if (var1 == 262) {
                 Cls_582.id_0263.play(0.3F, 1.3F);
-                int var9 = class_437.method_25441() ? Math.max(1, this.id_0269(true)) : 1;
-                if (class_437.method_25442()) {
+                int var9 = Screen.hasControlDown() ? Math.max(1, this.id_0269(true)) : 1;
+                if (Screen.hasShiftDown()) {
                     this.id_0270(var9);
                 } else if (this.id_0204 != null) {
                     this.id_0203 = this.id_0204.id_0222();
@@ -439,32 +439,32 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
                 }
 
                 this.id_0229(var9);
-            } else if (class_437.method_25439(var1)) {
+            } else if (Screen.isSelectAll(var1)) {
                 this.id_0204 = new Cls_076(true, 0, this.id_0196.size());
-            } else if (class_437.method_25438(var1)) {
+            } else if (Screen.isCopy(var1)) {
                 if (this.id_0204 != null) {
-                    mc.field_1774.method_1455(this.id_0220());
+                    mc.keyboard.setClipboard(this.id_0220());
                     return;
                 }
 
-                mc.field_1774.method_1455(this.id_0199);
-            } else if (class_437.method_25436(var1)) {
+                mc.keyboard.setClipboard(this.id_0199);
+            } else if (Screen.isCut(var1)) {
                 if (this.id_0204 != null) {
-                    mc.field_1774.method_1455(this.id_0220());
+                    mc.keyboard.setClipboard(this.id_0220());
                     this.id_0223();
                     this.id_0229(0);
                     return;
                 }
 
-                mc.field_1774.method_1455(this.id_0199);
+                mc.keyboard.setClipboard(this.id_0199);
 
                 for (Cls_053 var5 : this.id_0196) {
                     var5.id_0225 = true;
                 }
 
                 this.id_0199 = "";
-            } else if (class_437.method_25437(var1)) {
-                this.id_0218(mc.field_1774.method_1460());
+            } else if (Screen.isPaste(var1)) {
+                this.id_0218(mc.keyboard.getClipboard());
             } else if (var1 == 258 || var1 == 257) {
                 for (Entry var14 : this.id_0212.entrySet()) {
                     if (((String)var14.getKey()).toLowerCase().startsWith(this.id_0199.toLowerCase()) && !this.id_0199.isEmpty() && var14.getValue() != null) {
@@ -545,9 +545,9 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
         }
 
         if (!this.id_0204.id_0273) {
-            this.id_0204.id_0274 = class_3532.method_15340(this.id_0204.id_0221() + var1, 0, this.id_0196.size());
+            this.id_0204.id_0274 = MathHelper.clamp(this.id_0204.id_0221() + var1, 0, this.id_0196.size());
         } else {
-            this.id_0204.id_0275 = class_3532.method_15340(this.id_0204.id_0222() + var1, 0, this.id_0196.size());
+            this.id_0204.id_0275 = MathHelper.clamp(this.id_0204.id_0222() + var1, 0, this.id_0196.size());
         }
     }
 

@@ -2,10 +2,10 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_345 {
-    public final class_243 id_6127;
+    public final Vec3d id_6127;
     public final float id_1471;
     public final float id_6128;
     public final float id_2195;
@@ -18,7 +18,7 @@ public final class Cls_345 {
     public final List<Cls_346> id_6132 = new ArrayList<>();
     public long id_1957;
 
-    public Cls_345(class_243 var1, float var2, float var3, float var4, float var5, float var6, boolean var7, Cls_206[] var8, float var9, long var10) {
+    public Cls_345(Vec3d var1, float var2, float var3, float var4, float var5, float var6, boolean var7, Cls_206[] var8, float var9, long var10) {
         this.id_6127 = var1;
         this.id_1471 = var2;
         this.id_6128 = var3;

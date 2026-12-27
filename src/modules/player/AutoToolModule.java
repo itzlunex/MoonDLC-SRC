@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1661;
-import net.minecraft.class_2248;
-import net.minecraft.class_2338;
-import net.minecraft.class_2680;
-import net.minecraft.class_3965;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.block.Block;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.block.BlockState;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "AutoTool", category = ModuleCategory.id_2774, desc = "Automatically equips the best tool for breaking blocks")
 public class AutoToolModule extends ModuleBase {
@@ -32,13 +32,13 @@ public class AutoToolModule extends ModuleBase {
     }
 
     private int id_7328() {
-        if (mc.field_1765 instanceof class_3965 var1) {
-            class_2248 var10 = id_7329(mc.field_1687, var1.method_17777()).method_26204();
-            int var3 = mc.field_1724.method_31548().field_7545;
+        if (mc.crosshairTarget instanceof BlockHitResult var1) {
+            Block var10 = id_7329(mc.world, var1.getBlockPos()).getBlock();
+            int var3 = mc.player.getInventory().selectedSlot;
             float var4 = 1.0F;
 
             for (int var5 = 0; var5 < 9; var5++) {
-                float var6 = id_7330(mc.field_1724).method_5438(var5).method_7924(var10.method_9564());
+                float var6 = id_7330(mc.player).getStack(var5).getMiningSpeedMultiplier(var10.getDefaultState());
                 if (var6 > var4) {
                     var4 = var6;
                     var3 = var5;
@@ -47,7 +47,7 @@ public class AutoToolModule extends ModuleBase {
 
             return var3;
         } else {
-            int var12 = mc.field_1724.method_31548().field_7545;
+            int var12 = mc.player.getInventory().selectedSlot;
             if (Cls_834.id_0661() == 0) {
                 var12 ^= 51797;
             }
@@ -61,12 +61,12 @@ public class AutoToolModule extends ModuleBase {
         int var3 = 0;
         int var4 = 0;
 
-        if (mc.field_1724 != null) {
-            if (mc.field_1687 != null) {
-                if (mc.field_1761 != null) {
-                    if (!mc.field_1724.method_7337()) {
-                        var2 = mc.field_1761.method_2923();
-                        var3 = mc.field_1724.method_31548().field_7545;
+        if (mc.player != null) {
+            if (mc.world != null) {
+                if (mc.interactionManager != null) {
+                    if (!mc.player.isCreative()) {
+                        var2 = mc.interactionManager.isBreakingBlock();
+                        var3 = mc.player.getInventory().selectedSlot;
                         if (var2) {
                             if (!this.id_3346) {
                                 this.id_7322 = var3;
@@ -79,7 +79,7 @@ public class AutoToolModule extends ModuleBase {
                                 if (this.id_7321.id_0179()) {
                                     if (this.id_7322 != -1) {
                                         if (var3 == this.id_7323) {
-                                            mc.field_1724.method_31548().field_7545 = this.id_7322;
+                                            mc.player.getInventory().selectedSlot = this.id_7322;
                                             this.id_7154();
                                             this.id_3346 = false;
                                             return;
@@ -97,7 +97,7 @@ public class AutoToolModule extends ModuleBase {
                         var4 = this.id_7328();
                         if (var4 != -1) {
                             if (var4 != var3) {
-                                mc.field_1724.method_31548().field_7545 = var4;
+                                mc.player.getInventory().selectedSlot = var4;
                                 this.id_7323 = var4;
                             }
                         }
@@ -112,8 +112,8 @@ public class AutoToolModule extends ModuleBase {
         this.id_7154();
     }
 
-    private static class_1661 id_7330(class_746 var0) {
-        return var0.method_31548();
+    private static PlayerInventory id_7330(ClientPlayerEntity var0) {
+        return var0.getInventory();
     }
 
     private void id_7154() {
@@ -122,8 +122,8 @@ public class AutoToolModule extends ModuleBase {
         this.id_3346 = false;
     }
 
-    private static class_2680 id_7329(class_638 var0, class_2338 var1) {
-        return var0.method_8320(var1);
+    private static BlockState id_7329(ClientWorld var0, BlockPos var1) {
+        return var0.getBlockState(var1);
     }
 
     private static String id_7334(String var0, int var1, int var2, int var3) {

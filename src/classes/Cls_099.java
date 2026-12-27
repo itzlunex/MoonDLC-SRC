@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 
 public class Cls_099 {
     private Cls_701 id_2005;
@@ -19,7 +19,7 @@ public class Cls_099 {
         return this.id_2005.id_2008(var1, this.id_2006);
     }
 
-    public float Cls_025(class_2561 var1) {
+    public float Cls_025(Text var1) {
         return this.id_2005.id_2009(var1, this.id_2006);
     }
 

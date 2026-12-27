@@ -2,22 +2,22 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1308;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_4587.class_4665;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.client.util.math.MatrixStack.Entry;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.lwjgl.opengl.GL11;
@@ -95,62 +95,62 @@ public class TracersModule extends ModuleBase {
         return var0.getAlpha();
     }
 
-    private static class_4588 Cls_575(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer Cls_575(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
-    private boolean id_6449(class_1309 var1) {
-        if (var1 instanceof class_1657 var2) {
+    private boolean id_6449(LivingEntity var1) {
+        if (var1 instanceof PlayerEntity var2) {
             if (!this.id_6433.id_0179()) {
                 return false;
             } else {
-                return id_6450(Moondlc.getInstance().getFriendManager(), var2.method_5477().getString()) && !id_6451(this.id_5339) ? false : !id_6452(var2);
+                return id_6450(Moondlc.getInstance().getFriendManager(), var2.getName().getString()) && !id_6451(this.id_5339) ? false : !id_6452(var2);
             }
         } else {
-            return this.id_6434.id_0179() && var1 instanceof class_1308;
+            return this.id_6434.id_0179() && var1 instanceof MobEntity;
         }
     }
 
-    private void id_6453(class_4587 var1, float var2) {
-        if (!mc.field_1690.field_1842 && mc.field_1724 != null && mc.field_1687 != null) {
+    private void id_6453(MatrixStack var1, float var2) {
+        if (!mc.options.hudHidden && mc.player != null && mc.world != null) {
             if (!(this.id_6436.id_0175() <= 0.0F)) {
-                class_243 var3 = mc.field_1773.method_19418().method_19326();
-                class_243 var4 = class_243.method_1030(mc.field_1724.method_5695(var2), mc.field_1724.method_5705(var2));
-                class_243 var5 = var4.method_1021(0.1);
-                class_4665 var6 = var1.method_23760();
+                Vec3d var3 = mc.gameRenderer.getCamera().getPos();
+                Vec3d var4 = Vec3d.fromPolar(mc.player.getPitch(var2), mc.player.getYaw(var2));
+                Vec3d var5 = var4.multiply(0.1);
+                Entry var6 = var1.peek();
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 RenderSystem.disableCull();
                 RenderSystem.disableDepthTest();
                 GL11.glEnable(2848);
                 GL11.glHint(3154, 4354);
-                RenderSystem.setShader(class_10142.field_53864);
+                RenderSystem.setShader(ShaderProgramKeys.RENDERTYPE_LINES);
                 RenderSystem.lineWidth(this.id_6436.id_0175());
-                class_287 var7 = class_289.method_1348().method_60827(class_5596.field_27377, class_290.field_29337);
+                BufferBuilder var7 = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
                 boolean var8 = false;
 
-                for (class_1297 var10 : mc.field_1687.method_18112()) {
-                    if (var10 instanceof class_1309 var11 && var11 != mc.field_1724 && var11.method_5805() && this.id_6449(var11)) {
-                        double var12 = mc.field_1724.method_5739(var11);
+                for (Entity var10 : mc.world.getEntities()) {
+                    if (var10 instanceof LivingEntity var11 && var11 != mc.player && var11.isAlive() && this.id_6449(var11)) {
+                        double var12 = mc.player.distanceTo(var11);
                         if (!(var12 > this.id_6435.id_0175())) {
-                            class_243 var14;
+                            Vec3d var14;
                             if (this.Cls_537.id_1907("Head")) {
-                                var14 = var11.method_30950(var2).method_1031(0.0, var11.method_18381(var11.method_18376()), 0.0);
+                                var14 = var11.getLerpedPos(var2).add(0.0, var11.getEyeHeight(var11.getPose()), 0.0);
                             } else if (this.Cls_537.id_1907("Body")) {
-                                var14 = var11.method_30950(var2).method_1031(0.0, var11.method_17682() / 2.0, 0.0);
+                                var14 = var11.getLerpedPos(var2).add(0.0, var11.getHeight() / 2.0, 0.0);
                             } else {
-                                var14 = var11.method_30950(var2);
+                                var14 = var11.getLerpedPos(var2);
                             }
 
                             Color var15 = this.id_6454(var11);
-                            this.id_6455(var7, var6, var5, var14.method_1020(var3), var15);
+                            this.id_6455(var7, var6, var5, var14.subtract(var3), var15);
                             var8 = true;
                         }
                     }
                 }
 
                 if (var8) {
-                    class_286.method_43433(var7.method_60800());
+                    BufferRenderer.drawWithGlobalProgram(var7.end());
                 }
 
                 GL11.glDisable(2848);
@@ -162,24 +162,24 @@ public class TracersModule extends ModuleBase {
         }
     }
 
-    private void id_6455(class_287 var1, class_4665 var2, class_243 var3, class_243 var4, Color var5) {
+    private void id_6455(BufferBuilder var1, Entry var2, Vec3d var3, Vec3d var4, Color var5) {
         Vector3f var6 = this.id_6456(
-            (float)(var4.field_1352 - var3.field_1352), (float)(var4.field_1351 - var3.field_1351), (float)(var4.field_1350 - var3.field_1350)
+            (float)(var4.x - var3.x), (float)(var4.y - var3.y), (float)(var4.z - var3.z)
         );
-        Cls_575(var1, var2.method_23761(), (float)var3.field_1352, (float)var3.field_1351, (float)var3.field_1350)
-            .method_1336(var5.getRed(), var5.getGreen(), var5.getBlue(), id_1428(var5))
-            .method_60831(var2, var6.x, var6.y, var6.z);
-        var1.method_22918(var2.method_23761(), (float)var4.field_1352, (float)var4.field_1351, (float)var4.field_1350)
-            .method_1336(var5.getRed(), var5.getGreen(), id_6457(var5), id_6458(var5))
-            .method_60831(var2, var6.x, var6.y, var6.z);
+        Cls_575(var1, var2.getPositionMatrix(), (float)var3.x, (float)var3.y, (float)var3.z)
+            .color(var5.getRed(), var5.getGreen(), var5.getBlue(), id_1428(var5))
+            .normal(var2, var6.x, var6.y, var6.z);
+        var1.vertex(var2.getPositionMatrix(), (float)var4.x, (float)var4.y, (float)var4.z)
+            .color(var5.getRed(), var5.getGreen(), id_6457(var5), id_6458(var5))
+            .normal(var2, var6.x, var6.y, var6.z);
     }
 
-    private Color id_6454(class_1309 var1) {
+    private Color id_6454(LivingEntity var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            return var1 instanceof class_1657 var2
+            return var1 instanceof PlayerEntity var2
                 ? new Color((id_5451(id_6459()).id_0177(id_6460(var2).getString()) ? this.id_6438.id_0337() : id_6461(this.id_4983)).Cls_623(), true)
                 : new Color(this.id_5927.id_0337().Cls_623(), true);
         }
@@ -203,12 +203,12 @@ public class TracersModule extends ModuleBase {
         return var5;
     }
 
-    private static boolean id_6452(class_1657 var0) {
-        return var0.method_7325();
+    private static boolean id_6452(PlayerEntity var0) {
+        return var0.isSpectator();
     }
 
-    private static class_2561 id_6460(class_1657 var0) {
-        return var0.method_5477();
+    private static Text id_6460(PlayerEntity var0) {
+        return var0.getName();
     }
 
     private static int id_6458(Color var0) {
@@ -253,7 +253,7 @@ public class TracersModule extends ModuleBase {
     }
 
     private static float id_6464(float var0) {
-        return class_3532.method_15355(var0);
+        return MathHelper.sqrt(var0);
     }
 
     private static boolean id_6451(Cls_214 var0) {

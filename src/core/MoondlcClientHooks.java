@@ -20,7 +20,7 @@ import us.m0vy.moondlc.m0vyguard.Cls_721;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
-import net.minecraft.class_408;
+import net.minecraft.client.gui.screen.ChatScreen;
 import us.m0vy.moondlc.m0vyguard.Cls_832;
 import us.m0vy.moondlc.m0vyguard.CustomFogModule;
 
@@ -55,7 +55,7 @@ public final class MoondlcClientHooks {
 
         // The view model editor is driven by the mouse while the chat is open.
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-            if (screen instanceof class_408) {
+            if (screen instanceof ChatScreen) {
                 ScreenEvents.afterRender(screen)
                     .register((s, drawContext, mouseX, mouseY, delta) -> post(new Cls_551(Cls_721.of(drawContext), delta)));
                 ScreenMouseEvents.beforeMouseClick(screen)
@@ -80,7 +80,7 @@ public final class MoondlcClientHooks {
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             if (ready && Moondlc.INSTANCE.getEventManager() != null) {
                 Cls_721 ctx = Cls_721.of(drawContext);
-                float tickDelta = tickCounter.method_60637(true);
+                float tickDelta = tickCounter.getTickDelta(true);
                 Moondlc.INSTANCE.getEventManager().id_9397(new Cls_021(ctx, tickDelta));
                 Moondlc.INSTANCE.getEventManager().id_9397(new Cls_563(ctx, tickDelta));
             }
@@ -94,7 +94,7 @@ public final class MoondlcClientHooks {
                         context.positionMatrix(),
                         context.projectionMatrix(),
                         context.camera(),
-                        context.tickCounter().method_60637(true)
+                        context.tickCounter().getTickDelta(true)
                     )
                 );
 

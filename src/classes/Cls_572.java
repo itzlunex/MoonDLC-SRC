@@ -1,21 +1,21 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1921;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_4597;
-import net.minecraft.class_4608;
-import net.minecraft.class_5603;
-import net.minecraft.class_5605;
-import net.minecraft.class_5606;
-import net.minecraft.class_5609;
-import net.minecraft.class_5610;
-import net.minecraft.class_630;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.model.ModelTransform;
+import net.minecraft.client.model.Dilation;
+import net.minecraft.client.model.ModelPartBuilder;
+import net.minecraft.client.model.ModelData;
+import net.minecraft.client.model.ModelPartData;
+import net.minecraft.client.model.ModelPart;
 
 public class Cls_572 {
-    private final class_630 id_4501 = id_9189();
-    private final class_630 id_9190 = this.id_4501.method_32086("santa_hat");
+    private final ModelPart id_4501 = id_9189();
+    private final ModelPart id_9190 = this.id_4501.getChild("santa_hat");
 
     private static String[] nce34vf73k5d(String var0) {
         String[] var1 = new String[5];
@@ -30,40 +30,40 @@ public class Cls_572 {
         return var1;
     }
 
-    public void id_0176(class_4587 var1, class_4597 var2, int var3, class_2960 var4) {
-        class_4588 var5 = var2.getBuffer(class_1921.method_23578(var4));
-        this.id_4501.method_22698(var1, var5, var3, class_4608.field_21444);
+    public void id_0176(MatrixStack var1, VertexConsumerProvider var2, int var3, Identifier var4) {
+        VertexConsumer var5 = var2.getBuffer(RenderLayer.getEntityCutoutNoCull(var4));
+        this.id_4501.render(var1, var5, var3, OverlayTexture.DEFAULT_UV);
     }
 
-    private static class_630 id_9189() {
-        class_5609 var0 = new class_5609();
-        class_5610 var1 = var0.method_32111();
-        class_5610 var2 = var1.method_32117("santa_hat", class_5606.method_32108(), class_5603.method_32091(0.0F, 0.0F, 0.0F, 0.0F, -1.5707964F, 0.0F));
-        var2.method_32117(
+    private static ModelPart id_9189() {
+        ModelData var0 = new ModelData();
+        ModelPartData var1 = var0.getRoot();
+        ModelPartData var2 = var1.addChild("santa_hat", ModelPartBuilder.create(), ModelTransform.of(0.0F, 0.0F, 0.0F, 0.0F, -1.5707964F, 0.0F));
+        var2.addChild(
             "sant_hat_top2",
-            class_5606.method_32108().method_32101(0, 0).method_32097(-0.5F, 2.0F, -1.5F, 3.0F, 3.0F, 3.0F),
-            class_5603.method_32091(0.53024F, 10.61642F, 0.0F, 0.0F, 0.0F, -1.0471976F)
+            ModelPartBuilder.create().uv(0, 0).cuboid(-0.5F, 2.0F, -1.5F, 3.0F, 3.0F, 3.0F),
+            ModelTransform.of(0.53024F, 10.61642F, 0.0F, 0.0F, 0.0F, -1.0471976F)
         );
-        var2.method_32117(
+        var2.addChild(
             "sant_hat_top1",
-            class_5606.method_32108().method_32101(0, 0).method_32097(-3.0F, -1.0F, -3.0F, 6.0F, 4.0F, 6.0F),
-            class_5603.method_32091(1.03024F, 9.75039F, 0.0F, 0.0F, 0.0F, -0.87266463F)
+            ModelPartBuilder.create().uv(0, 0).cuboid(-3.0F, -1.0F, -3.0F, 6.0F, 4.0F, 6.0F),
+            ModelTransform.of(1.03024F, 9.75039F, 0.0F, 0.0F, 0.0F, -0.87266463F)
         );
-        var2.method_32117(
+        var2.addChild(
             "santa_hat_top0",
-            class_5606.method_32108().method_32101(0, 0).method_32097(-4.0F, -1.0F, -4.0F, 9.0F, 3.0F, 8.0F),
-            class_5603.method_32091(0.2892F, 8.72718F, 0.0F, 0.0F, 0.0F, -0.34906584F)
+            ModelPartBuilder.create().uv(0, 0).cuboid(-4.0F, -1.0F, -4.0F, 9.0F, 3.0F, 8.0F),
+            ModelTransform.of(0.2892F, 8.72718F, 0.0F, 0.0F, 0.0F, -0.34906584F)
         );
-        var2.method_32117(
+        var2.addChild(
             "sant_hat_top3",
-            class_5606.method_32108().method_32101(0, 16).method_32097(-0.90192F, -1.83013F, -2.0F, 4.0F, 4.0F, 4.0F),
-            class_5603.method_32091(5.78024F, 12.11642F, 0.0F, 0.0F, 0.0F, 0.2617994F)
+            ModelPartBuilder.create().uv(0, 16).cuboid(-0.90192F, -1.83013F, -2.0F, 4.0F, 4.0F, 4.0F),
+            ModelTransform.of(5.78024F, 12.11642F, 0.0F, 0.0F, 0.0F, 0.2617994F)
         );
-        var2.method_32117(
+        var2.addChild(
             "santa_hat_base",
-            class_5606.method_32108().method_32101(0, 16).method_32098(-4.5F, -3.0F, -4.5F, 10.0F, 4.0F, 9.0F, new class_5605(0.1F)),
-            class_5603.method_32091(0.2892F, 8.72718F, 0.0F, 0.0F, 0.0F, -0.2617994F)
+            ModelPartBuilder.create().uv(0, 16).cuboid(-4.5F, -3.0F, -4.5F, 10.0F, 4.0F, 9.0F, new Dilation(0.1F)),
+            ModelTransform.of(0.2892F, 8.72718F, 0.0F, 0.0F, 0.0F, -0.2617994F)
         );
-        return var1.method_32112(64, 32);
+        return var1.createPart(64, 32);
     }
 }

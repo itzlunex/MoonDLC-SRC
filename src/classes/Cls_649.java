@@ -2,15 +2,15 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_1293;
-import net.minecraft.class_1294;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2828;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_6880;
-import net.minecraft.class_746;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 public class Cls_649 {
     private double id_5977;
@@ -24,22 +24,22 @@ public class Cls_649 {
     private static final int id_9864 = 160219190;
     private static final int id_9039 = 1252456317;
 
-    private static boolean id_9865(class_746 var0, class_6880 var1) {
-        return var0.method_6059(var1);
+    private static boolean id_9865(ClientPlayerEntity var0, RegistryEntry var1) {
+        return var0.hasStatusEffect(var1);
     }
 
-    private double id_9866(class_746 var1) {
+    private double id_9866(ClientPlayerEntity var1) {
         double var2 = 0.2863;
-        if (var1.method_5624()) {
+        if (var1.isSprinting()) {
             var2 *= 1.35;
         }
 
-        if (var1.method_6059(class_1294.field_5904)) {
-            int var4 = var1.method_6112(class_1294.field_5904).method_5578() + 1;
+        if (var1.hasStatusEffect(StatusEffects.SPEED)) {
+            int var4 = var1.getStatusEffect(StatusEffects.SPEED).getAmplifier() + 1;
             var2 *= 1.0 + 0.2 * var4;
         }
 
-        if (!var1.method_24828()) {
+        if (!var1.isOnGround()) {
             var2 = Math.max(var2, 0.65);
         }
 
@@ -50,26 +50,26 @@ public class Cls_649 {
         return id_8532(var0, var1, var2, var3);
     }
 
-    private static boolean id_9868(class_746 var0) {
-        return var0.method_6128();
+    private static boolean id_9868(ClientPlayerEntity var0) {
+        return var0.isGliding();
     }
 
-    public List id_5352(class_310 var1, class_746 var2, class_2828 var3, String var4) {
+    public List id_5352(MinecraftClient var1, ClientPlayerEntity var2, PlayerMoveC2SPacket var3, String var4) {
         if (!id_9869()) {
             Cls_834.id_0022();
         }
 
         ArrayList var5 = new ArrayList();
-        boolean var6 = var3.method_36171();
-        double var7 = var6 ? var3.method_12269(var2.method_23317()) : var2.method_23317();
-        double var9 = var6 ? var3.method_12268(var2.method_23318()) : id_9870(var2);
-        double var11 = var6 ? var3.method_12274(id_9871(var2)) : var2.method_23321();
+        boolean var6 = var3.changesPosition();
+        double var7 = var6 ? var3.getX(var2.getX()) : var2.getX();
+        double var9 = var6 ? var3.getY(var2.getY()) : id_9870(var2);
+        double var11 = var6 ? var3.getZ(id_9871(var2)) : var2.getZ();
         boolean var13 = id_6220(var3);
         if (!this.id_9197) {
             this.id_5977 = var7;
             this.id_9860 = var9;
             this.id_9861 = var11;
-            this.id_9862 = id_2754(var2).field_1351;
+            this.id_9862 = id_2754(var2).y;
             this.id_9863 = var13;
             this.id_9197 = true;
             return var5;
@@ -107,7 +107,7 @@ public class Cls_649 {
                 default -> 0.08;
             };
             if (var20 > var22 + var24) {
-                float var41 = class_3532.method_15363(
+                float var41 = MathHelper.clamp(
                     (float)(var20 / (var22 + var24)) - 0.2F,
                     0.7F,
                     0.99F
@@ -135,17 +135,17 @@ public class Cls_649 {
                 );
             }
 
-            if (!var2.method_31549().field_7479
-                && !var2.method_6101()
+            if (!var2.getAbilities().flying
+                && !var2.isClimbing()
                 && !id_6366(var2)
-                && !var2.method_5771()
-                && !var2.method_5765()
+                && !var2.isInLava()
+                && !var2.hasVehicle()
                 && !id_9868(var2)
-                && !var2.method_6059(class_1294.field_5902)
-                && !var2.method_6059(class_1294.field_5906)
-                && var2.field_6235 <= 0) {
+                && !var2.hasStatusEffect(StatusEffects.LEVITATION)
+                && !var2.hasStatusEffect(StatusEffects.SLOW_FALLING)
+                && var2.hurtTime <= 0) {
                 boolean var42 = (this.id_9863 || this.id_9876(var1, var2)) && var16 > 0.2;
-                var27 = id_9865(var2, class_1294.field_5913) ? id_8484(var2, class_1294.field_5913).method_5578() + 1 : 0;
+                var27 = id_9865(var2, StatusEffects.JUMP_BOOST) ? id_8484(var2, StatusEffects.JUMP_BOOST).getAmplifier() + 1 : 0;
                 double var28 = 0.42
                     + var27 * 0.1;
                 if (var42) {
@@ -240,11 +240,11 @@ public class Cls_649 {
                 }
             }
 
-            boolean var43 = var2.method_24828() || this.id_9876(var1, var2);
+            boolean var43 = var2.isOnGround() || this.id_9876(var1, var2);
             if (var13
                 && !var43
                 && var16 < -0.1
-                && var2.field_6017 > 0.25F) {
+                && var2.fallDistance > 0.25F) {
                 var5.add(
                     new Cls_640(
                         id_1775.id_3248,
@@ -269,16 +269,16 @@ public class Cls_649 {
         return var5;
     }
 
-    private static class_243 id_2754(class_746 var0) {
-        return var0.method_18798();
+    private static Vec3d id_2754(ClientPlayerEntity var0) {
+        return var0.getVelocity();
     }
 
     private static String id_6517(String var0, int var1, int var2, int var3) {
         return id_8532(var0, var1, var2, var3);
     }
 
-    private static double id_9870(class_746 var0) {
-        return var0.method_23318();
+    private static double id_9870(ClientPlayerEntity var0) {
+        return var0.getY();
     }
 
     public void id_5361() {
@@ -292,8 +292,8 @@ public class Cls_649 {
         this.id_5346 = 0.0;
     }
 
-    private static class_1293 id_8484(class_746 var0, class_6880 var1) {
-        return var0.method_6112(var1);
+    private static StatusEffectInstance id_8484(ClientPlayerEntity var0, RegistryEntry var1) {
+        return var0.getStatusEffect(var1);
     }
 
     private static int id_6966(int var0, int var1) {
@@ -304,13 +304,13 @@ public class Cls_649 {
         return Cls_834.id_0021();
     }
 
-    private boolean id_9876(class_310 var1, class_746 var2) {
-        if (var1.field_1687 == null) {
+    private boolean id_9876(MinecraftClient var1, ClientPlayerEntity var2) {
+        if (var1.world == null) {
             return false;
         }
 
-        class_238 var3 = var2.method_5829().method_989(0.0, -0.06, 0.0);
-        return !var1.field_1687.method_8587(var2, var3);
+        Box var3 = var2.getBoundingBox().offset(0.0, -0.06, 0.0);
+        return !var1.world.isSpaceEmpty(var2, var3);
     }
 
     private static int id_9874(int var0, int var1) {
@@ -351,12 +351,12 @@ public class Cls_649 {
         return new String(var4);
     }
 
-    private static double id_9871(class_746 var0) {
-        return var0.method_23321();
+    private static double id_9871(ClientPlayerEntity var0) {
+        return var0.getZ();
     }
 
-    private static boolean id_6220(class_2828 var0) {
-        return var0.method_12273();
+    private static boolean id_6220(PlayerMoveC2SPacket var0) {
+        return var0.isOnGround();
     }
 
     private static String id_7545(String var0, int var1, int var2, int var3) {
@@ -367,8 +367,8 @@ public class Cls_649 {
         return var0.equals(var1);
     }
 
-    private static boolean id_6366(class_746 var0) {
-        return var0.method_5799();
+    private static boolean id_6366(ClientPlayerEntity var0) {
+        return var0.isTouchingWater();
     }
 
     private static String[] id_9886(String var0) {

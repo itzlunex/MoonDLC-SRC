@@ -7,9 +7,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.stream.Collectors;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3300;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.resource.ResourceManager;
 
 public class Cls_713 {
     private static Gson id_10519 = new Gson();
@@ -26,15 +26,15 @@ public class Cls_713 {
         return new String(var4);
     }
 
-    public static String id_4577(class_2960 var0, String var1) {
+    public static String id_4577(Identifier var0, String var1) {
         if (!id_10522()) {
             Cls_834.id_0022();
             throw null;
         }
 
         InputStream var2 = null;
-        class_310 var3 = class_310.method_1551();
-        if (var3 != null && var3.method_1478() != null) {
+        MinecraftClient var3 = MinecraftClient.getInstance();
+        if (var3 != null && var3.getResourceManager() != null) {
             try {
                 var2 = id_10523(var3).open(var0);
             } catch (Exception var12) {
@@ -42,11 +42,11 @@ public class Cls_713 {
         }
 
         if (var2 == null) {
-            var2 = id_9675(var0.method_12832());
+            var2 = id_9675(var0.getPath());
         }
 
         if (var2 == null) {
-            String var4 = "assets/" + var0.method_12836() + "/" + var0.method_12832();
+            String var4 = "assets/" + var0.getNamespace() + "/" + var0.getPath();
             var2 = Cls_713.class.getClassLoader().getResourceAsStream(var4);
             if (var2 == null) {
                 var2 = Thread.currentThread().getContextClassLoader().getResourceAsStream(var4);
@@ -68,7 +68,7 @@ public class Cls_713 {
         }
     }
 
-    public static String id_6637(class_2960 var0) {
+    public static String id_6637(Identifier var0) {
         return id_4577(var0, "\n");
     }
 
@@ -76,27 +76,27 @@ public class Cls_713 {
         return id_3061(var0, var1, var2, var3);
     }
 
-    public static Object id_2528(class_2960 var0, Class var1) {
+    public static Object id_2528(Identifier var0, Class var1) {
         return id_10519.fromJson(id_6637(var0), var1);
     }
 
-    private static class_2960 id_1855(String var0, String var1) {
-        return class_2960.method_60655(var0, var1);
+    private static Identifier id_1855(String var0, String var1) {
+        return Identifier.of(var0, var1);
     }
 
     public static InputStream id_9675(String var0) {
         return Cls_713.class.getResourceAsStream("/assets/" + "MoonDLC".toLowerCase() + "/" + var0);
     }
 
-    public static class_2960 id_3822(String var0) {
-        return class_2960.method_60655("MoonDLC".toLowerCase(), "images/" + var0 + ".png");
+    public static Identifier id_3822(String var0) {
+        return Identifier.of("MoonDLC".toLowerCase(), "images/" + var0 + ".png");
     }
 
-    private static class_3300 id_10523(class_310 var0) {
-        return var0.method_1478();
+    private static ResourceManager id_10523(MinecraftClient var0) {
+        return var0.getResourceManager();
     }
 
-    public static class_2960 id_2868(String var0) {
+    public static Identifier id_2868(String var0) {
         return id_1855("MoonDLC".toLowerCase(), "core/" + var0);
     }
 

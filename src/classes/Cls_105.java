@@ -2,8 +2,8 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Arrays;
 import java.util.Random;
-import net.minecraft.class_1309;
-import net.minecraft.class_3532;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_105 implements Cls_288 {
     private final float[] id_2205 = new float[30];
@@ -17,7 +17,7 @@ public class Cls_105 implements Cls_288 {
     }
 
     private float id_2211(float var1, float var2, float var3) {
-        float var4 = class_3532.method_15363(var3, 0.0F, 1.0F);
+        float var4 = MathHelper.clamp(var3, 0.0F, 1.0F);
         float var5 = id_0406.id_1475(var1, var2);
         if (id_2212(var5) < 0.5F) {
             return var2;
@@ -30,15 +30,15 @@ public class Cls_105 implements Cls_288 {
     }
 
     @Override
-    public void Cls_787(class_1309 var1) {
-        float var2 = mc.field_1724 != null ? mc.field_1724.method_36455() : 0.0F;
+    public void Cls_787(LivingEntity var1) {
+        float var2 = mc.player != null ? mc.player.getPitch() : 0.0F;
         Arrays.fill(this.id_2205, var2);
         this.id_2206 = 0;
     }
 
     @Override
     public void id_0401() {
-        float var1 = mc.field_1724 != null ? mc.field_1724.method_36455() : 0.0F;
+        float var1 = mc.player != null ? mc.player.getPitch() : 0.0F;
         Arrays.fill(this.id_2205, var1);
         this.id_2206 = 0;
         this.id_2207 = 0;
@@ -51,14 +51,14 @@ public class Cls_105 implements Cls_288 {
             float var3 = Math.abs(id_0406.id_1475(var1.id_0036(), var2.id_0036()));
             float var4 = Math.abs(var2.id_0029() - var1.id_0029());
             int var5 = (int)Math.ceil(Math.max(var3 / 45.0F, var4 / 25.0F));
-            return class_3532.method_15340(var5, 0, 8);
+            return MathHelper.clamp(var5, 0, 8);
         } else {
             return 0;
         }
     }
 
     @Override
-    public Cls_772 Cls_830(Cls_772 var1, Cls_772 var2, class_1309 var3, boolean var4, boolean var5) {
+    public Cls_772 Cls_830(Cls_772 var1, Cls_772 var2, LivingEntity var3, boolean var4, boolean var5) {
         if (var1 != null && var2 != null) {
             System.arraycopy(this.id_2205, 0, this.id_2205, 1, 29);
             this.id_2205[0] = var2.id_0029();
@@ -69,10 +69,10 @@ public class Cls_105 implements Cls_288 {
                 this.id_2208--;
             }
 
-            float var6 = (mc.field_1724 != null ? mc.field_1724.field_6012 : 0) + (mc.method_61966() != null ? mc.method_61966().method_60637(false) : 0.0F);
+            float var6 = (mc.player != null ? mc.player.age : 0) + (mc.getRenderTickCounter() != null ? mc.getRenderTickCounter().getTickDelta(false) : 0.0F);
             float var7 = (float)(Math.sin(var6 * 0.4000000008323731) * 3.0 + Math.sin(var6 * 0.9500002390239708 + 1.4000004888461306) * 2.0);
             float var8 = (float)(Math.cos(var6 * 0.5 + 0.7000001555309916) * 0.5 + Math.cos(var6 * 0.7800000620494261 + 3.10000031689524) * 1.5);
-            int var9 = class_3532.method_15340(10 - this.id_2206, 0, 29);
+            int var9 = MathHelper.clamp(10 - this.id_2206, 0, 29);
             float var10 = this.id_2205[var9] + var8 * 1.5F;
             float var11 = this.id_2211(var1.id_0029(), var10, this.id_2216(0.1F, 0.5F));
             float var12 = this.id_2211(var1.id_0036(), var2.id_0036() + var7, this.id_2216(0.1F, 0.4F));
@@ -83,12 +83,12 @@ public class Cls_105 implements Cls_288 {
                     var11 = var2.id_0029();
                 }
 
-                var7 = class_3532.method_15363(var7, -0.05F, 0.05F);
-                var8 = class_3532.method_15363(var8, -0.05F, 0.05F);
+                var7 = MathHelper.clamp(var7, -0.05F, 0.05F);
+                var8 = MathHelper.clamp(var8, -0.05F, 0.05F);
             }
 
-            if (this.id_2206 <= 4 && this.id_2207 % 2 == 0 && mc.field_1724 != null && !var4) {
-                var12 = mc.field_1724.method_36454();
+            if (this.id_2206 <= 4 && this.id_2207 % 2 == 0 && mc.player != null && !var4) {
+                var12 = mc.player.getYaw();
             }
 
             if (var4) {
@@ -97,7 +97,7 @@ public class Cls_105 implements Cls_288 {
             }
 
             float var14 = var12 + var7;
-            float var15 = class_3532.method_15363(var11 + var8, -90.0F, 90.0F);
+            float var15 = MathHelper.clamp(var11 + var8, -90.0F, 90.0F);
             return new Cls_772(var14, var15);
         } else {
             return var1 != null ? var1 : var2;

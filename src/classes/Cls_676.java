@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_124;
-import net.minecraft.class_2561;
+import net.minecraft.util.Formatting;
+import net.minecraft.text.Text;
 
 public class Cls_676 {
     private static final int id_3807 = -697407292;
@@ -97,19 +97,19 @@ public class Cls_676 {
         switch (var8) {
             case 0:
                 if (var3 == null || var4 == null || var5 == null || var5.isEmpty()) {
-                    id_0847.id_0850(class_2561.method_30163(id_10152("Usage: .macro", " add <name> <k").concat("ey> <message>")));
+                    id_0847.id_0850(Text.of(id_10152("Usage: .macro", " add <name> <k").concat("ey> <message>")));
                     return;
                 }
 
                 int var9 = Cls_119.id_0940(var4);
                 if (var9 == -1) {
-                    id_0847.id_0850(class_2561.method_30163("Key " + var4 + " not found!"));
+                    id_0847.id_0850(Text.of("Key " + var4 + " not found!"));
                     return;
                 }
 
                 if (id_10153(var6, var3)) {
                     id_10154(
-                        class_2561.method_30163(
+                        Text.of(
                             id_10155(
                                 "防鰮駏ꂉ钯麇靂ꅁ镈鳢驢鿒鐲鷔预ꊬᚊᬑᤱ•ᓫṿម≱ᗈᲗ᪬\u1f16ፋᴚ\u181e\ue2ef홠\udbd5\uda67\ue0e9풚\udee6",
                                 id_0273(695706458) ^ 1262993029,
@@ -123,12 +123,12 @@ public class Cls_676 {
 
                 String var10 = String.join(" ", var5);
                 var6.Cls_457(var3, var10, var9);
-                id_0847.id_0848(class_2561.method_30163("Added macro named " + var3 + " with button " + var4 + " with command " + var10));
+                id_0847.id_0848(Text.of("Added macro named " + var3 + " with button " + var4 + " with command " + var10));
                 break;
             case 1:
                 if (var3 == null) {
                     id_0847.id_0850(
-                        class_2561.method_30163(
+                        Text.of(
                             id_7254(
                                 "妑恮困子圾愜哞廼媝忽噦尛塎抯卉崳\ud947\ue16d횦\udb91ힵ\ue235퐉\ude7e\udafe\udf53핤",
                                 id_3359(-890526371) ^ -1661735954,
@@ -141,17 +141,17 @@ public class Cls_676 {
                 }
 
                 if (!id_10156(var6, var3)) {
-                    id_0847.id_0850(class_2561.method_30163("Macro with name '" + var3 + "' not found!"));
+                    id_0847.id_0850(Text.of("Macro with name '" + var3 + "' not found!"));
                     return;
                 }
 
                 var6.id_6115(var3);
-                id_9851(class_2561.method_30163("Macro " + var3 + " was successfully deleted!"));
+                id_9851(Text.of("Macro " + var3 + " was successfully deleted!"));
                 break;
             case 2:
                 id_10157(var6);
                 id_0847.id_0848(
-                    class_2561.method_30163(
+                    Text.of(
                         id_7884("絗瓗芋瞁箐疵耿穚绥獍腓祸糒", -1453976633, id_0556(-902182504) ^ -1017449767, id_10158(864518647) ^ -441599264)
                             .concat("re deleted.")
                     )
@@ -185,23 +185,23 @@ public class Cls_676 {
         }
 
         id_0847.id_0848(
-            class_2561.method_30163(
+            Text.of(
                 "Name: "
-                    + class_124.field_1080
+                    + Formatting.GRAY
                     + var0.getName()
-                    + class_124.field_1070
+                    + Formatting.RESET
                     + ", Command: "
-                    + class_124.field_1080
+                    + Formatting.GRAY
                     + var0.id_4801()
-                    + class_124.field_1070
+                    + Formatting.RESET
                     + ", Button: "
-                    + class_124.field_1080
+                    + Formatting.GRAY
                     + Cls_119.id_0944(var0.id_6111())
             )
         );
     }
 
-    private static void id_10154(class_2561 var0) {
+    private static void id_10154(Text var0) {
         id_0847.id_0850(var0);
     }
 
@@ -267,8 +267,8 @@ public class Cls_676 {
         return var0.arguments();
     }
 
-    private static class_2561 id_10159(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_10159(String var0) {
+        return Text.of(var0);
     }
 
     private static List<Cls_800> id_10162(Cls_343 var0) {
@@ -304,7 +304,7 @@ public class Cls_676 {
         return var0.hashCode();
     }
 
-    private static void id_9851(class_2561 var0) {
+    private static void id_9851(Text var0) {
         id_0847.id_0848(var0);
     }
 

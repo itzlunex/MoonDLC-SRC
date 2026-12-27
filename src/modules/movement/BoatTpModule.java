@@ -1,18 +1,18 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_2338;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_2833;
-import net.minecraft.class_310;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_2828.class_2829;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.network.packet.c2s.play.VehicleMoveC2SPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGround;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 @ModuleInfo(name = "Boat Tp", category = ModuleCategory.id_2773, desc = "Teleports player and boat to looked block on key press")
 public class BoatTpModule extends ModuleBase {
@@ -31,12 +31,12 @@ public class BoatTpModule extends ModuleBase {
     private static final int id_2824 = 112925214;
     private static final int id_2825 = -628429150;
 
-    private static class_2338 id_2827(class_3965 var0) {
-        return var0.method_17777();
+    private static BlockPos id_2827(BlockHitResult var0) {
+        return var0.getBlockPos();
     }
 
-    private static class_310 id_2829() {
-        return class_310.method_1551();
+    private static MinecraftClient id_2829() {
+        return MinecraftClient.getInstance();
     }
 
     private static String id_2832(String var0, int var1, int var2, int var3) {
@@ -49,27 +49,27 @@ public class BoatTpModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_243 id_2833(class_746 var0) {
-        return var0.method_33571();
+    private static Vec3d id_2833(ClientPlayerEntity var0) {
+        return var0.getEyePos();
     }
 
-    private class_243 id_2834(double var1) {
+    private Vec3d id_2834(double var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            class_310 var3 = id_2829();
-            if (var3.field_1724 == null) {
+            MinecraftClient var3 = id_2829();
+            if (var3.player == null) {
                 return null;
             } else {
-                class_243 var4 = id_2833(var3.field_1724);
-                class_243 var5 = var3.field_1724.method_5828(1.0F);
-                class_243 var6 = var4.method_1019(var5.method_1021(var1));
-                class_3965 var7 = var3.field_1687.method_17742(new class_3959(var4, var6, class_3960.field_17558, class_242.field_1348, var3.field_1724));
-                if (var7 != null && var7.method_17783() == class_240.field_1332) {
-                    class_2338 var8 = id_2827(var7);
-                    class_2338 var9 = var8.method_10093(var7.method_17780());
-                    return class_243.method_24955(var9);
+                Vec3d var4 = id_2833(var3.player);
+                Vec3d var5 = var3.player.getRotationVec(1.0F);
+                Vec3d var6 = var4.add(var5.multiply(var1));
+                BlockHitResult var7 = var3.world.raycast(new RaycastContext(var4, var6, ShapeType.COLLIDER, FluidHandling.NONE, var3.player));
+                if (var7 != null && var7.getType() == Type.BLOCK) {
+                    BlockPos var8 = id_2827(var7);
+                    BlockPos var9 = var8.offset(var7.getSide());
+                    return Vec3d.ofBottomCenter(var9);
                 } else {
                     return null;
                 }
@@ -82,36 +82,36 @@ public class BoatTpModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (var1.id_2835() == 1 && this.id_2819.id_1934() != -1 && var1.id_2836() == this.id_2819.id_1934()) {
-                class_1297 var2 = mc.field_1724.method_5854();
+                Entity var2 = mc.player.getVehicle();
                 if (var2 != null) {
-                    class_243 var3 = this.id_2834(this.id_2820.id_0175());
+                    Vec3d var3 = this.id_2834(this.id_2820.id_0175());
                     if (var3 != null) {
-                        class_243 var4 = var2.method_19538();
-                        double var5 = var4.method_1022(var3);
+                        Vec3d var4 = var2.getPos();
+                        double var5 = var4.distanceTo(var3);
                         double var7 = this.id_2821.id_0175();
                         int var9 = (int)Math.ceil(var5 / var7);
 
                         for (int var10 = 1; var10 <= var9; var10++) {
                             double var11 = (double)var10 / var9;
-                            double var13 = var4.field_1352 + (var3.field_1352 - var4.field_1352) * var11;
-                            double var15 = var4.field_1351 + (var3.field_1351 - var4.field_1351) * var11;
-                            double var17 = var4.field_1350 + (var3.field_1350 - var4.field_1350) * var11;
-                            var2.method_5814(var13, var15, var17);
-                            mc.field_1724.method_5814(var13, var15, var17);
-                            mc.field_1724
-                                .field_3944
-                                .method_52787(new class_2833(var2.method_19538(), var2.method_36454(), var2.method_36455(), var2.method_24828()));
-                            mc.field_1724.field_3944.method_52787(new class_2829(var13, var15, var17, true, false));
+                            double var13 = var4.x + (var3.x - var4.x) * var11;
+                            double var15 = var4.y + (var3.y - var4.y) * var11;
+                            double var17 = var4.z + (var3.z - var4.z) * var11;
+                            var2.setPosition(var13, var15, var17);
+                            mc.player.setPosition(var13, var15, var17);
+                            mc.player
+                                .networkHandler
+                                .sendPacket(new VehicleMoveC2SPacket(var2.getPos(), var2.getYaw(), var2.getPitch(), var2.isOnGround()));
+                            mc.player.networkHandler.sendPacket(new PositionAndOnGround(var13, var15, var17, true, false));
                         }
 
-                        id_0847.id_0848(class_2561.method_30163("§a[BoatTp] Teleported " + String.format("%.1f", var5) + " blocks."));
+                        id_0847.id_0848(Text.of("§a[BoatTp] Teleported " + String.format("%.1f", var5) + " blocks."));
                     } else {
-                        id_0847.id_0848(class_2561.method_30163("§c[BoatTp] Cannot find target block to teleport to."));
+                        id_0847.id_0848(Text.of("§c[BoatTp] Cannot find target block to teleport to."));
                     }
                 } else {
-                    id_0847.id_0848(class_2561.method_30163("§c[BoatTp] You must be in a boat/vehicle to teleport."));
+                    id_0847.id_0848(Text.of("§c[BoatTp] You must be in a boat/vehicle to teleport."));
                 }
             }
         }

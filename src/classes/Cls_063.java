@@ -1,29 +1,29 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_639;
-import net.minecraft.class_642;
-import net.minecraft.class_9112;
+import net.minecraft.client.network.ServerAddress;
+import net.minecraft.client.network.ServerInfo;
+import net.minecraft.client.network.CookieStorage;
 
 public class Cls_063 extends Cls_395 {
-    private final class_639 id_1308;
-    private final class_642 id_1309;
-    private final class_9112 id_1310;
+    private final ServerAddress id_1308;
+    private final ServerInfo id_1309;
+    private final CookieStorage id_1310;
 
-    public Cls_063(class_639 var1, class_642 var2, class_9112 var3) {
+    public Cls_063(ServerAddress var1, ServerInfo var2, CookieStorage var3) {
         this.id_1308 = var1;
         this.id_1309 = var2;
         this.id_1310 = var3;
     }
 
-    public class_642 id_1311() {
+    public ServerInfo id_1311() {
         return this.id_1309;
     }
 
-    public class_9112 id_1312() {
+    public CookieStorage id_1312() {
         return this.id_1310;
     }
 
-    public class_639 id_1315() {
+    public ServerAddress id_1315() {
         return this.id_1308;
     }
 

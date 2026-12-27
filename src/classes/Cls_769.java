@@ -3,8 +3,8 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import net.minecraft.class_2561;
-import net.minecraft.class_320;
+import net.minecraft.text.Text;
+import net.minecraft.client.session.Session;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_769 implements Cls_412 {
@@ -30,10 +30,10 @@ public class Cls_769 implements Cls_412 {
     public void id_7603(String var1) {
         if (us.m0vy.moondlc.m0vyguard.Cls_834.id_0021()) {
             if (Moondlc.getInstance().getTargetManager().id_8472().contains(var1)) {
-                id_0847.id_0850(class_2561.method_30163(Cls_681.id_1398("commands.friends.target")));
+                id_0847.id_0850(Text.of(Cls_681.id_1398("commands.friends.target")));
             } else if (this.id_6667.contains(var1)) {
                 id_0847.id_0848(
-                    class_2561.method_30163(
+                    Text.of(
                         Cls_681.id_3153(
                             id_3353(
                                 id_11137(
@@ -48,8 +48,8 @@ public class Cls_769 implements Cls_412 {
                         )
                     )
                 );
-            } else if (var1.equalsIgnoreCase(id_11142(mc.method_1548()))) {
-                id_0847.id_0850(class_2561.method_30163(Cls_681.id_1398("commands.friends.self")));
+            } else if (var1.equalsIgnoreCase(id_11142(mc.getSession()))) {
+                id_0847.id_0850(Text.of(Cls_681.id_1398("commands.friends.self")));
             } else {
                 this.id_6667.add(var1);
                 id_11143(Cls_277.id_0149(), var1);
@@ -80,7 +80,7 @@ public class Cls_769 implements Cls_412 {
             this.id_6667.remove(var1);
             id_4159(Cls_277.id_0149(), var1);
             id_11145(
-                class_2561.method_30163(
+                Text.of(
                     Cls_681.id_3153(
                         id_11139("⇧伙id_11146浟驭ஐ뢬⧉嚻쐁産\ue24a፸肁ㆽ廇쾨紂\uea27᭑衡㦎ꚮퟁ", 235750813, -1186131990, id_2332(-1786005631, 24)), var1
                     )
@@ -88,7 +88,7 @@ public class Cls_769 implements Cls_412 {
             );
         } else {
             id_0847.id_0848(
-                class_2561.method_30163(
+                Text.of(
                     Cls_681.id_3153(
                         id_11139("ᓹ稇줳塁꽳㺎趲᳗接\uf11f䀽흔♦떟ң毙襁䠀\udf33⹖뵏ಃ鎭\ue2d2燺윋嘾", -1937612555, -936830166, id_11147(-1786005631, 24)),
                         var1
@@ -104,7 +104,7 @@ public class Cls_769 implements Cls_412 {
             id_11148().Cls_534();
             id_11149(id_11150(Cls_681.id_1398("commands.friends.cleared")));
         } else {
-            id_7584(class_2561.method_30163(Cls_681.id_1398("commands.friends.empty")));
+            id_7584(Text.of(Cls_681.id_1398("commands.friends.empty")));
         }
     }
 
@@ -126,11 +126,11 @@ public class Cls_769 implements Cls_412 {
         return new String(var4);
     }
 
-    private static String id_11142(class_320 var0) {
-        return var0.method_1676();
+    private static String id_11142(Session var0) {
+        return var0.getUsername();
     }
 
-    private static void id_11149(class_2561 var0) {
+    private static void id_11149(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -138,7 +138,7 @@ public class Cls_769 implements Cls_412 {
         var0.id_3367(var1);
     }
 
-    private static void id_7584(class_2561 var0) {
+    private static void id_7584(Text var0) {
         id_0847.id_0850(var0);
     }
 
@@ -166,7 +166,7 @@ public class Cls_769 implements Cls_412 {
         return id_11139(var0, var1, var2, var3);
     }
 
-    private static void id_11145(class_2561 var0) {
+    private static void id_11145(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -174,12 +174,12 @@ public class Cls_769 implements Cls_412 {
         return var0.id_5898(var1);
     }
 
-    private static class_2561 id_11150(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_11150(String var0) {
+        return Text.of(var0);
     }
 
-    private static class_2561 id_0158(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_0158(String var0) {
+        return Text.of(var0);
     }
 
     private static String id_3353(String var0, String var1) {

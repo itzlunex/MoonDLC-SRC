@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
 import java.util.function.Consumer;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 import org.joml.Vector2i;
 
 public class Cls_022 {
@@ -39,8 +39,8 @@ public class Cls_022 {
         return Integer.rotateLeft(var0, var1);
     }
 
-    private static class_2561 id_0836(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_0836(String var0) {
+        return Text.of(var0);
     }
 
     public Cls_046 id_0048() {
@@ -62,7 +62,7 @@ public class Cls_022 {
         Cls_706 var5 = Cls_706.id_0845();
         if (var2.equalsIgnoreCase("off")) {
             if (var5.id_0846() == null) {
-                id_0847.id_0848(class_2561.method_30163("What are you trying to turn off?"));
+                id_0847.id_0848(Text.of("What are you trying to turn off?"));
             } else {
                 Cls_171(var5, null);
                 id_0847.id_0848(id_0849("Route successfully deleted."));
@@ -75,7 +75,7 @@ public class Cls_022 {
 
             if (var3 == 0 && var4 == 0) {
                 id_0847.id_0850(
-                    class_2561.method_30163(
+                    Text.of(
                         "You can't set a "
                             .concat(
                                 id_0832(
@@ -91,10 +91,10 @@ public class Cls_022 {
             } else {
                 Vector2i var6 = new Vector2i(var3, var4);
                 if (var5.id_0846() != null && id_0851(var5.id_0846(), var6)) {
-                    id_0847.id_0848(class_2561.method_30163("This point is already in the route."));
+                    id_0847.id_0848(Text.of("This point is already in the route."));
                 } else {
                     var5.id_0852(var6);
-                    id_0853(class_2561.method_30163("Route set: " + var6.x + " " + var6.y));
+                    id_0853(Text.of("Route set: " + var6.x + " " + var6.y));
                 }
             }
         }
@@ -112,11 +112,11 @@ public class Cls_022 {
         return var0.arguments();
     }
 
-    private static class_2561 id_0849(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_0849(String var0) {
+        return Text.of(var0);
     }
 
-    private static void id_0853(class_2561 var0) {
+    private static void id_0853(Text var0) {
         id_0847.id_0848(var0);
     }
 

@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2708;
-import net.minecraft.class_2735;
+import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
+import net.minecraft.network.packet.s2c.play.UpdateSelectedSlotS2CPacket;
 import us.movy.moondlc.mixin.accessors.PlayerPositionAccessor;
 
 @ModuleInfo(name = "SpeedModule Desync", category = ModuleCategory.id_2773, desc = "Prevents client-server desynchronization")
@@ -17,18 +17,18 @@ public class NoDesyncModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            if (var1.id_1704() instanceof class_2735) {
+        if (mc.player != null) {
+            if (var1.id_1704() instanceof UpdateSelectedSlotS2CPacket) {
                 var1.id_4322();
-                id_3873.id_7150(mc.field_1724.method_31548().field_7545);
+                id_3873.id_7150(mc.player.getInventory().selectedSlot);
             }
 
-            if (this.id_8109.id_0179() && var1.id_1704() instanceof class_2708) {
-                class_2708 var2 = (class_2708)var1.id_1704();
-                if (var2.comp_3228() != null) {
-                    PlayerPositionAccessor var3 = (PlayerPositionAccessor)(Object)var2.comp_3228();
-                    var3.setYaw(mc.field_1724.method_36454());
-                    var3.setPitch(mc.field_1724.method_36455());
+            if (this.id_8109.id_0179() && var1.id_1704() instanceof PlayerPositionLookS2CPacket) {
+                PlayerPositionLookS2CPacket var2 = (PlayerPositionLookS2CPacket)var1.id_1704();
+                if (var2.change() != null) {
+                    PlayerPositionAccessor var3 = (PlayerPositionAccessor)(Object)var2.change();
+                    var3.setYaw(mc.player.getYaw());
+                    var3.setPitch(mc.player.getPitch());
                 }
             }
         }

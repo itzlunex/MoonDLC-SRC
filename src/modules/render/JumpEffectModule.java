@@ -2,8 +2,8 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_2338;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 
 @ModuleInfo(name = "Jump Effect", category = ModuleCategory.Cls_213, desc = "Wave highlight on blocks when you jump")
 public class JumpEffectModule extends ModuleBase {
@@ -72,10 +72,10 @@ public class JumpEffectModule extends ModuleBase {
             );
             Cls_349 var3 = id_2005(this.Cls_237);
             Cls_349 var4 = this.id_11699.id_0337();
-            float var5 = class_3532.method_16439(var2, var3.id_0349(), id_10533(var4));
+            float var5 = MathHelper.lerp(var2, var3.id_0349(), id_10533(var4));
             float var6 = Cls_160(var2, var3.id_0325(), id_11704(var4));
-            float var7 = class_3532.method_16439(var2, var3.id_0352(), var4.id_0352());
-            float var8 = class_3532.method_16439(var2, id_11705(var3), var4.id_0326());
+            float var7 = MathHelper.lerp(var2, var3.id_0352(), var4.id_0352());
+            float var8 = MathHelper.lerp(var2, id_11705(var3), var4.id_0326());
             return new Cls_349(var5, var6, var7, var8).Cls_623();
         }
     }
@@ -99,14 +99,14 @@ public class JumpEffectModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return;
         }
 
-        var2 = mc.field_1724.method_24828();
+        var2 = mc.player.isOnGround();
         if (this.id_1706) {
             if (!var2) {
-                class_2338 var3 = mc.field_1724.method_24515().method_10074();
+                BlockPos var3 = mc.player.getBlockPos().down();
                 this.Cls_623.add(new id_3023(this, var3, System.currentTimeMillis()));
             }
         }
@@ -136,7 +136,7 @@ public class JumpEffectModule extends ModuleBase {
     }
 
     private static float Cls_160(float var0, float var1, float var2) {
-        return class_3532.method_16439(var0, var1, var2);
+        return MathHelper.lerp(var0, var1, var2);
     }
 
     private static boolean id_11703(Cls_214 var0) {

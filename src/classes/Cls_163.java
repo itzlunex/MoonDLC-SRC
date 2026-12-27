@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 
 public enum Cls_163 {
     id_3144("save", "create", "add"),
@@ -36,7 +36,7 @@ public enum Cls_163 {
         if (var1 != null) {
             qsl4fwgc(Cls_067.id_0873(), var1);
             id_0847.id_0848(
-                class_2561.method_30163(
+                Text.of(
                     owe27chaxo2t66(
                         "commands.co"
                             .concat(
@@ -55,9 +55,9 @@ public enum Cls_163 {
         if (var0 != null) {
             if (Cls_067.id_0873().id_1375(var0)) {
                 Cls_067.id_0873().id_1227(var0);
-                id_0847.id_0848(class_2561.method_30163("Config " + var0 + " removed."));
+                id_0847.id_0848(Text.of("Config " + var0 + " removed."));
             } else {
-                id_0847.id_0850(class_2561.method_30163("Config not found."));
+                id_0847.id_0850(Text.of("Config not found."));
             }
         }
     }
@@ -65,28 +65,28 @@ public enum Cls_163 {
     private static void deobf_lambda_createHandler_1(String var0) {
         List var1 = Cls_067.id_0873().id_1392();
         if (var1.isEmpty()) {
-            id_0847.id_0848(class_2561.method_30163("Config list is empty."));
+            id_0847.id_0848(Text.of("Config list is empty."));
         } else {
-            id_0847.id_0848(class_2561.method_30163("Config list: " + String.join(", ", var1)));
+            id_0847.id_0848(Text.of("Config list: " + String.join(", ", var1)));
         }
     }
 
     private static void deobf_lambda_createHandler_2(String var0) {
         if (var0 != null) {
             if (!Cls_067.id_0873().id_1375(var0)) {
-                id_0847.id_0850(class_2561.method_30163("Config not found."));
+                id_0847.id_0850(Text.of("Config not found."));
             } else {
                 Cls_067.id_0873().id_0874(var0);
-                id_0847.id_0848(class_2561.method_30163("Loaded config: " + var0));
+                id_0847.id_0848(Text.of("Loaded config: " + var0));
             }
         }
     }
 
     private static void deobf_lambda_createHandler_3(String var0) {
         if (Cls_470.id_3152(Cls_096.id_0220)) {
-            id_0847.id_0848(class_2561.method_30163("Opening configs folder..."));
+            id_0847.id_0848(Text.of("Opening configs folder..."));
         } else {
-            id_0847.id_0850(class_2561.method_30163("Failed to open configs folder."));
+            id_0847.id_0850(Text.of("Failed to open configs folder."));
         }
     }
 

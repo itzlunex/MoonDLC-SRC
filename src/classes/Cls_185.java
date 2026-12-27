@@ -1,17 +1,17 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_293;
-import net.minecraft.class_2960;
-import net.minecraft.class_5944;
+import net.minecraft.client.render.VertexFormat;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.gl.ShaderProgram;
 
 public class Cls_185 extends Cls_733 {
-    public Cls_185(class_2960 var1, class_293 var2) {
+    public Cls_185(Identifier var1, VertexFormat var2) {
         super(var1, var2);
     }
 
     @Override
-    public void Cls_756(class_5944 var1) {
+    public void Cls_756(ShaderProgram var1) {
         if (id_3566()) {
             throw null;
         }

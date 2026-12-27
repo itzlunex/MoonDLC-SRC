@@ -7,19 +7,19 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.class_10142;
-import net.minecraft.class_1657;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_7828;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.network.packet.s2c.play.PlayerRemoveS2CPacket;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -64,21 +64,21 @@ public class LogoutSpotModule extends ModuleBase {
         this.id_2299.clear();
     }
 
-    private void id_5014(class_287 var1, Matrix4f var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9) {
-        var1.method_22918(var2, var3, var4, var5).method_39415(var9);
-        TotemParticleModule(var1, var2, var6, var7, var8).method_39415(var9);
+    private void id_5014(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9) {
+        var1.vertex(var2, var3, var4, var5).color(var9);
+        TotemParticleModule(var1, var2, var6, var7, var8).color(var9);
     }
 
-    private void id_1425(class_4587 var1, Cls_051 var2, float var3) {
+    private void id_1425(MatrixStack var1, Cls_051 var2, float var3) {
         Color var4 = new Color((var2.id_1081 ? this.id_5007.id_0337() : this.PearlParticlesModule.id_0337()).Cls_623(), true);
         float var5 = 0.82F + (float)(Math.sin((System.currentTimeMillis() - var2.id_1082) / 180.0) * 0.18000000715255737);
         double var6 = var2.NoInteractModule * 0.5;
         double var8 = var2.id_1080;
-        class_243 var10 = mc.field_1773.method_19418().method_19326();
-        double var11 = var2.id_1079.field_1352 - var10.field_1352;
-        double var13 = var2.id_1079.field_1351 - var10.field_1351;
-        double var15 = var2.id_1079.field_1350 - var10.field_1350;
-        class_238 var17 = new class_238(var11 - var6, var13, var15 - var6, var11 + var6, var13 + var8, var15 + var6).method_1014(0.004 + var5 * 0.004);
+        Vec3d var10 = mc.gameRenderer.getCamera().getPos();
+        double var11 = var2.id_1079.x - var10.x;
+        double var13 = var2.id_1079.y - var10.y;
+        double var15 = var2.id_1079.z - var10.z;
+        Box var17 = new Box(var11 - var6, var13, var15 - var6, var11 + var6, var13 + var8, var15 + var6).expand(0.004 + var5 * 0.004);
         Color var18 = this.id_5015(var4, Math.min(92, Math.round(var4.getAlpha() * 0.23F * var5)));
         Color var19 = this.id_5015(var4, Math.min(255, Math.round(var4.getAlpha() * 0.88F)));
         if (this.id_3331.id_0179()) {
@@ -95,43 +95,43 @@ public class LogoutSpotModule extends ModuleBase {
         RenderSystem.disableBlend();
     }
 
-    private void id_5016(class_4587 var1, class_238 var2, Color var3, Color var4) {
-        Matrix4f var5 = var1.method_23760().method_23761();
-        RenderSystem.setShader(class_10142.field_53876);
-        class_287 var6 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
-        float var7 = (float)var2.field_1323;
-        float var8 = (float)var2.field_1322;
-        float var9 = (float)var2.field_1321;
-        float var10 = (float)var2.field_1320;
-        float var11 = (float)var2.field_1325;
-        float var12 = (float)var2.field_1324;
-        var6.method_22918(var5, var7, var8, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var8, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var11, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var11, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var8, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var11, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var11, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var8, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var8, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var8, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var11, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var11, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var8, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var11, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var11, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var8, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var11, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var11, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var11, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var11, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var8, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var8, var9).method_39415(var3.getRGB());
-        var6.method_22918(var5, var10, var8, var12).method_39415(var3.getRGB());
-        var6.method_22918(var5, var7, var8, var12).method_39415(var3.getRGB());
-        class_286.method_43433(var6.method_60800());
+    private void id_5016(MatrixStack var1, Box var2, Color var3, Color var4) {
+        Matrix4f var5 = var1.peek().getPositionMatrix();
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        float var7 = (float)var2.minX;
+        float var8 = (float)var2.minY;
+        float var9 = (float)var2.minZ;
+        float var10 = (float)var2.maxX;
+        float var11 = (float)var2.maxY;
+        float var12 = (float)var2.maxZ;
+        var6.vertex(var5, var7, var8, var12).color(var3.getRGB());
+        var6.vertex(var5, var10, var8, var12).color(var3.getRGB());
+        var6.vertex(var5, var10, var11, var12).color(var3.getRGB());
+        var6.vertex(var5, var7, var11, var12).color(var3.getRGB());
+        var6.vertex(var5, var7, var8, var9).color(var3.getRGB());
+        var6.vertex(var5, var7, var11, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var11, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var8, var9).color(var3.getRGB());
+        var6.vertex(var5, var7, var8, var9).color(var3.getRGB());
+        var6.vertex(var5, var7, var8, var12).color(var3.getRGB());
+        var6.vertex(var5, var7, var11, var12).color(var3.getRGB());
+        var6.vertex(var5, var7, var11, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var8, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var11, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var11, var12).color(var3.getRGB());
+        var6.vertex(var5, var10, var8, var12).color(var3.getRGB());
+        var6.vertex(var5, var7, var11, var9).color(var3.getRGB());
+        var6.vertex(var5, var7, var11, var12).color(var3.getRGB());
+        var6.vertex(var5, var10, var11, var12).color(var3.getRGB());
+        var6.vertex(var5, var10, var11, var9).color(var3.getRGB());
+        var6.vertex(var5, var7, var8, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var8, var9).color(var3.getRGB());
+        var6.vertex(var5, var10, var8, var12).color(var3.getRGB());
+        var6.vertex(var5, var7, var8, var12).color(var3.getRGB());
+        BufferRenderer.drawWithGlobalProgram(var6.end());
         RenderSystem.lineWidth(1.5F);
-        class_287 var13 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+        BufferBuilder var13 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
         int var14 = var4.getRGB();
         this.id_5014(var13, var5, var7, var8, var9, var10, var8, var9, var14);
         this.id_5014(var13, var5, var10, var8, var9, var10, var8, var12, var14);
@@ -145,7 +145,7 @@ public class LogoutSpotModule extends ModuleBase {
         this.id_5014(var13, var5, var10, var8, var9, var10, var11, var9, var14);
         this.id_5014(var13, var5, var10, var8, var12, var10, var11, var12, var14);
         this.id_5014(var13, var5, var7, var8, var12, var7, var11, var12, var14);
-        class_286.method_43433(var13.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var13.end());
     }
 
     private void id_5009(Cls_832 var1) {
@@ -153,7 +153,7 @@ public class LogoutSpotModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1687 == null) {
+        if (mc.world == null) {
             this.id_4661.clear();
         } else {
             long var2 = (long)(this.id_5006.id_0175() * 1000.0F);
@@ -162,25 +162,25 @@ public class LogoutSpotModule extends ModuleBase {
             while (var4.hasNext()) {
                 Entry var5 = (Entry)var4.next();
                 Cls_051 var6 = (Cls_051)var5.getValue();
-                if (System.currentTimeMillis() - var6.id_1082 > var2 || mc.field_1687.method_18470((UUID)var5.getKey()) != null) {
+                if (System.currentTimeMillis() - var6.id_1082 > var2 || mc.world.getPlayerByUuid((UUID)var5.getKey()) != null) {
                     var4.remove();
                 }
             }
 
-            for (class_1657 var10 : mc.field_1687.method_18456()) {
-                if (var10 != mc.field_1724) {
-                    this.id_2299.put(var10.method_5667(), this.id_5020(var10));
+            for (PlayerEntity var10 : mc.world.getPlayers()) {
+                if (var10 != mc.player) {
+                    this.id_2299.put(var10.getUuid(), this.id_5020(var10));
                 }
             }
         }
     }
 
     private void id_3155(Cls_261 var1) {
-        if (var1.id_1704() instanceof class_7828 var2 && mc.field_1687 != null && mc.field_1724 != null) {
-            for (UUID var4 : var2.comp_1105()) {
-                class_1657 var5 = mc.field_1687.method_18470(var4);
+        if (var1.id_1704() instanceof PlayerRemoveS2CPacket var2 && mc.world != null && mc.player != null) {
+            for (UUID var4 : var2.profileIds()) {
+                PlayerEntity var5 = mc.world.getPlayerByUuid(var4);
                 Cls_661 var6 = var5 != null ? this.id_5020(var5) : (Cls_661)this.id_2299.get(var4);
-                if (var6 != null && (mc.field_1724 == null || !var4.equals(mc.field_1724.method_5667())) && (!var6.id_5021 || this.Cls_357.id_0179())) {
+                if (var6 != null && (mc.player == null || !var4.equals(mc.player.getUuid())) && (!var6.id_5021 || this.Cls_357.id_0179())) {
                     this.id_4661.put(var4, new Cls_051(var4, var6.id_5022, var6.id_5023, var6.id_2073, var6.id_5024, var6.id_5021, System.currentTimeMillis()));
                 }
             }
@@ -203,12 +203,12 @@ public class LogoutSpotModule extends ModuleBase {
         return new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), Math.max(0, Math.min(255, var2)));
     }
 
-    private static class_2561 id_5026(class_1657 var0) {
-        return var0.method_5477();
+    private static Text id_5026(PlayerEntity var0) {
+        return var0.getName();
     }
 
-    private static class_4588 TotemParticleModule(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer TotemParticleModule(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static String[] hb65bulr0(String var0) {
@@ -228,14 +228,14 @@ public class LogoutSpotModule extends ModuleBase {
         return var0.id_0177(var1);
     }
 
-    private Cls_661 id_5020(class_1657 var1) {
+    private Cls_661 id_5020(PlayerEntity var1) {
         return new Cls_661(
             id_5027(var1),
             id_5026(var1).getString(),
             id_5028(var1),
-            var1.method_17681(),
-            var1.method_17682(),
-            id_1310(Moondlc.getInstance().getFriendManager(), var1.method_5477().getString())
+            var1.getWidth(),
+            var1.getHeight(),
+            id_1310(Moondlc.getInstance().getFriendManager(), var1.getName().getString())
         );
     }
 
@@ -243,8 +243,8 @@ public class LogoutSpotModule extends ModuleBase {
         Cls_834.id_0022();
     }
 
-    private static class_243 id_5028(class_1657 var0) {
-        return var0.method_19538();
+    private static Vec3d id_5028(PlayerEntity var0) {
+        return var0.getPos();
     }
 
     private static String id_5029(String var0, int var1, int var2, int var3) {
@@ -257,7 +257,7 @@ public class LogoutSpotModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static UUID id_5027(class_1657 var0) {
-        return var0.method_5667();
+    private static UUID id_5027(PlayerEntity var0) {
+        return var0.getUuid();
     }
 }

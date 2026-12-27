@@ -2,14 +2,14 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
 import java.util.regex.Pattern;
-import net.minecraft.class_124;
-import net.minecraft.class_2561;
-import net.minecraft.class_2583;
-import net.minecraft.class_310;
-import net.minecraft.class_320;
-import net.minecraft.class_5250;
-import net.minecraft.class_7417;
-import net.minecraft.class_8828.class_2585;
+import net.minecraft.util.Formatting;
+import net.minecraft.text.Text;
+import net.minecraft.text.Style;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.session.Session;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.TextContent;
+import net.minecraft.text.PlainTextContent.Literal;
 
 public class Cls_203 {
     private static final int id_4045 = -2132262032;
@@ -48,8 +48,8 @@ public class Cls_203 {
         return var0.contains(var1);
     }
 
-    private static String id_4055(class_320 var0) {
-        return var0.method_1676();
+    private static String id_4055(Session var0) {
+        return var0.getUsername();
     }
 
     private static String id_4056(String var0, int var1, int var2, int var3) {
@@ -84,9 +84,9 @@ public class Cls_203 {
         return id_4050(var0, var1, var2, var3);
     }
 
-    public static class_2561 id_3123(class_2561 var0, String var1, String var2) {
+    public static Text id_3123(Text var0, String var1, String var2) {
         if (var0 != null && var1 != null && var2 != null) {
-            class_5250 var3 = class_2561.method_43473().method_10862(var0.method_10866());
+            MutableText var3 = Text.empty().setStyle(var0.getStyle());
             id_4063(var3, var0, var1, var2);
             return var3;
         } else {
@@ -95,32 +95,32 @@ public class Cls_203 {
     }
 
     public static String id_4064(String var0) {
-        return var0.replaceAll("ꔗ", class_124.field_1078 + "MODER")
-            .replaceAll("ꔥ", class_124.field_1078 + "ST.MODER")
-            .replaceAll("ꔡ", class_124.field_1076 + "MODER+")
-            .replaceAll("ꔀ", class_124.field_1080 + "PLAYER")
-            .replaceAll("ꔉ", class_124.field_1054 + "HELPER")
+        return var0.replaceAll("ꔗ", Formatting.BLUE + "MODER")
+            .replaceAll("ꔥ", Formatting.BLUE + "ST.MODER")
+            .replaceAll("ꔡ", Formatting.LIGHT_PURPLE + "MODER+")
+            .replaceAll("ꔀ", Formatting.GRAY + "PLAYER")
+            .replaceAll("ꔉ", Formatting.YELLOW + "HELPER")
             .replaceAll("◆", "@")
             .replaceAll("┃", "|")
-            .replaceAll("ꔳ", class_124.field_1075 + "ML.ADMIN")
-            .replaceAll("ꔅ", class_124.field_1061 + "Y" + class_124.field_1068 + "T")
-            .replaceAll("ꔂ", class_124.field_1078 + "D.MODER")
-            .replaceAll("ꕠ", class_124.field_1054 + "D.HELPER")
-            .replaceAll("ꕄ", class_124.field_1061 + "DRACULA")
-            .replaceAll("ꔖ", class_124.field_1075 + "OVERLORD")
-            .replaceAll("ꕈ", class_124.field_1060 + "COBRA")
-            .replaceAll("ꔨ", class_124.field_1076 + "DRAGON")
-            .replaceAll("ꔤ", class_124.field_1061 + "IMPERATOR")
-            .replaceAll("ꔠ", class_124.field_1065 + "MAGISTER")
-            .replaceAll("ꔄ", class_124.field_1078 + "HERO")
-            .replaceAll("ꔒ", class_124.field_1060 + "AVENGER")
-            .replaceAll("ꕒ", class_124.field_1068 + "RABBIT")
-            .replaceAll("ꔈ", class_124.field_1054 + "TITAN")
-            .replaceAll("ꕀ", class_124.field_1077 + "HYDRA")
-            .replaceAll("ꔶ", class_124.field_1065 + "TIGER")
-            .replaceAll("ꔲ", class_124.field_1064 + "BULL")
-            .replaceAll("ꕖ", class_124.field_1074 + "BUNNY")
-            .replaceAll("ꕗꕘ", class_124.field_1054 + "SPONSOR")
+            .replaceAll("ꔳ", Formatting.AQUA + "ML.ADMIN")
+            .replaceAll("ꔅ", Formatting.RED + "Y" + Formatting.WHITE + "T")
+            .replaceAll("ꔂ", Formatting.BLUE + "D.MODER")
+            .replaceAll("ꕠ", Formatting.YELLOW + "D.HELPER")
+            .replaceAll("ꕄ", Formatting.RED + "DRACULA")
+            .replaceAll("ꔖ", Formatting.AQUA + "OVERLORD")
+            .replaceAll("ꕈ", Formatting.GREEN + "COBRA")
+            .replaceAll("ꔨ", Formatting.LIGHT_PURPLE + "DRAGON")
+            .replaceAll("ꔤ", Formatting.RED + "IMPERATOR")
+            .replaceAll("ꔠ", Formatting.GOLD + "MAGISTER")
+            .replaceAll("ꔄ", Formatting.BLUE + "HERO")
+            .replaceAll("ꔒ", Formatting.GREEN + "AVENGER")
+            .replaceAll("ꕒ", Formatting.WHITE + "RABBIT")
+            .replaceAll("ꔈ", Formatting.YELLOW + "TITAN")
+            .replaceAll("ꕀ", Formatting.DARK_GREEN + "HYDRA")
+            .replaceAll("ꔶ", Formatting.GOLD + "TIGER")
+            .replaceAll("ꔲ", Formatting.DARK_PURPLE + "BULL")
+            .replaceAll("ꕖ", Formatting.BLACK + "BUNNY")
+            .replaceAll("ꕗꕘ", Formatting.YELLOW + "SPONSOR")
             .replaceAll("\ud83d\udd25", "@")
             .replaceAll("ᴀ", "A")
             .replaceAll("ʙ", "B")
@@ -164,8 +164,8 @@ public class Cls_203 {
         String var2 = var0;
         if (var1.id_0007()) {
             if (id_4059(id_3986(var1))) {
-                if (class_310.method_1551().method_1548() != null && class_310.method_1551().method_1548().method_1676() != null) {
-                    var2 = var2.replace(id_4055(class_310.method_1551().method_1548()), var1.Cls_557());
+                if (MinecraftClient.getInstance().getSession() != null && MinecraftClient.getInstance().getSession().getUsername() != null) {
+                    var2 = var2.replace(id_4055(MinecraftClient.getInstance().getSession()), var1.Cls_557());
                 }
 
                 if (id_4058(id_4065(var1))) {
@@ -221,25 +221,25 @@ public class Cls_203 {
         return new String(var4);
     }
 
-    public static class_2561 id_2889(class_2561 var0) {
+    public static Text id_2889(Text var0) {
         if (var0.getString().contains("ꔗ")) {
-            var0 = id_3123(var0, "ꔗ", class_124.field_1078 + "MODER");
+            var0 = id_3123(var0, "ꔗ", Formatting.BLUE + "MODER");
         }
 
         if (var0.getString().contains("ꔥ")) {
-            var0 = id_3123(var0, "ꔥ", class_124.field_1078 + "ST.MODER");
+            var0 = id_3123(var0, "ꔥ", Formatting.BLUE + "ST.MODER");
         }
 
         if (var0.getString().contains("ꔡ")) {
-            var0 = id_3123(var0, "ꔡ", class_124.field_1076 + "MODER+");
+            var0 = id_3123(var0, "ꔡ", Formatting.LIGHT_PURPLE + "MODER+");
         }
 
         if (var0.getString().contains("ꔀ")) {
-            var0 = id_3123(var0, "ꔀ", class_124.field_1080 + "PLAYER");
+            var0 = id_3123(var0, "ꔀ", Formatting.GRAY + "PLAYER");
         }
 
         if (var0.getString().contains("ꔉ")) {
-            var0 = id_3123(var0, "ꔉ", class_124.field_1054 + "HELPER");
+            var0 = id_3123(var0, "ꔉ", Formatting.YELLOW + "HELPER");
         }
 
         if (var0.getString().contains("◆")) {
@@ -251,79 +251,79 @@ public class Cls_203 {
         }
 
         if (var0.getString().contains("ꔳ")) {
-            var0 = id_3123(var0, "ꔳ", class_124.field_1075 + "ML.ADMIN");
+            var0 = id_3123(var0, "ꔳ", Formatting.AQUA + "ML.ADMIN");
         }
 
         if (var0.getString().contains("ꔅ")) {
-            var0 = id_3123(var0, "ꔅ", class_124.field_1061 + "Y" + class_124.field_1068 + "T");
+            var0 = id_3123(var0, "ꔅ", Formatting.RED + "Y" + Formatting.WHITE + "T");
         }
 
         if (var0.getString().contains("ꔂ")) {
-            var0 = id_3123(var0, "ꔂ", class_124.field_1078 + "D.MODER");
+            var0 = id_3123(var0, "ꔂ", Formatting.BLUE + "D.MODER");
         }
 
         if (var0.getString().contains("ꕠ")) {
-            var0 = id_3123(var0, "ꕠ", class_124.field_1054 + "D.HELPER");
+            var0 = id_3123(var0, "ꕠ", Formatting.YELLOW + "D.HELPER");
         }
 
         if (var0.getString().contains("ꕄ")) {
-            var0 = id_3123(var0, "ꕄ", class_124.field_1061 + "DRACULA");
+            var0 = id_3123(var0, "ꕄ", Formatting.RED + "DRACULA");
         }
 
         if (var0.getString().contains("ꔖ")) {
-            var0 = id_3123(var0, "ꔖ", class_124.field_1075 + "OVERLORD");
+            var0 = id_3123(var0, "ꔖ", Formatting.AQUA + "OVERLORD");
         }
 
         if (var0.getString().contains("ꕈ")) {
-            var0 = id_3123(var0, "ꕈ", class_124.field_1060 + "COBRA");
+            var0 = id_3123(var0, "ꕈ", Formatting.GREEN + "COBRA");
         }
 
         if (var0.getString().contains("ꔨ")) {
-            var0 = id_3123(var0, "ꔨ", class_124.field_1076 + "DRAGON");
+            var0 = id_3123(var0, "ꔨ", Formatting.LIGHT_PURPLE + "DRAGON");
         }
 
         if (var0.getString().contains("ꔤ")) {
-            var0 = id_3123(var0, "ꔤ", class_124.field_1061 + "IMPERATOR");
+            var0 = id_3123(var0, "ꔤ", Formatting.RED + "IMPERATOR");
         }
 
         if (var0.getString().contains("ꔠ")) {
-            var0 = id_3123(var0, "ꔠ", class_124.field_1065 + "MAGISTER");
+            var0 = id_3123(var0, "ꔠ", Formatting.GOLD + "MAGISTER");
         }
 
         if (var0.getString().contains("ꔄ")) {
-            var0 = id_3123(var0, "ꔄ", class_124.field_1078 + "HERO");
+            var0 = id_3123(var0, "ꔄ", Formatting.BLUE + "HERO");
         }
 
         if (var0.getString().contains("ꔒ")) {
-            var0 = id_3123(var0, "ꔒ", class_124.field_1060 + "AVENGER");
+            var0 = id_3123(var0, "ꔒ", Formatting.GREEN + "AVENGER");
         }
 
         if (var0.getString().contains("ꕒ")) {
-            var0 = id_3123(var0, "ꕒ", class_124.field_1068 + "RABBIT");
+            var0 = id_3123(var0, "ꕒ", Formatting.WHITE + "RABBIT");
         }
 
         if (var0.getString().contains("ꔈ")) {
-            var0 = id_3123(var0, "ꔈ", class_124.field_1054 + "TITAN");
+            var0 = id_3123(var0, "ꔈ", Formatting.YELLOW + "TITAN");
         }
 
         if (var0.getString().contains("ꕀ")) {
-            var0 = id_3123(var0, "ꕀ", class_124.field_1077 + "HYDRA");
+            var0 = id_3123(var0, "ꕀ", Formatting.DARK_GREEN + "HYDRA");
         }
 
         if (var0.getString().contains("ꔶ")) {
-            var0 = id_3123(var0, "ꔶ", class_124.field_1065 + "TIGER");
+            var0 = id_3123(var0, "ꔶ", Formatting.GOLD + "TIGER");
         }
 
         if (var0.getString().contains("ꔲ")) {
-            var0 = id_3123(var0, "ꔲ", class_124.field_1064 + "BULL");
+            var0 = id_3123(var0, "ꔲ", Formatting.DARK_PURPLE + "BULL");
         }
 
         if (var0.getString().contains("ꕖ")) {
-            var0 = id_3123(var0, "ꕖ", class_124.field_1074 + "BUNNY");
+            var0 = id_3123(var0, "ꕖ", Formatting.BLACK + "BUNNY");
         }
 
         if (var0.getString().contains("ꕗꕘ")) {
-            var0 = id_3123(var0, "ꕗꕘ", class_124.field_1054 + "SPONSOR");
+            var0 = id_3123(var0, "ꕗꕘ", Formatting.YELLOW + "SPONSOR");
         }
 
         if (var0.getString().contains("\ud83d\udd25")) {
@@ -449,16 +449,16 @@ public class Cls_203 {
         return id_4050(var0, var1, var2, var3);
     }
 
-    private static void id_4063(class_5250 var0, class_2561 var1, String var2, String var3) {
-        class_7417 var4 = var1.method_10851();
-        class_2583 var5 = var1.method_10866();
-        if (var4 instanceof class_2585 var6) {
+    private static void id_4063(MutableText var0, Text var1, String var2, String var3) {
+        TextContent var4 = var1.getContent();
+        Style var5 = var1.getStyle();
+        if (var4 instanceof Literal var6) {
             Pattern var7 = Pattern.compile(Pattern.quote(var2), 2);
-            String var8 = var7.matcher(var6.comp_737()).replaceAll(var3);
-            var0.method_10852(class_2561.method_43470(var8).method_10862(var5));
+            String var8 = var7.matcher(var6.string()).replaceAll(var3);
+            var0.append(Text.literal(var8).setStyle(var5));
         }
 
-        for (class_2561 var10 : var1.method_10855()) {
+        for (Text var10 : var1.getSiblings()) {
             id_4063(var0, var10, var2, var3);
         }
     }

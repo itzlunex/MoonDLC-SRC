@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1309;
+import net.minecraft.entity.LivingEntity;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_052 implements Cls_412 {
@@ -21,11 +21,11 @@ public class Cls_052 implements Cls_412 {
         return var0.getTargetManager();
     }
 
-    public static class_1309 id_1118() {
+    public static LivingEntity id_1118() {
         return id_1119(id_1117(Moondlc.getInstance()));
     }
 
-    private static class_1309 id_1119(Cls_504 var0) {
+    private static LivingEntity id_1119(Cls_504 var0) {
         return var0.Cls_115();
     }
 }

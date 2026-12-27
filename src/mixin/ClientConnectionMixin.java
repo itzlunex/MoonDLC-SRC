@@ -3,12 +3,12 @@ package us.movy.moondlc.mixin;
 import io.netty.channel.ChannelHandlerContext;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_2535;
-import net.minecraft.class_2596;
-import net.minecraft.class_2598;
-import net.minecraft.class_2602;
-import net.minecraft.class_7648;
-import net.minecraft.class_8042;
+import net.minecraft.network.ClientConnection;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.NetworkSide;
+import net.minecraft.network.listener.ClientPlayPacketListener;
+import net.minecraft.network.PacketCallbacks;
+import net.minecraft.network.packet.s2c.play.BundleS2CPacket;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,7 +22,7 @@ import us.m0vy.moondlc.m0vyguard.Cls_729;
 import us.movy.moondlc.MoondlcClientHooks;
 
 /** Fires the packet receive (Cls_261) and packet send (Cls_729) events for the client's own connection. */
-@Mixin(class_2535.class)
+@Mixin(ClientConnection.class)
 public abstract class ClientConnectionMixin {
     /** Packets a send handler sends itself must not trigger the event again. */
     @Unique
@@ -30,18 +30,18 @@ public abstract class ClientConnectionMixin {
 
     @Shadow
     @Final
-    private class_2598 field_11643;
+    private NetworkSide side;
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    @ModifyVariable(method = "method_10770", at = @At("HEAD"), argsOnly = true)
-    private class_2596<?> moondlc$filterBundle(class_2596<?> packet) {
-        if (this.field_11643 != class_2598.field_11942 || !(packet instanceof class_8042 bundle)) {
+    @ModifyVariable(method = "channelRead0", at = @At("HEAD"), argsOnly = true)
+    private Packet<?> moondlc$filterBundle(Packet<?> packet) {
+        if (this.side != NetworkSide.CLIENTBOUND || !(packet instanceof BundleS2CPacket bundle)) {
             return packet;
         }
 
-        List<class_2596<? super class_2602>> kept = new ArrayList<>();
+        List<Packet<? super ClientPlayPacketListener>> kept = new ArrayList<>();
         boolean changed = false;
-        for (class_2596<? super class_2602> part : bundle.method_48324()) {
+        for (Packet<? super ClientPlayPacketListener> part : bundle.getPackets()) {
             Cls_261 event = new Cls_261(part);
             MoondlcClientHooks.post(event);
             if (event.id_4319()) {
@@ -50,12 +50,12 @@ public abstract class ClientConnectionMixin {
                 kept.add(part);
             }
         }
-        return changed ? new class_8042(kept) : packet;
+        return changed ? new BundleS2CPacket(kept) : packet;
     }
 
-    @Inject(method = "method_10770", at = @At("HEAD"), cancellable = true)
-    private void moondlc$onReceive(ChannelHandlerContext context, class_2596<?> packet, CallbackInfo ci) {
-        if (this.field_11643 != class_2598.field_11942 || packet instanceof class_8042) {
+    @Inject(method = "channelRead0", at = @At("HEAD"), cancellable = true)
+    private void moondlc$onReceive(ChannelHandlerContext context, Packet<?> packet, CallbackInfo ci) {
+        if (this.side != NetworkSide.CLIENTBOUND || packet instanceof BundleS2CPacket) {
             return;
         }
         Cls_261 event = new Cls_261(packet);
@@ -65,9 +65,9 @@ public abstract class ClientConnectionMixin {
         }
     }
 
-    @Inject(method = "method_52906", at = @At("HEAD"), cancellable = true)
-    private void moondlc$onSend(class_2596<?> packet, class_7648 callbacks, boolean flush, CallbackInfo ci) {
-        if (this.field_11643 != class_2598.field_11942 || moondlc$sending.get()) {
+    @Inject(method = "send(Lnet/minecraft/network/packet/Packet;Lnet/minecraft/network/PacketCallbacks;Z)V", at = @At("HEAD"), cancellable = true)
+    private void moondlc$onSend(Packet<?> packet, PacketCallbacks callbacks, boolean flush, CallbackInfo ci) {
+        if (this.side != NetworkSide.CLIENTBOUND || moondlc$sending.get()) {
             return;
         }
         Cls_729 event = new Cls_729(packet);

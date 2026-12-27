@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.function.BooleanSupplier;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 import us.movy.moondlc.Moondlc;
 
 public final class Cls_747 extends Cls_241 {
@@ -49,7 +49,7 @@ public final class Cls_747 extends Cls_241 {
     public void id_10817(id_4756 var1, int var2, float var3) {
         if (Float.isFinite(var3)) {
             float[] var4 = this.id_10815(var1);
-            var4[this.id_10816(var4, var2)] = class_3532.method_15363(var3, -1.0F, 1.0F);
+            var4[this.id_10816(var4, var2)] = MathHelper.clamp(var3, -1.0F, 1.0F);
         }
     }
 
@@ -60,10 +60,10 @@ public final class Cls_747 extends Cls_241 {
     public boolean id_10818(id_4756 var1, float var2, float var3) {
         float[] var4 = this.id_10815(var1);
         if (var4.length < 32 && Float.isFinite(var2) && Float.isFinite(var3)) {
-            int var5 = class_3532.method_15340((int)Math.ceil(class_3532.method_15363(var2, 0.0F, 1.0F) * var4.length), 1, var4.length - 1);
+            int var5 = MathHelper.clamp((int)Math.ceil(MathHelper.clamp(var2, 0.0F, 1.0F) * var4.length), 1, var4.length - 1);
             float[] var6 = new float[var4.length + 1];
             System.arraycopy(var4, 0, var6, 0, var5);
-            var6[var5] = class_3532.method_15363(var3, -1.0F, 1.0F);
+            var6[var5] = MathHelper.clamp(var3, -1.0F, 1.0F);
             System.arraycopy(var4, var5, var6, var5 + 1, var4.length - var5);
             this.id_10819(var1, var6);
             return true;
@@ -90,7 +90,7 @@ public final class Cls_747 extends Cls_241 {
                         return;
                     }
 
-                    var5[var6] = class_3532.method_15363(var7, -1.0F, 1.0F);
+                    var5[var6] = MathHelper.clamp(var7, -1.0F, 1.0F);
                 }
 
                 this.id_10819(var3, var5);
@@ -104,11 +104,11 @@ public final class Cls_747 extends Cls_241 {
 
     public float id_10820(id_4756 var1, float var2) {
         float[] var3 = this.id_10815(var1);
-        float var4 = class_3532.method_15363(var2, 0.0F, 1.0F);
+        float var4 = MathHelper.clamp(var2, 0.0F, 1.0F);
         float var5 = var4 * (var3.length - 1);
         int var6 = Math.min((int)var5, var3.length - 2);
         float var7 = var5 - var6;
-        return class_3532.method_16439(var7, var3[var6], var3[var6 + 1]);
+        return MathHelper.lerp(var7, var3[var6], var3[var6 + 1]);
     }
 
     private void id_10819(id_4756 var1, float[] var2) {

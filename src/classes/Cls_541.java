@@ -3,8 +3,8 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.util.math.MatrixStack;
 
 public abstract class Cls_541 implements Cls_595, Cls_444 {
     private final Cls_381 id_8765 = Cls_381.id_4355;
@@ -34,18 +34,18 @@ public abstract class Cls_541 implements Cls_595, Cls_444 {
             float var10 = var8[1];
             float var11 = var8[2];
             float var12 = var8[3];
-            class_4587 var13 = var1.matrixStack();
-            var13.method_22903();
-            var13.method_46416(var6, var7, 0.0F);
-            var13.method_22905(var5, var5, 1.0F);
-            var13.method_46416(-var6, -var7, 0.0F);
+            MatrixStack var13 = var1.matrixStack();
+            var13.push();
+            var13.translate(var6, var7, 0.0F);
+            var13.scale(var5, var5, 1.0F);
+            var13.translate(-var6, -var7, 0.0F);
             RenderSystem.setShaderColor(var9, var10, var11, var12 * var4);
 
             try {
                 this.id_1772(var1);
             } finally {
                 RenderSystem.setShaderColor(var9, var10, var11, var12);
-                var13.method_22909();
+                var13.pop();
             }
         }
     }
@@ -188,36 +188,36 @@ public abstract class Cls_541 implements Cls_595, Cls_444 {
         return Cls_280.id_5448().id_5447(var1);
     }
 
-    public class_2960 id_6908() {
+    public Identifier id_6908() {
         String var1 = this.id_4984().toLowerCase();
         if (var1.contains("target")) {
-            return class_2960.method_60655("moondlc", "textures/icons/widget_settings/target_hud.png");
+            return Identifier.of("moondlc", "textures/icons/widget_settings/target_hud.png");
         } else if (var1.contains("armor")) {
-            return class_2960.method_60655("moondlc", "textures/icons/widget_settings/armor_hud.png");
+            return Identifier.of("moondlc", "textures/icons/widget_settings/armor_hud.png");
         } else if (var1.contains("watermark")) {
-            return class_2960.method_60655("moondlc", "textures/icons/widget_settings/watermark.png");
+            return Identifier.of("moondlc", "textures/icons/widget_settings/watermark.png");
         } else if (var1.contains("radar")) {
-            return class_2960.method_60655("moondlc", "textures/icons/widget_settings/radar.png");
+            return Identifier.of("moondlc", "textures/icons/widget_settings/radar.png");
         } else if (var1.contains("speed")) {
-            return class_2960.method_60655("moondlc", "textures/icons/widget_settings/speed_graph.png");
+            return Identifier.of("moondlc", "textures/icons/widget_settings/speed_graph.png");
         } else {
             return var1.contains("music")
-                ? class_2960.method_60655("moondlc", "textures/icons/widget_settings/music_bar.png")
-                : class_2960.method_60655("moondlc", "textures/icons/hud/drag.png");
+                ? Identifier.of("moondlc", "textures/icons/widget_settings/music_bar.png")
+                : Identifier.of("moondlc", "textures/icons/hud/drag.png");
         }
     }
 
-    protected void id_5473(class_4587 var1, Runnable var2) {
+    protected void id_5473(MatrixStack var1, Runnable var2) {
         float var3 = this.id_3333.getScale();
         if (Math.abs(var3 - 1.0F) < 0.001F) {
             var2.run();
         } else {
-            var1.method_22903();
-            var1.method_46416(this.id_3333.getX(), this.id_3333.getY(), 0.0F);
-            var1.method_22905(var3, var3, 1.0F);
-            var1.method_46416(-this.id_3333.getX(), -this.id_3333.getY(), 0.0F);
+            var1.push();
+            var1.translate(this.id_3333.getX(), this.id_3333.getY(), 0.0F);
+            var1.scale(var3, var3, 1.0F);
+            var1.translate(-this.id_3333.getX(), -this.id_3333.getY(), 0.0F);
             var2.run();
-            var1.method_22909();
+            var1.pop();
         }
     }
 

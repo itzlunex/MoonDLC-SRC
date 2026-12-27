@@ -1,14 +1,14 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10185;
+import net.minecraft.util.PlayerInput;
 
 public class Cls_270 {
-    private final class_10185 id_5284;
+    private final PlayerInput id_5284;
     private boolean id_5285;
     private boolean id_3756;
     private Cls_297 id_5286;
 
-    public Cls_270(class_10185 var1, boolean var2, boolean var3, Cls_297 var4) {
+    public Cls_270(PlayerInput var1, boolean var2, boolean var3, Cls_297 var4) {
         this.id_5284 = var1;
         this.id_5285 = var2;
         this.id_3756 = var3;
@@ -35,7 +35,7 @@ public class Cls_270 {
         return this.id_5285;
     }
 
-    public class_10185 id_5291() {
+    public PlayerInput id_5291() {
         return this.id_5284;
     }
 

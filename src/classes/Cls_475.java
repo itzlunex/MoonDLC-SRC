@@ -2,10 +2,10 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
 import java.util.List;
-import net.minecraft.class_1297;
-import net.minecraft.class_1308;
-import net.minecraft.class_1657;
-import net.minecraft.class_4587;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_475 extends Cls_248 {
     private final Cls_619 id_1973 = new Cls_619("Show Mobs", List.of("Enabled", "Disabled"), "Disabled");
@@ -26,19 +26,19 @@ public class Cls_475 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+    public void id_1772(MatrixStack var1) {
+        if (mc.player != null && mc.world != null) {
             float var2 = this.id_1773();
             float var3 = this.id_1775(true, var2);
             if (this.id_0232()) {
                 float var4 = this.id_1778(this.id_1768().getX());
                 float var5 = this.id_1778(this.id_1768().getY());
                 float var6 = (Float)this.id_2771.id_1926();
-                var1.method_22903();
+                var1.push();
                 float var7 = 0.92F + 0.08F * var3;
-                var1.method_46416(var4 + 21.0F, var5 + 21.0F, 0.0F);
-                var1.method_22905(var7, var7, 1.0F);
-                var1.method_46416(-(var4 + 21.0F), -(var5 + 21.0F), 0.0F);
+                var1.translate(var4 + 21.0F, var5 + 21.0F, 0.0F);
+                var1.scale(var7, var7, 1.0F);
+                var1.translate(-(var4 + 21.0F), -(var5 + 21.0F), 0.0F);
                 Cls_373.id_4282(var1, var4, var5, 42.0F, 42.0F, var3, 7.0F);
                 Cls_373.Cls_550(var1, var4, var5, 42.0F, 42.0F, 7.0F, 0.18F, var3);
                 float var8 = var4 + 5.0F;
@@ -50,12 +50,12 @@ public class Cls_475 extends Cls_248 {
                 Cls_058.id_1192.id_1790(var1, var10 - 0.2F, var9 + 2.0F, 0.4F, 28.0F, 0.0F, var13);
                 Cls_058.id_1192.id_1790(var1, var8 + 2.0F, var11 - 0.2F, 28.0F, 0.4F, 0.0F, var13);
                 Cls_058.id_1192.id_1790(var1, var10 - 1.0F, var11 - 1.0F, 2.0F, 2.0F, 1.0F, Cls_217.id_1787(Math.round(210.0F * var3)));
-                float var14 = mc.field_1724.method_36454();
+                float var14 = mc.player.getYaw();
 
-                for (class_1657 var16 : mc.field_1687.method_18456()) {
-                    if (var16 != mc.field_1724) {
-                        double var17 = var16.method_23317() - mc.field_1724.method_23317();
-                        double var19 = var16.method_23321() - mc.field_1724.method_23321();
+                for (PlayerEntity var16 : mc.world.getPlayers()) {
+                    if (var16 != mc.player) {
+                        double var17 = var16.getX() - mc.player.getX();
+                        double var19 = var16.getZ() - mc.player.getZ();
                         double var21 = Math.sqrt(var17 * var17 + var19 * var19);
                         if (!(var21 > var6)) {
                             double var23 = Math.atan2(var19, var17) - Math.toRadians(var14 + 180.0F);
@@ -69,10 +69,10 @@ public class Cls_475 extends Cls_248 {
                 }
 
                 if (this.id_1973.id_1782("Enabled")) {
-                    for (class_1297 var32 : mc.field_1687.method_18112()) {
-                        if (var32 instanceof class_1308 var33 && var33.method_5805()) {
-                            double var18 = var33.method_23317() - mc.field_1724.method_23317();
-                            double var20 = var33.method_23321() - mc.field_1724.method_23321();
+                    for (Entity var32 : mc.world.getEntities()) {
+                        if (var32 instanceof MobEntity var33 && var33.isAlive()) {
+                            double var18 = var33.getX() - mc.player.getX();
+                            double var20 = var33.getZ() - mc.player.getZ();
                             double var22 = Math.sqrt(var18 * var18 + var20 * var20);
                             if (!(var22 > var6)) {
                                 double var24 = Math.atan2(var20, var18) - Math.toRadians(var14 + 180.0F);
@@ -86,18 +86,18 @@ public class Cls_475 extends Cls_248 {
                     }
                 }
 
-                var1.method_22909();
+                var1.pop();
                 this.id_1768().setWidth(42.0F);
                 this.id_1768().setHeight(42.0F);
             }
         }
     }
 
-    private Color id_8218(class_1657 var1, float var2) {
+    private Color id_8218(PlayerEntity var1, float var2) {
         if (Cls_052.id_1118() == var1) {
             return new Color(255, 82, 82, Math.round(255.0F * var2));
         } else {
-            return Cls_277.id_0149().id_0150(var1.method_5477().getString())
+            return Cls_277.id_0149().id_0150(var1.getName().getString())
                 ? new Color(94, 255, 69, Math.round(255.0F * var2))
                 : new Color(255, 255, 255, Math.round(235.0F * var2));
         }

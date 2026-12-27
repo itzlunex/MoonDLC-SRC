@@ -6,19 +6,19 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-import net.minecraft.class_10055;
-import net.minecraft.class_1007;
-import net.minecraft.class_1799;
-import net.minecraft.class_1921;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_5498;
-import net.minecraft.class_591;
-import net.minecraft.class_742;
-import net.minecraft.class_4597.class_4598;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Position Render", category = ModuleCategory.Cls_213, desc = "Periodically renders static player models at their past positions")
@@ -229,8 +229,8 @@ public class PositionRenderModule extends ModuleBase {
         return var0.split("\u0007\u000f", -1);
     }
 
-    public Cls_783 id_3394(class_742 var1) {
-        if (var1 == mc.field_1724) {
+    public Cls_783 id_3394(AbstractClientPlayerEntity var1) {
+        if (var1 == mc.player) {
             return Cls_783.id_10100;
         }
 
@@ -372,37 +372,37 @@ public class PositionRenderModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             long var2 = System.currentTimeMillis();
             long var4 = this.id_10119();
             double var6 = this.id_10073.id_0175() * this.id_10073.id_0175();
-            class_243 var8 = mc.field_1724.method_19538();
+            Vec3d var8 = mc.player.getPos();
             Iterator var9 = this.id_10091.iterator();
 
             while (var9.hasNext()) {
                 Cls_761 var10 = (Cls_761)var9.next();
-                if (var2 - var10.spawnTime() >= var4 || var10.position().method_1025(var8) > var6) {
+                if (var2 - var10.spawnTime() >= var4 || var10.position().squaredDistanceTo(var8) > var6) {
                     var9.remove();
                 }
             }
 
             long var22 = this.id_10120();
 
-            for (class_742 var13 : mc.field_1687.method_18456()) {
+            for (AbstractClientPlayerEntity var13 : mc.world.getPlayers()) {
                 Cls_783 var14 = this.id_3394(var13);
                 if (var14 != null
                     && (var14 != Cls_783.id_10100 || this.id_8524.id_0179())
                     && (var14 != Cls_783.id_9339 || this.id_2977.id_0179())
                     && (var14 != Cls_783.id_10104 || this.id_1835.id_0179())
-                    && !var13.method_5767()
-                    && var13.method_5805()) {
+                    && !var13.isInvisible()
+                    && var13.isAlive()) {
                     long var15 = this.id_10092.getOrDefault(var13, 0L);
                     if (var2 - var15 >= var22) {
-                        class_243 var17 = var13.method_19538();
-                        class_243 var18 = (class_243)this.id_10093.get(var13);
+                        Vec3d var17 = var13.getPos();
+                        Vec3d var18 = (Vec3d)this.id_10093.get(var13);
                         if (!this.id_7697.id_0179()
                             || var18 == null
-                            || !(var17.method_1025(var18) < 0.01)) {
+                            || !(var17.squaredDistanceTo(var18) < 0.01)) {
                             this.id_5665(var13, var14, var2);
                             this.id_10092.put(var13, var2);
                             this.id_10093.put(var13, var17);
@@ -424,40 +424,40 @@ public class PositionRenderModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (!this.id_10091.isEmpty() && mc.field_1773 != null) {
-            class_243 var2 = mc.field_1773.method_19418().method_19326();
-            class_4598 var3 = mc.method_22940().method_23000();
+        if (!this.id_10091.isEmpty() && mc.gameRenderer != null) {
+            Vec3d var2 = mc.gameRenderer.getCamera().getPos();
+            Immediate var3 = mc.getBufferBuilders().getEntityVertexConsumers();
             long var4 = System.currentTimeMillis();
             long var6 = this.id_10119();
 
             for (Cls_761 var9 : List.copyOf(this.id_10091)) {
                 float var10 = var9.alphaFactor(var4, var6, this.AmbienceModule.id_0175());
                 if (!(var10 <= 0.01F)) {
-                    int var11 = this.id_4116.id_0179() ? 15728880 : mc.method_1561().method_23839(var9.player(), var1.id_0333());
-                    var1.id_0335().method_22903();
+                    int var11 = this.id_4116.id_0179() ? 15728880 : mc.getEntityRenderDispatcher().getLight(var9.player(), var1.id_0333());
+                    var1.id_0335().push();
                     var1.id_0335()
-                        .method_22904(
-                            var9.position().field_1352 - var2.field_1352,
-                            var9.position().field_1351 - var2.field_1351,
-                            var9.position().field_1350 - var2.field_1350
+                        .translate(
+                            var9.position().x - var2.x,
+                            var9.position().y - var2.y,
+                            var9.position().z - var2.z
                         );
                     float var12 = this.id_7795.id_0175();
                     if (var12 != 1.0F) {
-                        var1.id_0335().method_22905(var12, var12, var12);
+                        var1.id_0335().scale(var12, var12, var12);
                     }
 
                     this.id_10121(var9, var10);
 
                     try {
-                        var9.renderer().method_4054(var9.state(), var1.id_0335(), var3, var11);
+                        var9.renderer().render(var9.state(), var1.id_0335(), var3, var11);
                     } finally {
                         this.id_10114();
-                        var1.id_0335().method_22909();
+                        var1.id_0335().pop();
                     }
                 }
             }
 
-            var3.method_22993();
+            var3.draw();
         }
     }
 
@@ -494,41 +494,41 @@ public class PositionRenderModule extends ModuleBase {
         return !this.id_8582();
     }
 
-    public void id_2038(class_10055 var1) {
-        var1.field_53337 = null;
-        var1.field_53464 = null;
-        var1.field_53338 = null;
-        var1.field_53324 = null;
-        var1.field_53335 = false;
-        var1.field_53460 = false;
-        var1.field_53462 = false;
-        var1.field_53333 = false;
-        var1.field_53461 = false;
-        var1.field_53336 = class_243.field_1353;
-        var1.field_53539 = 0;
-        var1.field_53540 = 0;
-        var1.field_53522 = false;
-        var1.field_53532 = false;
+    public void id_2038(PlayerEntityRenderState var1) {
+        var1.displayName = null;
+        var1.customName = null;
+        var1.nameLabelPos = null;
+        var1.leashData = null;
+        var1.onFire = false;
+        var1.hurt = false;
+        var1.hasOutline = false;
+        var1.invisible = false;
+        var1.invisibleToPlayer = false;
+        var1.positionOffset = Vec3d.ZERO;
+        var1.stuckArrowCount = 0;
+        var1.stingerCount = 0;
+        var1.handSwinging = false;
+        var1.capeVisible = false;
         if (!this.id_6915.id_0179()) {
-            var1.field_55309 = class_1799.field_8037;
-            var1.field_53418 = class_1799.field_8037;
-            var1.field_53419 = class_1799.field_8037;
-            var1.field_53420 = class_1799.field_8037;
-            var1.field_55305.method_65605();
-            var1.field_55307.method_65605();
-            var1.field_53467.method_65605();
-            var1.field_55317.method_65605();
+            var1.equippedHeadStack = ItemStack.EMPTY;
+            var1.equippedChestStack = ItemStack.EMPTY;
+            var1.equippedLegsStack = ItemStack.EMPTY;
+            var1.equippedFeetStack = ItemStack.EMPTY;
+            var1.rightHandItemState.clear();
+            var1.leftHandItemState.clear();
+            var1.headItemRenderState.clear();
+            var1.spyglassState.clear();
         }
     }
 
-    public void id_5665(class_742 var1, Cls_783 var2, long var3) {
-        if (var2 != Cls_783.id_10100 || this.Cls_017.id_0179() || mc.field_1690.method_31044() != class_5498.field_26664) {
-            if (mc.method_1561().method_3953(var1) instanceof class_1007 var6) {
-                class_10055 var7 = var6.method_62608();
+    public void id_5665(AbstractClientPlayerEntity var1, Cls_783 var2, long var3) {
+        if (var2 != Cls_783.id_10100 || this.Cls_017.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON) {
+            if (mc.getEntityRenderDispatcher().getRenderer(var1) instanceof PlayerEntityRenderer var6) {
+                PlayerEntityRenderState var7 = var6.createRenderState();
                 id_10122(var6, var1, var7, 1.0F);
-                class_243 var8 = new class_243(var7.field_53325, var7.field_53326, var7.field_53327);
+                Vec3d var8 = new Vec3d(var7.x, var7.y, var7.z);
                 id_10123(this, var7);
-                this.id_10091.add(new Cls_761(var1, var6, var7, var8, var2, var1.method_5477().getString(), var3));
+                this.id_10091.add(new Cls_761(var1, var6, var7, var8, var2, var1.getName().getString(), var3));
                 id_8494(this);
             }
         }
@@ -559,7 +559,7 @@ public class PositionRenderModule extends ModuleBase {
         return Math.max(1, Math.round(this.id_9728.id_0175()));
     }
 
-    public static class_1921 id_10127(class_2960 var0, class_1921 var1) {
+    public static RenderLayer id_10127(Identifier var0, RenderLayer var1) {
         Cls_833 var2 = (Cls_833)id_10061.get();
         return var2 == null ? var1 : var2.id_5285(var0, var1);
     }
@@ -594,7 +594,7 @@ public class PositionRenderModule extends ModuleBase {
         return var1 == null ? var0 : var1.id_10132(var0);
     }
 
-    public void id_10133(class_4587 var1, class_591 var2, class_10055 var3) {
+    public void id_10133(MatrixStack var1, PlayerEntityModel var2, PlayerEntityRenderState var3) {
         Cls_833 var4 = (Cls_833)id_10061.get();
         if (var4 != null && var4.id_9234()) {
             this.id_10094.id_8741(var1, var2, var4);
@@ -611,7 +611,7 @@ public class PositionRenderModule extends ModuleBase {
     }
 
     public static float id_10134(float var0) {
-        float var1 = class_3532.method_15363(var0, 0.0F, 1.0F);
+        float var1 = MathHelper.clamp(var0, 0.0F, 1.0F);
         return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
     }
 
@@ -619,8 +619,8 @@ public class PositionRenderModule extends ModuleBase {
         var0.id_10108();
     }
 
-    private static void id_10122(class_1007 var0, class_742 var1, class_10055 var2, float var3) {
-        var0.method_62604(var1, var2, var3);
+    private static void id_10122(PlayerEntityRenderer var0, AbstractClientPlayerEntity var1, PlayerEntityRenderState var2, float var3) {
+        var0.updateRenderState(var1, var2, var3);
     }
 
     private static float id_10110(Cls_366 var0) {
@@ -655,7 +655,7 @@ public class PositionRenderModule extends ModuleBase {
         return var0.id_0175();
     }
 
-    private static void id_10123(PositionRenderModule var0, class_10055 var1) {
+    private static void id_10123(PositionRenderModule var0, PlayerEntityRenderState var1) {
         var0.id_2038(var1);
     }
 
@@ -677,8 +677,8 @@ public class PositionRenderModule extends ModuleBase {
         return Moondlc.getInstance();
     }
 
-    private static class_2561 id_10103(class_742 var0) {
-        return var0.method_5477();
+    private static Text id_10103(AbstractClientPlayerEntity var0) {
+        return var0.getName();
     }
 
     private static int id_10129(int var0) {

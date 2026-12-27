@@ -3,9 +3,9 @@ package us.m0vy.moondlc.m0vyguard;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_310;
-import net.minecraft.class_408;
-import net.minecraft.class_4587;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.util.math.MatrixStack;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_353 {
@@ -27,7 +27,7 @@ public class Cls_353 {
 
     private void id_1680(Cls_021 var1) {
         HUDModule var2 = HUDModule.id_1874();
-        Cls_822 var3 = new Cls_822(var1.id_0821(), var1.id_0821().method_51448(), var1.Cls_077());
+        Cls_822 var3 = new Cls_822(var1.id_0821(), var1.id_0821().getMatrices(), var1.Cls_077());
         boolean var4 = var2 != null && var2.id_0007();
 
         for (Cls_541 var6 : this.id_6239) {
@@ -35,8 +35,8 @@ public class Cls_353 {
         }
 
         if (var4) {
-            class_310 var7 = class_310.method_1551();
-            if (var7.field_1755 instanceof class_408) {
+            MinecraftClient var7 = MinecraftClient.getInstance();
+            if (var7.currentScreen instanceof ChatScreen) {
                 this.id_6245(var3.matrixStack());
                 Cls_133.id_1797().id_2692().forEach((k, v) -> id_6246(var3, (String)k, (Cls_369)v));
             }
@@ -65,12 +65,12 @@ public class Cls_353 {
         return var1.Cls_361();
     }
 
-    private void id_6245(class_4587 var1) {
+    private void id_6245(MatrixStack var1) {
         Cls_369 var2 = Cls_133.id_1797().id_2715();
         if (var2 != null && this.id_6249(var2)) {
-            class_310 var3 = class_310.method_1551();
-            float var4 = var3.method_22683().method_4486();
-            float var5 = var3.method_22683().method_4502();
+            MinecraftClient var3 = MinecraftClient.getInstance();
+            float var4 = var3.getWindow().getScaledWidth();
+            float var5 = var3.getWindow().getScaledHeight();
             float var6 = 20.0F;
 
             for (float var7 = 0.0F; var7 <= var4; var7 += var6) {
@@ -101,7 +101,7 @@ public class Cls_353 {
         return id_6238;
     }
 
-    private void id_6250(class_4587 var1, Cls_369 var2) {
+    private void id_6250(MatrixStack var1, Cls_369 var2) {
         if (!(var2.getScaledWidth() <= 0.0F) && !(var2.getScaledHeight() <= 0.0F)) {
             float var3 = var2.getResizeHandleSize();
             float var4 = var2.getX() + var2.getScaledWidth() - var3;

@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import net.minecraft.class_2561;
-import net.minecraft.class_310;
+import net.minecraft.text.Text;
+import net.minecraft.client.MinecraftClient;
 import us.movy.moondlc.mixin.accessors.PlayerListEntryAccessor;
 
 public class Cls_667 {
@@ -24,8 +24,8 @@ public class Cls_667 {
         }
     }
 
-    private static class_2561 id_4726(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_4726(String var0) {
+        return Text.of(var0);
     }
 
     public Cls_046 id_8082() {
@@ -58,7 +58,7 @@ public class Cls_667 {
                 id_0920 = null;
                 id_0917 = false;
                 id_1722().id_0924(null);
-                id_10016(class_2561.method_30163("Skin successfully reset!"));
+                id_10016(Text.of("Skin successfully reset!"));
             }
         } else if ("set".equalsIgnoreCase(var2)) {
             if (var3 == null || var3.trim().isEmpty()) {
@@ -70,10 +70,10 @@ public class Cls_667 {
                 id_0920 = id_0051(var3);
                 id_0917 = true;
                 id_10018(Cls_033.id_0915(), var3);
-                id_0847.id_0848(class_2561.method_30163("Skin set: " + var3));
+                id_0847.id_0848(Text.of("Skin set: " + var3));
             } catch (Exception var7) {
                 id_0847.id_0850(
-                    class_2561.method_30163(
+                    Text.of(
                         id_7536(
                             "뚖\ue193\u18fd돛\uea3cԘ밾흕ྫྷꛆ퇻id_10019ꌹ\uda30畁궾쒞翴障셥砂",
                             id_10020(-2005952095) ^ -534899756,
@@ -106,7 +106,7 @@ public class Cls_667 {
         return var0.arguments();
     }
 
-    private static void id_10016(class_2561 var0) {
+    private static void id_10016(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -125,8 +125,8 @@ public class Cls_667 {
             var1 = id_10022(var0);
         }
 
-        class_310 var2 = class_310.method_1551();
-        ProfileResult var3 = var2.method_1495().fetchProfile(var1, false);
+        MinecraftClient var2 = MinecraftClient.getInstance();
+        ProfileResult var3 = var2.getSessionService().fetchProfile(var1, false);
         GameProfile var4 = var3 == null ? null : var3.profile();
         if (var4 == null) {
             var4 = new GameProfile(var1, var0);
@@ -157,8 +157,8 @@ public class Cls_667 {
         return var0.id_0854(var1, var2);
     }
 
-    private static class_2561 id_10017(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_10017(String var0) {
+        return Text.of(var0);
     }
 
     private static Cls_033 id_1722() {

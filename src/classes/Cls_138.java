@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_138 implements Cls_412 {
     private static final int Cls_197 = 1981688556;
@@ -16,8 +16,8 @@ public final class Cls_138 implements Cls_412 {
         float var15 = (float)(var11 * var11 + var13 * var13);
         float var16 = var1;
         if (var15 > 0.0025000002F) {
-            float var17 = (float)class_3532.method_15349(var13, var11) * 57.295776F - 90.0F;
-            float var18 = class_3532.method_15379(class_3532.method_15393(var0) - var17);
+            float var17 = (float)MathHelper.atan2(var13, var11) * 57.295776F - 90.0F;
+            float var18 = MathHelper.abs(MathHelper.wrapDegrees(var0) - var17);
             if (95.0F < var18 && var18 < 265.0F) {
                 var16 = var17 - 180.0F;
             } else {
@@ -29,9 +29,9 @@ public final class Cls_138 implements Cls_412 {
             var16 = var0;
         }
 
-        float var21 = class_3532.method_15393(var16 - var1);
+        float var21 = MathHelper.wrapDegrees(var16 - var1);
         var16 = var1 + var21 * 0.3F;
-        float var22 = class_3532.method_15393(var0 - var16);
+        float var22 = MathHelper.wrapDegrees(var0 - var16);
         float var19 = 50.0F;
         if (Math.abs(var22) > var19) {
             var16 += var22 - Math.signum(var22) * var19;
@@ -55,7 +55,7 @@ public final class Cls_138 implements Cls_412 {
     }
 
     public static float[] id_0510(double var0, float var2) {
-        double var3 = class_3532.method_15338(var0 - var2);
+        double var3 = MathHelper.wrapDegrees(var0 - var2);
         float var5;
         float var6;
         if (var3 >= -22.5 && var3 <= 22.5) {

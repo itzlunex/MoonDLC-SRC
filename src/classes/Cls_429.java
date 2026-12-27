@@ -24,7 +24,7 @@ public class Cls_429 implements Cls_412 {
         this.id_7286 = this.id_7286 + (int)(var5 / this.id_7288);
         this.id_7285 = this.id_7285 + this.id_7286 * this.id_7288;
 
-        for (this.id_7286 = Math.min(this.id_7286, this.Cls_093 ? Math.min(this.id_7287, mc.method_47599()) : this.id_7287); this.id_7286 > 0; this.id_7286--) {
+        for (this.id_7286 = Math.min(this.id_7286, this.Cls_093 ? Math.min(this.id_7287, mc.getCurrentFps()) : this.id_7287); this.id_7286 > 0; this.id_7286--) {
             for (Cls_223 var10 : var2) {
                 var10.id_4539();
             }

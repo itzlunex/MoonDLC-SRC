@@ -1,18 +1,18 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1282;
-import net.minecraft.class_1309;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.LivingEntity;
 
 public class Cls_428 {
-    private final class_1309 id_7280;
-    private final class_1282 id_7281;
+    private final LivingEntity id_7280;
+    private final DamageSource id_7281;
 
-    public Cls_428(class_1309 var1, class_1282 var2) {
+    public Cls_428(LivingEntity var1, DamageSource var2) {
         this.id_7280 = var1;
         this.id_7281 = var2;
     }
 
-    public class_1282 id_1745() {
+    public DamageSource id_1745() {
         return this.id_7281;
     }
 
@@ -20,7 +20,7 @@ public class Cls_428 {
         return var0.split("\u0004\u001e", -1);
     }
 
-    public class_1309 id_7284() {
+    public LivingEntity id_7284() {
         return this.id_7280;
     }
 }

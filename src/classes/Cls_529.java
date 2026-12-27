@@ -7,12 +7,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import net.minecraft.class_2246;
-import net.minecraft.class_2248;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_7833;
-import net.minecraft.class_7923;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.Block;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.registry.Registries;
 
 public class Cls_529 extends Cls_797 implements Cls_341 {
     public static final float id_8571 = 185.0F;
@@ -27,9 +27,9 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
     private static Cls_349 id_8576 = new Cls_349(239.0F, 68.0F, 68.0F, 255.0F);
     private static Cls_349 id_8577 = new Cls_349(245.0F, 158.0F, 11.0F, 255.0F);
     private static Cls_349 NameProtectModule = new Cls_349(34.0F, 197.0F, 94.0F, 255.0F);
-    private static class_2960 id_8578 = class_2960.method_60655("moondlc", "textures/iconpack/close.png");
-    private static class_2960 id_5928 = class_2960.method_60655("moondlc", "textures/iconpack/minimize.png");
-    private static class_2960 id_8579 = class_2960.method_60655("moondlc", "textures/iconpack/icons8-full-screen-48.png");
+    private static Identifier id_8578 = Identifier.of("moondlc", "textures/iconpack/close.png");
+    private static Identifier id_5928 = Identifier.of("moondlc", "textures/iconpack/minimize.png");
+    private static Identifier id_8579 = Identifier.of("moondlc", "textures/iconpack/icons8-full-screen-48.png");
     private final Cls_160 id_8580;
     private final Cls_445 id_8581;
     private final Cls_740 id_8582;
@@ -194,8 +194,8 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
         if (this.id_6860) {
             float var5 = id_1358.id_7596();
             float var6 = id_1358.id_7597();
-            this.id_0233 = class_3532.method_15363((float)(var1 - this.id_0950), 0.0F, var5 - 185.0F);
-            this.id_0245 = class_3532.method_15363((float)(var3 - this.id_3781), 0.0F, var6 - 24.0F);
+            this.id_0233 = MathHelper.clamp((float)(var1 - this.id_0950), 0.0F, var5 - 185.0F);
+            this.id_0245 = MathHelper.clamp((float)(var3 - this.id_3781), 0.0F, var6 - 24.0F);
         }
 
         if (this.id_5718 != null) {
@@ -203,7 +203,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
             float var22 = 167.0F;
             float var7 = var19;
             float var8 = var22 - 32.0F;
-            float var9 = class_3532.method_15363((float)((var1 - var7) / var8), 0.0F, 1.0F);
+            float var9 = MathHelper.clamp((float)((var1 - var7) / var8), 0.0F, 1.0F);
             float var10 = this.id_5718.id_2624() + var9 * (this.id_5718.id_2625() - this.id_5718.id_2624());
             float var11 = this.id_5718.Cls_204();
             if (var11 > 0.0F) {
@@ -222,7 +222,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
             float var23 = 167.0F;
             float var25 = var20;
             float var27 = var23 - 38.0F;
-            float var29 = class_3532.method_15363((float)((var1 - var25) / var27), 0.0F, 1.0F);
+            float var29 = MathHelper.clamp((float)((var1 - var25) / var27), 0.0F, 1.0F);
             float var31 = this.id_8589.id_2248() + var29 * (this.id_8589.id_2254() - this.id_8589.id_2248());
             if (this.id_8590 == 1) {
                 this.id_8589.id_5504(Math.min(var31, this.id_8589.id_7619()));
@@ -256,16 +256,16 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                         float var36 = var30 + 16.0F;
                         float var37 = 42.0F;
                         if (this.id_8593 == 0) {
-                            this.id_8592[1] = class_3532.method_15363(((float)var1 - var26) / var28, 0.0F, 1.0F);
-                            this.id_8592[2] = 1.0F - class_3532.method_15363(((float)var3 - var36) / var37, 0.0F, 1.0F);
+                            this.id_8592[1] = MathHelper.clamp(((float)var1 - var26) / var28, 0.0F, 1.0F);
+                            this.id_8592[2] = 1.0F - MathHelper.clamp(((float)var3 - var36) / var37, 0.0F, 1.0F);
                             int var18 = Color.HSBtoRGB(this.id_8592[0], this.id_8592[1], this.id_8592[2]);
                             this.id_8591.id_4152(new Cls_349(var18 >> 16 & 0xFF, var18 >> 8 & 0xFF, var18 & 0xFF, this.id_8591.id_0337().id_0326()));
                         } else if (this.id_8593 == 1) {
-                            this.id_8592[0] = class_3532.method_15363(((float)var1 - var26) / var28, 0.0F, 1.0F);
+                            this.id_8592[0] = MathHelper.clamp(((float)var1 - var26) / var28, 0.0F, 1.0F);
                             int var39 = Color.HSBtoRGB(this.id_8592[0], this.id_8592[1], this.id_8592[2]);
                             this.id_8591.id_4152(new Cls_349(var39 >> 16 & 0xFF, var39 >> 8 & 0xFF, var39 & 0xFF, this.id_8591.id_0337().id_0326()));
                         } else if (this.id_8593 == 2 && this.id_8591.id_4151()) {
-                            float var40 = class_3532.method_15363(((float)var1 - var26) / var28, 0.0F, 1.0F);
+                            float var40 = MathHelper.clamp(((float)var1 - var26) / var28, 0.0F, 1.0F);
                             this.id_8591.id_4152(new Cls_349(this.id_8591.id_0337().id_0349(), this.id_8591.id_0337().id_0325(), this.id_8591.id_0337().id_0352(), var40 * 255.0F));
                         }
                         break;
@@ -330,13 +330,13 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                     float var29 = var19 - 30.0F;
                     if (Cls_066.id_1351(var20, var27, var18, var29, var1, var3)) {
                         String var30 = this.id_8597.id_0259().trim().toLowerCase();
-                        List<class_2248> var31 = id_4549().stream().filter(b -> Cls_529.id_1465(var30, b)).toList();
+                        List<Block> var31 = id_4549().stream().filter(b -> Cls_529.id_1465(var30, b)).toList();
                         float var32 = 14.0F;
                         float var33 = 2.0F;
                         float var34 = (float)(-this.id_0222.id_1682());
                         float var35 = var27 + var34;
 
-                        for (class_2248 var37 : var31) {
+                        for (Block var37 : var31) {
                             if (Cls_066.id_1351(var26, var35, var28, var32, var1, var3)) {
                                 if (this.id_3591.id_5811(var37)) {
                                     this.id_3591.id_6218(var37);
@@ -435,9 +435,9 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
             float var27 = var24 + 5.0F + var25 + (var2.id_4151() ? 4.0F + var26 : 0.0F);
             float var28 = var27 * var15;
             float var29 = var6 * var15;
-            Cls_074.id_0244(var1.method_51448(), var3, var23, var5, var28);
+            Cls_074.id_0244(var1.getMatrices(), var3, var23, var5, var28);
             Cls_349 var30 = Cls_349.id_0686(this.id_8592[0], 1.0F, 1.0F);
-            Cls_097.id_1975(var1.method_51448(), var3, var23, var5, var24, Cls_691.all(4.0F), Cls_312.id_1988.id_0251(var29), Cls_312.Cls_099.id_0251(var29), Cls_312.Cls_099.id_0251(var29), var30.id_0251(var29));
+            Cls_097.id_1975(var1.getMatrices(), var3, var23, var5, var24, Cls_691.all(4.0F), Cls_312.id_1988.id_0251(var29), Cls_312.Cls_099.id_0251(var29), Cls_312.Cls_099.id_0251(var29), var30.id_0251(var29));
             float var31 = var3 + this.id_8592[1] * var5;
             float var32 = var23 + (1.0F - this.id_8592[2]) * var24;
             var1.drawRoundedRect(var31 - 3.0F, var32 - 3.0F, 6.0F, 6.0F, Cls_691.all(3.0F), Cls_312.id_1988.id_0251(var29));
@@ -458,7 +458,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                 float var37 = var3 + var36 * var34;
                 Cls_691 var38 = var36 == 0 ? Cls_691.left(3.0F, 3.0F) : (var36 == 5 ? Cls_691.right(3.0F, 3.0F) : Cls_691.KillEffectsModule);
                 Cls_097.id_1975(
-                    var1.method_51448(),
+                    var1.getMatrices(),
                     var37,
                     var33,
                     var34 + 0.5F,
@@ -471,16 +471,16 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                 );
             }
 
-            float var42 = class_3532.method_15363(var3 + this.id_8592[0] * var5, var3 + 2.0F, var3 + var5 - 2.0F);
+            float var42 = MathHelper.clamp(var3 + this.id_8592[0] * var5, var3 + 2.0F, var3 + var5 - 2.0F);
             var1.drawRoundedRect(var42 - 2.0F, var33 - 1.5F, 4.0F, var25 + 3.0F, Cls_691.all(2.0F), Cls_312.id_1988.id_0251(var29));
             if (var2.id_4151()) {
                 float var43 = var33 + var25 + 4.0F;
                 Cls_349 var44 = new Cls_349(var2.id_0337().id_0349(), var2.id_0337().id_0325(), var2.id_0337().id_0352(), 0.0F);
                 Cls_349 var39 = new Cls_349(var2.id_0337().id_0349(), var2.id_0337().id_0325(), var2.id_0337().id_0352(), 255.0F);
                 var1.drawRoundedRect(var3, var43, var5, var26, Cls_691.all(3.0F), var12.id_0251(var29));
-                Cls_097.id_1975(var1.method_51448(), var3, var43, var5, var26, Cls_691.all(3.0F), var44.id_0251(var29), var44.id_0251(var29), var39.id_0251(var29), var39.id_0251(var29));
+                Cls_097.id_1975(var1.getMatrices(), var3, var43, var5, var26, Cls_691.all(3.0F), var44.id_0251(var29), var44.id_0251(var29), var39.id_0251(var29), var39.id_0251(var29));
                 float var40 = var2.id_0337().id_0326() / 255.0F;
-                float var41 = class_3532.method_15363(var3 + var40 * var5, var3 + 2.0F, var3 + var5 - 2.0F);
+                float var41 = MathHelper.clamp(var3 + var40 * var5, var3 + 2.0F, var3 + var5 - 2.0F);
                 var1.drawRoundedRect(var41 - 2.0F, var43 - 1.5F, 4.0F, var26 + 3.0F, Cls_691.all(2.0F), Cls_312.id_1988.id_0251(var29));
             }
 
@@ -508,10 +508,10 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
         return var1 + 6.0F;
     }
 
-    private static boolean id_8605(String var0, class_2248 var1) {
+    private static boolean id_8605(String var0, Block var1) {
         return var0.isEmpty()
-            || var1.method_9518().getString().toLowerCase().contains(var0)
-            || class_7923.field_41175.method_10221(var1).method_12832().toLowerCase().contains(var0);
+            || var1.getName().getString().toLowerCase().contains(var0)
+            || Registries.BLOCK.getId(var1).getPath().toLowerCase().contains(var0);
     }
 
     private float id_8606(Cls_128 var1, Cls_214 var2, float var3, float var4, float var5, float var6, Cls_349 var7, boolean var8) {
@@ -610,13 +610,13 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                 if (var16 == Cls_703.MultiTaskModule) {
                     float var17 = (1.0F - var4) * -18.0F;
                     float var18 = (1.0F - var4) * 10.0F;
-                    var1.method_51448().method_46416(var20 + var9 / 2.0F, var21 + var19 / 2.0F, 0.0F);
-                    var1.method_51448().method_22907(class_7833.field_40716.rotationDegrees(var17));
-                    var1.method_51448().method_22907(class_7833.field_40714.rotationDegrees(var18));
-                    var1.method_51448().method_22905(var22, var22, 1.0F);
-                    var1.method_51448().method_46416(-(var20 + var9 / 2.0F), -(var21 + var19 / 2.0F), 0.0F);
+                    var1.getMatrices().translate(var20 + var9 / 2.0F, var21 + var19 / 2.0F, 0.0F);
+                    var1.getMatrices().multiply(RotationAxis.POSITIVE_Y.rotationDegrees(var17));
+                    var1.getMatrices().multiply(RotationAxis.POSITIVE_X.rotationDegrees(var18));
+                    var1.getMatrices().scale(var22, var22, 1.0F);
+                    var1.getMatrices().translate(-(var20 + var9 / 2.0F), -(var21 + var19 / 2.0F), 0.0F);
                 } else {
-                    Cls_653.id_2367(var1.method_51448(), var20 + var9 / 2.0F, var21 + var19 / 2.0F, var22);
+                    Cls_653.id_2367(var1.getMatrices(), var20 + var9 / 2.0F, var21 + var19 / 2.0F, var22);
                 }
             }
 
@@ -634,7 +634,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                 float var23 = var20;
                 float var24 = var21 + 24.0F;
                 float var25 = var9;
-                Cls_074.id_0244(var1.method_51448(), var23, var24, var25, var10);
+                Cls_074.id_0244(var1.getMatrices(), var23, var24, var25, var10);
                 if (!this.id_1130) {
                     var1.drawRect(var20, var21 + 24.0F, var9, 0.5F, var8.id_0251(var4));
                 }
@@ -813,7 +813,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                 float var24 = var15 + var16;
                 float var25 = var2.id_1202().size() * 15.0F + 4.0F;
                 float var26 = var25 * var20;
-                Cls_074.id_0244(var1.method_51448(), var3, var24, var5, var26);
+                Cls_074.id_0244(var1.getMatrices(), var3, var24, var5, var26);
                 var1.drawRoundedRect(var3, var24, var5, var25, Cls_691.bottom(4.0F, 4.0F), var12.id_0251(var6));
                 if (!var8) {
                     var1.drawRoundedBorder(var3, var24, var5, var25, 0.18F, Cls_691.bottom(4.0F, 4.0F), var14.id_0251(var6));
@@ -974,7 +974,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
 
             var1.pushMatrix();
             float var17 = 0.88F + 0.12F * this.id_8596.id_0228();
-            Cls_653.id_2367(var1.method_51448(), var14 + var12 / 2.0F, var16 + var13 / 2.0F, var17);
+            Cls_653.id_2367(var1.getMatrices(), var14 + var12 / 2.0F, var16 + var13 / 2.0F, var17);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var11);
             Cls_349 var18 = var8 ? new Cls_349(9.0F, 9.0F, 9.0F, 255.0F) : Cls_312.id_1988;
             Cls_349 var19 = var8 ? new Cls_349(24.0F, 24.0F, 24.0F, 255.0F) : new Cls_349(228.0F, 228.0F, 231.0F, 255.0F);
@@ -1004,16 +1004,16 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
             float var27 = var16 + 26.0F;
             float var28 = var12 - 12.0F;
             float var29 = var13 - 30.0F;
-            Cls_074.id_0244(var1.method_51448(), var14, var27, var12, var29);
+            Cls_074.id_0244(var1.getMatrices(), var14, var27, var12, var29);
             this.id_0222.id_5927();
             String var30 = this.id_8597.id_0259().trim().toLowerCase();
-            List<class_2248> var31 = id_4549().stream().filter(b -> Cls_529.id_8605(var30, b)).toList();
+            List<Block> var31 = id_4549().stream().filter(b -> Cls_529.id_8605(var30, b)).toList();
             float var32 = 14.0F;
             float var33 = 2.0F;
             float var34 = (float)(-this.id_0222.id_1682());
             float var35 = var27 + var34;
 
-            for (class_2248 var37 : var31) {
+            for (Block var37 : var31) {
                 if (var35 + var32 > var27 && var35 < var27 + var29) {
                     boolean var38 = Cls_066.id_1361(var26, var35, var28, var32, var1);
                     if (var38) {
@@ -1030,14 +1030,14 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
 
                     try {
                         var1.pushMatrix();
-                        var1.method_51448().method_46416(var26, var35 + 1.0F, 0.0F);
-                        var1.method_51448().method_22905(0.65F, 0.65F, 1.0F);
-                        var1.method_51427(var37.method_8389().method_7854(), 0, 0);
+                        var1.getMatrices().translate(var26, var35 + 1.0F, 0.0F);
+                        var1.getMatrices().scale(0.65F, 0.65F, 1.0F);
+                        var1.drawItem(var37.asItem().getDefaultStack(), 0, 0);
                         var1.popMatrix();
                     } catch (Exception var52) {
                     }
 
-                    String var39 = var37.method_9518().getString();
+                    String var39 = var37.getName().getString();
                     float var40 = var28 - 40.0F;
                     float var41 = Cls_295.id_2372.id_1295(7.5F).id_0234(var39);
                     if (var41 > var40) {
@@ -1185,10 +1185,10 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
         return var9;
     }
 
-    private static boolean id_1465(String var0, class_2248 var1) {
+    private static boolean id_1465(String var0, Block var1) {
         return var0.isEmpty()
-            || var1.method_9518().getString().toLowerCase().contains(var0)
-            || class_7923.field_41175.method_10221(var1).method_12832().toLowerCase().contains(var0);
+            || var1.getName().getString().toLowerCase().contains(var0)
+            || Registries.BLOCK.getId(var1).getPath().toLowerCase().contains(var0);
     }
 
     private static Cls_740 id_4540(float var0, Cls_575 var1) {
@@ -1247,12 +1247,12 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
         this.id_1130 = var1;
     }
 
-    private static List<class_2248> id_4549() {
+    private static List<Block> id_4549() {
         if (id_1694 == null) {
             id_1694 = new ArrayList();
 
-            for (class_2248 var1 : class_7923.field_41175) {
-                if (var1 != null && var1 != class_2246.field_10124) {
+            for (Block var1 : Registries.BLOCK) {
+                if (var1 != null && var1 != Blocks.AIR) {
                     id_1694.add(var1);
                 }
             }
@@ -1548,7 +1548,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                     float var41 = var11 + 11.0F;
                     float var46 = var10 - 32.0F;
                     if (Cls_066.id_1351(var37, var41 - 5.0, var46, 14.0, var1, var3)) {
-                        float var51 = class_3532.method_15363((float)((var1 - var37) / var46), 0.0F, 1.0F);
+                        float var51 = MathHelper.clamp((float)((var1 - var37) / var46), 0.0F, 1.0F);
                         float var56 = var18.id_2624() + var51 * (var18.id_2625() - var18.id_2624());
                         float var61 = var18.Cls_204();
                         if (var61 > 0.0F) {
@@ -1570,7 +1570,7 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
                     float var40 = var11 + 11.0F;
                     float var45 = var10 - 38.0F;
                     if (Cls_066.id_1351(var36, var40 - 5.0, var45, 14.0, var1, var3)) {
-                        float var50 = class_3532.method_15363((float)((var1 - var36) / var45), 0.0F, 1.0F);
+                        float var50 = MathHelper.clamp((float)((var1 - var36) / var45), 0.0F, 1.0F);
                         float var55 = (var19.id_3350() - var19.id_2248()) / (var19.id_2254() - var19.id_2248());
                         float var60 = (var19.id_7619() - var19.id_2248()) / (var19.id_2254() - var19.id_2248());
                         if (Math.abs(var50 - var55) <= Math.abs(var50 - var60)) {

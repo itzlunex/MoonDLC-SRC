@@ -1,25 +1,25 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_4587;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_705 {
-    public void id_5783(class_4587 var1) {
-        var1.method_22903();
+    public void id_5783(MatrixStack var1) {
+        var1.push();
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);
-        RenderSystem.setShader(class_10142.field_53880);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
     }
 
-    public void id_10388(class_4587 var1) {
+    public void id_10388(MatrixStack var1) {
         RenderSystem.depthMask(true);
         RenderSystem.disableDepthTest();
         RenderSystem.disableBlend();
-        var1.method_22909();
+        var1.pop();
     }
 }

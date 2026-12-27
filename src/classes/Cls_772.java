@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
-import net.minecraft.class_746;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 public class Cls_772 implements Cls_412 {
     public static final Cls_772 id_4832 = new Cls_772(0.0F, 0.0F);
@@ -29,9 +29,9 @@ public class Cls_772 implements Cls_412 {
         return this.id_9937;
     }
 
-    public class_243 id_9718() {
+    public Vec3d id_9718() {
         if (Cls_834.id_0021()) {
-            return id_11161(mc.field_1724, this.id_11160, this.id_9937);
+            return id_11161(mc.player, this.id_11160, this.id_9937);
         }
 
         Cls_834.id_0022();
@@ -87,8 +87,8 @@ public class Cls_772 implements Cls_412 {
         Cls_834.id_0022();
     }
 
-    private static class_243 id_11161(class_746 var0, float var1, float var2) {
-        return var0.method_5631(var1, var2);
+    private static Vec3d id_11161(ClientPlayerEntity var0, float var1, float var2) {
+        return var0.getRotationVector(var1, var2);
     }
 
     private static float id_11165(Cls_772 var0) {

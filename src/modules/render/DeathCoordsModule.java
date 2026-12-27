@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2561;
-import net.minecraft.class_418;
+import net.minecraft.text.Text;
+import net.minecraft.client.gui.screen.DeathScreen;
 
 @ModuleInfo(name = "Death Coords", category = ModuleCategory.Cls_213, desc = "Saves and displays your death coordinates in chat")
 public class DeathCoordsModule extends ModuleBase {
@@ -28,19 +28,19 @@ public class DeathCoordsModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null) {
-            boolean var2 = mc.field_1724.method_6032() <= 0.0F || mc.field_1755 instanceof class_418;
+        if (mc.player != null) {
+            boolean var2 = mc.player.getHealth() <= 0.0F || mc.currentScreen instanceof DeathScreen;
             if (var2 && !this.id_5865) {
-                this.id_8967 = mc.field_1724.method_23317();
-                this.id_8968 = mc.field_1724.method_23318();
-                this.id_6022 = mc.field_1724.method_23321();
+                this.id_8967 = mc.player.getX();
+                this.id_8968 = mc.player.getY();
+                this.id_6022 = mc.player.getZ();
                 this.id_5865 = true;
             }
 
-            if (!var2 && this.id_5865 && mc.field_1724.method_5805()) {
-                mc.field_1724
-                    .method_7353(
-                        class_2561.method_43470(String.format("§a[Moondlc] §fDeath coords: §e%d, %d, %d", (int)this.id_8967, (int)this.id_8968, (int)this.id_6022)), false
+            if (!var2 && this.id_5865 && mc.player.isAlive()) {
+                mc.player
+                    .sendMessage(
+                        Text.literal(String.format("§a[Moondlc] §fDeath coords: §e%d, %d, %d", (int)this.id_8967, (int)this.id_8968, (int)this.id_6022)), false
                     );
                 this.id_5865 = false;
             }

@@ -1,16 +1,16 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_10444;
-import net.minecraft.class_332;
-import net.minecraft.class_4597.class_4598;
+import net.minecraft.client.render.item.ItemRenderState;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(class_332.class)
+@Mixin(DrawContext.class)
 public interface DrawContextAccessor {
-    @Accessor("field_44658")
-    class_4598 getVertexConsumers();
+    @Accessor("vertexConsumers")
+    Immediate getVertexConsumers();
 
-    @Accessor("field_55257")
-    class_10444 getItemRenderState();
+    @Accessor("itemRenderState")
+    ItemRenderState getItemRenderState();
 }

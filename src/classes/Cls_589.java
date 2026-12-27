@@ -2,8 +2,8 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_2248;
-import net.minecraft.class_7923;
+import net.minecraft.block.Block;
+import net.minecraft.registry.Registries;
 
 public final class Cls_589 extends Cls_515 {
     private final Cls_350 id_3725;
@@ -24,8 +24,8 @@ public final class Cls_589 extends Cls_515 {
     }
 
     @Override
-    public String id_8504(class_2248 var1) {
-        return class_7923.field_41175.method_10221(var1).method_12832();
+    public String id_8504(Block var1) {
+        return Registries.BLOCK.getId(var1).getPath();
     }
 
     @Override
@@ -33,8 +33,8 @@ public final class Cls_589 extends Cls_515 {
         ArrayList var2 = new ArrayList();
         String var3 = this.id_8506().toLowerCase();
 
-        for (class_2248 var5 : class_7923.field_41175) {
-            String var6 = class_7923.field_41175.method_10221(var5).toString().toLowerCase();
+        for (Block var5 : Registries.BLOCK) {
+            String var6 = Registries.BLOCK.getId(var5).toString().toLowerCase();
             if (id_9325(var6, var3)) {
                 var2.add(var5);
                 if (var2.size() >= var1) {
@@ -46,7 +46,7 @@ public final class Cls_589 extends Cls_515 {
         return var2;
     }
 
-    private static void id_9328(Cls_350 var0, class_2248 var1) {
+    private static void id_9328(Cls_350 var0, Block var1) {
         var0.id_6218(var1);
     }
 
@@ -73,17 +73,17 @@ public final class Cls_589 extends Cls_515 {
             throw null;
         }
 
-        for (class_2248 var3 : new ArrayList<class_2248>(this.id_3725.id_3488())) {
+        for (Block var3 : new ArrayList<Block>(this.id_3725.id_3488())) {
             id_8675(this.id_3725, var3);
         }
     }
 
-    private static void id_8675(Cls_350 var0, class_2248 var1) {
+    private static void id_8675(Cls_350 var0, Block var1) {
         var0.id_6218(var1);
     }
 
     @Override
-    public boolean id_2719(class_2248 var1) {
+    public boolean id_2719(Block var1) {
         return this.id_3725.id_5811(var1);
     }
 
@@ -93,7 +93,7 @@ public final class Cls_589 extends Cls_515 {
     }
 
     @Override
-    public void id_4547(class_2248 var1) {
+    public void id_4547(Block var1) {
         if (!this.id_3725.id_5811(var1)) {
             this.id_3725.id_6217(var1);
         } else {

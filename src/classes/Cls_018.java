@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_018 implements Cls_255<Cls_517> {
@@ -16,7 +16,7 @@ public class Cls_018 implements Cls_255<Cls_517> {
     }
 
     public void onEvent(Cls_517 var1) {
-        if (Cls_412.mc.field_1724 != null && this.id_0490.id_0491 != null) {
+        if (Cls_412.mc.player != null && this.id_0490.id_0491 != null) {
             if (this.id_0490.id_0492.id_0493()) {
                 var1.id_0494(false);
             } else if (this.id_0490.id_0495.id_0172(this.id_0490.id_0496) && this.id_0490.id_0497(var1)) {
@@ -34,11 +34,11 @@ public class Cls_018 implements Cls_255<Cls_517> {
                     if (var4 != 0.0F || var5 != 0.0F) {
                         double var6;
                         if (this.id_0490.id_0501.id_0172(this.id_0490.Cls_780) && var4 > 0.0F && var5 == 0.0F && this.id_0490.id_0491 != null) {
-                            double var8 = this.id_0490.id_0491.method_23317() - Cls_412.mc.field_1724.method_23317();
-                            double var10 = this.id_0490.id_0491.method_23321() - Cls_412.mc.field_1724.method_23321();
-                            var6 = class_3532.method_15338(Math.toDegrees(Math.atan2(var10, var8)) - 90.0);
+                            double var8 = this.id_0490.id_0491.getX() - Cls_412.mc.player.getX();
+                            double var10 = this.id_0490.id_0491.getZ() - Cls_412.mc.player.getZ();
+                            var6 = MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(var10, var8)) - 90.0);
                         } else {
-                            var6 = class_3532.method_15338(Math.toDegrees(id_0508.id_0509(Cls_412.mc.field_1724.method_36454(), var4, var5)));
+                            var6 = MathHelper.wrapDegrees(Math.toDegrees(id_0508.id_0509(Cls_412.mc.player.getYaw(), var4, var5)));
                         }
 
                         float[] var12 = Cls_138.id_0510(var6, var3);

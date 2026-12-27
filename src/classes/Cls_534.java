@@ -6,13 +6,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.stream.Collectors;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3300;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.resource.ResourceManager;
 import us.movy.moondlc.Moondlc;
 
 public final class Cls_534 {
-    private static class_3300 id_2893;
+    private static ResourceManager id_2893;
     private static Gson id_8641 = new Gson();
     private static final int id_8642 = 1352290594;
     private static final int Cls_256 = 868654671;
@@ -27,15 +27,15 @@ public final class Cls_534 {
         return new String(var4);
     }
 
-    public static class_2960 id_6415(String var0) {
+    public static Identifier id_6415(String var0) {
         return Moondlc.id("core/" + var0);
     }
 
-    public static Object id_1736(class_2960 var0, Class var1) {
+    public static Object id_1736(Identifier var0, Class var1) {
         return id_8641.fromJson(id_8645(var0), var1);
     }
 
-    public static String id_8645(class_2960 var0) {
+    public static String id_8645(Identifier var0) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
@@ -51,10 +51,10 @@ public final class Cls_534 {
         return var0.split("\u0001\u001e", -1);
     }
 
-    public static String id_8646(class_2960 var0, String var1) {
+    public static String id_8646(Identifier var0, String var1) {
         try {
             try (
-                InputStream var2 = (id_2893 != null ? id_2893 : class_310.method_1551().method_1478()).open(var0);
+                InputStream var2 = (id_2893 != null ? id_2893 : MinecraftClient.getInstance().getResourceManager()).open(var0);
                 BufferedReader var3 = new BufferedReader(new InputStreamReader(var2));
             ) {
                 return var3.lines().collect(Collectors.joining(var1));

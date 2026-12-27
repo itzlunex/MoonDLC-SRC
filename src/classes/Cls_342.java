@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2960;
+import net.minecraft.util.Identifier;
 
 public class Cls_342 {
     private final Cls_756 id_5361;
@@ -10,16 +10,16 @@ public class Cls_342 {
     private boolean id_3960 = false;
     private boolean id_6088 = false;
 
-    public Cls_342(class_2960 var1) {
-        if (!var1.method_12832().startsWith("textures/")) {
-            var1 = class_2960.method_60655(var1.method_12836(), "textures/" + var1.method_12832());
+    public Cls_342(Identifier var1) {
+        if (!var1.getPath().startsWith("textures/")) {
+            var1 = Identifier.of(var1.getNamespace(), "textures/" + var1.getPath());
         }
 
         this.id_5361 = Cls_298.id_5565(var1);
         this.id_5606 = new Cls_447();
     }
 
-    public class_2960 id_2672() {
+    public Identifier id_2672() {
         return this.id_5361 != null ? this.id_5361.id_5562 : null;
     }
 

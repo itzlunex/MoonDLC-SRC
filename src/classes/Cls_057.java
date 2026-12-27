@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_290;
-import net.minecraft.class_293;
-import net.minecraft.class_5944;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.render.VertexFormat;
+import net.minecraft.client.gl.ShaderProgram;
 
 public class Cls_057 extends Cls_419 {
     protected Cls_258 id_1186;
@@ -13,11 +13,11 @@ public class Cls_057 extends Cls_419 {
     }
 
     public Cls_057(Cls_258 var1) {
-        super(class_290.field_1575);
+        super(VertexFormats.POSITION_TEXTURE_COLOR);
         this.id_1186 = var1;
     }
 
-    public Cls_057(class_293 var1, Cls_258 var2) {
+    public Cls_057(VertexFormat var1, Cls_258 var2) {
         super(var1);
         this.id_1186 = var2;
     }
@@ -25,7 +25,7 @@ public class Cls_057 extends Cls_419 {
     @Override
     public void id_0253() {
         if (this.id_1186 == null || this.id_1186.id_1187() == 0 || Cls_372.id_1188 == null) {
-            net.minecraft.class_9801 built = this.id_7162.method_60794();
+            net.minecraft.client.render.BuiltBuffer built = this.id_7162.endNullable();
             if (built != null) {
                 built.close();
             }
@@ -40,11 +40,11 @@ public class Cls_057 extends Cls_419 {
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.setShaderTexture(0, this.id_1186.id_1187());
-        class_5944 var4 = RenderSystem.setShader(Cls_372.id_1188);
-        var4.method_34582("Range").method_1251(this.id_1186.id_1189().range());
-        var4.method_34582("Thickness").method_1251(var1);
-        var4.method_34582("Smoothness").method_1251(var2);
-        var4.method_34582("EnableFadeout").method_35649(0);
+        ShaderProgram var4 = RenderSystem.setShader(Cls_372.id_1188);
+        var4.getUniform("Range").set(this.id_1186.id_1189().range());
+        var4.getUniform("Thickness").set(var1);
+        var4.getUniform("Smoothness").set(var2);
+        var4.getUniform("EnableFadeout").set(0);
         this.id_1190();
         RenderSystem.setShaderTexture(0, 0);
         RenderSystem.enableCull();

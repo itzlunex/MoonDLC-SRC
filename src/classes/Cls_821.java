@@ -32,9 +32,9 @@ public class Cls_821 implements Cls_412 {
     private void id_3029(Cls_024 var1) {
         if (this.id_8646) {
             if (!this.id_7300) {
-                if (mc.field_1724 != null) {
-                    if (mc.field_1724.field_6012 > (100)) {
-                        if (mc.method_1558() != null) {
+                if (mc.player != null) {
+                    if (mc.player.age > (100)) {
+                        if (mc.getCurrentServerEntry() != null) {
                             if (!FabricLoader.getInstance().isModLoaded("viafabricplus")) {
                             }
                         }

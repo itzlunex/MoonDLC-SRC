@@ -4,8 +4,8 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
-import net.minecraft.class_3532;
-import net.minecraft.class_746;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 public class Cls_467 {
     private final Deque id_7597 = new ArrayDeque();
@@ -77,7 +77,7 @@ public class Cls_467 {
         return id_3285(var0, var1, var2, var3);
     }
 
-    public List id_5350(class_746 var1, float var2, float var3, String var4, boolean var5) {
+    public List id_5350(ClientPlayerEntity var1, float var2, float var3, String var4, boolean var5) {
         ArrayList var6 = new ArrayList();
         float var7 = Math.abs(var2);
         float var8 = Math.abs(var3);
@@ -216,7 +216,7 @@ public class Cls_467 {
                     default -> 0.12;
                 };
                 if (var24 < var28) {
-                    float var31 = class_3532.method_15363(
+                    float var31 = MathHelper.clamp(
                         1.0F - (float)(var24 / var28), 0.7F, 0.98F
                     );
                     var6.add(
@@ -437,7 +437,7 @@ public class Cls_467 {
         }
 
         double var43 = 1.0 - var30 / var28;
-        return (float)class_3532.method_15350(var43, 0.0, 1.0);
+        return (float)MathHelper.clamp(var43, 0.0, 1.0);
     }
 
     private float id_7480(Deque<Float> var1, Deque<Float> var2) {

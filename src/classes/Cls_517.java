@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_517 extends Cls_395 implements Cls_412 {
     private float id_5954;
@@ -56,7 +56,7 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
                             }
                         }
 
-                        var12 = class_3532.method_15338(Math.toDegrees(Cls_557.id_2209(var1, var10, var11)));
+                        var12 = MathHelper.wrapDegrees(Math.toDegrees(Cls_557.id_2209(var1, var10, var11)));
                         var14 = Math.abs(var5 - var12);
                         if (var14 < var9) {
                             var9 = (float)var14;
@@ -77,8 +77,8 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
     }
 
     public void id_4860(float var1) {
-        if (mc.field_1724 != null) {
-            id_8214(this, var1, mc.field_1724.method_36454());
+        if (mc.player != null) {
+            id_8214(this, var1, mc.player.getYaw());
         }
     }
 
@@ -119,7 +119,7 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
     }
 
     private static double id_8518(double var0) {
-        return class_3532.method_15338(var0);
+        return MathHelper.wrapDegrees(var0);
     }
 
     public double id_6997() {

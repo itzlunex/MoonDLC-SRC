@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 
 public final class Cls_135 {
     private final Cls_148 id_2720;
@@ -26,7 +26,7 @@ public final class Cls_135 {
         }
     }
 
-    public void id_2729(class_4587 var1, float var2, float var3, float var4, Color var5) {
+    public void id_2729(MatrixStack var1, float var2, float var3, float var4, Color var5) {
         for (Cls_462 var9 : this.id_2723) {
             var9.id_2730(1.0F);
         }
@@ -119,7 +119,7 @@ public final class Cls_135 {
         return var2 + this.id_2720.id_1795(this.id_2721, var1);
     }
 
-    private void id_2734(class_4587 var1, char var2, float var3, float var4, float var5, Color var6) {
+    private void id_2734(MatrixStack var1, char var2, float var3, float var4, float var5, Color var6) {
         this.id_2720.id_2739(var1, String.valueOf(var2), var3, var4, var5, var6, 0.0F);
     }
 

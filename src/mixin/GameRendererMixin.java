@@ -1,7 +1,7 @@
 package us.movy.moondlc.mixin;
 
-import net.minecraft.class_4587;
-import net.minecraft.class_757;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.GameRenderer;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,10 +11,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import us.m0vy.moondlc.m0vyguard.AspectRatioModule;
 import us.m0vy.moondlc.m0vyguard.NoHurtCamModule;
 
-@Mixin(class_757.class)
+@Mixin(GameRenderer.class)
 public abstract class GameRendererMixin {
     @Redirect(
-        method = "method_22973",
+        method = "getBasicProjectionMatrix",
         at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4f;perspective(FFFF)Lorg/joml/Matrix4f;")
     )
     private Matrix4f moondlc$onPerspective(Matrix4f instance, float fovy, float aspect, float zNear, float zFar) {
@@ -25,8 +25,8 @@ public abstract class GameRendererMixin {
         return instance.perspective(fovy, aspect, zNear, zFar);
     }
 
-    @Inject(method = "method_3198", at = @At("HEAD"), cancellable = true)
-    private void moondlc$onTiltViewWhenHurt(class_4587 matrices, float tickDelta, CallbackInfo ci) {
+    @Inject(method = "tiltViewWhenHurt", at = @At("HEAD"), cancellable = true)
+    private void moondlc$onTiltViewWhenHurt(MatrixStack matrices, float tickDelta, CallbackInfo ci) {
         NoHurtCamModule nhc = NoHurtCamModule.id_6160();
         if (nhc != null && nhc.id_0007()) {
             ci.cancel();

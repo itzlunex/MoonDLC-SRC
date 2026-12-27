@@ -7,28 +7,28 @@ import java.lang.invoke.MethodType;
 import java.lang.invoke.MethodHandles.Lookup;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_1921;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_9851;
-import net.minecraft.class_1921.class_4687;
-import net.minecraft.class_1921.class_4688;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_4668.class_4683;
-import net.minecraft.class_4668.class_5939;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.TriState;
+import net.minecraft.client.render.RenderLayer.MultiPhase;
+import net.minecraft.client.render.RenderLayer.MultiPhaseParameters;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.client.render.RenderPhase.Texture;
+import net.minecraft.client.render.RenderPhase.TextureBase;
 import us.movy.moondlc.mixin.accessors.MultiPhaseAccessor;
 import us.movy.moondlc.mixin.accessors.MultiPhaseParametersAccessor;
 import us.movy.moondlc.mixin.accessors.TextureAccessor;
 
-public class Cls_036 extends class_1921 {
-    private static final Map<class_2960, class_1921> id_0956 = new HashMap<>();
-    private static final Map<class_2960, class_1921> id_0957 = new HashMap<>();
-    private static final Map<class_2960, class_1921> id_0958 = new HashMap<>();
-    private static final Map<String, class_1921> id_0959 = new HashMap<>();
+public class Cls_036 extends RenderLayer {
+    private static final Map<Identifier, RenderLayer> id_0956 = new HashMap<>();
+    private static final Map<Identifier, RenderLayer> id_0957 = new HashMap<>();
+    private static final Map<Identifier, RenderLayer> id_0958 = new HashMap<>();
+    private static final Map<String, RenderLayer> id_0959 = new HashMap<>();
     private static volatile int jv$lqik4wmo;
 
     private Cls_036() {
-        super("dummy", class_290.field_1592, class_5596.field_27382, 0, false, false, Cls_036::deobf_lambda_new_0, Cls_036::deobf_lambda_new_1);
+        super("dummy", VertexFormats.POSITION, DrawMode.QUADS, 0, false, false, Cls_036::deobf_lambda_new_0, Cls_036::deobf_lambda_new_1);
     }
 
     private static void deobf_lambda_new_0() {
@@ -90,28 +90,28 @@ public class Cls_036 extends class_1921 {
         return var0.split("\u0001\u000f", -1);
     }
 
-    private static class_1921 deobf_lambda_getChamsThroughWalls_2(class_2960 var0) {
-        return class_1921.method_24049(
+    private static RenderLayer deobf_lambda_getChamsThroughWalls_2(Identifier var0) {
+        return RenderLayer.of(
             "chams_through_walls",
-            class_290.field_1580,
-            class_5596.field_27382,
+            VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL,
+            DrawMode.QUADS,
             1536,
             true,
             true,
-            class_4688.method_23598()
-                .method_34578(field_29407)
-                .method_34577(new class_4683(var0, class_9851.field_52395, false))
-                .method_23615(field_21370)
-                .method_23603(field_21344)
-                .method_23608(field_21383)
-                .method_23611(field_21385)
-                .method_23604(field_21346)
-                .method_23616(field_21350)
-                .method_23617(true)
+            MultiPhaseParameters.builder()
+                .program(ENTITY_TRANSLUCENT_PROGRAM)
+                .texture(new Texture(var0, TriState.FALSE, false))
+                .transparency(TRANSLUCENT_TRANSPARENCY)
+                .cull(ENABLE_CULLING)
+                .lightmap(ENABLE_LIGHTMAP)
+                .overlay(ENABLE_OVERLAY_COLOR)
+                .depthTest(ALWAYS_DEPTH_TEST)
+                .writeMaskState(COLOR_MASK)
+                .build(true)
         );
     }
 
-    private static void deobf_lambda_getCompositeTexturePhase_3(class_2960 var0) {
+    private static void deobf_lambda_getCompositeTexturePhase_3(Identifier var0) {
         RenderSystem.setShaderTexture(0, var0);
         ChamsModule var1 = ChamsModule.id_0960();
         if (var1 != null) {
@@ -122,24 +122,24 @@ public class Cls_036 extends class_1921 {
         }
     }
 
-    private static class_1921 deobf_lambda_getReflectionLayer_6(Cls_733 var0, float var1, class_2960 var2, boolean var3, String var4) {
-        return class_1921.method_24049(
+    private static RenderLayer deobf_lambda_getReflectionLayer_6(Cls_733 var0, float var1, Identifier var2, boolean var3, String var4) {
+        return RenderLayer.of(
             "chams_reflection",
-            class_290.field_1580,
-            class_5596.field_27382,
+            VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL,
+            DrawMode.QUADS,
             1536,
             true,
             true,
-            class_4688.method_23598()
-                .method_34578(new Cls_001(var0, var1))
-                .method_34577(getCompositeTexturePhase(var2))
-                .method_23615(field_21370)
-                .method_23603(field_21344)
-                .method_23608(field_21383)
-                .method_23611(field_21385)
-                .method_23604(var3 ? field_21346 : field_21348)
-                .method_23616(field_21350)
-                .method_23617(true)
+            MultiPhaseParameters.builder()
+                .program(new Cls_001(var0, var1))
+                .texture(getCompositeTexturePhase(var2))
+                .transparency(TRANSLUCENT_TRANSPARENCY)
+                .cull(ENABLE_CULLING)
+                .lightmap(ENABLE_LIGHTMAP)
+                .overlay(ENABLE_OVERLAY_COLOR)
+                .depthTest(var3 ? ALWAYS_DEPTH_TEST : LEQUAL_DEPTH_TEST)
+                .writeMaskState(COLOR_MASK)
+                .build(true)
         );
     }
 
@@ -148,10 +148,10 @@ public class Cls_036 extends class_1921 {
         RenderSystem.setShaderTexture(1, 0);
     }
 
-    public static class_2960 getTexture(class_1921 var0) {
-        if (var0 instanceof class_4687 var1) {
-            class_4688 var2 = ((MultiPhaseAccessor)(Object)var1).getPhases();
-            if (var2 != null && ((MultiPhaseParametersAccessor)(Object)var2).getTexture() instanceof class_4683 var4) {
+    public static Identifier getTexture(RenderLayer var0) {
+        if (var0 instanceof MultiPhase var1) {
+            MultiPhaseParameters var2 = ((MultiPhaseAccessor)(Object)var1).getPhases();
+            if (var2 != null && ((MultiPhaseParametersAccessor)(Object)var2).getTexture() instanceof Texture var4) {
                 return ((TextureAccessor)var4).getId().orElse(null);
             }
         }
@@ -159,54 +159,54 @@ public class Cls_036 extends class_1921 {
         return null;
     }
 
-    public static class_5939 getCompositeTexturePhase(class_2960 var0) {
-        return new class_5939(() -> deobf_lambda_getCompositeTexturePhase_3(var0), Cls_036::deobf_lambda_getCompositeTexturePhase_4);
+    public static TextureBase getCompositeTexturePhase(Identifier var0) {
+        return new TextureBase(() -> deobf_lambda_getCompositeTexturePhase_3(var0), Cls_036::deobf_lambda_getCompositeTexturePhase_4);
     }
 
-    private static class_1921 deobf_lambda_getDepthOnlyLayer_5(boolean var0, class_2960 var1) {
-        return class_1921.method_24049(
+    private static RenderLayer deobf_lambda_getDepthOnlyLayer_5(boolean var0, Identifier var1) {
+        return RenderLayer.of(
             var0 ? "chams_depth_only_through_walls" : "chams_depth_only_normal",
-            class_290.field_1580,
-            class_5596.field_27382,
+            VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL,
+            DrawMode.QUADS,
             1536,
             true,
             true,
-            class_4688.method_23598()
-                .method_34578(field_29407)
-                .method_34577(new class_4683(var1, class_9851.field_52395, false))
-                .method_23615(field_21370)
-                .method_23603(field_21344)
-                .method_23608(field_21383)
-                .method_23611(field_21385)
-                .method_23604(var0 ? field_21346 : field_21348)
-                .method_23616(field_21351)
-                .method_23617(true)
+            MultiPhaseParameters.builder()
+                .program(ENTITY_TRANSLUCENT_PROGRAM)
+                .texture(new Texture(var1, TriState.FALSE, false))
+                .transparency(TRANSLUCENT_TRANSPARENCY)
+                .cull(ENABLE_CULLING)
+                .lightmap(ENABLE_LIGHTMAP)
+                .overlay(ENABLE_OVERLAY_COLOR)
+                .depthTest(var0 ? ALWAYS_DEPTH_TEST : LEQUAL_DEPTH_TEST)
+                .writeMaskState(DEPTH_MASK)
+                .build(true)
         );
     }
 
-    public static class_1921 getReflectionLayer(class_2960 var0, Cls_733 var1, boolean var2, float var3) {
+    public static RenderLayer getReflectionLayer(Identifier var0, Cls_733 var1, boolean var2, float var3) {
         if (var0 == null) {
-            return class_1921.method_23583();
+            return RenderLayer.getTranslucent();
         }
 
         String var4 = var0.toString() + "_" + var1.hashCode() + "_" + var2 + "_" + var3;
         return id_0959.computeIfAbsent(var4, k -> deobf_lambda_getReflectionLayer_6(var1, var3, var0, var2, k));
     }
 
-    public static class_1921 getDepthOnlyLayer(class_2960 var0, boolean var1) {
+    public static RenderLayer getDepthOnlyLayer(Identifier var0, boolean var1) {
         if (var0 == null) {
-            return class_1921.method_23583();
+            return RenderLayer.getTranslucent();
         }
 
-        Map<class_2960, class_1921> var2 = var1 ? id_0957 : id_0958;
+        Map<Identifier, RenderLayer> var2 = var1 ? id_0957 : id_0958;
         return var2.computeIfAbsent(var0, k -> deobf_lambda_getDepthOnlyLayer_5(var1, k));
     }
 
-    public static class_1921 getChamsNormal(class_2960 var0) {
+    public static RenderLayer getChamsNormal(Identifier var0) {
         Object[] var1 = new Object[]{var0};
         jv$tzlkrjtbd3b2px(var1, 1192560496);
         try {
-            return (class_1921)jv$rybitzu7(
+            return (RenderLayer)jv$rybitzu7(
                 "誴誈諈諒誴諾誏誚詢詸詍詍訩訿訞詔请诉诗讴讣设诃謺謮謜謣謢謽謝謒裤裀裪裴裤裕裉蠲蠎蠄衱蠠蠺蠜衖觧觲觚覠覵覕覑襧襦褌襟褡褿褜褋軖躨躒軲軥軝軞蹌蹿蹇蹇蹣踰踇踑迭迺还迚農辑这轤轼轀轁輰較轜轇貽販貒貧貭賓貑谱谯谓豗豳", var1, -743639919
             );
         } catch (Throwable var2) {
@@ -214,7 +214,7 @@ public class Cls_036 extends class_1921 {
         }
     }
 
-    public static class_1921 getChamsThroughWalls(class_2960 var0) {
-        return var0 == null ? class_1921.method_23583() : id_0956.computeIfAbsent(var0, Cls_036::deobf_lambda_getChamsThroughWalls_2);
+    public static RenderLayer getChamsThroughWalls(Identifier var0) {
+        return var0 == null ? RenderLayer.getTranslucent() : id_0956.computeIfAbsent(var0, Cls_036::deobf_lambda_getChamsThroughWalls_2);
     }
 }

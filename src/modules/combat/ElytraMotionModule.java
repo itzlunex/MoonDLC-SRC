@@ -1,17 +1,17 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1304;
-import net.minecraft.class_1309;
-import net.minecraft.class_1661;
-import net.minecraft.class_1713;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_2371;
-import net.minecraft.class_243;
-import net.minecraft.class_2848;
-import net.minecraft.class_2848.class_2849;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.util.collection.DefaultedList;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
 
 @ModuleInfo(name = "ElytraMotion", category = ModuleCategory.id_2772, desc = "Freezes player when flying on elytra and close to Aura target")
 public class ElytraMotionModule extends ModuleBase {
@@ -57,23 +57,23 @@ public class ElytraMotionModule extends ModuleBase {
     private void id_8442() {
         int var1 = 0;
 
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return;
         }
 
-        if (mc.field_1761 != null) {
-            class_1792[] var10001 = new class_1792[6];
-            var10001[0] = class_1802.field_22028;
-            var10001[1] = class_1802.field_8058;
-            var10001[2] = class_1802.field_8523;
-            var10001[3] = class_1802.field_8678;
-            var10001[4] = class_1802.field_8873;
-            var10001[5] = class_1802.field_8577;
+        if (mc.interactionManager != null) {
+            Item[] var10001 = new Item[6];
+            var10001[0] = Items.NETHERITE_CHESTPLATE;
+            var10001[1] = Items.DIAMOND_CHESTPLATE;
+            var10001[2] = Items.IRON_CHESTPLATE;
+            var10001[3] = Items.GOLDEN_CHESTPLATE;
+            var10001[4] = Items.CHAINMAIL_CHESTPLATE;
+            var10001[5] = Items.LEATHER_CHESTPLATE;
             var1 = id_7490(this, var10001);
             if (var1 != -1) {
-                mc.field_1761
-                    .method_2906(
-                        mc.field_1724.field_7512.field_7763, var1, 6, class_1713.field_7791, mc.field_1724
+                mc.interactionManager
+                    .clickSlot(
+                        mc.player.currentScreenHandler.syncId, var1, 6, SlotActionType.SWAP, mc.player
                     );
             }
 
@@ -84,15 +84,15 @@ public class ElytraMotionModule extends ModuleBase {
     private void id_8443() {
         int var1 = 0;
 
-        if (mc.field_1724 != null) {
-            if (mc.field_1761 != null) {
-                var1 = this.id_7086(class_1802.field_8833);
+        if (mc.player != null) {
+            if (mc.interactionManager != null) {
+                var1 = this.id_7086(Items.ELYTRA);
                 if (var1 != -1) {
-                    mc.field_1761
-                        .method_2906(mc.field_1724.field_7512.field_7763, var1, 6, class_1713.field_7791, mc.field_1724);
-                    if (!mc.field_1724.method_6128()) {
-                        mc.field_1724.method_23669();
-                        mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12982));
+                    mc.interactionManager
+                        .clickSlot(mc.player.currentScreenHandler.syncId, var1, 6, SlotActionType.SWAP, mc.player);
+                    if (!mc.player.isGliding()) {
+                        mc.player.startGliding();
+                        mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_FALL_FLYING));
                         if (this.id_5639.id_0179()) {
                             this.id_0516();
                         }
@@ -112,11 +112,11 @@ public class ElytraMotionModule extends ModuleBase {
         Cls_834.id_0022();
     }
 
-    private static class_1799 id_8445(class_1661 var0, int var1) {
-        return var0.method_5438(var1);
+    private static ItemStack id_8445(PlayerInventory var0, int var1) {
+        return var0.getStack(var1);
     }
 
-    private static int Cls_004(class_2371 var0) {
+    private static int Cls_004(DefaultedList var0) {
         return var0.size();
     }
 
@@ -141,35 +141,35 @@ public class ElytraMotionModule extends ModuleBase {
         int var1 = -1;
 
         for (int var2 = 0; var2 < 9; var2++) {
-            class_1799 var3 = id_8445(mc.field_1724.method_31548(), var2);
-            if (!var3.method_7960() && var3.method_7909() == class_1802.field_8639) {
+            ItemStack var3 = id_8445(mc.player.getInventory(), var2);
+            if (!var3.isEmpty() && var3.getItem() == Items.FIREWORK_ROCKET) {
                 var1 = var2;
                 break;
             }
         }
 
         if (var1 != -1) {
-            int var7 = mc.field_1724.method_31548().field_7545;
-            mc.field_1724.method_31548().field_7545 = var1;
-            mc.field_1761.method_2919(mc.field_1724, class_1268.field_5808);
-            mc.field_1724.method_6104(class_1268.field_5808);
-            mc.field_1724.method_31548().field_7545 = var7;
+            int var7 = mc.player.getInventory().selectedSlot;
+            mc.player.getInventory().selectedSlot = var1;
+            mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
+            mc.player.swingHand(Hand.MAIN_HAND);
+            mc.player.getInventory().selectedSlot = var7;
         }
     }
 
-    private int id_7086(class_1792... var1) {
+    private int id_7086(Item... var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return -1;
         }
 
-        for (class_1792 var5 : var1) {
-            for (int var6 = 0; var6 < Cls_004(mc.field_1724.field_7512.field_7761); var6++) {
-                class_1799 var7 = mc.field_1724.field_7512.method_7611(var6).method_7677();
-                if (!var7.method_7960() && var7.method_7909() == var5) {
+        for (Item var5 : var1) {
+            for (int var6 = 0; var6 < Cls_004(mc.player.currentScreenHandler.slots); var6++) {
+                ItemStack var7 = mc.player.currentScreenHandler.getSlot(var6).getStack();
+                if (!var7.isEmpty() && var7.getItem() == var5) {
                     return var6;
                 }
             }
@@ -192,29 +192,29 @@ public class ElytraMotionModule extends ModuleBase {
         var0.id_8443();
     }
 
-    private static int id_7490(ElytraMotionModule var0, class_1792[] var1) {
+    private static int id_7490(ElytraMotionModule var0, Item[] var1) {
         return var0.id_7086(var1);
     }
 
     private void id_6399(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            class_1309 var2 = AuraModule.id_4217().id_4673();
+        if (mc.player != null && mc.world != null) {
+            LivingEntity var2 = AuraModule.id_4217().id_4673();
             if (var2 == null) {
                 if (this.id_6793) {
                     this.id_8443();
                     this.id_6793 = false;
                 }
             } else {
-                class_243 var3 = var2.method_19538();
-                float var4 = (float)var3.method_1022(mc.field_1724.method_33571());
-                boolean var5 = mc.field_1724.method_6118(class_1304.field_6174).method_31574(class_1802.field_8833);
-                if (var4 < this.id_8435.id_0175() && (this.id_6793 || mc.field_1724.method_6128())) {
+                Vec3d var3 = var2.getPos();
+                float var4 = (float)var3.distanceTo(mc.player.getEyePos());
+                boolean var5 = mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA);
+                if (var4 < this.id_8435.id_0175() && (this.id_6793 || mc.player.isGliding())) {
                     if (var5 && this.id_4436.id_0179()) {
                         this.id_8442();
                         this.id_6793 = true;
                     }
 
-                    mc.field_1724.method_18799(class_243.field_1353);
+                    mc.player.setVelocity(Vec3d.ZERO);
                 } else if (this.id_6793) {
                     this.id_8443();
                     this.id_6793 = false;

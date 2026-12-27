@@ -8,8 +8,8 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.Optional;
 import java.util.UUID;
-import net.minecraft.class_320;
-import net.minecraft.class_320.class_321;
+import net.minecraft.client.session.Session;
+import net.minecraft.client.session.Session.AccountType;
 import us.movy.moondlc.Moondlc;
 
 @Cls_399(name = "client")
@@ -25,7 +25,7 @@ public class Cls_242 extends Cls_141 implements Cls_412 {
     public void id_2787() {
         JsonObject var1 = new JsonObject();
         var1.addProperty(
-            id_4941("\u1978┫懃궎\ue824㓱炃뽑", id_4942(1272249002) ^ 325877587, 493918593, 166909948), mc.method_1548().method_1676()
+            id_4941("\u1978┫懃궎\ue824㓱炃뽑", id_4942(1272249002) ^ 325877587, 493918593, 166909948), mc.getSession().getUsername()
         );
         id_4943(
             var1,
@@ -75,7 +75,7 @@ public class Cls_242 extends Cls_141 implements Cls_412 {
                 JsonObject var2 = (JsonObject)Cls_586.id_4952.fromJson(var1, JsonObject.class);
                 if (var2.has("username")) {
                     String var3 = id_4954(var2, "username").getAsString();
-                    new class_320(var3, UUID.randomUUID(), "", Optional.empty(), Optional.empty(), class_321.field_1988);
+                    new Session(var3, UUID.randomUUID(), "", Optional.empty(), Optional.empty(), AccountType.MOJANG);
                 }
 
                 if (id_4955(var2, "theme")) {

@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Arrays;
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_690 {
     public double[] StreamSpoofModule;
@@ -60,11 +60,11 @@ public final class Cls_690 {
         }
     }
 
-    public void id_2072(class_243 var1) {
+    public void id_2072(Vec3d var1) {
         id_6539(this, this.id_6037 + 1);
-        this.StreamSpoofModule[this.id_6037] = var1.field_1352;
-        this.id_10297[this.id_6037] = var1.field_1351;
-        this.id_9928[this.id_6037] = var1.field_1350;
+        this.StreamSpoofModule[this.id_6037] = var1.x;
+        this.id_10297[this.id_6037] = var1.y;
+        this.id_9928[this.id_6037] = var1.z;
         this.id_6037++;
     }
 

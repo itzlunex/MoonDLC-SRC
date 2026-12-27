@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public class id_1523 {
     public final float minX;
@@ -21,7 +21,7 @@ public class id_1523 {
         this.id_7112 = weight;
     }
 
-    public class_243 id_7113() {
-        return new class_243((minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5);
+    public Vec3d id_7113() {
+        return new Vec3d((minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5);
     }
 }

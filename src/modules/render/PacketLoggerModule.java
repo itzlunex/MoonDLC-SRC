@@ -1,21 +1,21 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_2338;
-import net.minecraft.class_2561;
-import net.minecraft.class_2596;
-import net.minecraft.class_2824;
-import net.minecraft.class_2828;
-import net.minecraft.class_2846;
-import net.minecraft.class_2848;
-import net.minecraft.class_2868;
-import net.minecraft.class_2879;
-import net.minecraft.class_2885;
-import net.minecraft.class_2886;
-import net.minecraft.class_3532;
-import net.minecraft.class_3965;
-import net.minecraft.class_2828.class_2829;
-import net.minecraft.class_2828.class_2830;
-import net.minecraft.class_2828.class_2831;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.text.Text;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
+import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.PositionAndOnGround;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.LookAndOnGround;
 
 @ModuleInfo(name = "Packet Logger", category = ModuleCategory.Cls_213, desc = "Logs outgoing packets to chat/console for debugging")
 public class PacketLoggerModule extends ModuleBase {
@@ -60,7 +60,7 @@ public class PacketLoggerModule extends ModuleBase {
             throw null;
         }
 
-        class_2596 var2 = var1.id_2280();
+        Packet var2 = var1.id_2280();
         long var3 = System.currentTimeMillis();
         if (var3 - this.id_8367 > (40L)) {
             this.id_8368++;
@@ -68,64 +68,64 @@ public class PacketLoggerModule extends ModuleBase {
 
         this.id_8367 = var3;
         String var5 = null;
-        if (var2 instanceof class_2828 var6) {
+        if (var2 instanceof PlayerMoveC2SPacket var6) {
             String var13 = "Move";
-            if (var2 instanceof class_2830) {
+            if (var2 instanceof Full) {
                 var13 = "Move.Full";
-            } else if (var2 instanceof class_2831) {
+            } else if (var2 instanceof LookAndOnGround) {
                 var13 = "Move.Look";
-            } else if (var2 instanceof class_2829) {
+            } else if (var2 instanceof PositionAndOnGround) {
                 var13 = "Move.Pos";
             }
 
-            boolean var14 = var6.method_36171();
-            boolean var15 = var6.method_36172();
+            boolean var14 = var6.changesPosition();
+            boolean var15 = var6.changesLook();
             StringBuilder var16 = new StringBuilder(String.format("[Tick %d] %s -> ", this.id_8368, var13));
             if (var14) {
-                var16.append(String.format("Pos(%.4f, %.4f, %.4f) ", var6.method_12269(0.0), var6.method_12268(0.0), var6.method_12274(0.0)));
+                var16.append(String.format("Pos(%.4f, %.4f, %.4f) ", var6.getX(0.0), var6.getY(0.0), var6.getZ(0.0)));
             }
 
             if (var15) {
-                float var17 = var6.method_12271(0.0F);
-                float var18 = var6.method_12270(0.0F);
-                float var19 = class_3532.method_15393(var17 - mc.field_1724.field_5982);
-                float var20 = var18 - mc.field_1724.field_6004;
+                float var17 = var6.getYaw(0.0F);
+                float var18 = var6.getPitch(0.0F);
+                float var19 = MathHelper.wrapDegrees(var17 - mc.player.prevYaw);
+                float var20 = var18 - mc.player.prevPitch;
                 var16.append(String.format("Rot(Y:%.4f, P:%.4f) Delta(dY:%.4f, dP:%.4f) ", var17, var18, var19, var20));
             }
 
-            var16.append(String.format("Ground: %b", var6.method_12273()));
+            var16.append(String.format("Ground: %b", var6.isOnGround()));
             var5 = var16.toString();
-        } else if (var2 instanceof class_2824) {
+        } else if (var2 instanceof PlayerInteractEntityC2SPacket) {
             var5 = String.format("[Tick %d] INTERACT_ENTITY", this.id_8368);
-        } else if (var2 instanceof class_2885 var7) {
-            class_3965 var23 = var7.method_12543();
-            class_2338 var24 = var23.method_17777();
+        } else if (var2 instanceof PlayerInteractBlockC2SPacket var7) {
+            BlockHitResult var23 = var7.getBlockHitResult();
+            BlockPos var24 = var23.getBlockPos();
             String var27 = "[Tick %d] INTERACT_BLOCK -> Pos(%d, %d, %d) Face(%s) Hand(%s)";
             Object[] var10001 = new Object[6];
             var10001[0] = this.id_8368;
-            var10001[1] = var24.method_10263();
-            var10001[2] = var24.method_10264();
-            var10001[3] = var24.method_10260();
-            var10001[4] = var23.method_17780().name();
-            var10001[5] = var7.method_12546().name();
+            var10001[1] = var24.getX();
+            var10001[2] = var24.getY();
+            var10001[3] = var24.getZ();
+            var10001[4] = var23.getSide().name();
+            var10001[5] = var7.getHand().name();
             var5 = String.format(var27, var10001);
-        } else if (var2 instanceof class_2848 var8) {
-            var5 = String.format("[Tick %d] COMMAND -> %s", this.id_8368, var8.method_12365().name());
-        } else if (var2 instanceof class_2879 var9) {
-            var5 = String.format("[Tick %d] SWING -> Hand(%s)", this.id_8368, var9.method_12512().name());
-        } else if (var2 instanceof class_2846 var10) {
+        } else if (var2 instanceof ClientCommandC2SPacket var8) {
+            var5 = String.format("[Tick %d] COMMAND -> %s", this.id_8368, var8.getMode().name());
+        } else if (var2 instanceof HandSwingC2SPacket var9) {
+            var5 = String.format("[Tick %d] SWING -> Hand(%s)", this.id_8368, var9.getHand().name());
+        } else if (var2 instanceof PlayerActionC2SPacket var10) {
             var5 = String.format(
                 "[Tick %d] ACTION -> %s on Pos(%d, %d, %d)",
                 this.id_8368,
-                var10.method_12363().name(),
-                var10.method_12362().method_10263(),
-                var10.method_12362().method_10264(),
-                var10.method_12362().method_10260()
+                var10.getAction().name(),
+                var10.getPos().getX(),
+                var10.getPos().getY(),
+                var10.getPos().getZ()
             );
-        } else if (var2 instanceof class_2886 var11) {
-            var5 = String.format("[Tick %d] INTERACT_ITEM -> Hand(%s)", this.id_8368, var11.method_12551().name());
-        } else if (var2 instanceof class_2868 var12) {
-            var5 = String.format("[Tick %d] HELD_ITEM_CHANGE -> Slot %d", this.id_8368, var12.method_12442());
+        } else if (var2 instanceof PlayerInteractItemC2SPacket var11) {
+            var5 = String.format("[Tick %d] INTERACT_ITEM -> Hand(%s)", this.id_8368, var11.getHand().name());
+        } else if (var2 instanceof UpdateSelectedSlotC2SPacket var12) {
+            var5 = String.format("[Tick %d] HELD_ITEM_CHANGE -> Slot %d", this.id_8368, var12.getSelectedSlot());
         }
 
         if (var5 != null) {
@@ -135,8 +135,8 @@ public class PacketLoggerModule extends ModuleBase {
     }
 
     private void id_8376(String var1) {
-        if (mc.field_1724 != null) {
-            mc.field_1724.method_7353(class_2561.method_30163("§8[§bLogger§8] §f" + var1), false);
+        if (mc.player != null) {
+            mc.player.sendMessage(Text.of("§8[§bLogger§8] §f" + var1), false);
         }
     }
 

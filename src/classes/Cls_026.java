@@ -3,7 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWDropCallback;
 import org.lwjgl.glfw.GLFWDropCallbackI;
@@ -19,7 +19,7 @@ public final class Cls_026 implements Cls_412 {
     public static void Cls_695() {
         if (!id_0869) {
             id_0869 = true;
-            long var0 = mc.method_22683().method_4490();
+            long var0 = mc.getWindow().getHandle();
             GLFWDropCallbackI[] var2 = new GLFWDropCallbackI[1];
             GLFWDropCallbackI var3 = (w, count, names) -> id_0870(var2, w, count, names);
             var2[0] = GLFW.glfwSetDropCallback(var0, var3);
@@ -71,7 +71,7 @@ public final class Cls_026 implements Cls_412 {
             Files.copy(var1.toPath(), var3.toPath(), StandardCopyOption.REPLACE_EXISTING);
             String var4 = var1.getName().substring(0, var1.getName().lastIndexOf(46));
             Cls_067.id_0873().id_0874(var4);
-            id_0847.id_0848(class_2561.method_30163("Config " + var4 + " loaded"));
+            id_0847.id_0848(Text.of("Config " + var4 + " loaded"));
         } catch (Exception var5) {
             Moondlc.id_0872.error("Failed to load dropped config {}", var0, var5);
         }

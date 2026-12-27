@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1799;
-import net.minecraft.class_1839;
-import net.minecraft.class_746;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.consume.UseAction;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "NoSlow", category = ModuleCategory.id_2773, desc = "Controls item-use slowdown without packet spam")
 public class NoSlowModule extends ModuleBase {
@@ -40,7 +40,7 @@ public class NoSlowModule extends ModuleBase {
     }
 
     public boolean id_9996() {
-        int var5 = this.id_0007() && !this.id_8054.id_0328() && mc.field_1724 != null && mc.field_1724.method_6115() && this.Cls_650() && this.id_0329 ? 1 : 0;
+        int var5 = this.id_0007() && !this.id_8054.id_0328() && mc.player != null && mc.player.isUsingItem() && this.Cls_650() && this.id_0329 ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var5 ^= 56495;
         }
@@ -49,7 +49,7 @@ public class NoSlowModule extends ModuleBase {
     }
 
     public boolean Cls_729() {
-        int var5 = id_9997(this) && !this.id_8054.id_0328() && mc.field_1724 != null && mc.field_1724.method_6115() && !id_9998(mc.field_1724) && this.Cls_650() ? 1 : 0;
+        int var5 = id_9997(this) && !this.id_8054.id_0328() && mc.player != null && mc.player.isUsingItem() && !id_9998(mc.player) && this.Cls_650() ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var5 ^= 31700;
         }
@@ -58,7 +58,7 @@ public class NoSlowModule extends ModuleBase {
     }
 
     private void id_7844(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1724.method_6115() && this.Cls_650()) {
+        if (mc.player != null && mc.player.isUsingItem() && this.Cls_650()) {
             this.Cls_659++;
             this.id_0329 = this.id_9868.id_0328() || this.id_9990.id_0328() && (this.Cls_659 & 1) == 1;
         } else {
@@ -79,8 +79,8 @@ public class NoSlowModule extends ModuleBase {
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
     private boolean Cls_650() {
-        if (mc.field_1724 != null && Cls_307(mc.field_1724)) {
-            class_1839 var1 = id_7440(mc.field_1724).method_7976();
+        if (mc.player != null && Cls_307(mc.player)) {
+            UseAction var1 = id_7440(mc.player).getUseAction();
 
             return switch (var1.ordinal()) {
                 case 1, 2 -> this.id_2603.id_0179();
@@ -107,12 +107,12 @@ public class NoSlowModule extends ModuleBase {
         return var0.id_0179();
     }
 
-    private static boolean Cls_307(class_746 var0) {
-        return var0.method_6115();
+    private static boolean Cls_307(ClientPlayerEntity var0) {
+        return var0.isUsingItem();
     }
 
-    private static class_1799 id_7440(class_746 var0) {
-        return var0.method_6030();
+    private static ItemStack id_7440(ClientPlayerEntity var0) {
+        return var0.getActiveItem();
     }
 
     private void id_4722() {
@@ -129,8 +129,8 @@ public class NoSlowModule extends ModuleBase {
         return var0.split("\u0007\u0015", -1);
     }
 
-    private static boolean id_9998(class_746 var0) {
-        return var0.method_5799();
+    private static boolean id_9998(ClientPlayerEntity var0) {
+        return var0.isTouchingWater();
     }
 
     private static boolean id_9997(NoSlowModule var0) {

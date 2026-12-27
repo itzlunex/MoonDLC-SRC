@@ -3,7 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.function.BooleanSupplier;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_528 extends Cls_241 {
     private float id_8569;
@@ -47,7 +47,7 @@ public class Cls_528 extends Cls_241 {
     }
 
     public void id_2252(float var1) {
-        this.id_8569 = (float)class_3532.method_15350(Math.round(var1 * (1.0 / this.id_1850)) / (1.0 / this.id_1850), this.id_2604, this.id_4638);
+        this.id_8569 = (float)MathHelper.clamp(Math.round(var1 * (1.0 / this.id_1850)) / (1.0 / this.id_1850), this.id_2604, this.id_4638);
     }
 
     public Cls_528 id_1019(float var1) {
@@ -65,7 +65,7 @@ public class Cls_528 extends Cls_241 {
     }
 
     public void id_2256(float var1) {
-        this.id_0692 = (float)class_3532.method_15350(Math.round(var1 * (1.0 / this.id_1850)) / (1.0 / this.id_1850), this.id_2604, this.id_4638);
+        this.id_0692 = (float)MathHelper.clamp(Math.round(var1 * (1.0 / this.id_1850)) / (1.0 / this.id_1850), this.id_2604, this.id_4638);
     }
 
     public Cls_528 id_4261(float var1) {

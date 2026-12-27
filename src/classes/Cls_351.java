@@ -3,13 +3,13 @@ package us.m0vy.moondlc.m0vyguard;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.List;
-import net.minecraft.class_10142;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 public class Cls_351 extends Cls_248 {
@@ -49,20 +49,20 @@ public class Cls_351 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
-        if (mc.field_1724 != null) {
-            float var2 = (float)Cls_798.id_6227(mc.field_1724);
+    public void id_1772(MatrixStack var1) {
+        if (mc.player != null) {
+            float var2 = (float)Cls_798.id_6227(mc.player);
             this.Cls_083(var2);
             float var3 = this.id_1773();
             float var4 = this.id_1775(true, var3);
             if (this.id_0232()) {
                 float var5 = this.id_1778(this.id_1768().getX());
                 float var6 = this.id_1778(this.id_1768().getY());
-                var1.method_22903();
+                var1.push();
                 float var7 = 0.92F + 0.08F * var4;
-                var1.method_46416(var5 + 43.0F, var6 + 18.0F, 0.0F);
-                var1.method_22905(var7, var7, 1.0F);
-                var1.method_46416(-(var5 + 43.0F), -(var6 + 18.0F), 0.0F);
+                var1.translate(var5 + 43.0F, var6 + 18.0F, 0.0F);
+                var1.scale(var7, var7, 1.0F);
+                var1.translate(-(var5 + 43.0F), -(var6 + 18.0F), 0.0F);
                 Cls_373.id_4282(var1, var5, var6, 86.0F, 36.0F, var4, 6.0F);
                 Cls_373.id_0044(var1, var5, var6, 86.0F, 16.0F, Cls_373.id_1780, 0.35F, var4);
                 Cls_373.id_1781(var1, var5 + 1.0F, var6 + 16.0F, 84.0F, var4);
@@ -77,14 +77,14 @@ public class Cls_351 extends Cls_248 {
                 float var13 = 76.0F;
                 this.id_5507(var1, var11, var6 + 18.0F, var13, 14.0F, var4);
                 this.id_6228(var1, var11, var12, var13, 12.0F, var4);
-                var1.method_22909();
+                var1.pop();
                 this.id_1768().setWidth(86.0F);
                 this.id_1768().setHeight(36.0F);
             }
         }
     }
 
-    private void id_5507(class_4587 var1, float var2, float var3, float var4, float var5, float var6) {
+    private void id_5507(MatrixStack var1, float var2, float var3, float var4, float var5, float var6) {
         Color var7 = Cls_217.id_1905();
         Color var8 = new Color(var7.getRed(), var7.getGreen(), var7.getBlue(), Math.round(38.0F * var6));
         Cls_058.id_1192.id_1790(var1, var2, var3 + var5 / 2.0F, var4, 0.5F, 0.0F, var8);
@@ -103,12 +103,12 @@ public class Cls_351 extends Cls_248 {
             );
     }
 
-    private void id_6228(class_4587 var1, float var2, float var3, float var4, float var5, float var6) {
+    private void id_6228(MatrixStack var1, float var2, float var3, float var4, float var5, float var6) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.setShader(class_10142.field_53876);
-        Matrix4f var7 = var1.method_23760().method_23761();
-        class_287 var8 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+        Matrix4f var7 = var1.peek().getPositionMatrix();
+        BufferBuilder var8 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
         Color var9 = Cls_217.id_1787(Math.round(235.0F * var6));
         byte var10 = 3;
 
@@ -130,14 +130,14 @@ public class Cls_351 extends Cls_248 {
                 float var25 = (float)var24 / var10;
                 float var26 = var20 + (var21 - var20) * var25;
                 float var27 = this.id_6229(var16, var17, var18, var19, var25);
-                var8.method_22918(var7, var22, var23, 0.0F).method_39415(var9.getRGB());
-                var8.method_22918(var7, var26, var27, 0.0F).method_39415(var9.getRGB());
+                var8.vertex(var7, var22, var23, 0.0F).color(var9.getRGB());
+                var8.vertex(var7, var26, var27, 0.0F).color(var9.getRGB());
                 var22 = var26;
                 var23 = var27;
             }
         }
 
-        class_286.method_43433(var8.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var8.end());
         RenderSystem.disableBlend();
     }
 }

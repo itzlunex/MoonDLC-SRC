@@ -1,25 +1,25 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_2338;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_310;
-import net.minecraft.class_4587;
-import net.minecraft.class_9801;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.BuiltBuffer;
 import org.joml.Matrix4f;
 
 public class id_3023 {
     public final JumpEffectModule owner;
-    public final class_2338 pos;
+    public final BlockPos pos;
     public final long time;
 
-    public id_3023(JumpEffectModule owner, class_2338 pos, long time) {
+    public id_3023(JumpEffectModule owner, BlockPos pos, long time) {
         this.owner = owner;
         this.pos = pos;
         this.time = time;
@@ -38,12 +38,12 @@ public class id_3023 {
             return;
         }
 
-        class_310 mc = class_310.method_1551();
-        if (mc == null || mc.field_1773 == null || mc.field_1773.method_19418() == null) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc == null || mc.gameRenderer == null || mc.gameRenderer.getCamera() == null) {
             return;
         }
 
-        class_243 cam = mc.field_1773.method_19418().method_19326();
+        Vec3d cam = mc.gameRenderer.getCamera().getPos();
         float ease = 1.0F - (1.0F - progress) * (1.0F - progress);
         float alpha = (1.0F - progress) * 0.75F;
         float expand = ease * 0.45F;
@@ -55,44 +55,44 @@ public class id_3023 {
         int fillA = Math.max(0, Math.min(255, (int) (alpha * 90.0F)));
         int lineA = Math.max(0, Math.min(255, (int) (alpha * 255.0F)));
 
-        double x1 = this.pos.method_10263() - expand - cam.field_1352;
-        double y = this.pos.method_10264() + 1.01 + ease * 0.15 - cam.field_1351;
-        double z1 = this.pos.method_10260() - expand - cam.field_1350;
-        double x2 = this.pos.method_10263() + 1.0 + expand - cam.field_1352;
-        double z2 = this.pos.method_10260() + 1.0 + expand - cam.field_1350;
+        double x1 = this.pos.getX() - expand - cam.x;
+        double y = this.pos.getY() + 1.01 + ease * 0.15 - cam.y;
+        double z1 = this.pos.getZ() - expand - cam.z;
+        double x2 = this.pos.getX() + 1.0 + expand - cam.x;
+        double z2 = this.pos.getZ() + 1.0 + expand - cam.z;
 
-        class_4587 matrices = event.id_0335();
-        Matrix4f mat = matrices.method_23760().method_23761();
+        MatrixStack matrices = event.id_0335();
+        Matrix4f mat = matrices.peek().getPositionMatrix();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.depthMask(false);
-        RenderSystem.setShader(class_10142.field_53876);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
-        class_287 fill = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
-        fill.method_22918(mat, (float) x1, (float) y, (float) z1).method_1336(r, g, b, fillA);
-        fill.method_22918(mat, (float) x2, (float) y, (float) z1).method_1336(r, g, b, fillA);
-        fill.method_22918(mat, (float) x2, (float) y, (float) z2).method_1336(r, g, b, fillA);
-        fill.method_22918(mat, (float) x1, (float) y, (float) z2).method_1336(r, g, b, fillA);
-        class_9801 builtFill = fill.method_60794();
+        BufferBuilder fill = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+        fill.vertex(mat, (float) x1, (float) y, (float) z1).color(r, g, b, fillA);
+        fill.vertex(mat, (float) x2, (float) y, (float) z1).color(r, g, b, fillA);
+        fill.vertex(mat, (float) x2, (float) y, (float) z2).color(r, g, b, fillA);
+        fill.vertex(mat, (float) x1, (float) y, (float) z2).color(r, g, b, fillA);
+        BuiltBuffer builtFill = fill.endNullable();
         if (builtFill != null) {
-            class_286.method_43433(builtFill);
+            BufferRenderer.drawWithGlobalProgram(builtFill);
         }
 
         RenderSystem.lineWidth(2.0F);
-        class_287 lines = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
-        lines.method_22918(mat, (float) x1, (float) y, (float) z1).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x2, (float) y, (float) z1).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x2, (float) y, (float) z1).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x2, (float) y, (float) z2).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x2, (float) y, (float) z2).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x1, (float) y, (float) z2).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x1, (float) y, (float) z2).method_1336(r, g, b, lineA);
-        lines.method_22918(mat, (float) x1, (float) y, (float) z1).method_1336(r, g, b, lineA);
-        class_9801 builtLines = lines.method_60794();
+        BufferBuilder lines = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        lines.vertex(mat, (float) x1, (float) y, (float) z1).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x2, (float) y, (float) z1).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x2, (float) y, (float) z1).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x2, (float) y, (float) z2).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x2, (float) y, (float) z2).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x1, (float) y, (float) z2).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x1, (float) y, (float) z2).color(r, g, b, lineA);
+        lines.vertex(mat, (float) x1, (float) y, (float) z1).color(r, g, b, lineA);
+        BuiltBuffer builtLines = lines.endNullable();
         if (builtLines != null) {
-            class_286.method_43433(builtLines);
+            BufferRenderer.drawWithGlobalProgram(builtLines);
         }
 
         RenderSystem.lineWidth(1.0F);

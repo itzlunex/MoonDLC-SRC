@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 import us.movy.moondlc.Moondlc;
 
 public class Cls_250 {
@@ -204,7 +204,7 @@ public class Cls_250 {
             throw null;
         }
 
-        if (class_310.method_1551().field_1755 == null) {
+        if (MinecraftClient.getInstance().currentScreen == null) {
             for (IModule var3 : this.id_1400()) {
                 if (var3.id_2791() == var1.id_2836() && var3.id_2791() != -1 && var3.id_2791() != 0) {
                     if (var3.id_1408()) {
@@ -222,7 +222,7 @@ public class Cls_250 {
     }
 
     private void id_5039(Cls_548 var1) {
-        if (class_310.method_1551().field_1755 == null) {
+        if (MinecraftClient.getInstance().currentScreen == null) {
             int var2 = var1.id_5076();
             int var3 = var2 >= 0 && var2 <= 7 ? var2 - (100) : var2;
 

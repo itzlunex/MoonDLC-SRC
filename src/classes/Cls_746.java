@@ -1,22 +1,22 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_7833;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 public final class Cls_746 extends Cls_493 {
@@ -47,7 +47,7 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private void id_0321(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -63,9 +63,9 @@ public final class Cls_746 extends Cls_493 {
         int var14,
         int var15
     ) {
-        id_4086(var1, var2, var3, var4, var5).method_1336(var12, var13, var14, var15);
-        var1.method_22918(var2, var6, var7, var8).method_1336(var12, var13, var14, var15);
-        id_10780(var1, var2, var9, var10, var11).method_1336(var12, var13, var14, var15);
+        id_4086(var1, var2, var3, var4, var5).color(var12, var13, var14, var15);
+        var1.vertex(var2, var6, var7, var8).color(var12, var13, var14, var15);
+        id_10780(var1, var2, var9, var10, var11).color(var12, var13, var14, var15);
     }
 
     private static boolean id_4414(Cls_575 var0, String var1) {
@@ -87,7 +87,7 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private void id_5947(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -188,8 +188,8 @@ public final class Cls_746 extends Cls_493 {
 
     @Override
     public void id_0448() {
-        class_1309 var1 = this.id_1493();
-        if (var1 == null || var1.method_31481()) {
+        LivingEntity var1 = this.id_1493();
+        if (var1 == null || var1.isRemoved()) {
             this.id_5463 = -2147483648;
         }
     }
@@ -202,16 +202,16 @@ public final class Cls_746 extends Cls_493 {
         return Cls_834.id_0021();
     }
 
-    public void id_8173(class_1297 var1) {
+    public void id_8173(Entity var1) {
         if (!Cls_834.id_0021()) {
             id_10779();
             throw null;
         }
 
-        if (var1 instanceof class_1309 var2 && !id_10787(var2)) {
+        if (var1 instanceof LivingEntity var2 && !id_10787(var2)) {
             int var3 = id_7540(var2);
-            class_1309 var4 = this.id_1493();
-            if (var4 != null && var4.method_5628() == var3) {
+            LivingEntity var4 = this.id_1493();
+            if (var4 != null && var4.getId() == var3) {
                 TargetEspModule var5 = id_10788();
                 long var6 = System.nanoTime();
                 if (this.id_5463 != var3) {
@@ -233,10 +233,10 @@ public final class Cls_746 extends Cls_493 {
 
     @Override
     public void Cls_562(Cls_657 var1) {
-        class_1309 var2 = this.id_1493();
+        LivingEntity var2 = this.id_1493();
         float var3 = this.id_1494();
-        if (var2 != null && !var2.method_31481() && !(var3 <= 0.001F)) {
-            int var4 = var2.method_5628();
+        if (var2 != null && !var2.isRemoved() && !(var3 <= 0.001F)) {
+            int var4 = var2.getId();
             if (this.id_5463 != var4) {
                 this.id_0206(var4);
             }
@@ -249,7 +249,7 @@ public final class Cls_746 extends Cls_493 {
             double var12 = this.Cls_454(2, var6, var5);
             var10 += this.id_10785(var6) * var5.id_8202().id_0175() % 360.0;
             float var14 = var1.id_0333();
-            float var15 = Math.max(0.0F, class_3532.method_16439(var14, this.id_8360, (float)id_8358.id_1127()));
+            float var15 = Math.max(0.0F, MathHelper.lerp(var14, this.id_8360, (float)id_8358.id_1127()));
             float var16 = this.id_3159(var6, var5);
             float var17 = var15 * var16;
             if (!(var17 <= 0.001F)) {
@@ -259,30 +259,30 @@ public final class Cls_746 extends Cls_493 {
                 float var21 = Math.min(var19, var18 * var20);
                 float var22 = var5.id_7666().id_0175() * var17;
                 float var23 = var5.id_8198().id_0175();
-                int var24 = class_3532.method_15340(Math.round(var5.id_8199().id_0175()), 3, 10);
-                int var25 = class_3532.method_15340(Math.round(var5.id_8196().id_0175()), 6, 16);
+                int var24 = MathHelper.clamp(Math.round(var5.id_8199().id_0175()), 3, 10);
+                int var25 = MathHelper.clamp(Math.round(var5.id_8196().id_0175()), 6, 16);
                 this.id_2024(var5);
                 float var26 = this.id_10789(var6, var4, var5);
                 int var27 = var5.id_2841().id_0337().Cls_623();
-                float var28 = class_3532.method_15363(var3 * var5.id_8167().id_0175(), 0.0F, 1.0F);
-                class_243 var29 = this.id_1500(var2);
-                class_243 var30 = var1.id_2095().method_19326();
-                class_4587 var31 = var1.id_0335();
-                var31.method_22903();
+                float var28 = MathHelper.clamp(var3 * var5.id_8167().id_0175(), 0.0F, 1.0F);
+                Vec3d var29 = this.id_1500(var2);
+                Vec3d var30 = var1.id_2095().getPos();
+                MatrixStack var31 = var1.id_0335();
+                var31.push();
 
                 try {
-                    var31.method_22904(
-                        var29.field_1352 - var30.field_1352,
-                        var29.field_1351 - var30.field_1351 + var2.method_17682() * var5.id_4419().id_0175() / 100.0F,
-                        var29.field_1350 - var30.field_1350
+                    var31.translate(
+                        var29.x - var30.x,
+                        var29.y - var30.y + var2.getHeight() * var5.id_4419().id_0175() / 100.0F,
+                        var29.z - var30.z
                     );
                     if (var5.id_5938().id_0179()) {
-                        var31.method_22907(class_7833.field_40716.rotationDegrees(-var1.id_2095().method_19330()));
+                        var31.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-var1.id_2095().getYaw()));
                     }
 
-                    var31.method_22907(class_7833.field_40714.rotationDegrees((float)var8));
-                    var31.method_22907(class_7833.field_40716.rotationDegrees((float)var10));
-                    var31.method_22907(class_7833.field_40718.rotationDegrees((float)var12));
+                    var31.multiply(RotationAxis.POSITIVE_X.rotationDegrees((float)var8));
+                    var31.multiply(RotationAxis.POSITIVE_Y.rotationDegrees((float)var10));
+                    var31.multiply(RotationAxis.POSITIVE_Z.rotationDegrees((float)var12));
                     RenderSystem.enableBlend();
                     RenderSystem.disableCull();
                     RenderSystem.depthMask(false);
@@ -292,15 +292,15 @@ public final class Cls_746 extends Cls_493 {
                         RenderSystem.enableDepthTest();
                     }
 
-                    RenderSystem.setShader(class_10142.field_53876);
+                    RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
                     float var32 = var5.id_8200().id_0175();
                     if (var32 > 0.001F) {
-                        RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+                        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
                         float var33 = var5.id_1820().id_0175();
                         int var34 = Math.max(3, var24 / 2 + 1);
                         int var35 = Math.max(6, var25 - 4);
                         this.id_10790(
-                            var31.method_23760().method_23761(),
+                            var31.peek().getPositionMatrix(),
                             var19,
                             var21,
                             var22 * var33 * 1.35F,
@@ -313,19 +313,19 @@ public final class Cls_746 extends Cls_493 {
                             this.id_1233
                         );
                         this.id_10790(
-                            var31.method_23760().method_23761(), var19, var21, var22 * var33, var23, var34, var35, var28 * var32 * 0.1F, var26, var27, this.id_1233
+                            var31.peek().getPositionMatrix(), var19, var21, var22 * var33, var23, var34, var35, var28 * var32 * 0.1F, var26, var27, this.id_1233
                         );
                     }
 
-                    RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE_MINUS_SRC_ALPHA);
-                    this.id_10790(var31.method_23760().method_23761(), var19, var21, var22, var23, var24, var25, var28, var26, var27, this.id_6026);
+                    RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE_MINUS_SRC_ALPHA);
+                    this.id_10790(var31.peek().getPositionMatrix(), var19, var21, var22, var23, var24, var25, var28, var26, var27, this.id_6026);
                 } finally {
                     RenderSystem.defaultBlendFunc();
                     RenderSystem.disableBlend();
                     RenderSystem.enableCull();
                     RenderSystem.depthMask(true);
                     RenderSystem.enableDepthTest();
-                    var31.method_22909();
+                    var31.pop();
                 }
             }
         }
@@ -344,11 +344,11 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private static double id_10061(double var0, double var2, double var4) {
-        return class_3532.method_15350(var0, var2, var4);
+        return MathHelper.clamp(var0, var2, var4);
     }
 
-    private static class_4588 id_4086(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_4086(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static boolean id_10624() {
@@ -397,8 +397,8 @@ public final class Cls_746 extends Cls_493 {
         int var12 = var10 >> 16 & 0xFF;
         int var13 = var10 >> 8 & 0xFF;
         int var14 = var10 & 0xFF;
-        int var15 = class_3532.method_15340(Math.round(var8 * 255.0F), 0, 255);
-        class_287 var16 = class_289.method_1348().method_60827(class_5596.field_27379, class_290.field_1576);
+        int var15 = MathHelper.clamp(Math.round(var8 * 255.0F), 0, 255);
+        BufferBuilder var16 = Tessellator.getInstance().begin(DrawMode.TRIANGLES, VertexFormats.POSITION_COLOR);
         int var17 = 0;
 
         for (byte var18 = -1; var18 <= 1; var18 += 2) {
@@ -419,7 +419,7 @@ public final class Cls_746 extends Cls_493 {
             }
         }
 
-        class_286.method_43433(var16.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var16.end());
     }
 
     private double Cls_454(int var1, long var2, TargetEspModule var4) {
@@ -436,7 +436,7 @@ public final class Cls_746 extends Cls_493 {
             } else {
                 var7 = id_10061((double)(var2 - this.id_9482[var1]) / var5, 0.0, 1.0);
                 if (var7 >= 1.0) {
-                    var9 = class_3532.method_15338(this.id_5493[var1]);
+                    var9 = MathHelper.wrapDegrees(this.id_5493[var1]);
                     this.id_0482[var1] = var9;
                     this.Cls_792[var1] = var9;
                     this.id_5493[var1] = var9;
@@ -459,9 +459,9 @@ public final class Cls_746 extends Cls_493 {
     private float id_10789(long var1, int var3, TargetEspModule var4) {
         if (var4.ItemChamsModule().id_0179() && var3 == this.id_0483 && this.id_6169 != -9223372036854775808L) {
             long var5 = Math.max(1L, Math.round(var4.id_0215().id_0175())) * 1000000L;
-            float var7 = class_3532.method_15363((float)(var1 - this.id_6169) / (float)var5, 0.0F, 1.0F);
+            float var7 = MathHelper.clamp((float)(var1 - this.id_6169) / (float)var5, 0.0F, 1.0F);
             float var8 = 1.0F - this.id_10799(var7);
-            return class_3532.method_15363(var8 * var4.Cls_105().id_0175(), 0.0F, 1.0F);
+            return MathHelper.clamp(var8 * var4.Cls_105().id_0175(), 0.0F, 1.0F);
         } else {
             return 0.0F;
         }
@@ -471,7 +471,7 @@ public final class Cls_746 extends Cls_493 {
         return (var1 - this.id_10776) / 1.0E9;
     }
 
-    private void id_10784(class_287 var1, Matrix4f var2, float var3, float var4, float var5, float var6, int var7, int var8, int var9, int var10, int var11) {
+    private void id_10784(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, float var6, int var7, int var8, int var9, int var10, int var11) {
         if (id_10624()) {
             throw null;
         }
@@ -511,7 +511,7 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private void id_8576(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -531,7 +531,7 @@ public final class Cls_746 extends Cls_493 {
         float var17 = var8 - var5;
         float var18 = var15 * var15 + var16 * var16 + var17 * var17;
         if (!(var18 <= 1.0E-8F)) {
-            float var19 = class_3532.method_48119(var18);
+            float var19 = MathHelper.inverseSqrt(var18);
             var15 *= var19;
             var16 *= var19;
             var17 *= var19;
@@ -556,7 +556,7 @@ public final class Cls_746 extends Cls_493 {
             }
 
             float var30 = var27 * var27 + var28 * var28 + var29 * var29;
-            float var31 = class_3532.method_48119(var30);
+            float var31 = MathHelper.inverseSqrt(var30);
             var27 *= var31;
             var28 *= var31;
             var29 *= var31;
@@ -696,7 +696,7 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private int id_10797(int var1, int var2, float var3) {
-        return class_3532.method_15340(Math.round(var1 + (var2 - var1) * var3), 0, 255);
+        return MathHelper.clamp(Math.round(var1 + (var2 - var1) * var3), 0, 255);
     }
 
     private void id_0206(int var1) {
@@ -710,7 +710,7 @@ public final class Cls_746 extends Cls_493 {
 
     private static void id_10800(
         Cls_746 var0,
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -729,8 +729,8 @@ public final class Cls_746 extends Cls_493 {
         var0.id_0321(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
     }
 
-    private static int id_7540(class_1309 var0) {
-        return var0.method_5628();
+    private static int id_7540(LivingEntity var0) {
+        return var0.getId();
     }
 
     private static double id_10516(Cls_746 var0, double var1, TargetEspModule var3) {
@@ -750,8 +750,8 @@ public final class Cls_746 extends Cls_493 {
         return var1;
     }
 
-    private static boolean id_10787(class_1309 var0) {
-        return var0.method_31481();
+    private static boolean id_10787(LivingEntity var0) {
+        return var0.isRemoved();
     }
 
     private static void id_1955() {
@@ -784,7 +784,7 @@ public final class Cls_746 extends Cls_493 {
 
     private static void id_10801(
         Cls_746 var0,
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,
@@ -804,20 +804,20 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private static double id_10798(double var0, double var2, double var4) {
-        return class_3532.method_16436(var0, var2, var4);
+        return MathHelper.lerp(var0, var2, var4);
     }
 
     private static boolean id_10805(Cls_575 var0, String var1) {
         return var0.id_1907(var1);
     }
 
-    private static class_4588 id_10780(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_10780(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static void id_10802(
         Cls_746 var0,
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         float var3,
         float var4,

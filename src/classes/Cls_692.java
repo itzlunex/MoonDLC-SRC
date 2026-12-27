@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10185;
+import net.minecraft.util.PlayerInput;
 
 public interface Cls_692 {
-    class_10185 id_5538();
+    PlayerInput id_5538();
 }

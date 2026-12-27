@@ -5,7 +5,7 @@ import com.sun.jna.platform.win32.WinDef.DWORD;
 import com.sun.jna.platform.win32.WinDef.HWND;
 import com.sun.jna.platform.win32.WinDef.LPVOID;
 import com.sun.jna.ptr.IntByReference;
-import net.minecraft.class_310;
+import net.minecraft.client.MinecraftClient;
 import org.lwjgl.glfw.GLFWNativeWin32;
 
 public class Cls_432 {
@@ -27,7 +27,7 @@ public class Cls_432 {
 
     public static void id_6257() {
         try {
-            long var0 = class_310.method_1551().method_22683().method_4490();
+            long var0 = MinecraftClient.getInstance().getWindow().getHandle();
             id_7408(var0);
         } catch (Exception var4) {
         }
@@ -57,7 +57,7 @@ public class Cls_432 {
 
     public static void id_5829() {
         try {
-            long var0 = class_310.method_1551().method_22683().method_4490();
+            long var0 = MinecraftClient.getInstance().getWindow().getHandle();
             id_1340(var0, 0);
         } catch (Exception var4) {
         }

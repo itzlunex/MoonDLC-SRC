@@ -1,12 +1,12 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public class id_6954 {
     public float Cls_145;
-    private final class_243 pos;
+    private final Vec3d pos;
 
-    public id_6954(class_243 pos, double a, float b, float c, float d, float e, float f) {
+    public id_6954(Vec3d pos, double a, float b, float c, float d, float e, float f) {
         this.pos = pos;
         this.Cls_145 = f;
     }
@@ -19,7 +19,7 @@ public class id_6954 {
         return 1.0F;
     }
 
-    public class_243 id_9902() {
+    public Vec3d id_9902() {
         return this.pos;
     }
 

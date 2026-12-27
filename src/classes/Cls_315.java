@@ -3,8 +3,8 @@ package us.m0vy.moondlc.m0vyguard;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_315 {
     public final id_5722 id_3269;
@@ -38,11 +38,11 @@ public final class Cls_315 {
         return (float)(System.currentTimeMillis() - this.id_5724) / this.id_3269.id_5732;
     }
 
-    public class_243 id_5733(float var1) {
-        return new class_243(
-            class_3532.method_16436(var1, this.id_3269.id_5734, this.id_3269.id_5735),
-            class_3532.method_16436(var1, this.id_3269.Cls_547, this.id_3269.id_5736),
-            class_3532.method_16436(var1, this.id_3269.Cls_039, this.id_3269.id_5737)
+    public Vec3d id_5733(float var1) {
+        return new Vec3d(
+            MathHelper.lerp(var1, this.id_3269.id_5734, this.id_3269.id_5735),
+            MathHelper.lerp(var1, this.id_3269.Cls_547, this.id_3269.id_5736),
+            MathHelper.lerp(var1, this.id_3269.Cls_039, this.id_3269.id_5737)
         );
     }
 
@@ -95,12 +95,12 @@ public final class Cls_315 {
         double var1 = Math.sqrt(this.id_3269.id_4125 * this.id_3269.id_4125 + this.id_3269.Cls_440 * this.id_3269.Cls_440);
         if (var1 < 5.0E-4) {
             this.id_3378 = this.id_5727.id_0089.nextFloat() * 360.0F;
-            this.id_1691 = Cls_412.mc.field_1773 != null ? Cls_412.mc.field_1773.method_19418().method_19329() : 0.0F;
+            this.id_1691 = Cls_412.mc.gameRenderer != null ? Cls_412.mc.gameRenderer.getCamera().getPitch() : 0.0F;
         } else {
             float var3 = this.id_5727.id_5749(this.id_3269.id_4125, this.id_3269.Cls_440);
             this.id_3378 = var3 - 45.0F - 15.0F - (this.id_3269.id_1176 - this.id_3269.id_5750) * 3.0F;
             float var4 = this.id_5727.id_5751(var3 + 26.3F, this.id_3269.id_5750);
-            this.id_1691 = !(var4 < 10.0F) && !(var4 > 160.0F) ? (Cls_412.mc.field_1773 != null ? Cls_412.mc.field_1773.method_19418().method_19329() : 0.0F) : -90.0F;
+            this.id_1691 = !(var4 < 10.0F) && !(var4 > 160.0F) ? (Cls_412.mc.gameRenderer != null ? Cls_412.mc.gameRenderer.getCamera().getPitch() : 0.0F) : -90.0F;
         }
     }
 

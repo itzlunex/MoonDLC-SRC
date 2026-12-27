@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class id_0406 {
     private id_0406() {}
@@ -24,7 +24,7 @@ public final class id_0406 {
         return b;
     }
 
-    public static Cls_772 id_3326(class_243 pos) {
+    public static Cls_772 id_3326(Vec3d pos) {
         return new Cls_772(0.0F, 0.0F);
     }
 

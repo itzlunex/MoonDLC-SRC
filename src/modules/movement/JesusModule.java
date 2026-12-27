@@ -1,9 +1,9 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1293;
-import net.minecraft.class_1294;
-import net.minecraft.class_243;
-import net.minecraft.class_746;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "Jesus", category = ModuleCategory.id_2773, desc = "Walk on water and lava")
 public class JesusModule extends ModuleBase {
@@ -19,25 +19,25 @@ public class JesusModule extends ModuleBase {
     private static void id_4689(double var0) {
     }
 
-    private static class_243 id_4691(class_746 var0) {
-        return var0.method_18798();
+    private static Vec3d id_4691(ClientPlayerEntity var0) {
+        return var0.getVelocity();
     }
 
     private void id_4684(Cls_024 var1) {
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             if (this.Cls_589.id_0328()) {
                 this.id_4692();
                 return;
             }
 
             if (this.id_0064.id_0328()) {
-                if (mc.field_1724.method_5799()) {
-                    if (!mc.field_1724.method_5869()) {
-                        mc.field_1724
-                            .method_18800(
-                                mc.field_1724.method_18798().field_1352,
+                if (mc.player.isTouchingWater()) {
+                    if (!mc.player.isSubmergedInWater()) {
+                        mc.player
+                            .setVelocity(
+                                mc.player.getVelocity().x,
                                 0.1,
-                                mc.field_1724.method_18798().field_1350
+                                mc.player.getVelocity().z
                             );
                     }
                 }
@@ -47,16 +47,16 @@ public class JesusModule extends ModuleBase {
         }
     }
 
-    private static class_243 id_4693(class_746 var0) {
-        return var0.method_18798();
+    private static Vec3d id_4693(ClientPlayerEntity var0) {
+        return var0.getVelocity();
     }
 
     private boolean id_4695(String var1) {
         return var1.contains("Melon") || var1.contains("Slice") || id_4696(var1, "Ломтик Дыни");
     }
 
-    private static int id_4697(class_1293 var0) {
-        return var0.method_5578();
+    private static int id_4697(StatusEffectInstance var0) {
+        return var0.getAmplifier();
     }
 
     private static String id_4698(String var0, int var1, int var2, int var3) {
@@ -70,20 +70,20 @@ public class JesusModule extends ModuleBase {
     }
 
     private void id_4692() {
-        if (mc.field_1724 != null && (mc.field_1724.method_5799() || mc.field_1724.method_5771())) {
-            class_1293 var1 = mc.field_1724.method_6112(class_1294.field_5904);
-            class_1293 var2 = mc.field_1724.method_6112(class_1294.field_5909);
-            String var3 = mc.field_1724.method_6079().method_7964().getString();
+        if (mc.player != null && (mc.player.isTouchingWater() || mc.player.isInLava())) {
+            StatusEffectInstance var1 = mc.player.getStatusEffect(StatusEffects.SPEED);
+            StatusEffectInstance var2 = mc.player.getStatusEffect(StatusEffects.SLOWNESS);
+            String var3 = mc.player.getOffHandStack().getName().getString();
             float var4;
             if (id_4699(this, var3) && var1 != null && id_4700(var1) == 2) {
                 var4 = 0.49254498F;
             } else if (var1 != null) {
-                if (var1.method_5578() == 2) {
+                if (var1.getAmplifier() == 2) {
                     var4 = 0.506F;
                 } else if (id_4697(var1) == 1) {
                     var4 = 0.44F;
                 } else {
-                    var4 = 0.44F * (1.0F + 0.1F * (var1.method_5578() + 1));
+                    var4 = 0.44F * (1.0F + 0.1F * (var1.getAmplifier() + 1));
                 }
             } else {
                 var4 = 0.2992F;
@@ -95,16 +95,16 @@ public class JesusModule extends ModuleBase {
 
             id_4689(var4);
             if (!id_0508.id_4702()) {
-                mc.field_1724.method_18800(0.0, mc.field_1724.method_18798().field_1351, 0.0);
+                mc.player.setVelocity(0.0, mc.player.getVelocity().y, 0.0);
             }
 
             id_4703(
-                mc.field_1724,
-                id_4691(mc.field_1724).field_1352,
-                mc.field_1690.field_1903.method_1434()
+                mc.player,
+                id_4691(mc.player).x,
+                mc.options.jumpKey.isPressed()
                     ? 0.019
                     : 0.003,
-                id_4693(mc.field_1724).field_1350
+                id_4693(mc.player).z
             );
         }
     }
@@ -113,8 +113,8 @@ public class JesusModule extends ModuleBase {
         return var0.id_4695(var1);
     }
 
-    private static int id_4700(class_1293 var0) {
-        return var0.method_5578();
+    private static int id_4700(StatusEffectInstance var0) {
+        return var0.getAmplifier();
     }
 
     private static String[] Cls_425(String var0) {
@@ -129,7 +129,7 @@ public class JesusModule extends ModuleBase {
         return var0.contains(var1);
     }
 
-    private static void id_4703(class_746 var0, double var1, double var3, double var5) {
-        var0.method_18800(var1, var3, var5);
+    private static void id_4703(ClientPlayerEntity var0, double var1, double var3, double var5) {
+        var0.setVelocity(var1, var3, var5);
     }
 }

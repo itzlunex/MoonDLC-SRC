@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_243;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.Vec3d;
 
 public class Cls_642 {
     private final Cls_210 id_9746;
@@ -42,7 +42,7 @@ public class Cls_642 {
         return new Cls_335(var1, null, null, this.id_9746, this.id_1549, 2.0F, this.id_7709, this.id_9747, var2).id_6028(this.id_0787);
     }
 
-    public Cls_335 id_4612(Cls_356 var1, class_243 var2, class_1297 var3, Object var4) {
+    public Cls_335 id_4612(Cls_356 var1, Vec3d var2, Entity var3, Object var4) {
         return new Cls_335(var1, var2, var3, this.id_9746, this.id_1549, 2.0F, this.id_7709, this.id_9747, var4).id_6028(this.id_0787);
     }
 
@@ -64,7 +64,7 @@ public class Cls_642 {
         return this;
     }
 
-    public Cls_335 id_9752(Cls_356 var1, class_243 var2, class_1297 var3, boolean var4, boolean var5, Object var6) {
+    public Cls_335 id_9752(Cls_356 var1, Vec3d var2, Entity var3, boolean var4, boolean var5, Object var6) {
         if (id_4433()) {
             throw null;
         }

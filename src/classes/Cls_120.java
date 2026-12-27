@@ -11,7 +11,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.minecraft.class_1011;
+import net.minecraft.client.texture.NativeImage;
 
 public final class Cls_120 {
     private static final int id_2565 = 4627965;
@@ -44,19 +44,19 @@ public final class Cls_120 {
         return var1;
     }
 
-    public static class_1011 id_1230(BufferedImage var0, boolean var1) {
+    public static NativeImage id_1230(BufferedImage var0, boolean var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         int var2 = var0.getWidth();
         int var3 = var0.getHeight();
-        class_1011 var4 = new class_1011(var2, var3, true);
+        NativeImage var4 = new NativeImage(var2, var3, true);
 
         for (int var5 = 0; var5 < var3; var5++) {
             for (int var6 = 0; var6 < var2; var6++) {
                 int var7 = var0.getRGB(var6, var5);
-                var4.method_61941(var6, var5, var7);
+                var4.setColorArgb(var6, var5, var7);
             }
         }
 

@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.List;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 
 public class Cls_453 {
     private static final int Cls_799 = 815790446;
@@ -11,8 +11,8 @@ public class Cls_453 {
         return var0.id_0150(var1);
     }
 
-    private static class_2561 id_3424(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_3424(String var0) {
+        return Text.of(var0);
     }
 
     private void id_4403(Cls_041 var1) {
@@ -23,7 +23,7 @@ public class Cls_453 {
             case "add":
                 if (var3 == null || var3.isBlank()) {
                     id_0847.id_0850(
-                        class_2561.method_30163(
+                        Text.of(
                             id_5767("莪ᗣ騹⺀닅㼾질城ᰲ遲id_7863素\uf778懚\ude50䩤", 323168525, id_7168(-1812071750) ^ -2000315490, -852046447)
                                 .concat(" player name")
                         )
@@ -32,10 +32,10 @@ public class Cls_453 {
                 }
 
                 if (Cls_390(var4, var3)) {
-                    id_0847.id_0848(class_2561.method_30163("Player is already in the staff list."));
+                    id_0847.id_0848(Text.of("Player is already in the staff list."));
                 } else {
                     id_7864(var4, var3);
-                    id_0847.id_0848(class_2561.method_30163(var3 + " added to the staff list."));
+                    id_0847.id_0848(Text.of(var3 + " added to the staff list."));
                 }
                 break;
             case "remove":
@@ -65,7 +65,7 @@ public class Cls_453 {
             case "clear":
                 var4.Cls_534();
                 id_0847.id_0848(
-                    class_2561.method_30163(
+                    Text.of(
                         id_5767("᮷跥ร몙⋎꽥嶚쏊琯\uf87d", -1189783925, 1776168297, id_7872(919441869, 24))
                             .concat(" cleared.")
                     )
@@ -74,9 +74,9 @@ public class Cls_453 {
             case "list":
                 List var7 = var4.id_4068();
                 if (var7.isEmpty()) {
-                    id_7873(class_2561.method_30163("Staff list is empty."));
+                    id_7873(Text.of("Staff list is empty."));
                 } else {
-                    id_0847.id_0848(class_2561.method_30163("Staff list: " + String.join(", ", var7)));
+                    id_0847.id_0848(Text.of("Staff list: " + String.join(", ", var7)));
                 }
         }
     }
@@ -118,7 +118,7 @@ public class Cls_453 {
         var0.id_3367(var1);
     }
 
-    private static void id_7871(class_2561 var0) {
+    private static void id_7871(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -126,7 +126,7 @@ public class Cls_453 {
         return var0.id_5898(var1);
     }
 
-    private static void id_7873(class_2561 var0) {
+    private static void id_7873(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -134,8 +134,8 @@ public class Cls_453 {
         return id_5767(var0, var1, var2, var3);
     }
 
-    private static class_2561 id_7865(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_7865(String var0) {
+        return Text.of(var0);
     }
 
     private static List id_7861(Cls_041 var0) {
@@ -146,8 +146,8 @@ public class Cls_453 {
         return Integer.reverse(var0);
     }
 
-    private static class_2561 id_7867(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_7867(String var0) {
+        return Text.of(var0);
     }
 
     private static String id_7878(String var0, int var1, int var2, int var3) {

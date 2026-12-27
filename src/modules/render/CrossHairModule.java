@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_3966;
-import net.minecraft.class_4587;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.client.util.math.MatrixStack;
 
 @ModuleInfo(name = "CrossHair", category = ModuleCategory.Cls_213, desc = "Custom crosshair with dynamic hit animation")
 public class CrossHairModule extends ModuleBase {
@@ -23,15 +23,15 @@ public class CrossHairModule extends ModuleBase {
     private static final int id_1253 = 879144707;
     private static final int id_1254 = 1089356322;
 
-    private void id_1257(class_4587 var1, float var2) {
-        if (!mc.field_1690.field_1842) {
-            this.id_1251 = this.id_1258(2.0F, this.id_1251, mc.field_1765 instanceof class_3966 ? 5.0F : 1.0F);
+    private void id_1257(MatrixStack var1, float var2) {
+        if (!mc.options.hudHidden) {
+            this.id_1251 = this.id_1258(2.0F, this.id_1251, mc.crosshairTarget instanceof EntityHitResult ? 5.0F : 1.0F);
             Color var3 = Color.WHITE;
             int var4 = this.id_1259(var3.getRGB(), this.id_1251);
             int var5 = Color.BLACK.getRGB();
-            float var6 = mc.method_22683().method_4486() / 2.0F;
-            float var7 = mc.method_22683().method_4502() / 2.0F;
-            float var8 = mc.field_1724 != null ? this.id_1247.id_0175() - this.id_1247.id_0175() * mc.field_1724.method_7261(var2) : 0.0F;
+            float var6 = mc.getWindow().getScaledWidth() / 2.0F;
+            float var7 = mc.getWindow().getScaledHeight() / 2.0F;
+            float var8 = mc.player != null ? this.id_1247.id_0175() - this.id_1247.id_0175() * mc.player.getAttackCooldownProgress(var2) : 0.0F;
             float var9 = this.id_1249.id_0175();
             float var10 = this.id_1250.id_0175();
             float var11 = var10 / 2.0F;
@@ -59,7 +59,7 @@ public class CrossHairModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        this.id_1257(var1.id_0821().method_51448(), var1.Cls_077());
+        this.id_1257(var1.id_0821().getMatrices(), var1.Cls_077());
     }
 
     private int id_1259(int var1, float var2) {
@@ -70,7 +70,7 @@ public class CrossHairModule extends ModuleBase {
         return new Color(var4, var5, var6, var3.getAlpha()).getRGB();
     }
 
-    private void id_1260(class_4587 var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, Cls_349 var9) {
+    private void id_1260(MatrixStack var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, Cls_349 var9) {
         Cls_097.id_1268(var1, var2 - var8 - var6 / 2.0F, var3 - var4 - var7 - var6 / 2.0F, var5 + var6, var4 + var6, var9);
         Cls_097.id_1268(var1, var2 - var8 - var6 / 2.0F, var3 + var7 - var6 / 2.0F, var5 + var6, var4 + var6, var9);
         Cls_097.id_1268(var1, var2 - var4 - var7 - var6 / 2.0F, var3 - var8 - var6 / 2.0F, var4 + var6, var5 + var6, var9);

@@ -1,78 +1,78 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10444;
-import net.minecraft.class_128;
-import net.minecraft.class_129;
-import net.minecraft.class_1309;
-import net.minecraft.class_148;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1937;
-import net.minecraft.class_241;
-import net.minecraft.class_2561;
-import net.minecraft.class_2960;
-import net.minecraft.class_308;
-import net.minecraft.class_310;
-import net.minecraft.class_332;
-import net.minecraft.class_4587;
-import net.minecraft.class_4597;
-import net.minecraft.class_4608;
-import net.minecraft.class_742;
-import net.minecraft.class_811;
-import net.minecraft.class_4597.class_4598;
+import net.minecraft.client.render.item.ItemRenderState;
+import net.minecraft.util.crash.CrashReport;
+import net.minecraft.util.crash.CrashReportSection;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.crash.CrashException;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
+import net.minecraft.util.math.Vec2f;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.render.DiffuseLighting;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.item.ModelTransformationMode;
+import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import us.movy.moondlc.Moondlc;
 import us.movy.moondlc.mixin.accessors.DrawContextAccessor;
 
-public class Cls_721 extends class_332 implements Cls_412 {
-    private final class_332 id_9981;
+public class Cls_721 extends DrawContext implements Cls_412 {
+    private final DrawContext id_9981;
 
-    protected Cls_721(class_332 var1) {
-        super(class_310.method_1551(), ((DrawContextAccessor)var1).getVertexConsumers());
+    protected Cls_721(DrawContext var1) {
+        super(MinecraftClient.getInstance(), ((DrawContextAccessor)var1).getVertexConsumers());
         this.id_9981 = var1;
     }
 
-    public static Cls_721 of(class_332 var0) {
+    public static Cls_721 of(DrawContext var0) {
         return new Cls_721(var0);
     }
 
-    public class_4587 getContext() {
-        return this.method_51448();
+    public MatrixStack getContext() {
+        return this.getMatrices();
     }
 
     public void drawRoundedRect(float var1, float var2, float var3, float var4, Cls_691 var5, Cls_080 var6) {
-        Cls_097.id_1974(this.method_51448(), var1, var2, var3, var4, var5, var6);
+        Cls_097.id_1974(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
     public void drawRoundedRect(float var1, float var2, float var3, float var4, Cls_691 var5, Cls_349 var6) {
-        Cls_097.id_1970(this.method_51448(), var1, var2, var3, var4, var5, var6);
+        Cls_097.id_1970(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
-    public void drawTexture(class_2960 var1, Cls_735 var2) {
+    public void drawTexture(Identifier var1, Cls_735 var2) {
         this.drawTexture(var1, var2, Cls_349.Cls_121);
     }
 
-    public void drawTexture(class_2960 var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, float var9, Cls_349 var10) {
-        Cls_097.Cls_161(this.method_51448(), var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
+    public void drawTexture(Identifier var1, float var2, float var3, float var4, float var5, float var6, float var7, float var8, float var9, Cls_349 var10) {
+        Cls_097.Cls_161(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
     }
 
-    public void drawTexture(class_2960 var1, Cls_735 var2, Cls_349 var3) {
-        Cls_097.id_1298(this.method_51448(), var1, var2.id_1363(), var2.AutoWebModule(), var2.id_1364(), var2.id_1365(), var3);
+    public void drawTexture(Identifier var1, Cls_735 var2, Cls_349 var3) {
+        Cls_097.id_1298(this.getMatrices(), var1, var2.id_1363(), var2.AutoWebModule(), var2.id_1364(), var2.id_1365(), var3);
     }
 
-    public void drawTexture(class_2960 var1, float var2, float var3, float var4, float var5) {
-        Cls_097.id_1298(this.method_51448(), var1, var2, var3, var4, var5, Cls_349.Cls_121);
+    public void drawTexture(Identifier var1, float var2, float var3, float var4, float var5) {
+        Cls_097.id_1298(this.getMatrices(), var1, var2, var3, var4, var5, Cls_349.Cls_121);
     }
 
-    public void drawTexture(class_2960 var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
-        Cls_097.id_1298(this.method_51448(), var1, var2, var3, var4, var5, var6);
+    public void drawTexture(Identifier var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
+        Cls_097.id_1298(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
-    public void drawText(Cls_481 var1, class_2561 var2, float var3, float var4) {
-        Cls_372.id_2480(var1.id_0250(), var2, var1.id_8276(), this.method_51448().method_23760().method_23761(), var3, var4, 0.0F);
+    public void drawText(Cls_481 var1, Text var2, float var3, float var4) {
+        Cls_372.id_2480(var1.id_0250(), var2, var1.id_8276(), this.getMatrices().peek().getPositionMatrix(), var3, var4, 0.0F);
     }
 
     public void drawText(Cls_481 var1, String var2, float var3, float var4, Cls_349 var5) {
-        Cls_372.id_0860(var1.id_0250(), var2, var1.id_8276(), var5.Cls_623(), this.method_51448().method_23760().method_23761(), var3, var4, 0.0F);
+        Cls_372.id_0860(var1.id_0250(), var2, var1.id_8276(), var5.Cls_623(), this.getMatrices().peek().getPositionMatrix(), var3, var4, 0.0F);
     }
 
     public void popMatrix() {
@@ -80,80 +80,80 @@ public class Cls_721 extends class_332 implements Cls_412 {
     }
 
     public void pushMatrix() {
-        this.method_51448().method_22903();
+        this.getMatrices().push();
     }
 
-    public void drawSquircleTexture(class_2960 var1, float var2, float var3, float var4, float var5, float var6, Cls_691 var7, Cls_349 var8) {
-        Cls_097.Cls_755(this.method_51448(), var1, var2, var3, var4, var5, var6, var7, var8);
+    public void drawSquircleTexture(Identifier var1, float var2, float var3, float var4, float var5, float var6, Cls_691 var7, Cls_349 var8) {
+        Cls_097.Cls_755(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7, var8);
     }
 
-    public class_4597 getVertexConsumerProvider() {
+    public VertexConsumerProvider getVertexConsumerProvider() {
         return ((DrawContextAccessor)this).getVertexConsumers();
     }
 
-    private static String crashItemFoil(class_1799 var0) throws Exception {
-        return String.valueOf(var0.method_7958());
+    private static String crashItemFoil(ItemStack var0) throws Exception {
+        return String.valueOf(var0.hasGlint());
     }
 
-    private static String crashItemType(class_1799 var0) throws Exception {
-        return String.valueOf(var0.method_7909());
+    private static String crashItemType(ItemStack var0) throws Exception {
+        return String.valueOf(var0.getItem());
     }
 
-    private static String crashItemComponents(class_1799 var0) throws Exception {
-        return String.valueOf(var0.method_57353());
+    private static String crashItemComponents(ItemStack var0) throws Exception {
+        return String.valueOf(var0.getComponents());
     }
 
     public void drawSprite(Cls_225 var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
-        Cls_097.id_1985(this.method_51448(), var1, var2, var3, var4, var5, var6);
+        Cls_097.id_1985(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
     public void drawShadow(float var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
-        Cls_097.id_0477(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
+        Cls_097.id_0477(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7);
     }
 
     public void drawRect(float var1, float var2, float var3, float var4, Cls_349 var5) {
-        Cls_097.id_1268(this.method_51448(), var1, var2, var3, var4, var5);
+        Cls_097.id_1268(this.getMatrices(), var1, var2, var3, var4, var5);
     }
 
-    public void drawHead(class_1309 var1, float var2, float var3, float var4, Cls_691 var5, Cls_349 var6) {
-        Cls_097.id_1964(this.method_51448(), var1, var2, var3, var4, var5, var6);
+    public void drawHead(LivingEntity var1, float var2, float var3, float var4, Cls_691 var5, Cls_349 var6) {
+        Cls_097.id_1964(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
-    public void drawHead(class_742 var1, float var2, float var3, float var4, Cls_691 var5, Cls_349 var6) {
-        Cls_097.id_1986(this.method_51448(), var1, var2, var3, var4, var5, var6);
+    public void drawHead(AbstractClientPlayerEntity var1, float var2, float var3, float var4, Cls_691 var5, Cls_349 var6) {
+        Cls_097.id_1986(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
-    public void drawLine(class_241 var1, class_241 var2, Cls_349 var3) {
-        Cls_097.id_1976(this.method_51448(), var1, var2, var3);
+    public void drawLine(Vec2f var1, Vec2f var2, Cls_349 var3) {
+        Cls_097.id_1976(this.getMatrices(), var1, var2, var3);
     }
 
-    private static void jmbwxl5m(class_4587 var0) {
-        var0.method_22909();
+    private static void jmbwxl5m(MatrixStack var0) {
+        var0.pop();
     }
 
-    public void drawItem(class_1792 var1, float var2, float var3, float var4) {
-        this.drawItem(var1.method_7854(), var2, var3, var4);
+    public void drawItem(Item var1, float var2, float var3, float var4) {
+        this.drawItem(var1.getDefaultStack(), var2, var3, var4);
     }
 
-    public void drawItem(class_1799 var1, float var2, float var3, float var4) {
-        this.method_51448().method_22903();
-        this.method_51448().method_46416(var2, var3, 0.0F);
-        this.method_51448().method_22905(var4, var4, var4);
-        class_308.method_24210();
-        this.method_51427(var1, 0, 0);
-        class_308.method_24210();
-        this.method_51448().method_22909();
+    public void drawItem(ItemStack var1, float var2, float var3, float var4) {
+        this.getMatrices().push();
+        this.getMatrices().translate(var2, var3, 0.0F);
+        this.getMatrices().scale(var4, var4, var4);
+        DiffuseLighting.disableGuiDepthLighting();
+        this.drawItem(var1, 0, 0);
+        DiffuseLighting.disableGuiDepthLighting();
+        this.getMatrices().pop();
     }
 
-    public void drawBezier(class_241 var1, class_241 var2, class_241 var3, class_241 var4, Cls_349 var5, int var6) {
-        Cls_097.id_1978(this.method_51448(), var1, var2, var3, var4, var5, var6);
+    public void drawBezier(Vec2f var1, Vec2f var2, Vec2f var3, Vec2f var4, Cls_349 var5, int var6) {
+        Cls_097.id_1978(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
-    private static class_4587 v7cu6s9e1(Cls_721 var0) {
-        return var0.method_51448();
+    private static MatrixStack v7cu6s9e1(Cls_721 var0) {
+        return var0.getMatrices();
     }
 
-    public class_332 getOriginalContext() {
+    public DrawContext getOriginalContext() {
         return this.id_9981;
     }
 
@@ -176,11 +176,11 @@ public class Cls_721 extends class_332 implements Cls_412 {
     }
 
     public void drawBlurredRect(float var1, float var2, float var3, float var4, float var5, float var6, Cls_691 var7, Cls_349 var8) {
-        Cls_097.id_1957(this.method_51448(), var1, var2, var3, var4, var5, var6, var7, var8);
+        Cls_097.id_1957(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7, var8);
     }
 
     public void drawBlurredRect(float var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
-        Cls_097.id_1980(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
+        Cls_097.id_1980(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7);
     }
 
     public void drawLiquidGlass(float var1, float var2, float var3, float var4, float var5, float var6, Cls_691 var7, Cls_349 var8) {
@@ -192,7 +192,7 @@ public class Cls_721 extends class_332 implements Cls_412 {
         );
         float var9 = Math.abs(var6 - 0.08F) < 1.0E-4F ? Cls_645.id_9767() : var6;
         Cls_097.id_1981(
-            this.method_51448(),
+            this.getMatrices(),
             var1 - 5.0F * Cls_645.id_2370(),
             var2 - 5.0F * Cls_645.id_2370(),
             var3 + 10.0F * Cls_645.id_2370(),
@@ -219,7 +219,7 @@ public class Cls_721 extends class_332 implements Cls_412 {
             var6.bottomRightRadius() * var5 / 2.0F
         );
         Cls_097.id_1981(
-            this.method_51448(),
+            this.getMatrices(),
             var1,
             var2,
             var3,
@@ -238,56 +238,56 @@ public class Cls_721 extends class_332 implements Cls_412 {
         );
     }
 
-    public void drawRoundedTexture(class_2960 var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
-        Cls_097.id_1969(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
+    public void drawRoundedTexture(Identifier var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
+        Cls_097.id_1969(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7);
     }
 
-    public void drawRoundedTexture(class_2960 var1, float var2, float var3, float var4, float var5, Cls_691 var6) {
-        Cls_097.id_1987(this.method_51448(), var1, var2, var3, var4, var5, var6);
+    public void drawRoundedTexture(Identifier var1, float var2, float var3, float var4, float var5, Cls_691 var6) {
+        Cls_097.id_1987(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
 
     public void drawRoundedBorder(float var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
-        Cls_097.id_1973(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
+        Cls_097.id_1973(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7);
     }
 
-    private void drawBatchItem(class_1309 var1, class_1937 var2, class_1799 var3, int var4, int var5, int var6) {
+    private void drawBatchItem(LivingEntity var1, World var2, ItemStack var3, int var4, int var5, int var6) {
         this.drawBatchItem(var1, var2, var3, var4, var5, var6, 0);
     }
 
-    public void drawBatchItem(class_1799 var1, int var2, int var3) {
-        this.drawBatchItem(mc.field_1724, mc.field_1687, var1, var2, var3, 0);
+    public void drawBatchItem(ItemStack var1, int var2, int var3) {
+        this.drawBatchItem(mc.player, mc.world, var1, var2, var3, 0);
     }
 
-    private void drawBatchItem(class_1309 var1, class_1937 var2, class_1799 var3, int var4, int var5, int var6, int var7) {
-        class_4587 var8 = this.method_51448();
-        class_10444 var9 = ((DrawContextAccessor)this.id_9981).getItemRenderState();
-        class_4598 var10 = ((DrawContextAccessor)this.id_9981).getVertexConsumers();
-        if (!var3.method_7960()) {
-            mc.method_65386().method_65598(var9, var3, class_811.field_4317, false, var2, var1, var6);
-            var8.method_22903();
-            var8.method_46416(var4 + 8, var5 + 8, 150 + (var9.method_65607() ? var7 : 0));
+    private void drawBatchItem(LivingEntity var1, World var2, ItemStack var3, int var4, int var5, int var6, int var7) {
+        MatrixStack var8 = this.getMatrices();
+        ItemRenderState var9 = ((DrawContextAccessor)this.id_9981).getItemRenderState();
+        Immediate var10 = ((DrawContextAccessor)this.id_9981).getVertexConsumers();
+        if (!var3.isEmpty()) {
+            mc.getItemModelManager().update(var9, var3, ModelTransformationMode.GUI, false, var2, var1, var6);
+            var8.push();
+            var8.translate(var4 + 8, var5 + 8, 150 + (var9.hasDepth() ? var7 : 0));
 
             try {
-                var8.method_22905(16.0F, -16.0F, 16.0F);
-                boolean var11 = !var9.method_65608();
+                var8.scale(16.0F, -16.0F, 16.0F);
+                boolean var11 = !var9.isSideLit();
                 if (var11) {
-                    class_308.method_24210();
+                    DiffuseLighting.disableGuiDepthLighting();
                 }
 
-                var9.method_65604(var8, var10, 15728880, class_4608.field_21444);
+                var9.render(var8, var10, 15728880, OverlayTexture.DEFAULT_UV);
                 if (var11) {
-                    class_308.method_24211();
+                    DiffuseLighting.enableGuiDepthLighting();
                 }
             } catch (Throwable var14) {
-                class_128 var12 = class_128.method_560(var14, "Rendering item");
-                class_129 var13 = var12.method_562("Item being rendered");
-                var13.method_577("Item Type", () -> crashItemType(var3));
-                var13.method_577("Item Components", () -> crashItemComponents(var3));
-                var13.method_577("Item Foil", () -> crashItemFoil(var3));
-                throw new class_148(var12);
+                CrashReport var12 = CrashReport.create(var14, "Rendering item");
+                CrashReportSection var13 = var12.addElement("Item being rendered");
+                var13.add("Item Type", () -> crashItemType(var3));
+                var13.add("Item Components", () -> crashItemComponents(var3));
+                var13.add("Item Foil", () -> crashItemFoil(var3));
+                throw new CrashException(var12);
             }
 
-            var8.method_22909();
+            var8.pop();
         }
     }
 
@@ -296,19 +296,19 @@ public class Cls_721 extends class_332 implements Cls_412 {
     }
 
     public void drawFadeoutText(Cls_481 var1, String var2, float var3, float var4, Cls_349 var5, float var6, float var7) {
-        Cls_372.id_6167(var1.id_0250(), var2, var1.id_8276(), var5.Cls_623(), this.method_51448().method_23760().method_23761(), var3, var4, 0.0F, true, var6, var7);
+        Cls_372.id_6167(var1.id_0250(), var2, var1.id_8276(), var5.Cls_623(), this.getMatrices().peek().getPositionMatrix(), var3, var4, 0.0F, true, var6, var7);
     }
 
     public void drawFadeoutText(Cls_481 var1, String var2, float var3, float var4, Cls_349 var5, float var6, float var7, float var8) {
-        Cls_372.Cls_713(var1.id_0250(), var2, var1.id_8276(), var5.Cls_623(), this.method_51448().method_23760().method_23761(), var3, var4, 0.0F, true, var6, var7, var8);
+        Cls_372.Cls_713(var1.id_0250(), var2, var1.id_8276(), var5.Cls_623(), this.getMatrices().peek().getPositionMatrix(), var3, var4, 0.0F, true, var6, var7, var8);
     }
 
     public void drawLoadingRect(float var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
-        Cls_097.id_1977(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
+        Cls_097.id_1977(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7);
     }
 
     public void drawSquircle(float var1, float var2, float var3, float var4, float var5, Cls_691 var6, Cls_349 var7) {
-        Cls_097.id_1989(this.method_51448(), var1, var2, var3, var4, var5, var6, var7);
+        Cls_097.id_1989(this.getMatrices(), var1, var2, var3, var4, var5, var6, var7);
     }
 
     public void drawRightText(Cls_481 var1, String var2, float var3, float var4, Cls_349 var5) {

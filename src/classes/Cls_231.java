@@ -6,16 +6,16 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.class_10142;
-import net.minecraft.class_1044;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -50,7 +50,7 @@ public class Cls_231 extends Cls_248 {
     }
 
     private void id_4756(
-        class_4587 var1,
+        MatrixStack var1,
         float var2,
         float var3,
         float var4,
@@ -105,8 +105,8 @@ public class Cls_231 extends Cls_248 {
                             float var30 = var60 != null ? this.Cls_574().id_1795(var60.id_4761(), var7) : 0.0F;
                             float var31 = var58 + var30 / 2.0F;
                             float var32 = var53 > var20 ? var31 - var20 / 2.0F : 0.0F;
-                            var32 = class_3532.method_15363(var32, 0.0F, Math.max(0.0F, var53 - var20));
-                            this.id_4751 = class_3532.method_16439(0.12F, this.id_4751, var32);
+                            var32 = MathHelper.clamp(var32, 0.0F, Math.max(0.0F, var53 - var20));
+                            this.id_4751 = MathHelper.lerp(0.12F, this.id_4751, var32);
                             float var33 = var19 - this.id_4751;
 
                             for (int var34 = 0; var34 < var23.id_1469().size(); var34++) {
@@ -124,14 +124,14 @@ public class Cls_231 extends Cls_248 {
 
                                 float var62 = var39 ? var37 * var41 : var37;
                                 if (var39) {
-                                    var1.method_22903();
-                                    var1.method_46416(var33 + var37 / 2.0F, var24 + this.Cls_574().id_2731(var7) / 2.0F, 0.0F);
-                                    var1.method_22905(var41, var41, 1.0F);
-                                    var1.method_46416(-(var33 + var37 / 2.0F), -(var24 + this.Cls_574().id_2731(var7) / 2.0F), 0.0F);
+                                    var1.push();
+                                    var1.translate(var33 + var37 / 2.0F, var24 + this.Cls_574().id_2731(var7) / 2.0F, 0.0F);
+                                    var1.scale(var41, var41, 1.0F);
+                                    var1.translate(-(var33 + var37 / 2.0F), -(var24 + this.Cls_574().id_2731(var7) / 2.0F), 0.0F);
                                     Color var43 = Cls_217.id_1787(Math.round(255.0F * var15));
                                     Color var44 = Cls_217.id_1892(Math.round(255.0F * var15));
                                     this.Cls_574().id_1893(var1, var36, var33, var24, var7, var43, var44, 1.2F, Cls_121.id_2598() * 0.85F);
-                                    var1.method_22909();
+                                    var1.pop();
                                 } else if (var38) {
                                     Color var63 = new Color(255, 255, 255, Math.round(240.0F * var15));
                                     this.Cls_574().id_1789(var1, var36, var33, var24, var7, var63, 0.0F);
@@ -161,14 +161,14 @@ public class Cls_231 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
-        if (mc.field_1724 != null) {
+    public void id_1772(MatrixStack var1) {
+        if (mc.player != null) {
             float var2 = this.id_1773();
             float var12 = this.id_1778(this.id_1768().getX());
             float var13 = this.id_1778(this.id_1768().getY());
-            this.id_2186 = class_3532.method_16439(0.1F, this.id_2186, mc.method_47599());
+            this.id_2186 = MathHelper.lerp(0.1F, this.id_2186, mc.getCurrentFps());
             this.id_3636.id_2736(Math.round(this.id_2186));
-            String var14 = mc.method_1558() != null ? mc.method_1558().field_3761 : "singleplayer";
+            String var14 = mc.getCurrentServerEntry() != null ? mc.getCurrentServerEntry().address : "singleplayer";
             String var15 = Cls_834.id_4767().id_4768().isEmpty() ? System.getProperty("user.name") : Cls_834.id_4767().id_4768();
             String var16 = LocalTime.now().format(id_0060);
             boolean var17 = this.id_4698.id_4769("User");
@@ -200,7 +200,7 @@ public class Cls_231 extends Cls_248 {
             float var34 = 5.0F;
             int var35 = 0;
             if (var17) {
-                class_2960 var36 = Cls_530.id_1678();
+                Identifier var36 = Cls_530.id_1678();
                 float var37 = var36 != null ? 9.0F : Cls_121.Cls_517.id_1795("U", 7.5F);
                 var34 += var37 + 2.5F + this.Cls_574().id_1795(var15, 6.5F);
                 var35++;
@@ -249,13 +249,13 @@ public class Cls_231 extends Cls_248 {
                 float var46 = var42 + 5.0F;
                 int var47 = 0;
                 if (var17) {
-                    class_2960 var48 = Cls_530.id_1678();
+                    Identifier var48 = Cls_530.id_1678();
                     if (var48 != null) {
-                        class_1044 var49 = mc.method_1531().method_4619(var48);
+                        AbstractTexture var49 = mc.getTextureManager().getTexture(var48);
                         if (var49 != null) {
                             float var50 = 9.0F;
                             float var51 = var13 + 7.5F - var50 / 2.0F;
-                            Cls_058.id_1196.id_3068(var1, var46, var51, var50, var50, var50 / 2.0F, var31, 0.0F, 0.0F, 1.0F, 1.0F, var49.method_4624());
+                            Cls_058.id_1196.id_3068(var1, var46, var51, var50, var50, var50 / 2.0F, var31, 0.0F, 0.0F, 1.0F, 1.0F, var49.getGlId());
                             var46 += var50 + 2.5F;
                         } else {
                             Cls_121.Cls_517.id_0861(var1, "U", var46, var44, 7.5F, Cls_217.id_1787(Math.round(255.0F * var43)), Cls_217.id_1892(Math.round(255.0F * var43)), 1.1F);
@@ -320,7 +320,7 @@ public class Cls_231 extends Cls_248 {
         }
     }
 
-    private void id_1807(class_4587 var1, float var2, float var3, float var4, float var5, float var6, float var7) {
+    private void id_1807(MatrixStack var1, float var2, float var3, float var4, float var5, float var6, float var7) {
         float var8 = var3 + (var6 - var5) / 2.0F;
         Cls_058.id_1192.id_1790(var1, var2, var8, var4, var5, 0.5F, new Color(255, 255, 255, Math.round(45.0F * var7)));
     }
@@ -334,15 +334,15 @@ public class Cls_231 extends Cls_248 {
         return var0.split("\u0005\u001a", -1);
     }
 
-    private void id_4776(class_4587 var1, float var2, float var3, float var4, float var5) {
+    private void id_4776(MatrixStack var1, float var2, float var3, float var4, float var5) {
         Cls_373.id_4282(var1, var2, var3, var4, var4, 1.0F, 5.0F);
         Cls_373.Cls_550(var1, var2, var3, var4, var4, 5.0F, 0.18F, 1.0F);
         float var6 = var2 + (var4 - var5) / 2.0F;
         float var7 = var3 + (var4 - var5) / 2.0F;
         int var8 = (int)(System.currentTimeMillis() / 25L % 120L);
-        class_2960 var9 = class_2960.method_60655("moondlc", String.format("textures/images/logo_anim/frame_%03d.png", var8));
-        if (mc.method_1478().method_14486(var9).isEmpty()) {
-            Matrix4f m = var1.method_23760().method_23761();
+        Identifier var9 = Identifier.of("moondlc", String.format("textures/images/logo_anim/frame_%03d.png", var8));
+        if (mc.getResourceManager().getResource(var9).isEmpty()) {
+            Matrix4f m = var1.peek().getPositionMatrix();
             int accent = Cls_217.id_1787(255).getRGB();
             float r = var5 * 0.5F;
             us.movy.moondlc.RenderFallback.fillRoundedRect(m, var6, var7, var5, var5, r, r, r, r, accent);
@@ -351,20 +351,20 @@ public class Cls_231 extends Cls_248 {
         }
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.setShader(class_10142.field_53880);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderTexture(0, var9);
-        Matrix4f var10 = var1.method_23760().method_23761();
-        class_287 var11 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        Matrix4f var10 = var1.peek().getPositionMatrix();
+        BufferBuilder var11 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         int var12 = Color.WHITE.getRGB();
-        var11.method_22918(var10, var6, var7, 0.0F).method_22913(0.0F, 0.0F).method_39415(var12);
-        var11.method_22918(var10, var6, var7 + var5, 0.0F).method_22913(0.0F, 1.0F).method_39415(var12);
-        var11.method_22918(var10, var6 + var5, var7 + var5, 0.0F).method_22913(1.0F, 1.0F).method_39415(var12);
-        var11.method_22918(var10, var6 + var5, var7, 0.0F).method_22913(1.0F, 0.0F).method_39415(var12);
-        class_286.method_43433(var11.method_60800());
+        var11.vertex(var10, var6, var7, 0.0F).texture(0.0F, 0.0F).color(var12);
+        var11.vertex(var10, var6, var7 + var5, 0.0F).texture(0.0F, 1.0F).color(var12);
+        var11.vertex(var10, var6 + var5, var7 + var5, 0.0F).texture(1.0F, 1.0F).color(var12);
+        var11.vertex(var10, var6 + var5, var7, 0.0F).texture(1.0F, 0.0F).color(var12);
+        BufferRenderer.drawWithGlobalProgram(var11.end());
         RenderSystem.disableBlend();
     }
 
-    private void id_4757(class_4587 var1, float var2, float var3, float var4, boolean var5, float var6) {
+    private void id_4757(MatrixStack var1, float var2, float var3, float var4, boolean var5, float var6) {
         float var7 = 1.3F;
         float var8 = 1.1F;
         float var9 = var4 * 0.45F;

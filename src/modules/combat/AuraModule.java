@@ -1,25 +1,25 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1041;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_1747;
-import net.minecraft.class_1799;
-import net.minecraft.class_1819;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2846;
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_3966;
-import net.minecraft.class_636;
-import net.minecraft.class_640;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_2846.class_2847;
+import net.minecraft.client.util.Window;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.ShieldItem;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.client.network.ClientPlayerInteractionManager;
+import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket.Action;
 import org.lwjgl.glfw.GLFW;
 import us.movy.moondlc.Moondlc;
 
@@ -152,8 +152,8 @@ public class AuraModule extends ModuleBase {
     private final Cls_288 id_7685 = new Cls_718();
     private final Cls_010 id_0027 = new Cls_010();
     private final Cls_398 id_2323 = new Cls_398();
-    public class_1309 id_0491;
-    private class_1309 id_4407;
+    public LivingEntity id_0491;
+    private LivingEntity id_4407;
     private Cls_288 id_7296;
     public static boolean id_4446;
     private final Cls_336 Cls_338 = new Cls_336();
@@ -194,7 +194,7 @@ public class AuraModule extends ModuleBase {
             Cls_834.id_0022();
             throw null;
         }
-        this.id_0492.id_4445(mc.field_1724);
+        this.id_0492.id_4445(mc.player);
         this.id_0492.id_4501();
         id_7492(this.id_4830);
         this.id_7682.id_0020();
@@ -215,8 +215,8 @@ public class AuraModule extends ModuleBase {
         HitParticlesModule().getRotationHandler().id_7700();
     }
 
-    private static boolean id_2774(class_304 var0) {
-        return var0.method_1434();
+    private static boolean id_2774(KeyBinding var0) {
+        return var0.isPressed();
     }
 
     private boolean id_7701() {
@@ -224,7 +224,7 @@ public class AuraModule extends ModuleBase {
     }
 
     public boolean id_4806() {
-        return this.id_0007() && this.id_7662.id_0525() && mc.field_1724 != null ? this.id_1510 || this.Cls_423 > 0 : false;
+        return this.id_0007() && this.id_7662.id_0525() && mc.player != null ? this.id_1510 || this.Cls_423 > 0 : false;
     }
 
     private static boolean id_7704(Cls_658 var0) {
@@ -240,7 +240,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_3547() {
-        if (mc.field_1724 == null || mc.field_1687 == null) {
+        if (mc.player == null || mc.world == null) {
             return true;
         } else if (AutoTrapModule.id_4670() || AutoWebModule.id_4451()) {
             return true;
@@ -250,12 +250,12 @@ public class AuraModule extends ModuleBase {
             return true;
         } else if (this.id_7668.id_0525() && this.Cls_164()) {
             return true;
-        } else if (id_7707(this.id_7669) && mc.field_1755 != null) {
+        } else if (id_7707(this.id_7669) && mc.currentScreen != null) {
             return true;
-        } else if (this.id_5352.id_0525() && mc.field_1724.method_5771()) {
+        } else if (this.id_5352.id_0525() && mc.player.isInLava()) {
             return true;
         } else {
-            return this.id_7670.id_0525() && id_2373.id_4439() ? true : this.Cls_579.id_0525() && (mc.field_1724.method_5799() || mc.field_1724.method_5869());
+            return this.id_7670.id_0525() && id_2373.id_4439() ? true : this.Cls_579.id_0525() && (mc.player.isTouchingWater() || mc.player.isSubmergedInWater());
         }
     }
 
@@ -276,8 +276,8 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean Cls_164() {
-        return mc.field_1690 != null && mc.field_1690.field_1904.method_1434()
-            ? mc.field_1724.method_6047().method_7909() instanceof class_1747 || mc.field_1724.method_6079().method_7909() instanceof class_1747
+        return mc.options != null && mc.options.useKey.isPressed()
+            ? mc.player.getMainHandStack().getItem() instanceof BlockItem || mc.player.getOffHandStack().getItem() instanceof BlockItem
             : false;
     }
 
@@ -286,9 +286,9 @@ public class AuraModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        return mc.field_1761 != null && mc.field_1761.method_2923()
+        return mc.interactionManager != null && mc.interactionManager.isBreakingBlock()
             ? true
-            : mc.field_1690 != null && mc.field_1690.field_1886.method_1434() && mc.field_1765 != null && mc.field_1765.method_17783() == class_240.field_1332;
+            : mc.options != null && mc.options.attackKey.isPressed() && mc.crosshairTarget != null && mc.crosshairTarget.getType() == Type.BLOCK;
     }
 
     private Cls_288 id_7711() {
@@ -313,41 +313,41 @@ public class AuraModule extends ModuleBase {
         }
     }
 
-    private Cls_173 id_7712(class_1309 var1, boolean var2) {
+    private Cls_173 id_7712(LivingEntity var1, boolean var2) {
         double var3 = this.id_7637.id_1840() + this.id_7638.id_1840();
         boolean var5 = this.id_7296 == this.id_7685 || this.id_7296 == this.id_0027 || this.id_7296 == this.id_2323;
         boolean var6 = this.id_7296 == this.id_0027 || this.id_7296 == this.id_2323;
         boolean var7 = this.id_7296 == this.id_0027 && this.id_3082.id_0179() && !var2;
-        class_243 var8 = var7 ? id_6063.id_6932(var1, this.id_1473()) : (this.id_3082.id_0179() && !var2 && !var5 ? id_6063.id_6932(var1, this.id_7713()) : var1.method_19538());
-        class_238 var9 = var1.method_5829();
-        double var10 = var8.field_1352 - var1.method_23317();
-        double var12 = var8.field_1351 - var1.method_23318();
-        double var14 = var8.field_1350 - var1.method_23321();
-        class_238 var16 = var9.method_989(var10, var12, var14);
-        class_243 var17;
+        Vec3d var8 = var7 ? id_6063.id_6932(var1, this.id_1473()) : (this.id_3082.id_0179() && !var2 && !var5 ? id_6063.id_6932(var1, this.id_7713()) : var1.getPos());
+        Box var9 = var1.getBoundingBox();
+        double var10 = var8.x - var1.getX();
+        double var12 = var8.y - var1.getY();
+        double var14 = var8.z - var1.getZ();
+        Box var16 = var9.offset(var10, var12, var14);
+        Vec3d var17;
         if (!var5 && !this.id_7647.id_0328() && (!this.id_4064.id_0172(this.id_7634) || this.id_7649.id_0328() || this.id_5172.id_0328() || this.id_7648.id_0328())) {
             if (this.id_7648.id_0328()) {
                 var17 = id_7167.id_1148(var1, var16, var3);
             } else if (this.id_7649.id_0328()) {
-                var17 = new class_243(
-                    var16.method_1005().field_1352,
-                    var16.field_1322 + var16.method_17940() * 0.78,
-                    var16.method_1005().field_1350
+                var17 = new Vec3d(
+                    var16.getCenter().x,
+                    var16.minY + var16.getLengthY() * 0.78,
+                    var16.getCenter().z
                 );
             } else if (this.id_5172.id_0328()) {
-                var17 = new class_243(
-                    var16.method_1005().field_1352,
-                    var16.field_1322 + var16.method_17940() * 0.55,
-                    var16.method_1005().field_1350
+                var17 = new Vec3d(
+                    var16.getCenter().x,
+                    var16.minY + var16.getLengthY() * 0.55,
+                    var16.getCenter().z
                 );
             } else {
                 var17 = id_7167.id_4554(var16);
             }
         } else {
-            var17 = new class_243(
-                var16.method_1005().field_1352,
-                var16.field_1322 + var16.method_17940() * 0.6,
-                var16.method_1005().field_1350
+            var17 = new Vec3d(
+                var16.getCenter().x,
+                var16.minY + var16.getLengthY() * 0.6,
+                var16.getCenter().z
             );
         }
 
@@ -358,13 +358,13 @@ public class AuraModule extends ModuleBase {
         boolean var18 = !var2 && (this.id_4064.id_0172(this.id_7634) || var6) && (!var5 || var6) && (!var6 || !this.id_7714(var1));
         if (var18) {
             float var19 = var6 ? 0.032F : 0.012F;
-            double var20 = var1.method_17681()
+            double var20 = var1.getWidth()
                 * (
                     var6
                         ? 0.24
                         : 0.15
                 );
-            double var22 = var1.method_17682()
+            double var22 = var1.getHeight()
                 * (
                     var6
                         ? 0.16
@@ -374,7 +374,7 @@ public class AuraModule extends ModuleBase {
             double var24 = this.Cls_338.id_6035(this.id_7687, 120.0, 0.0) * var20;
             double var26 = this.Cls_338.id_6035(0.0, this.id_7687, 240.0) * var22;
             double var28 = this.Cls_338.id_6035(0.0, 120.0, this.id_7687) * var20;
-            var17 = this.id_6118(var17.method_1031(var24, var26, var28), var16);
+            var17 = this.id_6118(var17.add(var24, var26, var28), var16);
         }
 
         if (this.id_1445.id_0179() && !this.Cls_114() && !this.id_7708()) {
@@ -384,49 +384,49 @@ public class AuraModule extends ModuleBase {
         return new Cls_173(var17, var16);
     }
 
-    private class_243 Cls_215(class_1309 var1, class_238 var2, class_243 var3) {
-        if (mc.field_1724 == null || var1 == null || var2 == null) {
+    private Vec3d Cls_215(LivingEntity var1, Box var2, Vec3d var3) {
+        if (mc.player == null || var1 == null || var2 == null) {
             return var3;
         }
-        class_243 var4 = var1.method_18798();
-        class_243 var5 = mc.field_1724.method_18798();
-        double var6 = var1.method_23317() - var1.field_6014;
-        double var8 = var1.method_23318() - var1.field_6036;
-        double var10 = var1.method_23321() - var1.field_5969;
-        double var12 = var6 * 0.7 + var4.field_1352 * 0.3 - var5.field_1352;
-        double var14 = var8 * 0.7 + var4.field_1351 * 0.3 - var5.field_1351;
-        double var16 = var10 * 0.7 + var4.field_1350 * 0.3 - var5.field_1350;
-        double var18 = Math.min(0.08, var2.method_17939() * 0.25);
-        double var20 = Math.min(0.08, var2.method_17941() * 0.25);
-        double var22 = Math.min(0.12, var2.method_17940() * 0.12);
-        double var24 = var2.method_17939() * 0.22;
-        double var26 = var2.method_17941() * 0.22;
-        double var28 = var2.method_17940() * 0.1;
-        class_243 var30 = var2.method_1005();
-        double var31 = class_3532.method_15350(var30.field_1352 + class_3532.method_15350(var12 * 0.65, -var24, var24), var2.field_1323 + var18, var2.field_1320 - var18);
-        double var33 = class_3532.method_15350(var30.field_1351 + class_3532.method_15350(var14 * 0.45, -var28, var28), var2.field_1322 + var22, var2.field_1325 - var22);
-        double var35 = class_3532.method_15350(var30.field_1350 + class_3532.method_15350(var16 * 0.65, -var26, var26), var2.field_1321 + var20, var2.field_1324 - var20);
-        return new class_243(var31, var33, var35);
+        Vec3d var4 = var1.getVelocity();
+        Vec3d var5 = mc.player.getVelocity();
+        double var6 = var1.getX() - var1.prevX;
+        double var8 = var1.getY() - var1.prevY;
+        double var10 = var1.getZ() - var1.prevZ;
+        double var12 = var6 * 0.7 + var4.x * 0.3 - var5.x;
+        double var14 = var8 * 0.7 + var4.y * 0.3 - var5.y;
+        double var16 = var10 * 0.7 + var4.z * 0.3 - var5.z;
+        double var18 = Math.min(0.08, var2.getLengthX() * 0.25);
+        double var20 = Math.min(0.08, var2.getLengthZ() * 0.25);
+        double var22 = Math.min(0.12, var2.getLengthY() * 0.12);
+        double var24 = var2.getLengthX() * 0.22;
+        double var26 = var2.getLengthZ() * 0.22;
+        double var28 = var2.getLengthY() * 0.1;
+        Vec3d var30 = var2.getCenter();
+        double var31 = MathHelper.clamp(var30.x + MathHelper.clamp(var12 * 0.65, -var24, var24), var2.minX + var18, var2.maxX - var18);
+        double var33 = MathHelper.clamp(var30.y + MathHelper.clamp(var14 * 0.45, -var28, var28), var2.minY + var22, var2.maxY - var22);
+        double var35 = MathHelper.clamp(var30.z + MathHelper.clamp(var16 * 0.65, -var26, var26), var2.minZ + var20, var2.maxZ - var20);
+        return new Vec3d(var31, var33, var35);
     }
 
-    private void id_7716(class_1309 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && var1 != null) {
-            class_243 var2 = mc.field_1724.method_33571();
-            class_243 var3 = var1.method_33571();
-            class_243 var4 = var3.method_1020(var2);
-            double var5 = var4.method_1033();
+    private void id_7716(LivingEntity var1) {
+        if (mc.player != null && mc.world != null && var1 != null) {
+            Vec3d var2 = mc.player.getEyePos();
+            Vec3d var3 = var1.getEyePos();
+            Vec3d var4 = var3.subtract(var2);
+            double var5 = var4.length();
             if (!(var5 < 0.01)) {
-                class_243 var7 = var4.method_1029();
+                Vec3d var7 = var4.normalize();
 
                 for (double var8 = 0.5;
                     var8 < var5;
                     var8 += 0.5
                 ) {
-                    class_243 var10 = var2.method_1019(var7.method_1021(var8));
-                    class_2338 var11 = new class_2338((int)Math.floor(var10.field_1352), (int)Math.floor(var10.field_1351), (int)Math.floor(var10.field_1350));
-                    if (!mc.field_1687.method_22347(var11)) {
-                        Cls_430.Cls_598(new class_2846(class_2847.field_12968, var11, class_2350.field_11036));
-                        Cls_430.Cls_598(new class_2846(class_2847.field_12971, var11, class_2350.field_11036));
+                    Vec3d var10 = var2.add(var7.multiply(var8));
+                    BlockPos var11 = new BlockPos((int)Math.floor(var10.x), (int)Math.floor(var10.y), (int)Math.floor(var10.z));
+                    if (!mc.world.isAir(var11)) {
+                        Cls_430.Cls_598(new PlayerActionC2SPacket(Action.START_DESTROY_BLOCK, var11, Direction.UP));
+                        Cls_430.Cls_598(new PlayerActionC2SPacket(Action.ABORT_DESTROY_BLOCK, var11, Direction.UP));
                     }
                 }
             }
@@ -438,29 +438,29 @@ public class AuraModule extends ModuleBase {
         if (this.Cls_599() && Moondlc.getInstance().getTpsHandler() != null) {
             float var3 = Moondlc.getInstance().getTpsHandler().id_4495();
             if (Float.isFinite(var3) && var3 > 0.0F) {
-                var1 = 20.0 / class_3532.method_15363(var3, 10.0F, 20.0F);
+                var1 = 20.0 / MathHelper.clamp(var3, 10.0F, 20.0F);
             }
         }
 
-        return class_3532.method_15350(this.id_3592.id_1840() * var1, 0.0, 4.0);
+        return MathHelper.clamp(this.id_3592.id_1840() * var1, 0.0, 4.0);
     }
 
     private double id_1473() {
-        return class_3532.method_15350(Math.max(1.0, this.id_7713()) + 1.0, 1.0, 3.0);
+        return MathHelper.clamp(Math.max(1.0, this.id_7713()) + 1.0, 1.0, 3.0);
     }
 
-    private boolean id_7714(class_1309 var1) {
-        if (var1 != null && mc.field_1724 != null) {
-            class_243 var2 = var1.method_18798();
-            class_243 var3 = mc.field_1724.method_18798();
-            double var4 = var1.method_23317() - var1.field_6014;
-            double var6 = var1.method_23321() - var1.field_5969;
+    private boolean id_7714(LivingEntity var1) {
+        if (var1 != null && mc.player != null) {
+            Vec3d var2 = var1.getVelocity();
+            Vec3d var3 = mc.player.getVelocity();
+            double var4 = var1.getX() - var1.prevX;
+            double var6 = var1.getZ() - var1.prevZ;
             double var8 = var4 * 0.7
-                + var2.field_1352 * 0.3;
+                + var2.x * 0.3;
             double var10 = var6 * 0.7
-                + var2.field_1350 * 0.3;
-            double var12 = var8 - var3.field_1352;
-            double var14 = var10 - var3.field_1350;
+                + var2.z * 0.3;
+            double var12 = var8 - var3.x;
+            double var14 = var10 - var3.z;
             return var12 * var12 + var14 * var14 >= 0.0025;
         } else {
             return false;
@@ -468,40 +468,40 @@ public class AuraModule extends ModuleBase {
     }
 
     private double id_6513() {
-        int var1 = mc.field_1724.field_6012;
+        int var1 = mc.player.age;
         if (this.Cls_211 == -2147483648 || var1 < this.Cls_211 || var1 - this.Cls_211 >= 20) {
             double var2 = 1.0;
-            if (mc.method_1562() != null) {
-                class_640 var4 = mc.method_1562().method_2871(mc.field_1724.method_5667());
+            if (mc.getNetworkHandler() != null) {
+                PlayerListEntry var4 = mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());
                 if (var4 != null) {
-                    var2 = var4.method_2959() / 50.0;
+                    var2 = var4.getLatency() / 50.0;
                 }
             }
 
-            this.id_6103 = class_3532.method_15350(var2, 0.5, 3.0);
+            this.id_6103 = MathHelper.clamp(var2, 0.5, 3.0);
             this.Cls_211 = var1;
         }
 
         return this.id_6103;
     }
 
-    private class_243 id_6118(class_243 var1, class_238 var2) {
+    private Vec3d id_6118(Vec3d var1, Box var2) {
         double var3 = 0.001;
-        return new class_243(
-            class_3532.method_15350(var1.field_1352, var2.field_1323 + var3, var2.field_1320 - var3),
-            class_3532.method_15350(var1.field_1351, var2.field_1322 + var3, var2.field_1325 - var3),
-            class_3532.method_15350(var1.field_1350, var2.field_1321 + var3, var2.field_1324 - var3)
+        return new Vec3d(
+            MathHelper.clamp(var1.x, var2.minX + var3, var2.maxX - var3),
+            MathHelper.clamp(var1.y, var2.minY + var3, var2.maxY - var3),
+            MathHelper.clamp(var1.z, var2.minZ + var3, var2.maxZ - var3)
         );
     }
 
-    private double id_7717(class_1309 var1) {
+    private double id_7717(LivingEntity var1) {
         double var2 = Math.max(0.0, this.id_7637.id_1840() - this.id_7651.id_1840());
-        if (this.id_3360.id_0179() && mc.field_1724 != null && var1 != null) {
-            class_238 var4 = var1.method_5829();
-            double var5 = (var4.field_1323 + var4.field_1320) * 0.5
-                - mc.field_1724.method_23317();
-            double var7 = (var4.field_1321 + var4.field_1324) * 0.5
-                - mc.field_1724.method_23321();
+        if (this.id_3360.id_0179() && mc.player != null && var1 != null) {
+            Box var4 = var1.getBoundingBox();
+            double var5 = (var4.minX + var4.maxX) * 0.5
+                - mc.player.getX();
+            double var7 = (var4.minZ + var4.maxZ) * 0.5
+                - mc.player.getZ();
             double var9 = var5 * var5 + var7 * var7;
             if (var9 <= 1e-06) {
                 return var2;
@@ -510,9 +510,9 @@ public class AuraModule extends ModuleBase {
             double var11 = 1.0 / Math.sqrt(var9);
             var5 *= var11;
             var7 *= var11;
-            class_243 var13 = mc.field_1724.method_18798();
-            class_243 var14 = var1.method_18798();
-            double var15 = Math.abs((var14.field_1352 - var13.field_1352) * var5 + (var14.field_1350 - var13.field_1350) * var7);
+            Vec3d var13 = mc.player.getVelocity();
+            Vec3d var14 = var1.getVelocity();
+            double var15 = Math.abs((var14.x - var13.x) * var5 + (var14.z - var13.z) * var7);
             double var17 = this.id_4064.id_0172(this.id_7633)
                 ? 0.15
                 : 0.4;
@@ -520,7 +520,7 @@ public class AuraModule extends ModuleBase {
             double var21 = this.id_4064.id_0172(this.id_7633)
                 ? 0.08
                 : 0.25;
-            double var23 = class_3532.method_15350(var19, 0.0, var21);
+            double var23 = MathHelper.clamp(var19, 0.0, var21);
             return Math.max(0.0, var2 - var23);
         } else {
             return var2;
@@ -545,7 +545,7 @@ public class AuraModule extends ModuleBase {
         }
     }
 
-    public class_1309 id_4673() {
+    public LivingEntity id_4673() {
         return this.id_0491;
     }
 
@@ -562,20 +562,20 @@ public class AuraModule extends ModuleBase {
         }
     }
 
-    private static class_1799 Cls_120(class_746 var0) {
-        return var0.method_6030();
+    private static ItemStack Cls_120(ClientPlayerEntity var0) {
+        return var0.getActiveItem();
     }
 
-    private static double id_2965(class_746 var0) {
-        return var0.method_23321();
+    private static double id_2965(ClientPlayerEntity var0) {
+        return var0.getZ();
     }
 
     private static void EchoHandModule(AuraModule var0) {
         var0.id_7526();
     }
 
-    private static boolean id_4302(class_746 var0) {
-        return var0.method_5715();
+    private static boolean id_4302(ClientPlayerEntity var0) {
+        return var0.isSneaking();
     }
 
     private static float id_7721(Cls_517 var0) {
@@ -586,8 +586,8 @@ public class AuraModule extends ModuleBase {
         return Cls_834.id_0661();
     }
 
-    private static double id_2689(class_1309 var0) {
-        return var0.method_23317();
+    private static double id_2689(LivingEntity var0) {
+        return var0.getX();
     }
 
     private static float id_7723(Cls_517 var0) {
@@ -626,32 +626,32 @@ public class AuraModule extends ModuleBase {
         return Cls_834.id_0025();
     }
 
-    private static void id_3845(class_636 var0, class_1657 var1) {
-        var0.method_2897(var1);
+    private static void id_3845(ClientPlayerInteractionManager var0, PlayerEntity var1) {
+        var0.stopUsingItem(var1);
     }
 
     private static boolean id_7709(Cls_658 var0) {
         return var0.id_0525();
     }
 
-    private static boolean id_7726(class_746 var0) {
-        return var0.method_5869();
+    private static boolean id_7726(ClientPlayerEntity var0) {
+        return var0.isSubmergedInWater();
     }
 
     private static float id_7727(float var0) {
-        return class_3532.method_15393(var0);
+        return MathHelper.wrapDegrees(var0);
     }
 
-    private void id_0225(class_1309 var1) {
+    private void id_0225(LivingEntity var1) {
         this.id_7716(var1);
     }
 
-    private static void id_7728(class_304 var0, boolean var1) {
-        var0.method_23481(var1);
+    private static void id_7728(KeyBinding var0, boolean var1) {
+        var0.setPressed(var1);
     }
 
-    private static void id_7729(class_304 var0, boolean var1) {
-        var0.method_23481(var1);
+    private static void id_7729(KeyBinding var0, boolean var1) {
+        var0.setPressed(var1);
     }
 
     private static void id_7492(Cls_621 var0) {
@@ -666,16 +666,16 @@ public class AuraModule extends ModuleBase {
         var0.id_7604();
     }
 
-    private static double id_6752(class_1309 var0) {
-        return var0.method_23321();
+    private static double id_6752(LivingEntity var0) {
+        return var0.getZ();
     }
 
-    private static boolean id_7731(class_746 var0) {
-        return var0.method_6115();
+    private static boolean id_7731(ClientPlayerEntity var0) {
+        return var0.isUsingItem();
     }
 
-    private static class_1041 Cls_284(class_310 var0) {
-        return var0.method_22683();
+    private static Window Cls_284(MinecraftClient var0) {
+        return var0.getWindow();
     }
 
     private static boolean id_7707(Cls_658 var0) {
@@ -683,11 +683,11 @@ public class AuraModule extends ModuleBase {
     }
 
     private static float id_1525(float var0) {
-        return class_3532.method_15393(var0);
+        return MathHelper.wrapDegrees(var0);
     }
 
-    private static long id_7732(class_1041 var0) {
-        return var0.method_4490();
+    private static long id_7732(Window var0) {
+        return var0.getHandle();
     }
 
     public static AuraModule id_4217() {
@@ -715,7 +715,7 @@ public class AuraModule extends ModuleBase {
     }
 
     public boolean id_0499(Cls_517 var1) {
-        int var7 = !var1.id_3370() && (mc.field_1690 == null || !mc.field_1690.field_1867.method_1434()) ? 0 : 1;
+        int var7 = !var1.id_3370() && (mc.options == null || !mc.options.sprintKey.isPressed()) ? 0 : 1;
         if (id_7722() == 0) {
             var7 ^= 42159;
         }
@@ -727,19 +727,19 @@ public class AuraModule extends ModuleBase {
         if (id_7725()) {
             throw null;
         } else {
-            return id_7723(var1) > 0.0F && !mc.field_1724.method_5715() && !mc.field_1724.field_5976;
+            return id_7723(var1) > 0.0F && !mc.player.isSneaking() && !mc.player.horizontalCollision;
         }
     }
 
     public boolean id_7734() {
-        if (this.id_0007() && this.id_0501.id_0172(this.Cls_780) && mc.field_1724 != null && mc.field_1724.field_3913 != null && this.id_0491 != null) {
-            float var1 = mc.field_1724.field_3913.field_3905;
-            float var2 = mc.field_1724.field_3913.field_3907;
+        if (this.id_0007() && this.id_0501.id_0172(this.Cls_780) && mc.player != null && mc.player.input != null && this.id_0491 != null) {
+            float var1 = mc.player.input.movementForward;
+            float var2 = mc.player.input.movementSideways;
             if (!(var1 <= 0.0F) && !(Math.abs(var2) > 0.05F)) {
-                double var3 = id_2689(this.id_0491) - mc.field_1724.method_23317();
-                double var5 = id_6752(this.id_0491) - id_2965(mc.field_1724);
+                double var3 = id_2689(this.id_0491) - mc.player.getX();
+                double var5 = id_6752(this.id_0491) - id_2965(mc.player);
                 float var7 = id_1525((float)Math.toDegrees(Math.atan2(var5, var3)) - 90.0F);
-                float var8 = Math.abs(id_7727(var7 - mc.field_1724.method_36454()));
+                float var8 = Math.abs(id_7727(var7 - mc.player.getYaw()));
                 return var8 <= 15.0F;
             } else {
                 return false;
@@ -758,7 +758,7 @@ public class AuraModule extends ModuleBase {
     }
 
     public boolean id_0497(Cls_517 var1) {
-        int var5 = id_7721(var1) > 0.0F && !id_4302(mc.field_1724) && !mc.field_1724.field_5976 && !mc.field_1724.method_5799() && !id_7726(mc.field_1724) ? 1 : 0;
+        int var5 = id_7721(var1) > 0.0F && !id_4302(mc.player) && !mc.player.horizontalCollision && !mc.player.isTouchingWater() && !id_7726(mc.player) ? 1 : 0;
         if (id_1273() == 0) {
             var5 ^= 58259;
         }
@@ -781,9 +781,9 @@ public class AuraModule extends ModuleBase {
             return false;
         } else if (!this.id_7738()) {
             return false;
-        } else if (mc.field_1761 != null) {
+        } else if (mc.interactionManager != null) {
             id_7730(this);
-            id_3845(mc.field_1761, mc.field_1724);
+            id_3845(mc.interactionManager, mc.player);
             this.id_1510 = true;
             return true;
         } else {
@@ -803,7 +803,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_7738() {
-        return mc.field_1724 != null && id_7731(mc.field_1724) && Cls_120(mc.field_1724).method_7909() instanceof class_1819;
+        return mc.player != null && id_7731(mc.player) && Cls_120(mc.player).getItem() instanceof ShieldItem;
     }
 
     private void id_7526() {
@@ -813,7 +813,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_7740() {
-        int var4 = mc.field_1690 != null && id_2774(mc.field_1690.field_1904) ? 1 : 0;
+        int var4 = mc.options != null && id_2774(mc.options.useKey) ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var4 ^= 14384;
         }
@@ -822,16 +822,16 @@ public class AuraModule extends ModuleBase {
     }
 
     private void id_7739() {
-        if (this.id_7689 && mc.field_1690 != null) {
+        if (this.id_7689 && mc.options != null) {
             int var1 = this.id_1735();
             boolean var2;
             if (var1 >= 0 && Cls_284(mc) != null) {
-                var2 = GLFW.glfwGetMouseButton(id_7732(mc.method_22683()), var1) == 1;
+                var2 = GLFW.glfwGetMouseButton(id_7732(mc.getWindow()), var1) == 1;
             } else {
-                var2 = mc.field_1690.field_1904.method_1434();
+                var2 = mc.options.useKey.isPressed();
             }
 
-            id_7729(mc.field_1690.field_1904, var2);
+            id_7729(mc.options.useKey, var2);
             this.id_7689 = false;
         } else {
             this.id_7689 = false;
@@ -839,19 +839,19 @@ public class AuraModule extends ModuleBase {
     }
 
     private void id_7604() {
-        if (mc.field_1690 != null) {
-            id_7728(mc.field_1690.field_1904, false);
+        if (mc.options != null) {
+            id_7728(mc.options.useKey, false);
             this.id_7689 = true;
         }
     }
 
     private int id_1735() {
-        if (mc.field_1690 == null) {
+        if (mc.options == null) {
             return -1;
         }
 
         for (int var1 = 0; var1 <= 7; var1++) {
-            if (mc.field_1690.field_1904.method_1433(var1)) {
+            if (mc.options.useKey.matchesMouse(var1)) {
                 return var1;
             }
         }
@@ -860,15 +860,15 @@ public class AuraModule extends ModuleBase {
     }
 
     private void id_7693(Cls_024 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             if (this.Cls_423 > 0) {
                 this.Cls_423--;
             }
 
             boolean var2 = this.id_4064.id_0172(this.id_7633);
             boolean var3 = this.id_3547();
-            boolean var4 = !var3 && this.id_0492.id_4438(mc.field_1724, this.id_7701(), this.Cls_599(), this.id_7656.id_0179(), var2);
-            float var5 = this.id_0492.id_4444(mc.field_1724, this.id_7701(), this.Cls_599(), this.id_7656.id_0179(), var2);
+            boolean var4 = !var3 && this.id_0492.id_4438(mc.player, this.id_7701(), this.Cls_599(), this.id_7656.id_0179(), var2);
+            float var5 = this.id_0492.id_4444(mc.player, this.id_7701(), this.Cls_599(), this.id_7656.id_0179(), var2);
             boolean var6 = this.Cls_114() || this.id_7708();
             Cls_720 var7 = new Cls_720(
                 this.id_7637.id_1840() + this.id_7638.id_1840(),
@@ -885,11 +885,11 @@ public class AuraModule extends ModuleBase {
             this.id_0491 = this.id_4830.id_7741(var7);
             if (System.currentTimeMillis() - this.moondlc$lastDebugLog > 2000L) {
                 this.moondlc$lastDebugLog = System.currentTimeMillis();
-                Moondlc.id_0872.info("[AuraDebug] target={}, range={}", this.id_0491 != null ? this.id_0491.method_5477().getString() : "null", this.id_7637.id_1840() + this.id_7638.id_1840());
+                Moondlc.id_0872.info("[AuraDebug] target={}, range={}", this.id_0491 != null ? this.id_0491.getName().getString() : "null", this.id_7637.id_1840() + this.id_7638.id_1840());
             }
             Cls_802 var8 = Moondlc.getInstance().getRotationHandler();
             Cls_772 var9 = var8.id_0505();
-            class_1309 var10 = this.id_4407;
+            LivingEntity var10 = this.id_4407;
             if (this.id_0491 != var10) {
                 if (this.id_7296 != null) {
                     this.id_7296.Cls_787(this.id_0491);
@@ -908,7 +908,7 @@ public class AuraModule extends ModuleBase {
             if (this.id_0491 == null) {
                 this.id_7526();
                 id_4446 = false;
-                this.id_0492.id_4445(mc.field_1724);
+                this.id_0492.id_4445(mc.player);
                 Moondlc.getInstance().getTargetManager().id_7699();
                 this.id_7688 = 0L;
                 var8.id_7700();
@@ -922,12 +922,12 @@ public class AuraModule extends ModuleBase {
                     this.id_7296 = var11;
                 }
 
-                class_238 var12 = this.id_0491.method_5829();
+                Box var12 = this.id_0491.getBoundingBox();
                 double var13 = this.id_7717(this.id_0491);
-                boolean var15 = id_4449.id_0578(mc.field_1724, var12) <= var13;
+                boolean var15 = id_4449.id_0578(mc.player, var12) <= var13;
                 float var16 = 1.25F;
                 if (var15) {
-                    class_243 var17 = id_7167.id_4554(var12);
+                    Vec3d var17 = id_7167.id_4554(var12);
                     Cls_772 var18 = id_0406.id_3326(var17);
                     float var19 = 0.35F;
                     int var20 = var11.id_2215(var9, var18);
@@ -943,7 +943,7 @@ public class AuraModule extends ModuleBase {
                 boolean var50 = var15 && (var2 || var48 || var49);
                 Cls_173 var52 = this.id_7712(this.id_0491, var50);
                 Cls_772 var21 = id_0406.id_3326(var52.point());
-                var50 = id_4449.id_0578(mc.field_1724, var12) <= var13 && (var2 || var48);
+                var50 = id_4449.id_0578(mc.player, var12) <= var13 && (var2 || var48);
                 boolean var22 = var50
                     && (
                         var4
@@ -955,7 +955,7 @@ public class AuraModule extends ModuleBase {
                 if (this.id_7688 > 0L && !var50 && !var24 && !var25) {
                     long var26 = System.currentTimeMillis() - this.id_7688;
                     long var28 = var2 ? 0L : 120L;
-                    float var30 = class_3532.method_15363((float)var26 / (float)var28, 0.0F, 1.0F);
+                    float var30 = MathHelper.clamp((float)var26 / (float)var28, 0.0F, 1.0F);
                     if (var30 < 1.0F) {
                         float var31 = var9.id_0036() + id_0406.id_1475(var9.id_0036(), var21.id_0036()) * var30;
                         float var32 = var9.id_0029() + (var21.id_0029() - var9.id_0029()) * var30;
@@ -965,7 +965,7 @@ public class AuraModule extends ModuleBase {
 
                 boolean var53 = this.id_7296 == this.id_7685;
                 Cls_772 var27 = var8.Cls_820();
-                boolean var54 = id_4449.id_4455(mc.field_1724, var12.method_1014(this.id_0491.method_5871()), var27.id_0036(), var27.id_0029(), this.id_7637.id_1840() + 1.0, var6);
+                boolean var54 = id_4449.id_4455(mc.player, var12.expand(this.id_0491.getTargetingMargin()), var27.id_0036(), var27.id_0029(), this.id_7637.id_1840() + 1.0, var6);
                 Cls_772 var29 = var11.Cls_830(var9, var21, this.id_0491, var50, var54);
                 if (this.id_4064.id_0172(this.id_7633) && !var53 && !var24 && !var25) {
                     this.id_7686 = this.id_7686 + 0.015F;
@@ -976,7 +976,7 @@ public class AuraModule extends ModuleBase {
                     float var36 = (float)(var59 * 0.0799999982118607 * var34);
                     var29.id_7742(var29.id_0036() + var35);
                     var29.id_2410(
-                        class_3532.method_15363(
+                        MathHelper.clamp(
                             var29.id_0029() + var36,
                             -90.0F,
                             90.0F
@@ -1013,7 +1013,7 @@ public class AuraModule extends ModuleBase {
                 if (!var23 && !var3 && (!this.id_7680.id_0179() || !this.id_7682.id_0034())) {
                     boolean var57 = this.Cls_114() || this.id_7708();
                     Cls_772 var58 = var8.Cls_820();
-                    boolean var60 = id_4449.id_4455(mc.field_1724, var12.method_1014(this.id_0491.method_5871()), var29.id_0036(), var29.id_0029(), var13, var6);
+                    boolean var60 = id_4449.id_4455(mc.player, var12.expand(this.id_0491.getTargetingMargin()), var29.id_0036(), var29.id_0029(), var13, var6);
                     Cls_772 var33 = !var2 && !var60 ? var58 : var29;
                     if (var33 == var29 && var58 != null) {
                         var58.id_7742(var29.id_0036());
@@ -1022,17 +1022,17 @@ public class AuraModule extends ModuleBase {
 
                     boolean var61 = var2 || this.id_7296 == null || var60 || this.id_7296.id_5496(var33, var21, this.id_0491);
                     if (var61) {
-                        class_1309 var62 = this.id_0491;
-                        class_238 var63 = var12;
+                        LivingEntity var62 = this.id_0491;
+                        Box var63 = var12;
                         double var37 = var13;
                         boolean var39 = true;
                         if (this.id_7653.id_0179()) {
-                            class_3966 var40 = id_4449.id_7745(mc.field_1724, var33.id_0036(), var33.id_0029(), var13, var57);
+                            EntityHitResult var40 = id_4449.id_7745(mc.player, var33.id_0036(), var33.id_0029(), var13, var57);
                             var39 = false;
-                            if (var40 != null && var40.method_17782() instanceof class_1309 var41 && this.id_4830.id_7746(var41, var7)) {
+                            if (var40 != null && var40.getEntity() instanceof LivingEntity var41 && this.id_4830.id_7746(var41, var7)) {
                                 double var66 = this.id_7717(var41);
-                                class_238 var44 = var41.method_5829();
-                                if (id_4449.id_0578(mc.field_1724, var44) <= var66) {
+                                Box var44 = var41.getBoundingBox();
+                                if (id_4449.id_0578(mc.player, var44) <= var66) {
                                     var62 = var41;
                                     var63 = var44;
                                     var37 = var66;
@@ -1041,11 +1041,11 @@ public class AuraModule extends ModuleBase {
                             }
                         }
 
-                        class_1309 var64 = var62;
+                        LivingEntity var64 = var62;
                         Runnable var65 = this.id_7708() ? () -> this.id_0225(var64) : null;
                         boolean var67 = this.id_0492
                             .id_4447(
-                                mc.field_1724,
+                                mc.player,
                                 var64,
                                 var63,
                                 var33.id_0036(),
@@ -1074,10 +1074,10 @@ public class AuraModule extends ModuleBase {
                         }
                     } else {
                         this.id_0186();
-                        this.id_0492.id_4445(mc.field_1724);
+                        this.id_0492.id_4445(mc.player);
                     }
                 } else if (var3) {
-                    this.id_0492.id_4445(mc.field_1724);
+                    this.id_0492.id_4445(mc.player);
                 }
 
                 Moondlc.getInstance().getTargetManager().id_7747(this.id_0491);

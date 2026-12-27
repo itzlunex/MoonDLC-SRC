@@ -5,28 +5,28 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_1799;
-import net.minecraft.class_243;
-import net.minecraft.class_332;
-import net.minecraft.class_3532;
-import net.minecraft.class_408;
-import net.minecraft.class_4587;
-import net.minecraft.class_490;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
 
 public class Cls_304 extends Cls_248 {
-    private class_1309 id_5625;
-    private class_332 id_5626;
+    private LivingEntity id_5625;
+    private DrawContext id_5626;
     private float id_5627;
     private float id_5628;
     private float id_5629;
     private float id_5630;
     private final List<Cls_179> id_2439 = new ArrayList<>();
-    private class_1309 id_5631;
+    private LivingEntity id_5631;
     private float Cls_265 = -1.0F;
     private boolean id_0909;
     private float id_5632;
@@ -54,8 +54,8 @@ public class Cls_304 extends Cls_248 {
     }
 
     private void id_5639(
-        class_4587 var1,
-        class_1657 var2,
+        MatrixStack var1,
+        PlayerEntity var2,
         int var3,
         int var4,
         float var5,
@@ -75,10 +75,10 @@ public class Cls_304 extends Cls_248 {
             float var17 = this.id_5640(var13);
             float var18 = 0.72F + var17 * 0.28F;
             float var19 = (1.0F - var17) * 5.0F;
-            var1.method_22903();
-            var1.method_46416(var15, var16 + var19, 0.0F);
-            var1.method_22905(var18, var18, 1.0F);
-            var1.method_46416(-var15, -var16, 0.0F);
+            var1.push();
+            var1.translate(var15, var16 + var19, 0.0F);
+            var1.scale(var18, var18, 1.0F);
+            var1.translate(-var15, -var16, 0.0F);
             Cls_373.id_4282(var1, var5, var6, var7, var8, var14, 4.0F);
             Cls_373.Cls_550(var1, var5, var6, var7, var8, 4.0F, 0.24F, var14);
             float var20 = var5 + var11;
@@ -88,13 +88,13 @@ public class Cls_304 extends Cls_248 {
                 var20 += var9 + var10;
             }
 
-            var1.method_22909();
+            var1.pop();
         }
     }
 
-    private float id_3432(class_1309 var1) {
-        float var2 = Math.max(1.0F, var1.method_6063());
-        return class_3532.method_15363(var1.method_6067() / var2, 0.0F, 1.0F);
+    private float id_3432(LivingEntity var1) {
+        float var2 = Math.max(1.0F, var1.getMaxHealth());
+        return MathHelper.clamp(var1.getAbsorptionAmount() / var2, 0.0F, 1.0F);
     }
 
     private void id_5643(float var1, float var2) {
@@ -117,26 +117,26 @@ public class Cls_304 extends Cls_248 {
         return new Vector2f(var1 + 17.5F, var2 + 17.5F);
     }
 
-    private void id_5644(float var1, float var2, int var3, class_1309 var4) {
+    private void id_5644(float var1, float var2, int var3, LivingEntity var4) {
         if (this.id_5626 != null) {
             Quaternionf var5 = new Quaternionf().rotateZ(3.1415927F);
             var5.mul(new Quaternionf().rotateX(-0.5235988F));
-            float var6 = var4.field_6283;
-            float var7 = var4.method_36454();
-            float var8 = var4.method_36455();
-            float var9 = var4.field_6259;
-            float var10 = var4.field_6241;
-            var4.field_6283 = 180.0F;
-            var4.method_36456(180.0F);
-            var4.method_36457(0.0F);
-            var4.field_6241 = 180.0F;
-            var4.field_6259 = 180.0F;
-            class_490.method_48472(this.id_5626, var1, var2, var3, new Vector3f(0.0F, 0.0F, 0.0F), var5, null, var4);
-            var4.field_6283 = var6;
-            var4.method_36456(var7);
-            var4.method_36457(var8);
-            var4.field_6259 = var9;
-            var4.field_6241 = var10;
+            float var6 = var4.bodyYaw;
+            float var7 = var4.getYaw();
+            float var8 = var4.getPitch();
+            float var9 = var4.prevHeadYaw;
+            float var10 = var4.headYaw;
+            var4.bodyYaw = 180.0F;
+            var4.setYaw(180.0F);
+            var4.setPitch(0.0F);
+            var4.headYaw = 180.0F;
+            var4.prevHeadYaw = 180.0F;
+            InventoryScreen.drawEntity(this.id_5626, var1, var2, var3, new Vector3f(0.0F, 0.0F, 0.0F), var5, null, var4);
+            var4.bodyYaw = var6;
+            var4.setYaw(var7);
+            var4.setPitch(var8);
+            var4.prevHeadYaw = var9;
+            var4.headYaw = var10;
         }
     }
 
@@ -149,31 +149,31 @@ public class Cls_304 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
     }
 
-    private void id_5645(class_4587 var1, class_1309 var2, float var3, float var4, float var5, float var6) {
-        var1.method_22903();
-        if (var2 != null && var2.field_6235 > 0) {
-            float var7 = (var2.field_6235 - this.id_5627) / 10.0F;
+    private void id_5645(MatrixStack var1, LivingEntity var2, float var3, float var4, float var5, float var6) {
+        var1.push();
+        if (var2 != null && var2.hurtTime > 0) {
+            float var7 = (var2.hurtTime - this.id_5627) / 10.0F;
             if (var7 > 0.0F) {
-                float var8 = class_3532.method_15374(var7 * 3.1415927F * 2.0F) * 4.0F;
-                var1.method_46416(var3 + var5 / 2.0F, var4 + var5 / 2.0F, 0.0F);
-                var1.method_22907(new Quaternionf().rotateZ((float)Math.toRadians(var8)));
-                float var9 = 1.0F + class_3532.method_15374(var7 * 3.1415927F) * 0.05F;
-                var1.method_22905(var9, var9, 1.0F);
-                var1.method_46416(-(var3 + var5 / 2.0F), -(var4 + var5 / 2.0F), 0.0F);
+                float var8 = MathHelper.sin(var7 * 3.1415927F * 2.0F) * 4.0F;
+                var1.translate(var3 + var5 / 2.0F, var4 + var5 / 2.0F, 0.0F);
+                var1.multiply(new Quaternionf().rotateZ((float)Math.toRadians(var8)));
+                float var9 = 1.0F + MathHelper.sin(var7 * 3.1415927F) * 0.05F;
+                var1.scale(var9, var9, 1.0F);
+                var1.translate(-(var3 + var5 / 2.0F), -(var4 + var5 / 2.0F), 0.0F);
             }
         }
 
-        if (var2 instanceof class_1657 var10) {
-            int var11 = Math.min(140, var10.field_6235 * 16);
+        if (var2 instanceof PlayerEntity var10) {
+            int var11 = Math.min(140, var10.hurtTime * 16);
             Cls_058.id_1196.id_5646(var1, var10, var3, var4, var5, var5, 0.85F, 5.0F, new Color(255, 255 - var11, 255 - var11, Math.round(255.0F * var6)));
         } else {
             this.id_5644(var3 + var5 / 2.0F, var4 + var5 - 1.0F, Math.round(var5 / 1.55F), var2);
         }
 
-        var1.method_22909();
+        var1.pop();
     }
 
     private void id_5647(float var1, float var2, float var3) {
@@ -196,31 +196,31 @@ public class Cls_304 extends Cls_248 {
         }
     }
 
-    private float id_5648(class_1309 var1) {
-        return var1.method_6032() + var1.method_6067();
+    private float id_5648(LivingEntity var1) {
+        return var1.getHealth() + var1.getAbsorptionAmount();
     }
 
-    private void Cls_398(class_4587 var1, float var2, float var3, float var4, float var5, float var6) {
+    private void Cls_398(MatrixStack var1, float var2, float var3, float var4, float var5, float var6) {
         Cls_373.id_4282(var1, var2, var3, var4, var5, var6, 7.0F);
         Cls_373.Cls_550(var1, var2, var3, var4, var5, 7.0F, 0.24F, var6);
     }
 
-    private Vector2f id_5649(class_1309 var1, float var2) {
-        if (HUDModule.id_1874().Cls_600.id_0195() && var1 != null && var1 != mc.field_1724) {
-            double var3 = Cls_798.id_1130(var1.field_6014, var1.method_23317(), this.id_5627);
-            double var5 = Cls_798.id_1130(var1.field_6036, var1.method_23318(), this.id_5627) + var1.method_17682() * 0.55;
-            double var7 = Cls_798.id_1130(var1.field_5969, var1.method_23321(), this.id_5627);
-            double var9 = Math.max(0.28, var1.method_17681() * 0.5);
+    private Vector2f id_5649(LivingEntity var1, float var2) {
+        if (HUDModule.id_1874().Cls_600.id_0195() && var1 != null && var1 != mc.player) {
+            double var3 = Cls_798.id_1130(var1.prevX, var1.getX(), this.id_5627);
+            double var5 = Cls_798.id_1130(var1.prevY, var1.getY(), this.id_5627) + var1.getHeight() * 0.55;
+            double var7 = Cls_798.id_1130(var1.prevZ, var1.getZ(), this.id_5627);
+            double var9 = Math.max(0.28, var1.getWidth() * 0.5);
             Cls_602.id_1060();
 
             try {
-                Vector2f var11 = Cls_602.FlameHandsModule(new class_243(var3, var5, var7));
+                Vector2f var11 = Cls_602.FlameHandsModule(new Vec3d(var3, var5, var7));
                 if (var11.x == 3.4028235E38F) {
                     return null;
                 }
 
-                Vector2f var12 = Cls_602.FlameHandsModule(new class_243(var3 + var9, var5, var7));
-                Vector2f var13 = Cls_602.FlameHandsModule(new class_243(var3 - var9, var5, var7));
+                Vector2f var12 = Cls_602.FlameHandsModule(new Vec3d(var3 + var9, var5, var7));
+                Vector2f var13 = Cls_602.FlameHandsModule(new Vec3d(var3 - var9, var5, var7));
                 float var14 = var11.x;
                 if (var12.x != 3.4028235E38F) {
                     var14 = Math.max(var14, var12.x);
@@ -243,15 +243,15 @@ public class Cls_304 extends Cls_248 {
         this.id_5650(var1.matrixStack());
     }
 
-    private void id_5650(class_4587 var1) {
-        class_1309 var2 = this.id_5651();
+    private void id_5650(MatrixStack var1) {
+        LivingEntity var2 = this.id_5651();
         if (var2 != null) {
             this.id_5625 = var2;
         }
 
         float var3 = this.id_1773();
         float var4 = this.id_1775(var2 != null, var3);
-        boolean var5 = var2 != null && var2 instanceof class_1657 && HUDModule.id_1874().Cls_643.id_0195();
+        boolean var5 = var2 != null && var2 instanceof PlayerEntity && HUDModule.id_1874().Cls_643.id_0195();
         this.id_5630 = this.id_1776(this.id_5630, var5 ? 1.0F : 0.0F, var3, var5 ? 14.0F : 28.0F);
         if (this.id_0232() && this.id_5625 != null) {
             float var6 = this.id_1778(this.id_1768().getX());
@@ -262,15 +262,15 @@ public class Cls_304 extends Cls_248 {
                 var7 = var8.y;
             }
 
-            var1.method_22903();
+            var1.push();
             float var9 = 0.92F + 0.08F * var4;
-            var1.method_46416(var6 + 56.0F, var7 + 18.0F, 0.0F);
-            var1.method_22905(var9, var9, 1.0F);
-            var1.method_46416(-(var6 + 56.0F), -(var7 + 18.0F), 0.0F);
+            var1.translate(var6 + 56.0F, var7 + 18.0F, 0.0F);
+            var1.scale(var9, var9, 1.0F);
+            var1.translate(-(var6 + 56.0F), -(var7 + 18.0F), 0.0F);
             Vector2f var10 = this.Cls_340(var6, var7);
             this.id_5652(this.id_5625, var10.x, var10.y, var3, var2 != null);
             this.id_1744(var1, this.id_5625, var6, var7, var4, var3);
-            var1.method_22909();
+            var1.pop();
             this.id_1768().setWidth(112.0F);
             this.id_1768().setHeight(36.0F);
         } else {
@@ -282,16 +282,16 @@ public class Cls_304 extends Cls_248 {
         }
     }
 
-    private class_1309 id_5651() {
-        class_1309 var1 = Cls_052.id_1118();
+    private LivingEntity id_5651() {
+        LivingEntity var1 = Cls_052.id_1118();
         if (var1 != null) {
             return var1;
         } else {
-            return mc.field_1755 instanceof class_408 ? mc.field_1724 : null;
+            return mc.currentScreen instanceof ChatScreen ? mc.player : null;
         }
     }
 
-    private void id_5652(class_1309 var1, float var2, float var3, float var4, boolean var5) {
+    private void id_5652(LivingEntity var1, float var2, float var3, float var4, boolean var5) {
         if (var1 == null) {
             this.id_5631 = null;
             this.Cls_265 = -1.0F;
@@ -319,7 +319,7 @@ public class Cls_304 extends Cls_248 {
         }
     }
 
-    private void id_1744(class_4587 var1, class_1309 var2, float var3, float var4, float var5, float var6) {
+    private void id_1744(MatrixStack var1, LivingEntity var2, float var3, float var4, float var5, float var6) {
         float var7 = 112.0F;
         float var8 = 36.0F;
         this.Cls_398(var1, var3, var4, var7, var8, var5);
@@ -331,12 +331,12 @@ public class Cls_304 extends Cls_248 {
         float var11 = var4 + 24.0F * (1.0F - this.id_5635) + 6.5F * this.id_5635;
         this.id_5654(var1, var2, var9, var10, var7 - 40.0F, 7.2F, var5);
         this.id_5655(var1, var2, var9, var11, var7 - 42.0F, 4.5F, var5, false);
-        if (var2 instanceof class_1657 var12 && this.id_5630 > 0.01F) {
+        if (var2 instanceof PlayerEntity var12 && this.id_5630 > 0.01F) {
             this.id_5656(var1, var12, var3, var4, var7, var5, this.id_5630, var6);
         }
     }
 
-    private void id_5653(class_4587 var1, float var2) {
+    private void id_5653(MatrixStack var1, float var2) {
         if (!this.id_2439.isEmpty()) {
             Color var3 = Cls_217.id_1905();
 
@@ -357,16 +357,16 @@ public class Cls_304 extends Cls_248 {
         }
     }
 
-    private void id_5654(class_4587 var1, class_1309 var2, float var3, float var4, float var5, float var6, float var7) {
-        String var8 = this.id_1785(this.Cls_574(), var2.method_5477().getString(), var6, var5);
+    private void id_5654(MatrixStack var1, LivingEntity var2, float var3, float var4, float var5, float var6, float var7) {
+        String var8 = this.id_1785(this.Cls_574(), var2.getName().getString(), var6, var5);
         this.Cls_574().id_1789(var1, var8, var3, var4, var6, Cls_373.id_1788(var7), 0.0F);
-        String var9 = "Distance: " + String.format("%.1f", mc.field_1724.method_5739(var2));
+        String var9 = "Distance: " + String.format("%.1f", mc.player.distanceTo(var2));
         this.id_1786().id_1789(var1, this.id_1785(this.id_1786(), var9, 6.0F, var5), var3, var4 + 9.2F, 6.0F, Cls_373.id_5657(0.82F * var7), 0.0F);
     }
 
-    private float id_5658(class_1309 var1) {
-        float var2 = Math.max(1.0F, var1.method_6063());
-        return class_3532.method_15363(this.id_5648(var1) / var2, 0.0F, 1.0F);
+    private float id_5658(LivingEntity var1) {
+        float var2 = Math.max(1.0F, var1.getMaxHealth());
+        return MathHelper.clamp(this.id_5648(var1) / var2, 0.0F, 1.0F);
     }
 
     private void id_2274(Float var1) {
@@ -374,7 +374,7 @@ public class Cls_304 extends Cls_248 {
         Cls_133.id_1797().id_1798();
     }
 
-    private void id_5655(class_4587 var1, class_1309 var2, float var3, float var4, float var5, float var6, float var7, boolean var8) {
+    private void id_5655(MatrixStack var1, LivingEntity var2, float var3, float var4, float var5, float var6, float var7, boolean var8) {
         float var9 = this.id_5658(var2);
         float var10 = this.id_3432(var2);
         this.id_5628 = Cls_798.id_1903(this.id_5628, var9, 0.2F);
@@ -402,7 +402,7 @@ public class Cls_304 extends Cls_248 {
         }
     }
 
-    private void id_5656(class_4587 var1, class_1657 var2, float var3, float var4, float var5, float var6, float var7, float var8) {
+    private void id_5656(MatrixStack var1, PlayerEntity var2, float var3, float var4, float var5, float var6, float var7, float var8) {
         float var9 = 8.0F;
         float var10 = 1.5F;
         float var11 = 2.0F;
@@ -430,28 +430,28 @@ public class Cls_304 extends Cls_248 {
         return var1 * var1 * (3.0F - 2.0F * var1);
     }
 
-    private void id_5641(class_1799 var1, class_4587 var2, float var3, float var4, float var5, float var6) {
-        if (var1.method_7960()) {
+    private void id_5641(ItemStack var1, MatrixStack var2, float var3, float var4, float var5, float var6) {
+        if (var1.isEmpty()) {
             Color var14 = new Color(130, 130, 130, Math.round(180.0F * var6));
             Cls_058.id_1192.id_4074(var2, var3 + 1.5F, var4 + 1.5F, var3 + var5 - 1.5F, var4 + var5 - 1.5F, var14, 0.8F);
             Cls_058.id_1192.id_4074(var2, var3 + var5 - 1.5F, var4 + 1.5F, var3 + 1.5F, var4 + var5 - 1.5F, var14, 0.8F);
         } else if (this.id_5626 != null) {
             float var7 = var5 / 16.0F;
-            class_4587 var8 = this.id_5626.method_51448();
-            var8.method_22903();
-            var8.method_46416(var3, var4, 0.0F);
-            var8.method_22905(var7, var7, 1.0F);
+            MatrixStack var8 = this.id_5626.getMatrices();
+            var8.push();
+            var8.translate(var3, var4, 0.0F);
+            var8.scale(var7, var7, 1.0F);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var6);
-            this.id_5626.method_51427(var1, 0, 0);
+            this.id_5626.drawItem(var1, 0, 0);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            var8.method_22909();
-            if (var1.method_7963()) {
-                float var9 = 1.0F - (float)var1.method_7919() / var1.method_7936();
+            var8.pop();
+            if (var1.isDamageable()) {
+                float var9 = 1.0F - (float)var1.getDamage() / var1.getMaxDamage();
                 float var10 = var5;
                 float var11 = 1.0F;
                 float var12 = var4 + var5 + 0.5F;
                 Cls_058.id_1192.id_1790(var8, var3, var12, var10, var11, 0.5F, new Color(20, 20, 20, Math.round(200.0F * var6)));
-                int var13 = class_3532.method_15369(var9 / 3.0F, 1.0F, 1.0F);
+                int var13 = MathHelper.hsvToRgb(var9 / 3.0F, 1.0F, 1.0F);
                 Cls_058.id_1192
                     .id_1790(
                         var8, var3, var12, var10 * var9, var11, 0.5F, new Color(var13 >> 16 & 0xFF, var13 >> 8 & 0xFF, var13 & 0xFF, Math.round(255.0F * var6))
@@ -460,17 +460,17 @@ public class Cls_304 extends Cls_248 {
         }
     }
 
-    private class_1799 id_5642(class_1657 var1, int var2) {
+    private ItemStack id_5642(PlayerEntity var1, int var2) {
         if (var2 == 0) {
-            return var1.method_6047();
+            return var1.getMainHandStack();
         }
 
         if (var2 == 1) {
-            return var1.method_6079();
+            return var1.getOffHandStack();
         }
 
         int var3 = 5 - var2;
-        return var3 >= 0 && var3 < var1.method_31548().field_7548.size() ? (class_1799)var1.method_31548().field_7548.get(var3) : class_1799.field_8037;
+        return var3 >= 0 && var3 < var1.getInventory().armor.size() ? (ItemStack)var1.getInventory().armor.get(var3) : ItemStack.EMPTY;
     }
 
     private void id_2031(float var1, float var2) {

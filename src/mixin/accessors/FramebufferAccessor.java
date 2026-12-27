@@ -1,14 +1,14 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_276;
+import net.minecraft.client.gl.Framebuffer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(class_276.class)
+@Mixin(Framebuffer.class)
 public interface FramebufferAccessor {
-    @Accessor("field_1474")
+    @Accessor("depthAttachment")
     int getDepthAttachment();
 
-    @Accessor("field_1474")
+    @Accessor("depthAttachment")
     void setDepthAttachment(int var1);
 }

@@ -34,11 +34,11 @@ public class Cls_685 {
         float var4 = var3 + 32.0F;
         this.id_1960.id_0254(Cls_546.id_2327);
         this.id_1960.id_0252(300L);
-        float var5 = var1.method_51421() / 2.0F - var4 / 2.0F;
-        float var6 = var1.method_51443() - 90.0F - this.id_1960.id_0255(var2);
+        float var5 = var1.getScaledWindowWidth() / 2.0F - var4 / 2.0F;
+        float var6 = var1.getScaledWindowHeight() - 90.0F - this.id_1960.id_0255(var2);
         float var7 = 26.0F;
         int var8 = (int)(255.0F * this.id_5226.id_0228());
-        Cls_653.id_2367(var1.method_51448(), var5 + var4 / 2.0F, var6 + 12.0F + var7 / 2.0F, 0.5F + 0.5F * this.id_5226.id_0228());
+        Cls_653.id_2367(var1.getMatrices(), var5 + var4 / 2.0F, var6 + 12.0F + var7 / 2.0F, 0.5F + 0.5F * this.id_5226.id_0228());
         if (Cls_645.id_2371()) {
             var1.drawLiquidGlass(var5, var6, var4, var7, 7.0F, 0.08F, Cls_691.all(7.0F), Cls_349.Cls_121.id_0249(255.0F * this.id_5226.id_0228() * Cls_645.id_2366()));
             var1.drawSquircle(var5, var6, var4, var7, 7.0F, Cls_691.all(7.0F), Cls_312.id_2365().id_0249(255.0F * (0.8F - 0.6F * Cls_645.id_2366()) * this.id_5226.id_0228()));
@@ -60,7 +60,7 @@ public class Cls_685 {
         );
         var1.drawText(Cls_295.id_1147.id_1295(7.0F), this.id_10265, var5 + 27.0F, var6 + 7.0F, Cls_349.Cls_121.id_0249(var8));
         var1.drawText(Cls_295.id_2372.id_1295(6.0F), this.id_10266, var5 + 27.0F, var6 + 15.0F, Cls_349.Cls_121.id_0249(var8));
-        Cls_653.id_0257(var1.method_51448());
+        Cls_653.id_0257(var1.getMatrices());
     }
 
     public Cls_447 id_5699() {

@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Locale;
 import java.util.function.Consumer;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 
 public final class Cls_379 {
     private final Cls_209 id_6473 = Cls_209.id_4223();
@@ -120,7 +120,7 @@ public final class Cls_379 {
         return var0.equals(var1);
     }
 
-    private static void id_6489(class_2561 var0) {
+    private static void id_6489(Text var0) {
         id_0847.id_0848(var0);
     }
 
@@ -145,8 +145,8 @@ public final class Cls_379 {
         throw null;
     }
 
-    private static class_2561 id_6311(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_6311(String var0) {
+        return Text.of(var0);
     }
 
     private static String[] fqrre435h3ej(String var0) {

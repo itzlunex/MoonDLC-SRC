@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
@@ -11,18 +11,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1684;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
-import net.minecraft.class_7833;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
@@ -71,7 +71,7 @@ public class PearlParticlesModule extends ModuleBase {
     private final Cls_214 id_1021 = new Cls_214(this, "Color Animation").id_0305(false);
     private final Map<Object, Object> id_1022 = new HashMap<>();
     private final List<Cls_233> id_1023 = new ArrayList<>();
-    private final class_2960 id_1024 = Moondlc.id("images/particles/bloom.png");
+    private final Identifier id_1024 = Moondlc.id("images/particles/bloom.png");
     private final Cls_255<Cls_024> id_1025 = this::id_1026;
     private final Cls_255<Cls_657> id_1027 = this::id_1028;
     private static final int id_1029 = -1867075831;
@@ -94,7 +94,7 @@ public class PearlParticlesModule extends ModuleBase {
         this.id_1023.clear();
     }
 
-    private void id_1035(class_243 var1) {
+    private void id_1035(Vec3d var1) {
         if (!Cls_834.id_0021()) {
             id_1036();
         }
@@ -131,17 +131,17 @@ public class PearlParticlesModule extends ModuleBase {
     }
 
     private void id_1039() {
-        if (mc.field_1724 != null && mc.field_1687 != null) {
+        if (mc.player != null && mc.world != null) {
             this.id_1022.entrySet().removeIf(PearlParticlesModule::Cls_396);
 
-            for (class_1297 var2 : mc.field_1687.method_18112()) {
-                if (var2 instanceof class_1684 var3) {
-                    class_243 var4 = var3.method_19538();
-                    if (this.id_1022.containsKey(var3.method_5628())) {
+            for (Entity var2 : mc.world.getEntities()) {
+                if (var2 instanceof EnderPearlEntity var3) {
+                    Vec3d var4 = var3.getPos();
+                    if (this.id_1022.containsKey(var3.getId())) {
                         this.id_1035(var4);
                     }
 
-                    this.id_1022.put(var3.method_5628(), var4);
+                    this.id_1022.put(var3.getId(), var4);
                 }
             }
 
@@ -164,14 +164,14 @@ public class PearlParticlesModule extends ModuleBase {
 
     private void id_1040(Cls_657 var1) {
         if (!this.id_1023.isEmpty()) {
-            class_243 var2 = mc.field_1773.method_19418().method_19326();
+            Vec3d var2 = mc.gameRenderer.getCamera().getPos();
             float var3 = var1.id_0333();
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(class_4535.SRC_ALPHA, class_4534.ONE);
+            RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, DstFactor.ONE);
             RenderSystem.enableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
-            RenderSystem.setShader(class_10142.field_53880);
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
             RenderSystem.setShaderTexture(0, this.id_1024);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
@@ -200,36 +200,36 @@ public class PearlParticlesModule extends ModuleBase {
         }
     }
 
-    private void id_1041(class_4587 var1, Cls_233 var2, class_243 var3, float var4) {
-        double var5 = this.id_1042(var2.id_1043, var2.id_1044, var4) - var3.field_1352;
-        double var7 = this.id_1042(var2.id_1045, var2.id_1046, var4) - var3.field_1351;
-        double var9 = this.id_1042(var2.id_1047, var2.id_1048, var4) - var3.field_1350;
+    private void id_1041(MatrixStack var1, Cls_233 var2, Vec3d var3, float var4) {
+        double var5 = this.id_1042(var2.id_1043, var2.id_1044, var4) - var3.x;
+        double var7 = this.id_1042(var2.id_1045, var2.id_1046, var4) - var3.y;
+        double var9 = this.id_1042(var2.id_1047, var2.id_1048, var4) - var3.z;
         float var11 = var2.id_1049();
         float var12 = (float)Math.pow(Math.max(0.0, 1.0 - var11), this.id_1020.id_0175());
         if (!(var12 <= 0.001F)) {
             Color var13 = this.id_1050(var2.id_1051, var12);
             float var14 = this.id_1016.id_0175();
             float var15 = var14 / 2.0F;
-            var1.method_22903();
-            var1.method_22904(var5, var7, var9);
-            var1.method_22907(class_7833.field_40716.rotationDegrees(-mc.field_1773.method_19418().method_19330()));
-            var1.method_22907(class_7833.field_40714.rotationDegrees(mc.field_1773.method_19418().method_19329()));
-            Matrix4f var16 = var1.method_23760().method_23761();
-            class_287 var17 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
-            var17.method_22918(var16, -var15, var15, 0.0F)
-                .method_22913(0.0F, 1.0F)
-                .method_1336(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            var17.method_22918(var16, var15, var15, 0.0F)
-                .method_22913(1.0F, 1.0F)
-                .method_1336(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            var17.method_22918(var16, var15, -var15, 0.0F)
-                .method_22913(1.0F, 0.0F)
-                .method_1336(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            var17.method_22918(var16, -var15, -var15, 0.0F)
-                .method_22913(0.0F, 0.0F)
-                .method_1336(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
-            class_286.method_43433(var17.method_60800());
-            var1.method_22909();
+            var1.push();
+            var1.translate(var5, var7, var9);
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-mc.gameRenderer.getCamera().getYaw()));
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(mc.gameRenderer.getCamera().getPitch()));
+            Matrix4f var16 = var1.peek().getPositionMatrix();
+            BufferBuilder var17 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+            var17.vertex(var16, -var15, var15, 0.0F)
+                .texture(0.0F, 1.0F)
+                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
+            var17.vertex(var16, var15, var15, 0.0F)
+                .texture(1.0F, 1.0F)
+                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
+            var17.vertex(var16, var15, -var15, 0.0F)
+                .texture(1.0F, 0.0F)
+                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
+            var17.vertex(var16, -var15, -var15, 0.0F)
+                .texture(0.0F, 0.0F)
+                .color(var13.getRed(), var13.getGreen(), var13.getBlue(), var13.getAlpha());
+            BufferRenderer.drawWithGlobalProgram(var17.end());
+            var1.pop();
         }
     }
 
@@ -259,7 +259,7 @@ public class PearlParticlesModule extends ModuleBase {
     }
 
     private static boolean Cls_396(Entry var0) {
-        return !(mc.field_1687.method_8469((Integer)var0.getKey()) instanceof class_1684);
+        return !(mc.world.getEntityById((Integer)var0.getKey()) instanceof EnderPearlEntity);
     }
 
     private static String[] id_1038(String var0) {

@@ -4,16 +4,16 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_1306;
-import net.minecraft.class_1921;
-import net.minecraft.class_243;
-import net.minecraft.class_2960;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_4597;
-import net.minecraft.class_4608;
-import net.minecraft.class_5498;
-import net.minecraft.class_7833;
+import net.minecraft.util.Arm;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.util.math.RotationAxis;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -114,18 +114,18 @@ public class FlameHandsModule extends ModuleBase {
         return id_7983;
     }
 
-    public void id_8000(class_1306 var1, class_4587 var2, class_4597 var3, int var4, boolean var5) {
-        if (this.id_0007() && mc.field_1724 != null && mc.field_1773 != null && mc.field_1773.method_19418() != null) {
-            if (mc.field_1690.method_31044() == class_5498.field_26664) {
-                boolean var6 = var1 == mc.field_1724.method_6068();
+    public void id_8000(Arm var1, MatrixStack var2, VertexConsumerProvider var3, int var4, boolean var5) {
+        if (this.id_0007() && mc.player != null && mc.gameRenderer != null && mc.gameRenderer.getCamera() != null) {
+            if (mc.options.getPerspective() == Perspective.FIRST_PERSON) {
+                boolean var6 = var1 == mc.player.getMainArm();
                 if (!var6 || this.id_4693.id_0343() != this.id_7985) {
                     if (var6 || this.id_4693.id_0343() != this.Cls_507) {
                         if (!this.id_4721.id_0179() || var5) {
                             long var7 = System.currentTimeMillis();
                             if (!this.id_1895.containsKey(var1)) {
                                 this.id_1895.put(var1, var7);
-                                this.id_7995.put(var1, mc.field_1773.method_19418().method_19330());
-                                this.id_6425.put(var1, mc.field_1773.method_19418().method_19329());
+                                this.id_7995.put(var1, mc.gameRenderer.getCamera().getYaw());
+                                this.id_6425.put(var1, mc.gameRenderer.getCamera().getPitch());
                             } else {
                                 long var9 = (Long)this.id_1895.get(var1);
                                 float var11 = (float)(var7 - var9) / 1000.0F;
@@ -138,8 +138,8 @@ public class FlameHandsModule extends ModuleBase {
                                     var11 = 0.001F;
                                 }
 
-                                float var12 = mc.field_1773.method_19418().method_19330();
-                                float var13 = mc.field_1773.method_19418().method_19329();
+                                float var12 = mc.gameRenderer.getCamera().getYaw();
+                                float var13 = mc.gameRenderer.getCamera().getPitch();
                                 float var14 = this.id_7995.getOrDefault(var1, var12);
                                 float var15 = this.id_6425.getOrDefault(var1, var13);
                                 float var16 = var12 - var14;
@@ -161,10 +161,10 @@ public class FlameHandsModule extends ModuleBase {
                                 float var22 = 0.0F;
                                 float var23 = 0.0F;
                                 float var24 = 0.0F;
-                                if (mc.field_1724 != null) {
-                                    class_243 var25 = mc.field_1724.method_18798();
-                                    Vector3f var26 = new Vector3f((float)var25.field_1352, (float)var25.field_1351, (float)var25.field_1350);
-                                    Quaternionf var27 = new Quaternionf(mc.field_1773.method_19418().method_23767()).conjugate();
+                                if (mc.player != null) {
+                                    Vec3d var25 = mc.player.getVelocity();
+                                    Vector3f var26 = new Vector3f((float)var25.x, (float)var25.y, (float)var25.z);
+                                    Quaternionf var27 = new Quaternionf(mc.gameRenderer.getCamera().getRotation()).conjugate();
                                     var26.rotate(var27);
                                     float var28 = this.id_5779.id_0175() * 0.15F;
                                     var22 = -var26.x * var28;
@@ -178,7 +178,7 @@ public class FlameHandsModule extends ModuleBase {
                                 float var54 = this.id_7992.id_0175() * 0.012F;
                                 float var29 = this.id_7993.id_0175() * 0.008F;
                                 float var30 = 0.86F;
-                                CopyOnWriteArrayList<id_1592> var31 = var1 == class_1306.field_6183 ? this.id_7994 : this.id_7148;
+                                CopyOnWriteArrayList<id_1592> var31 = var1 == Arm.RIGHT ? this.id_7994 : this.id_7148;
 
                                 for (id_1592 var33 : var31) {
                                     if (var33.id_8001(var11, var51, var52 + var54, var53, var30, var29)) {
@@ -218,47 +218,47 @@ public class FlameHandsModule extends ModuleBase {
 
                                 this.id_6653.put(var1, var35);
                                 if (!var31.isEmpty()) {
-                                    class_2960 var57 = this.id_7986.id_0343() == this.id_7987
+                                    Identifier var57 = this.id_7986.id_0343() == this.id_7987
                                         ? Moondlc.id("images/particles/bloom.png")
                                         : Moondlc.id("images/particles/glow.png");
-                                    class_4588 var58 = var3.getBuffer(class_1921.method_23580(var57));
-                                    Matrix4f var59 = var2.method_23760().method_23761();
+                                    VertexConsumer var58 = var3.getBuffer(RenderLayer.getEntityTranslucent(var57));
+                                    Matrix4f var59 = var2.peek().getPositionMatrix();
 
                                     for (id_1592 var61 : var31) {
                                         Vector4f var62 = new Vector4f(var61.Cls_628, var61.id_8003, var61.id_6581, 1.0F);
                                         var59.transform(var62);
-                                        var2.method_22903();
-                                        var2.method_34426();
-                                        var2.method_46416(var62.x, var62.y, var62.z);
-                                        var2.method_22907(class_7833.field_40718.rotationDegrees(var61.id_8004));
-                                        Matrix4f var63 = var2.method_23760().method_23761();
+                                        var2.push();
+                                        var2.loadIdentity();
+                                        var2.translate(var62.x, var62.y, var62.z);
+                                        var2.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var61.id_8004));
+                                        Matrix4f var63 = var2.peek().getPositionMatrix();
                                         Cls_349 var65 = this.id_8005(var61.id_8006(), var61.id_8007);
                                         float var66 = var61.id_4479 / 2.0F;
-                                        var58.method_22918(var63, -var66, var66, 0.0F)
-                                            .method_1336((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
-                                            .method_22913(0.0F, 1.0F)
-                                            .method_22922(class_4608.field_21444)
-                                            .method_60803(var4)
-                                            .method_22914(0.0F, 1.0F, 0.0F);
-                                        var58.method_22918(var63, var66, var66, 0.0F)
-                                            .method_1336((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
-                                            .method_22913(1.0F, 1.0F)
-                                            .method_22922(class_4608.field_21444)
-                                            .method_60803(var4)
-                                            .method_22914(0.0F, 1.0F, 0.0F);
-                                        var58.method_22918(var63, var66, -var66, 0.0F)
-                                            .method_1336((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
-                                            .method_22913(1.0F, 0.0F)
-                                            .method_22922(class_4608.field_21444)
-                                            .method_60803(var4)
-                                            .method_22914(0.0F, 1.0F, 0.0F);
-                                        var58.method_22918(var63, -var66, -var66, 0.0F)
-                                            .method_1336((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
-                                            .method_22913(0.0F, 0.0F)
-                                            .method_22922(class_4608.field_21444)
-                                            .method_60803(var4)
-                                            .method_22914(0.0F, 1.0F, 0.0F);
-                                        var2.method_22909();
+                                        var58.vertex(var63, -var66, var66, 0.0F)
+                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                            .texture(0.0F, 1.0F)
+                                            .overlay(OverlayTexture.DEFAULT_UV)
+                                            .light(var4)
+                                            .normal(0.0F, 1.0F, 0.0F);
+                                        var58.vertex(var63, var66, var66, 0.0F)
+                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                            .texture(1.0F, 1.0F)
+                                            .overlay(OverlayTexture.DEFAULT_UV)
+                                            .light(var4)
+                                            .normal(0.0F, 1.0F, 0.0F);
+                                        var58.vertex(var63, var66, -var66, 0.0F)
+                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                            .texture(1.0F, 0.0F)
+                                            .overlay(OverlayTexture.DEFAULT_UV)
+                                            .light(var4)
+                                            .normal(0.0F, 1.0F, 0.0F);
+                                        var58.vertex(var63, -var66, -var66, 0.0F)
+                                            .color((int)var65.id_0349(), (int)var65.id_0325(), (int)var65.id_0352(), (int)var65.id_0326())
+                                            .texture(0.0F, 0.0F)
+                                            .overlay(OverlayTexture.DEFAULT_UV)
+                                            .light(var4)
+                                            .normal(0.0F, 1.0F, 0.0F);
+                                        var2.pop();
                                     }
                                 }
                             }

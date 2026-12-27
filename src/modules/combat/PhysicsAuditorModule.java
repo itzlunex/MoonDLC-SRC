@@ -4,17 +4,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.class_1309;
-import net.minecraft.class_2561;
-import net.minecraft.class_2596;
-import net.minecraft.class_2824;
-import net.minecraft.class_2828;
-import net.minecraft.class_3414;
-import net.minecraft.class_3417;
-import net.minecraft.class_3419;
-import net.minecraft.class_3532;
-import net.minecraft.class_5250;
-import net.minecraft.class_746;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.text.Text;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.text.MutableText;
+import net.minecraft.client.network.ClientPlayerEntity;
 
 @ModuleInfo(name = "Physics Auditor", category = ModuleCategory.id_2772, desc = "Enterprise-grade real-time Polar AntiCheat & ML behavioral auditor for Aura debugging")
 public class PhysicsAuditorModule extends ModuleBase {
@@ -65,11 +65,11 @@ public class PhysicsAuditorModule extends ModuleBase {
     }
 
     private void id_5339(Cls_024 var1) {
-        class_746 var2 = mc.field_1724;
-        if (var2 != null && mc.field_1687 != null) {
+        ClientPlayerEntity var2 = mc.player;
+        if (var2 != null && mc.world != null) {
             if (!this.id_5336) {
-                this.id_5335 = var2.method_36454();
-                this.AnticheatDetectModule = var2.method_36455();
+                this.id_5335 = var2.getYaw();
+                this.AnticheatDetectModule = var2.getPitch();
                 this.id_5336 = true;
             }
 
@@ -81,15 +81,15 @@ public class PhysicsAuditorModule extends ModuleBase {
     }
 
     private void id_5340(Cls_729 var1) {
-        class_746 var2 = mc.field_1724;
-        if (var2 != null && mc.field_1687 != null && this.id_5336) {
-            class_2596 var3 = var1.id_2280();
+        ClientPlayerEntity var2 = mc.player;
+        if (var2 != null && mc.world != null && this.id_5336) {
+            Packet var3 = var1.id_2280();
             String var4 = this.id_4005.id_0343() != null ? this.id_4005.id_0343().getName() : "Polar Enterprise";
-            if (var3 instanceof class_2828 var5) {
-                if (var5.method_36172()) {
-                    float var6 = var5.method_12271(this.id_5335);
-                    float var7 = var5.method_12270(this.AnticheatDetectModule);
-                    float var8 = class_3532.method_15393(var6 - this.id_5335);
+            if (var3 instanceof PlayerMoveC2SPacket var5) {
+                if (var5.changesLook()) {
+                    float var6 = var5.getYaw(this.id_5335);
+                    float var7 = var5.getPitch(this.AnticheatDetectModule);
+                    float var8 = MathHelper.wrapDegrees(var6 - this.id_5335);
                     float var9 = var7 - this.AnticheatDetectModule;
                     if (this.id_5321.id_0179() || this.id_5322.id_0179()) {
                         List var10 = this.TracersModule.id_5350(var2, var8, var9, var4, false);
@@ -102,7 +102,7 @@ public class PhysicsAuditorModule extends ModuleBase {
                     }
 
                     if (this.id_3757.id_0179()) {
-                        class_1309 var18 = this.Cls_587();
+                        LivingEntity var18 = this.Cls_587();
                         List var11 = this.id_0830.id_3315(var2, var18, var6, var7, var8, var9, var4);
                         this.id_5351(var11);
                     }
@@ -117,7 +117,7 @@ public class PhysicsAuditorModule extends ModuleBase {
                 }
             }
 
-            if (var3 instanceof class_2824) {
+            if (var3 instanceof PlayerInteractEntityC2SPacket) {
                 this.TracersModule.id_5353(this.id_5335, this.AnticheatDetectModule);
                 this.id_0830.id_3314(this.id_5335);
                 if (this.id_5323.id_0179()) {
@@ -138,34 +138,34 @@ public class PhysicsAuditorModule extends ModuleBase {
             throw null;
         }
 
-        if (this.id_5329.id_0179() && mc.field_1724 != null && mc.field_1772 != null) {
+        if (this.id_5329.id_0179() && mc.player != null && mc.textRenderer != null) {
             Cls_721 var2 = var1.id_0821();
             int var3 = 6;
             int var4 = 50;
             int var5 = 210;
             int var6 = 138;
-            var2.method_25294(var3, var4, var3 + var5, var4 + var6, -804121574);
-            var2.method_25294(var3, var4, var3 + var5, var4 + 1, -11905688);
-            var2.method_25294(var3, var4, var3 + 1, var4 + var6, -11905688);
-            var2.method_25294(var3 + var5 - 1, var4, var3 + var5, var4 + var6, -11905688);
-            var2.method_25294(var3, var4 + var6 - 1, var3 + var5, var4 + var6, -11905688);
-            var2.method_51433(
-                mc.field_1772,
+            var2.fill(var3, var4, var3 + var5, var4 + var6, -804121574);
+            var2.fill(var3, var4, var3 + var5, var4 + 1, -11905688);
+            var2.fill(var3, var4, var3 + 1, var4 + var6, -11905688);
+            var2.fill(var3 + var5 - 1, var4, var3 + var5, var4 + var6, -11905688);
+            var2.fill(var3, var4 + var6 - 1, var3 + var5, var4 + var6, -11905688);
+            var2.drawText(
+                mc.textRenderer,
                 "§6[Polar ML Auditor] §7Telemetry",
                 var3 + 6,
                 var4 + 5,
                 16777215,
                 true
             );
-            var2.method_51433(
-                mc.field_1772,
+            var2.drawText(
+                mc.textRenderer,
                 "§8Profile: §f" + (this.id_4005.id_0343() != null ? this.id_4005.id_0343().getName() : "Polar"),
                 var3 + 120,
                 var4 + 5,
                 16777215,
                 true
             );
-            var2.method_25294(
+            var2.fill(
                 var3 + 4, var4 + (16), var3 + var5 - 4, var4 + -801809706 + 801809723, -13813944
             );
             int var7 = var4 + 556415562 + -556415541;
@@ -174,57 +174,57 @@ public class PhysicsAuditorModule extends ModuleBase {
             String var10 = var9 > 120.0F
                 ? "§c"
                 : (var9 > 80.0F ? "§e" : "§a");
-            var2.method_51433(mc.field_1772, "Angular Jerk (j):", var3 + (6), var7, 13421772, true);
-            var2.method_51433(
-                mc.field_1772, String.format("%s%.1f°/t²", var10, var9), var3 + (130), var7, 16777215, true
+            var2.drawText(mc.textRenderer, "Angular Jerk (j):", var3 + (6), var7, 13421772, true);
+            var2.drawText(
+                mc.textRenderer, String.format("%s%.1f°/t²", var10, var9), var3 + (130), var7, 16777215, true
             );
             var7 += var8;
             float var11 = this.TracersModule.id_4380;
             String var12 = var11 > 0.99F
                 ? "§c"
                 : (var11 > 0.97F ? "§e" : "§a");
-            var2.method_51433(
-                mc.field_1772,
+            var2.drawText(
+                mc.textRenderer,
                 "Bézier Linearity (R²):",
                 var3 + 6,
                 var7,
                 13421772,
                 true
             );
-            var2.method_51433(
-                mc.field_1772, String.format("%s%.4f", var12, var11), var3 + 130, var7, 16777215, true
+            var2.drawText(
+                mc.textRenderer, String.format("%s%.4f", var12, var11), var3 + 130, var7, 16777215, true
             );
             var7 += var8;
             float var13 = this.TracersModule.id_3314;
             String var14 = var13 < 0.15F
                 ? "§c"
                 : (var13 < 0.35F ? "§e" : "§a");
-            var2.method_51433(
-                mc.field_1772, "Post-Attack Ratio (R):", var3 + 6, var7, 13421772, true
+            var2.drawText(
+                mc.textRenderer, "Post-Attack Ratio (R):", var3 + 6, var7, 13421772, true
             );
-            var2.method_51433(
-                mc.field_1772, String.format("%s%.3f", var14, var13), var3 + 130, var7, 16777215, true
+            var2.drawText(
+                mc.textRenderer, String.format("%s%.3f", var14, var13), var3 + 130, var7, 16777215, true
             );
             var7 += var8;
             float var15 = this.id_5332.id_2068 * 100.0F;
             String var16 = var15 > 10.0F
                 ? "§c"
                 : (var15 > 5.0F ? "§e" : "§a");
-            var2.method_51433(mc.field_1772, "GCD Error (%):", var3 + (6), var7, 13421772, true);
-            var2.method_51433(mc.field_1772, String.format("%s%.1f%%", var16, var15), var3 + (130), var7, 16777215, true);
+            var2.drawText(mc.textRenderer, "GCD Error (%):", var3 + (6), var7, 13421772, true);
+            var2.drawText(mc.textRenderer, String.format("%s%.1f%%", var16, var15), var3 + (130), var7, 16777215, true);
             var7 += var8;
             float var17 = this.id_0830.Cls_340;
             String var18 = var17 > 2.8F ? "§c" : (var17 > 2.5F ? "§e" : "§a");
-            var2.method_51433(mc.field_1772, "Noise Entropy (H):", var3 + (6), var7, 13421772, true);
-            var2.method_51433(mc.field_1772, String.format("%s%.2f", var18, var17), var3 + (130), var7, 16777215, true);
+            var2.drawText(mc.textRenderer, "Noise Entropy (H):", var3 + (6), var7, 13421772, true);
+            var2.drawText(mc.textRenderer, String.format("%s%.2f", var18, var17), var3 + (130), var7, 16777215, true);
             var7 += var8;
             float var19 = this.id_0830.id_3303;
             String var20 = var19 < 0.025F
                 ? "§c"
                 : (var19 < 0.06F ? "§e" : "§a");
-            var2.method_51433(mc.field_1772, "Target Lock Var (σ²):", var3 + (6), var7, 13421772, true);
-            var2.method_51433(
-                mc.field_1772,
+            var2.drawText(mc.textRenderer, "Target Lock Var (σ²):", var3 + (6), var7, 13421772, true);
+            var2.drawText(
+                mc.textRenderer,
                 String.format("%s%.4f", var20, var19),
                 var3 + 130,
                 var7,
@@ -235,27 +235,27 @@ public class PhysicsAuditorModule extends ModuleBase {
             double var21 = this.id_5333.id_5202;
             double var23 = this.id_5333.id_2070;
             String var25 = var21 < -1.0 ? "§c" : (var21 < 0.0 ? "§e" : "§a");
-            var2.method_51433(
-                mc.field_1772, "Kurtosis / Skew:", var3 + 590895201 + -590895195, var7, 13421772, true
+            var2.drawText(
+                mc.textRenderer, "Kurtosis / Skew:", var3 + 590895201 + -590895195, var7, 13421772, true
             );
-            var2.method_51433(
-                mc.field_1772, String.format("%s%.2f §7/ §f%.2f", var25, var21, var23), var3 + (130), var7, 16777215, true
+            var2.drawText(
+                mc.textRenderer, String.format("%s%.2f §7/ §f%.2f", var25, var21, var23), var3 + (130), var7, 16777215, true
             );
             var7 += var8;
             long var26 = this.id_0072.id_1226;
             String var28 = var26 > 0L && var26 < (30L)
                 ? "§c"
                 : (var26 < (55L) && var26 > 0L ? "§e" : "§a");
-            var2.method_51433(mc.field_1772, "Bot-8 Delay (ms):", var3 + 6, var7, 13421772, true);
-            var2.method_51433(mc.field_1772, String.format("%s%dms", var28, var26), var3 + 1242248632 + -1242248502, var7, 16777215, true);
+            var2.drawText(mc.textRenderer, "Bot-8 Delay (ms):", var3 + 6, var7, 13421772, true);
+            var2.drawText(mc.textRenderer, String.format("%s%dms", var28, var26), var3 + 1242248632 + -1242248502, var7, 16777215, true);
             var7 += var8;
             double var29 = this.id_0072.id_5356;
             String var31 = var29 > 45.0
                 ? "§c"
                 : (var29 > 15.0 ? "§e" : "§a");
-            var2.method_51433(mc.field_1772, "Silent Move Angle:", var3 + (6), var7, 13421772, true);
-            var2.method_51433(
-                mc.field_1772,
+            var2.drawText(mc.textRenderer, "Silent Move Angle:", var3 + (6), var7, 13421772, true);
+            var2.drawText(
+                mc.textRenderer,
                 String.format("%s%.1f°", var31, var29),
                 var3 + (130),
                 var7,
@@ -282,7 +282,7 @@ public class PhysicsAuditorModule extends ModuleBase {
         throw null;
     }
 
-    private class_1309 Cls_587() {
+    private LivingEntity Cls_587() {
         AuraModule var1 = id_5362();
         return var1 != null && var1.id_0007() ? var1.id_4673() : null;
     }
@@ -303,8 +303,8 @@ public class PhysicsAuditorModule extends ModuleBase {
     }
 
     private void id_5345(String var1) {
-        if (mc.field_1724 != null) {
-            mc.field_1724.method_7353(id_5366("§8[§6PhysicsAuditor§8] §f" + var1), false);
+        if (mc.player != null) {
+            mc.player.sendMessage(id_5366("§8[§6PhysicsAuditor§8] §f" + var1), false);
         }
     }
 
@@ -319,20 +319,20 @@ public class PhysicsAuditorModule extends ModuleBase {
         Long var6 = (Long)this.id_5338.get(var5);
         if (var6 == null || var3 - var6 >= (1400L)) {
             this.id_5338.put(var5, var3);
-            if (this.id_5328.id_0179() && mc.field_1724 != null) {
+            if (this.id_5328.id_0179() && mc.player != null) {
                 String var7 = id_5368(var1, this.id_5330.id_0179());
-                id_3718(mc.field_1724, class_2561.method_43470(var7), false);
+                id_3718(mc.player, Text.literal(var7), false);
             }
 
-            if (this.id_0236.id_0179() && mc.field_1724 != null && mc.field_1687 != null) {
-                mc.field_1687
-                    .method_43128(
-                        mc.field_1724,
-                        mc.field_1724.method_23317(),
-                        mc.field_1724.method_23318(),
-                        id_5369(mc.field_1724),
-                        (class_3414)class_3417.field_14622.comp_349(),
-                        class_3419.field_15248,
+            if (this.id_0236.id_0179() && mc.player != null && mc.world != null) {
+                mc.world
+                    .playSound(
+                        mc.player,
+                        mc.player.getX(),
+                        mc.player.getY(),
+                        id_5369(mc.player),
+                        (SoundEvent)SoundEvents.BLOCK_NOTE_BLOCK_PLING.value(),
+                        SoundCategory.PLAYERS,
                         0.7F,
                         1.85F
                     );
@@ -400,20 +400,20 @@ public class PhysicsAuditorModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static double id_5369(class_746 var0) {
-        return var0.method_23321();
+    private static double id_5369(ClientPlayerEntity var0) {
+        return var0.getZ();
     }
 
     private static String id_5368(Cls_640 var0, boolean var1) {
         return var0.id_5373(var1);
     }
 
-    private static class_5250 id_5366(String var0) {
-        return class_2561.method_43470(var0);
+    private static MutableText id_5366(String var0) {
+        return Text.literal(var0);
     }
 
-    private static void id_3718(class_746 var0, class_2561 var1, boolean var2) {
-        var0.method_7353(var1, var2);
+    private static void id_3718(ClientPlayerEntity var0, Text var1, boolean var2) {
+        var0.sendMessage(var1, var2);
     }
 
     private static String[] sxt7msv1cd2z(String var0) {

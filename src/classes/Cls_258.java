@@ -2,15 +2,15 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.class_1044;
-import net.minecraft.class_2561;
-import net.minecraft.class_4588;
+import net.minecraft.client.texture.AbstractTexture;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.VertexConsumer;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
 public final class Cls_258 {
     private final String id_3371;
-    private final class_1044 id_5127;
+    private final AbstractTexture id_5127;
     private final Cls_837 id_5128;
     private final Cls_306 id_1061;
     private final Map id_4732;
@@ -27,7 +27,7 @@ public final class Cls_258 {
         return new Cls_258(name, null, new Cls_837(), null, new java.util.HashMap<>(), new java.util.HashMap<>());
     }
 
-    public Cls_258(String var1, class_1044 var2, Cls_837 var3, Cls_306 var4, Map var5, Map var6) {
+    public Cls_258(String var1, AbstractTexture var2, Cls_837 var3, Cls_306 var4, Map var5, Map var6) {
         this.id_3371 = var1;
         this.id_5127 = var2;
         this.id_5128 = var3;
@@ -133,8 +133,8 @@ public final class Cls_258 {
         return var0;
     }
 
-    private static int id_5148(class_1044 var0) {
-        return var0.method_4624();
+    private static int id_5148(AbstractTexture var0) {
+        return var0.getGlId();
     }
 
     private static boolean id_5149(NameProtectModule var0) {
@@ -151,7 +151,7 @@ public final class Cls_258 {
         return new String(var4);
     }
 
-    public float id_5150(class_2561 var1, float var2) {
+    public float id_5150(Text var1, float var2) {
         return this.id_4633(var1.getString(), var2);
     }
 
@@ -167,7 +167,7 @@ public final class Cls_258 {
         return id_5148(this.id_5127);
     }
 
-    public void id_2748(Matrix4f var1, class_4588 var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10) {
+    public void id_2748(Matrix4f var1, VertexConsumer var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10) {
         if (this.id_5127 == null) {
             return;
         }

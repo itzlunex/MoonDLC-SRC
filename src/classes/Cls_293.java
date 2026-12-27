@@ -2,11 +2,11 @@ package us.m0vy.moondlc.m0vyguard;
 
 import com.google.common.base.Supplier;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 
 public class Cls_293 implements Cls_595, Cls_144 {
     public static Supplier id_5504;
@@ -18,8 +18,8 @@ public class Cls_293 implements Cls_595, Cls_144 {
     private float id_5509 = 0.5F;
 
     public void id_5511() {
-        id_5507 = new Cls_826(class_2960.method_60655("moondlc", "kawase_down/data"));
-        id_5508 = new Cls_826(class_2960.method_60655("moondlc", "kawase_up/data"));
+        id_5507 = new Cls_826(Identifier.of("moondlc", "kawase_down/data"));
+        id_5508 = new Cls_826(Identifier.of("moondlc", "kawase_up/data"));
     }
 
     public void id_5512(float var1) {
@@ -36,16 +36,16 @@ public class Cls_293 implements Cls_595, Cls_144 {
 
     private void id_5513(float var1, float var2, float var3, float var4) {
         byte var5 = -1;
-        class_287 var6 = RenderSystem.renderThreadTesselator().method_60827(class_5596.field_27382, class_290.field_1575);
-        var6.method_22912(var1, var2, 0.0F).method_22913(0.0F, 1.0F).method_39415(var5);
-        var6.method_22912(var1, var2 + var4, 0.0F).method_22913(0.0F, 0.0F).method_39415(var5);
-        var6.method_22912(var1 + var3, var2 + var4, 0.0F).method_22913(1.0F, 0.0F).method_39415(var5);
-        var6.method_22912(var1 + var3, var2, 0.0F).method_22913(1.0F, 1.0F).method_39415(var5);
-        class_286.method_43433(var6.method_60800());
+        BufferBuilder var6 = RenderSystem.renderThreadTesselator().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
+        var6.vertex(var1, var2, 0.0F).texture(0.0F, 1.0F).color(var5);
+        var6.vertex(var1, var2 + var4, 0.0F).texture(0.0F, 0.0F).color(var5);
+        var6.vertex(var1 + var3, var2 + var4, 0.0F).texture(1.0F, 0.0F).color(var5);
+        var6.vertex(var1 + var3, var2, 0.0F).texture(1.0F, 1.0F).color(var5);
+        BufferRenderer.drawWithGlobalProgram(var6.end());
     }
 
     public static int id_5514() {
-        return ((Cls_788)id_5505.get()).method_30277();
+        return ((Cls_788)id_5505.get()).getColorAttachment();
     }
 
     private static Cls_788 id_5510() {
@@ -81,22 +81,22 @@ public class Cls_293 implements Cls_595, Cls_144 {
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 id_5507.id_2890();
-                id_5507.id_5516(this.id_4395, mc.method_1522().field_1482, mc.method_1522().field_1481);
+                id_5507.id_5516(this.id_4395, mc.getFramebuffer().textureWidth, mc.getFramebuffer().textureHeight);
                 var3.setup();
-                mc.method_1522().method_35610();
-                RenderSystem.setShaderTexture(0, mc.method_1522().method_30277());
-                this.id_5513(0.0F, 0.0F, id_2837.method_4486(), id_2837.method_4502());
+                mc.getFramebuffer().beginRead();
+                RenderSystem.setShaderTexture(0, mc.getFramebuffer().getColorAttachment());
+                this.id_5513(0.0F, 0.0F, id_2837.getScaledWidth(), id_2837.getScaledHeight());
                 var3.stop();
                 Cls_788[] var5 = new Cls_788[]{var3, var4};
 
                 for (int var7 = 1; var7 < 3; var7++) {
                     int var8 = var7 % 2;
                     var5[var8].setup();
-                    var5[(var8 + 1) % 2].method_35610();
-                    RenderSystem.setShaderTexture(0, var5[(var8 + 1) % 2].method_30277());
-                    id_5507.id_5516(this.id_4395, var5[(var8 + 1) % 2].field_1482, var5[(var8 + 1) % 2].field_1481);
-                    this.id_5513(0.0F, 0.0F, id_2837.method_4486(), id_2837.method_4502());
-                    var5[(var8 + 1) % 2].method_1242();
+                    var5[(var8 + 1) % 2].beginRead();
+                    RenderSystem.setShaderTexture(0, var5[(var8 + 1) % 2].getColorAttachment());
+                    id_5507.id_5516(this.id_4395, var5[(var8 + 1) % 2].textureWidth, var5[(var8 + 1) % 2].textureHeight);
+                    this.id_5513(0.0F, 0.0F, id_2837.getScaledWidth(), id_2837.getScaledHeight());
+                    var5[(var8 + 1) % 2].endRead();
                     var5[var8].stop();
                 }
 
@@ -105,16 +105,16 @@ public class Cls_293 implements Cls_595, Cls_144 {
                 for (int var9 = 0; var9 < 3; var9++) {
                     int var10 = var9 % 2;
                     var5[(var10 + 1) % 2].setup();
-                    var5[var10].method_35610();
-                    RenderSystem.setShaderTexture(0, var5[var10].method_30277());
-                    id_5508.id_5516(this.id_4395, var5[var10].field_1482, var5[var10].field_1481);
-                    this.id_5513(0.0F, 0.0F, id_2837.method_4486(), id_2837.method_4502());
-                    var5[var10].method_1242();
+                    var5[var10].beginRead();
+                    RenderSystem.setShaderTexture(0, var5[var10].getColorAttachment());
+                    id_5508.id_5516(this.id_4395, var5[var10].textureWidth, var5[var10].textureHeight);
+                    this.id_5513(0.0F, 0.0F, id_2837.getScaledWidth(), id_2837.getScaledHeight());
+                    var5[var10].endRead();
                     var5[var10].stop();
                 }
 
-                mc.method_1522().method_1242();
-                mc.method_1522().method_1235(true);
+                mc.getFramebuffer().endRead();
+                mc.getFramebuffer().beginWrite(true);
                 RenderSystem.setShaderTexture(0, 0);
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();

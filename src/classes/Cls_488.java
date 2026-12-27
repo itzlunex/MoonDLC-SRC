@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1921;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_488 {
     public final TotemAnimationModule id_8297;
@@ -20,7 +20,7 @@ public final class Cls_488 {
     }
 
     private static int id_3415(int var0, int var1, int var2) {
-        return class_3532.method_15340(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static Cls_349 id_8302(Cls_208 var0) {
@@ -106,7 +106,7 @@ public final class Cls_488 {
         return id_8322(this.id_8297);
     }
 
-    public class_1921 id_8323(class_2960 var1, class_1921 var2) {
+    public RenderLayer id_8323(Identifier var1, RenderLayer var2) {
         if (var1 == null) {
             return var2;
         } else {
@@ -119,7 +119,7 @@ public final class Cls_488 {
     }
 
     public int id_0787() {
-        return class_3532.method_15340(Math.round(id_8324(this.id_8297.id_6000) * this.id_8299), 0, 255);
+        return MathHelper.clamp(Math.round(id_8324(this.id_8297.id_6000) * this.id_8299), 0, 255);
     }
 
     public Cls_349 id_0793() {
@@ -147,7 +147,7 @@ public final class Cls_488 {
             Cls_834.id_0022();
         }
 
-        return class_3532.method_15340(Math.round(id_8317(this.id_8297.id_8308) * this.id_8299), 0, 255);
+        return MathHelper.clamp(Math.round(id_8317(this.id_8297.id_8308) * this.id_8299), 0, 255);
     }
 
     public int id_0761() {

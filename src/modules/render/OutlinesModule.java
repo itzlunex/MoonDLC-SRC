@@ -2,19 +2,19 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.HashSet;
 import java.util.Set;
-import net.minecraft.class_10151;
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_2561;
-import net.minecraft.class_279;
-import net.minecraft.class_2960;
-import net.minecraft.class_9960;
+import net.minecraft.client.gl.ShaderLoader;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.client.gl.PostEffectProcessor;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.render.DefaultFramebufferSet;
 import us.movy.moondlc.Moondlc;
 
 @ModuleInfo(name = "Outlines", category = ModuleCategory.Cls_213, desc = "Player outlines and shader glow ESP effects")
 public class OutlinesModule extends ModuleBase {
     private static OutlinesModule id_5771;
-    private static class_2960 id_7335 = class_2960.method_60654("entity_outline");
+    private static Identifier id_7335 = Identifier.of("entity_outline");
     private static final float id_7336 = 0.2F;
     private final Cls_575 id_7337 = new Cls_575(this, "Mode");
     private final Cls_743 id_4995 = new Cls_743(this.id_7337, "Outline");
@@ -102,7 +102,7 @@ public class OutlinesModule extends ModuleBase {
 
         this.id_7358.clear();
         this.id_7359 = false;
-        if (mc.field_1687 != null && mc.field_1724 != null) {
+        if (mc.world != null && mc.player != null) {
             if (this.id_7337.id_0343() == this.id_4995) {
                 id_7366(this);
             } else {
@@ -115,8 +115,8 @@ public class OutlinesModule extends ModuleBase {
     public void nc() {
         this.id_7358.clear();
         this.id_7359 = false;
-        if (mc.field_1687 != null) {
-            if (mc.field_1724 != null) {
+        if (mc.world != null) {
+            if (mc.player != null) {
                 this.id_7367();
             }
         }
@@ -165,16 +165,16 @@ public class OutlinesModule extends ModuleBase {
         return id_5771;
     }
 
-    public boolean id_7374(class_1297 var1) {
-        return id_7375(this) && id_2001(this.id_7337) == this.id_4995 && var1 != null && this.id_7358.contains(var1.method_5628());
+    public boolean id_7374(Entity var1) {
+        return id_7375(this) && id_2001(this.id_7337) == this.id_4995 && var1 != null && this.id_7358.contains(var1.getId());
     }
 
     private boolean id_0865() {
         return this.id_7337.id_0343() != this.id_4995;
     }
 
-    private static void id_7376(class_279 var0, String var1, float var2) {
-        var0.method_57799(var1, var2);
+    private static void id_7376(PostEffectProcessor var0, String var1, float var2) {
+        var0.setUniforms(var1, var2);
     }
 
     private boolean id_3611() {
@@ -284,14 +284,14 @@ public class OutlinesModule extends ModuleBase {
     }
 
     private void id_6928() {
-        if (mc.field_1687 != null && mc.field_1724 != null) {
+        if (mc.world != null && mc.player != null) {
             HashSet var1 = new HashSet();
-            boolean var2 = mc.field_1690.method_31044().method_31034();
+            boolean var2 = mc.options.getPerspective().isFirstPerson();
             double var3 = this.id_7339.id_0175() * this.id_7339.id_0175();
 
-            for (class_1657 var6 : mc.field_1687.method_18456()) {
+            for (PlayerEntity var6 : mc.world.getPlayers()) {
                 if (this.id_7381(var6, var2, var3)) {
-                    var1.add(var6.method_5628());
+                    var1.add(var6.getId());
                 }
             }
 
@@ -303,15 +303,15 @@ public class OutlinesModule extends ModuleBase {
     }
 
     private void id_7370() {
-        if (mc.field_1687 != null && mc.field_1724 != null && !this.id_7359) {
+        if (mc.world != null && mc.player != null && !this.id_7359) {
             this.id_7382(2.0F * this.id_0430.id_0175(), this.id_7342.id_0175() / 10.0F, this.Cls_784.id_0175());
         }
     }
 
     private void id_7382(float var1, float var2, float var3) {
-        if (mc.field_1687 != null && mc.field_1724 != null && mc.method_62887() != null) {
+        if (mc.world != null && mc.player != null && mc.getShaderLoader() != null) {
             try {
-                class_279 var4 = id_7383(mc.method_62887(), id_7335, class_9960.field_53903);
+                PostEffectProcessor var4 = id_7383(mc.getShaderLoader(), id_7335, DefaultFramebufferSet.MAIN_AND_ENTITY_OUTLINE);
                 if (var4 == null) {
                     return;
                 }
@@ -327,7 +327,7 @@ public class OutlinesModule extends ModuleBase {
                 }
 
                 try {
-                    var4.method_57799("uSharpness", Math.max(0.0F, var3));
+                    var4.setUniforms("uSharpness", Math.max(0.0F, var3));
                 } catch (Exception var10) {
                 }
 
@@ -337,7 +337,7 @@ public class OutlinesModule extends ModuleBase {
                 }
 
                 try {
-                    var4.method_57799("OriginalIntensity", id_7385(0.0F, var3));
+                    var4.setUniforms("OriginalIntensity", id_7385(0.0F, var3));
                 } catch (Exception var8) {
                 }
             } catch (Exception var13) {
@@ -364,33 +364,33 @@ public class OutlinesModule extends ModuleBase {
         return this.id_4995;
     }
 
-    private boolean id_7381(class_1657 var1, boolean var2, double var3) {
+    private boolean id_7381(PlayerEntity var1, boolean var2, double var3) {
         if (var1 == null || !id_4042(var1)) {
             return false;
         }
 
-        if (var1 == mc.field_1724 && var2) {
+        if (var1 == mc.player && var2) {
             return false;
         }
 
         boolean var5 = id_7389(id_7390(Moondlc.getInstance()), id_4706(var1).getString());
-        return var5 && !this.id_7338.id_0179() ? false : mc.field_1724.method_5858(var1) <= var3;
+        return var5 && !this.id_7338.id_0179() ? false : mc.player.squaredDistanceTo(var1) <= var3;
     }
 
     private static Cls_769 id_7390(Moondlc var0) {
         return var0.getFriendManager();
     }
 
-    private static class_2561 id_4706(class_1657 var0) {
-        return var0.method_5477();
+    private static Text id_4706(PlayerEntity var0) {
+        return var0.getName();
     }
 
     private static boolean id_7389(Cls_769 var0, String var1) {
         return var0.id_0177(var1);
     }
 
-    private static class_279 id_7383(class_10151 var0, class_2960 var1, Set var2) {
-        return var0.method_62941(var1, var2);
+    private static PostEffectProcessor id_7383(ShaderLoader var0, Identifier var1, Set var2) {
+        return var0.loadPostEffect(var1, var2);
     }
 
     public Cls_366 id_7391() {
@@ -456,8 +456,8 @@ public class OutlinesModule extends ModuleBase {
         return this.Cls_662;
     }
 
-    private static boolean id_4042(class_1657 var0) {
-        return var0.method_5805();
+    private static boolean id_4042(PlayerEntity var0) {
+        return var0.isAlive();
     }
 
     public Cls_366 id_7400() {
@@ -480,12 +480,12 @@ public class OutlinesModule extends ModuleBase {
         var0.id_7370();
     }
 
-    private static void id_2726(class_279 var0, String var1, float var2) {
-        var0.method_57799(var1, var2);
+    private static void id_2726(PostEffectProcessor var0, String var1, float var2) {
+        var0.setUniforms(var1, var2);
     }
 
-    private static void id_7384(class_279 var0, String var1, float var2) {
-        var0.method_57799(var1, var2);
+    private static void id_7384(PostEffectProcessor var0, String var1, float var2) {
+        var0.setUniforms(var1, var2);
     }
 
     private static String[] j1i5b3h4xn(String var0) {

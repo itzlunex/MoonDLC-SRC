@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.nio.ByteBuffer;
 import java.util.Objects;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 import org.lwjgl.opengl.GL11;
 
 public class Cls_574 {
@@ -24,10 +24,10 @@ public class Cls_574 {
     }
 
     public Cls_574(float var1, float var2, float var3, float var4) {
-        var1 = class_3532.method_15363(var1, 0.0F, 255.0F);
-        var2 = class_3532.method_15363(var2, 0.0F, 255.0F);
-        var3 = class_3532.method_15363(var3, 0.0F, 255.0F);
-        var4 = class_3532.method_15363(var4, 0.0F, 255.0F);
+        var1 = MathHelper.clamp(var1, 0.0F, 255.0F);
+        var2 = MathHelper.clamp(var2, 0.0F, 255.0F);
+        var3 = MathHelper.clamp(var3, 0.0F, 255.0F);
+        var4 = MathHelper.clamp(var4, 0.0F, 255.0F);
         this.id_8345 = var1;
         this.id_9195 = var2;
         this.id_5101 = var3;

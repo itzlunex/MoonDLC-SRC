@@ -3,7 +3,7 @@ package us.m0vy.moondlc.m0vyguard;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.function.BooleanSupplier;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_208 extends Cls_241 {
     private Cls_349 id_4148 = new Cls_349(255.0F, 255.0F, 255.0F, 255.0F);
@@ -45,7 +45,7 @@ public class Cls_208 extends Cls_241 {
     }
 
     private int id_4150(int var1) {
-        return class_3532.method_15340(var1, 0, 255);
+        return MathHelper.clamp(var1, 0, 255);
     }
 
     public boolean id_4151() {

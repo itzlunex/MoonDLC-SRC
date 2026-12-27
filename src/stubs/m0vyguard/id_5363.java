@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
 
 public class id_5363 {
     private double prevX;
@@ -45,11 +45,11 @@ public class id_5363 {
         return this.age >= this.maxAge;
     }
 
-    public class_243 id_3146(float tickDelta) {
-        return new class_243(
-            class_3532.method_16436(tickDelta, this.prevX, this.x),
-            class_3532.method_16436(tickDelta, this.prevY, this.y),
-            class_3532.method_16436(tickDelta, this.prevZ, this.z)
+    public Vec3d id_3146(float tickDelta) {
+        return new Vec3d(
+            MathHelper.lerp(tickDelta, this.prevX, this.x),
+            MathHelper.lerp(tickDelta, this.prevY, this.y),
+            MathHelper.lerp(tickDelta, this.prevZ, this.z)
         );
     }
 

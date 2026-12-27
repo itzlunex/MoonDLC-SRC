@@ -1,10 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_5944;
-import net.minecraft.class_4668.class_5942;
 
-public class Cls_001 extends class_5942 {
+public class Cls_001 extends net.minecraft.client.render.RenderPhase.ShaderProgram {
     private final Cls_733 id_0001;
     private final float id_0002;
 
@@ -26,13 +24,13 @@ public class Cls_001 extends class_5942 {
         return var0.split("\u0005\u0018", -1);
     }
 
-    public void method_23516() {
-        super.method_23516();
-        class_5944 var1 = RenderSystem.getShader();
+    public void startDrawing() {
+        super.startDrawing();
+        net.minecraft.client.gl.ShaderProgram var1 = RenderSystem.getShader();
         if (var1 != null) {
             this.id_0001.Cls_756(var1);
-            if (var1.method_34582("OutlineStrength") != null) {
-                var1.method_34582("OutlineStrength").method_1251(this.id_0002);
+            if (var1.getUniform("OutlineStrength") != null) {
+                var1.getUniform("OutlineStrength").set(this.id_0002);
             }
         }
     }

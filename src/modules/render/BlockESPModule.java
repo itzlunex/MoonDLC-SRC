@@ -8,26 +8,26 @@ import java.util.Set;
 import java.util.Map.Entry;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.class_10142;
-import net.minecraft.class_1923;
-import net.minecraft.class_2248;
-import net.minecraft.class_2338;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_2680;
-import net.minecraft.class_2818;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_631;
-import net.minecraft.class_638;
-import net.minecraft.class_7923;
-import net.minecraft.class_2902.class_2903;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.util.math.ChunkPos;
+import net.minecraft.block.Block;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.block.BlockState;
+import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.world.ClientChunkManager;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.registry.Registries;
+import net.minecraft.world.Heightmap.Type;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Matrix4f;
 
 @ModuleInfo(name = "Block ESP", category = ModuleCategory.Cls_213, desc = "Highlights selected blocks in the world")
@@ -41,7 +41,7 @@ public class BlockESPModule extends ModuleBase {
         .id_0157(32.0F);
     private final Cls_214 id_1139 = new Cls_214(this, "Notify").id_0305(false);
     private final Cls_682 id_1140 = new Cls_682(this, "Blocks").id_1085("minecraft:diamond_ore,minecraft:ancient_debris");
-    private final Map<class_2338, Object> id_1141 = new ConcurrentHashMap<>();
+    private final Map<BlockPos, Object> id_1141 = new ConcurrentHashMap<>();
     private final Set id_1142 = new HashSet();
     private long id_1143;
     private int id_1144;
@@ -64,28 +64,28 @@ public class BlockESPModule extends ModuleBase {
         this.id_1142.clear();
     }
 
-    private void id_1154(class_4587 var1, class_238 var2, Cls_349 var3) {
-        Matrix4f var4 = var1.method_23760().method_23761();
+    private void id_1154(MatrixStack var1, Box var2, Cls_349 var3) {
+        Matrix4f var4 = var1.peek().getPositionMatrix();
         float var5 = var3.id_0349() / 255.0F;
         float var6 = var3.id_0325() / 255.0F;
         float var7 = var3.id_0352() / 255.0F;
         float var8 = var3.id_0326() / 255.0F;
-        class_287 var9 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1576);
+        BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
         this.Cls_529(
             var9,
             var4,
-            var2.field_1323,
-            var2.field_1322,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1322,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1325,
-            var2.field_1321,
-            var2.field_1323,
-            var2.field_1325,
-            var2.field_1321,
+            var2.minX,
+            var2.minY,
+            var2.minZ,
+            var2.maxX,
+            var2.minY,
+            var2.minZ,
+            var2.maxX,
+            var2.maxY,
+            var2.minZ,
+            var2.minX,
+            var2.maxY,
+            var2.minZ,
             var5,
             var6,
             var7,
@@ -94,18 +94,18 @@ public class BlockESPModule extends ModuleBase {
         this.Cls_529(
             var9,
             var4,
-            var2.field_1323,
-            var2.field_1322,
-            var2.field_1324,
-            var2.field_1320,
-            var2.field_1322,
-            var2.field_1324,
-            var2.field_1320,
-            var2.field_1325,
-            var2.field_1324,
-            var2.field_1323,
-            var2.field_1325,
-            var2.field_1324,
+            var2.minX,
+            var2.minY,
+            var2.maxZ,
+            var2.maxX,
+            var2.minY,
+            var2.maxZ,
+            var2.maxX,
+            var2.maxY,
+            var2.maxZ,
+            var2.minX,
+            var2.maxY,
+            var2.maxZ,
             var5,
             var6,
             var7,
@@ -114,18 +114,18 @@ public class BlockESPModule extends ModuleBase {
         this.Cls_529(
             var9,
             var4,
-            var2.field_1323,
-            var2.field_1322,
-            var2.field_1321,
-            var2.field_1323,
-            var2.field_1322,
-            var2.field_1324,
-            var2.field_1323,
-            var2.field_1325,
-            var2.field_1324,
-            var2.field_1323,
-            var2.field_1325,
-            var2.field_1321,
+            var2.minX,
+            var2.minY,
+            var2.minZ,
+            var2.minX,
+            var2.minY,
+            var2.maxZ,
+            var2.minX,
+            var2.maxY,
+            var2.maxZ,
+            var2.minX,
+            var2.maxY,
+            var2.minZ,
             var5,
             var6,
             var7,
@@ -134,18 +134,18 @@ public class BlockESPModule extends ModuleBase {
         this.Cls_529(
             var9,
             var4,
-            var2.field_1320,
-            var2.field_1322,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1322,
-            var2.field_1324,
-            var2.field_1320,
-            var2.field_1325,
-            var2.field_1324,
-            var2.field_1320,
-            var2.field_1325,
-            var2.field_1321,
+            var2.maxX,
+            var2.minY,
+            var2.minZ,
+            var2.maxX,
+            var2.minY,
+            var2.maxZ,
+            var2.maxX,
+            var2.maxY,
+            var2.maxZ,
+            var2.maxX,
+            var2.maxY,
+            var2.minZ,
             var5,
             var6,
             var7,
@@ -154,18 +154,18 @@ public class BlockESPModule extends ModuleBase {
         this.Cls_529(
             var9,
             var4,
-            var2.field_1323,
-            var2.field_1322,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1322,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1322,
-            var2.field_1324,
-            var2.field_1323,
-            var2.field_1322,
-            var2.field_1324,
+            var2.minX,
+            var2.minY,
+            var2.minZ,
+            var2.maxX,
+            var2.minY,
+            var2.minZ,
+            var2.maxX,
+            var2.minY,
+            var2.maxZ,
+            var2.minX,
+            var2.minY,
+            var2.maxZ,
             var5,
             var6,
             var7,
@@ -174,28 +174,28 @@ public class BlockESPModule extends ModuleBase {
         this.Cls_529(
             var9,
             var4,
-            var2.field_1323,
-            var2.field_1325,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1325,
-            var2.field_1321,
-            var2.field_1320,
-            var2.field_1325,
-            var2.field_1324,
-            var2.field_1323,
-            var2.field_1325,
-            var2.field_1324,
+            var2.minX,
+            var2.maxY,
+            var2.minZ,
+            var2.maxX,
+            var2.maxY,
+            var2.minZ,
+            var2.maxX,
+            var2.maxY,
+            var2.maxZ,
+            var2.minX,
+            var2.maxY,
+            var2.maxZ,
             var5,
             var6,
             var7,
             var8
         );
-        class_286.method_43433(var9.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var9.end());
     }
 
     private void Cls_529(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         double var3,
         double var5,
@@ -214,34 +214,34 @@ public class BlockESPModule extends ModuleBase {
         float var29,
         float var30
     ) {
-        var1.method_22918(var2, (float)var3, (float)var5, (float)var7).method_22915(var27, var28, var29, var30);
-        id_1155(var1, var2, (float)var9, (float)var11, (float)var13).method_22915(var27, var28, var29, var30);
-        id_1156(var1, var2, (float)var15, (float)var17, (float)var19).method_22915(var27, var28, var29, var30);
-        id_1157(var1, var2, (float)var21, (float)var23, (float)var25).method_22915(var27, var28, var29, var30);
+        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var27, var28, var29, var30);
+        id_1155(var1, var2, (float)var9, (float)var11, (float)var13).color(var27, var28, var29, var30);
+        id_1156(var1, var2, (float)var15, (float)var17, (float)var19).color(var27, var28, var29, var30);
+        id_1157(var1, var2, (float)var21, (float)var23, (float)var25).color(var27, var28, var29, var30);
     }
 
-    private void id_1158(class_2338 var1, Set var2, Map var3) {
+    private void id_1158(BlockPos var1, Set var2, Map var3) {
         for (int var4 = -1; var4 <= 1; var4++) {
             for (int var5 = -1; var5 <= 1; var5++) {
-                int var6 = (var1.method_10263() >> 4) + var4;
+                int var6 = (var1.getX() >> 4) + var4;
                 int var7 = (id_1159(var1) >> 4) + var5;
-                if (mc.field_1687.method_8393(var6, var7)) {
-                    class_2818 var8 = id_1160(mc.field_1687.method_2935(), var6, var7, false);
+                if (mc.world.isChunkLoaded(var6, var7)) {
+                    WorldChunk var8 = id_1160(mc.world.getChunkManager(), var6, var7, false);
                     if (var8 != null) {
-                        int var9 = var8.method_12004().field_9181 << 4;
-                        int var10 = id_1161(var8).field_9180 << 4;
+                        int var9 = var8.getPos().x << 4;
+                        int var10 = id_1161(var8).z << 4;
 
                         for (int var11 = 0; var11 < 16; var11++) {
                             for (int var12 = 0; var12 < 16; var12++) {
-                                int var13 = Math.max(mc.field_1687.method_31607(), var1.method_10264() - (24));
+                                int var13 = Math.max(mc.world.getBottomY(), var1.getY() - (24));
                                 int var14 = Math.min(
-                                    mc.field_1687.method_8624(class_2903.field_13202, var9 + var11, var10 + var12),
-                                    var1.method_10264() + (24)
+                                    mc.world.getTopY(Type.WORLD_SURFACE, var9 + var11, var10 + var12),
+                                    var1.getY() + (24)
                                 );
 
                                 for (int var15 = var13; var15 <= var14; var15++) {
                                     this.AutoRespawnModule(
-                                        new class_2338(var9 + var11, var15, var10 + var12),
+                                        new BlockPos(var9 + var11, var15, var10 + var12),
                                         256.0,
                                         var2,
                                         var3
@@ -255,54 +255,54 @@ public class BlockESPModule extends ModuleBase {
         }
     }
 
-    private void id_1162(class_4587 var1, class_238 var2, Cls_349 var3) {
-        Matrix4f var4 = var1.method_23760().method_23761();
+    private void id_1162(MatrixStack var1, Box var2, Cls_349 var3) {
+        Matrix4f var4 = var1.peek().getPositionMatrix();
         float var5 = var3.id_0349() / 255.0F;
         float var6 = var3.id_0325() / 255.0F;
         float var7 = var3.id_0352() / 255.0F;
         float var8 = var3.id_0326() / 255.0F;
         RenderSystem.lineWidth(1.5F);
-        class_287 var9 = class_289.method_1348().method_60827(class_5596.field_29344, class_290.field_1576);
-        this.id_1163(var9, var4, var2.field_1323, var2.field_1322, var2.field_1321, var2.field_1320, var2.field_1322, var2.field_1321, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1320, var2.field_1322, var2.field_1321, var2.field_1320, var2.field_1322, var2.field_1324, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1320, var2.field_1322, var2.field_1324, var2.field_1323, var2.field_1322, var2.field_1324, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1323, var2.field_1322, var2.field_1324, var2.field_1323, var2.field_1322, var2.field_1321, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1323, var2.field_1325, var2.field_1321, var2.field_1320, var2.field_1325, var2.field_1321, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1320, var2.field_1325, var2.field_1321, var2.field_1320, var2.field_1325, var2.field_1324, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1320, var2.field_1325, var2.field_1324, var2.field_1323, var2.field_1325, var2.field_1324, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1323, var2.field_1325, var2.field_1324, var2.field_1323, var2.field_1325, var2.field_1321, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1323, var2.field_1322, var2.field_1321, var2.field_1323, var2.field_1325, var2.field_1321, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1320, var2.field_1322, var2.field_1321, var2.field_1320, var2.field_1325, var2.field_1321, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1323, var2.field_1322, var2.field_1324, var2.field_1323, var2.field_1325, var2.field_1324, var5, var6, var7, var8);
-        this.id_1163(var9, var4, var2.field_1320, var2.field_1322, var2.field_1324, var2.field_1320, var2.field_1325, var2.field_1324, var5, var6, var7, var8);
-        class_286.method_43433(var9.method_60800());
+        BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        this.id_1163(var9, var4, var2.minX, var2.minY, var2.minZ, var2.maxX, var2.minY, var2.minZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.minZ, var2.maxX, var2.minY, var2.maxZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.maxZ, var2.minX, var2.minY, var2.maxZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.minX, var2.minY, var2.maxZ, var2.minX, var2.minY, var2.minZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.minX, var2.maxY, var2.minZ, var2.maxX, var2.maxY, var2.minZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.maxX, var2.maxY, var2.minZ, var2.maxX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.maxX, var2.maxY, var2.maxZ, var2.minX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.minX, var2.maxY, var2.maxZ, var2.minX, var2.maxY, var2.minZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.minX, var2.minY, var2.minZ, var2.minX, var2.maxY, var2.minZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.minZ, var2.maxX, var2.maxY, var2.minZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.minX, var2.minY, var2.maxZ, var2.minX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
+        this.id_1163(var9, var4, var2.maxX, var2.minY, var2.maxZ, var2.maxX, var2.maxY, var2.maxZ, var5, var6, var7, var8);
+        BufferRenderer.drawWithGlobalProgram(var9.end());
         RenderSystem.lineWidth(1.0F);
     }
 
-    private void id_1164(class_2338 var1, Set var2, Map var3) {
+    private void id_1164(BlockPos var1, Set var2, Map var3) {
         byte var4 = 2;
         int var5 = 48;
         double var6 = this.id_1138.id_0175() * this.id_1138.id_0175();
 
         for (int var8 = -var4; var8 <= var4; var8++) {
             for (int var9 = -var4; var9 <= var4; var9++) {
-                int var10 = (var1.method_10263() >> 4) + var8;
+                int var10 = (var1.getX() >> 4) + var8;
                 int var11 = (id_1165(var1) >> 4) + var9;
-                if (mc.field_1687.method_8393(var10, var11)) {
-                    class_2818 var12 = mc.field_1687.method_2935().method_12126(var10, var11, false);
+                if (mc.world.isChunkLoaded(var10, var11)) {
+                    WorldChunk var12 = mc.world.getChunkManager().getWorldChunk(var10, var11, false);
                     if (var12 != null) {
-                        int var13 = id_1166(var12).field_9181 << 4;
-                        int var14 = id_1167(var12).field_9180 << 4;
+                        int var13 = id_1166(var12).x << 4;
+                        int var14 = id_1167(var12).z << 4;
 
                         for (int var15 = 0; var15 < (16); var15++) {
                             for (int var16 = 0; var16 < (16); var16++) {
-                                int var17 = id_1168(id_1169(mc.field_1687), id_1170(var1) - var5);
+                                int var17 = id_1168(id_1169(mc.world), id_1170(var1) - var5);
                                 int var18 = Math.min(
-                                    mc.field_1687.method_8624(class_2903.field_13202, var13 + var15, var14 + var16), var1.method_10264() + var5
+                                    mc.world.getTopY(Type.WORLD_SURFACE, var13 + var15, var14 + var16), var1.getY() + var5
                                 );
 
                                 for (int var19 = var17; var19 <= var18; var19++) {
-                                    this.AutoRespawnModule(new class_2338(var13 + var15, var19, var14 + var16), var6, var2, var3);
+                                    this.AutoRespawnModule(new BlockPos(var13 + var15, var19, var14 + var16), var6, var2, var3);
                                 }
                             }
                         }
@@ -313,7 +313,7 @@ public class BlockESPModule extends ModuleBase {
     }
 
     private void id_1147(Cls_657 var1) {
-        if (mc.field_1687 != null && mc.field_1724 != null) {
+        if (mc.world != null && mc.player != null) {
             String var2 = this.id_1140.id_1111();
             if (var2 != null && !var2.trim().isEmpty()) {
                 HashSet var3 = new HashSet();
@@ -322,7 +322,7 @@ public class BlockESPModule extends ModuleBase {
                     var3.add(var7.trim().toLowerCase());
                 }
 
-                class_2338 var15 = mc.field_1724.method_24515();
+                BlockPos var15 = mc.player.getBlockPos();
                 long var16 = System.currentTimeMillis();
                 if (var16 - this.id_1143 >= (2000L) && !this.id_1145) {
                     this.id_1145 = true;
@@ -341,16 +341,16 @@ public class BlockESPModule extends ModuleBase {
 
                 this.id_1144++;
                 Cls_349 var17 = this.id_1137.id_0337();
-                class_243 var8 = mc.field_1773.method_19418().method_19326();
-                class_4587 var9 = var1.id_0335();
+                Vec3d var8 = mc.gameRenderer.getCamera().getPos();
+                MatrixStack var9 = var1.id_0335();
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 RenderSystem.disableCull();
                 RenderSystem.disableDepthTest();
-                RenderSystem.setShader(class_10142.field_53876);
+                RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
-                for (class_2338 var11 : this.id_1141.keySet()) {
-                    class_238 var12 = new class_238(var11).method_989(-var8.field_1352, -var8.field_1351, -var8.field_1350);
+                for (BlockPos var11 : this.id_1141.keySet()) {
+                    Box var12 = new Box(var11).offset(-var8.x, -var8.y, -var8.z);
                     this.id_1162(var9, var12, var17);
                     this.id_1154(var9, var12, var17.id_0249(60.0F));
                 }
@@ -367,7 +367,7 @@ public class BlockESPModule extends ModuleBase {
     }
 
     private void id_1163(
-        class_287 var1,
+        BufferBuilder var1,
         Matrix4f var2,
         double var3,
         double var5,
@@ -380,23 +380,23 @@ public class BlockESPModule extends ModuleBase {
         float var17,
         float var18
     ) {
-        var1.method_22918(var2, (float)var3, (float)var5, (float)var7).method_22915(var15, var16, var17, var18);
-        id_1174(var1, var2, (float)var9, (float)var11, (float)var13).method_22915(var15, var16, var17, var18);
+        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var15, var16, var17, var18);
+        id_1174(var1, var2, (float)var9, (float)var11, (float)var13).color(var15, var16, var17, var18);
     }
 
     private static String id_1176(String var0) {
         return var0.toLowerCase();
     }
 
-    private static void id_1177(String var0, class_2338 var1) {
-        mc.field_1724
-            .method_7353(
-                class_2561.method_43470("§8[§bBlockESP§8] §f" + var0 + " at " + var1.method_10263() + ", " + var1.method_10264() + ", " + var1.method_10260()),
+    private static void id_1177(String var0, BlockPos var1) {
+        mc.player
+            .sendMessage(
+                Text.literal("§8[§bBlockESP§8] §f" + var0 + " at " + var1.getX() + ", " + var1.getY() + ", " + var1.getZ()),
                 false
             );
     }
 
-    private void id_1171(class_2338 var1, Set var2) {
+    private void id_1171(BlockPos var1, Set var2) {
         try {
             if (!Cls_834.id_0021()) {
                 Cls_834.id_0022();
@@ -410,12 +410,12 @@ public class BlockESPModule extends ModuleBase {
         }
     }
 
-    private static class_2818 id_1160(class_631 var0, int var1, int var2, boolean var3) {
-        return var0.method_12126(var1, var2, var3);
+    private static WorldChunk id_1160(ClientChunkManager var0, int var1, int var2, boolean var3) {
+        return var0.getWorldChunk(var1, var2, var3);
     }
 
-    private static class_2248 id_1179(class_2680 var0) {
-        return var0.method_26204();
+    private static Block id_1179(BlockState var0) {
+        return var0.getBlock();
     }
 
     private static int id_1168(int var0, int var1) {
@@ -432,8 +432,8 @@ public class BlockESPModule extends ModuleBase {
         this.id_1145 = false;
     }
 
-    private static class_4588 id_1155(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_1155(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static String id_1181(String var0, int var1, int var2, int var3) {
@@ -450,12 +450,12 @@ public class BlockESPModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static class_1923 id_1167(class_2818 var0) {
-        return var0.method_12004();
+    private static ChunkPos id_1167(WorldChunk var0) {
+        return var0.getPos();
     }
 
-    private static int id_1169(class_638 var0) {
-        return var0.method_31607();
+    private static int id_1169(ClientWorld var0) {
+        return var0.getBottomY();
     }
 
     private static String[] wlimnyok(String var0) {
@@ -471,13 +471,13 @@ public class BlockESPModule extends ModuleBase {
         return var1;
     }
 
-    private static class_1923 id_1161(class_2818 var0) {
-        return var0.method_12004();
+    private static ChunkPos id_1161(WorldChunk var0) {
+        return var0.getPos();
     }
 
     private boolean id_1173(Set var1, Entry var2) {
-        class_2338 var3 = (class_2338)var2.getKey();
-        String var4 = class_7923.field_41175.method_10221(mc.field_1687.method_8320(var3).method_26204()).toString();
+        BlockPos var3 = (BlockPos)var2.getKey();
+        String var4 = Registries.BLOCK.getId(mc.world.getBlockState(var3).getBlock()).toString();
         boolean var5 = !var1.contains(var4);
         if (var5) {
             this.id_1142.remove(var3);
@@ -486,11 +486,11 @@ public class BlockESPModule extends ModuleBase {
         return var5;
     }
 
-    private static class_1923 id_1166(class_2818 var0) {
-        return var0.method_12004();
+    private static ChunkPos id_1166(WorldChunk var0) {
+        return var0.getPos();
     }
 
-    private void id_1172(class_2338 var1, Set var2) {
+    private void id_1172(BlockPos var1, Set var2) {
         if (Cls_834.id_0021()) {
             HashMap var3 = new HashMap();
             this.id_1158(var1, var2, var3);
@@ -502,24 +502,24 @@ public class BlockESPModule extends ModuleBase {
         throw null;
     }
 
-    private void AutoRespawnModule(class_2338 var1, double var2, Set var4, Map var5) {
+    private void AutoRespawnModule(BlockPos var1, double var2, Set var4, Map var5) {
         if (!(
-            mc.field_1724
-                    .method_5649(
-                        var1.method_10263() + 0.5,
-                        var1.method_10264() + 0.5,
-                        var1.method_10260() + 0.5
+            mc.player
+                    .squaredDistanceTo(
+                        var1.getX() + 0.5,
+                        var1.getY() + 0.5,
+                        var1.getZ() + 0.5
                     )
                 > var2
         )) {
-            class_2680 var6 = mc.field_1687.method_8320(var1);
-            class_2248 var7 = id_1179(var6);
-            String var8 = class_7923.field_41175.method_10221(var7).toString().toLowerCase();
-            String var9 = id_1176(class_7923.field_41175.method_10221(var7).method_12832());
+            BlockState var6 = mc.world.getBlockState(var1);
+            Block var7 = id_1179(var6);
+            String var8 = Registries.BLOCK.getId(var7).toString().toLowerCase();
+            String var9 = id_1176(Registries.BLOCK.getId(var7).getPath());
             if (var4.contains(var8) || var4.contains(var9)) {
-                class_2338 var10 = var1.method_10062();
+                BlockPos var10 = var1.toImmutable();
                 var5.put(var10, var6);
-                if (id_1180(this.id_1139) && this.id_1142.add(var10) && mc.field_1724 != null) {
+                if (id_1180(this.id_1139) && this.id_1142.add(var10) && mc.player != null) {
                     mc.execute(() -> BlockESPModule.id_1177(var9, var10));
                 }
             }
@@ -530,31 +530,31 @@ public class BlockESPModule extends ModuleBase {
         this.id_1141.putAll(var1);
     }
 
-    private static class_4588 id_1157(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_1157(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
-    private static class_4588 id_1174(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_1174(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
-    private static int id_1165(class_2338 var0) {
-        return var0.method_10260();
+    private static int id_1165(BlockPos var0) {
+        return var0.getZ();
     }
 
-    private static int id_1159(class_2338 var0) {
-        return var0.method_10260();
+    private static int id_1159(BlockPos var0) {
+        return var0.getZ();
     }
 
-    private static class_4588 id_1156(class_287 var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.method_22918(var1, var2, var3, var4);
+    private static VertexConsumer id_1156(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
+        return var0.vertex(var1, var2, var3, var4);
     }
 
     private static String[] id_1153(String var0) {
         return var0.split("\b\u0017", -1);
     }
 
-    private static int id_1170(class_2338 var0) {
-        return var0.method_10264();
+    private static int id_1170(BlockPos var0) {
+        return var0.getY();
     }
 }

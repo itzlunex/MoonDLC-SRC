@@ -4,10 +4,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_1713;
-import net.minecraft.class_1799;
-import net.minecraft.class_332;
-import net.minecraft.class_4587;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_390 extends Cls_248 {
     private final List id_6738 = new ArrayList();
@@ -16,7 +16,7 @@ public class Cls_390 extends Cls_248 {
     private float Cls_033 = 1.0F;
     private boolean id_6740 = false;
     private int Cls_836 = -1;
-    private class_1799 id_1638 = class_1799.field_8037;
+    private ItemStack id_1638 = ItemStack.EMPTY;
     private final Cls_619 id_6741 = new Cls_619("Show Header", List.of("Enabled", "Disabled"), "Enabled");
     private final Cls_619 id_4690 = new Cls_619("Emotka", List.of("Right", "Left"), "Right");
     private final Cls_619 id_6742 = new Cls_619("Interactive", List.of("Enabled", "Disabled"), "Enabled");
@@ -38,9 +38,9 @@ public class Cls_390 extends Cls_248 {
     }
 
     private void id_3448(int var1) {
-        if (this.id_6742.id_1782("Enabled") && this.Cls_412() && mc.field_1724 != null && mc.field_1761 != null) {
-            double var2 = mc.field_1729.method_1603() * mc.method_22683().method_4486() / mc.method_22683().method_4480();
-            double var4 = mc.field_1729.method_1604() * mc.method_22683().method_4502() / mc.method_22683().method_4507();
+        if (this.id_6742.id_1782("Enabled") && this.Cls_412() && mc.player != null && mc.interactionManager != null) {
+            double var2 = mc.mouse.getX() * mc.getWindow().getScaledWidth() / mc.getWindow().getWidth();
+            double var4 = mc.mouse.getY() * mc.getWindow().getScaledHeight() / mc.getWindow().getHeight();
             float var6 = this.id_1768().getScale();
             double var7 = var2;
             double var9 = var4;
@@ -59,14 +59,14 @@ public class Cls_390 extends Cls_248 {
                 float var17 = var11 + 4.0F + var15 * 13.0F;
                 float var18 = var13 + var16 * 13.0F;
                 if (Cls_009.id_0290((float)var7, (float)var9, var17, var18, 13.0F, 13.0F)) {
-                    class_1799 var19 = mc.field_1724.method_31548().method_5438(9 + var14);
-                    if (var1 == 0 && !var19.method_7960()) {
+                    ItemStack var19 = mc.player.getInventory().getStack(9 + var14);
+                    if (var1 == 0 && !var19.isEmpty()) {
                         this.id_6740 = true;
                         this.Cls_836 = var14;
-                        this.id_1638 = var19.method_7972();
+                        this.id_1638 = var19.copy();
                     } else if (var1 == 1) {
                         int var20 = 9 + var14;
-                        mc.field_1761.method_2906(mc.field_1724.field_7498.field_7763, var20, 1, class_1713.field_7790, mc.field_1724);
+                        mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId, var20, 1, SlotActionType.PICKUP, mc.player);
                     }
 
                     return;
@@ -87,9 +87,9 @@ public class Cls_390 extends Cls_248 {
 
     private void id_2013() {
         this.id_6738.clear();
-        if (mc.field_1724 != null) {
+        if (mc.player != null) {
             for (int var1 = 9; var1 < 36; var1++) {
-                this.id_6738.add(mc.field_1724.method_31548().method_5438(var1));
+                this.id_6738.add(mc.player.getInventory().getStack(var1));
             }
         }
     }
@@ -100,16 +100,16 @@ public class Cls_390 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
     }
 
-    private boolean id_2227(List<class_1799> var1) {
+    private boolean id_2227(List<ItemStack> var1) {
         if (this.Cls_412()) {
             return true;
         }
 
-        for (class_1799 var3 : var1) {
-            if (!var3.method_7960()) {
+        for (ItemStack var3 : var1) {
+            if (!var3.isEmpty()) {
                 return true;
             }
         }
@@ -133,15 +133,15 @@ public class Cls_390 extends Cls_248 {
         if (!var5.isEmpty() || this.Cls_412()) {
             this.id_0499 = this.id_1776(this.id_0499, this.id_6741.id_1782("Enabled") ? 1.0F : 0.0F, var2, 12.0F);
             this.Cls_033 = this.id_1776(this.Cls_033, this.id_4690.id_1782("Right") ? 1.0F : 0.0F, var2, 12.0F);
-            class_4587 var6 = var1.matrixStack();
-            class_332 var7 = var1.context();
+            MatrixStack var6 = var1.matrixStack();
+            DrawContext var7 = var1.context();
             float var8 = this.id_1778(this.id_1768().getX());
             float var9 = this.id_1778(this.id_1768().getY());
             float var10 = 39.0F;
             float var11 = (4.0F + var10 + 4.0F) * (1.0F - this.id_0499) + 60.0F * this.id_0499;
             float var12 = (var9 + 4.0F) * (1.0F - this.id_0499) + (var9 + 18.5F) * this.id_0499;
-            double var13 = mc.field_1729.method_1603() * mc.method_22683().method_4486() / mc.method_22683().method_4480();
-            double var15 = mc.field_1729.method_1604() * mc.method_22683().method_4502() / mc.method_22683().method_4507();
+            double var13 = mc.mouse.getX() * mc.getWindow().getScaledWidth() / mc.getWindow().getWidth();
+            double var15 = mc.mouse.getY() * mc.getWindow().getScaledHeight() / mc.getWindow().getHeight();
             float var17 = this.id_1768().getScale();
             double var18 = var13;
             double var20 = var15;
@@ -153,11 +153,11 @@ public class Cls_390 extends Cls_248 {
             boolean var22 = this.id_6742.id_1782("Enabled") && this.Cls_412();
             boolean var23 = var22 && Cls_009.id_0290((float)var18, (float)var20, var8 + 4.0F, var12, 117.0F, var10);
             Cls_369.dragBlocked = var23 || this.id_6740;
-            var6.method_22903();
+            var6.push();
             float var24 = 0.92F + 0.08F * var4;
-            var6.method_46416(var8 + 62.5F, var9 + var11 / 2.0F, 0.0F);
-            var6.method_22905(var24, var24, 1.0F);
-            var6.method_46416(-(var8 + 62.5F), -(var9 + var11 / 2.0F), 0.0F);
+            var6.translate(var8 + 62.5F, var9 + var11 / 2.0F, 0.0F);
+            var6.scale(var24, var24, 1.0F);
+            var6.translate(-(var8 + 62.5F), -(var9 + var11 / 2.0F), 0.0F);
             Cls_373.id_4282(var6, var8, var9, 125.0F, var11, var4, 6.0F);
             if (this.id_0499 > 0.02F) {
                 float var25 = var4 * this.id_0499;
@@ -181,7 +181,7 @@ public class Cls_390 extends Cls_248 {
             }
 
             for (int var36 = 0; var36 < 27; var36++) {
-                class_1799 var38 = var36 < var5.size() ? (class_1799)var5.get(var36) : class_1799.field_8037;
+                ItemStack var38 = var36 < var5.size() ? (ItemStack)var5.get(var36) : ItemStack.EMPTY;
                 int var29 = var36 % 9;
                 int var30 = var36 / 9;
                 float var31 = var8 + 4.0F + var29 * 13.0F;
@@ -199,11 +199,11 @@ public class Cls_390 extends Cls_248 {
                 }
             }
 
-            if (this.id_6740 && !this.id_1638.method_7960()) {
+            if (this.id_6740 && !this.id_1638.isEmpty()) {
                 this.id_6749(var7, this.id_1638, (float)var18 - 4.0F, (float)var20 - 4.0F);
             }
 
-            var6.method_22909();
+            var6.pop();
             this.id_1768().setWidth(125.0F);
             this.id_1768().setHeight(var11);
         }
@@ -218,17 +218,17 @@ public class Cls_390 extends Cls_248 {
         Cls_133.id_1797().id_1798();
     }
 
-    private void id_6748(class_332 var1, class_1799 var2, float var3, float var4, float var5) {
-        if (!var2.method_7960()) {
-            class_4587 var6 = var1.method_51448();
-            var6.method_22903();
-            var6.method_46416(var3, var4, 0.0F);
-            var6.method_22905(0.5F, 0.5F, 1.0F);
+    private void id_6748(DrawContext var1, ItemStack var2, float var3, float var4, float var5) {
+        if (!var2.isEmpty()) {
+            MatrixStack var6 = var1.getMatrices();
+            var6.push();
+            var6.translate(var3, var4, 0.0F);
+            var6.scale(0.5F, 0.5F, 1.0F);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, var5);
-            var1.method_51427(var2, 0, 0);
-            var1.method_51431(mc.field_1772, var2, 0, 0);
+            var1.drawItem(var2, 0, 0);
+            var1.drawStackOverlay(mc.textRenderer, var2, 0, 0);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            var6.method_22909();
+            var6.pop();
         }
     }
 
@@ -240,10 +240,10 @@ public class Cls_390 extends Cls_248 {
         if (var1 != 0 || !this.id_6740) {
             this.id_6740 = false;
             this.Cls_836 = -1;
-            this.id_1638 = class_1799.field_8037;
-        } else if (mc.field_1724 != null && mc.field_1761 != null) {
-            double var2 = mc.field_1729.method_1603() * mc.method_22683().method_4486() / mc.method_22683().method_4480();
-            double var4 = mc.field_1729.method_1604() * mc.method_22683().method_4502() / mc.method_22683().method_4507();
+            this.id_1638 = ItemStack.EMPTY;
+        } else if (mc.player != null && mc.interactionManager != null) {
+            double var2 = mc.mouse.getX() * mc.getWindow().getScaledWidth() / mc.getWindow().getWidth();
+            double var4 = mc.mouse.getY() * mc.getWindow().getScaledHeight() / mc.getWindow().getHeight();
             float var6 = this.id_1768().getScale();
             double var7 = var2;
             double var9 = var4;
@@ -271,41 +271,41 @@ public class Cls_390 extends Cls_248 {
             if (var14 != -1 && var14 != this.Cls_836) {
                 int var20 = 9 + this.Cls_836;
                 int var21 = 9 + var14;
-                mc.field_1761.method_2906(mc.field_1724.field_7498.field_7763, var20, 0, class_1713.field_7790, mc.field_1724);
-                mc.field_1761.method_2906(mc.field_1724.field_7498.field_7763, var21, 0, class_1713.field_7790, mc.field_1724);
-                if (!mc.field_1724.field_7498.method_34255().method_7960()) {
-                    mc.field_1761.method_2906(mc.field_1724.field_7498.field_7763, var20, 0, class_1713.field_7790, mc.field_1724);
+                mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId, var20, 0, SlotActionType.PICKUP, mc.player);
+                mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId, var21, 0, SlotActionType.PICKUP, mc.player);
+                if (!mc.player.playerScreenHandler.getCursorStack().isEmpty()) {
+                    mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId, var20, 0, SlotActionType.PICKUP, mc.player);
                 }
             }
 
             this.id_6740 = false;
             this.Cls_836 = -1;
-            this.id_1638 = class_1799.field_8037;
+            this.id_1638 = ItemStack.EMPTY;
         } else {
             this.id_6740 = false;
             this.Cls_836 = -1;
-            this.id_1638 = class_1799.field_8037;
+            this.id_1638 = ItemStack.EMPTY;
         }
     }
 
-    private void id_6747(List<class_1799> var1, List<class_1799> var2) {
+    private void id_6747(List<ItemStack> var1, List<ItemStack> var2) {
         var2.clear();
 
-        for (class_1799 var4 : var1) {
-            var2.add(var4.method_7972());
+        for (ItemStack var4 : var1) {
+            var2.add(var4.copy());
         }
     }
 
-    private void id_6749(class_332 var1, class_1799 var2, float var3, float var4) {
-        if (!var2.method_7960()) {
-            class_4587 var5 = var1.method_51448();
-            var5.method_22903();
-            var5.method_46416(var3, var4, 500.0F);
-            var5.method_22905(0.575F, 0.575F, 1.0F);
+    private void id_6749(DrawContext var1, ItemStack var2, float var3, float var4) {
+        if (!var2.isEmpty()) {
+            MatrixStack var5 = var1.getMatrices();
+            var5.push();
+            var5.translate(var3, var4, 500.0F);
+            var5.scale(0.575F, 0.575F, 1.0F);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            var1.method_51427(var2, 0, 0);
-            var1.method_51431(mc.field_1772, var2, 0, 0);
-            var5.method_22909();
+            var1.drawItem(var2, 0, 0);
+            var1.drawStackOverlay(mc.textRenderer, var2, 0, 0);
+            var5.pop();
         }
     }
 }

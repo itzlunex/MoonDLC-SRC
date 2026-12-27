@@ -13,9 +13,9 @@ public class Cls_448 implements Cls_412 {
         Cls_002 var1 = Moondlc.getInstance().getMenuScreen();
         if (var1 != null) {
             var1.getMenuAnimation().id_0255(var1.isClosing() ? 0.0F : 1.0F);
-            if (var1.isClosing() && !(mc.field_1755 instanceof Cls_002)) {
+            if (var1.isClosing() && !(mc.currentScreen instanceof Cls_002)) {
                 if (var1.getMenuAnimation().id_0228() > 0.01F) {
-                    Cls_128 var2 = Cls_128.of(var0.id_0821(), -1, -1, mc.method_61966().method_60637(false));
+                    Cls_128 var2 = Cls_128.of(var0.id_0821(), -1, -1, mc.getRenderTickCounter().getTickDelta(false));
                     var1.render(var2);
                 } else {
                     var1.finishCloseAnimation();

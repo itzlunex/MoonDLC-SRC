@@ -1,27 +1,27 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_630;
+import net.minecraft.client.model.ModelPart;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 public interface BipedEntityModelAccessor {
     @Accessor("rightArm")
-    class_630 moondlc$getRightArm();
+    ModelPart moondlc$getRightArm();
 
     @Accessor("rightLeg")
-    class_630 moondlc$getRightLeg();
+    ModelPart moondlc$getRightLeg();
 
     @Accessor("head")
-    class_630 moondlc$getHead();
+    ModelPart moondlc$getHead();
 
     @Accessor("hat")
-    class_630 moondlc$getHat();
+    ModelPart moondlc$getHat();
 
     @Accessor("body")
-    class_630 moondlc$getBody();
+    ModelPart moondlc$getBody();
 
     @Accessor("leftArm")
-    class_630 moondlc$getLeftArm();
+    ModelPart moondlc$getLeftArm();
 
     @Accessor("leftLeg")
-    class_630 moondlc$getLeftLeg();
+    ModelPart moondlc$getLeftLeg();
 }

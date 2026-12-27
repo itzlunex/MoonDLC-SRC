@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_5611;
+import net.minecraft.client.util.math.Vector2f;
 
 public final class Cls_066 {
     private Cls_066() {
@@ -15,8 +15,8 @@ public final class Cls_066 {
         return (float)((var4 - var2) / var3 * (var1 - var0)) + var0;
     }
 
-    public static class_5611 id_1357() {
-        return new class_5611((float)(Cls_412.mc.field_1729.method_1603() / Cls_341.id_1358.id_1359()), (float)(Cls_412.mc.field_1729.method_1604() / Cls_341.id_1358.id_1359()));
+    public static Vector2f id_1357() {
+        return new Vector2f((float)(Cls_412.mc.mouse.getX() / Cls_341.id_1358.id_1359()), (float)(Cls_412.mc.mouse.getY() / Cls_341.id_1358.id_1359()));
     }
 
     public static float Cls_357(float var0, float var1, float var2, float var3, double var4) {

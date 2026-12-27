@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
-import net.minecraft.class_1796;
-import net.minecraft.class_1799;
-import net.minecraft.class_332;
-import net.minecraft.class_4587;
+import net.minecraft.entity.player.ItemCooldownManager;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_282 extends Cls_248 {
     private static Set id_5467 = java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -42,7 +42,7 @@ public class Cls_282 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
     }
 
     private void id_5474(Cls_822 var1) {
@@ -51,17 +51,17 @@ public class Cls_282 extends Cls_248 {
 
     private List<id_0898> Cls_294(float var1) {
         LinkedHashMap<String, id_0898> var2 = new LinkedHashMap<>();
-        class_1796 var3 = mc.field_1724.method_7357();
+        ItemCooldownManager var3 = mc.player.getItemCooldownManager();
         boolean var4 = this.id_5470.id_1782("Combat");
 
-        for (int var5 = 0; var5 < mc.field_1724.method_31548().method_5439(); var5++) {
-            class_1799 var6 = mc.field_1724.method_31548().method_5438(var5);
-            if (!var6.method_7960() && (!var4 || id_5467.contains(var6.method_7909())) && var3.method_7904(var6)) {
-                String var7 = var6.method_7964().getString();
+        for (int var5 = 0; var5 < mc.player.getInventory().size(); var5++) {
+            ItemStack var6 = mc.player.getInventory().getStack(var5);
+            if (!var6.isEmpty() && (!var4 || id_5467.contains(var6.getItem())) && var3.isCoolingDown(var6)) {
+                String var7 = var6.getName().getString();
                 if (!var2.containsKey(var7)) {
                     long var8 = System.currentTimeMillis();
                     this.Cls_776.putIfAbsent(var7, var8);
-                    float var10 = var3.method_7905(var6, 0.0F);
+                    float var10 = var3.getCooldownProgress(var6, 0.0F);
                     float var11 = var10 * 3.0F;
                     var2.put(var7, new id_0898(var7, var6, var11));
                 }
@@ -92,8 +92,8 @@ public class Cls_282 extends Cls_248 {
         Cls_133.id_1797().id_1798();
     }
 
-    private void id_5475(class_4587 var1, class_332 var2) {
-        if (mc.field_1724 != null) {
+    private void id_5475(MatrixStack var1, DrawContext var2) {
+        if (mc.player != null) {
             float var3 = this.id_1773();
             List<id_0898> var4 = this.Cls_294(var3);
             boolean var5 = var4.isEmpty() && !this.Cls_412();
@@ -119,11 +119,11 @@ public class Cls_282 extends Cls_248 {
                 }
 
                 this.id_4003 = this.id_1776(this.id_4003, var27, var3, 24.0F);
-                var1.method_22903();
+                var1.push();
                 float var28 = var6;
-                var1.method_46416(var8 + var7 / 2.0F, var9 + this.id_4003 / 2.0F, 0.0F);
-                var1.method_22905(var28, var28, 1.0F);
-                var1.method_46416(-(var8 + var7 / 2.0F), -(var9 + this.id_4003 / 2.0F), 0.0F);
+                var1.translate(var8 + var7 / 2.0F, var9 + this.id_4003 / 2.0F, 0.0F);
+                var1.scale(var28, var28, 1.0F);
+                var1.translate(-(var8 + var7 / 2.0F), -(var9 + this.id_4003 / 2.0F), 0.0F);
                 Cls_373.id_1779(var1, var8, var9, var7, this.id_4003, var6);
                 Cls_373.id_0044(var1, var8, var9, var7, 16.0F, Cls_373.id_1780, 0.35F, var6);
                 Cls_373.id_1781(var1, var8 + 1.0F, var9 + 16.0F, var7 - 2.0F, var6);
@@ -139,11 +139,11 @@ public class Cls_282 extends Cls_248 {
                         float var19 = 8.0F;
                         float var20 = var8 + 6.0F;
                         float var21 = var17 + (var18 - var19) / 2.0F;
-                        var1.method_22903();
-                        var1.method_46416(var20, var21, 0.0F);
-                        var1.method_22905(0.5F, 0.5F, 1.0F);
-                        var2.method_51427(var15.stack(), 0, 0);
-                        var1.method_22909();
+                        var1.push();
+                        var1.translate(var20, var21, 0.0F);
+                        var1.scale(0.5F, 0.5F, 1.0F);
+                        var2.drawItem(var15.stack(), 0, 0);
+                        var1.pop();
                         float var22 = var20 + var19 + 3.2F;
                         float var23 = var17 + (var18 - this.id_1786().id_2731(6.4F)) / 2.0F - 0.4F;
                         String var24 = this.id_1785(this.id_1786(), var15.name(), 6.4F, var7 - 40.0F);
@@ -155,7 +155,7 @@ public class Cls_282 extends Cls_248 {
                     }
                 }
 
-                var1.method_22909();
+                var1.pop();
                 this.id_1768().setWidth(var7);
                 this.id_1768().setHeight(this.id_4003);
             }

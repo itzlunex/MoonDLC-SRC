@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
-import net.minecraft.class_742;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
 import org.joml.Quaternionf;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
@@ -12,8 +12,8 @@ public class Cls_047 implements Cls_412 {
     private static float id_1057;
 
     private static Vector2f id_1058(Vector3f var0, double var1) {
-        float var3 = mc.method_22683().method_4486() / 2.0F;
-        float var4 = mc.method_22683().method_4502() / 2.0F;
+        float var3 = mc.getWindow().getScaledWidth() / 2.0F;
+        float var4 = mc.getWindow().getScaledHeight() / 2.0F;
         float var5 = var0.x;
         float var6 = var0.y;
         float var7 = var0.z;
@@ -37,29 +37,29 @@ public class Cls_047 implements Cls_412 {
         return Cls_834.id_0025();
     }
 
-    public static Vector2f id_1063(class_243 var0) {
+    public static Vector2f id_1063(Vec3d var0) {
         if (id_1062()) {
             throw null;
         } else {
-            return id_0701(var0.method_10216(), id_1064(var0), var0.method_10215());
+            return id_0701(var0.getX(), id_1064(var0), var0.getZ());
         }
     }
 
-    private static double id_1064(class_243 var0) {
-        return var0.method_10214();
+    private static double id_1064(Vec3d var0) {
+        return var0.getY();
     }
 
-    private static void id_1065(class_742 var0, Vector3f var1) {
-        float var2 = mc.method_61966().method_60637(false);
-        float var3 = var0.field_53039;
-        float var4 = var0.field_53038;
+    private static void id_1065(AbstractClientPlayerEntity var0, Vector3f var1) {
+        float var2 = mc.getRenderTickCounter().getTickDelta(false);
+        float var3 = var0.distanceMoved;
+        float var4 = var0.lastDistanceMoved;
         float var5 = var3 - var4;
         float var6 = -(var3 + var5 * var2);
-        float var7 = class_3532.method_16439(var2, var0.field_7505, var0.field_7483);
-        float var8 = class_3532.method_15374(var6 * 3.1415927F) * var7 * 0.5F;
-        float var9 = -Math.abs(class_3532.method_15362(var6 * 3.1415927F) * var7);
-        float var10 = class_3532.method_15374(var6 * 3.1415927F) * var7 * 3.0F;
-        float var11 = Math.abs(class_3532.method_15362(var6 * 3.1415927F - 0.2F) * var7) * 5.0F;
+        float var7 = MathHelper.lerp(var2, var0.prevStrideDistance, var0.strideDistance);
+        float var8 = MathHelper.sin(var6 * 3.1415927F) * var7 * 0.5F;
+        float var9 = -Math.abs(MathHelper.cos(var6 * 3.1415927F) * var7);
+        float var10 = MathHelper.sin(var6 * 3.1415927F) * var7 * 3.0F;
+        float var11 = Math.abs(MathHelper.cos(var6 * 3.1415927F - 0.2F) * var7) * 5.0F;
         float var12 = var10 * 0.017453292F;
         float var13 = var11 * 0.017453292F;
         if (var12 != 0.0F) {

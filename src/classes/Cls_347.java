@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 
 public class Cls_347 extends Cls_248 {
     private final Cls_454 id_6147;
@@ -26,7 +26,7 @@ public class Cls_347 extends Cls_248 {
     }
 
     @Override
-    public void id_1772(class_4587 var1) {
+    public void id_1772(MatrixStack var1) {
         if (Cls_321.id_5767.isEmpty()) {
             if (this.Cls_412()) {
                 this.id_6149(var1);
@@ -35,7 +35,7 @@ public class Cls_347 extends Cls_248 {
             float var2 = this.id_1778(this.id_1768().getX());
             float var3 = this.id_1778(this.id_1768().getY());
             float var4 = this.id_6150();
-            float var5 = mc.method_22683().method_4486();
+            float var5 = mc.getWindow().getScaledWidth();
             float var6 = var2 + var4 / 2.0F;
             byte var7 = 0;
             if (var6 < var5 * 0.35F) {
@@ -107,12 +107,12 @@ public class Cls_347 extends Cls_248 {
         return var1 + this.id_6154();
     }
 
-    private void id_6155(class_4587 var1, float var2, float var3, float var4, float var5) {
+    private void id_6155(MatrixStack var1, float var2, float var3, float var4, float var5) {
         Cls_373.id_4282(var1, var2, var3, var4, 17.0F, var5, 6.0F);
         Cls_373.Cls_550(var1, var2, var3, var4, 17.0F, 6.0F, 0.32F, var5);
     }
 
-    private void id_6156(class_4587 var1, float var2, float var3, String var4, String var5, float var6) {
+    private void id_6156(MatrixStack var1, float var2, float var3, String var4, String var5, float var6) {
         Cls_148 var7 = this.Cls_574();
         float var8 = var3 + 8.5F - 3.55F - 0.8F;
         Color var9 = Cls_373.id_1788(var6);
@@ -132,14 +132,14 @@ public class Cls_347 extends Cls_248 {
         return 31.6F;
     }
 
-    private void id_6152(class_4587 var1, Cls_473 var2, float var3, float var4, float var5, float var6) {
+    private void id_6152(MatrixStack var1, Cls_473 var2, float var3, float var4, float var5, float var6) {
         this.id_6155(var1, var3, var4, var5, var6);
         this.id_6157(var1, var3, var4, var6, var2.id_6158, var2.id_4111);
         this.id_6159(var1, var3, var4, var6);
         this.id_6156(var1, this.id_6153(var3), var4, Cls_321.id_5772(var2.id_5777), var2.id_3610, var6);
     }
 
-    private void id_6149(class_4587 var1) {
+    private void id_6149(MatrixStack var1) {
         float var2 = this.id_1778(this.id_1768().getX());
         float var3 = this.id_1778(this.id_1768().getY());
         float var4 = this.id_6150();
@@ -168,7 +168,7 @@ public class Cls_347 extends Cls_248 {
         return this.id_6154() + var4 + 8.0F;
     }
 
-    private void id_6157(class_4587 var1, float var2, float var3, float var4, Cls_023 var5, boolean var6) {
+    private void id_6157(MatrixStack var1, float var2, float var3, float var4, Cls_023 var5, boolean var6) {
         String var7 = var5 == Cls_023.id_0861 ? "i" : "q";
         Cls_148 var8 = this.id_4983();
         float var9 = var8.id_1795(var7, 8.1F);
@@ -178,7 +178,7 @@ public class Cls_347 extends Cls_248 {
         var8.id_1789(var1, var7, var10, var11, 8.1F, var12, 0.0F);
     }
 
-    private void id_6159(class_4587 var1, float var2, float var3, float var4) {
+    private void id_6159(MatrixStack var1, float var2, float var3, float var4) {
         Cls_148 var5 = this.id_4983();
         float var6 = var2 + 7.0F + 9.0F + 5.0F - 1.2F;
         float var7 = var3 + 8.5F - 4.3F + -0.2F;

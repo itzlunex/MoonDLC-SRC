@@ -1,8 +1,8 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
 
 public final class id_7167 {
     private id_7167() {}
@@ -10,15 +10,15 @@ public final class id_7167 {
     public static void id_0602() {
     }
 
-    public static class_243 id_1148(class_1297 entity, class_238 box, double range) {
-        return box.method_1005();
+    public static Vec3d id_1148(Entity entity, Box box, double range) {
+        return box.getCenter();
     }
 
-    public static class_243 id_4554(class_238 box) {
-        return box.method_1005();
+    public static Vec3d id_4554(Box box) {
+        return box.getCenter();
     }
 
-    public static class_243 id_7715(class_238 box, class_243 pos, double range) {
+    public static Vec3d id_7715(Box box, Vec3d pos, double range) {
         return pos;
     }
 }

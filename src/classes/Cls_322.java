@@ -2,8 +2,8 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.class_310;
-import net.minecraft.class_3675;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.util.InputUtil;
 
 public enum Cls_322 {
     id_1625("SPACE", 32),
@@ -266,7 +266,7 @@ public enum Cls_322 {
     }
 
     public static boolean isKeyDown(int var0) {
-        return class_3675.method_15987(class_310.method_1551().method_22683().method_4490(), var0);
+        return InputUtil.isKeyPressed(MinecraftClient.getInstance().getWindow().getHandle(), var0);
     }
 
     public static String getKeyName(int var0) {

@@ -1,26 +1,26 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1303;
-import net.minecraft.class_1309;
-import net.minecraft.class_1531;
-import net.minecraft.class_1541;
-import net.minecraft.class_1542;
-import net.minecraft.class_1657;
-import net.minecraft.class_1799;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2561;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_5498;
-import net.minecraft.class_293.class_5596;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.ExperienceOrbEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.TntEntity;
+import net.minecraft.entity.ItemEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.render.VertexFormat.DrawMode;
 import org.joml.Vector2f;
 import us.movy.moondlc.Moondlc;
 
@@ -130,66 +130,66 @@ public class ESPModule extends ModuleBase {
     private static final int id_4593 = -1849859144;
     private static final int id_4594 = 999306144;
 
-    private static double id_4597(class_1297 var0) {
-        return var0.method_23321();
+    private static double id_4597(Entity var0) {
+        return var0.getZ();
     }
 
-    private void id_4600(class_4587 var1, class_1657 var2, float var3, Cls_349 var4) {
-        class_243 var5 = new class_243(
-            class_3532.method_16436(var3, var2.field_6014, var2.method_23317()),
-            class_3532.method_16436(var3, var2.field_6036, var2.method_23318()),
-            class_3532.method_16436(var3, var2.field_5969, var2.method_23321())
+    private void id_4600(MatrixStack var1, PlayerEntity var2, float var3, Cls_349 var4) {
+        Vec3d var5 = new Vec3d(
+            MathHelper.lerp(var3, var2.prevX, var2.getX()),
+            MathHelper.lerp(var3, var2.prevY, var2.getY()),
+            MathHelper.lerp(var3, var2.prevZ, var2.getZ())
         );
         float var6 = this.id_3682.id_0175();
         if (!(var6 <= 0.0F)) {
-            float var7 = var2.field_42108.method_48572(var3);
-            float var8 = var2.field_42108.method_48570(var3);
-            float var9 = class_3532.method_17821(var3, var2.field_6220, var2.field_6283);
+            float var7 = var2.limbAnimator.getPos(var3);
+            float var8 = var2.limbAnimator.getSpeed(var3);
+            float var9 = MathHelper.lerpAngleDegrees(var3, var2.prevBodyYaw, var2.bodyYaw);
             float var10 = (float)Math.toRadians(-var9 + 90.0F);
-            boolean var11 = var2.method_5681() || var2.method_6128();
-            float var12 = var2.method_5715() ? 0.2F : 0.0F;
+            boolean var11 = var2.isSwimming() || var2.isGliding();
+            float var12 = var2.isSneaking() ? 0.2F : 0.0F;
             float var13 = var11 ? 0.6F : 0.0F;
-            class_243 var14 = var5.method_1031(0.0, 1.62F - var12 - var13, 0.0);
-            class_243 var15 = var5.method_1031(0.0, 1.4F - var12 - var13, 0.0);
-            class_243 var16 = var5.method_1031(0.0, 0.9F - var12 - var13, 0.0);
-            class_243 var17 = var5.method_1031(0.0, 0.6F - var12 - var13, 0.0);
+            Vec3d var14 = var5.add(0.0, 1.62F - var12 - var13, 0.0);
+            Vec3d var15 = var5.add(0.0, 1.4F - var12 - var13, 0.0);
+            Vec3d var16 = var5.add(0.0, 0.9F - var12 - var13, 0.0);
+            Vec3d var17 = var5.add(0.0, 0.6F - var12 - var13, 0.0);
             this.id_4156(var1, var14, var15, var4, var6);
             this.id_4156(var1, var15, var16, var4, var6);
             this.id_4156(var1, var16, var17, var4, var6);
-            float var18 = class_3532.method_15362(var7 * 0.6662F) * var8 * 0.5F;
-            float var19 = class_3532.method_15362(var7 * 0.6662F + 3.1415927F) * var8 * 0.5F;
-            float var20 = class_3532.method_15362(var7 * 0.6662F + 3.1415927F) * var8 * 0.7F;
-            float var21 = class_3532.method_15362(var7 * 0.6662F) * var8 * 0.7F;
-            class_243 var22 = var15.method_1031(Math.sin(var10) * 0.3, -0.1, Math.cos(var10) * 0.3);
-            class_243 var23 = var22.method_1031(
+            float var18 = MathHelper.cos(var7 * 0.6662F) * var8 * 0.5F;
+            float var19 = MathHelper.cos(var7 * 0.6662F + 3.1415927F) * var8 * 0.5F;
+            float var20 = MathHelper.cos(var7 * 0.6662F + 3.1415927F) * var8 * 0.7F;
+            float var21 = MathHelper.cos(var7 * 0.6662F) * var8 * 0.7F;
+            Vec3d var22 = var15.add(Math.sin(var10) * 0.3, -0.1, Math.cos(var10) * 0.3);
+            Vec3d var23 = var22.add(
                 Math.sin(var10) * 0.05 + Math.sin(var10 + 1.5707963267948966) * var18 * 0.15,
                 -0.25 - Math.abs(var18) * 0.1,
                 Math.cos(var10) * 0.05 + Math.cos(var10 + 1.5707963267948966) * var18 * 0.15
             );
-            class_243 var24 = var23.method_1031(
+            Vec3d var24 = var23.add(
                 Math.sin(var10 + 1.5707963267948966) * var18 * 0.1, -0.25 - Math.abs(var18) * 0.05, Math.cos(var10 + 1.5707963267948966) * var18 * 0.1
             );
-            class_243 var25 = var15.method_1031(-Math.sin(var10) * 0.3, -0.1, -Math.cos(var10) * 0.3);
-            class_243 var26 = var25.method_1031(
+            Vec3d var25 = var15.add(-Math.sin(var10) * 0.3, -0.1, -Math.cos(var10) * 0.3);
+            Vec3d var26 = var25.add(
                 -Math.sin(var10) * 0.05 + Math.sin(var10 + 1.5707963267948966) * var19 * 0.15,
                 -0.25 - Math.abs(var19) * 0.1,
                 -Math.cos(var10) * 0.05 + Math.cos(var10 + 1.5707963267948966) * var19 * 0.15
             );
-            class_243 var27 = var26.method_1031(
+            Vec3d var27 = var26.add(
                 Math.sin(var10 + 1.5707963267948966) * var19 * 0.1, -0.25 - Math.abs(var19) * 0.05, Math.cos(var10 + 1.5707963267948966) * var19 * 0.1
             );
-            class_243 var28 = var17.method_1031(Math.sin(var10) * 0.15, 0.0, Math.cos(var10) * 0.15);
-            class_243 var29 = var28.method_1031(
+            Vec3d var28 = var17.add(Math.sin(var10) * 0.15, 0.0, Math.cos(var10) * 0.15);
+            Vec3d var29 = var28.add(
                 Math.sin(var10 + 1.5707963267948966) * var20 * 0.1, -0.35 + Math.max(0.0F, var20) * 0.05, Math.cos(var10 + 1.5707963267948966) * var20 * 0.1
             );
-            class_243 var30 = var29.method_1031(
+            Vec3d var30 = var29.add(
                 Math.sin(var10 + 1.5707963267948966) * var20 * 0.08, -0.35 - Math.max(0.0F, -var20) * 0.05, Math.cos(var10 + 1.5707963267948966) * var20 * 0.08
             );
-            class_243 var31 = var17.method_1031(-Math.sin(var10) * 0.15, 0.0, -Math.cos(var10) * 0.15);
-            class_243 var32 = var31.method_1031(
+            Vec3d var31 = var17.add(-Math.sin(var10) * 0.15, 0.0, -Math.cos(var10) * 0.15);
+            Vec3d var32 = var31.add(
                 Math.sin(var10 + 1.5707963267948966) * var21 * 0.1, -0.35 + Math.max(0.0F, var21) * 0.05, Math.cos(var10 + 1.5707963267948966) * var21 * 0.1
             );
-            class_243 var33 = var32.method_1031(
+            Vec3d var33 = var32.add(
                 Math.sin(var10 + 1.5707963267948966) * var21 * 0.08, -0.35 - Math.max(0.0F, -var21) * 0.05, Math.cos(var10 + 1.5707963267948966) * var21 * 0.08
             );
             this.id_4156(var1, var22, var23, var4, var6);
@@ -213,10 +213,10 @@ public class ESPModule extends ModuleBase {
         return !this.id_1657();
     }
 
-    private String id_4456(class_1542 var1) {
-        String var2 = id_4601(var1).method_7964().getString();
-        if (id_4602(var1.method_6983()) > 1) {
-            var2 = var2 + " x" + id_4603(var1).method_7947();
+    private String id_4456(ItemEntity var1) {
+        String var2 = id_4601(var1).getName().getString();
+        if (id_4602(var1.getStack()) > 1) {
+            var2 = var2 + " x" + id_4603(var1).getCount();
         }
 
         return var2;
@@ -293,30 +293,30 @@ public class ESPModule extends ModuleBase {
         return !this.id_4605();
     }
 
-    private boolean id_4606(class_1297 var1) {
-        if (var1 != null && var1.method_5805() && !(var1 instanceof class_1531) && !(var1 instanceof class_1303)) {
-            if (var1 == mc.field_1724 && mc.field_1690.method_31044() == class_5498.field_26664) {
+    private boolean id_4606(Entity var1) {
+        if (var1 != null && var1.isAlive() && !(var1 instanceof ArmorStandEntity) && !(var1 instanceof ExperienceOrbEntity)) {
+            if (var1 == mc.player && mc.options.getPerspective() == Perspective.FIRST_PERSON) {
                 return false;
             }
 
-            if (var1 instanceof class_1657 var2) {
+            if (var1 instanceof PlayerEntity var2) {
                 if (!this.id_3399.id_0525()) {
                     return false;
                 }
 
                 AntiBotModule var3 = (AntiBotModule)Moondlc.getInstance().getModuleManager().id_0006(AntiBotModule.class);
                 return var3 == null || !var3.id_0007() || !AntiBotModule.id_3137(var2);
-            } else if (var1 instanceof class_1542) {
+            } else if (var1 instanceof ItemEntity) {
                 return this.id_4556.id_0525();
             } else {
-                return var1 instanceof class_1541 ? this.Cls_067.id_0525() : false;
+                return var1 instanceof TntEntity ? this.Cls_067.id_0525() : false;
             }
         } else {
             return false;
         }
     }
 
-    private void id_4607(Cls_721 var1, class_1657 var2, Cls_600 var3) {
+    private void id_4607(Cls_721 var1, PlayerEntity var2, Cls_600 var3) {
         Cls_552 var4 = this.id_4608(var2);
         if (this.id_1218.id_0525()) {
             this.id_4609(var1, var3, var4);
@@ -371,19 +371,19 @@ public class ESPModule extends ModuleBase {
     }
 
     private void id_4592(Cls_021 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && !mc.field_1690.field_1842) {
+        if (mc.player != null && mc.world != null && !mc.options.hudHidden) {
             Cls_047.id_0648();
 
             try {
-                for (class_1297 var3 : mc.field_1687.method_18112()) {
+                for (Entity var3 : mc.world.getEntities()) {
                     if (this.id_4606(var3)) {
                         Cls_600 var4 = this.id_4619(var3, var1.Cls_077());
                         if (var4 != null) {
-                            if (var3 instanceof class_1657 var5) {
+                            if (var3 instanceof PlayerEntity var5) {
                                 this.id_4607(var1.id_0821(), var5, var4);
-                            } else if (var3 instanceof class_1542 var6 && this.id_4556.id_0525() && this.id_4564.id_0525()) {
+                            } else if (var3 instanceof ItemEntity var6 && this.id_4556.id_0525() && this.id_4564.id_0525()) {
                                 this.id_4620(var1.id_0821(), this.id_4456(var6), var4, this.id_4621(this.id_4575.id_0337(), var6));
-                            } else if (var3 instanceof class_1541 && this.Cls_067.id_0525() && this.id_4565.id_0525()) {
+                            } else if (var3 instanceof TntEntity && this.Cls_067.id_0525() && this.id_4565.id_0525()) {
                                 this.id_4620(var1.id_0821(), "TNT", var4, this.id_4621(this.id_4577.id_0337(), var3));
                             }
                         }
@@ -396,9 +396,9 @@ public class ESPModule extends ModuleBase {
     }
 
     private void id_4591(Cls_657 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && this.id_3399.id_0525()) {
-            for (class_1297 var3 : mc.field_1687.method_18112()) {
-                if (var3 instanceof class_1657 var4 && this.id_4606(var3)) {
+        if (mc.player != null && mc.world != null && this.id_3399.id_0525()) {
+            for (Entity var3 : mc.world.getEntities()) {
+                if (var3 instanceof PlayerEntity var4 && this.id_4606(var3)) {
                     Cls_552 var5 = this.id_4608(var4);
                     if (this.id_2471.id_0525()) {
                         this.id_4622(var4, var5, var1.id_0333(), var1.id_0335());
@@ -420,88 +420,88 @@ public class ESPModule extends ModuleBase {
         return !this.id_3399.id_0525() || !this.id_4560.id_0525();
     }
 
-    private void id_4622(class_1657 var1, Cls_552 var2, float var3, class_4587 var4) {
-        double var5 = class_3532.method_16436(var3, var1.field_6014, var1.method_23317());
-        double var7 = class_3532.method_16436(var3, var1.field_6036, var1.method_23318());
-        double var9 = class_3532.method_16436(var3, var1.field_5969, var1.method_23321());
-        class_238 var11 = var1.method_5829().method_989(var5 - var1.method_23317(), var7 - var1.method_23318(), var9 - var1.method_23321());
+    private void id_4622(PlayerEntity var1, Cls_552 var2, float var3, MatrixStack var4) {
+        double var5 = MathHelper.lerp(var3, var1.prevX, var1.getX());
+        double var7 = MathHelper.lerp(var3, var1.prevY, var1.getY());
+        double var9 = MathHelper.lerp(var3, var1.prevZ, var1.getZ());
+        Box var11 = var1.getBoundingBox().offset(var5 - var1.getX(), var7 - var1.getY(), var9 - var1.getZ());
         float var12 = this.id_4585.id_0175();
         Cls_349 var13 = var2.id_4617;
         Cls_349 var14 = var2.id_4618.id_0249(Math.min(255.0F, var13.id_0326()));
         Cls_349 var15 = var2.id_4617.id_0248(var2.id_4618, 0.5F).id_0249(this.id_4583.id_0175());
         Cls_653.id_2174(false);
-        RenderSystem.setShader(class_10142.field_53876);
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
         if (var12 > 0.0F) {
             RenderSystem.lineWidth(var12);
         }
 
-        var4.method_22903();
+        var4.push();
         Cls_653.Cls_510(var4);
-        class_289 var16 = class_289.method_1348();
+        Tessellator var16 = Tessellator.getInstance();
         if (var15.id_0326() > 0.0F) {
-            class_287 var17 = var16.method_60827(class_5596.field_27382, class_290.field_1576);
+            BufferBuilder var17 = var16.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
             id_1594.id_2175(var4, var17, var11, var15);
             Cls_653.id_2176(var17);
         }
 
         if (var12 > 0.0F) {
-            class_287 var19 = var16.method_60827(class_5596.field_29344, class_290.field_1576);
+            BufferBuilder var19 = var16.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
             id_1594.id_2177(var4, var19, var11, var13);
             Cls_653.id_2176(var19);
             RenderSystem.lineWidth(Math.max(0.5F, var12 - 0.35F));
-            class_287 var18 = var16.method_60827(class_5596.field_29344, class_290.field_1576);
-            id_1594.id_2177(var4, var18, var11.method_1014(0.005), var14.id_0249(145.0F));
+            BufferBuilder var18 = var16.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+            id_1594.id_2177(var4, var18, var11.expand(0.005), var14.id_0249(145.0F));
             Cls_653.id_2176(var18);
         }
 
-        var4.method_22909();
+        var4.pop();
         Cls_653.id_2178();
         RenderSystem.lineWidth(1.0F);
     }
 
-    private void id_4156(class_4587 var1, class_243 var2, class_243 var3, Cls_349 var4, float var5) {
-        class_243 var6 = mc.field_1773.method_19418().method_19326();
-        class_243 var7 = var2.method_1020(var6);
-        class_243 var8 = var3.method_1020(var6);
+    private void id_4156(MatrixStack var1, Vec3d var2, Vec3d var3, Cls_349 var4, float var5) {
+        Vec3d var6 = mc.gameRenderer.getCamera().getPos();
+        Vec3d var7 = var2.subtract(var6);
+        Vec3d var8 = var3.subtract(var6);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.disableDepthTest();
-        RenderSystem.setShader(class_10142.field_53864);
+        RenderSystem.setShader(ShaderProgramKeys.RENDERTYPE_LINES);
         RenderSystem.lineWidth(var5);
-        class_287 var9 = class_289.method_1348().method_60827(class_5596.field_27377, class_290.field_29337);
+        BufferBuilder var9 = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
         id_1594.id_4624(var1, var9, var7, var8, var4);
-        class_286.method_43433(var9.method_60800());
+        BufferRenderer.drawWithGlobalProgram(var9.end());
         RenderSystem.lineWidth(1.0F);
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
     }
 
-    private void id_4623(class_4587 var1, class_1657 var2, float var3, Cls_349 var4) {
-        class_243 var5 = new class_243(
-            class_3532.method_16436(var3, var2.field_6014, var2.method_23317()),
-            class_3532.method_16436(var3, var2.field_6036, var2.method_23318()) + var2.method_18381(var2.method_18376()),
-            class_3532.method_16436(var3, var2.field_5969, var2.method_23321())
+    private void id_4623(MatrixStack var1, PlayerEntity var2, float var3, Cls_349 var4) {
+        Vec3d var5 = new Vec3d(
+            MathHelper.lerp(var3, var2.prevX, var2.getX()),
+            MathHelper.lerp(var3, var2.prevY, var2.getY()) + var2.getEyeHeight(var2.getPose()),
+            MathHelper.lerp(var3, var2.prevZ, var2.getZ())
         );
-        class_243 var6 = var2.method_5828(var3).method_1021(0.85);
-        this.id_4156(var1, var5, var5.method_1019(var6), var4, Math.max(1.0F, this.id_3682.id_0175() - 0.8F));
+        Vec3d var6 = var2.getRotationVec(var3).multiply(0.85);
+        this.id_4156(var1, var5, var5.add(var6), var4, Math.max(1.0F, this.id_3682.id_0175() - 0.8F));
     }
 
-    private void id_4611(Cls_721 var1, class_1657 var2, Cls_600 var3) {
+    private void id_4611(Cls_721 var1, PlayerEntity var2, Cls_600 var3) {
         float var4 = Math.max(0.5F, this.id_4588.id_0175() * 0.5F);
         float var5 = var3.id_4614 - var3.id_4613;
         if (!(var5 <= 0.0F)) {
             float var6 = var3.id_4612 - 2.0F - var4;
-            float var7 = class_3532.method_15363(var2.method_6032() / Math.max(1.0F, var2.method_6063()), 0.0F, 1.0F);
+            float var7 = MathHelper.clamp(var2.getHealth() / Math.max(1.0F, var2.getMaxHealth()), 0.0F, 1.0F);
             Cls_349 var8 = new Cls_349(0.0F, 0.0F, 0.0F, 255.0F);
             Cls_349 var9 = new Cls_349(255.0F, 0.0F, 0.0F, 255.0F);
             Cls_349 var10 = new Cls_349(0.0F, 255.0F, 0.0F, 255.0F);
             Cls_349 var11 = var9.id_0248(var10, var7);
             this.id_4625(var1, var6 - var4, var3.id_4613 - var4, 1.5F + (var4 - 0.5F), var5 + 1.5F, var8);
             this.id_4625(var1, var6, var3.id_4613 + var5 * (1.0F - var7), var4, var5 * var7 + var4, var11);
-            if (var2.method_6067() > 0.0F) {
-                float var12 = class_3532.method_15363(var2.method_6067() / Math.max(1.0F, var2.method_6063()), 0.0F, 0.4F);
+            if (var2.getAbsorptionAmount() > 0.0F) {
+                float var12 = MathHelper.clamp(var2.getAbsorptionAmount() / Math.max(1.0F, var2.getMaxHealth()), 0.0F, 0.4F);
                 float var13 = var5 * var12;
                 this.id_4625(
                     var1, var6, Math.max(var3.id_4613, var3.id_4613 + var5 * (1.0F - var7) - var13), var4, Math.min(var13, var5), new Cls_349(255.0F, 215.0F, 0.0F, 255.0F)
@@ -524,11 +524,11 @@ public class ESPModule extends ModuleBase {
         }
     }
 
-    private Cls_600 id_4619(class_1297 var1, float var2) {
-        double var3 = id_4627(var2, var1.field_6014, var1.method_23317());
-        double var5 = class_3532.method_16436(var2, var1.field_6036, var1.method_23318());
-        double var7 = class_3532.method_16436(var2, var1.field_5969, var1.method_23321());
-        class_238 var9 = id_4628(var1).method_989(var3 - var1.method_23317(), var5 - id_4629(var1), var7 - id_4597(var1));
+    private Cls_600 id_4619(Entity var1, float var2) {
+        double var3 = id_4627(var2, var1.prevX, var1.getX());
+        double var5 = MathHelper.lerp(var2, var1.prevY, var1.getY());
+        double var7 = MathHelper.lerp(var2, var1.prevZ, var1.getZ());
+        Box var9 = id_4628(var1).offset(var3 - var1.getX(), var5 - id_4629(var1), var7 - id_4597(var1));
         float var10 = 3.4028235E38F;
         float var11 = 3.4028235E38F;
         float var12 = Float.intBitsToFloat(id_4630(-1598043779) ^ 1105986298);
@@ -536,9 +536,9 @@ public class ESPModule extends ModuleBase {
         boolean var14 = false;
 
         for (int var15 = 0; var15 < 8; var15++) {
-            double var16 = (var15 & 1) == 0 ? var9.field_1323 : var9.field_1320;
-            double var18 = (var15 & 2) == 0 ? var9.field_1322 : var9.field_1325;
-            double var20 = (var15 & 4) == 0 ? var9.field_1321 : var9.field_1324;
+            double var16 = (var15 & 1) == 0 ? var9.minX : var9.maxX;
+            double var18 = (var15 & 2) == 0 ? var9.minY : var9.maxY;
+            double var20 = (var15 & 4) == 0 ? var9.minZ : var9.maxZ;
             Vector2f var22 = id_4631(var16, var18, var20);
             if (var22.x != 3.4028235E38F && var22.y != 3.4028235E38F) {
                 var14 = true;
@@ -558,17 +558,17 @@ public class ESPModule extends ModuleBase {
         float var7 = var3.centerX() - var6 * 0.5F;
         float var8 = var3.id_4613 - 9.5F;
         this.id_4625(var1, var7 - 3.0F, var8 - 2.0F, var6 + 6.0F, 8.5F, new Cls_349(15.0F, 15.0F, 15.0F, 145.0F));
-        Cls_372.id_0860(Cls_295.id_2372, var2, var5, var4.Cls_623(), var1.method_51448().method_23760().method_23761(), var7, var8, 0.0F);
+        Cls_372.id_0860(Cls_295.id_2372, var2, var5, var4.Cls_623(), var1.getMatrices().peek().getPositionMatrix(), var7, var8, 0.0F);
     }
 
     private void id_4626(Cls_721 var1, float var2, float var3, float var4, float var5, Cls_349 var6, Cls_349 var7, Cls_349 var8, Cls_349 var9) {
-        Cls_097.id_1974(var1.method_51448(), var2, var3, var4, var5, Cls_691.KillEffectsModule, Cls_080.id_1609(var6, var7, var8, var9));
+        Cls_097.id_1974(var1.getMatrices(), var2, var3, var4, var5, Cls_691.KillEffectsModule, Cls_080.id_1609(var6, var7, var8, var9));
     }
 
-    private Cls_552 id_4608(class_1297 var1) {
+    private Cls_552 id_4608(Entity var1) {
         if (Cls_834.id_0025()) {
             throw null;
-        } else if (var1 instanceof class_1657 var2 && id_4634(Moondlc.getInstance()).id_0177(id_4426(var2).getString())) {
+        } else if (var1 instanceof PlayerEntity var2 && id_4634(Moondlc.getInstance()).id_0177(id_4426(var2).getString())) {
             Cls_349 var10 = this.id_4621(id_4635(this.id_4573), var1);
             return new Cls_552(var10, var10.id_0248(Cls_349.Cls_121, 0.12F));
         } else if (this.id_4567.id_0328()) {
@@ -584,16 +584,16 @@ public class ESPModule extends ModuleBase {
         }
     }
 
-    private Cls_349 id_4621(Cls_349 var1, class_1297 var2) {
-        if (var2 instanceof class_1309 var3 && var3.field_6235 > 0) {
-            float var4 = id_4639(var3.field_6235 / 8.0F, 0.0F, 1.0F);
+    private Cls_349 id_4621(Cls_349 var1, Entity var2) {
+        if (var2 instanceof LivingEntity var3 && var3.hurtTime > 0) {
+            float var4 = id_4639(var3.hurtTime / 8.0F, 0.0F, 1.0F);
             return Cls_349.id_2386(id_4640("啿⤺ⴺⅩ╬㥩㵬", -1268023891, 1934546228, id_2865(-1094897058) ^ -154343971)).id_0249(var1.id_0326()).id_0248(var1, var4);
         } else {
             return var1;
         }
     }
 
-    private Cls_349 id_4636(class_1297 var1, float var2) {
+    private Cls_349 id_4636(Entity var1, float var2) {
         double var3 = 0.0;
         double var5 = 0.0;
         float var7 = 0.0F;
@@ -606,7 +606,7 @@ public class ESPModule extends ModuleBase {
 
         var3 = this.id_4189.id_0175() * 0.12;
         var5 = id_4641() / 1000.0 * var3
-            + var1.method_5628() * 0.17
+            + var1.getId() * 0.17
             + var2;
         var7 = (float)(
             (
@@ -628,7 +628,7 @@ public class ESPModule extends ModuleBase {
         return Integer.reverse(var0);
     }
 
-    private static Cls_349 id_4637(ESPModule var0, class_1297 var1, float var2) {
+    private static Cls_349 id_4637(ESPModule var0, Entity var1, float var2) {
         return var0.id_4636(var1, var2);
     }
 
@@ -637,7 +637,7 @@ public class ESPModule extends ModuleBase {
     }
 
     private static float id_4639(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static int id_2865(int var0) {
@@ -683,40 +683,40 @@ public class ESPModule extends ModuleBase {
         return var6 != 0;
     }
 
-    private static class_1799 id_4601(class_1542 var0) {
-        return var0.method_6983();
+    private static ItemStack id_4601(ItemEntity var0) {
+        return var0.getStack();
     }
 
-    private static int id_4602(class_1799 var0) {
-        return var0.method_7947();
+    private static int id_4602(ItemStack var0) {
+        return var0.getCount();
     }
 
-    private static class_1799 id_4603(class_1542 var0) {
-        return var0.method_6983();
+    private static ItemStack id_4603(ItemEntity var0) {
+        return var0.getStack();
     }
 
     private static double id_4627(double var0, double var2, double var4) {
-        return class_3532.method_16436(var0, var2, var4);
+        return MathHelper.lerp(var0, var2, var4);
     }
 
     private static Vector2f id_4631(double var0, double var2, double var4) {
         return Cls_047.id_0701(var0, var2, var4);
     }
 
-    private static class_2561 id_4426(class_1657 var0) {
-        return var0.method_5477();
+    private static Text id_4426(PlayerEntity var0) {
+        return var0.getName();
     }
 
     private static Cls_349 id_4635(Cls_208 var0) {
         return var0.id_0337();
     }
 
-    private static class_238 id_4628(class_1297 var0) {
-        return var0.method_5829();
+    private static Box id_4628(Entity var0) {
+        return var0.getBoundingBox();
     }
 
-    private static double id_4629(class_1297 var0) {
-        return var0.method_23318();
+    private static double id_4629(Entity var0) {
+        return var0.getY();
     }
 
     private static boolean id_4646(Cls_658 var0) {

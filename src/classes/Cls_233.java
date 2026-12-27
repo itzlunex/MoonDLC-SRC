@@ -1,6 +1,6 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_233 {
     public double id_1043;
@@ -17,14 +17,14 @@ public final class Cls_233 {
     public final long id_4786;
     public final PearlParticlesModule id_4787;
 
-    public Cls_233(PearlParticlesModule var1, class_243 var2, double var3, double var5, double var7, float var9, int var10) {
+    public Cls_233(PearlParticlesModule var1, Vec3d var2, double var3, double var5, double var7, float var9, int var10) {
         this.id_4787 = var1;
-        this.id_1043 = var2.field_1352;
-        this.id_1045 = var2.field_1351;
-        this.id_1047 = var2.field_1350;
-        this.id_1044 = var2.field_1352;
-        this.id_1046 = var2.field_1351;
-        this.id_1048 = var2.field_1350;
+        this.id_1043 = var2.x;
+        this.id_1045 = var2.y;
+        this.id_1047 = var2.z;
+        this.id_1044 = var2.x;
+        this.id_1046 = var2.y;
+        this.id_1048 = var2.z;
         this.id_4783 = var3;
         this.id_4784 = var5;
         this.id_4785 = var7;

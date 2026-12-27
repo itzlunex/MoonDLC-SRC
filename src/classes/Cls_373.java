@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.awt.Color;
-import net.minecraft.class_4587;
+import net.minecraft.client.util.math.MatrixStack;
 import org.joml.Vector4f;
 
 public final class Cls_373 {
@@ -25,11 +25,11 @@ public final class Cls_373 {
         return id_1788(var0).getRGB();
     }
 
-    public static void id_5828(class_4587 var0, float var1, float var2, float var3, String var4, String var5, Cls_148 var6, float var7) {
+    public static void id_5828(MatrixStack var0, float var1, float var2, float var3, String var4, String var5, Cls_148 var6, float var7) {
         id_1783(var0, var1, var2, var3, var4, var5, var6, var7, 1.0F);
     }
 
-    public static void id_5788(class_4587 var0, float var1, float var2, float var3, String var4, String var5, float var6) {
+    public static void id_5788(MatrixStack var0, float var1, float var2, float var3, String var4, String var5, float var6) {
         id_1783(var0, var1, var2, var3, var4, var5, Cls_121.Cls_517, var6, 1.0F);
     }
 
@@ -38,7 +38,7 @@ public final class Cls_373 {
         return Math.round(255.0F * Math.min(0.85F, var0 * var2) * var1);
     }
 
-    public static void id_4282(class_4587 var0, float var1, float var2, float var3, float var4, float var5, float var6) {
+    public static void id_4282(MatrixStack var0, float var1, float var2, float var3, float var4, float var5, float var6) {
         if (HUDModule.id_1884()) {
             float var12 = 7.0F;
             Cls_691 var13 = new Cls_691(var6 * var12 / 2.0F, var6 * var12 / 2.0F, var6 * var12 / 2.0F, var6 * var12 / 2.0F);
@@ -80,7 +80,7 @@ public final class Cls_373 {
         return 9.0F + Cls_121.id_2586.id_1795(var0, 6.5F) + 8.0F + Cls_121.Cls_517.id_1795(var1, 9.0F) + 8.0F;
     }
 
-    public static void Cls_550(class_4587 var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7) {
+    public static void Cls_550(MatrixStack var0, float var1, float var2, float var3, float var4, float var5, float var6, float var7) {
         Cls_058.id_1192.id_1790(var0, var1, var2, var3, var4, var5, new Color(0, 0, 0, id_0452(var6, var7)));
     }
 
@@ -88,15 +88,15 @@ public final class Cls_373 {
         return new Color(255, 255, 255, Math.round(255.0F * var0));
     }
 
-    public static void id_1779(class_4587 var0, float var1, float var2, float var3, float var4, float var5) {
+    public static void id_1779(MatrixStack var0, float var1, float var2, float var3, float var4, float var5) {
         id_4282(var0, var1, var2, var3, var4, var5, 5.0F);
     }
 
-    public static void id_1781(class_4587 var0, float var1, float var2, float var3, float var4) {
+    public static void id_1781(MatrixStack var0, float var1, float var2, float var3, float var4) {
         Cls_058.id_1192.id_1790(var0, var1, var2, var3, 0.8F, 0.0F, new Color(255, 255, 255, Math.round((5.0F - id_6421()) * var4)));
     }
 
-    public static void id_0044(class_4587 var0, float var1, float var2, float var3, float var4, Vector4f var5, float var6, float var7) {
+    public static void id_0044(MatrixStack var0, float var1, float var2, float var3, float var4, Vector4f var5, float var6, float var7) {
         Cls_058.id_1192.Cls_207(var0, var1, var2, var3, var4, var5, new Color(0, 0, 0, id_0452(var6, var7)));
     }
 
@@ -104,7 +104,7 @@ public final class Cls_373 {
         return Cls_117.id_2408(Cls_217.id_1905(), Math.round(255.0F * var0));
     }
 
-    public static void id_1783(class_4587 var0, float var1, float var2, float var3, String var4, String var5, Cls_148 var6, float var7, float var8) {
+    public static void id_1783(MatrixStack var0, float var1, float var2, float var3, String var4, String var5, Cls_148 var6, float var7, float var8) {
         float var9 = 9.0F;
         float var10 = var6.id_1795(var5, var9);
         float var11 = var1 + 7.0F;

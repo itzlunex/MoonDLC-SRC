@@ -5,19 +5,19 @@ import java.io.File;
 import java.util.List;
 import java.util.Scanner;
 import javax.imageio.ImageIO;
-import net.minecraft.class_1011;
-import net.minecraft.class_1043;
-import net.minecraft.class_2960;
-import net.minecraft.class_429;
-import net.minecraft.class_437;
-import net.minecraft.class_500;
-import net.minecraft.class_526;
-import net.minecraft.class_1011.class_1012;
+import net.minecraft.client.texture.NativeImage;
+import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.gui.screen.option.OptionsScreen;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
+import net.minecraft.client.gui.screen.world.SelectWorldScreen;
+import net.minecraft.client.texture.NativeImage.Format;
 
 public class Cls_760 extends Cls_544 {
     private static boolean id_5930;
     private static List<Cls_648> id_10936 = new java.util.concurrent.CopyOnWriteArrayList<>();
-    public static class_2960 id_10937;
+    public static Identifier id_10937;
     public static boolean id_10938;
     private float id_8444 = 0.0F;
     private float id_0142 = 0.0F;
@@ -38,10 +38,10 @@ public class Cls_760 extends Cls_544 {
         Cls_099 var4 = Cls_316.id_3020.id_9859(10.0F);
         this.id_0802.id_3998(this.id_10941);
         float var5 = 255.0F * (0.5F + 0.5F * this.id_0802.id_2732());
-        float var6 = Cls_728.id_9198(this.field_22790 / 2.0F - 20.0F, 80.0, this.id_0802.id_2732());
-        var1.drawRoundedRect(0.0F, 0.0F, this.field_22789, this.field_22790, Cls_146.id_2845, new Cls_421(new Cls_574(26.0F, 34.0F, 56.0F), new Cls_574(5.0F, 3.0F, 12.0F)));
-        float var7 = (var1.getMouseX() - this.field_22789 / 2.0F) / Math.max(1.0F, this.field_22789 / 2.0F);
-        float var8 = (var1.getMouseY() - this.field_22790 / 2.0F) / Math.max(1.0F, this.field_22790 / 2.0F);
+        float var6 = Cls_728.id_9198(this.height / 2.0F - 20.0F, 80.0, this.id_0802.id_2732());
+        var1.drawRoundedRect(0.0F, 0.0F, this.width, this.height, Cls_146.id_2845, new Cls_421(new Cls_574(26.0F, 34.0F, 56.0F), new Cls_574(5.0F, 3.0F, 12.0F)));
+        float var7 = (var1.getMouseX() - this.width / 2.0F) / Math.max(1.0F, this.width / 2.0F);
+        float var8 = (var1.getMouseY() - this.height / 2.0F) / Math.max(1.0F, this.height / 2.0F);
         var7 = Math.max(-1.0F, Math.min(1.0F, var7));
         var8 = Math.max(-1.0F, Math.min(1.0F, var8));
         float var9 = -var7 * 22.0F;
@@ -50,73 +50,73 @@ public class Cls_760 extends Cls_544 {
         this.id_0142 = this.id_0142 + (var10 - this.id_0142) * 0.075F;
         float var11 = 1.12F - 0.06F * this.id_0802.id_2732();
         float var12 = 20.0F;
-        var1.method_51448().method_22903();
-        var1.method_51448().method_46416(this.field_22789 / 2.0F + this.id_8444, this.field_22790 / 2.0F + this.id_0142, 0.0F);
-        var1.method_51448().method_22905(var11, var11, 1.0F);
-        var1.method_51448().method_46416(-this.field_22789 / 2.0F, -this.field_22790 / 2.0F, 0.0F);
-        class_2960 var13 = id_10937 != null ? id_10937 : class_2960.method_60655("moondlc", "image/mainmenu/background.png");
-        var1.drawTexture(var13, -var12, -var12, this.field_22789 + var12 * 2.0F, this.field_22790 + var12 * 2.0F);
-        var1.method_51448().method_22909();
-        var1.drawRoundedRect(0.0F, 0.0F, this.field_22789, this.field_22790, Cls_146.id_2845, new Cls_574(0.0F, 0.0F, 0.0F).id_2315(80.0F));
+        var1.getMatrices().push();
+        var1.getMatrices().translate(this.width / 2.0F + this.id_8444, this.height / 2.0F + this.id_0142, 0.0F);
+        var1.getMatrices().scale(var11, var11, 1.0F);
+        var1.getMatrices().translate(-this.width / 2.0F, -this.height / 2.0F, 0.0F);
+        Identifier var13 = id_10937 != null ? id_10937 : Identifier.of("moondlc", "image/mainmenu/background.png");
+        var1.drawTexture(var13, -var12, -var12, this.width + var12 * 2.0F, this.height + var12 * 2.0F);
+        var1.getMatrices().pop();
+        var1.drawRoundedRect(0.0F, 0.0F, this.width, this.height, Cls_146.id_2845, new Cls_574(0.0F, 0.0F, 0.0F).id_2315(80.0F));
         if (Cls_446.id_6549 != null) {
             Cls_446.id_6549.id_5515();
         }
-        var1.drawCenteredText(var2, "Moondlc", this.field_22789 / 2.0F, var6, Cls_574.id_2298.id_2315(var5));
+        var1.drawCenteredText(var2, "Moondlc", this.width / 2.0F, var6, Cls_574.id_2298.id_2315(var5));
         this.updateTypewriter();
         String var14 = this.id_10942 != null ? this.id_10942[this.id_3529] : "";
         String var15 = var14.substring(0, Math.min(this.id_10943, var14.length())) + (System.currentTimeMillis() % 600L < 300L ? "|" : "");
-        var1.drawCenteredText(var3, var15, this.field_22789 / 2.0F, var6 + var2.id_2010() + 4.0F, Cls_574.id_2298.id_2315(var5));
+        var1.drawCenteredText(var3, var15, this.width / 2.0F, var6 + var2.id_2010() + 4.0F, Cls_574.id_2298.id_2315(var5));
         var1.drawRoundedRect(
-            this.field_22789 / 2.0F - 36.0F, this.field_22790 - 5 - 3.0F * this.id_0802.id_2732(), 72.0F, 3.0F, Cls_146.all(1.0F), Cls_574.id_2298.id_2315(255.0F * this.id_0802.id_2732())
+            this.width / 2.0F - 36.0F, this.height - 5 - 3.0F * this.id_0802.id_2732(), 72.0F, 3.0F, Cls_146.all(1.0F), Cls_574.id_2298.id_2315(255.0F * this.id_0802.id_2732())
         );
         var1.drawCenteredText(
-            var4, "Click to unlock", this.field_22789 / 2.0F, this.field_22790 - 15 + 3.0F * this.id_0802.id_2732(), Cls_574.id_2298.id_2315(155.0F * (1.0F - this.id_0802.id_2732()))
+            var4, "Click to unlock", this.width / 2.0F, this.height - 15 + 3.0F * this.id_0802.id_2732(), Cls_574.id_2298.id_2315(155.0F * (1.0F - this.id_0802.id_2732()))
         );
         this.drawButtons(var1);
     }
 
     private void deobf_lambda_init_0() {
-        this.field_22787.method_1507(new class_526(this));
+        this.client.setScreen(new SelectWorldScreen(this));
     }
 
-    public boolean method_25404(int var1, int var2, int var3) {
-        if (class_437.method_25441() && var1 == 82) {
-            this.field_22787.method_1507(new class_500(this));
+    public boolean keyPressed(int var1, int var2, int var3) {
+        if (Screen.hasControlDown() && var1 == 82) {
+            this.client.setScreen(new MultiplayerScreen(this));
         }
 
-        if (class_437.method_25441() && var1 == 84) {
-            this.field_22787.method_1507(new class_526(this));
+        if (Screen.hasControlDown() && var1 == 84) {
+            this.client.setScreen(new SelectWorldScreen(this));
         }
 
-        return super.method_25404(var1, var2, var3);
+        return super.keyPressed(var1, var2, var3);
     }
 
-    public boolean method_25422() {
+    public boolean shouldCloseOnEsc() {
         return false;
     }
 
-    protected void method_25426() {
+    protected void init() {
         String var1 = "image/mainmenu/icons/";
         if (!id_5930) {
             id_10936.clear();
             id_10936.add(new Cls_648(var1 + "single.png", 10.0F, "Single Player", this::deobf_lambda_init_0));
             id_10936.add(new Cls_648(var1 + "multi.png", 10.0F, "Multi Player", this::deobf_lambda_init_1));
             id_10936.add(new Cls_648(var1 + "settings.png", 10.0F, "Settings", this::deobf_lambda_init_2));
-            id_10936.add(new Cls_648(var1 + "quit.png", 11.0F, "Quit", this.field_22787::method_1490));
+            id_10936.add(new Cls_648(var1 + "quit.png", 11.0F, "Quit", this.client::stop));
             id_5930 = true;
         }
 
-        this.id_10942 = new String[]{"U made a right choice " + this.field_22787.method_1548().method_1676(), "Unleash the full potential of your game."};
+        this.id_10942 = new String[]{"U made a right choice " + this.client.getSession().getUsername(), "Unleash the full potential of your game."};
         this.loadWallpaper();
-        super.method_25426();
+        super.init();
     }
 
     private void deobf_lambda_init_1() {
-        this.field_22787.method_1507(new class_500(this));
+        this.client.setScreen(new MultiplayerScreen(this));
     }
 
     private void deobf_lambda_init_2() {
-        this.field_22787.method_1507(new class_429(this, this.field_22787.field_1690));
+        this.client.setScreen(new OptionsScreen(this, this.client.options));
     }
 
     @Override
@@ -169,14 +169,14 @@ public class Cls_760 extends Cls_544 {
 
     private void drawButtons(Cls_220 var1) {
         float var2 = this.id_0802.id_2732();
-        float var3 = this.field_22789 / 2.0F;
+        float var3 = this.width / 2.0F;
         float var4 = 94.0F;
-        float var5 = this.field_22790 - (this.field_22790 / 2.0F + 20.0F);
+        float var5 = this.height - (this.height / 2.0F + 20.0F);
         float var6;
         if (var5 < var4 + 20.0F) {
-            var6 = this.field_22790 - var4 - 20.0F;
+            var6 = this.height - var4 - 20.0F;
         } else {
-            var6 = this.field_22790 / 2.0F + 30.0F;
+            var6 = this.height / 2.0F + 30.0F;
         }
 
         Cls_648 var7 = (Cls_648)id_10936.get(0);
@@ -245,17 +245,17 @@ public class Cls_760 extends Cls_544 {
                 try {
                     BufferedImage var11 = ImageIO.read(var1);
                     if (var11 != null) {
-                        class_1011 var12 = new class_1011(class_1012.field_4997, var11.getWidth(), var11.getHeight(), false);
+                        NativeImage var12 = new NativeImage(Format.RGBA, var11.getWidth(), var11.getHeight(), false);
 
                         for (int var13 = 0; var13 < var11.getHeight(); var13++) {
                             for (int var15 = 0; var15 < var11.getWidth(); var15++) {
-                                var12.method_61941(var15, var13, var11.getRGB(var15, var13));
+                                var12.setColorArgb(var15, var13, var11.getRGB(var15, var13));
                             }
                         }
 
-                        class_1043 var14 = new class_1043(var12);
-                        class_2960 var16 = class_2960.method_60655("moondlc", "desktop_wallpaper");
-                        this.field_22787.method_1531().method_4616(var16, var14);
+                        NativeImageBackedTexture var14 = new NativeImageBackedTexture(var12);
+                        Identifier var16 = Identifier.of("moondlc", "desktop_wallpaper");
+                        this.client.getTextureManager().registerTexture(var16, var14);
                         id_10937 = var16;
                     }
                 } catch (Exception var8) {

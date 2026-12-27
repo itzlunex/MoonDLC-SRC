@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1309;
+import net.minecraft.entity.LivingEntity;
 
 public class Cls_479 extends Cls_384 {
-    private final class_1309 id_2183;
+    private final LivingEntity id_2183;
 
-    public Cls_479(class_1309 var1) {
+    public Cls_479(LivingEntity var1) {
         this.id_2183 = var1;
     }
 
-    public class_1309 id_8272() {
+    public LivingEntity id_8272() {
         return this.id_2183;
     }
 }

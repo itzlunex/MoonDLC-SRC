@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import com.mojang.blaze3d.platform.GlStateManager.class_4534;
-import com.mojang.blaze3d.platform.GlStateManager.class_4535;
+import com.mojang.blaze3d.platform.GlStateManager.DstFactor;
+import com.mojang.blaze3d.platform.GlStateManager.SrcFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.util.ArrayList;
@@ -11,25 +11,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
-import net.minecraft.class_10142;
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_243;
-import net.minecraft.class_286;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_5498;
-import net.minecraft.class_746;
-import net.minecraft.class_7833;
-import net.minecraft.class_9801;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_4587.class_4665;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.option.Perspective;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.render.BuiltBuffer;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.client.util.math.MatrixStack.Entry;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import us.movy.moondlc.Moondlc;
@@ -127,7 +127,7 @@ public class DashTrailModule extends ModuleBase {
     private final Map<Integer, Object> id_8829 = new HashMap<>();
     private final Set id_7756 = new HashSet();
     public final Random id_0089 = new Random(1234567891L);
-    private final Cls_383 id_11282 = new Cls_383(class_2960.method_60655("minecraft", "vegaline/modules/dashtrail/dashbloomsample.png"));
+    private final Cls_383 id_11282 = new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashbloomsample.png"));
     private final Cls_255<Cls_832> id_11283 = this::id_10453;
     private final Cls_255<Cls_657> id_8549 = this::id_11284;
     private static final int id_6360 = 1750852176;
@@ -175,15 +175,15 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private static int id_4557(int var0, int var1, int var2) {
-        return class_3532.method_15340(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
-    private void id_7892(class_4587 var1, float var2) {
-        if (!this.id_2034.isEmpty() && mc.field_1773 != null) {
+    private void id_7892(MatrixStack var1, float var2) {
+        if (!this.id_2034.isEmpty() && mc.gameRenderer != null) {
             List var3 = this.id_11286();
             if (!var3.isEmpty()) {
-                class_4184 var4 = mc.field_1773.method_19418();
-                class_243 var5 = var4.method_19326();
+                Camera var4 = mc.gameRenderer.getCamera();
+                Vec3d var5 = var4.getPos();
                 this.id_2535(false);
                 if (this.id_11273.id_0179()) {
                     this.id_6784(var1, var4, var5, var3, var2);
@@ -224,10 +224,10 @@ public class DashTrailModule extends ModuleBase {
         return var0.split("\u0001\u0013", -1);
     }
 
-    private void AnticheatDetectModule(class_287 var1, boolean var2) {
-        class_9801 var3 = var1.method_60794();
+    private void AnticheatDetectModule(BufferBuilder var1, boolean var2) {
+        BuiltBuffer var3 = var1.endNullable();
         if (var2 && var3 != null) {
-            class_286.method_43433(var3);
+            BufferRenderer.drawWithGlobalProgram(var3);
         }
     }
 
@@ -289,7 +289,7 @@ public class DashTrailModule extends ModuleBase {
 
     private void id_2535(boolean var1) {
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(class_4535.SRC_ALPHA, var1 ? class_4534.ONE : class_4534.ONE_MINUS_SRC_ALPHA);
+        RenderSystem.blendFunc(SrcFactor.SRC_ALPHA, var1 ? DstFactor.ONE : DstFactor.ONE_MINUS_SRC_ALPHA);
         RenderSystem.disableCull();
         if (this.id_3932.id_0179()) {
             RenderSystem.disableDepthTest();
@@ -300,16 +300,16 @@ public class DashTrailModule extends ModuleBase {
         RenderSystem.depthMask(false);
     }
 
-    private void id_0595(class_1657 var1, class_243 var2, class_243 var3) {
-        double var4 = var3.field_1352 - var2.field_1352;
-        double var6 = var3.field_1351 - var2.field_1351;
-        double var8 = var3.field_1350 - var2.field_1350;
+    private void id_0595(PlayerEntity var1, Vec3d var2, Vec3d var3) {
+        double var4 = var3.x - var2.x;
+        double var6 = var3.y - var2.y;
+        double var8 = var3.z - var2.z;
         double var10 = id_7066(var4 * var4 + var6 * var6 + var8 * var8);
         double var12 = Math.sqrt(var4 * var4 + var8 * var8);
         double var14 = Math.max(0.001, this.id_11279.id_0175());
         if (!(var12 < var14)) {
             boolean var16 = this.id_4822.id_0179() || this.id_11273.id_0179();
-            int var17 = class_3532.method_15340((int)(var10 / 0.08 * this.id_11278.id_0175()), 1, 16);
+            int var17 = MathHelper.clamp((int)(var10 / 0.08 * this.id_11278.id_0175()), 1, 16);
 
             for (int var18 = 0; var18 < var17; var18++) {
                 id_5722 var19 = new id_5722(
@@ -331,7 +331,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private float id_11271(float var1) {
-        var1 = class_3532.method_15363(var1, 0.0F, 1.0F);
+        var1 = MathHelper.clamp(var1, 0.0F, 1.0F);
         return var1 < 0.5F ? 2.0F * var1 * var1 : 1.0F - (float)Math.pow(-2.0F * var1 + 2.0F, 2.0) / 2.0F;
     }
 
@@ -348,7 +348,7 @@ public class DashTrailModule extends ModuleBase {
         this.id_11280.clear();
 
         for (int var1 = 1; var1 <= (21); var1++) {
-            this.id_0159.add(new Cls_383(class_2960.method_60655("minecraft", "vegaline/modules/dashtrail/dashcubics/dashcubic" + var1 + ".png")));
+            this.id_0159.add(new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/dashcubic" + var1 + ".png")));
         }
 
         for (int var6 = 1; var6 <= id_0068.length; var6++) {
@@ -363,7 +363,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private void id_11290() {
-        if (mc.field_1687 != null && mc.field_1724 != null) {
+        if (mc.world != null && mc.player != null) {
             if (!this.id_11298()) {
                 this.id_2034.clear();
                 this.id_11281.clear();
@@ -372,13 +372,13 @@ public class DashTrailModule extends ModuleBase {
             } else {
                 this.id_7756.clear();
 
-                for (class_1657 var2 : mc.field_1687.method_18456()) {
+                for (PlayerEntity var2 : mc.world.getPlayers()) {
                     if (this.id_11299(var2)) {
-                        int var3 = var2.method_5628();
-                        class_243 var4 = var2.method_19538();
-                        class_243 var5 = (class_243)this.id_8829.get(var3);
+                        int var3 = var2.getId();
+                        Vec3d var4 = var2.getPos();
+                        Vec3d var5 = (Vec3d)this.id_8829.get(var3);
                         if (var5 == null) {
-                            var5 = new class_243(var2.field_6014, var2.field_6036, var2.field_5969);
+                            var5 = new Vec3d(var2.prevX, var2.prevY, var2.prevZ);
                         }
 
                         this.id_0595(var2, var5, var4);
@@ -427,7 +427,7 @@ public class DashTrailModule extends ModuleBase {
         return var0.id_5731() >= 1.0F && var0.id_3959 == 0.0F && var0.id_5726 < 0.02F;
     }
 
-    private boolean Cls_281(class_287 var1, class_4587 var2, class_4184 var3, class_243 var4, Cls_315 var5, Cls_383 var6, float var7) {
+    private boolean Cls_281(BufferBuilder var1, MatrixStack var2, Camera var3, Vec3d var4, Cls_315 var5, Cls_383 var6, float var7) {
         float var8 = var5.id_5726 * this.Cls_158.id_0175();
         if (var8 <= 0.01F) {
             return false;
@@ -437,46 +437,46 @@ public class DashTrailModule extends ModuleBase {
         float var10 = var6.id_6670() * var9;
         float var11 = var6.id_4432() * var9;
         int var12 = this.id_11303(this.Cls_244(this.id_11304(var5.id_5723, -1, 0.4F), 0.55F + 0.45F * var8), var8);
-        var2.method_22903();
-        class_243 var13 = var5.id_5733(var7).method_1020(var4);
-        var2.method_22904(var13.field_1352, var13.field_1351, var13.field_1350);
-        var2.method_22907(class_7833.field_40716.rotationDegrees(-var5.id_3378));
-        var2.method_22907(class_7833.field_40714.rotationDegrees(var5.id_1691));
-        var2.method_22905(-0.1F, -0.1F, 0.1F);
-        Matrix4f var14 = var2.method_23760().method_23761();
+        var2.push();
+        Vec3d var13 = var5.id_5733(var7).subtract(var4);
+        var2.translate(var13.x, var13.y, var13.z);
+        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-var5.id_3378));
+        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var5.id_1691));
+        var2.scale(-0.1F, -0.1F, 0.1F);
+        Matrix4f var14 = var2.peek().getPositionMatrix();
         this.id_11305(var1, var14, -var10 / 2.0F, -var11 / 2.0F, var10 / 2.0F, var11 / 2.0F, var12);
-        var2.method_22909();
+        var2.pop();
         return true;
     }
 
-    private Vector3f id_8342(class_243 var1, class_243 var2) {
+    private Vector3f id_8342(Vec3d var1, Vec3d var2) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            float var3 = (float)(var2.field_1352 - var1.field_1352);
-            float var4 = (float)(var2.field_1351 - var1.field_1351);
-            float var5 = (float)(var2.field_1350 - var1.field_1350);
-            float var6 = class_3532.method_15355(var3 * var3 + var4 * var4 + var5 * var5);
+            float var3 = (float)(var2.x - var1.x);
+            float var4 = (float)(var2.y - var1.y);
+            float var5 = (float)(var2.z - var1.z);
+            float var6 = MathHelper.sqrt(var3 * var3 + var4 * var4 + var5 * var5);
             return var6 <= 1.0E-4F ? new Vector3f(0.0F, 1.0F, 0.0F) : new Vector3f(var3 / var6, var4 / var6, var5 / var6);
         }
     }
 
-    private void id_11287(class_4587 var1, class_243 var2, List<Cls_315> var3, float var4) {
-        RenderSystem.setShader(class_10142.field_53864);
+    private void id_11287(MatrixStack var1, Vec3d var2, List<Cls_315> var3, float var4) {
+        RenderSystem.setShader(ShaderProgramKeys.RENDERTYPE_LINES);
         RenderSystem.lineWidth(this.id_11277.id_0175());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        class_287 var5 = class_289.method_1348().method_60827(class_5596.field_27377, class_290.field_29337);
+        BufferBuilder var5 = Tessellator.getInstance().begin(DrawMode.LINES, VertexFormats.LINES);
         boolean var6 = false;
 
         for (Cls_315 var8 : var3) {
-            class_243 var9 = var8.id_5733(var4);
+            Vec3d var9 = var8.id_5733(var4);
 
             for (id_5363 var11 : var8.id_4210) {
-                class_243 var12 = var11.id_3146(var4);
+                Vec3d var12 = var11.id_3146(var4);
                 float var13 = this.id_11271((float)(var11.id_8788() * var8.id_5726)) * this.Cls_158.id_0175();
                 int var14 = this.id_11303(this.id_11304(var8.id_5723, -1, 1.0F - var13), var13 / 3.0F);
-                this.id_6230(var1, var5, var9.method_1019(var12).method_1020(var2), var9.method_1020(var12).method_1020(var2), var14);
+                this.id_6230(var1, var5, var9.add(var12).subtract(var2), var9.subtract(var12).subtract(var2), var14);
                 var6 = true;
             }
         }
@@ -487,29 +487,29 @@ public class DashTrailModule extends ModuleBase {
 
     private int id_11303(int var1, float var2) {
         int var3 = id_3859(
-            Math.round(class_3532.method_15363(var2, 0.0F, 1.0F) * 255.0F),
+            Math.round(MathHelper.clamp(var2, 0.0F, 1.0F) * 255.0F),
             0,
             255
         );
         return var3 << 24 | var1 & 16777215;
     }
 
-    private void id_11305(class_287 var1, Matrix4f var2, float var3, float var4, float var5, float var6, int var7) {
+    private void id_11305(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, float var6, int var7) {
         int var8 = var7 >> 16 & 0xFF;
         int var9 = var7 >> 8 & 0xFF;
         int var10 = var7 & 0xFF;
         int var11 = var7 >> 24 & 0xFF;
-        var1.method_22918(var2, var3, var4, 0.0F).method_22913(0.0F, 0.0F).method_1336(var8, var9, var10, var11);
-        var1.method_22918(var2, var3, var6, 0.0F).method_22913(0.0F, 1.0F).method_1336(var8, var9, var10, var11);
-        var1.method_22918(var2, var5, var6, 0.0F).method_22913(1.0F, 1.0F).method_1336(var8, var9, var10, var11);
-        var1.method_22918(var2, var5, var4, 0.0F).method_22913(1.0F, 0.0F).method_1336(var8, var9, var10, var11);
+        var1.vertex(var2, var3, var4, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
+        var1.vertex(var2, var3, var6, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
+        var1.vertex(var2, var5, var6, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
+        var1.vertex(var2, var5, var4, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
     }
 
-    private void id_11289(class_4587 var1, class_4184 var2, class_243 var3, List<Cls_315> var4, float var5) {
-        RenderSystem.setShader(class_10142.field_53880);
+    private void id_11289(MatrixStack var1, Camera var2, Vec3d var3, List<Cls_315> var4, float var5) {
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderTexture(0, this.id_11282.id_5624());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        class_287 var6 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         boolean var7 = false;
 
         for (Cls_315 var9 : var4) {
@@ -519,28 +519,28 @@ public class DashTrailModule extends ModuleBase {
         this.AnticheatDetectModule(var6, var7);
     }
 
-    private void id_11306(class_287 var1, class_4587 var2, class_243 var3, class_4184 var4, float var5, int var6) {
-        var2.method_22903();
-        var2.method_22904(var3.field_1352, var3.field_1351, var3.field_1350);
-        var2.method_22907(class_7833.field_40716.rotationDegrees(180.0F - var4.method_19330()));
-        var2.method_22907(class_7833.field_40714.rotationDegrees(-var4.method_19329()));
-        Matrix4f var7 = var2.method_23760().method_23761();
+    private void id_11306(BufferBuilder var1, MatrixStack var2, Vec3d var3, Camera var4, float var5, int var6) {
+        var2.push();
+        var2.translate(var3.x, var3.y, var3.z);
+        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - var4.getYaw()));
+        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-var4.getPitch()));
+        Matrix4f var7 = var2.peek().getPositionMatrix();
         int var8 = var6 >> 16 & 0xFF;
         int var9 = var6 >> 8 & 0xFF;
         int var10 = var6 & 0xFF;
         int var11 = var6 >> 24 & 0xFF;
-        var1.method_22918(var7, -var5, -var5, 0.0F).method_22913(0.0F, 0.0F).method_1336(var8, var9, var10, var11);
-        var1.method_22918(var7, -var5, var5, 0.0F).method_22913(0.0F, 1.0F).method_1336(var8, var9, var10, var11);
-        var1.method_22918(var7, var5, var5, 0.0F).method_22913(1.0F, 1.0F).method_1336(var8, var9, var10, var11);
-        var1.method_22918(var7, var5, -var5, 0.0F).method_22913(1.0F, 0.0F).method_1336(var8, var9, var10, var11);
-        var2.method_22909();
+        var1.vertex(var7, -var5, -var5, 0.0F).texture(0.0F, 0.0F).color(var8, var9, var10, var11);
+        var1.vertex(var7, -var5, var5, 0.0F).texture(0.0F, 1.0F).color(var8, var9, var10, var11);
+        var1.vertex(var7, var5, var5, 0.0F).texture(1.0F, 1.0F).color(var8, var9, var10, var11);
+        var1.vertex(var7, var5, -var5, 0.0F).texture(1.0F, 0.0F).color(var8, var9, var10, var11);
+        var2.pop();
     }
 
-    private void id_11288(class_4587 var1, class_4184 var2, class_243 var3, List<Cls_315> var4, float var5) {
-        RenderSystem.setShader(class_10142.field_53880);
+    private void id_11288(MatrixStack var1, Camera var2, Vec3d var3, List<Cls_315> var4, float var5) {
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        class_2960 var6 = null;
-        class_287 var7 = null;
+        Identifier var6 = null;
+        BufferBuilder var7 = null;
         boolean var8 = false;
 
         for (Cls_315 var10 : var4) {
@@ -553,7 +553,7 @@ public class DashTrailModule extends ModuleBase {
 
                     var6 = var11.id_5624();
                     RenderSystem.setShaderTexture(0, var6);
-                    var7 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+                    var7 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
                     var8 = false;
                 }
 
@@ -582,7 +582,7 @@ public class DashTrailModule extends ModuleBase {
         return this.id_11281;
     }
 
-    private boolean ChestStealerModule(class_287 var1, class_4587 var2, class_4184 var3, class_243 var4, Cls_315 var5, float var6) {
+    private boolean ChestStealerModule(BufferBuilder var1, MatrixStack var2, Camera var3, Vec3d var4, Cls_315 var5, float var6) {
         Cls_383 var7 = var5.id_3269.id_4066.id_11307();
         if (var7 == null) {
             return false;
@@ -597,15 +597,15 @@ public class DashTrailModule extends ModuleBase {
         float var10 = var7.id_6670() * var9;
         float var11 = var7.id_4432() * var9;
         float var12 = (float)Math.sqrt(var10 * var10 + var11 * var11) * this.id_7777.id_0175();
-        float var13 = class_3532.method_15363(1.0F - var5.id_5731(), 0.0F, 1.0F);
+        float var13 = MathHelper.clamp(1.0F - var5.id_5731(), 0.0F, 1.0F);
         int var14 = this.id_11304(var5.id_5723, -1, 0.15F);
-        var2.method_22903();
-        class_243 var15 = var5.id_5733(var6).method_1020(var4);
-        var2.method_22904(var15.field_1352, var15.field_1351, var15.field_1350);
-        var2.method_22907(class_7833.field_40716.rotationDegrees(-var3.method_19330()));
-        var2.method_22907(class_7833.field_40714.rotationDegrees(var3.method_19329()));
-        var2.method_22905(-0.1F, -0.1F, 0.1F);
-        Matrix4f var16 = var2.method_23760().method_23761();
+        var2.push();
+        Vec3d var15 = var5.id_5733(var6).subtract(var4);
+        var2.translate(var15.x, var15.y, var15.z);
+        var2.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-var3.getYaw()));
+        var2.multiply(RotationAxis.POSITIVE_X.rotationDegrees(var3.getPitch()));
+        var2.scale(-0.1F, -0.1F, 0.1F);
+        Matrix4f var16 = var2.peek().getPositionMatrix();
         float var17 = var12 / 1.75F;
         this.id_11305(var1, var16, -var17, -var17, var17, var17, this.id_11303(var14, 0.21568628F * var8));
         if (this.id_11274.id_0179()) {
@@ -615,26 +615,26 @@ public class DashTrailModule extends ModuleBase {
             this.id_11305(var1, var16, -var19 / 2.0F, -var19 / 2.0F, var19 / 2.0F, var19 / 2.0F, var20);
         }
 
-        var2.method_22909();
+        var2.pop();
         return true;
     }
 
-    private void id_6784(class_4587 var1, class_4184 var2, class_243 var3, List<Cls_315> var4, float var5) {
-        RenderSystem.setShader(class_10142.field_53880);
+    private void id_6784(MatrixStack var1, Camera var2, Vec3d var3, List<Cls_315> var4, float var5) {
+        RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
         RenderSystem.setShaderTexture(0, this.id_11282.id_5624());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        class_287 var6 = class_289.method_1348().method_60827(class_5596.field_27382, class_290.field_1575);
+        BufferBuilder var6 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         boolean var7 = false;
 
         for (Cls_315 var9 : var4) {
-            class_243 var10 = var9.id_5733(var5);
+            Vec3d var10 = var9.id_5733(var5);
 
             for (id_5363 var12 : var9.id_4210) {
-                class_243 var13 = var12.id_3146(var5);
+                Vec3d var13 = var12.id_3146(var5);
                 float var14 = this.id_11271((float)(var12.id_8788() * var9.id_5726)) * this.Cls_158.id_0175();
                 int var15 = this.id_11303(this.id_11304(var9.id_5723, -1, var14), var14 / 1.33333F);
-                this.id_11306(var6, var1, var10.method_1019(var13).method_1020(var3), var2, this.id_11230.id_0175(), var15);
-                this.id_11306(var6, var1, var10.method_1020(var13).method_1020(var3), var2, this.id_11230.id_0175(), var15);
+                this.id_11306(var6, var1, var10.add(var13).subtract(var3), var2, this.id_11230.id_0175(), var15);
+                this.id_11306(var6, var1, var10.subtract(var13).subtract(var3), var2, this.id_11230.id_0175(), var15);
                 var7 = true;
             }
         }
@@ -643,9 +643,9 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private int id_11304(int var1, int var2, float var3) {
-        var3 = class_3532.method_15363(var3, 0.0F, 1.0F);
+        var3 = MathHelper.clamp(var3, 0.0F, 1.0F);
         float var4 = 1.0F - var3;
-        int var5 = class_3532.method_15340(
+        int var5 = MathHelper.clamp(
             Math.round(
                 (var1 >> (16) & (255)) * var4 + (var2 >> 16 & 255) * var3
             ),
@@ -659,7 +659,7 @@ public class DashTrailModule extends ModuleBase {
             0,
             255
         );
-        int var7 = class_3532.method_15340(
+        int var7 = MathHelper.clamp(
             Math.round((var1 & 255) * var4 + (var2 & 255) * var3), 0, 255
         );
         int var8 = id_4557(
@@ -673,31 +673,31 @@ public class DashTrailModule extends ModuleBase {
         return var8 << (24) | var5 << (16) | var6 << 8 | var7;
     }
 
-    private void id_6230(class_4587 var1, class_4588 var2, class_243 var3, class_243 var4, int var5) {
-        class_4665 var6 = var1.method_23760();
-        Matrix4f var7 = var6.method_23761();
+    private void id_6230(MatrixStack var1, VertexConsumer var2, Vec3d var3, Vec3d var4, int var5) {
+        Entry var6 = var1.peek();
+        Matrix4f var7 = var6.getPositionMatrix();
         Vector3f var8 = this.id_8342(var3, var4);
         int var9 = var5 >> 16 & 0xFF;
         int var10 = var5 >> 8 & 0xFF;
         int var11 = var5 & 0xFF;
         int var12 = var5 >> 24 & 0xFF;
-        var2.method_22918(var7, (float)var3.field_1352, (float)var3.field_1351, (float)var3.field_1350)
-            .method_1336(var9, var10, var11, var12)
-            .method_60831(var6, var8.x(), var8.y(), var8.z());
-        var2.method_22918(var7, (float)var4.field_1352, (float)var4.field_1351, (float)var4.field_1350)
-            .method_1336(var9, var10, var11, var12)
-            .method_60831(var6, var8.x(), var8.y(), var8.z());
+        var2.vertex(var7, (float)var3.x, (float)var3.y, (float)var3.z)
+            .color(var9, var10, var11, var12)
+            .normal(var6, var8.x(), var8.y(), var8.z());
+        var2.vertex(var7, (float)var4.x, (float)var4.y, (float)var4.z)
+            .color(var9, var10, var11, var12)
+            .normal(var6, var8.x(), var8.y(), var8.z());
     }
 
     private int Cls_244(int var1, float var2) {
         var2 = id_11310(var2, 0.0F, 1.0F);
-        int var3 = class_3532.method_15340(
+        int var3 = MathHelper.clamp(
             Math.round((var1 >> (16) & 255) * var2), 0, 255
         );
-        int var4 = class_3532.method_15340(
+        int var4 = MathHelper.clamp(
             Math.round((var1 >> (8) & 255) * var2), 0, 255
         );
-        int var5 = class_3532.method_15340(
+        int var5 = MathHelper.clamp(
             Math.round((var1 & 255) * var2), 0, 255
         );
         int var12 = var1 & (-16777216) | var3 << 16 | var4 << 8 | var5;
@@ -717,13 +717,13 @@ public class DashTrailModule extends ModuleBase {
         RenderSystem.lineWidth(1.0F);
     }
 
-    private boolean id_11299(class_1657 var1) {
-        if (var1 == null || !var1.method_5805() || var1.method_5767()) {
+    private boolean id_11299(PlayerEntity var1) {
+        if (var1 == null || !var1.isAlive() || var1.isInvisible()) {
             return false;
-        } else if (var1 == mc.field_1724) {
-            return this.Cls_500.id_0179() && (id_11311(this.id_6149) || mc.field_1690.method_31044() != class_5498.field_26664);
-        } else if (mc.field_1724 != null && !(id_0263(mc.field_1724, var1) > id_5236(this.id_3954))) {
-            boolean var2 = id_10189(id_11312().getFriendManager(), var1.method_5477().getString());
+        } else if (var1 == mc.player) {
+            return this.Cls_500.id_0179() && (id_11311(this.id_6149) || mc.options.getPerspective() != Perspective.FIRST_PERSON);
+        } else if (mc.player != null && !(id_0263(mc.player, var1) > id_5236(this.id_3954))) {
+            boolean var2 = id_10189(id_11312().getFriendManager(), var1.getName().getString());
             return var2 && id_11313(this.id_8287) || !var2 && this.id_9159.id_0179();
         } else {
             return false;
@@ -808,7 +808,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private static int id_11308(int var0, int var1, int var2) {
-        return class_3532.method_15340(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private double id_11317(double var1, double var3) {
@@ -816,7 +816,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     public float id_5751(float var1, float var2) {
-        return Math.abs(class_3532.method_15393(var1 - var2));
+        return Math.abs(MathHelper.wrapDegrees(var1 - var2));
     }
 
     private static boolean id_11311(Cls_214 var0) {
@@ -836,7 +836,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private static int id_3859(int var0, int var1, int var2) {
-        return class_3532.method_15340(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static Color id_1878(int var0) {
@@ -851,12 +851,12 @@ public class DashTrailModule extends ModuleBase {
         return var0.equals(var1);
     }
 
-    private static class_2960 id_11297(String var0, String var1) {
-        return class_2960.method_60655(var0, var1);
+    private static Identifier id_11297(String var0, String var1) {
+        return Identifier.of(var0, var1);
     }
 
-    private static float id_0263(class_746 var0, class_1297 var1) {
-        return var0.method_5739(var1);
+    private static float id_0263(ClientPlayerEntity var0, Entity var1) {
+        return var0.distanceTo(var1);
     }
 
     private static Moondlc id_11312() {
@@ -872,7 +872,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private static float id_11310(float var0, float var1, float var2) {
-        return class_3532.method_15363(var0, var1, var2);
+        return MathHelper.clamp(var0, var1, var2);
     }
 
     private static int id_1945(int var0, int var1) {

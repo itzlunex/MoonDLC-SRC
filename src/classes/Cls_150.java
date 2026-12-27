@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10055;
-import net.minecraft.class_1921;
-import net.minecraft.class_2960;
-import net.minecraft.class_3532;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_4597;
-import net.minecraft.class_4608;
-import net.minecraft.class_7833;
-import net.minecraft.class_4587.class_4665;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.util.math.RotationAxis;
+import net.minecraft.client.util.math.MatrixStack.Entry;
 
 public final class Cls_150 {
     private static ThreadLocal id_2898 = ThreadLocal.withInitial(Cls_042::new);
@@ -25,32 +25,32 @@ public final class Cls_150 {
         return Integer.rotateLeft(var0, var1);
     }
 
-    public static boolean id_2900(CapesModule var0, class_4587 var1, class_4597 var2, int var3, class_10055 var4) {
-        Cls_568 var5 = var0.id_2518(var4.field_53528);
-        class_2960 var6 = var4.field_53520.comp_1627();
+    public static boolean id_2900(CapesModule var0, MatrixStack var1, VertexConsumerProvider var2, int var3, PlayerEntityRenderState var4) {
+        Cls_568 var5 = var0.id_2518(var4.id);
+        Identifier var6 = var4.skinTextures.capeTexture();
         if (var5 != null && var6 != null) {
             Cls_042 var7 = (Cls_042)id_2898.get();
             Cls_151(var5, var7);
-            var1.method_22903();
-            var1.method_46416(0.0F, 0.0F, 0.125F);
-            var1.method_22907(class_7833.field_40714.rotationDegrees(6.0F));
-            var1.method_22907(class_7833.field_40718.rotationDegrees(var4.field_53538 * 0.5F));
-            var1.method_22907(class_7833.field_40716.rotationDegrees(180.0F - var4.field_53538 * 0.5F));
-            class_4588 var8 = var2.getBuffer(class_1921.method_23578(var6));
-            class_4665 var9 = var1.method_23760();
+            var1.push();
+            var1.translate(0.0F, 0.0F, 0.125F);
+            var1.multiply(RotationAxis.POSITIVE_X.rotationDegrees(6.0F));
+            var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var4.field_53538 * 0.5F));
+            var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - var4.field_53538 * 0.5F));
+            VertexConsumer var8 = var2.getBuffer(RenderLayer.getEntityCutoutNoCull(var6));
+            Entry var9 = var1.peek();
 
             for (int var10 = 0; var10 < 16; var10++) {
                 id_2901(var8, var9, var3, var7, var10);
             }
 
-            var1.method_22909();
+            var1.pop();
             return true;
         } else {
             return false;
         }
     }
 
-    private static void id_2901(class_4588 var0, class_4665 var1, int var2, Cls_042 var3, int var4) {
+    private static void id_2901(VertexConsumer var0, Entry var1, int var2, Cls_042 var3, int var4) {
         int var5 = var4;
         int var6 = var4 + 1;
         float var7 = var3.Cls_615[var5];
@@ -93,14 +93,14 @@ public final class Cls_150 {
     }
 
     private static void id_2902(
-        class_4588 var0, class_4665 var1, float var2, float var3, float var4, float var5, float var6, int var7, float var8, float var9, float var10
+        VertexConsumer var0, Entry var1, float var2, float var3, float var4, float var5, float var6, int var7, float var8, float var9, float var10
     ) {
-        var0.method_56824(var1, var2, var3, var4)
-            .method_1336(255, id_2899(16711680, 16), 255, 255)
-            .method_22913(var5, var6)
-            .method_22922(class_4608.field_21444)
-            .method_60803(var7)
-            .method_60831(var1, var8, var9, var10);
+        var0.vertex(var1, var2, var3, var4)
+            .color(255, id_2899(16711680, 16), 255, 255)
+            .texture(var5, var6)
+            .overlay(OverlayTexture.DEFAULT_UV)
+            .light(var7)
+            .normal(var1, var8, var9, var10);
     }
 
     private static void Cls_151(Cls_568 var0, Cls_042 var1) {
@@ -114,7 +114,7 @@ public final class Cls_150 {
             int var4 = Math.min(16, var8 + 1);
             float var5 = var1.Cls_615[var4] - var1.Cls_615[var3];
             float var6 = var1.id_0997[var4] - var1.id_0997[var3];
-            float var7 = class_3532.method_15355(var5 * var5 + var6 * var6);
+            float var7 = MathHelper.sqrt(var5 * var5 + var6 * var6);
             if (var7 < 1.0E-5F) {
                 var1.id_0998[var8] = 0.0F;
                 var1.id_0697[var8] = -1.0F;

@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
-import net.minecraft.class_4184;
-import net.minecraft.class_742;
-import net.minecraft.class_7833;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.util.math.RotationAxis;
 import org.joml.Quaternionfc;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
@@ -29,8 +29,8 @@ public class Cls_602 implements Cls_595 {
         var1.add(var0.id_7977, var0.Cls_021, 0.0F);
     }
 
-    private static double id_9370(class_243 var0) {
-        return var0.method_10215();
+    private static double id_9370(Vec3d var0) {
+        return var0.getZ();
     }
 
     private static boolean id_9371() {
@@ -58,33 +58,33 @@ public class Cls_602 implements Cls_595 {
     }
 
     private static void id_9375(Cls_468 var0) {
-        class_4184 var1 = mc.method_1561().field_4686;
-        class_243 var2 = var1.method_19326();
-        var0.id_6318 = var2.method_10216();
-        var0.id_7976 = var2.method_10214();
-        var0.id_2888 = var2.method_10215();
-        class_7833.field_40716.rotationDegrees(-var1.method_19330()).mul(class_7833.field_40714.rotationDegrees(var1.method_19329()), var0.id_6874);
+        Camera var1 = mc.getEntityRenderDispatcher().camera;
+        Vec3d var2 = var1.getPos();
+        var0.id_6318 = var2.getX();
+        var0.id_7976 = var2.getY();
+        var0.id_2888 = var2.getZ();
+        RotationAxis.POSITIVE_Y.rotationDegrees(-var1.getYaw()).mul(RotationAxis.POSITIVE_X.rotationDegrees(var1.getPitch()), var0.id_6874);
         var0.id_6874.conjugate();
-        var0.id_3403 = ((GameRendererAccessor)mc.field_1773).callGetFov(var1, mc.method_61966().method_60637(false), true);
+        var0.id_3403 = ((GameRendererAccessor)mc.gameRenderer).callGetFov(var1, mc.getRenderTickCounter().getTickDelta(false), true);
         var0.id_7978 = false;
         var0.id_6909 = false;
         var0.id_7409 = false;
-        if ((Boolean)mc.field_1690.method_42448().method_41753() && mc.method_1560() instanceof class_742 var3) {
+        if ((Boolean)mc.options.getBobView().getValue() && mc.getCameraEntity() instanceof AbstractClientPlayerEntity var3) {
             id_9378(var0, var3);
         }
     }
 
-    private static void id_9378(Cls_468 var0, class_742 var1) {
-        float var2 = mc.method_61966().method_60637(false);
-        float var3 = var1.field_53039;
-        float var4 = var1.field_53038;
+    private static void id_9378(Cls_468 var0, AbstractClientPlayerEntity var1) {
+        float var2 = mc.getRenderTickCounter().getTickDelta(false);
+        float var3 = var1.distanceMoved;
+        float var4 = var1.lastDistanceMoved;
         float var5 = var3 - var4;
         float var6 = -(var3 + var5 * var2);
-        float var7 = class_3532.method_16439(var2, var1.field_7505, var1.field_7483);
-        float var8 = class_3532.method_15374(var6 * 3.1415927F) * var7 * 0.5F;
-        float var9 = -Math.abs(class_3532.method_15362(var6 * 3.1415927F) * var7);
-        float var10 = class_3532.method_15374(var6 * 3.1415927F) * var7 * 3.0F;
-        float var11 = Math.abs(class_3532.method_15362(var6 * 3.1415927F - 0.2F) * var7) * 5.0F;
+        float var7 = MathHelper.lerp(var2, var1.prevStrideDistance, var1.strideDistance);
+        float var8 = MathHelper.sin(var6 * 3.1415927F) * var7 * 0.5F;
+        float var9 = -Math.abs(MathHelper.cos(var6 * 3.1415927F) * var7);
+        float var10 = MathHelper.sin(var6 * 3.1415927F) * var7 * 3.0F;
+        float var11 = Math.abs(MathHelper.cos(var6 * 3.1415927F - 0.2F) * var7) * 5.0F;
         float var12 = var10 * 0.017453292F;
         float var13 = var11 * 0.017453292F;
         var0.id_6909 = var12 != 0.0F;
@@ -147,13 +147,13 @@ public class Cls_602 implements Cls_595 {
         id_9375(var0);
     }
 
-    public static Vector2f FlameHandsModule(class_243 var0) {
-        return id_9372(var0.method_10216(), var0.method_10214(), id_9370(var0));
+    public static Vector2f FlameHandsModule(Vec3d var0) {
+        return id_9372(var0.getX(), var0.getY(), id_9370(var0));
     }
 
     private static Vector2f id_9377(Vector3f var0, double var1) {
-        float var3 = mc.method_22683().method_4486() / 2.0F;
-        float var4 = mc.method_22683().method_4502() / 2.0F;
+        float var3 = mc.getWindow().getScaledWidth() / 2.0F;
+        float var4 = mc.getWindow().getScaledHeight() / 2.0F;
         float var5 = var0.x;
         float var6 = var0.y;
         float var7 = var0.z;

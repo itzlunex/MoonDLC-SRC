@@ -4,8 +4,8 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.math.MathHelper;
 
 public class Cls_655 {
     private final Deque<Float> id_4050 = new ArrayDeque<>();
@@ -28,7 +28,7 @@ public class Cls_655 {
         return id_9936(var0, var1, var2, var3);
     }
 
-    public List id_0009(class_310 var1, float var2, float var3, String var4) {
+    public List id_0009(MinecraftClient var1, float var2, float var3, String var4) {
         ArrayList var5 = new ArrayList();
         float var6 = Math.abs(var2);
         float var7 = Math.abs(var3);
@@ -50,7 +50,7 @@ public class Cls_655 {
             }
         }
 
-        double var8 = (Double)var1.field_1690.method_42495().method_41753();
+        double var8 = (Double)var1.options.getMouseSensitivity().getValue();
         if (var8 <= 0.0) {
             return var5;
         }
@@ -91,7 +91,7 @@ public class Cls_655 {
             default -> 0.15;
         };
         if (var16 > var17 && (var6 > Float.intBitsToFloat(id_0016(-1871320991) ^ -1197171398) || var7 > 0.35F)) {
-            float var26 = class_3532.method_15363(
+            float var26 = MathHelper.clamp(
                 (float)(var16 / (var17 * 2.0)),
                 0.6F,
                 0.99F

@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_284;
-import net.minecraft.class_290;
-import net.minecraft.class_2960;
+import net.minecraft.client.gl.GlUniform;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
 
 public class Cls_755 extends Cls_733 {
-    private class_284 Cls_268;
-    private class_284 id_10926;
+    private GlUniform Cls_268;
+    private GlUniform id_10926;
 
-    public Cls_755(class_2960 var1) {
-        super(var1, class_290.field_1576);
+    public Cls_755(Identifier var1) {
+        super(var1, VertexFormats.POSITION_COLOR);
     }
 
     @Override
@@ -28,11 +28,11 @@ public class Cls_755 extends Cls_733 {
         }
 
         if (this.Cls_268 != null) {
-            this.Cls_268.method_1255(var1, var2);
+            this.Cls_268.set(var1, var2);
         }
 
         if (this.id_10926 != null) {
-            this.id_10926.method_1251(var3);
+            this.id_10926.set(var3);
         }
     }
 

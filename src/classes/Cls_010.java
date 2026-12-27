@@ -1,10 +1,10 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.SplittableRandom;
-import net.minecraft.class_1309;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
 
 public final class Cls_010 implements Cls_288 {
     private final SplittableRandom id_0382 = new SplittableRandom();
@@ -22,7 +22,7 @@ public final class Cls_010 implements Cls_288 {
     private final Cls_770 Cls_484 = new Cls_770();
 
     @Override
-    public void Cls_787(class_1309 var1) {
+    public void Cls_787(LivingEntity var1) {
         id_0398(this);
     }
 
@@ -47,16 +47,16 @@ public final class Cls_010 implements Cls_288 {
     }
 
     @Override
-    public Cls_772 Cls_830(Cls_772 var1, Cls_772 var2, class_1309 var3, boolean var4, boolean var5) {
-        if (var1 != null && var2 != null && var3 != null && mc.field_1724 != null) {
+    public Cls_772 Cls_830(Cls_772 var1, Cls_772 var2, LivingEntity var3, boolean var4, boolean var5) {
+        if (var1 != null && var2 != null && var3 != null && mc.player != null) {
             boolean var6 = var4 || !var5;
             this.Cls_723.id_0404();
-            double var7 = var3.method_23317() - mc.field_1724.method_23317();
-            double var9 = var3.method_23321() - mc.field_1724.method_23321();
+            double var7 = var3.getX() - mc.player.getX();
+            double var9 = var3.getZ() - mc.player.getZ();
             double var11 = var7 * var7 + var9 * var9;
             float var13 = this.id_0405(var1, var2, var11, var6);
             var13 = id_0406.id_0407(var1.id_0036(), var13);
-            float var14 = class_3532.method_15363(var2.id_0029(), -90.0F, 90.0F);
+            float var14 = MathHelper.clamp(var2.id_0029(), -90.0F, 90.0F);
             float var15 = var13 - var1.id_0036();
             float var16 = var14 - var1.id_0029();
             float var17 = (float)Math.hypot(var15, var16);
@@ -88,7 +88,7 @@ public final class Cls_010 implements Cls_288 {
             }
 
             float var26 = var1.id_0036() + var24;
-            float var27 = class_3532.method_15363(var1.id_0029() + var25, -90.0F, 90.0F);
+            float var27 = MathHelper.clamp(var1.id_0029() + var25, -90.0F, 90.0F);
             return new Cls_772(var26, var27);
         } else {
             return var1 != null ? var1 : var2;
@@ -97,7 +97,7 @@ public final class Cls_010 implements Cls_288 {
 
     private float id_0408(float var1, double var2, boolean var4, boolean var5) {
         if (!(var2 < 0.1599999964237213) && (var4 || var5)) {
-            float var6 = 1.0F - class_3532.method_15363(var1 / 14.0F, 0.0F, 1.0F);
+            float var6 = 1.0F - MathHelper.clamp(var1 / 14.0F, 0.0F, 1.0F);
             return var6 * var6 * (var4 ? 0.35F : 0.65F);
         } else {
             return 0.0F;
@@ -114,7 +114,7 @@ public final class Cls_010 implements Cls_288 {
         return 22.0F;
     }
 
-    private void id_0410(class_1309 var1, float var2, float var3, float var4) {
+    private void id_0410(LivingEntity var1, float var2, float var3, float var4) {
         if (!id_0419()) {
             Cls_834.id_0022();
         }
@@ -124,7 +124,7 @@ public final class Cls_010 implements Cls_288 {
             this.id_0391 = var3;
         } else {
             float var5 = var2 + this.id_0386 * var4;
-            float var6 = class_3532.method_15363(
+            float var6 = MathHelper.clamp(
                 var3 + this.id_0387 * var4,
                 -90.0F,
                 90.0F
@@ -136,7 +136,7 @@ public final class Cls_010 implements Cls_288 {
                 this.id_0386 = this.id_0386 * 0.5F;
                 this.id_0387 = this.id_0387 * 0.5F;
                 var5 = var2 + this.id_0386 * var4;
-                var6 = class_3532.method_15363(
+                var6 = MathHelper.clamp(
                     var3 + this.id_0387 * var4, -90.0F, 90.0F
                 );
                 if (this.id_0423(var1, var5, var6)) {
@@ -178,15 +178,15 @@ public final class Cls_010 implements Cls_288 {
             return 0.0F;
         }
 
-        float var11 = class_3532.method_15363(var10 / var4, 0.0F, 1.0F);
+        float var11 = MathHelper.clamp(var10 / var4, 0.0F, 1.0F);
         float var12 = var11 * var11 * (3.0F - 2.0F * var11);
         float var13 = Math.min(var10, var2 + (var3 - var2) * var12);
         float var14;
         if (!var8 && var9) {
             float var15 = 0.78F + (float)this.id_0382.nextDouble() * 0.22000003F;
-            var14 = class_3532.method_15363(var15 * var5 * var7 + var6, 0.65F, 1.08F);
+            var14 = MathHelper.clamp(var15 * var5 * var7 + var6, 0.65F, 1.08F);
         } else {
-            var14 = class_3532.method_15363(var7 + var6 * 0.18F, 0.92F, 1.15F);
+            var14 = MathHelper.clamp(var7 + var6 * 0.18F, 0.92F, 1.15F);
         }
 
         float var17;
@@ -209,10 +209,10 @@ public final class Cls_010 implements Cls_288 {
         } else {
             float var2 = this.Cls_174() * (0.22F + var1 * 0.22F);
             float var3 = this.Cls_174() * (0.15F + var1 * 0.15F);
-            this.id_0388 = class_3532.method_15363(this.id_0388 * 0.68F + var2, -0.65F, 0.65F);
-            this.id_0389 = class_3532.method_15363(this.id_0389 * 0.68F + var3, -0.45F, 0.45F);
-            this.id_0386 = class_3532.method_15363(this.id_0386 + this.id_0388, -4.1F, 4.1F);
-            this.id_0387 = class_3532.method_15363(this.id_0387 + this.id_0389, -2.85F, 2.85F);
+            this.id_0388 = MathHelper.clamp(this.id_0388 * 0.68F + var2, -0.65F, 0.65F);
+            this.id_0389 = MathHelper.clamp(this.id_0389 * 0.68F + var3, -0.45F, 0.45F);
+            this.id_0386 = MathHelper.clamp(this.id_0386 + this.id_0388, -4.1F, 4.1F);
+            this.id_0387 = MathHelper.clamp(this.id_0387 + this.id_0389, -2.85F, 2.85F);
         }
     }
 
@@ -224,7 +224,7 @@ public final class Cls_010 implements Cls_288 {
         return Cls_834.id_0021();
     }
 
-    private static boolean id_0421(Cls_010 var0, class_1309 var1, float var2, float var3) {
+    private static boolean id_0421(Cls_010 var0, LivingEntity var1, float var2, float var3) {
         return var0.id_0423(var1, var2, var3);
     }
 
@@ -236,24 +236,24 @@ public final class Cls_010 implements Cls_288 {
         var0.id_0401();
     }
 
-    private boolean id_0423(class_1309 var1, float var2, float var3) {
-        class_238 var4 = var1.method_5829();
-        double var5 = Math.min(0.0125, Math.max(0.0, var4.method_17939() * 0.25));
-        double var7 = Math.min(0.0125, Math.max(0.0, var4.method_17940() * 0.25));
-        double var9 = Math.min(0.0125, Math.max(0.0, var4.method_17941() * 0.25));
-        class_238 var11 = new class_238(
-            var4.field_1323 + var5, var4.field_1322 + var7, var4.field_1321 + var9, var4.field_1320 - var5, var4.field_1325 - var7, var4.field_1324 - var9
+    private boolean id_0423(LivingEntity var1, float var2, float var3) {
+        Box var4 = var1.getBoundingBox();
+        double var5 = Math.min(0.0125, Math.max(0.0, var4.getLengthX() * 0.25));
+        double var7 = Math.min(0.0125, Math.max(0.0, var4.getLengthY() * 0.25));
+        double var9 = Math.min(0.0125, Math.max(0.0, var4.getLengthZ() * 0.25));
+        Box var11 = new Box(
+            var4.minX + var5, var4.minY + var7, var4.minZ + var9, var4.maxX - var5, var4.maxY - var7, var4.maxZ - var9
         );
-        class_243 var12 = mc.field_1724.method_33571();
-        if (var11.method_1006(var12)) {
+        Vec3d var12 = mc.player.getEyePos();
+        if (var11.contains(var12)) {
             return true;
         }
 
         float var13 = var3 * 0.017453292F;
         float var14 = -var2 * 0.017453292F;
-        float var15 = class_3532.method_15362(var13);
-        class_243 var16 = new class_243(class_3532.method_15374(var14) * var15, -class_3532.method_15374(var13), class_3532.method_15362(var14) * var15);
-        double var17 = var12.method_1022(var11.method_1005()) + Math.max(var11.method_17939(), Math.max(var11.method_17940(), var11.method_17941())) + 1.0;
-        return var11.method_992(var12, var12.method_1019(var16.method_1021(var17))).isPresent();
+        float var15 = MathHelper.cos(var13);
+        Vec3d var16 = new Vec3d(MathHelper.sin(var14) * var15, -MathHelper.sin(var13), MathHelper.cos(var14) * var15);
+        double var17 = var12.distanceTo(var11.getCenter()) + Math.max(var11.getLengthX(), Math.max(var11.getLengthY(), var11.getLengthZ())) + 1.0;
+        return var11.raycast(var12, var12.add(var16.multiply(var17))).isPresent();
     }
 }

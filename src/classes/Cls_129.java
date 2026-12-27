@@ -1,26 +1,26 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1109;
-import net.minecraft.class_1113;
-import net.minecraft.class_2960;
-import net.minecraft.class_310;
-import net.minecraft.class_3419;
-import net.minecraft.class_1113.class_1114;
+import net.minecraft.client.sound.PositionedSoundInstance;
+import net.minecraft.client.sound.SoundInstance;
+import net.minecraft.util.Identifier;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.client.sound.SoundInstance.AttenuationType;
 import us.movy.moondlc.Moondlc;
 
-public class Cls_129 extends class_1109 {
+public class Cls_129 extends PositionedSoundInstance {
     private final String id_2668;
 
     public Cls_129(String var1, float var2) {
         super(
-            class_2960.method_60654(Moondlc.id_2669 + ":" + var1),
-            class_3419.field_15250,
+            Identifier.of(Moondlc.id_2669 + ":" + var1),
+            SoundCategory.MASTER,
             var2,
             1.0F,
-            class_1113.method_43221(),
+            SoundInstance.createRandom(),
             false,
             0,
-            class_1114.field_5478,
+            AttenuationType.NONE,
             0.0,
             0.0,
             0.0,
@@ -31,14 +31,14 @@ public class Cls_129 extends class_1109 {
 
     public Cls_129(String var1, float var2, float var3) {
         super(
-            class_2960.method_60654(Moondlc.id_2669 + ":" + var1),
-            class_3419.field_15250,
+            Identifier.of(Moondlc.id_2669 + ":" + var1),
+            SoundCategory.MASTER,
             var2,
             var3,
-            class_1113.method_43221(),
+            SoundInstance.createRandom(),
             false,
             0,
-            class_1114.field_5478,
+            AttenuationType.NONE,
             0.0,
             0.0,
             0.0,
@@ -57,18 +57,18 @@ public class Cls_129 extends class_1109 {
             throw null;
         }
 
-        lk4zqrh1oeqe().method_1483().method_4873(new Cls_129(this.id_2668, var1));
+        lk4zqrh1oeqe().getSoundManager().play(new Cls_129(this.id_2668, var1));
     }
 
     public void play(float var1, float var2) {
-        wxgca9dgt4().method_1483().method_4873(new Cls_129(this.id_2668, var1, var2));
+        wxgca9dgt4().getSoundManager().play(new Cls_129(this.id_2668, var1, var2));
     }
 
-    private static class_310 lk4zqrh1oeqe() {
-        return class_310.method_1551();
+    private static MinecraftClient lk4zqrh1oeqe() {
+        return MinecraftClient.getInstance();
     }
 
-    private static class_310 wxgca9dgt4() {
-        return class_310.method_1551();
+    private static MinecraftClient wxgca9dgt4() {
+        return MinecraftClient.getInstance();
     }
 }

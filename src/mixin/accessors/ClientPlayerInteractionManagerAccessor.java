@@ -1,19 +1,19 @@
 package us.movy.moondlc.mixin.accessors;
 
-import net.minecraft.class_638;
-import net.minecraft.class_7204;
-import net.minecraft.class_636;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.network.SequencedPacketCreator;
+import net.minecraft.client.network.ClientPlayerInteractionManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(class_636.class)
+@Mixin(ClientPlayerInteractionManager.class)
 public interface ClientPlayerInteractionManagerAccessor {
     @Mutable
-    @Accessor("field_3716")
+    @Accessor("blockBreakingCooldown")
     void setBlockBreakingCooldown(int var1);
 
-    @Invoker("method_41931")
-    void invokeSendSequencedPacket(class_638 var1, class_7204 var2);
+    @Invoker("sendSequencedPacket")
+    void invokeSendSequencedPacket(ClientWorld var1, SequencedPacketCreator var2);
 }

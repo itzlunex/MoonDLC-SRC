@@ -1,20 +1,20 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import java.util.concurrent.ThreadLocalRandom;
-import net.minecraft.class_1707;
-import net.minecraft.class_1713;
-import net.minecraft.class_1735;
-import net.minecraft.class_1738;
-import net.minecraft.class_1747;
-import net.minecraft.class_1766;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_1802;
-import net.minecraft.class_1812;
-import net.minecraft.class_1829;
-import net.minecraft.class_476;
-import net.minecraft.class_9323;
-import net.minecraft.class_9334;
+import net.minecraft.screen.GenericContainerScreenHandler;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.screen.slot.Slot;
+import net.minecraft.item.ArmorItem;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.MiningToolItem;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.item.PotionItem;
+import net.minecraft.item.SwordItem;
+import net.minecraft.client.gui.screen.ingame.GenericContainerScreen;
+import net.minecraft.component.ComponentMap;
+import net.minecraft.component.DataComponentTypes;
 
 @ModuleInfo(name = "Chest Stealer", category = ModuleCategory.id_2774, desc = "Automatically takes selected items from containers")
 public class ChestStealerModule extends ModuleBase {
@@ -88,8 +88,8 @@ public class ChestStealerModule extends ModuleBase {
         return var5 != 0;
     }
 
-    private static int id_7019(class_1799 var0) {
-        return var0.method_7914();
+    private static int id_7019(ItemStack var0) {
+        return var0.getMaxCount();
     }
 
     private boolean id_8874() {
@@ -101,16 +101,16 @@ public class ChestStealerModule extends ModuleBase {
         return var4 != 0;
     }
 
-    private boolean id_0299(class_1707 var1, class_1799 var2) {
+    private boolean id_0299(GenericContainerScreenHandler var1, ItemStack var2) {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
-        int var3 = var1.method_17388() * (9);
+        int var3 = var1.getRows() * (9);
 
-        for (int var4 = var3; var4 < var1.field_7761.size(); var4++) {
-            class_1799 var5 = id_2946(var1, var4).method_7677();
-            if (var5.method_7960() || id_0238(var5, var2) && var5.method_7947() < id_7019(var5)) {
+        for (int var4 = var3; var4 < var1.slots.size(); var4++) {
+            ItemStack var5 = id_2946(var1, var4).getStack();
+            if (var5.isEmpty() || id_0238(var5, var2) && var5.getCount() < id_7019(var5)) {
                 return true;
             }
         }
@@ -118,44 +118,44 @@ public class ChestStealerModule extends ModuleBase {
         return false;
     }
 
-    private void id_9166(class_1707 var1, long var2) {
+    private void id_9166(GenericContainerScreenHandler var1, long var2) {
         if (id_9167(this.id_9155)) {
             if (this.id_9157 == 0L) {
                 this.id_9157 = var2;
             }
 
             if (var2 - this.id_9157 >= Math.round(id_9168(this.id_8129))) {
-                mc.field_1724.method_7346();
+                mc.player.closeHandledScreen();
                 id_9162(this);
             }
         }
     }
 
-    private boolean id_7568(class_1799 var1) {
-        if (var1.method_7960()) {
+    private boolean id_7568(ItemStack var1) {
+        if (var1.isEmpty()) {
             return false;
         } else if (this.id_9150.id_0328()) {
             return true;
         } else {
-            class_1792 var2 = id_9169(var1);
-            if (var2 instanceof class_1829) {
+            Item var2 = id_9169(var1);
+            if (var2 instanceof SwordItem) {
                 return id_9170(this.id_9151);
-            } else if (var2 instanceof class_1738) {
+            } else if (var2 instanceof ArmorItem) {
                 return id_9171(this.id_9152);
-            } else if (var2 instanceof class_1766) {
+            } else if (var2 instanceof MiningToolItem) {
                 return id_9172(this.id_6640);
-            } else if (id_9173(var1).method_57832(class_9334.field_50075)) {
+            } else if (id_9173(var1).contains(DataComponentTypes.FOOD)) {
                 return id_3196(this.id_7297);
-            } else if (var2 instanceof class_1747) {
+            } else if (var2 instanceof BlockItem) {
                 return id_9174(this.Cls_081);
-            } else if (var2 instanceof class_1812) {
+            } else if (var2 instanceof PotionItem) {
                 return id_9175(this.id_9153);
             } else {
-                return var2 != class_1802.field_8634
-                        && var2 != class_1802.field_8288
-                        && var2 != class_1802.field_8639
-                        && var2 != class_1802.field_8463
-                        && var2 != class_1802.field_8367
+                return var2 != Items.ENDER_PEARL
+                        && var2 != Items.TOTEM_OF_UNDYING
+                        && var2 != Items.FIREWORK_ROCKET
+                        && var2 != Items.GOLDEN_APPLE
+                        && var2 != Items.ENCHANTED_GOLDEN_APPLE
                     ? id_9176(this.id_9154)
                     : Cls_656(this.id_7874);
             }
@@ -174,10 +174,10 @@ public class ChestStealerModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1761 != null && mc.field_1755 instanceof class_476 && mc.field_1724.field_7512 instanceof class_1707 var2) {
+        if (mc.player != null && mc.interactionManager != null && mc.currentScreen instanceof GenericContainerScreen && mc.player.currentScreenHandler instanceof GenericContainerScreenHandler var2) {
             long var14 = System.currentTimeMillis();
-            if (var2.field_7763 != this.id_9091) {
-                this.id_9091 = var2.field_7763;
+            if (var2.syncId != this.id_9091) {
+                this.id_9091 = var2.syncId;
                 this.id_0229 = var14;
                 this.id_9156 = var14 + Math.round(this.id_9147.id_1840());
                 this.id_9157 = 0L;
@@ -194,7 +194,7 @@ public class ChestStealerModule extends ModuleBase {
                         return;
                     }
 
-                    mc.field_1761.method_2906(var2.field_7763, var7, 0, class_1713.field_7794, mc.field_1724);
+                    mc.interactionManager.clickSlot(var2.syncId, var7, 0, SlotActionType.QUICK_MOVE, mc.player);
                     var5++;
                     if (this.id_2071.id_1840() > 0.0F) {
                         break;
@@ -211,8 +211,8 @@ public class ChestStealerModule extends ModuleBase {
         }
     }
 
-    private int id_3663(class_1707 var1) {
-        int var2 = var1.method_17388() * (9);
+    private int id_3663(GenericContainerScreenHandler var1) {
+        int var2 = var1.getRows() * (9);
         if (this.id_9149.id_0328()) {
             int var8 = ThreadLocalRandom.current().nextInt(var2);
 
@@ -236,21 +236,21 @@ public class ChestStealerModule extends ModuleBase {
         }
     }
 
-    private boolean id_9177(class_1707 var1, int var2) {
-        class_1799 var3 = id_9178(var1.method_7611(var2));
+    private boolean id_9177(GenericContainerScreenHandler var1, int var2) {
+        ItemStack var3 = id_9178(var1.getSlot(var2));
         return this.id_7568(var3) && (!this.id_8302.id_0179() || id_9179(this, var1, var3));
     }
 
-    private static class_9323 id_9173(class_1799 var0) {
-        return var0.method_57353();
+    private static ComponentMap id_9173(ItemStack var0) {
+        return var0.getComponents();
     }
 
     private static boolean id_3196(Cls_658 var0) {
         return var0.id_0525();
     }
 
-    private static class_1792 id_9169(class_1799 var0) {
-        return var0.method_7909();
+    private static Item id_9169(ItemStack var0) {
+        return var0.getItem();
     }
 
     private static boolean id_9174(Cls_658 var0) {
@@ -299,8 +299,8 @@ public class ChestStealerModule extends ModuleBase {
         return var0.id_0525();
     }
 
-    private static class_1799 id_9178(class_1735 var0) {
-        return var0.method_7677();
+    private static ItemStack id_9178(Slot var0) {
+        return var0.getStack();
     }
 
     private static String[] id_9165(String var0) {
@@ -311,16 +311,16 @@ public class ChestStealerModule extends ModuleBase {
         return var0.id_0179();
     }
 
-    private static boolean id_9179(ChestStealerModule var0, class_1707 var1, class_1799 var2) {
+    private static boolean id_9179(ChestStealerModule var0, GenericContainerScreenHandler var1, ItemStack var2) {
         return var0.id_0299(var1, var2);
     }
 
-    private static boolean id_0238(class_1799 var0, class_1799 var1) {
-        return class_1799.method_31577(var0, var1);
+    private static boolean id_0238(ItemStack var0, ItemStack var1) {
+        return ItemStack.areItemsAndComponentsEqual(var0, var1);
     }
 
-    private static class_1735 id_2946(class_1707 var0, int var1) {
-        return var0.method_7611(var1);
+    private static Slot id_2946(GenericContainerScreenHandler var0, int var1) {
+        return var0.getSlot(var1);
     }
 
     private static float id_9168(Cls_366 var0) {

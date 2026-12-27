@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1268;
-import net.minecraft.class_1792;
-import net.minecraft.class_1799;
-import net.minecraft.class_2596;
-import net.minecraft.class_2886;
+import net.minecraft.util.Hand;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.c2s.play.PlayerInteractItemC2SPacket;
 import us.movy.moondlc.Moondlc;
 import us.movy.moondlc.mixin.accessors.ClientPlayerInteractionManagerAccessor;
 
 public class Cls_831 implements Cls_412 {
-    private class_1792 id_7852 = null;
+    private Item id_7852 = null;
     private Cls_391 id_10539 = null;
     private boolean id_11636 = false;
     private Cls_500 id_11637 = null;
@@ -27,8 +27,8 @@ public class Cls_831 implements Cls_412 {
         return id_7043.id_11348();
     }
 
-    private static class_2596 id_6442(int var0) {
-        return new class_2886(class_1268.field_5808, var0, mc.field_1724.method_36454(), mc.field_1724.method_36455());
+    private static Packet id_6442(int var0) {
+        return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, var0, mc.player.getYaw(), mc.player.getPitch());
     }
 
     private static int id_0590(Cls_391 var0) {
@@ -90,7 +90,7 @@ public class Cls_831 implements Cls_412 {
                         }
                     } else {
                         if (var4 == 1051828646) {
-                            if (mc.field_1724 != null) {
+                            if (mc.player != null) {
                                 var4 -= 3;
                                 var3 = (int)(-2078145878 + var2 ^ 7495856572725069759L ^ 7495856572725069759L);
 
@@ -153,7 +153,7 @@ public class Cls_831 implements Cls_412 {
                     }
                 } else {
                     if (var4 == 108756778) {
-                        if (mc.field_1761 == null) {
+                        if (mc.interactionManager == null) {
                             var4 += 2;
                             var3 = Integer.reverse(Integer.reverse(2093881887 + var2));
 
@@ -209,7 +209,7 @@ public class Cls_831 implements Cls_412 {
                         }
 
                         if (var4 == -384470498) {
-                            if (mc.field_1724.method_7357() == null) {
+                            if (mc.player.getItemCooldownManager() == null) {
                                 var4 += 3;
                                 var3 = Integer.reverse(Integer.reverse(2093881887 + var2));
 
@@ -257,7 +257,7 @@ public class Cls_831 implements Cls_412 {
                 }
 
                 if (var4 == -1200782009) {
-                    ((ClientPlayerInteractionManagerAccessor)mc.field_1761).invokeSendSequencedPacket(mc.field_1687, Cls_831::id_6442);
+                    ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, Cls_831::id_6442);
                     this.id_0990 = Cls_662.id_1386;
                     var3 = -1029658440 + var2 ^ 442274890 ^ 442274890;
                     var4 -= 2;
@@ -265,7 +265,7 @@ public class Cls_831 implements Cls_412 {
                 }
             } else {
                 if (var4 == -2078145878) {
-                    if (mc.field_1687 != null) {
+                    if (mc.world != null) {
                         var3 = (int)(108756778 + var2 ^ 5672498476015841371L ^ 5672498476015841371L);
                     } else {
                         var3 = 2015715187 + var2 + -1568569146 - -1568569146;
@@ -329,7 +329,7 @@ public class Cls_831 implements Cls_412 {
         return id_7043.id_11645();
     }
 
-    private static class_1799 Cls_165(Cls_500 var0) {
+    private static ItemStack Cls_165(Cls_500 var0) {
         return var0.Cls_184();
     }
 
@@ -341,19 +341,19 @@ public class Cls_831 implements Cls_412 {
         return var0.concat(var1);
     }
 
-    private static class_1792 id_10661(Cls_391 var0) {
+    private static Item id_10661(Cls_391 var0) {
         return var0.id_8401();
     }
 
-    public void id_11648(class_1792 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && mc.field_1761 != null && mc.field_1755 == null && !this.id_11636) {
+    public void id_11648(Item var1) {
+        if (mc.player != null && mc.world != null && mc.interactionManager != null && mc.currentScreen == null && !this.id_11636) {
             Cls_177 var2 = id_11644().id_3377(id_2824());
             Cls_500 var3 = var2.Cls_378(var1);
             if (var3 == null) {
                 Moondlc.getInstance()
                     .getNotificationManager()
-                    .id_0118(Cls_754.id_0120, id_11647("Item SpeedModule", "t Found"), "You need to have " + var1.method_63680().getString() + " in your inventory");
-            } else if (!mc.field_1724.method_7357().method_7904(Cls_165(var3))) {
+                    .id_0118(Cls_754.id_0120, id_11647("Item SpeedModule", "t Found"), "You need to have " + var1.getName().getString() + " in your inventory");
+            } else if (!mc.player.getItemCooldownManager().isCoolingDown(Cls_165(var3))) {
                 this.id_7852 = var1;
                 this.id_10539 = id_3873.id_11646();
                 this.id_11637 = var3;

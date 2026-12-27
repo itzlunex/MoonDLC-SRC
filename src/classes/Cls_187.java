@@ -5,40 +5,40 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.class_1268;
-import net.minecraft.class_1297;
-import net.minecraft.class_1303;
-import net.minecraft.class_1542;
-import net.minecraft.class_2248;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_243;
-import net.minecraft.class_2478;
-import net.minecraft.class_2596;
-import net.minecraft.class_2680;
-import net.minecraft.class_2848;
-import net.minecraft.class_2879;
-import net.minecraft.class_2885;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_4050;
-import net.minecraft.class_638;
-import net.minecraft.class_7204;
-import net.minecraft.class_746;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_2828.class_2830;
-import net.minecraft.class_2828.class_2831;
-import net.minecraft.class_2848.class_2849;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.ExperienceOrbEntity;
+import net.minecraft.entity.ItemEntity;
+import net.minecraft.block.Block;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.block.AbstractSignBlock;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.block.BlockState;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket;
+import net.minecraft.network.packet.c2s.play.HandSwingC2SPacket;
+import net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.entity.EntityPose;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.network.SequencedPacketCreator;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.Full;
+import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket.LookAndOnGround;
+import net.minecraft.network.packet.c2s.play.ClientCommandC2SPacket.Mode;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 public final class Cls_187 {
-    private static class_310 mc = class_310.method_1551();
+    private static MinecraftClient mc = MinecraftClient.getInstance();
     private static List id_3573 = new java.util.concurrent.CopyOnWriteArrayList<>();
-    public static Map<class_2338, Long> id_3574 = new java.util.concurrent.ConcurrentHashMap<>();
+    public static Map<BlockPos, Long> id_3574 = new java.util.concurrent.ConcurrentHashMap<>();
     public static float[] id_3123 = new float[0];
     public static Boolean id_3575;
     public static Float id_3576;
@@ -51,26 +51,26 @@ public final class Cls_187 {
         id_3576 = null;
     }
 
-    public static boolean id_3582(class_2338 var0, class_3965 var1, boolean var2) {
-        if (var1 != null && mc.field_1687 != null && mc.field_1761 != null && mc.field_1724 != null) {
-            class_2680 var3 = mc.field_1687.method_8320(var1.method_17777());
-            if ((var3.method_26215() || var3.method_51176()) && !id_3574.containsKey(var1.method_17777())) {
+    public static boolean id_3582(BlockPos var0, BlockHitResult var1, boolean var2) {
+        if (var1 != null && mc.world != null && mc.interactionManager != null && mc.player != null) {
+            BlockState var3 = mc.world.getBlockState(var1.getBlockPos());
+            if ((var3.isAir() || var3.isLiquid()) && !id_3574.containsKey(var1.getBlockPos())) {
                 return false;
             }
 
-            boolean var4 = id_3509(mc.field_1687.method_8320(var1.method_17777()).method_26204()) && !mc.field_1724.method_5715();
+            boolean var4 = id_3509(mc.world.getBlockState(var1.getBlockPos()).getBlock()) && !mc.player.isSneaking();
             if (var4) {
-                mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12979));
+                mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.PRESS_SHIFT_KEY));
             }
 
             id_3583(seq -> id_3584(var1, seq));
             id_3574.put(var0, System.currentTimeMillis());
             if (var4) {
-                mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12984));
+                mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.RELEASE_SHIFT_KEY));
             }
 
             if (var2) {
-                mc.field_1724.method_6104(class_1268.field_5808);
+                mc.player.swingHand(Hand.MAIN_HAND);
             }
 
             return true;
@@ -79,35 +79,35 @@ public final class Cls_187 {
         }
     }
 
-    public static float[] id_1224(class_243 var0, class_243 var1) {
-        double var2 = var1.field_1352 - var0.field_1352;
-        double var4 = (var1.field_1351 - var0.field_1351) * -1.0;
-        double var6 = var1.field_1350 - var0.field_1350;
-        double var8 = class_3532.method_15355((float)(var2 * var2 + var6 * var6));
-        float var10 = (float)class_3532.method_15338(Math.toDegrees(Math.atan2(var6, var2)) - 90.0);
-        float var11 = (float)class_3532.method_15350(class_3532.method_15338(Math.toDegrees(Math.atan2(var4, var8))), -90.0, 90.0);
-        float var12 = class_3532.method_15393(var10 - mc.field_1724.method_36454());
-        var10 = mc.field_1724.method_36454() + var12;
+    public static float[] id_1224(Vec3d var0, Vec3d var1) {
+        double var2 = var1.x - var0.x;
+        double var4 = (var1.y - var0.y) * -1.0;
+        double var6 = var1.z - var0.z;
+        double var8 = MathHelper.sqrt((float)(var2 * var2 + var6 * var6));
+        float var10 = (float)MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(var6, var2)) - 90.0);
+        float var11 = (float)MathHelper.clamp(MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(var4, var8))), -90.0, 90.0);
+        float var12 = MathHelper.wrapDegrees(var10 - mc.player.getYaw());
+        var10 = mc.player.getYaw() + var12;
         return new float[]{var10, var11};
     }
 
-    public static boolean id_3585(class_2338 var0, Cls_670 var1, boolean var2) {
+    public static boolean id_3585(BlockPos var0, Cls_670 var1, boolean var2) {
         return id_3586(var0, var1, var2, true);
     }
 
-    public static boolean Cls_309(class_2338 var0, Cls_670 var1, boolean var2) {
-        class_3965 var3 = id_3587(var0, var1, var2);
-        if (var3 != null && mc.field_1687 != null && mc.field_1761 != null && mc.field_1724 != null) {
-            boolean var4 = id_3509(mc.field_1687.method_8320(var3.method_17777()).method_26204()) && !mc.field_1724.method_5715();
+    public static boolean Cls_309(BlockPos var0, Cls_670 var1, boolean var2) {
+        BlockHitResult var3 = id_3587(var0, var1, var2);
+        if (var3 != null && mc.world != null && mc.interactionManager != null && mc.player != null) {
+            boolean var4 = id_3509(mc.world.getBlockState(var3.getBlockPos()).getBlock()) && !mc.player.isSneaking();
             if (var4) {
-                Cls_430.Cls_598(new class_2848(mc.field_1724, class_2849.field_12979));
+                Cls_430.Cls_598(new ClientCommandC2SPacket(mc.player, Mode.PRESS_SHIFT_KEY));
             }
 
             Cls_430.id_3510(seq -> id_3588(var3, seq));
             id_3574.put(var0, System.currentTimeMillis());
-            Cls_430.Cls_598(new class_2879(class_1268.field_5808));
+            Cls_430.Cls_598(new HandSwingC2SPacket(Hand.MAIN_HAND));
             if (var4) {
-                Cls_430.Cls_598(new class_2848(mc.field_1724, class_2849.field_12984));
+                Cls_430.Cls_598(new ClientCommandC2SPacket(mc.player, Mode.RELEASE_SHIFT_KEY));
             }
 
             return true;
@@ -118,18 +118,18 @@ public final class Cls_187 {
 
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-    private static class_238 Cls_334(class_2350 var0) {
+    private static Box Cls_334(Direction var0) {
         return switch (var0) {
-            case field_11036 -> new class_238(0.15000000596046448, 1.0, 0.15000000596046448, 0.8500000238418579, 1.0, 0.8500000238418579);
-            case field_11033 -> new class_238(0.15000000596046448, 0.0, 0.15000000596046448, 0.8500000238418579, 0.0, 0.8500000238418579);
-            case field_11034 -> new class_238(1.0, 0.15000000596046448, 0.15000000596046448, 1.0, 0.8500000238418579, 0.8500000238418579);
-            case field_11039 -> new class_238(0.0, 0.15000000596046448, 0.15000000596046448, 0.0, 0.8500000238418579, 0.8500000238418579);
-            case field_11043 -> new class_238(0.15000000596046448, 0.15000000596046448, 0.0, 0.8500000238418579, 0.8500000238418579, 0.0);
-            case field_11035 -> new class_238(0.15000000596046448, 0.15000000596046448, 1.0, 0.8500000238418579, 0.8500000238418579, 1.0);
+            case UP -> new Box(0.15000000596046448, 1.0, 0.15000000596046448, 0.8500000238418579, 1.0, 0.8500000238418579);
+            case DOWN -> new Box(0.15000000596046448, 0.0, 0.15000000596046448, 0.8500000238418579, 0.0, 0.8500000238418579);
+            case EAST -> new Box(1.0, 0.15000000596046448, 0.15000000596046448, 1.0, 0.8500000238418579, 0.8500000238418579);
+            case WEST -> new Box(0.0, 0.15000000596046448, 0.15000000596046448, 0.0, 0.8500000238418579, 0.8500000238418579);
+            case NORTH -> new Box(0.15000000596046448, 0.15000000596046448, 0.0, 0.8500000238418579, 0.8500000238418579, 0.0);
+            case SOUTH -> new Box(0.15000000596046448, 0.15000000596046448, 1.0, 0.8500000238418579, 0.8500000238418579, 1.0);
         };
     }
 
-    public static boolean id_2653(class_2338 var0, Cls_801 var1, Cls_670 var2, Cls_526 var3) {
+    public static boolean id_2653(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3) {
         return id_3591(var0, var1, var2, var3, true);
     }
 
@@ -138,46 +138,46 @@ public final class Cls_187 {
         id_3574.entrySet().removeIf(entry -> id_3595(var0, entry));
     }
 
-    public static float id_3562(class_243 var0) {
+    public static float id_3562(Vec3d var0) {
         double var1 = 0.0;
         double var3 = 0.0;
         double var5 = 0.0;
         float var7 = 0.0F;
 
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             var7 = 3.4028235E38F;
         } else {
-            var1 = var0.field_1352 - mc.field_1724.method_23317();
-            var3 = var0.field_1350 - id_3596(mc.field_1724);
-            var5 = var0.field_1351 - (id_3597(mc.field_1724) + mc.field_1724.method_18381(id_3598(mc.field_1724)));
+            var1 = var0.x - mc.player.getX();
+            var3 = var0.z - id_3596(mc.player);
+            var5 = var0.y - (id_3597(mc.player) + mc.player.getEyeHeight(id_3598(mc.player)));
             var7 = (float)(var1 * var1 + var3 * var3 + var5 * var5);
         }
 
         return var7;
     }
 
-    public static class_243 id_2172(class_1297 var0) {
+    public static Vec3d id_2172(Entity var0) {
         if (id_3599()) {
             throw null;
         } else {
-            return var0.method_19538().method_1031(0.0, id_3600(var0, var0.method_18376()), 0.0);
+            return var0.getPos().add(0.0, id_3600(var0, var0.getPose()), 0.0);
         }
     }
 
-    public static class_243 id_3601(class_2350 var0, class_2338 var1, float var2, float var3) {
-        class_238 var4 = Cls_334(var0);
-        double var5 = (var4.field_1323 + var4.field_1320) / 2.0;
-        double var7 = (var4.field_1322 + var4.field_1325) / 2.0;
-        double var9 = (var4.field_1321 + var4.field_1324) / 2.0;
-        class_243 var11 = new class_243(var1.method_10263() + var5, var1.method_10264() + var7, var1.method_10260() + var9);
+    public static Vec3d id_3601(Direction var0, BlockPos var1, float var2, float var3) {
+        Box var4 = Cls_334(var0);
+        double var5 = (var4.minX + var4.maxX) / 2.0;
+        double var7 = (var4.minY + var4.maxY) / 2.0;
+        double var9 = (var4.minZ + var4.maxZ) / 2.0;
+        Vec3d var11 = new Vec3d(var1.getX() + var5, var1.getY() + var7, var1.getZ() + var9);
         if (!id_3602(var11, var1, var0, var2, var3)) {
             return var11;
         }
 
-        if (var4.field_1320 - var4.field_1323 == 0.0) {
-            for (double var12 = var4.field_1322; var12 < var4.field_1325; var12 += 0.10000000149011612) {
-                for (double var14 = var4.field_1321; var14 < var4.field_1324; var14 += 0.10000000149011612) {
-                    class_243 var16 = new class_243(var1.method_10263() + var4.field_1323, var1.method_10264() + var12, var1.method_10260() + var14);
+        if (var4.maxX - var4.minX == 0.0) {
+            for (double var12 = var4.minY; var12 < var4.maxY; var12 += 0.10000000149011612) {
+                for (double var14 = var4.minZ; var14 < var4.maxZ; var14 += 0.10000000149011612) {
+                    Vec3d var16 = new Vec3d(var1.getX() + var4.minX, var1.getY() + var12, var1.getZ() + var14);
                     if (!id_3602(var16, var1, var0, var2, var3)) {
                         return var16;
                     }
@@ -185,10 +185,10 @@ public final class Cls_187 {
             }
         }
 
-        if (var4.field_1325 - var4.field_1322 == 0.0) {
-            for (double var17 = var4.field_1323; var17 < var4.field_1320; var17 += 0.10000000149011612) {
-                for (double var19 = var4.field_1321; var19 < var4.field_1324; var19 += 0.10000000149011612) {
-                    class_243 var21 = new class_243(var1.method_10263() + var17, var1.method_10264() + var4.field_1322, var1.method_10260() + var19);
+        if (var4.maxY - var4.minY == 0.0) {
+            for (double var17 = var4.minX; var17 < var4.maxX; var17 += 0.10000000149011612) {
+                for (double var19 = var4.minZ; var19 < var4.maxZ; var19 += 0.10000000149011612) {
+                    Vec3d var21 = new Vec3d(var1.getX() + var17, var1.getY() + var4.minY, var1.getZ() + var19);
                     if (!id_3602(var21, var1, var0, var2, var3)) {
                         return var21;
                     }
@@ -196,10 +196,10 @@ public final class Cls_187 {
             }
         }
 
-        if (var4.field_1324 - var4.field_1321 == 0.0) {
-            for (double var18 = var4.field_1323; var18 < var4.field_1320; var18 += 0.10000000149011612) {
-                for (double var20 = var4.field_1322; var20 < var4.field_1325; var20 += 0.10000000149011612) {
-                    class_243 var22 = new class_243(var1.method_10263() + var18, var1.method_10264() + var20, var1.method_10260() + var4.field_1321);
+        if (var4.maxZ - var4.minZ == 0.0) {
+            for (double var18 = var4.minX; var18 < var4.maxX; var18 += 0.10000000149011612) {
+                for (double var20 = var4.minY; var20 < var4.maxY; var20 += 0.10000000149011612) {
+                    Vec3d var22 = new Vec3d(var1.getX() + var18, var1.getY() + var20, var1.getZ() + var4.minZ);
                     if (!id_3602(var22, var1, var0, var2, var3)) {
                         return var22;
                     }
@@ -210,32 +210,32 @@ public final class Cls_187 {
         return null;
     }
 
-    public static void id_3583(class_7204 var0) {
+    public static void id_3583(SequencedPacketCreator var0) {
         Cls_430.id_3510(var0);
     }
 
-    public static float[] Cls_784(class_243 var0) {
-        return id_3603(id_2172(mc.field_1724), var0);
+    public static float[] Cls_784(Vec3d var0) {
+        return id_3603(id_2172(mc.player), var0);
     }
 
     public static void id_0613(float var0, float var1) {
         id_3123 = new float[]{
-            var0, class_3532.method_15363(var1, -90.0F, 90.0F)
+            var0, MathHelper.clamp(var1, -90.0F, 90.0F)
         };
         id_3576 = var0;
     }
 
-    public static boolean id_3605(class_2338 var0) {
-        if (mc.field_1687 == null) {
+    public static boolean id_3605(BlockPos var0) {
+        if (mc.world == null) {
             return false;
         }
 
-        class_2680 var1 = id_3606(mc.field_1687, var0);
-        if (var1.method_26204() instanceof class_2478) {
+        BlockState var1 = id_3606(mc.world, var0);
+        if (var1.getBlock() instanceof AbstractSignBlock) {
             return false;
         }
 
-        String var2 = id_3607(var1.method_26204().getClass());
+        String var2 = id_3607(var1.getBlock().getClass());
         if (var2.contains("SignBlock") || var2.contains(id_3608("䁓♵\uef60諅", -15450525, 1101925546, id_3609(999931995) ^ -281231823))) {
             return false;
         }
@@ -251,7 +251,7 @@ public final class Cls_187 {
 
         long var4 = Cls_496() - var3;
         if (var4 > (250L)) {
-            if (mc.field_1687.method_8320(var0).method_45474()) {
+            if (mc.world.getBlockState(var0).isReplaceable()) {
                 id_3574.remove(var0);
             }
 
@@ -261,23 +261,23 @@ public final class Cls_187 {
         }
     }
 
-    public static class_3965 id_3587(class_2338 var0, Cls_670 var1, boolean var2) {
-        if (mc.field_1687 != null && mc.field_1724 != null) {
+    public static BlockHitResult id_3587(BlockPos var0, Cls_670 var1, boolean var2) {
+        if (mc.world != null && mc.player != null) {
             id_3592();
             if (!var2) {
-                for (class_1297 var4 : new ArrayList<class_1297>(mc.field_1687.method_18467(class_1297.class, new class_238(var0)))) {
-                    if (!(var4 instanceof class_1542) && !(var4 instanceof class_1303)) {
+                for (Entity var4 : new ArrayList<Entity>(mc.world.getNonSpectatingEntities(Entity.class, new Box(var0)))) {
+                    if (!(var4 instanceof ItemEntity) && !(var4 instanceof ExperienceOrbEntity)) {
                         return null;
                     }
                 }
             }
 
-            if (!mc.field_1687.method_8320(var0).method_45474()) {
+            if (!mc.world.getBlockState(var0).isReplaceable()) {
                 return null;
             }
 
             if (var1 == Cls_670.id_3611) {
-                return id_3612.id_3613(new class_3959(id_2172(mc.field_1724), var0.method_46558(), class_3960.field_17558, class_242.field_1348, mc.field_1724), var0);
+                return id_3612.id_3613(new RaycastContext(id_2172(mc.player), var0.toCenterPos(), ShapeType.COLLIDER, FluidHandling.NONE, mc.player), var0);
             }
 
             ArrayList var17 = id_3614(var0);
@@ -301,25 +301,25 @@ public final class Cls_187 {
                 }
             } while (!var6.contains(var5.id_3616));
 
-            class_3965 var19 = null;
+            BlockHitResult var19 = null;
             if (var1 == Cls_670.id_3617) {
-                class_243 var7 = id_3601(var5.id_3616, var5.id_3618, 0.0F, 6.0F);
+                Vec3d var7 = id_3601(var5.id_3616, var5.id_3618, 0.0F, 6.0F);
                 if (var7 != null) {
-                    return new class_3965(var7, var5.id_3616, var5.id_3618, false);
+                    return new BlockHitResult(var7, var5.id_3616, var5.id_3618, false);
                 }
             } else {
                 double var20 = (Math.random() - 0.5) * 0.02;
                 double var9 = (Math.random() - 0.5) * 0.02;
                 double var11 = (Math.random() - 0.5) * 0.02;
-                int var13 = var5.id_3616.method_62675().method_10263();
-                int var14 = var5.id_3616.method_62675().method_10264();
-                int var15 = var5.id_3616.method_62675().method_10260();
-                class_243 var16 = new class_243(
-                    var5.id_3618.method_10263() + 0.5 + var13 * 0.5 + (var13 == 0 ? var20 : 0.0),
-                    var5.id_3618.method_10264() + 0.5 + var14 * 0.5 + (var14 == 0 ? var9 : 0.0),
-                    var5.id_3618.method_10260() + 0.5 + var15 * 0.5 + (var15 == 0 ? var11 : 0.0)
+                int var13 = var5.id_3616.getVector().getX();
+                int var14 = var5.id_3616.getVector().getY();
+                int var15 = var5.id_3616.getVector().getZ();
+                Vec3d var16 = new Vec3d(
+                    var5.id_3618.getX() + 0.5 + var13 * 0.5 + (var13 == 0 ? var20 : 0.0),
+                    var5.id_3618.getY() + 0.5 + var14 * 0.5 + (var14 == 0 ? var9 : 0.0),
+                    var5.id_3618.getZ() + 0.5 + var15 * 0.5 + (var15 == 0 ? var11 : 0.0)
                 );
-                var19 = new class_3965(var16, var5.id_3616, var5.id_3618, false);
+                var19 = new BlockHitResult(var16, var5.id_3616, var5.id_3618, false);
             }
 
             return var19;
@@ -328,46 +328,46 @@ public final class Cls_187 {
         }
     }
 
-    private static class_2596 id_3584(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3584(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
-    public static boolean id_3619(class_2338 var0, Cls_670 var1, boolean var2, boolean var3) {
-        class_3965 var4 = id_3587(var0, var1, var2);
+    public static boolean id_3619(BlockPos var0, Cls_670 var1, boolean var2, boolean var3) {
+        BlockHitResult var4 = id_3587(var0, var1, var2);
         return id_3582(var0, var4, var3);
     }
 
-    public static float[] id_3603(class_243 var0, class_243 var1) {
-        double var2 = var1.field_1352 - var0.field_1352;
-        double var4 = (var1.field_1351 - var0.field_1351) * -1.0;
-        double var6 = var1.field_1350 - var0.field_1350;
-        double var8 = class_3532.method_15355((float)(var2 * var2 + var6 * var6));
-        float var10 = (float)class_3532.method_15338(Math.toDegrees(Math.atan2(var6, var2)) - 90.0);
-        float var11 = (float)class_3532.method_15350(class_3532.method_15338(Math.toDegrees(Math.atan2(var4, var8))), -90.0, 90.0);
+    public static float[] id_3603(Vec3d var0, Vec3d var1) {
+        double var2 = var1.x - var0.x;
+        double var4 = (var1.y - var0.y) * -1.0;
+        double var6 = var1.z - var0.z;
+        double var8 = MathHelper.sqrt((float)(var2 * var2 + var6 * var6));
+        float var10 = (float)MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(var6, var2)) - 90.0);
+        float var11 = (float)MathHelper.clamp(MathHelper.wrapDegrees(Math.toDegrees(Math.atan2(var4, var8))), -90.0, 90.0);
         float var12 = Cls_009.id_0282();
-        float var13 = var10 - mc.field_1724.method_36454();
-        float var14 = var11 - mc.field_1724.method_36455();
-        var13 = class_3532.method_15393(var13);
+        float var13 = var10 - mc.player.getYaw();
+        float var14 = var11 - mc.player.getPitch();
+        var13 = MathHelper.wrapDegrees(var13);
         var13 = Math.round(var13 / var12) * var12;
         var14 = Math.round(var14 / var12) * var12;
-        return new float[]{mc.field_1724.method_36454() + var13, mc.field_1724.method_36455() + var14};
+        return new float[]{mc.player.getYaw() + var13, mc.player.getPitch() + var14};
     }
 
-    public static boolean id_3620(class_2338 var0, Cls_670 var1, boolean var2) {
+    public static boolean id_3620(BlockPos var0, Cls_670 var1, boolean var2) {
         return id_3619(var0, var1, var2, true);
     }
 
-    public static boolean id_3591(class_2338 var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, boolean var4) {
+    public static boolean id_3591(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, boolean var4) {
         return id_3621(var0, var1, var2, var3, var4, true);
     }
 
-    private static class_2596 id_3622(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3622(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
-    public static boolean id_3623(class_2338 var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5, boolean var6, boolean var7) {
-        if (mc.field_1724 != null && mc.field_1761 != null) {
-            int var8 = mc.field_1724.method_31548().field_7545;
+    public static boolean id_3623(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5, boolean var6, boolean var7) {
+        if (mc.player != null && mc.interactionManager != null) {
+            int var8 = mc.player.getInventory().selectedSlot;
             if (var4 != -1) {
                 boolean var9 = id_3621(var0, var1, var2, var3, var6, var7);
 
@@ -380,121 +380,121 @@ public final class Cls_187 {
         }
     }
 
-    private static class_2596 id_3624(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3624(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
-    public static boolean id_3621(class_2338 var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, boolean var4, boolean var5) {
-        class_3965 var6 = id_3587(var0, var2, var4);
-        if (var6 != null && mc.field_1687 != null && mc.field_1761 != null && mc.field_1724 != null) {
-            boolean var7 = mc.field_1724.method_5624();
-            boolean var8 = id_3509(mc.field_1687.method_8320(var6.method_17777()).method_26204()) && !mc.field_1724.method_5715();
+    public static boolean id_3621(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, boolean var4, boolean var5) {
+        BlockHitResult var6 = id_3587(var0, var2, var4);
+        if (var6 != null && mc.world != null && mc.interactionManager != null && mc.player != null) {
+            boolean var7 = mc.player.isSprinting();
+            boolean var8 = id_3509(mc.world.getBlockState(var6.getBlockPos()).getBlock()) && !mc.player.isSneaking();
             if (var1 == Cls_801.id_3625) {
-                float[] var13 = id_3626(var6.method_17784());
-                float var10 = mc.field_1724.method_36454();
-                float var11 = mc.field_1724.method_36455();
-                mc.field_1724.method_36456(var13[0]);
-                mc.field_1724.method_36457(var13[1]);
+                float[] var13 = id_3626(var6.getPos());
+                float var10 = mc.player.getYaw();
+                float var11 = mc.player.getPitch();
+                mc.player.setYaw(var13[0]);
+                mc.player.setPitch(var13[1]);
                 if (var8) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12979));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.PRESS_SHIFT_KEY));
                 }
 
                 id_3583(seq -> id_3627(var6, seq));
                 id_3574.put(var0, System.currentTimeMillis());
                 if (var8) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12984));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.RELEASE_SHIFT_KEY));
                 }
 
-                mc.field_1724.method_36456(var10);
-                mc.field_1724.method_36457(var11);
+                mc.player.setYaw(var10);
+                mc.player.setPitch(var11);
                 if (var5) {
-                    mc.field_1724.method_6104(class_1268.field_5808);
+                    mc.player.swingHand(Hand.MAIN_HAND);
                 }
 
                 return true;
             } else if (var1 == Cls_801.id_3628) {
-                float[] var12 = Cls_784(var6.method_17784());
+                float[] var12 = Cls_784(var6.getPos());
                 if (var7) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12985));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.STOP_SPRINTING));
                 }
 
                 if (var8) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12979));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.PRESS_SHIFT_KEY));
                 }
 
-                mc.field_1724
-                    .field_3944
-                    .method_52787(
-                        new class_2830(
-                            mc.field_1724.method_23317(),
-                            mc.field_1724.method_23318(),
-                            mc.field_1724.method_23321(),
+                mc.player
+                    .networkHandler
+                    .sendPacket(
+                        new Full(
+                            mc.player.getX(),
+                            mc.player.getY(),
+                            mc.player.getZ(),
                             var12[0],
                             var12[1],
-                            mc.field_1724.method_24828(),
-                            mc.field_1724.field_5976
+                            mc.player.isOnGround(),
+                            mc.player.horizontalCollision
                         )
                     );
                 id_3583(seq -> id_3624(var6, seq));
                 id_3574.put(var0, System.currentTimeMillis());
-                mc.field_1724
-                    .field_3944
-                    .method_52787(
-                        new class_2830(
-                            mc.field_1724.method_23317(),
-                            mc.field_1724.method_23318(),
-                            mc.field_1724.method_23321(),
-                            mc.field_1724.method_36454(),
-                            mc.field_1724.method_36455(),
-                            mc.field_1724.method_24828(),
-                            mc.field_1724.field_5976
+                mc.player
+                    .networkHandler
+                    .sendPacket(
+                        new Full(
+                            mc.player.getX(),
+                            mc.player.getY(),
+                            mc.player.getZ(),
+                            mc.player.getYaw(),
+                            mc.player.getPitch(),
+                            mc.player.isOnGround(),
+                            mc.player.horizontalCollision
                         )
                     );
                 if (var8) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12984));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.RELEASE_SHIFT_KEY));
                 }
 
                 if (var7) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12981));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_SPRINTING));
                 }
 
                 if (var5) {
-                    mc.field_1724.method_6104(class_1268.field_5808);
+                    mc.player.swingHand(Hand.MAIN_HAND);
                 }
 
                 return true;
             } else {
                 if (var7) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12985));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.STOP_SPRINTING));
                 }
 
                 if (var8) {
-                    mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12979));
+                    mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.PRESS_SHIFT_KEY));
                 }
 
-                float[] var9 = Cls_784(var6.method_17784());
+                float[] var9 = Cls_784(var6.getPos());
                 switch (var1.ordinal()) {
                     case 1:
-                        mc.field_1724.field_3944.method_52787(new class_2831(var9[0], var9[1], mc.field_1724.method_24828(), mc.field_1724.field_5976));
+                        mc.player.networkHandler.sendPacket(new LookAndOnGround(var9[0], var9[1], mc.player.isOnGround(), mc.player.horizontalCollision));
                     case 0:
                     default:
                         if (var3 == Cls_526.id_3629) {
-                            mc.field_1761.method_2896(mc.field_1724, class_1268.field_5808, var6);
+                            mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, var6);
                         } else if (var3 == Cls_526.id_3630) {
                             id_3583(seq -> id_3631(var6, seq));
                         }
 
                         id_3574.put(var0, System.currentTimeMillis());
                         if (var8) {
-                            mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12984));
+                            mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.RELEASE_SHIFT_KEY));
                         }
 
                         if (var7) {
-                            mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12981));
+                            mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_SPRINTING));
                         }
 
                         if (var5) {
-                            mc.field_1724.method_6104(class_1268.field_5808);
+                            mc.player.swingHand(Hand.MAIN_HAND);
                         }
 
                         return true;
@@ -505,31 +505,31 @@ public final class Cls_187 {
         }
     }
 
-    public static boolean id_3632(class_2338 var0, Cls_670 var1, boolean var2) {
+    public static boolean id_3632(BlockPos var0, Cls_670 var1, boolean var2) {
         return id_3633(var0, var1, var2) != null;
     }
 
-    private static class_2596 id_3588(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3588(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
-    private static class_2596 id_3627(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3627(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
-    private static class_2596 id_3631(class_3965 var0, int var1) {
-        return new class_2885(class_1268.field_5808, var0, var1);
+    private static Packet id_3631(BlockHitResult var0, int var1) {
+        return new PlayerInteractBlockC2SPacket(Hand.MAIN_HAND, var0, var1);
     }
 
-    public static boolean id_3634(class_2338 var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5, boolean var6) {
+    public static boolean id_3634(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5, boolean var6) {
         return id_3623(var0, var1, var2, var3, var4, var5, var6, true);
     }
 
-    public static class_3965 id_3633(class_2338 var0, Cls_670 var1, boolean var2) {
+    public static BlockHitResult id_3633(BlockPos var0, Cls_670 var1, boolean var2) {
         id_3592();
         if (id_3574.containsKey(var0)) {
             long var3 = System.currentTimeMillis() - (Long)id_3574.get(var0);
-            if (var3 <= 50L || mc.field_1687 == null || !mc.field_1687.method_8320(var0).method_45474()) {
+            if (var3 <= 50L || mc.world == null || !mc.world.getBlockState(var0).isReplaceable()) {
                 return null;
             }
 
@@ -539,96 +539,96 @@ public final class Cls_187 {
         return id_3587(var0, var1, var2);
     }
 
-    private static boolean id_3602(class_243 var0, class_2338 var1, class_2350 var2, float var3, float var4) {
-        class_3959 var5 = new class_3959(id_2172(mc.field_1724), var0, class_3960.field_17558, class_242.field_1348, mc.field_1724);
-        class_3965 var6 = mc.field_1687.method_17742(var5);
+    private static boolean id_3602(Vec3d var0, BlockPos var1, Direction var2, float var3, float var4) {
+        RaycastContext var5 = new RaycastContext(id_2172(mc.player), var0, ShapeType.COLLIDER, FluidHandling.NONE, mc.player);
+        BlockHitResult var6 = mc.world.raycast(var5);
         float var7 = id_3562(var0);
-        return var6 != null && var6.method_17783() == class_240.field_1332 && !var6.method_17777().equals(var1) && var7 > var3 * var3
+        return var6 != null && var6.getType() == Type.BLOCK && !var6.getBlockPos().equals(var1) && var7 > var3 * var3
             ? true
             : var7 > var4 * var4;
     }
 
-    public static ArrayList id_3614(class_2338 var0) {
+    public static ArrayList id_3614(BlockPos var0) {
         ArrayList var1 = new ArrayList();
-        if (mc.field_1687 == null) {
+        if (mc.world == null) {
             return var1;
         }
 
         id_3592();
-        if (id_3605(var0.method_10069(0, -1, 0))) {
-            var1.add(new id_2946(var0.method_10069(0, -1, 0), class_2350.field_11036));
+        if (id_3605(var0.add(0, -1, 0))) {
+            var1.add(new id_2946(var0.add(0, -1, 0), Direction.UP));
         }
 
-        if (id_3605(var0.method_10069(0, 1, 0))) {
-            var1.add(new id_2946(var0.method_10069(0, 1, 0), class_2350.field_11033));
+        if (id_3605(var0.add(0, 1, 0))) {
+            var1.add(new id_2946(var0.add(0, 1, 0), Direction.DOWN));
         }
 
-        if (id_3605(var0.method_10069(-1, 0, 0))) {
-            var1.add(new id_2946(var0.method_10069(-1, 0, 0), class_2350.field_11034));
+        if (id_3605(var0.add(-1, 0, 0))) {
+            var1.add(new id_2946(var0.add(-1, 0, 0), Direction.EAST));
         }
 
-        if (id_3605(var0.method_10069(1, 0, 0))) {
-            var1.add(new id_2946(var0.method_10069(1, 0, 0), class_2350.field_11039));
+        if (id_3605(var0.add(1, 0, 0))) {
+            var1.add(new id_2946(var0.add(1, 0, 0), Direction.WEST));
         }
 
-        if (id_3605(var0.method_10069(0, 0, 1))) {
-            var1.add(new id_2946(var0.method_10069(0, 0, 1), class_2350.field_11043));
+        if (id_3605(var0.add(0, 0, 1))) {
+            var1.add(new id_2946(var0.add(0, 0, 1), Direction.NORTH));
         }
 
-        if (id_3605(var0.method_10069(0, 0, -1))) {
-            var1.add(new id_2946(var0.method_10069(0, 0, -1), class_2350.field_11035));
+        if (id_3605(var0.add(0, 0, -1))) {
+            var1.add(new id_2946(var0.add(0, 0, -1), Direction.SOUTH));
         }
 
         return var1;
     }
 
-    public static List id_3615(class_2338 var0) {
+    public static List id_3615(BlockPos var0) {
         ArrayList var1 = new ArrayList();
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return var1;
         }
 
-        class_243 var2 = var0.method_46558();
-        class_243 var3 = id_2172(mc.field_1724);
-        double var4 = var3.field_1352 - var2.method_1031(0.5, 0.0, 0.0).field_1352;
-        double var6 = var3.field_1352 - var2.method_1031(-0.5, 0.0, 0.0).field_1352;
-        double var8 = var3.field_1350 - var2.method_1031(0.0, 0.0, 0.5).field_1350;
-        double var10 = var3.field_1350 - var2.method_1031(0.0, 0.0, -0.5).field_1350;
-        double var12 = var3.field_1351 - var2.method_1031(0.0, 0.5, 0.0).field_1351;
-        double var14 = var3.field_1351 - var2.method_1031(0.0, -0.5, 0.0).field_1351;
-        if (var4 > 0.0 && id_3605(var0.method_10067())) {
-            var1.add(class_2350.field_11034);
+        Vec3d var2 = var0.toCenterPos();
+        Vec3d var3 = id_2172(mc.player);
+        double var4 = var3.x - var2.add(0.5, 0.0, 0.0).x;
+        double var6 = var3.x - var2.add(-0.5, 0.0, 0.0).x;
+        double var8 = var3.z - var2.add(0.0, 0.0, 0.5).z;
+        double var10 = var3.z - var2.add(0.0, 0.0, -0.5).z;
+        double var12 = var3.y - var2.add(0.0, 0.5, 0.0).y;
+        double var14 = var3.y - var2.add(0.0, -0.5, 0.0).y;
+        if (var4 > 0.0 && id_3605(var0.west())) {
+            var1.add(Direction.EAST);
         }
 
-        if (var6 < 0.0 && id_3605(var0.method_10078())) {
-            var1.add(class_2350.field_11039);
+        if (var6 < 0.0 && id_3605(var0.east())) {
+            var1.add(Direction.WEST);
         }
 
-        if (var8 > 0.0 && id_3605(var0.method_10095())) {
-            var1.add(class_2350.field_11035);
+        if (var8 > 0.0 && id_3605(var0.north())) {
+            var1.add(Direction.SOUTH);
         }
 
-        if (var10 < 0.0 && id_3605(var0.method_10072())) {
-            var1.add(class_2350.field_11043);
+        if (var10 < 0.0 && id_3605(var0.south())) {
+            var1.add(Direction.NORTH);
         }
 
-        if (var12 < 0.0 && id_3605(var0.method_10084())) {
-            var1.add(class_2350.field_11033);
+        if (var12 < 0.0 && id_3605(var0.up())) {
+            var1.add(Direction.DOWN);
         }
 
-        if (var14 > 0.0 && id_3605(var0.method_10074())) {
-            var1.add(class_2350.field_11036);
+        if (var14 > 0.0 && id_3605(var0.down())) {
+            var1.add(Direction.UP);
         }
 
         return var1;
     }
 
-    public static boolean id_3509(class_2248 var0) {
+    public static boolean id_3509(Block var0) {
         if (id_3573.contains(var0)) {
             return true;
         }
 
-        if (var0 instanceof class_2478) {
+        if (var0 instanceof AbstractSignBlock) {
             return true;
         }
 
@@ -640,7 +640,7 @@ public final class Cls_187 {
         if (var0 - (Long)var2.getValue() > (750L)) {
             return true;
         } else {
-            return mc.field_1687 == null ? false : !mc.field_1687.method_8320((class_2338)var2.getKey()).method_45474();
+            return mc.world == null ? false : !mc.world.getBlockState((BlockPos)var2.getKey()).isReplaceable();
         }
     }
 
@@ -648,12 +648,12 @@ public final class Cls_187 {
         return var0.getSimpleName();
     }
 
-    private static class_2680 id_3606(class_638 var0, class_2338 var1) {
-        return var0.method_8320(var1);
+    private static BlockState id_3606(ClientWorld var0, BlockPos var1) {
+        return var0.getBlockState(var1);
     }
 
-    private static float id_3600(class_1297 var0, class_4050 var1) {
-        return var0.method_18381(var1);
+    private static float id_3600(Entity var0, EntityPose var1) {
+        return var0.getEyeHeight(var1);
     }
 
     private static int id_3609(int var0) {
@@ -664,8 +664,8 @@ public final class Cls_187 {
         return id_3635(var0, var1, var2, var3);
     }
 
-    private static double id_3597(class_746 var0) {
-        return var0.method_23318();
+    private static double id_3597(ClientPlayerEntity var0) {
+        return var0.getY();
     }
 
     private static String[] t65sm6pacg(String var0) {
@@ -676,21 +676,21 @@ public final class Cls_187 {
         return System.currentTimeMillis();
     }
 
-    private static class_4050 id_3598(class_746 var0) {
-        return var0.method_18376();
+    private static EntityPose id_3598(ClientPlayerEntity var0) {
+        return var0.getPose();
     }
 
-    private static double id_3596(class_746 var0) {
-        return var0.method_23321();
+    private static double id_3596(ClientPlayerEntity var0) {
+        return var0.getZ();
     }
 
-    public static boolean id_3636(class_2338 var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5) {
+    public static boolean id_3636(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5) {
         return id_3634(var0, var1, var2, var3, var4, var5, true);
     }
 
-    public static float[] id_3637(class_2338 var0, Cls_670 var1, boolean var2) {
-        class_3965 var3 = id_3587(var0, var1, var2);
-        return var3 != null ? Cls_784(var3.method_17784()) : null;
+    public static float[] id_3637(BlockPos var0, Cls_670 var1, boolean var2) {
+        BlockHitResult var3 = id_3587(var0, var1, var2);
+        return var3 != null ? Cls_784(var3.getPos()) : null;
     }
 
     private static String id_3635(String var0, int var1, int var2, int var3) {
@@ -703,48 +703,48 @@ public final class Cls_187 {
         return new String(var4);
     }
 
-    public static float[] id_3626(class_243 var0) {
-        return id_1224(id_2172(mc.field_1724), var0);
+    public static float[] id_3626(Vec3d var0) {
+        return id_1224(id_2172(mc.player), var0);
     }
 
     private static boolean id_3599() {
         return Cls_834.id_0025();
     }
 
-    private static boolean id_3610(class_2680 var0) {
-        return var0.method_51367();
+    private static boolean id_3610(BlockState var0) {
+        return var0.isSolid();
     }
 
-    public static boolean id_3586(class_2338 var0, Cls_670 var1, boolean var2, boolean var3) {
-        class_3965 var4 = id_3587(var0, var1, var2);
-        if (var4 != null && mc.field_1687 != null && mc.field_1761 != null && mc.field_1724 != null) {
-            boolean var5 = id_3509(mc.field_1687.method_8320(var4.method_17777()).method_26204()) && !mc.field_1724.method_5715();
+    public static boolean id_3586(BlockPos var0, Cls_670 var1, boolean var2, boolean var3) {
+        BlockHitResult var4 = id_3587(var0, var1, var2);
+        if (var4 != null && mc.world != null && mc.interactionManager != null && mc.player != null) {
+            boolean var5 = id_3509(mc.world.getBlockState(var4.getBlockPos()).getBlock()) && !mc.player.isSneaking();
             if (var5) {
-                mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12979));
+                mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.PRESS_SHIFT_KEY));
             }
 
-            float[] var6 = Cls_784(var4.method_17784());
-            mc.field_1724
-                .field_3944
-                .method_52787(
-                    new class_2830(
-                        mc.field_1724.method_23317(),
-                        mc.field_1724.method_23318(),
-                        mc.field_1724.method_23321(),
+            float[] var6 = Cls_784(var4.getPos());
+            mc.player
+                .networkHandler
+                .sendPacket(
+                    new Full(
+                        mc.player.getX(),
+                        mc.player.getY(),
+                        mc.player.getZ(),
                         var6[0],
                         var6[1],
-                        mc.field_1724.method_24828(),
-                        mc.field_1724.field_5976
+                        mc.player.isOnGround(),
+                        mc.player.horizontalCollision
                     )
                 );
             id_3583(seq -> id_3622(var4, seq));
             id_3574.put(var0, System.currentTimeMillis());
             if (var5) {
-                mc.field_1724.field_3944.method_52787(new class_2848(mc.field_1724, class_2849.field_12984));
+                mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.RELEASE_SHIFT_KEY));
             }
 
             if (var3) {
-                mc.field_1724.method_6104(class_1268.field_5808);
+                mc.player.swingHand(Hand.MAIN_HAND);
             }
 
             return true;

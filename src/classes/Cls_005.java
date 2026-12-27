@@ -1,23 +1,23 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
-import net.minecraft.class_1268;
-import net.minecraft.class_1269;
-import net.minecraft.class_1297;
-import net.minecraft.class_1309;
-import net.minecraft.class_1657;
-import net.minecraft.class_1661;
-import net.minecraft.class_1937;
-import net.minecraft.class_2561;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
-import net.minecraft.class_3965;
-import net.minecraft.class_3966;
-import net.minecraft.class_437;
-import net.minecraft.class_634;
-import net.minecraft.class_636;
-import net.minecraft.class_638;
-import net.minecraft.class_746;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ActionResult;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.world.World;
+import net.minecraft.text.Text;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.GameOptions;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.network.ClientPlayNetworkHandler;
+import net.minecraft.client.network.ClientPlayerInteractionManager;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.client.network.ClientPlayerEntity;
 import us.movy.moondlc.Moondlc;
 
 public abstract class Cls_005 extends Cls_427 implements Cls_595 {
@@ -52,20 +52,20 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         }
     }
 
-    protected class_1268 id_0061() {
-        return class_1268.field_5808;
+    protected Hand id_0061() {
+        return Hand.MAIN_HAND;
     }
 
-    protected class_315 id_0062() {
-        class_310 var1 = this.id_0063();
-        return var1 != null ? var1.field_1690 : null;
+    protected GameOptions id_0062() {
+        MinecraftClient var1 = this.id_0063();
+        return var1 != null ? var1.options : null;
     }
 
-    private static class_310 id_0064() {
+    private static MinecraftClient id_0064() {
         return Cls_595.id_0065();
     }
 
-    public void id_0066(class_1657 var1, class_1937 var2, class_1268 var3, class_1297 var4, class_3966 var5) {
+    public void id_0066(PlayerEntity var1, World var2, Hand var3, Entity var4, EntityHitResult var5) {
     }
 
     private static void id_0067(Cls_005 var0) {
@@ -96,15 +96,15 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         Cls_834.id_0022();
     }
 
-    protected void id_0075(class_1268 var1) {
-        class_310 var2 = this.id_0063();
-        if (var2 != null && var2.field_1724 != null && var2.field_1761 != null) {
-            id_0076(var2.field_1761, var2.field_1724, var1);
+    protected void id_0075(Hand var1) {
+        MinecraftClient var2 = this.id_0063();
+        if (var2 != null && var2.player != null && var2.interactionManager != null) {
+            id_0076(var2.interactionManager, var2.player, var1);
         }
     }
 
-    private static class_1269 id_0076(class_636 var0, class_1657 var1, class_1268 var2) {
-        return var0.method_2919(var1, var2);
+    private static ActionResult id_0076(ClientPlayerInteractionManager var0, PlayerEntity var1, Hand var2) {
+        return var0.interactItem(var1, var2);
     }
 
     public boolean id_0077() {
@@ -126,13 +126,13 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
     public void id_0082() {
     }
 
-    protected class_638 id_0083() {
+    protected ClientWorld id_0083() {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            class_310 var1 = this.id_0063();
-            return var1 != null ? var1.field_1687 : null;
+            MinecraftClient var1 = this.id_0063();
+            return var1 != null ? var1.world : null;
         }
     }
 
@@ -159,8 +159,8 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
             throw null;
         }
 
-        class_310 var1 = this.id_0063();
-        return var1 == null || var1.field_1724 == null || var1.field_1687 == null;
+        MinecraftClient var1 = this.id_0063();
+        return var1 == null || var1.player == null || var1.world == null;
     }
 
     public String id_0091() {
@@ -171,9 +171,9 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         this.id_0048 = var1;
     }
 
-    protected class_1657 id_0094() {
-        class_310 var1 = this.id_0063();
-        return var1 != null ? var1.field_1724 : null;
+    protected PlayerEntity id_0094() {
+        MinecraftClient var1 = this.id_0063();
+        return var1 != null ? var1.player : null;
     }
 
     public void id_0095(WorldRenderContext var1) {
@@ -222,12 +222,12 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         return this.id_0049;
     }
 
-    protected boolean id_0097(class_1309 var1) {
+    protected boolean id_0097(LivingEntity var1) {
         if (!id_0085()) {
             Cls_834.id_0022();
         }
 
-        return var1 instanceof class_1657 var2 && id_0098(this, var2);
+        return var1 instanceof PlayerEntity var2 && id_0098(this, var2);
     }
 
     private static void id_0099() {
@@ -308,8 +308,8 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
     public void id_0123(WorldRenderContext var1) {
     }
 
-    public class_1269 id_0124(class_1657 var1, class_1937 var2, class_1268 var3, class_1297 var4, class_3966 var5) {
-        return class_1269.field_5811;
+    public ActionResult id_0124(PlayerEntity var1, World var2, Hand var3, Entity var4, EntityHitResult var5) {
+        return ActionResult.PASS;
     }
 
     public void Cls_061(WorldRenderContext var1) {
@@ -318,22 +318,22 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
     public void id_0125(id_0126 var1) {
     }
 
-    protected class_638 id_0127() {
-        class_310 var1 = this.id_0063();
-        return var1 != null ? var1.field_1687 : null;
+    protected ClientWorld id_0127() {
+        MinecraftClient var1 = this.id_0063();
+        return var1 != null ? var1.world : null;
     }
 
-    public class_1269 id_0128(class_1657 var1, class_1937 var2, class_1268 var3, class_3965 var4) {
-        return class_1269.field_5811;
+    public ActionResult id_0128(PlayerEntity var1, World var2, Hand var3, BlockHitResult var4) {
+        return ActionResult.PASS;
     }
 
     protected id_0129 id_0130() {
         return null;
     }
 
-    protected class_1661 id_0131() {
-        class_746 var1 = this.id_0132();
-        return var1 != null ? var1.method_31548() : null;
+    protected PlayerInventory id_0131() {
+        ClientPlayerEntity var1 = this.id_0132();
+        return var1 != null ? var1.getInventory() : null;
     }
 
     protected boolean id_0133() {
@@ -344,25 +344,25 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         }
     }
 
-    protected class_310 id_0063() {
+    protected MinecraftClient id_0063() {
         return id_0064();
     }
 
-    protected class_746 id_0132() {
-        class_310 var1 = id_0134(this);
-        return var1 != null ? var1.field_1724 : null;
+    protected ClientPlayerEntity id_0132() {
+        MinecraftClient var1 = id_0134(this);
+        return var1 != null ? var1.player : null;
     }
 
     public void Cls_572(id_0135 var1) {
     }
 
-    protected class_437 id_0136() {
+    protected Screen id_0136() {
         if (!Cls_834.id_0021()) {
             id_0099();
         }
 
-        class_310 var1 = id_0137(this);
-        return var1 != null ? var1.field_1755 : null;
+        MinecraftClient var1 = id_0137(this);
+        return var1 != null ? var1.currentScreen : null;
     }
 
     private static id_0046 id_0059(String var0, id_0046 var1) {
@@ -414,7 +414,7 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         return Cls_834.id_0021();
     }
 
-    private static class_310 id_0134(Cls_005 var0) {
+    private static MinecraftClient id_0134(Cls_005 var0) {
         return var0.id_0063();
     }
 
@@ -422,21 +422,21 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         return var0.id_0102();
     }
 
-    private static class_310 id_0139(Cls_005 var0) {
+    private static MinecraftClient id_0139(Cls_005 var0) {
         return var0.id_0063();
     }
 
-    protected class_634 id_0140() {
-        class_310 var1 = id_0139(this);
-        return var1 != null ? var1.method_1562() : null;
+    protected ClientPlayNetworkHandler id_0140() {
+        MinecraftClient var1 = id_0139(this);
+        return var1 != null ? var1.getNetworkHandler() : null;
     }
 
     protected void id_0141(String var1) {
     }
 
-    protected class_636 Cls_152() {
-        class_310 var1 = id_0144(this);
-        return var1 != null ? var1.field_1761 : null;
+    protected ClientPlayerInteractionManager Cls_152() {
+        MinecraftClient var1 = id_0144(this);
+        return var1 != null ? var1.interactionManager : null;
     }
 
     public id_0046 id_0145() {
@@ -455,7 +455,7 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         return id_0147(var0, var1, var2, var3);
     }
 
-    private static class_310 id_0137(Cls_005 var0) {
+    private static MinecraftClient id_0137(Cls_005 var0) {
         return var0.id_0063();
     }
 
@@ -463,7 +463,7 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         var0.id_0111(var1, var2);
     }
 
-    protected boolean id_0148(class_1657 var1) {
+    protected boolean id_0148(PlayerEntity var1) {
         return var1 != null && Cls_277.id_0149().id_0150(id_0151(var1).getString());
     }
 
@@ -471,15 +471,15 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         return var0.split("\u0005\u001d", -1);
     }
 
-    private static class_310 id_0144(Cls_005 var0) {
+    private static MinecraftClient id_0144(Cls_005 var0) {
         return var0.id_0063();
     }
 
-    private static class_2561 id_0151(class_1657 var0) {
-        return var0.method_5477();
+    private static Text id_0151(PlayerEntity var0) {
+        return var0.getName();
     }
 
-    private static boolean id_0098(Cls_005 var0, class_1657 var1) {
+    private static boolean id_0098(Cls_005 var0, PlayerEntity var1) {
         return var0.id_0148(var1);
     }
 

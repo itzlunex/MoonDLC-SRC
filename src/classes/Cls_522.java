@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.class_243;
+import net.minecraft.util.math.Vec3d;
 
 public final class Cls_522 {
     public final List id_7308;
@@ -53,7 +53,7 @@ public final class Cls_522 {
                 var9 = this.id_8561(var11[2], var9, var12);
             }
 
-            var2.add(new class_243(var5, var7, var9));
+            var2.add(new Vec3d(var5, var7, var9));
         }
 
         return var2;

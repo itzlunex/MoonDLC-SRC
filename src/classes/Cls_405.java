@@ -1,44 +1,44 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_10055;
-import net.minecraft.class_1297;
-import net.minecraft.class_1657;
-import net.minecraft.class_1921;
-import net.minecraft.class_310;
-import net.minecraft.class_3532;
-import net.minecraft.class_3883;
-import net.minecraft.class_3887;
-import net.minecraft.class_4587;
-import net.minecraft.class_4588;
-import net.minecraft.class_4597;
-import net.minecraft.class_591;
-import net.minecraft.class_7833;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.client.render.entity.feature.FeatureRendererContext;
+import net.minecraft.client.render.entity.feature.FeatureRenderer;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.entity.model.PlayerEntityModel;
+import net.minecraft.util.math.RotationAxis;
 import org.joml.Matrix4f;
 import us.movy.moondlc.Moondlc;
 
-public class Cls_405 extends class_3887<class_10055, class_591> {
-    public Cls_405(class_3883 var1) {
+public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEntityModel> {
+    public Cls_405(FeatureRendererContext var1) {
         super(var1);
     }
 
     @Override
-    public void method_4199(class_4587 var1, class_4597 var2, int var3, class_10055 var4, float var5, float var6) {
+    public void render(MatrixStack var1, VertexConsumerProvider var2, int var3, PlayerEntityRenderState var4, float var5, float var6) {
         HatModule var7 = HatModule.id_0170();
         if (var7 != null && var7.id_0007()) {
             if (var7.type.id_0172(var7.chinaHat)) {
                 if (this.shouldRender(var7, var4)) {
-                    class_310 var8 = class_310.method_1551();
-                    class_591 var9 = (class_591)this.method_17165();
-                    var1.method_22903();
-                    var9.field_3398.method_22703(var1);
-                    boolean var11 = (var8.field_1687 != null ? var8.field_1687.method_8469(var4.field_53528) : null) instanceof class_1657 var12
-                        && !var12.method_31548().method_5438(39).method_7960();
+                    MinecraftClient var8 = MinecraftClient.getInstance();
+                    PlayerEntityModel var9 = (PlayerEntityModel)this.getContextModel();
+                    var1.push();
+                    var9.head.rotate(var1);
+                    boolean var11 = (var8.world != null ? var8.world.getEntityById(var4.id) : null) instanceof PlayerEntity var12
+                        && !var12.getInventory().getStack(39).isEmpty();
                     float var39 = var11 ? 0.48F : 0.45F;
-                    var1.method_46416(0.0F, -var39, 0.0F);
-                    var1.method_22907(class_7833.field_40717.rotationDegrees(180.0F));
-                    var1.method_22907(class_7833.field_40716.rotationDegrees(90.0F));
-                    Matrix4f var13 = var1.method_23760().method_23761();
-                    class_4588 var14 = var2.getBuffer(class_1921.method_49042());
+                    var1.translate(0.0F, -var39, 0.0F);
+                    var1.multiply(RotationAxis.NEGATIVE_Z.rotationDegrees(180.0F));
+                    var1.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(90.0F));
+                    Matrix4f var13 = var1.peek().getPositionMatrix();
+                    VertexConsumer var14 = var2.getBuffer(RenderLayer.getDebugQuads());
                     long var15 = System.currentTimeMillis();
                     int var17 = var7.color1.id_0337().Cls_623();
                     int var18 = var7.color2.id_0337().Cls_623();
@@ -46,7 +46,7 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
                     float var20 = var7.range.id_0175();
                     int var21 = withAlpha(var17, var20);
                     int var22 = withAlpha(var18, var20);
-                    double var23 = var4.field_53329 * var19;
+                    double var23 = var4.width * var19;
                     if (var23 <= 0.01) {
                         var23 = 0.6 * var19;
                     }
@@ -56,10 +56,10 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
                         float var27 = (var25 + 1) * 0.06981317F;
                         int var28 = var25 * 8;
                         int var29 = getGradientColor(3, var28, var21, var22, var15);
-                        float var30 = class_3532.method_15374(var26) * (float)var23;
-                        float var31 = class_3532.method_15362(var26) * (float)var23;
-                        float var32 = class_3532.method_15374(var27) * (float)var23;
-                        float var33 = class_3532.method_15362(var27) * (float)var23;
+                        float var30 = MathHelper.sin(var26) * (float)var23;
+                        float var31 = MathHelper.cos(var26) * (float)var23;
+                        float var32 = MathHelper.sin(var27) * (float)var23;
+                        float var33 = MathHelper.cos(var27) * (float)var23;
                         addVertex(var14, var13, var30, 0.0F, var31, var29);
                         addVertex(var14, var13, var32, 0.0F, var33, var29);
                         addVertex(var14, var13, 0.0F, 0.3F * var19, 0.0F, var21);
@@ -68,19 +68,19 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
 
                     float var40 = (float)var23 + 0.01F * var19;
                     float var41 = (float)var23 - 0.01F * var19;
-                    float var42 = class_3532.method_15374(0.0F) * var40;
-                    float var43 = class_3532.method_15362(0.0F) * var40;
-                    float var44 = class_3532.method_15374(0.0F) * var41;
-                    float var45 = class_3532.method_15362(0.0F) * var41;
+                    float var42 = MathHelper.sin(0.0F) * var40;
+                    float var43 = MathHelper.cos(0.0F) * var40;
+                    float var44 = MathHelper.sin(0.0F) * var41;
+                    float var45 = MathHelper.cos(0.0F) * var41;
 
                     for (int var46 = 1; var46 <= 180; var46++) {
                         float var47 = var46 * 0.06981317F;
                         int var48 = (var46 - 1) * 8;
                         int var34 = getGradientColor(3, var48, var21, var22, var15);
-                        float var35 = class_3532.method_15374(var47) * var40;
-                        float var36 = class_3532.method_15362(var47) * var40;
-                        float var37 = class_3532.method_15374(var47) * var41;
-                        float var38 = class_3532.method_15362(var47) * var41;
+                        float var35 = MathHelper.sin(var47) * var40;
+                        float var36 = MathHelper.cos(var47) * var40;
+                        float var37 = MathHelper.sin(var47) * var41;
+                        float var38 = MathHelper.cos(var47) * var41;
                         addVertex(var14, var13, var42, -0.01F * var19, var43, var34);
                         addVertex(var14, var13, var42, 0.0F, var43, var34);
                         addVertex(var14, var13, var35, 0.0F, var36, var34);
@@ -95,7 +95,7 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
                         var45 = var38;
                     }
 
-                    var1.method_22909();
+                    var1.pop();
                 }
             }
         }
@@ -143,19 +143,19 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
         return Math.round(var0);
     }
 
-    private boolean shouldRender(HatModule var1, class_10055 var2) {
-        class_310 var3 = class_310.method_1551();
-        if (var3.field_1724 != null && var3.field_1687 != null) {
-            if (var2.field_53528 != var3.field_1724.method_5628()) {
-                class_1297 var4 = var3.field_1687.method_8469(var2.field_53528);
+    private boolean shouldRender(HatModule var1, PlayerEntityRenderState var2) {
+        MinecraftClient var3 = MinecraftClient.getInstance();
+        if (var3.player != null && var3.world != null) {
+            if (var2.id != var3.player.getId()) {
+                Entity var4 = var3.world.getEntityById(var2.id);
                 if (var4 == null) {
                     return false;
                 }
 
-                boolean var5 = Moondlc.getInstance().getFriendManager().id_0177(var4.method_5477().getString());
+                boolean var5 = Moondlc.getInstance().getFriendManager().id_0177(var4.getName().getString());
                 return var5 ? var1.onFriends.id_0179() : var1.onPlayers.id_0179();
             } else {
-                return var1.onSelf.id_0179() && !var3.field_1690.method_31044().method_31034();
+                return var1.onSelf.id_0179() && !var3.options.getPerspective().isFirstPerson();
             }
         } else {
             return false;
@@ -163,15 +163,15 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
     }
 
     private static int withAlpha(int var0, float var1) {
-        int var2 = class_3532.method_15340(
-            fvhji901yit((var0 >>> 24 & (eykdfcqaqybq0z(837638372) ^ 656062323)) * class_3532.method_15363(var1, 0.0F, 1.0F)),
+        int var2 = MathHelper.clamp(
+            fvhji901yit((var0 >>> 24 & (eykdfcqaqybq0z(837638372) ^ 656062323)) * MathHelper.clamp(var1, 0.0F, 1.0F)),
             0,
             255
         );
         return var2 << 24 | var0 & 16777215;
     }
 
-    private static void addVertex(class_4588 var0, Matrix4f var1, float var2, float var3, float var4, int var5) {
+    private static void addVertex(VertexConsumer var0, Matrix4f var1, float var2, float var3, float var4, int var5) {
         if (Cls_834.id_0025()) {
             throw null;
         }
@@ -180,7 +180,7 @@ public class Cls_405 extends class_3887<class_10055, class_591> {
         int var7 = var5 >> (8) & 255;
         int var8 = var5 & (255);
         int var9 = var5 >> 24 & (255);
-        var0.method_22918(var1, var2, var3, var4).method_1336(var6, var7, var8, var9);
+        var0.vertex(var1, var2, var3, var4).color(var6, var7, var8, var9);
     }
 
     private static int zb1yvv9f7(int var0) {

@@ -1,30 +1,30 @@
 package us.m0vy.moondlc.m0vyguard;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.class_10142;
-import net.minecraft.class_1802;
-import net.minecraft.class_2338;
-import net.minecraft.class_2350;
-import net.minecraft.class_238;
-import net.minecraft.class_239;
-import net.minecraft.class_243;
-import net.minecraft.class_287;
-import net.minecraft.class_289;
-import net.minecraft.class_290;
-import net.minecraft.class_304;
-import net.minecraft.class_310;
-import net.minecraft.class_315;
-import net.minecraft.class_3532;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_4587;
-import net.minecraft.class_7172;
-import net.minecraft.class_746;
-import net.minecraft.class_9779;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_293.class_5596;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.client.gl.ShaderProgramKeys;
+import net.minecraft.item.Items;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.Tessellator;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.GameOptions;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.option.SimpleOption;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.render.RenderTickCounter;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.client.render.VertexFormat.DrawMode;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 @ModuleInfo(name = "FreeCam", category = ModuleCategory.Cls_213, desc = "Detaches the camera from your player")
 public class FreeCamModule extends ModuleBase {
@@ -93,29 +93,29 @@ public class FreeCamModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (mc.field_1724 != null && mc.field_1687 != null) {
-            this.id_2108 = id_2132(mc.field_1724);
-            mc.field_1724.method_5875(true);
-            this.id_2109 = (Boolean)mc.field_1690.method_42448().method_41753();
-            Cls_601(mc.field_1690).method_41748(false);
+        if (mc.player != null && mc.world != null) {
+            this.id_2108 = id_2132(mc.player);
+            mc.player.setNoGravity(true);
+            this.id_2109 = (Boolean)mc.options.getBobView().getValue();
+            Cls_601(mc.options).setValue(false);
             if (this.id_2102.id_0179()) {
-                mc.field_1730 = false;
+                mc.chunkCullingEnabled = false;
             }
 
-            this.id_2111 = mc.field_1724.method_36454();
-            this.id_1387 = mc.field_1724.method_36455();
+            this.id_2111 = mc.player.getYaw();
+            this.id_1387 = mc.player.getPitch();
             this.id_2112 = this.id_2111;
             this.id_2113 = this.id_1387;
-            this.id_2114 = id_2133(mc.field_1724);
-            this.Cls_288 = mc.field_1724.method_23320();
-            this.Cls_820 = mc.field_1724.method_23321();
+            this.id_2114 = id_2133(mc.player);
+            this.Cls_288 = mc.player.getEyeY();
+            this.Cls_820 = mc.player.getZ();
             this.id_2115 = this.id_2114;
             this.id_2116 = this.Cls_288;
             this.id_2117 = this.Cls_820;
-            this.id_2110 = id_2134(mc.field_1724);
-            this.id_2118 = mc.field_1724.method_36454();
-            this.id_2119 = id_2135(mc.field_1724);
-            mc.field_1724.method_18799(class_243.field_1353);
+            this.id_2110 = id_2134(mc.player);
+            this.id_2118 = mc.player.getYaw();
+            this.id_2119 = id_2135(mc.player);
+            mc.player.setVelocity(Vec3d.ZERO);
         } else {
             this.Cls_368(false);
         }
@@ -127,13 +127,13 @@ public class FreeCamModule extends ModuleBase {
             throw null;
         }
 
-        if (mc.field_1724 != null) {
-            mc.field_1724.method_5875(this.id_2108);
-            mc.field_1724.method_18799(class_243.field_1353);
+        if (mc.player != null) {
+            mc.player.setNoGravity(this.id_2108);
+            mc.player.setVelocity(Vec3d.ZERO);
         }
 
-        id_2136(mc.field_1690).method_41748(this.id_2109);
-        mc.field_1730 = true;
+        id_2136(mc.options).setValue(this.id_2109);
+        mc.chunkCullingEnabled = true;
     }
 
     private double id_2137(double var1, double var3, float var5) {
@@ -149,26 +149,26 @@ public class FreeCamModule extends ModuleBase {
     }
 
     public float id_2138() {
-        return (float)this.id_2137(this.id_2112, this.id_2111, mc.method_61966().method_60637(true));
+        return (float)this.id_2137(this.id_2112, this.id_2111, mc.getRenderTickCounter().getTickDelta(true));
     }
 
     public float id_2139() {
-        return (float)id_2140(this, this.id_2113, this.id_1387, id_2141(mc).method_60637(true));
+        return (float)id_2140(this, this.id_2113, this.id_1387, id_2141(mc).getTickDelta(true));
     }
 
     public float id_2142() {
         return this.id_2119;
     }
 
-    private static class_7172 Cls_601(class_315 var0) {
-        return var0.method_42448();
+    private static SimpleOption Cls_601(GameOptions var0) {
+        return var0.getBobView();
     }
 
-    private static boolean id_2134(class_746 var0) {
-        return var0.method_24828();
+    private static boolean id_2134(ClientPlayerEntity var0) {
+        return var0.isOnGround();
     }
 
-    public class_243 id_2144() {
+    public Vec3d id_2144() {
         return this.id_2145();
     }
 
@@ -177,7 +177,7 @@ public class FreeCamModule extends ModuleBase {
     }
 
     public boolean id_2147() {
-        return mc.field_1724 != null;
+        return mc.player != null;
     }
 
     public boolean id_2148() {
@@ -199,24 +199,24 @@ public class FreeCamModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static boolean id_2132(class_746 var0) {
-        return var0.method_5740();
+    private static boolean id_2132(ClientPlayerEntity var0) {
+        return var0.hasNoGravity();
     }
 
-    private static double id_2133(class_746 var0) {
-        return var0.method_23317();
+    private static double id_2133(ClientPlayerEntity var0) {
+        return var0.getX();
     }
 
-    private static float id_2135(class_746 var0) {
-        return var0.method_36455();
+    private static float id_2135(ClientPlayerEntity var0) {
+        return var0.getPitch();
     }
 
-    private static class_7172 id_2136(class_315 var0) {
-        return var0.method_42448();
+    private static SimpleOption id_2136(GameOptions var0) {
+        return var0.getBobView();
     }
 
-    private static double id_2149(class_243 var0, class_243 var1) {
-        return var0.method_1025(var1);
+    private static double id_2149(Vec3d var0, Vec3d var1) {
+        return var0.squaredDistanceTo(var1);
     }
 
     private static String[] rgu7ozp397(String var0) {
@@ -233,67 +233,67 @@ public class FreeCamModule extends ModuleBase {
     }
 
     private static float id_2150(float var0) {
-        return class_3532.method_15362(var0);
+        return MathHelper.cos(var0);
     }
 
-    private static double id_2151(class_243 var0, class_243 var1) {
-        return var0.method_1025(var1);
+    private static double id_2151(Vec3d var0, Vec3d var1) {
+        return var0.squaredDistanceTo(var1);
     }
 
     private static float id_2152(float var0) {
-        return class_3532.method_15374(var0);
+        return MathHelper.sin(var0);
     }
 
     private static double id_2153(double var0) {
         return Math.cos(var0);
     }
 
-    private static class_240 id_2154(class_239 var0) {
-        return var0.method_17783();
+    private static Type id_2154(HitResult var0) {
+        return var0.getType();
     }
 
     private static double id_1572(double var0) {
         return Math.toRadians(var0);
     }
 
-    private static int id_2155(class_2338 var0) {
-        return var0.method_10260();
+    private static int id_2155(BlockPos var0) {
+        return var0.getZ();
     }
 
-    private static int id_2156(class_2338 var0) {
-        return var0.method_10264();
+    private static int id_2156(BlockPos var0) {
+        return var0.getY();
     }
 
-    private static float[] id_2157(class_243 var0, class_243 var1) {
+    private static float[] id_2157(Vec3d var0, Vec3d var1) {
         return Cls_187.id_1224(var0, var1);
     }
 
-    private static int id_2158(class_2338 var0) {
-        return var0.method_10264();
+    private static int id_2158(BlockPos var0) {
+        return var0.getY();
     }
 
     private static double id_2159(FreeCamModule var0, double var1, double var3, float var5) {
         return var0.id_2137(var1, var3, var5);
     }
 
-    private static class_9779 id_2141(class_310 var0) {
-        return var0.method_61966();
+    private static RenderTickCounter id_2141(MinecraftClient var0) {
+        return var0.getRenderTickCounter();
     }
 
     private static double id_2160(FreeCamModule var0, double var1, double var3, float var5) {
         return var0.id_2137(var1, var3, var5);
     }
 
-    private static boolean id_2161(class_304 var0) {
-        return var0.method_1434();
+    private static boolean id_2161(KeyBinding var0) {
+        return var0.isPressed();
     }
 
     private static float Cls_012(Cls_366 var0) {
         return var0.id_1840();
     }
 
-    private static int id_2162(class_2338 var0) {
-        return var0.method_10263();
+    private static int id_2162(BlockPos var0) {
+        return var0.getX();
     }
 
     private static String[] id_2163(String var0) {
@@ -309,8 +309,8 @@ public class FreeCamModule extends ModuleBase {
         return var1;
     }
 
-    private static class_2338 id_2164(class_3965 var0) {
-        return var0.method_17777();
+    private static BlockPos id_2164(BlockHitResult var0) {
+        return var0.getBlockPos();
     }
 
     private static double id_2140(FreeCamModule var0, double var1, double var3, float var5) {
@@ -318,27 +318,27 @@ public class FreeCamModule extends ModuleBase {
     }
 
     private static double Cls_295(double var0, double var2, double var4) {
-        return class_3532.method_15350(var0, var2, var4);
+        return MathHelper.clamp(var0, var2, var4);
     }
 
     private static double id_2165(double var0, double var2, double var4) {
-        return class_3532.method_15350(var0, var2, var4);
+        return MathHelper.clamp(var0, var2, var4);
     }
 
     private static boolean id_2166() {
         return Cls_834.id_0025();
     }
 
-    private static class_9779 id_2167(class_310 var0) {
-        return var0.method_61966();
+    private static RenderTickCounter id_2167(MinecraftClient var0) {
+        return var0.getRenderTickCounter();
     }
 
-    private static class_240 id_2168(class_3965 var0) {
-        return var0.method_17783();
+    private static Type id_2168(BlockHitResult var0) {
+        return var0.getType();
     }
 
-    private static boolean id_2169(class_304 var0) {
-        return var0.method_1434();
+    private static boolean id_2169(KeyBinding var0) {
+        return var0.isPressed();
     }
 
     public boolean id_2170() {
@@ -350,60 +350,60 @@ public class FreeCamModule extends ModuleBase {
     }
 
     public double id_2171() {
-        return this.id_2137(this.id_2115, this.id_2114, id_2167(mc).method_60637(true));
+        return this.id_2137(this.id_2115, this.id_2114, id_2167(mc).getTickDelta(true));
     }
 
     public double Cls_323() {
-        return id_2160(this, this.id_2117, this.Cls_820, mc.method_61966().method_60637(true));
+        return id_2160(this, this.id_2117, this.Cls_820, mc.getRenderTickCounter().getTickDelta(true));
     }
 
     public boolean id_0542() {
-        if (mc.field_1724 == null) {
+        if (mc.player == null) {
             return false;
         }
 
-        class_243 var1 = Cls_187.id_2172(mc.field_1724);
-        class_243 var2 = new class_243(this.id_2114, this.Cls_288, this.Cls_820);
-        return var1.method_1025(var2) > 1.0;
+        Vec3d var1 = Cls_187.id_2172(mc.player);
+        Vec3d var2 = new Vec3d(this.id_2114, this.Cls_288, this.Cls_820);
+        return var1.squaredDistanceTo(var2) > 1.0;
     }
 
     public double id_2173() {
-        return id_2159(this, this.id_2116, this.Cls_288, mc.method_61966().method_60637(true));
+        return id_2159(this, this.id_2116, this.Cls_288, mc.getRenderTickCounter().getTickDelta(true));
     }
 
     private void id_2125(Cls_657 var1) {
-        if (mc.field_1724 != null && this.id_2103.id_0343() == this.id_0642) {
-            class_238 var2 = mc.field_1724.method_5829();
+        if (mc.player != null && this.id_2103.id_0343() == this.id_0642) {
+            Box var2 = mc.player.getBoundingBox();
             Cls_653.id_2174(false);
-            RenderSystem.setShader(class_10142.field_53876);
-            class_4587 var3 = var1.id_0335();
-            var3.method_22903();
+            RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
+            MatrixStack var3 = var1.id_0335();
+            var3.push();
             Cls_653.Cls_510(var3);
-            class_289 var4 = class_289.method_1348();
+            Tessellator var4 = Tessellator.getInstance();
             Cls_349 var5 = this.Cls_756.id_0337();
             Cls_349 var6 = this.id_2106.id_0337();
             if (var5.id_0326() > 0.0F) {
-                class_287 var7 = var4.method_60827(class_5596.field_27382, class_290.field_1576);
+                BufferBuilder var7 = var4.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
                 id_1594.id_2175(var3, var7, var2, var5);
                 Cls_653.id_2176(var7);
             }
 
             if (var6.id_0326() > 0.0F) {
                 RenderSystem.lineWidth(2.0F);
-                class_287 var11 = var4.method_60827(class_5596.field_29344, class_290.field_1576);
+                BufferBuilder var11 = var4.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
                 id_1594.id_2177(var3, var11, var2, var6);
                 Cls_653.id_2176(var11);
             }
 
-            var3.method_22909();
+            var3.pop();
             Cls_653.id_2178();
             RenderSystem.lineWidth(1.0F);
         }
     }
 
-    private void id_2179(class_243 var1) {
+    private void id_2179(Vec3d var1) {
         if (!id_2166()) {
-            float[] var2 = id_2157(Cls_187.id_2172(mc.field_1724), var1);
+            float[] var2 = id_2157(Cls_187.id_2172(mc.player), var1);
             this.id_2118 = var2[0];
             this.id_2119 = var2[1];
             return;
@@ -414,11 +414,11 @@ public class FreeCamModule extends ModuleBase {
 
     private void id_2127(Cls_024 var1) {
         if (Cls_834.id_0021()) {
-            if (mc.field_1724 != null) {
+            if (mc.player != null) {
                 block1: {
-                    if (mc.field_1690.field_1904.method_1434()) {
-                        if (!mc.field_1724.method_6047().method_31574(class_1802.field_8634)) {
-                            if (!mc.field_1724.method_6079().method_31574(class_1802.field_8634)) {
+                    if (mc.options.useKey.isPressed()) {
+                        if (!mc.player.getMainHandStack().isOf(Items.ENDER_PEARL)) {
+                            if (!mc.player.getOffHandStack().isOf(Items.ENDER_PEARL)) {
                                 break block1;
                             }
                         }
@@ -428,19 +428,19 @@ public class FreeCamModule extends ModuleBase {
                     }
                 }
 
-                mc.field_1724.method_5875(true);
-                if (mc.field_1724.method_18798().method_1027() < 0.001) {
-                    mc.field_1724.method_18799(class_243.field_1353);
+                mc.player.setNoGravity(true);
+                if (mc.player.getVelocity().lengthSquared() < 0.001) {
+                    mc.player.setVelocity(Vec3d.ZERO);
                 }
 
-                if (mc.field_1724.method_24828() != this.id_2110) {
-                    this.id_2110 = mc.field_1724.method_24828();
+                if (mc.player.isOnGround() != this.id_2110) {
+                    this.id_2110 = mc.player.isOnGround();
                 }
 
                 this.id_2112 = this.id_2111;
                 this.id_2113 = this.id_1387;
-                this.id_2111 = mc.field_1724.method_36454();
-                this.id_1387 = mc.field_1724.method_36455();
+                this.id_2111 = mc.player.getYaw();
+                this.id_1387 = mc.player.getPitch();
                 this.id_2115 = this.id_2114;
                 this.id_2116 = this.Cls_288;
                 this.id_2117 = this.Cls_820;
@@ -452,9 +452,9 @@ public class FreeCamModule extends ModuleBase {
                 }
 
                 block2: {
-                    if (mc.field_1765 != null) {
-                        if (mc.field_1765.method_17783() != class_240.field_1333) {
-                            this.id_2179(mc.field_1765.method_17784());
+                    if (mc.crosshairTarget != null) {
+                        if (mc.crosshairTarget.getType() != Type.MISS) {
+                            this.id_2179(mc.crosshairTarget.getPos());
                             break block2;
                         }
                     }
@@ -473,98 +473,98 @@ public class FreeCamModule extends ModuleBase {
         throw null;
     }
 
-    public class_3965 id_2181(class_3965 var1) {
-        if (mc.field_1724 != null && mc.field_1687 != null && var1 != null) {
-            class_2338 var2 = var1.method_17777();
-            class_243 var3 = Cls_187.id_2172(mc.field_1724);
-            double var4 = mc.field_1724.method_55754();
+    public BlockHitResult id_2181(BlockHitResult var1) {
+        if (mc.player != null && mc.world != null && var1 != null) {
+            BlockPos var2 = var1.getBlockPos();
+            Vec3d var3 = Cls_187.id_2172(mc.player);
+            double var4 = mc.player.getBlockInteractionRange();
             double var6 = var4 * var4;
-            class_243 var8 = id_2182(var2, var3);
+            Vec3d var8 = id_2182(var2, var3);
             if (id_2149(var3, var8) > var6) {
                 return null;
             }
 
-            class_3965 var9 = mc.field_1687
-                .method_17742(new class_3959(var3, var1.method_17784(), class_3960.field_17559, class_242.field_1348, mc.field_1724));
-            if (id_2168(var9) == class_240.field_1332 && id_2164(var9).equals(var2)) {
+            BlockHitResult var9 = mc.world
+                .raycast(new RaycastContext(var3, var1.getPos(), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
+            if (id_2168(var9) == Type.BLOCK && id_2164(var9).equals(var2)) {
                 return var9;
             }
 
-            var9 = mc.field_1687.method_17742(new class_3959(var3, class_243.method_24953(var2), class_3960.field_17559, class_242.field_1348, mc.field_1724));
-            if (var9.method_17783() == class_240.field_1332 && var9.method_17777().equals(var2)) {
+            var9 = mc.world.raycast(new RaycastContext(var3, Vec3d.ofCenter(var2), ShapeType.OUTLINE, FluidHandling.NONE, mc.player));
+            if (var9.getType() == Type.BLOCK && var9.getBlockPos().equals(var2)) {
                 return var9;
             }
 
-            class_243 var10 = id_2183(var2, var1.method_17780());
-            return id_2151(var3, var10) > var6 ? null : new class_3965(var10, var1.method_17780(), var2, false);
+            Vec3d var10 = id_2183(var2, var1.getSide());
+            return id_2151(var3, var10) > var6 ? null : new BlockHitResult(var10, var1.getSide(), var2, false);
         } else {
             return null;
         }
     }
 
     public float id_2184() {
-        return class_3532.method_15363(
+        return MathHelper.clamp(
             this.id_2119, -90.0F, 90.0F
         );
     }
 
     public float id_2185() {
-        return class_3532.method_15393(this.id_2118);
+        return MathHelper.wrapDegrees(this.id_2118);
     }
 
-    private static class_243 id_2182(class_2338 var0, class_243 var1) {
-        double var2 = id_2165(var1.field_1352, var0.method_10263(), var0.method_10263() + 1.0);
-        double var4 = id_2129(var1.field_1351, id_2156(var0), var0.method_10264() + 1.0);
-        double var6 = Cls_295(var1.field_1350, var0.method_10260(), var0.method_10260() + 1.0);
-        return new class_243(var2, var4, var6);
+    private static Vec3d id_2182(BlockPos var0, Vec3d var1) {
+        double var2 = id_2165(var1.x, var0.getX(), var0.getX() + 1.0);
+        double var4 = id_2129(var1.y, id_2156(var0), var0.getY() + 1.0);
+        double var6 = Cls_295(var1.z, var0.getZ(), var0.getZ() + 1.0);
+        return new Vec3d(var2, var4, var6);
     }
 
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-    private static class_243 id_2183(class_2338 var0, class_2350 var1) {
+    private static Vec3d id_2183(BlockPos var0, Direction var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        double var2 = var0.method_10263() + 0.5;
-        double var4 = var0.method_10264() + 0.5;
-        double var6 = var0.method_10260() + 0.5;
+        double var2 = var0.getX() + 0.5;
+        double var4 = var0.getY() + 0.5;
+        double var6 = var0.getZ() + 0.5;
 
         return switch (var1.ordinal()) {
-            case 1 -> new class_243(var2, var0.method_10264() + 1.0, var6);
-            case 2 -> new class_243(var2, id_2158(var0), var6);
-            case 3 -> new class_243(var2, var4, id_2155(var0));
-            case 4 -> new class_243(var2, var4, var0.method_10260() + 1.0);
-            case 5 -> new class_243(var0.method_10263(), var4, var6);
-            case 6 -> new class_243(id_2162(var0) + 1.0, var4, var6);
+            case 1 -> new Vec3d(var2, var0.getY() + 1.0, var6);
+            case 2 -> new Vec3d(var2, id_2158(var0), var6);
+            case 3 -> new Vec3d(var2, var4, id_2155(var0));
+            case 4 -> new Vec3d(var2, var4, var0.getZ() + 1.0);
+            case 5 -> new Vec3d(var0.getX(), var4, var6);
+            case 6 -> new Vec3d(id_2162(var0) + 1.0, var4, var6);
             default -> throw new MatchException(null, null);
         };
     }
 
-    private class_243 id_2145() {
-        class_243 var3 = null;
+    private Vec3d id_2145() {
+        Vec3d var3 = null;
 
         block1: {
-            if (mc.field_1765 != null) {
-                if (id_2154(mc.field_1765) != class_240.field_1333) {
-                    var3 = mc.field_1765.method_17784();
+            if (mc.crosshairTarget != null) {
+                if (id_2154(mc.crosshairTarget) != Type.MISS) {
+                    var3 = mc.crosshairTarget.getPos();
                     break block1;
                 }
             }
 
-            class_243 var1 = new class_243(this.id_2114, this.Cls_288, this.Cls_820);
-            class_243 var2 = id_2187(this.id_2111, this.id_1387);
-            var3 = var1.method_1019(var2.method_1021(60.0));
+            Vec3d var1 = new Vec3d(this.id_2114, this.Cls_288, this.Cls_820);
+            Vec3d var2 = id_2187(this.id_2111, this.id_1387);
+            var3 = var1.add(var2.multiply(60.0));
         }
 
         return var3;
     }
 
-    private static class_243 id_2187(float var0, float var1) {
+    private static Vec3d id_2187(float var0, float var1) {
         float var2 = (float)Math.toRadians(var0);
         float var3 = (float)Math.toRadians(var1);
         float var4 = id_2150(-var3);
-        return new class_243(-class_3532.method_15374(var2) * var4, -id_2152(-var3), class_3532.method_15362(var2) * var4);
+        return new Vec3d(-MathHelper.sin(var2) * var4, -id_2152(-var3), MathHelper.cos(var2) * var4);
     }
 
     private void id_2180() {
@@ -575,19 +575,19 @@ public class FreeCamModule extends ModuleBase {
 
         var1 = 0.0;
         var3 = 0.0;
-        if (mc.field_1690.field_1894.method_1434()) {
+        if (mc.options.forwardKey.isPressed()) {
             var1++;
         }
 
-        if (id_2169(mc.field_1690.field_1881)) {
+        if (id_2169(mc.options.backKey)) {
             var1--;
         }
 
-        if (mc.field_1690.field_1913.method_1434()) {
+        if (mc.options.leftKey.isPressed()) {
             var3++;
         }
 
-        if (mc.field_1690.field_1849.method_1434()) {
+        if (mc.options.rightKey.isPressed()) {
             var3--;
         }
 
@@ -606,17 +606,17 @@ public class FreeCamModule extends ModuleBase {
             this.Cls_820 = this.Cls_820 + (Math.cos(var5) * var1 + Math.sin(var5) * var3) * this.id_2100.id_1840();
         }
 
-        if (id_2161(mc.field_1690.field_1903)) {
+        if (id_2161(mc.options.jumpKey)) {
             this.Cls_288 = this.Cls_288 + this.id_2101.id_1840();
         }
 
-        if (mc.field_1690.field_1832.method_1434()) {
+        if (mc.options.sneakKey.isPressed()) {
             this.Cls_288 = this.Cls_288 - Cls_012(this.id_2101);
         }
     }
 
     private static double id_2129(double var0, double var2, double var4) {
-        return class_3532.method_15350(var0, var2, var4);
+        return MathHelper.clamp(var0, var2, var4);
     }
 
     private boolean id_2105() {

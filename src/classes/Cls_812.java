@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import net.minecraft.class_2561;
+import net.minecraft.text.Text;
 
 public class Cls_812 {
     private final List<Cls_046> id_3905 = new ArrayList<>();
@@ -261,7 +261,7 @@ public class Cls_812 {
         return Math.max(var0, var1);
     }
 
-    private static void id_7663(class_2561 var0) {
+    private static void id_7663(Text var0) {
         id_0847.id_0850(var0);
     }
 
@@ -302,8 +302,8 @@ public class Cls_812 {
         return var0.id_6082();
     }
 
-    private static class_2561 id_8922(String var0) {
-        return class_2561.method_30163(var0);
+    private static Text id_8922(String var0) {
+        return Text.of(var0);
     }
 
     private Cls_046 Cls_351(List<Cls_046> var1, String var2) {
@@ -381,7 +381,7 @@ public class Cls_812 {
             Cls_046 var5 = (Cls_046)var4.command();
             int var6 = (Integer)var4.index();
             if (!var5.executable()) {
-                id_7663(class_2561.method_30163("Command is not executable."));
+                id_7663(Text.of("Command is not executable."));
                 return true;
             }
 
@@ -406,13 +406,13 @@ public class Cls_812 {
                     }
                 }
 
-                id_0847.id_0850(class_2561.method_30163(var8.toString()));
+                id_0847.id_0850(Text.of(var8.toString()));
                 return true;
             }
 
             var5.handler().execute(new Cls_041(var5, var7));
         } catch (Exception var13) {
-            id_0847.id_0850(class_2561.method_30163("Error executing command: " + var13.getMessage()));
+            id_0847.id_0850(Text.of("Error executing command: " + var13.getMessage()));
             id_11496(var13);
         }
 

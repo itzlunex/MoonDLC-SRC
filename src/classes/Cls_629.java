@@ -1,15 +1,15 @@
 package us.m0vy.moondlc.m0vyguard;
 
-import net.minecraft.class_1297;
-import net.minecraft.class_1937;
-import net.minecraft.class_2382;
-import net.minecraft.class_243;
-import net.minecraft.class_3532;
-import net.minecraft.class_3959;
-import net.minecraft.class_3965;
-import net.minecraft.class_239.class_240;
-import net.minecraft.class_3959.class_242;
-import net.minecraft.class_3959.class_3960;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
+import net.minecraft.util.math.Vec3i;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.RaycastContext;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult.Type;
+import net.minecraft.world.RaycastContext.FluidHandling;
+import net.minecraft.world.RaycastContext.ShapeType;
 
 public final class Cls_629 {
     public final Cls_137 id_7249;
@@ -66,13 +66,13 @@ public final class Cls_629 {
         float var2 = Math.min(1.0F, (float)(this.id_3692 - this.id_7252) / id_9604(18, this.id_3692));
         float var3 = 0.84F
             + 0.16F
-                * class_3532.method_15374(this.id_7252 * 0.18F + this.Cls_358);
+                * MathHelper.sin(this.id_7252 * 0.18F + this.Cls_358);
         return Math.max(0.0F, var1 * var2 * var3);
     }
 
     public boolean id_7240(
-        class_1937 var1,
-        class_1297 var2,
+        World var1,
+        Entity var2,
         double var3,
         double var5,
         double var7,
@@ -104,25 +104,25 @@ public final class Cls_629 {
         double var32 = this.id_4241 + this.id_9600;
         double var34 = this.Cls_750 + this.id_4770;
         if (var21) {
-            class_3965 var36 = var1.method_17742(
-                new class_3959(
-                    new class_243(this.id_5695, this.id_4241, this.Cls_750), new class_243(var30, var32, var34), class_3960.field_17558, class_242.field_1348, var2
+            BlockHitResult var36 = var1.raycast(
+                new RaycastContext(
+                    new Vec3d(this.id_5695, this.id_4241, this.Cls_750), new Vec3d(var30, var32, var34), ShapeType.COLLIDER, FluidHandling.NONE, var2
                 )
             );
-            if (var36.method_17783() == class_240.field_1332) {
-                class_243 var37 = var36.method_17784();
-                class_2382 var38 = var36.method_17780().method_62675();
-                double var39 = var38.method_10263();
-                double var41 = var38.method_10264();
-                double var43 = var38.method_10260();
+            if (var36.getType() == Type.BLOCK) {
+                Vec3d var37 = var36.getPos();
+                Vec3i var38 = var36.getSide().getVector();
+                double var39 = var38.getX();
+                double var41 = var38.getY();
+                double var43 = var38.getZ();
                 double var45 = this.id_9599 * var39 + this.id_9600 * var41 + this.id_4770 * var43;
                 if (var45 < 0.0) {
                     double var47 = this.id_9599 - var45 * var39;
                     double var49 = this.id_9600 - var45 * var41;
                     double var51 = this.id_4770 - var45 * var43;
-                    this.id_5695 = var37.field_1352 + var39 * 0.012;
-                    this.id_4241 = var37.field_1351 + var41 * 0.012;
-                    this.Cls_750 = var37.field_1350 + var43 * 0.012;
+                    this.id_5695 = var37.x + var39 * 0.012;
+                    this.id_4241 = var37.y + var41 * 0.012;
+                    this.Cls_750 = var37.z + var43 * 0.012;
                     this.id_9599 = var47 * var24 - var45 * var22 * var39;
                     this.id_9600 = var49 * var24 - var45 * var22 * var41;
                     this.id_4770 = var51 * var24 - var45 * var22 * var43;
@@ -150,7 +150,7 @@ public final class Cls_629 {
         double var54 = this.id_4241 - var5;
         double var40 = this.Cls_750 - var7;
         double var42 = var53 * var53 + var54 * var54 + var40 * var40;
-        return this.id_7252 >= this.id_3692 || var42 > var9 || this.id_4241 < var1.method_31607() - 2.0;
+        return this.id_7252 >= this.id_3692 || var42 > var9 || this.id_4241 < var1.getBottomY() - 2.0;
     }
 
     private static String[] dtcz4vyamlh9(String var0) {
