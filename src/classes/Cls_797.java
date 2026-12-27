@@ -24,11 +24,11 @@ public abstract class Cls_797 implements Cls_412 {
     }
 
     public boolean id_11326(float var1, float var2) {
-        if (id_11328()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        return id_11327(this.id_0233, this.id_0245, this.id_0246, this.id_0238, var1, var2);
+        return Cls_066.id_1351((double)this.id_0233, (double)this.id_0245, (double)this.id_0246, (double)this.id_0238, (double)var1, (double)var2);
     }
 
     protected abstract void Cls_332(Cls_128 var1);
@@ -41,22 +41,6 @@ public abstract class Cls_797 implements Cls_412 {
     public void id_11330() {
     }
 
-    private static String[] h1hue84139(String var0) {
-        return var0.split("\u0006\u0011", -1);
-    }
-
-    private static boolean id_11327(double var0, double var2, double var4, double var6, double var8, double var10) {
-        return Cls_066.id_1351(var0, var2, var4, var6, var8, var10);
-    }
-
-    private static boolean id_11328() {
-        return Cls_834.id_0025();
-    }
-
-    private static int id_11331() {
-        return Cls_834.id_0661();
-    }
-
     public boolean id_0262(char var1, int var2) {
         return false;
     }
@@ -65,13 +49,9 @@ public abstract class Cls_797 implements Cls_412 {
         return this.id_0233;
     }
 
-    private static boolean id_9862(double var0, double var2, double var4, double var6, double var8, double var10) {
-        return Cls_066.id_1351(var0, var2, var4, var6, var8, var10);
-    }
-
     public boolean id_0231(double var1, double var3) {
-        boolean var11 = id_9862(this.id_0233, this.id_0245, this.id_0246, this.id_0238, var1, var3);
-        if (id_11331() == 0) {
+        boolean var11 = Cls_066.id_1351((double)this.id_0233, (double)this.id_0245, (double)this.id_0246, (double)this.id_0238, var1, var3);
+        if (Cls_834.id_0661() == 0) {
             var11 = !var11;
         }
 

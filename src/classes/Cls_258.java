@@ -44,51 +44,6 @@ public final class Cls_258 {
         return this.id_5128;
     }
 
-    private static Integer id_5136(int var0) {
-        return var0;
-    }
-
-    private static String id_5137(String var0, CharSequence var1, CharSequence var2) {
-        return var0.replace(var1, var2);
-    }
-
-    private static String id_5138(String var0, int var1, int var2, int var3) {
-        return id_1001(var0, var1, var2, var3);
-    }
-
-    private static String[] id_5139(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static float id_5140(Cls_258 var0, String var1, float var2) {
-        return var0.id_5141(var1, var2);
-    }
-
-    private static Float id_5142(float var0) {
-        return var0;
-    }
-
-    private static int id_5143(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String[] l44gqyd8cxs0(String var0) {
-        return var0.split("\u0007\u0011", -1);
-    }
-
-    private static Float id_5144(float var0) {
-        return var0;
-    }
-
     public Cls_481 id_1295(float var1) {
         return new Cls_481(this, var1);
     }
@@ -111,7 +66,7 @@ public final class Cls_258 {
         }
 
         var1 = var1.replace("і", "i")
-            .replace("І", id_1001("弁", 1468034517, id_5143(577037771, 18), 380009984));
+            .replace("І", id_1001("弁", 1468034517, Integer.rotateLeft(577037771, 18), 380009984));
         NameProtectModule var3 = (NameProtectModule)Moondlc.getInstance().getModuleManager().id_0006(NameProtectModule.class);
         boolean var4 = var3.id_0007();
         if (var4) {
@@ -124,21 +79,9 @@ public final class Cls_258 {
             return var7;
         }
 
-        float var8 = id_5140(this, var1, var2);
+        float var8 = this.id_5141(var1, var2);
         this.id_5130.put(var5, var8);
         return var8;
-    }
-
-    private static Integer id_5147(int var0) {
-        return var0;
-    }
-
-    private static int id_5148(AbstractTexture var0) {
-        return var0.getGlId();
-    }
-
-    private static boolean id_5149(NameProtectModule var0) {
-        return var0.id_0007();
     }
 
     private static String id_1001(String var0, int var1, int var2, int var3) {
@@ -164,7 +107,7 @@ public final class Cls_258 {
             return 0;
         }
 
-        return id_5148(this.id_5127);
+        return this.id_5127.getGlId();
     }
 
     public void id_2748(Matrix4f var1, VertexConsumer var2, String var3, float var4, float var5, float var6, float var7, float var8, float var9, int var10) {
@@ -186,7 +129,7 @@ public final class Cls_258 {
                 if (var15 != null) {
                     Map var16 = (Map)this.id_5129.get(var11);
                     if (var16 != null) {
-                        var7 += ((Number)var16.getOrDefault(Integer.valueOf(var14), id_5142(0.0F))).floatValue() * var4;
+                        var7 += ((Number)var16.getOrDefault(Integer.valueOf(var14), (Float)0.0F)).floatValue() * var4;
                     }
 
                     var7 += var15.id_0898(var1, var2, var4, var7, var8, var9, var10) + var5 + var6;
@@ -201,12 +144,12 @@ public final class Cls_258 {
             Cls_834.id_0022();
         }
 
-        var1 = id_5137(var1, "і", "i").replace("І", "I");
+        var1 = var1.replace("і", "i").replace("І", "I");
         int var3 = -1;
         float var4 = 0.0F;
         boolean var5 = false;
         NameProtectModule var6 = (NameProtectModule)Moondlc.getInstance().getModuleManager().id_0006(NameProtectModule.class);
-        if (var6 != null && id_5149(var6)) {
+        if (var6 != null && var6.id_0007()) {
             var1 = var6.id_5145(var1);
         }
 
@@ -223,11 +166,11 @@ public final class Cls_258 {
             } else if (var9 == (167)) {
                 var5 = true;
             } else {
-                Cls_030 var10 = (Cls_030)this.id_4732.get(id_5136(var9));
+                Cls_030 var10 = (Cls_030)this.id_4732.get((Integer)((int)var9));
                 if (var10 != null) {
                     Map var11 = (Map)this.id_5129.get(var3);
                     if (var11 != null) {
-                        var4 += ((Number)var11.getOrDefault(id_5147(var9), id_5144(0.0F))).floatValue() * var2;
+                        var4 += ((Number)var11.getOrDefault((Integer)((int)var9), (Float)0.0F)).floatValue() * var2;
                     }
 
                     var4 += var10.id_0897(var2) + var7;

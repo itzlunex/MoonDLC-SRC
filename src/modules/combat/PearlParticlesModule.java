@@ -86,7 +86,7 @@ public class PearlParticlesModule extends ModuleBase {
     @Override
     public void nc() {
         if (!Cls_834.id_0021()) {
-            id_1034();
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -96,7 +96,7 @@ public class PearlParticlesModule extends ModuleBase {
 
     private void id_1035(Vec3d var1) {
         if (!Cls_834.id_0021()) {
-            id_1036();
+            Cls_834.id_0022();
         }
 
         ThreadLocalRandom var2 = ThreadLocalRandom.current();
@@ -120,10 +120,6 @@ public class PearlParticlesModule extends ModuleBase {
                     )
                 );
         }
-    }
-
-    private static void id_1034() {
-        Cls_834.id_0022();
     }
 
     private void id_1026(Cls_024 var1) {
@@ -243,16 +239,16 @@ public class PearlParticlesModule extends ModuleBase {
         if (this.id_1021.id_0179()) {
             var3 = Color.getHSBColor(
                 (float)(
-                        (id_1052() / (12L) + var1 * (16L))
+                        (System.currentTimeMillis() / (12L) + var1 * (16L))
                             % (360L)
                     )
                     / 360.0F,
-                Float.intBitsToFloat(Cls_791(1718085222, 11)),
+                Float.intBitsToFloat(Integer.rotateLeft(1718085222, 11)),
                 1.0F
             );
         } else {
             Cls_349 var4 = this.id_1013.id_0337();
-            var3 = new Color(Math.round(var4.id_0349()), id_1054(var4.id_0325()), Math.round(var4.id_0352()), Math.round(id_1055(var4)));
+            var3 = new Color(Math.round(var4.id_0349()), Math.round(var4.id_0325()), Math.round(var4.id_0352()), Math.round(var4.id_0326()));
         }
 
         return new Color(var3.getRed(), var3.getGreen(), var3.getBlue(), Math.max(0, Math.min(255, Math.round(var3.getAlpha() * var2))));
@@ -260,39 +256,5 @@ public class PearlParticlesModule extends ModuleBase {
 
     private static boolean Cls_396(Entry var0) {
         return !(mc.world.getEntityById((Integer)var0.getKey()) instanceof EnderPearlEntity);
-    }
-
-    private static String[] id_1038(String var0) {
-        return var0.split("\u0005\u001b", -1);
-    }
-
-    private static String id_0652(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -685391641 ^ var2 - var5) + id_1030, 12) ^ id_1029 + var5 * -348497277);
-        }
-
-        return new String(var4);
-    }
-
-    private static float id_1055(Cls_349 var0) {
-        return var0.id_0326();
-    }
-
-    private static long id_1052() {
-        return System.currentTimeMillis();
-    }
-
-    private static int id_1054(float var0) {
-        return Math.round(var0);
-    }
-
-    private static int Cls_791(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void id_1036() {
-        Cls_834.id_0022();
     }
 }

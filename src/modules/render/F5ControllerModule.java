@@ -80,8 +80,8 @@ public class F5ControllerModule extends ModuleBase {
 
     @Override
     public void nc() {
-        if (!ItemPhysicModule()) {
-            id_1444();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         this.FireFlyModule = true;
@@ -89,15 +89,11 @@ public class F5ControllerModule extends ModuleBase {
         this.id_1436 = 0.0F;
     }
 
-    private static Cls_743 id_1445(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
     public float id_1419(float var1) {
         if (mc.player == null) {
             return 0.0F;
         } else {
-            return id_1447(this.id_1422)
+            return this.id_1422.id_0179()
                 ? MathHelper.clamp(this.id_1434 + (this.id_1433 - this.id_1434) * var1, -90.0F, 90.0F)
                 : mc.player.getPitch(var1);
         }
@@ -122,7 +118,7 @@ public class F5ControllerModule extends ModuleBase {
 
     public boolean id_0406(boolean var1) {
         if (!Cls_834.id_0021()) {
-            id_1452();
+            Cls_834.id_0022();
         }
 
         return this.id_0007() && var1 && mc.player != null && mc.world != null;
@@ -132,7 +128,7 @@ public class F5ControllerModule extends ModuleBase {
         if (mc.player == null) {
             return 0.0F;
         } else {
-            return Cls_298(this.id_1422) ? this.id_1432 + (this.Cls_626 - this.id_1432) * var1 : mc.player.getYaw(var1);
+            return this.id_1422.id_0179() ? this.id_1432 + (this.Cls_626 - this.id_1432) * var1 : mc.player.getYaw(var1);
         }
     }
 
@@ -178,14 +174,14 @@ public class F5ControllerModule extends ModuleBase {
     }
 
     private void id_1443() {
-        if (id_1457()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         if (mc.player != null) {
             this.Cls_626 = this.id_1432 = mc.player.getYaw();
-            this.id_1433 = this.id_1434 = id_1456(mc.player);
-            this.id_1430 = this.id_1431 = Cls_208(this.id_1421);
+            this.id_1433 = this.id_1434 = mc.player.getPitch();
+            this.id_1430 = this.id_1431 = this.id_1421.id_0175();
             this.id_1435 = 0.0F;
             this.id_1436 = 0.0F;
             this.FireFlyModule = false;
@@ -193,86 +189,19 @@ public class F5ControllerModule extends ModuleBase {
         }
     }
 
-    private static float Cls_208(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Cls_743 Cls_474(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static void id_1444() {
-        Cls_834.id_0022();
-    }
-
-    private static double id_1459(double var0, double var2) {
-        return Math.pow(var0, var2);
-    }
-
-    private static void id_1452() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] id_1450(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String id_1461(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1392777579) + var5 ^ id_1439, 25) ^ var2 + id_1440);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_1447(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean id_1457() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean ItemPhysicModule() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean Cls_298(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean id_1462() {
-        return Cls_834.id_0021();
-    }
-
-    private static float id_1456(ClientPlayerEntity var0) {
-        return var0.getPitch();
-    }
-
     private float id_1455(float var1) {
         float var2 = 0.0F;
 
-        if (!id_1462()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        if (id_1445(this.id_1414) == this.id_1417) {
+        if (this.id_1414.id_0343() == this.id_1417) {
             var2 = Math.min(var1 * 1.5F, 1.0F);
         } else if (this.id_1414.id_0343() != this.id_1418) {
             if (this.id_1414.id_0343() != this.id_1419) {
-                if (Cls_474(this.id_1414) != this.Cls_289) {
+                if (this.id_1414.id_0343() != this.Cls_289) {
                     var2 = var1;
                 } else if (var1 < 0.5F) {
                     var2 = 2.0F * var1 * var1;
@@ -282,7 +211,7 @@ public class F5ControllerModule extends ModuleBase {
                             / 2.0F;
                 }
             } else {
-                var2 = (float)(1.0 - id_1459(1.0F - var1, 2.0));
+                var2 = (float)(1.0 - Math.pow((double)(1.0F - var1), 2.0));
             }
         } else {
             var2 = var1
@@ -302,10 +231,6 @@ public class F5ControllerModule extends ModuleBase {
         } else {
             return !this.id_1424.id_0179();
         }
-    }
-
-    private static String[] f9a8p93ijxupa(String var0) {
-        return var0.split("\u0007\u0016", -1);
     }
 
     private void id_1438(Cls_024 var1) {

@@ -57,18 +57,10 @@ public class Cls_129 extends PositionedSoundInstance {
             throw null;
         }
 
-        lk4zqrh1oeqe().getSoundManager().play(new Cls_129(this.id_2668, var1));
+        MinecraftClient.getInstance().getSoundManager().play(new Cls_129(this.id_2668, var1));
     }
 
     public void play(float var1, float var2) {
-        wxgca9dgt4().getSoundManager().play(new Cls_129(this.id_2668, var1, var2));
-    }
-
-    private static MinecraftClient lk4zqrh1oeqe() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static MinecraftClient wxgca9dgt4() {
-        return MinecraftClient.getInstance();
+        MinecraftClient.getInstance().getSoundManager().play(new Cls_129(this.id_2668, var1, var2));
     }
 }

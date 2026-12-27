@@ -35,8 +35,4 @@ public final class Cls_630 {
     public float width() {
         return this.id_9606;
     }
-
-    private static String[] cpijqbq8(String var0) {
-        return var0.split("\u0007\u0013", -1);
-    }
 }

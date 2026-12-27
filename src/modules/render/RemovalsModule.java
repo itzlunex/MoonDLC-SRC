@@ -43,11 +43,7 @@ public class RemovalsModule extends ModuleBase {
     }
 
     public boolean id_9777() {
-        return id_9778(this) && this.id_4888.id_0525();
-    }
-
-    private static boolean id_9779(Cls_658 var0) {
-        return var0.id_0525();
+        return this.id_0007() && this.id_4888.id_0525();
     }
 
     public Cls_658 id_1096() {
@@ -55,10 +51,10 @@ public class RemovalsModule extends ModuleBase {
     }
 
     public boolean id_9780() {
-        if (id_0274()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return this.id_0007() && id_9779(this.id_0779);
+            return this.id_0007() && this.id_0779.id_0525();
         }
     }
 
@@ -139,10 +135,10 @@ public class RemovalsModule extends ModuleBase {
     }
 
     public boolean id_0713() {
-        if (id_9795()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_9796(this) && this.id_0081.id_0525();
+            return this.id_0007() && this.id_0081.id_0525();
         }
     }
 
@@ -156,7 +152,7 @@ public class RemovalsModule extends ModuleBase {
     }
 
     public boolean id_9798() {
-        return this.id_0007() && id_3198(this.Cls_278);
+        return this.id_0007() && this.Cls_278.id_0525();
     }
 
     public Cls_658 id_9799() {
@@ -171,62 +167,11 @@ public class RemovalsModule extends ModuleBase {
         return this.Cls_278;
     }
 
-    private static boolean id_9800(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_9795() {
-        return Cls_834.id_0025();
-    }
-
     public boolean id_9801() {
-        return this.id_0007() && (id_9802(this.Cls_754) || this.id_9771.id_0525() || id_9800(this.id_6668));
-    }
-
-    private static String id_9632(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1277769241 ^ var2 - var5) + id_9775, 17) ^ id_6723 + var5 * -340158625);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_9802(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_3198(Cls_658 var0) {
-        return var0.id_0525();
+        return this.id_0007() && (this.Cls_754.id_0525() || this.id_9771.id_0525() || this.id_6668.id_0525());
     }
 
     public boolean id_9803() {
         return this.id_0007() && this.Cls_355.id_0525();
-    }
-
-    private static String[] id_9782(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_9778(RemovalsModule var0) {
-        return var0.id_0007();
-    }
-
-    private static boolean id_9796(RemovalsModule var0) {
-        return var0.id_0007();
-    }
-
-    private static boolean id_0274() {
-        return Cls_834.id_0025();
     }
 }

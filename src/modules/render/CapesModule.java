@@ -65,21 +65,13 @@ public class CapesModule extends ModuleBase {
     @Override
     public void nc() {
         if (this.id_0235 != null) {
-            if (id_10539(mc) != null) {
+            if (mc.getTextureManager() != null) {
                 mc.getTextureManager().destroyTexture(id_10526);
             }
         }
 
         this.id_0235 = null;
         this.id_9100.clear();
-    }
-
-    private static void id_2669(Map var0, String var1, String var2) {
-        id_3872(var0, var1, var2);
-    }
-
-    private static String id_7848(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
     }
 
     public boolean id_7282(PlayerEntityRenderState var1) {
@@ -93,23 +85,15 @@ public class CapesModule extends ModuleBase {
             && this.id_9100.containsKey(var1.id);
     }
 
-    private static int id_10540(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     public boolean id_7030(MatrixStack var1, VertexConsumerProvider var2, int var3, PlayerEntityRenderState var4) {
         return Cls_150.id_2900(this, var1, var2, var3, var4);
     }
 
-    private static int Cls_633(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     public SkinTextures id_10197(SkinTextures var1, GameProfile var2) {
-        if (id_10541(this) && var1 != null && var2 != null && id_10542(this, var2)) {
+        if (this.id_0007() && var1 != null && var2 != null && this.id_10548(var2)) {
             Identifier var3;
             if (this.Cls_618.id_1907("Vanilla")) {
-                var3 = id_5812(var1);
+                var3 = var1.capeTexture();
             } else if (this.Cls_618.id_1907("Client")) {
                 var3 = this.id_10543();
             } else {
@@ -120,23 +104,16 @@ public class CapesModule extends ModuleBase {
                 return var1;
             }
 
-            Identifier var4 = id_10544(this.id_7400)
+            Identifier var4 = this.id_7400.id_0179()
                 ? var3
                 : (
                     var1.elytraTexture() != null
                         ? var1.elytraTexture()
-                        : id_10545(
-                            id_10546(
-                                    "\u0329\ufdeb\ude83뾠顴礀寊㓫ᗚ\uf643흽뀸鋐玞沾",
-                                    -1382795713,
-                                    id_10547(502644080) ^ 1522592074,
-                                    -1729635222
-                                )
+                        : Identifier.ofVanilla(id_6920("\u0329\ufdeb\ude83뾠顴礀寊㓫ᗚ\uf643흽뀸鋐玞沾", -1382795713, Integer.reverse(502644080) ^ 1522592074, -1729635222)
                                 .concat("/equipment/win")
-                                .concat("gs/elytra.png")
-                        )
+                                .concat("gs/elytra.png"))
                 );
-            return new SkinTextures(var1.texture(), var1.textureUrl(), var3, var4, id_10396(var1), var1.secure());
+            return new SkinTextures(var1.texture(), var1.textureUrl(), var3, var4, var1.model(), var1.secure());
         } else {
             return var1;
         }
@@ -148,14 +125,6 @@ public class CapesModule extends ModuleBase {
         }
 
         return !this.id_10530.id_0179();
-    }
-
-    private static String id_8122(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
-    private static int id_1270(int var0) {
-        return Integer.reverse(var0);
     }
 
     public Cls_568 id_2518(int var1) {
@@ -184,10 +153,6 @@ public class CapesModule extends ModuleBase {
         }
     }
 
-    private static String id_8851(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
     private boolean id_10534() {
         return !this.id_10530.id_0179();
     }
@@ -211,8 +176,8 @@ public class CapesModule extends ModuleBase {
 
     private boolean id_10548(GameProfile var1) {
         boolean var2 = mc.uuidEquals(var1.getId());
-        String var3 = id_10551(var1);
-        boolean var4 = var3 != null && id_6064(Moondlc.getInstance()).id_0177(var3);
+        String var3 = var1.getName();
+        boolean var4 = var3 != null && Moondlc.getInstance().getFriendManager().id_0177(var3);
         boolean var5 = !var2 && !var4;
         return var2 && this.id_6692.id_0525() || var4 && this.id_10529.id_0525() || var5 && this.id_4010.id_0525();
     }
@@ -226,7 +191,7 @@ public class CapesModule extends ModuleBase {
             if (var1 == null) {
                 Moondlc.id_0872
                     .error(
-                        id_10553("Client cape", id_6920("蹭烪厎㊼ᕥ\uf417훍맭飅筟婰", id_10554(42809173) ^ -1071338303, -457075095, id_10540(2111099403, 27)))
+                        "Client cape".concat(id_6920("蹭烪厎㊼ᕥ\uf417훍맭飅筟婰", Integer.reverse(42809173) ^ -1071338303, -457075095, Integer.rotateLeft(2111099403, 27)))
                             .concat(" missing from ")
                             .concat("mod resources")
                     );
@@ -238,73 +203,13 @@ public class CapesModule extends ModuleBase {
                 return id_10526;
             }
         } catch (Exception var8) {
-            Moondlc.id_0872.error(id_10556("Failed to load c", "lient cape texture"), var8);
+            Moondlc.id_0872.error("Failed to load c".concat("lient cape texture"), var8);
             return null;
         }
     }
 
     private static Cls_568 id_10549(AbstractClientPlayerEntity var0, long var1, Integer var3) {
         return new Cls_568(var0.age, var1);
-    }
-
-    private static Map id_10538() {
-        LinkedHashMap var0 = new LinkedHashMap();
-        id_3872(
-            var0,
-            id_6920("꾠具牃፰㓭헿", 1647982715, -2049426139, id_7822(248018395, 24))
-                .concat(id_2850("殰镣똑휡\uf0e7ᆃ㍟屺約黜", 47912753, 1126661116, Cls_633(494322610, 10))),
-            "15th_anniversary"
-        );
-        id_2669(var0, "Bacon", "bacon");
-        id_3872(var0, id_6920("㭺얂\ue6ec蟅ꀌ䅳掫಄", -1812388849, id_1270(1492405591) ^ -905072330, -619788171), "birthday");
-        id_3872(var0, id_7564("Cherry Bl", "ossom"), "cherry_blossom");
-        id_3872(var0, id_6920("\uf2ecఓ⽫乇榟裴", -1769072547, -603655903, Cls_111(494322610, 10)), "cobalt");
-        id_3872(var0, "Common", "common");
-        id_3872(var0, "Danny Bstyle", "danny_bstyle");
-        id_3872(var0, "Followers", "followers");
-        id_3872(var0, "Home", "home");
-        id_3872(var0, "MCC 15th Year", "mcc_15th_years");
-        id_3872(var0, "Menace", "menace");
-        id_3872(var0, "Migrator", "migrator");
-        id_3872(var0, "Millionth Customer", "millionth_customer");
-        id_3872(var0, "Minecon 2011", "minecon_2011");
-        id_3872(var0, "Minecon 2012", "minecon_2012");
-        id_3872(var0, "Minecon 2013", "minecon_2013");
-        id_3872(var0, "Minecon 2014", "minecon_2014");
-        id_3872(var0, "Minecon 2015", "minecon_2015");
-        id_3872(var0, "Minecon 2016", "minecon_2016");
-        id_3872(var0, "Minecon 2017", "minecon_2017");
-        id_3872(var0, "Minecon 2018", "minecon_2018");
-        id_3872(var0, "Minecon 2019", "minecon_2019");
-        id_3872(var0, "Minecraft Experience", "minecraft_experience");
-        id_3872(var0, "Mojang", "mojang");
-        id_3872(var0, "Mojang Classic", "mojang_old");
-        id_3872(var0, "Mojang Studios", "mojang_studios");
-        id_3872(var0, "Mojira Moderator", "mojira_moderator");
-        id_3872(var0, "New Years 2010", "new_years_2010");
-        id_3872(var0, "New Years 2011", "new_years_2011");
-        id_3872(var0, "Office", "office");
-        id_3872(var0, "Pancake", "pancake");
-        id_3872(var0, "Prismarine", "prismarine");
-        id_3872(var0, "Purple Heart", "purple_heart");
-        id_3872(var0, "Realms", "realms_new");
-        id_3872(var0, "Realms Classic", "realms_old");
-        id_3872(var0, "Scrolls", "scrolls");
-        id_3872(var0, "Snowman", "snowman");
-        id_3872(var0, "Spade", "spade");
-        id_3872(var0, "Translator", "translator");
-        id_3872(var0, "Turtle", "turtle");
-        id_3872(var0, "Valentine", "valentine");
-        id_3872(var0, "Yearn", "yearn");
-        return Collections.unmodifiableMap(var0);
-    }
-
-    private static Cls_769 id_6064(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static String id_10557(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
     }
 
     private static NativeImage id_10555(InputStream var0) {
@@ -315,58 +220,6 @@ public class CapesModule extends ModuleBase {
         }
     }
 
-    private static String id_10551(GameProfile var0) {
-        return var0.getName();
-    }
-
-    private static int id_10547(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_2850(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
-    private static int id_10554(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_10558(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
-    private static String id_10553(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static int id_7822(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_10556(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static Identifier id_10545(String var0) {
-        return Identifier.ofVanilla(var0);
-    }
-
-    private static boolean id_10544(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static TextureManager id_10539(MinecraftClient var0) {
-        return var0.getTextureManager();
-    }
-
-    private static Identifier id_5812(SkinTextures var0) {
-        return var0.capeTexture();
-    }
-
-    private static int Cls_111(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     private static String id_6920(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -375,58 +228,5 @@ public class CapesModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static boolean id_10541(CapesModule var0) {
-        return var0.id_0007();
-    }
-
-    private static String id_10546(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
-    private static Model id_10396(SkinTextures var0) {
-        return var0.model();
-    }
-
-    private static void id_3872(Map var0, String var1, String var2) {
-        var0.put(var1, Identifier.of("moondlc", "textures/cape/minecraft/" + var2 + ".png"));
-    }
-
-    private static String id_10552(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_2287(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
-    private static void id_10559(Throwable var0, Throwable var1) {
-        var0.addSuppressed(var1);
-    }
-
-    private static boolean id_10542(CapesModule var0, GameProfile var1) {
-        return var0.id_10548(var1);
-    }
-
-    private static String id_10560(String var0, int var1, int var2, int var3) {
-        return id_6920(var0, var1, var2, var3);
-    }
-
-    private static String id_7564(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String[] xawaqm89(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

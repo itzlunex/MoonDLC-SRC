@@ -171,7 +171,7 @@ public class AuraModule extends ModuleBase {
     @Override
     public void nt() {
         if (!Cls_834.id_0021()) {
-            id_7697();
+            Cls_834.id_0022();
         }
         this.id_0492.id_4502();
         this.id_4830.id_7698();
@@ -190,13 +190,13 @@ public class AuraModule extends ModuleBase {
 
     @Override
     public void nc() {
-        if (!Cls_489()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
         this.id_0492.id_4445(mc.player);
         this.id_0492.id_4501();
-        id_7492(this.id_4830);
+        this.id_4830.id_7698();
         this.id_7682.id_0020();
         if (this.id_7296 != null) {
             this.id_7296.id_0401();
@@ -210,13 +210,9 @@ public class AuraModule extends ModuleBase {
         this.id_7688 = 0L;
         this.Cls_211 = Integer.MIN_VALUE;
         this.id_6103 = 1.0;
-        EchoHandModule(this);
+        this.id_7526();
         Moondlc.getInstance().getTargetManager().id_7699();
-        HitParticlesModule().getRotationHandler().id_7700();
-    }
-
-    private static boolean id_2774(KeyBinding var0) {
-        return var0.isPressed();
+        Moondlc.getInstance().getRotationHandler().id_7700();
     }
 
     private boolean id_7701() {
@@ -227,12 +223,8 @@ public class AuraModule extends ModuleBase {
         return this.id_0007() && this.id_7662.id_0525() && mc.player != null ? this.id_1510 || this.Cls_423 > 0 : false;
     }
 
-    private static boolean id_7704(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
     private boolean id_6348() {
-        return id_7704(this.id_7666);
+        return this.id_7666.id_0525();
     }
 
     private boolean Cls_599() {
@@ -244,13 +236,13 @@ public class AuraModule extends ModuleBase {
             return true;
         } else if (AutoTrapModule.id_4670() || AutoWebModule.id_4451()) {
             return true;
-        } else if (id_7705(this.id_7666) && id_2373.id_4448()) {
+        } else if (this.id_7666.id_0525() && id_2373.id_4448()) {
             return true;
         } else if (this.id_7667.id_0525() && this.id_7706()) {
             return true;
         } else if (this.id_7668.id_0525() && this.Cls_164()) {
             return true;
-        } else if (id_7707(this.id_7669) && mc.currentScreen != null) {
+        } else if (this.id_7669.id_0525() && mc.currentScreen != null) {
             return true;
         } else if (this.id_5352.id_0525() && mc.player.isInLava()) {
             return true;
@@ -264,7 +256,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_7708() {
-        return id_7709(this.id_7661);
+        return this.id_7661.id_0525();
     }
 
     private boolean id_7424() {
@@ -282,7 +274,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_7706() {
-        if (!id_3658()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -562,132 +554,8 @@ public class AuraModule extends ModuleBase {
         }
     }
 
-    private static ItemStack Cls_120(ClientPlayerEntity var0) {
-        return var0.getActiveItem();
-    }
-
-    private static double id_2965(ClientPlayerEntity var0) {
-        return var0.getZ();
-    }
-
-    private static void EchoHandModule(AuraModule var0) {
-        var0.id_7526();
-    }
-
-    private static boolean id_4302(ClientPlayerEntity var0) {
-        return var0.isSneaking();
-    }
-
-    private static float id_7721(Cls_517 var0) {
-        return var0.id_0506();
-    }
-
-    private static int id_7722() {
-        return Cls_834.id_0661();
-    }
-
-    private static double id_2689(LivingEntity var0) {
-        return var0.getX();
-    }
-
-    private static float id_7723(Cls_517 var0) {
-        return var0.id_0506();
-    }
-
-    private static void id_7697() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean Cls_489() {
-        return Cls_834.id_0021();
-    }
-
-    private static void id_0045(Cls_517 var0, float var1) {
-        var0.id_4860(var1);
-    }
-
-    private static Moondlc HitParticlesModule() {
-        return Moondlc.getInstance();
-    }
-
-    private static boolean id_3658() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] id_7724(String var0) {
-        return var0.split("\u0006\u001f", -1);
-    }
-
-    private static int id_1273() {
-        return Cls_834.id_0661();
-    }
-
-    private static boolean id_7725() {
-        return Cls_834.id_0025();
-    }
-
-    private static void id_3845(ClientPlayerInteractionManager var0, PlayerEntity var1) {
-        var0.stopUsingItem(var1);
-    }
-
-    private static boolean id_7709(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_7726(ClientPlayerEntity var0) {
-        return var0.isSubmergedInWater();
-    }
-
-    private static float id_7727(float var0) {
-        return MathHelper.wrapDegrees(var0);
-    }
-
     private void id_0225(LivingEntity var1) {
         this.id_7716(var1);
-    }
-
-    private static void id_7728(KeyBinding var0, boolean var1) {
-        var0.setPressed(var1);
-    }
-
-    private static void id_7729(KeyBinding var0, boolean var1) {
-        var0.setPressed(var1);
-    }
-
-    private static void id_7492(Cls_621 var0) {
-        var0.id_7698();
-    }
-
-    private static boolean id_7705(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static void id_7730(AuraModule var0) {
-        var0.id_7604();
-    }
-
-    private static double id_6752(LivingEntity var0) {
-        return var0.getZ();
-    }
-
-    private static boolean id_7731(ClientPlayerEntity var0) {
-        return var0.isUsingItem();
-    }
-
-    private static Window Cls_284(MinecraftClient var0) {
-        return var0.getWindow();
-    }
-
-    private static boolean id_7707(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static float id_1525(float var0) {
-        return MathHelper.wrapDegrees(var0);
-    }
-
-    private static long id_7732(Window var0) {
-        return var0.getHandle();
     }
 
     public static AuraModule id_4217() {
@@ -716,7 +584,7 @@ public class AuraModule extends ModuleBase {
 
     public boolean id_0499(Cls_517 var1) {
         int var7 = !var1.id_3370() && (mc.options == null || !mc.options.sprintKey.isPressed()) ? 0 : 1;
-        if (id_7722() == 0) {
+        if (Cls_834.id_0661() == 0) {
             var7 ^= 42159;
         }
 
@@ -724,10 +592,10 @@ public class AuraModule extends ModuleBase {
     }
 
     public boolean id_0500(Cls_517 var1) {
-        if (id_7725()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_7723(var1) > 0.0F && !mc.player.isSneaking() && !mc.player.horizontalCollision;
+            return var1.id_0506() > 0.0F && !mc.player.isSneaking() && !mc.player.horizontalCollision;
         }
     }
 
@@ -736,10 +604,10 @@ public class AuraModule extends ModuleBase {
             float var1 = mc.player.input.movementForward;
             float var2 = mc.player.input.movementSideways;
             if (!(var1 <= 0.0F) && !(Math.abs(var2) > 0.05F)) {
-                double var3 = id_2689(this.id_0491) - mc.player.getX();
-                double var5 = id_6752(this.id_0491) - id_2965(mc.player);
-                float var7 = id_1525((float)Math.toDegrees(Math.atan2(var5, var3)) - 90.0F);
-                float var8 = Math.abs(id_7727(var7 - mc.player.getYaw()));
+                double var3 = this.id_0491.getX() - mc.player.getX();
+                double var5 = this.id_0491.getZ() - mc.player.getZ();
+                float var7 = MathHelper.wrapDegrees((float)Math.toDegrees(Math.atan2(var5, var3)) - 90.0F);
+                float var8 = Math.abs(MathHelper.wrapDegrees(var7 - mc.player.getYaw()));
                 return var8 <= 15.0F;
             } else {
                 return false;
@@ -754,12 +622,12 @@ public class AuraModule extends ModuleBase {
     }
 
     private void id_7735(Cls_517 var1, float var2) {
-        id_0045(var1, var2);
+        var1.id_4860(var2);
     }
 
     public boolean id_0497(Cls_517 var1) {
-        int var5 = id_7721(var1) > 0.0F && !id_4302(mc.player) && !mc.player.horizontalCollision && !mc.player.isTouchingWater() && !id_7726(mc.player) ? 1 : 0;
-        if (id_1273() == 0) {
+        int var5 = var1.id_0506() > 0.0F && !mc.player.isSneaking() && !mc.player.horizontalCollision && !mc.player.isTouchingWater() && !mc.player.isSubmergedInWater() ? 1 : 0;
+        if (Cls_834.id_0661() == 0) {
             var5 ^= 58259;
         }
 
@@ -782,8 +650,8 @@ public class AuraModule extends ModuleBase {
         } else if (!this.id_7738()) {
             return false;
         } else if (mc.interactionManager != null) {
-            id_7730(this);
-            id_3845(mc.interactionManager, mc.player);
+            this.id_7604();
+            mc.interactionManager.stopUsingItem(mc.player);
             this.id_1510 = true;
             return true;
         } else {
@@ -803,7 +671,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_7738() {
-        return mc.player != null && id_7731(mc.player) && Cls_120(mc.player).getItem() instanceof ShieldItem;
+        return mc.player != null && mc.player.isUsingItem() && mc.player.getActiveItem().getItem() instanceof ShieldItem;
     }
 
     private void id_7526() {
@@ -813,7 +681,7 @@ public class AuraModule extends ModuleBase {
     }
 
     private boolean id_7740() {
-        int var4 = mc.options != null && id_2774(mc.options.useKey) ? 1 : 0;
+        int var4 = mc.options != null && mc.options.useKey.isPressed() ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var4 ^= 14384;
         }
@@ -825,13 +693,13 @@ public class AuraModule extends ModuleBase {
         if (this.id_7689 && mc.options != null) {
             int var1 = this.id_1735();
             boolean var2;
-            if (var1 >= 0 && Cls_284(mc) != null) {
-                var2 = GLFW.glfwGetMouseButton(id_7732(mc.getWindow()), var1) == 1;
+            if (var1 >= 0 && mc.getWindow() != null) {
+                var2 = GLFW.glfwGetMouseButton(mc.getWindow().getHandle(), var1) == 1;
             } else {
                 var2 = mc.options.useKey.isPressed();
             }
 
-            id_7729(mc.options.useKey, var2);
+            mc.options.useKey.setPressed(var2);
             this.id_7689 = false;
         } else {
             this.id_7689 = false;
@@ -840,7 +708,7 @@ public class AuraModule extends ModuleBase {
 
     private void id_7604() {
         if (mc.options != null) {
-            id_7728(mc.options.useKey, false);
+            mc.options.useKey.setPressed(false);
             this.id_7689 = true;
         }
     }

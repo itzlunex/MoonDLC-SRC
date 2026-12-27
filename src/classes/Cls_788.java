@@ -50,10 +50,6 @@ public class Cls_788 extends Framebuffer implements Cls_412, Cls_079 {
         return this;
     }
 
-    private static String[] up0vtjn52i(String var0) {
-        return var0.split("\u0001\u0010", -1);
-    }
-
     private int targetHeight() {
         int var1 = this.id_11262 > 0 ? this.id_11262 : Cls_182.getScaledHeight();
         return Math.max((int)Math.floor(var1 * this.id_10829), 1);

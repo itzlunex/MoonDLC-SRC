@@ -53,7 +53,7 @@ public class Cls_586 {
                 var1.id_1431();
             }
         } catch (Exception var5) {
-            id_9310(System.err, "Error reading file: " + var5.getMessage());
+            System.err.println("Error reading file: " + var5.getMessage());
         }
     }
 
@@ -61,34 +61,26 @@ public class Cls_586 {
         return this.id_8363;
     }
 
-    private static void id_9310(PrintStream var0, String var1) {
-        var0.println(var1);
-    }
-
-    private static void id_9312(PrintStream var0, String var1) {
-        var0.println(var1);
-    }
-
     public void id_5940(Cls_141 var1) {
         try {
-            if (!id_9313(id_7542(var1))) {
+            if (!var1.id_2786().exists()) {
                 var1.id_2786().createNewFile();
             }
 
             var1.id_2787();
         } catch (IOException var5) {
-            id_9312(System.err, "Error saving file: " + var5.getMessage());
+            System.err.println("Error saving file: " + var5.getMessage());
         }
     }
 
     public void id_9314() {
         for (Cls_141 var2 : this.id_8363) {
-            id_9315(this, var2);
+            this.id_9309(var2);
         }
     }
 
     public void id_9316() {
-        if (!id_9317()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -105,7 +97,7 @@ public class Cls_586 {
 
         Cls_141 var2 = this.id_9308(var1);
         if (var2 != null) {
-            id_9318(this, var2);
+            this.id_9309(var2);
         }
     }
 
@@ -114,29 +106,5 @@ public class Cls_586 {
         if (var2 != null) {
             var2.id_2787();
         }
-    }
-
-    private static boolean id_9317() {
-        return Cls_834.id_0021();
-    }
-
-    private static void id_9318(Cls_586 var0, Cls_141 var1) {
-        var0.id_9309(var1);
-    }
-
-    private static File id_7542(Cls_141 var0) {
-        return var0.id_2786();
-    }
-
-    private static boolean id_9313(File var0) {
-        return var0.exists();
-    }
-
-    private static void id_9315(Cls_586 var0, Cls_141 var1) {
-        var0.id_9309(var1);
-    }
-
-    private static String[] egzvaiyfg(String var0) {
-        return var0.split("\u0002\u001d", -1);
     }
 }

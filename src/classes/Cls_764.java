@@ -12,8 +12,4 @@ public class Cls_764 extends Cls_395 {
     public Entity id_4200() {
         return this.id_11013;
     }
-
-    private static String[] rg06rh8he(String var0) {
-        return var0.split("\u0003\u0016", -1);
-    }
 }

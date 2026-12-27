@@ -125,7 +125,7 @@ public class EchoHandModule extends ModuleBase {
 
     @Override
     public void nc() {
-        id_3217(this);
+        this.id_3266();
         this.id_3218();
     }
 
@@ -140,14 +140,6 @@ public class EchoHandModule extends ModuleBase {
 
         this.id_3221(var1);
         return var1;
-    }
-
-    private static String id_3222(String var0, int var1, int var2, int var3) {
-        return id_3223(var0, var1, var2, var3);
-    }
-
-    private static String id_1150(String var0, int var1, int var2, int var3) {
-        return id_3223(var0, var1, var2, var3);
     }
 
     private boolean id_3204() {
@@ -173,31 +165,6 @@ public class EchoHandModule extends ModuleBase {
         }
 
         return var5 != 0;
-    }
-
-    private static void id_3224(SimpleFramebuffer var0, boolean var1) {
-        var0.beginWrite(var1);
-    }
-
-    private static int Cls_487(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String[] u6frdjit6cm6(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void id_3225(EchoHandModule var0, int var1, int var2) {
-        var0.id_3226(var1, var2);
     }
 
     private Cls_349 id_1032() {
@@ -243,17 +210,13 @@ public class EchoHandModule extends ModuleBase {
                 int var2 = var1.textureWidth;
                 int var3 = var1.textureHeight;
                 this.id_3226(var2, var3);
-                id_3224(this.Cls_267, true);
-                Cls_467(var1, var2, var3);
+                this.Cls_267.beginWrite(true);
+                var1.draw(var2, var3);
                 this.Cls_267.copyDepthFrom(var1);
-                id_3228(var1, true);
+                var1.beginWrite(true);
                 this.id_3229(var1, var2, var3);
             }
         }
-    }
-
-    private static boolean id_3230(EchoHandModule var0) {
-        return var0.id_0007();
     }
 
     private boolean Cls_488() {
@@ -378,12 +341,12 @@ public class EchoHandModule extends ModuleBase {
     }
 
     private void id_3235() {
-        if (id_3241()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        RenderSystem.setShaderTexture(0, id_3239(this.Cls_267));
-        id_3240(1, this.id_3207.getColorAttachment());
+        RenderSystem.setShaderTexture(0, this.Cls_267.getColorAttachment());
+        RenderSystem.setShaderTexture(1, this.id_3207.getColorAttachment());
         RenderSystem.setShaderTexture(2, this.id_3208.getColorAttachment());
         RenderSystem.setShaderTexture(3, this.Cls_267.getDepthAttachment());
         RenderSystem.setShaderTexture(4, this.id_3207.getDepthAttachment());
@@ -391,13 +354,13 @@ public class EchoHandModule extends ModuleBase {
 
     public void id_3242() {
         if (!Cls_834.id_0021()) {
-            id_3243();
+            Cls_834.id_0022();
         }
 
         if (this.id_3227()) {
             Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
-                id_3225(this, var1.textureWidth, var1.textureHeight);
+                this.id_3226(var1.textureWidth, var1.textureHeight);
                 this.id_3207.beginWrite(true);
                 var1.draw(this.id_3207.textureWidth, this.id_3207.textureHeight);
                 this.id_3207.copyDepthFrom(var1);
@@ -407,7 +370,7 @@ public class EchoHandModule extends ModuleBase {
     }
 
     public boolean id_3227() {
-        if (!id_3230(this)) {
+        if (!this.id_0007()) {
             int var5 = 0;
             if (Cls_834.id_0661() == 0) {
                 var5 = 0 ^ 27366;
@@ -427,21 +390,13 @@ public class EchoHandModule extends ModuleBase {
 
     private void id_3236(ShaderProgram var1, int var2, int var3, float var4) {
         this.id_3245(var1, "Resolution", var2, var3);
-        Cls_723(this, var1, "Strength", this.id_3175.id_0175());
+        this.id_3246(var1, "Strength", this.id_3175.id_0175());
         this.id_3246(var1, "Radius", this.id_3176.id_0175());
         this.id_3246(var1, "TrailDecay", this.id_3178.id_0175());
-        id_3247(this, var1, "Lag", id_3248(this.id_3180));
-        id_3249(this, var1, "CameraShift", this.id_2141, this.id_1447);
-        id_3250(
-            this,
-            var1,
-            id_3251(
-                id_3223("㑿\ud9f8窧ᱝ쇯抈", -679105925, 1589542934, id_3252(-644168346) ^ -1293241353),
-                id_3223("⫝̸읪搦˩\udf66簖᪲", id_3253(1938421739, 19), -1742187419, -733353364)
-            ),
-            var4
-        );
-        Cls_505(this, var1, "Time", (float)System.nanoTime() / 1.0E9F);
+        this.id_3246(var1, "Lag", this.id_3180.id_0175());
+        this.id_3245(var1, "CameraShift", this.id_2141, this.id_1447);
+        this.id_3246(var1, id_3223("㑿\ud9f8窧ᱝ쇯抈", -679105925, 1589542934, Integer.reverse(-644168346) ^ -1293241353).concat(id_3223("⫝̸읪搦˩\udf66簖᪲", Integer.rotateLeft(1938421739, 19), -1742187419, -733353364)), var4);
+        this.id_3246(var1, "Time", (float)System.nanoTime() / 1.0E9F);
         this.id_3254(var1, "EchoColor", this.id_3182.id_0337());
         this.id_3246(var1, "OuterOnly", this.id_3184.id_0179() ? 1.0F : 0.0F);
     }
@@ -450,21 +405,16 @@ public class EchoHandModule extends ModuleBase {
         this.id_3245(var1, "Resolution", var2, var3);
         this.id_3246(var1, "Strength", this.id_3192.id_0175());
         this.id_3246(var1, "RiseSpeed", this.id_3194.id_0175());
-        id_3255(this, var1, id_3223("挘躋ⷛ䬼隟㗭", 904017973, id_3256(461440769) ^ -740179230, -2002292769), id_3257(this.id_3196));
+        this.id_3246(var1, id_3223("挘躋ⷛ䬼隟㗭", 904017973, Integer.reverse(461440769) ^ -740179230, -2002292769), this.id_3196.id_0175());
         this.id_3246(
-            var1, id_3223("퍊㻋鶛id_3258⛕薇\ue30b仯걃ଋ盺", id_3259(2051918568) ^ -762448765, 303115576, -2002292769), this.id_3198.id_0175()
+            var1, id_3223("퍊㻋鶛id_3258⛕薇\ue30b仯걃ଋ盺", Integer.reverse(2051918568) ^ -762448765, 303115576, -2002292769), this.id_3198.id_0175()
         );
-        this.id_3246(var1, "Brightness", id_3260(this.id_3199));
+        this.id_3246(var1, "Brightness", this.id_3199.id_0175());
         this.id_3246(var1, "FlameWidth", this.id_3201.id_0175());
-        this.id_3246(var1, "Fire", id_3261(this.id_3203));
+        this.id_3246(var1, "Fire", this.id_3203.id_0175());
         this.id_3246(var1, "Turbulence", this.id_2645.id_0175());
-        id_3262(this, var1, "CameraShift", this.id_2141, this.id_1447);
-        id_3263(
-            this,
-            var1,
-            "Comp".concat(id_3223("䣱ꕆ\u0601惻뵇Ḕ碓핷㟓", Cls_487(1785877624, 15), 475456118, -2002292769)),
-            var4
-        );
+        this.id_3245(var1, "CameraShift", this.id_2141, this.id_1447);
+        this.id_3246(var1, "Comp".concat(id_3223("䣱ꕆ\u0601惻뵇Ḕ碓핷㟓", Integer.rotateLeft(1785877624, 15), 475456118, -2002292769)), var4);
         this.id_3246(var1, "Time", (float)System.nanoTime() / 1.0E9F);
         this.id_3254(var1, "FlameColor", this.id_1032());
     }
@@ -633,50 +583,6 @@ public class EchoHandModule extends ModuleBase {
         }
     }
 
-    private static void id_3217(EchoHandModule var0) {
-        var0.id_3266();
-    }
-
-    private static int id_3253(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_3269(String var0, int var1, int var2, int var3) {
-        return id_3223(var0, var1, var2, var3);
-    }
-
-    private static void id_3247(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
-        var0.id_3246(var1, var2, var3);
-    }
-
-    private static float id_3248(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static void id_3250(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
-        var0.id_3246(var1, var2, var3);
-    }
-
-    private static String id_3270(String var0, int var1, int var2, int var3) {
-        return id_3223(var0, var1, var2, var3);
-    }
-
-    private static void Cls_505(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
-        var0.id_3246(var1, var2, var3);
-    }
-
-    private static float id_3257(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static float id_3260(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static void id_3263(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
-        var0.id_3246(var1, var2, var3);
-    }
-
     private static String id_3223(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -685,78 +591,5 @@ public class EchoHandModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static int id_3239(SimpleFramebuffer var0) {
-        return var0.getColorAttachment();
-    }
-
-    private static String id_3251(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static int id_3259(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_3228(Framebuffer var0, boolean var1) {
-        var0.beginWrite(var1);
-    }
-
-    private static int id_3256(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_3255(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
-        var0.id_3246(var1, var2, var3);
-    }
-
-    private static boolean id_3241() {
-        return Cls_834.id_0025();
-    }
-
-    private static String[] id_3232(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void Cls_723(EchoHandModule var0, ShaderProgram var1, String var2, float var3) {
-        var0.id_3246(var1, var2, var3);
-    }
-
-    private static float id_3261(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static void id_3240(int var0, int var1) {
-        RenderSystem.setShaderTexture(var0, var1);
-    }
-
-    private static void id_3249(EchoHandModule var0, ShaderProgram var1, String var2, float var3, float var4) {
-        var0.id_3245(var1, var2, var3, var4);
-    }
-
-    private static void id_3243() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_3252(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void Cls_467(Framebuffer var0, int var1, int var2) {
-        var0.draw(var1, var2);
-    }
-
-    private static void id_3262(EchoHandModule var0, ShaderProgram var1, String var2, float var3, float var4) {
-        var0.id_3245(var1, var2, var3, var4);
     }
 }

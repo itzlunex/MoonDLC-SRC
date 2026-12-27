@@ -112,14 +112,6 @@ public class CometsModule extends ModuleBase {
         this.id_11354.clear();
     }
 
-    private static float id_10854(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static String[] id_8072(String var0) {
-        return var0.split("\u0001\u0011", -1);
-    }
-
     private float id_11358() {
         if (this.id_0417.id_0328()) {
             return -1.0F;
@@ -138,19 +130,6 @@ public class CometsModule extends ModuleBase {
         } else {
             return this.id_0087.id_0328() ? 0.7071F : -1.0F;
         }
-    }
-
-    private static String[] bjudwwc4fs1e(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private void id_11356(Cls_657 var1) {
@@ -243,8 +222,8 @@ public class CometsModule extends ModuleBase {
         var9 = var1.nextFloat(-var2, var2);
         var10 = var1.nextFloat(var2 * 0.3F, var2);
         var11 = mc.player.getX() - var5 * var10 + var7 * var9;
-        var13 = id_5160(mc.player) - var6 * var10 + var8 * var9;
-        var15 = mc.player.getY() + var4 + id_11365(var1, -var3, var3);
+        var13 = mc.player.getZ() - var6 * var10 + var8 * var9;
+        var15 = mc.player.getY() + var4 + var1.nextDouble((double)(-var3), (double)var3);
         var17 = this.id_10007.id_1840();
         var18 = var5
             * var17
@@ -252,7 +231,7 @@ public class CometsModule extends ModuleBase {
         var19 = var6 * var17 * var1.nextFloat(0.08F, 0.14F);
         var20 = var1.nextFloat(-0.002F, 0.002F);
         Cls_349 var21 = this.id_4866(var1.nextInt(360));
-        var22 = id_9130(this.id_11348) + var1.nextFloat(-0.5F, id_10854(id_11366(2064384, 9)));
+        var22 = this.id_11348.id_1840() + var1.nextFloat(-0.5F, Float.intBitsToFloat(Integer.rotateLeft(2064384, 9)));
         this.id_11354.add(new Cls_176(this, (float)var11, (float)var15, (float)var13, var18, var20, var19, var21, Math.max(1.0F, var22)));
     }
 
@@ -363,7 +342,7 @@ public class CometsModule extends ModuleBase {
             if (!(var0 > 0.75F)) {
                 var1 = 1.0F;
             } else {
-                var1 = Math.max(0.0F, (1.0F - var0) / Float.intBitsToFloat(id_11368(-805306361, 27)));
+                var1 = Math.max(0.0F, (1.0F - var0) / Float.intBitsToFloat(Integer.rotateLeft(-805306361, 27)));
             }
         } else {
             var1 = var0 / 0.1F;
@@ -416,14 +395,14 @@ public class CometsModule extends ModuleBase {
     private Cls_349 id_4866(int var1) {
         Cls_349 var2 = null;
 
-        if (id_11370()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         if (!this.Cls_642.id_0179()) {
             var2 = this.id_5601.id_0337();
         } else {
-            var2 = Cls_349.id_1261(id_11369(var1).getRGB());
+            var2 = Cls_349.id_1261(Cls_217.id_1860(var1).getRGB());
         }
 
         return var2;
@@ -459,49 +438,7 @@ public class CometsModule extends ModuleBase {
         }
     }
 
-    private static boolean id_11370() {
-        return Cls_834.id_0025();
-    }
-
-    private static Color id_11369(int var0) {
-        return Cls_217.id_1860(var0);
-    }
-
-    private static double id_11365(ThreadLocalRandom var0, double var1, double var3) {
-        return var0.nextDouble(var1, var3);
-    }
-
     public static CometsModule id_11371() {
         return id_7382;
-    }
-
-    private static double id_5160(ClientPlayerEntity var0) {
-        return var0.getZ();
-    }
-
-    private static String id_11372(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 2014210147) + id_9825 ^ Integer.reverse(var2 + var5 * 1044782615), 17) - id_8344);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_11366(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static float id_9130(Cls_366 var0) {
-        return var0.id_1840();
-    }
-
-    private static int id_11368(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 }

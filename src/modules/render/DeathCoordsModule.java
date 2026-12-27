@@ -13,16 +13,6 @@ public class DeathCoordsModule extends ModuleBase {
     private static final int id_8932 = -198900693;
     private static final int id_1641 = 1031013574;
 
-    private static String id_8970(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -619501329) + var2 ^ var5 * 439215827) ^ id_8932) + id_1641);
-        }
-
-        return new String(var4);
-    }
-
     private void Cls_435(Cls_024 var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();

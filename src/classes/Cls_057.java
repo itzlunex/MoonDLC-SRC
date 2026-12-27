@@ -53,8 +53,4 @@ public class Cls_057 extends Cls_419 {
             id_1191 = null;
         }
     }
-
-    private static String[] pq0ckmwnkob(String var0) {
-        return var0.split("\u0006\u000e", -1);
-    }
 }

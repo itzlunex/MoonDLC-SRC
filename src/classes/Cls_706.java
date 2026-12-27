@@ -18,10 +18,6 @@ public class Cls_706 implements Cls_595 {
         this.id_1637 = var1;
     }
 
-    private static double id_6634(double var0) {
-        return Math.toDegrees(var0);
-    }
-
     public Cls_054 id_10467() {
         return this.id_10465;
     }
@@ -74,7 +70,7 @@ public class Cls_706 implements Cls_595 {
     }
 
     private float id_3151(Vec2f var1) {
-        if (!id_1200()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -84,7 +80,7 @@ public class Cls_706 implements Cls_595 {
 
         double var2 = var1.x - mc.player.getPos().x;
         double var4 = var1.y - mc.player.getPos().z;
-        return (float)(-id_6634(Math.atan2(var2, var4)));
+        return (float)(-Math.toDegrees(Math.atan2(var2, var4)));
     }
 
     private float id_10469(Vector2i var1) {
@@ -103,13 +99,5 @@ public class Cls_706 implements Cls_595 {
 
     public Vector2i id_1618() {
         return this.id_10144;
-    }
-
-    private static boolean id_1200() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] rltvbkcf8t2ny(String var0) {
-        return var0.split("\u0002\u0016", -1);
     }
 }

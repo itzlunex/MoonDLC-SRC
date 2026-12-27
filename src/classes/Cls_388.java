@@ -21,8 +21,4 @@ public enum Cls_388 {
     public String getLabel() {
         return this.id_6716;
     }
-
-    private static String[] f486dg1navrh(String var0) {
-        return var0.split("\u0002\u0016", -1);
-    }
 }

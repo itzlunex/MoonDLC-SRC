@@ -57,8 +57,4 @@ public final class Cls_243 {
     public boolean valid() {
         return this.id_4975;
     }
-
-    private static String[] rdpynlnc2(String var0) {
-        return var0.split("\u0004\u0017", -1);
-    }
 }

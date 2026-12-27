@@ -77,18 +77,6 @@ public class Cls_114 extends DrawContext implements Cls_595 {
         this.getMatrices().push();
     }
 
-    private static String deobf_lambda_drawBatchItem_2(ItemStack var0) throws Exception {
-        return String.valueOf(var0.hasGlint());
-    }
-
-    private static String deobf_lambda_drawBatchItem_0(ItemStack var0) throws Exception {
-        return String.valueOf(var0.getItem());
-    }
-
-    private static String deobf_lambda_drawBatchItem_1(ItemStack var0) throws Exception {
-        return String.valueOf(var0.getComponents());
-    }
-
     public void drawSprite(Cls_111 var1, float var2, float var3, float var4, float var5, Cls_574 var6) {
         Cls_446.id_2306(this.getMatrices(), var1, var2, var3, var4, var5, var6);
     }
@@ -232,9 +220,9 @@ public class Cls_114 extends DrawContext implements Cls_595 {
             } catch (Throwable var14) {
                 CrashReport var12 = CrashReport.create(var14, "Rendering item");
                 CrashReportSection var13 = var12.addElement("Item being rendered");
-                var13.add("Item Type", () -> deobf_lambda_drawBatchItem_0(var3));
-                var13.add("Item Components", () -> deobf_lambda_drawBatchItem_1(var3));
-                var13.add("Item Foil", () -> deobf_lambda_drawBatchItem_2(var3));
+                var13.add("Item Type", () -> String.valueOf(var3.getItem()));
+                var13.add("Item Components", () -> String.valueOf(var3.getComponents()));
+                var13.add("Item Foil", () -> String.valueOf(var3.hasGlint()));
                 throw new CrashException(var12);
             }
 
@@ -272,9 +260,5 @@ public class Cls_114 extends DrawContext implements Cls_595 {
 
     public void drawCenteredText(Cls_099 var1, String var2, float var3, float var4, Cls_574 var5) {
         this.drawText(var1, var2, var3 - var1.id_2007().id_2008(var2, var1.id_2011()) / 2.0F, var4, var5);
-    }
-
-    private static String[] lfcvesp1pryrk(String var0) {
-        return var0.split("\u0003\u0014", -1);
     }
 }

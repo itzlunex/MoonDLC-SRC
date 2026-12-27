@@ -35,8 +35,4 @@ public enum Cls_224 {
     public long getCode() {
         return this.id_4543;
     }
-
-    private static String[] hs9w63he(String var0) {
-        return var0.split("\u0005\u001c", -1);
-    }
 }

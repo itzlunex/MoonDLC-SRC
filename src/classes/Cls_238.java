@@ -20,27 +20,15 @@ public final class Cls_238 implements Cls_412 {
     }
 
     public static boolean id_4875() {
-        return id_4876() || id_4877() || Cls_808();
+        return id_0625() || id_4908() || id_4889();
     }
 
     public static boolean id_4878() {
         return id_4879("sunw");
     }
 
-    private static String id_3564(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static String id_3066(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
     public static boolean id_3048() {
         return id_4879("mineblaze") || id_4879("dexland");
-    }
-
-    private static boolean id_4881() {
-        return id_4882();
     }
 
     private static void id_4883(ArrayList var0, String var1) {
@@ -49,7 +37,7 @@ public final class Cls_238 implements Cls_412 {
 
     public static boolean id_4885() {
         if (!Cls_834.id_0021()) {
-            id_4886();
+            Cls_834.id_0022();
             throw null;
         } else {
             return id_4879("sunmc");
@@ -58,7 +46,7 @@ public final class Cls_238 implements Cls_412 {
 
     public static boolean id_4887() {
         return id_4879("holy")
-            || id_4879(id_3066("몹싯樟鉉㯭", -1657912899, id_4888(-1951684055, 8), 21019081))
+            || id_4879(id_4880("몹싯樟鉉㯭", -1657912899, Integer.rotateLeft(-1951684055, 8), 21019081))
             || id_4879("playhw");
     }
 
@@ -79,12 +67,12 @@ public final class Cls_238 implements Cls_412 {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_4894() || id_4881() || Cls_288();
+            return id_0625() || id_4882() || id_4889();
         }
     }
 
     public static boolean id_4879(String var0) {
-        return id_4895().toLowerCase().contains(var0.toLowerCase());
+        return id_4904().toLowerCase().contains(var0.toLowerCase());
     }
 
     private static String id_4896(String var0, boolean var1) {
@@ -94,27 +82,27 @@ public final class Cls_238 implements Cls_412 {
 
         var0 = var0.replace("-", "");
         ArrayList<Cls_215> var2 = new ArrayList<>();
-        String[] var13 = new String[id_4897(184549376, 9)];
+        String[] var13 = new String[Integer.rotateLeft(184549376, 9)];
         var13[0] = "legacy";
         var13[1] = "bars";
         var13[2] = "world";
         var13[3] = "best";
-        var13[4] = id_4880("ℶ奺\uf18d\u09d3ꁴ", id_4898(-1908685227) ^ 1050154398, -1727141678, -425190538);
+        var13[4] = id_4880("ℶ奺\uf18d\u09d3ꁴ", Integer.reverse(-1908685227) ^ 1050154398, -1727141678, -425190538);
         var13[5] = "time";
         var13[6] = "shine";
         var13[7] = "sky";
         var13[8] = "lands";
-        var13[9] = id_4880("쿹랥Ὑ\ue705", id_4899(-1240969335) ^ 1556170258, -1233445155, -425190538);
+        var13[9] = id_4880("쿹랥Ὑ\ue705", Integer.reverse(-1240969335) ^ 1556170258, -1233445155, -425190538);
         var13[10] = "trainer";
         var13[11] = "server";
         var13[12] = "blaze";
-        var13[id_4900(925208745) ^ -1794530079] = "mine";
-        var13[14] = id_4880("Ⴗ棥쀋㡋", id_4901(1858160569, 28), 399972655, -425190538);
+        var13[Integer.reverse(925208745) ^ -1794530079] = "mine";
+        var13[14] = id_4880("Ⴗ棥쀋㡋", Integer.rotateLeft(1858160569, 28), 399972655, -425190538);
         var13[15] = "cube";
         var13[16] = "grief";
         var13[17] = "craft";
         var13[18] = id_4880(
-            "ɾ稴틝⪝", -1713242597, -1906215473, id_4902(-1180039459, 2)
+            "ɾ稴틝⪝", -1713242597, -1906215473, Integer.rotateLeft(-1180039459, 2)
         );
         var13[19] = "force";
         var13[20] = "project";
@@ -161,48 +149,8 @@ public final class Cls_238 implements Cls_412 {
         } else {
             return mc.player != null && mc.player.networkHandler.getServerInfo() != null
                 ? mc.player.networkHandler.getServerInfo().address
-                : id_4880("\udde0ꖫൟ\uf500岺②", -1947631799, id_4905(1211209029, 23), 614101335);
+                : id_4880("\udde0ꖫൟ\uf500岺②", -1947631799, Integer.rotateLeft(1211209029, 23), 614101335);
         }
-    }
-
-    private static boolean id_4876() {
-        return id_0625();
-    }
-
-    private static boolean id_4906(String var0) {
-        return id_4879(var0);
-    }
-
-    private static String id_4907(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static boolean id_4877() {
-        return id_4908();
-    }
-
-    private static int id_4905(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_4895() {
-        return id_4904();
-    }
-
-    private static boolean id_3549(String var0) {
-        return id_4879(var0);
-    }
-
-    private static void id_4886() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_4909(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_4897(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 
     public static boolean id_4910() {
@@ -226,46 +174,6 @@ public final class Cls_238 implements Cls_412 {
         }
     }
 
-    private static String id_4911(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static String[] xhk01gxslx(String var0) {
-        return var0.split("\u0007\u000f", -1);
-    }
-
-    private static int id_4902(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_4912(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static String id_4913(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static int id_4900(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_4914(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static int id_4901(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_4915(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static boolean id_4894() {
-        return id_0625();
-    }
-
     private static Cls_215 id_4884(String var0) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -275,27 +183,11 @@ public final class Cls_238 implements Cls_412 {
     }
 
     public static boolean id_0625() {
-        return id_4879("funtime") || id_4916("playft");
+        return id_4879("funtime") || id_4879("playft");
     }
 
     public static boolean id_4908() {
-        return id_4906("spooky");
-    }
-
-    private static boolean Cls_288() {
-        return id_4889();
-    }
-
-    private static String id_4917(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static String id_4918(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static int id_4888(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
+        return id_4879("spooky");
     }
 
     public static String id_1029(boolean var0) {
@@ -309,17 +201,13 @@ public final class Cls_238 implements Cls_412 {
             return id_4896(var2[0], var0);
         } else {
             return var1.contains(":")
-                ? var1.split(id_4880("ຣ", 2054191, id_4909(1748728561, 26), 1346074502))[0]
+                ? var1.split(id_4880("ຣ", 2054191, Integer.rotateLeft(1748728561, 26), 1346074502))[0]
                 : var1;
         }
     }
 
-    private static String id_0552(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
     public static boolean id_4903() {
-        return id_3549("saturn");
+        return id_4879("saturn");
     }
 
     public static boolean id_4882() {
@@ -329,14 +217,6 @@ public final class Cls_238 implements Cls_412 {
         }
 
         return var4 != 0;
-    }
-
-    private static String id_2479(String var0, int var1, int var2, int var3) {
-        return id_4880(var0, var1, var2, var3);
-    }
-
-    private static boolean Cls_808() {
-        return id_4889();
     }
 
     private static String id_4880(String var0, int var1, int var2, int var3) {
@@ -354,23 +234,11 @@ public final class Cls_238 implements Cls_412 {
         return new String(var4);
     }
 
-    private static int id_4899(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_4898(int var0) {
-        return Integer.reverse(var0);
-    }
-
     public static void id_4919(int var0) {
         id_4869 = var0;
     }
 
     public static void id_4920(boolean var0) {
         id_3784 = (boolean)var0;
-    }
-
-    private static boolean id_4916(String var0) {
-        return id_4879(var0);
     }
 }

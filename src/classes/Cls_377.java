@@ -31,8 +31,4 @@ public final class Cls_377 {
     public void unsubscribe() {
         this.id_6465.run();
     }
-
-    private static String[] xl8344ciwckyvi(String var0) {
-        return var0.split("\u0002\u0019", -1);
-    }
 }

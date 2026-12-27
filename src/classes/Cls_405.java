@@ -119,14 +119,10 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
         return blendColors(var2, var3, var8);
     }
 
-    private static int eykdfcqaqybq0z(int var0) {
-        return Integer.reverse(var0);
-    }
-
     private static int blendColors(int var0, int var1, float var2) {
         int var3 = var0 >> 24 & 255;
         int var4 = var0 >> 16 & 255;
-        int var5 = var0 >> (8) & (zb1yvv9f7(509502063) ^ -163153273);
+        int var5 = var0 >> (8) & (Integer.reverse(509502063) ^ -163153273);
         int var6 = var0 & 255;
         int var7 = var1 >> (24) & 255;
         int var8 = var1 >> 16 & 255;
@@ -137,10 +133,6 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
         int var13 = (int)(var5 + (var9 - var5) * var2);
         int var14 = (int)(var6 + (var10 - var6) * var2);
         return var11 << 24 | var12 << (16) | var13 << 8 | var14;
-    }
-
-    private static int fvhji901yit(float var0) {
-        return Math.round(var0);
     }
 
     private boolean shouldRender(HatModule var1, PlayerEntityRenderState var2) {
@@ -164,7 +156,7 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
 
     private static int withAlpha(int var0, float var1) {
         int var2 = MathHelper.clamp(
-            fvhji901yit((var0 >>> 24 & (eykdfcqaqybq0z(837638372) ^ 656062323)) * MathHelper.clamp(var1, 0.0F, 1.0F)),
+            Math.round((var0 >>> 24 & (Integer.reverse(837638372) ^ 656062323)) * MathHelper.clamp(var1, 0.0F, 1.0F)),
             0,
             255
         );
@@ -181,22 +173,5 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
         int var8 = var5 & (255);
         int var9 = var5 >> 24 & (255);
         var0.vertex(var1, var2, var3, var4).color(var6, var7, var8, var9);
-    }
-
-    private static int zb1yvv9f7(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String[] eyp40qcsh(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

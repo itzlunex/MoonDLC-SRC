@@ -106,18 +106,6 @@ public class SkyShaderModule extends ModuleBase {
         this.id_2533 = -1L;
     }
 
-    private static Cls_743 id_2537(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static String id_2538(String var0, int var1, int var2, int var3) {
-        return id_2539(var0, var1, var2, var3);
-    }
-
-    private static boolean id_2540(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
     private static void id_2545(ShaderProgram var0, String var1, float var2) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -130,7 +118,7 @@ public class SkyShaderModule extends ModuleBase {
 
     private static void id_2546(ShaderProgram var0, String var1, float var2, float var3, float var4) {
         if (var0.getUniform(var1) != null) {
-            id_2547(var0, var1).set(var2, var3, var4);
+            var0.getUniform(var1).set(var2, var3, var4);
         }
     }
 
@@ -170,12 +158,8 @@ public class SkyShaderModule extends ModuleBase {
         }
     }
 
-    private static String id_2551(Cls_743 var0) {
-        return var0.getName();
-    }
-
     private boolean id_2512() {
-        return this.id_2499.id_0343() == this.id_2506 || id_2537(this.id_2499) == this.id_2507 || id_2552(this.id_2499) == this.Cls_360 || this.id_2499.id_0343() == this.id_1394;
+        return this.id_2499.id_0343() == this.id_2506 || this.id_2499.id_0343() == this.id_2507 || this.id_2499.id_0343() == this.Cls_360 || this.id_2499.id_0343() == this.id_1394;
     }
 
     public static SkyShaderModule id_2553() {
@@ -194,10 +178,10 @@ public class SkyShaderModule extends ModuleBase {
     private ShaderProgramKey id_2554() {
         ShaderProgramKey var1 = null;
 
-        if (id_2556(this.id_2499) != this.id_2506) {
+        if (this.id_2499.id_0343() != this.id_2506) {
             if (this.id_2499.id_0343() == this.id_2507) {
                 var1 = id_2531;
-            } else if (id_2555(this.id_2499) != this.id_1394) {
+            } else if (this.id_2499.id_0343() != this.id_1394) {
                 var1 = id_0343;
             } else {
                 var1 = Cls_724;
@@ -210,15 +194,15 @@ public class SkyShaderModule extends ModuleBase {
     }
 
     private ShaderProgramKey id_2557() {
-        if (id_1281(this.id_2499) == null) {
+        if (this.id_2499.id_0343() == null) {
             return id_2515;
         }
 
-        String var1 = id_2551(this.id_2499.id_0343());
+        String var1 = this.id_2499.id_0343().getName();
         int var2 = -1;
         switch (var1.hashCode()) {
             case -2073142414:
-                if (id_2540(var1, "Caustic")) {
+                if (var1.equals("Caustic")) {
                     var2 = 0;
                 }
                 break;
@@ -238,17 +222,17 @@ public class SkyShaderModule extends ModuleBase {
                 }
                 break;
             case -959053505:
-                if (id_2558(var1, "BlackHole")) {
+                if (var1.equals("BlackHole")) {
                     var2 = 4;
                 }
                 break;
             case 80204865:
-                if (var1.equals(id_2539("괠붬谬鍀\ue3d4", id_2559(312585484) ^ -1570999729, -448548845, -1665532415))) {
+                if (var1.equals(id_2539("괠붬谬鍀\ue3d4", Integer.reverse(312585484) ^ -1570999729, -448548845, -1665532415))) {
                     var2 = 7;
                 }
                 break;
             case 1381026029:
-                if (var1.equals(id_0911("뎫ꌧ銧跋id_2560\uece6\udc16쾁", id_2561(1635364790, 3), 135341101, -1665532415))) {
+                if (var1.equals(id_2539("뎫ꌧ銧跋id_2560\uece6\udc16쾁", Integer.rotateLeft(1635364790, 3), 135341101, -1665532415))) {
                     var2 = 3;
                 }
                 break;
@@ -343,63 +327,6 @@ public class SkyShaderModule extends ModuleBase {
         RenderSystem.depthFunc(515);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.setProjectionMatrix(var0, ProjectionType.PERSPECTIVE);
-    }
-
-    private static String[] g7ackolgy(String var0) {
-        return var0.split("\u0006\u001b", -1);
-    }
-
-    private static Cls_743 id_2552(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static String id_0911(String var0, int var1, int var2, int var3) {
-        return id_2539(var0, var1, var2, var3);
-    }
-
-    private static String[] id_2544(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static int id_2561(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static Cls_743 id_1281(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static String id_2564(String var0, int var1, int var2, int var3) {
-        return id_2539(var0, var1, var2, var3);
-    }
-
-    private static int id_2559(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static Cls_743 id_2555(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static Cls_743 id_2556(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static boolean id_2558(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static GlUniform id_2547(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
     }
 
     private static String id_2539(String var0, int var1, int var2, int var3) {

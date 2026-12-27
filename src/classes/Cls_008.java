@@ -494,10 +494,6 @@ public class Cls_008 extends Cls_797 implements Cls_412 {
         this.id_0206 = -1;
     }
 
-    private static String[] p2bv4d2e8dg2(String var0) {
-        return var0.split("\u0003\u001a", -1);
-    }
-
     private void id_0243() {
         this.id_0198 = this.id_0199;
         StringBuilder var1 = new StringBuilder();

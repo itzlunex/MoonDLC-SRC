@@ -33,8 +33,8 @@ public class NoClipModule extends ModuleBase {
             double var1 = mc.player.getX();
             double var3 = mc.player.getY();
             double var5 = mc.player.getZ();
-            float var7 = id_10733(mc.player);
-            float var8 = id_10734(mc.player);
+            float var7 = mc.player.getYaw();
+            float var8 = mc.player.getPitch();
             mc.player
                 .networkHandler
                 .sendPacket(
@@ -48,7 +48,7 @@ public class NoClipModule extends ModuleBase {
                         false
                     )
                 );
-            mc.player.networkHandler.sendPacket(new Full(var1, var3, var5, var7, var8, id_0300(mc.player), false));
+            mc.player.networkHandler.sendPacket(new Full(var1, var3, var5, var7, var8, mc.player.isOnGround(), false));
         }
 
         if (mc.player != null && mc.player.networkHandler != null && !this.id_8163.isEmpty()) {
@@ -68,18 +68,6 @@ public class NoClipModule extends ModuleBase {
         }
     }
 
-    private static float id_10733(ClientPlayerEntity var0) {
-        return var0.getYaw();
-    }
-
-    private static float id_10734(ClientPlayerEntity var0) {
-        return var0.getPitch();
-    }
-
-    private static String[] id_10736(String var0) {
-        return var0.split("\u0006\u001c", -1);
-    }
-
     private void Cls_316(Cls_729 var1) {
         if (mc.player != null) {
             Packet var2 = var1.id_2280();
@@ -88,10 +76,6 @@ public class NoClipModule extends ModuleBase {
                 var1.id_4322();
             }
         }
-    }
-
-    private static boolean id_0300(ClientPlayerEntity var0) {
-        return var0.isOnGround();
     }
 
     private void id_5186(Cls_024 var1) {
@@ -146,9 +130,5 @@ public class NoClipModule extends ModuleBase {
 
     private static void id_0725(Cls_301 var0) {
         var0.id_4322();
-    }
-
-    private static String[] nxryv4u1zbon(String var0) {
-        return var0.split("\u0007\u001a", -1);
     }
 }

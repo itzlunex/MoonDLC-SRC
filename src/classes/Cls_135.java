@@ -55,8 +55,8 @@ public final class Cls_135 {
                     float var19 = var3 - var17 + var17 * var13;
                     int var20 = Math.round(var5.getAlpha() / 255.0F * (1.0F - var13) * 255.0F);
                     int var21 = Math.round(var5.getAlpha() / 255.0F * var13 * 255.0F);
-                    Color var22 = new Color(var5.getRed(), var5.getGreen(), var5.getBlue(), id_1906(var20));
-                    Color var23 = new Color(var5.getRed(), var5.getGreen(), var5.getBlue(), id_1906(var21));
+                    Color var22 = new Color(var5.getRed(), var5.getGreen(), var5.getBlue(), Math.max(0, Math.min(255, var20)));
+                    Color var23 = new Color(var5.getRed(), var5.getGreen(), var5.getBlue(), Math.max(0, Math.min(255, var21)));
                     if (var12 != 0) {
                         this.id_2734(var1, var12, var26, var18, var4, var22);
                     }
@@ -104,10 +104,6 @@ public final class Cls_135 {
         }
     }
 
-    private static int id_1906(int var0) {
-        return Math.max(0, Math.min(255, var0));
-    }
-
     public float id_2738(float var1) {
         float var2 = 0.0F;
         int var3 = 4 - Math.max(this.id_2727, this.id_2728);
@@ -131,18 +127,5 @@ public final class Cls_135 {
         float var4 = var1 != 0 ? this.id_2720.id_2741(String.valueOf(var1), var3) : 0.0F;
         float var5 = var2 != 0 ? this.id_2720.id_2741(String.valueOf(var2), var3) : 0.0F;
         return Math.max(var4, var5);
-    }
-
-    private static String[] pokxwouf1yr6pw(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

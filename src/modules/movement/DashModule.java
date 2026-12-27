@@ -65,10 +65,6 @@ public final class DashModule extends ModuleBase {
         }
     }
 
-    private static void id_0728() {
-        Cls_834.id_0022();
-    }
-
     private void id_5331(Cls_021 var1) {
         if (mc.player != null && !mc.options.hudHidden) {
             float var2 = MathHelper.clamp(var1.Cls_077(), 0.0F, 1.0F);
@@ -93,13 +89,9 @@ public final class DashModule extends ModuleBase {
         }
     }
 
-    private static boolean id_6770() {
-        return Cls_834.id_0021();
-    }
-
     private void id_6767() {
-        if (!id_6770()) {
-            id_0728();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         this.id_6760 = 0;
@@ -112,10 +104,6 @@ public final class DashModule extends ModuleBase {
 
     private void id_6764(Cls_024 var1) {
         this.id_6768();
-    }
-
-    private static String[] ow8y1ehn8kvp(String var0) {
-        return var0.split("\u0005\u0015", -1);
     }
 
     public static float id_6771() {

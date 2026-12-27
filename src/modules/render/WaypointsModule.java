@@ -53,16 +53,6 @@ public class WaypointsModule extends ModuleBase {
         id_2479 = this;
     }
 
-    private static String id_2489(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1997238094 ^ var2 ^ var5 * 1749673041 ^ IgnoreEntityModule, 25) ^ id_2487);
-        }
-
-        return new String(var4);
-    }
-
     public static WaypointsModule id_2490() {
         return id_2479;
     }
@@ -187,19 +177,6 @@ public class WaypointsModule extends ModuleBase {
 
         RenderSystem.disableBlend();
         var1.pop();
-    }
-
-    private static String[] id_2497(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private void Cls_214(MatrixStack var1, float var2, float var3, float var4, float var5, Cls_349 var6) {

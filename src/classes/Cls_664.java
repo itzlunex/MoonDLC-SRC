@@ -45,8 +45,4 @@ public final class Cls_664 {
     public float minX() {
         return this.id_2075;
     }
-
-    private static String[] yetggms8imy(String var0) {
-        return var0.split("\u0001\u0010", -1);
-    }
 }

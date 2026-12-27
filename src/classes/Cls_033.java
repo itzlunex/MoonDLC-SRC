@@ -67,8 +67,4 @@ public class Cls_033 {
             var3.printStackTrace();
         }
     }
-
-    private static String[] n981j5ch2mw9o(String var0) {
-        return var0.split("\u0003\u0011", -1);
-    }
 }

@@ -287,13 +287,6 @@ public final class Cls_358 implements Cls_172 {
         }
     }
 
-    private static float id_6294(float var0, float var1, float var2, float var3, float var4) {
-        float var5 = 1.0F - var0;
-        float var6 = var0 * var0;
-        float var7 = var5 * var5;
-        return var7 * var5 * var1 + 3.0F * var7 * var0 * var2 + 3.0F * var5 * var6 * var3 + var6 * var0 * var4;
-    }
-
     private static void id_6292(float var0, float var1, float var2, float var3, boolean var4) {
         BufferBuilder var5 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
         float var7 = var4 ? 0.0F : 1.0F;
@@ -425,10 +418,6 @@ public final class Cls_358 implements Cls_172 {
         id_4176();
         RenderSystem.setShaderTexture(0, 0);
         var0.pop();
-    }
-
-    private static SimpleFramebuffer id_6282() {
-        return new SimpleFramebuffer(1920, 1024, false);
     }
 
     public static void id_2237(MatrixStack var0, float var1, float var2, float var3, float var4, Cls_549 var5, Cls_168 var6) {
@@ -622,13 +611,6 @@ public final class Cls_358 implements Cls_172 {
         id_4176();
         RenderSystem.setShaderTexture(0, 0);
         var0.pop();
-        RenderSystem.disableBlend();
-    }
-
-    private static void id_6306(MatrixStack var0, Identifier var1, float var2, float var3, float var4, Cls_549 var5, Cls_259 var6) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        id_6288(var0, var1, var2, var3, var4, var4, var5, var6, 0.625F, 0.125F, 0.75F, 0.25F);
         RenderSystem.disableBlend();
     }
 

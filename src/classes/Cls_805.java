@@ -49,18 +49,6 @@ public final class Cls_805 {
     public Cls_805() {
     }
 
-    private static int id_10354(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static GlUniform id_2821(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
-    private static GlUniform id_7324(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
     public void id_8792(Entry var1, float var2, float var3, float var4, float var5, float var6, float var7, boolean var8, int var9, Cls_349 var10, Cls_833 var11) {
         if (this.id_11402 != null && var9 > 0) {
             MinecraftClient var12 = MinecraftClient.getInstance();
@@ -123,18 +111,6 @@ public final class Cls_805 {
         }
     }
 
-    private static String Cls_078(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static String id_0864(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static String id_4808(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
     public Cls_243 Cls_081(Entry var1, float var2, float var3, float var4, Vec3d var5) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -188,22 +164,6 @@ public final class Cls_805 {
         }
     }
 
-    private static float id_7436(Cls_349 var0) {
-        return var0.id_0352();
-    }
-
-    private static String id_0548(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static GlUniform id_0536(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
-    private static int id_7992(int var0) {
-        return Integer.reverse(var0);
-    }
-
     public boolean id_8003(Vector2f var1) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -213,10 +173,6 @@ public final class Cls_805 {
                 && !Float.isNaN(var1.x)
                 && !Float.isNaN(var1.y);
         }
-    }
-
-    private static void id_10069(GlUniform var0, int var1) {
-        var0.set(var1);
     }
 
     public void id_8741(MatrixStack var1, PlayerEntityModel var2, Cls_833 var3) {
@@ -329,14 +285,6 @@ public final class Cls_805 {
         var2 = Math.max(1.0F, MinecraftClient.getInstance().getWindow().getScaledHeight());
         var3 = MathHelper.clamp(1.0F - var1.y / var2, 0.0F, 1.0F);
         return var3;
-    }
-
-    private static String[] id_9292(String var0) {
-        return var0.split("\u0002\u0016", -1);
-    }
-
-    private static int id_5489(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 
     public void id_11416(MatrixStack var1, ModelPart var2, int var3, boolean var4, float var5) {
@@ -597,7 +545,7 @@ public final class Cls_805 {
                     }
                 }
 
-                var2 = var4.isEmpty() ? List.of() : id_11425(var4);
+                var2 = var4.isEmpty() ? List.of() : List.copyOf(var4);
             } else {
                 var2 = List.of();
             }
@@ -665,73 +613,57 @@ public final class Cls_805 {
 
     public void id_11404(ShaderProgram var1, Cls_349 var2, Cls_833 var3) {
         if (!Cls_834.id_0021()) {
-            id_2997();
+            Cls_834.id_0022();
             throw null;
         }
 
         if (var1 != null) {
             if (var1.getUniform("TintColor") != null) {
-                id_7324(var1, "TintColor")
+                var1.getUniform("TintColor")
                     .set(
-                        Cls_301(var2) / 255.0F,
+                        var2.id_0349() / 255.0F,
                         var2.id_0325() / 255.0F,
                         var2.id_0352() / 255.0F
                     );
             }
 
             if (var1.getUniform("TintStrength") != null) {
-                id_0536(var1, id_0864("ኛໍ椗䖪ꇠ鱼", -1780644637, id_10354(-1923106407, 23), -1820322307).concat("rength"))
+                var1.getUniform(Cls_268("ኛໍ椗䖪ꇠ鱼", -1780644637, Integer.rotateLeft(-1923106407, 23), -1820322307).concat("rength"))
                     .set(var3.id_11428());
             }
 
-            if (id_11429(
-                    var1,
-                    Cls_078(
-                        "\ue983\uf5d5鈏뺲嫤杠Δ‹챖\ue890\uf530",
-                        id_0185(1018211768, 22),
-                        -2048188643,
-                        -1820322307
-                    )
-                )
+            if (var1.getUniform(Cls_268("\ue983\uf5d5鈏뺲嫤杠Δ‹챖\ue890\uf530", Integer.rotateLeft(1018211768, 22), -2048188643, -1820322307))
                 != null) {
                 var1.getUniform("TintOpacity").set(var3.id_11430());
             }
 
             if (var3.id_11408()) {
                 if (var1.getUniform(
-                        Cls_268("岆䃐✉\u0ba6", id_11431(1913382855, 4), 334446625, -1820322307)
+                        Cls_268("岆䃐✉\u0ba6", Integer.rotateLeft(1913382855, 4), 334446625, -1820322307)
                     )
                     != null) {
-                    id_11432(var1, Cls_268("釿趩\uea70웟", -942493269, 1229899319, id_11396(1879228338, 27)))
+                    var1.getUniform(Cls_268("釿趩\uea70웟", -942493269, 1229899319, Integer.rotateLeft(1879228338, 27)))
                         .set((float)(System.nanoTime() / 1.0E9) * var3.id_11433());
                 }
 
-                if (Cls_040(var1, "Distortion") != null) {
-                    id_11434(var1.getUniform("Distortion"), var3.id_9088());
+                if (var1.getUniform("Distortion") != null) {
+                    var1.getUniform("Distortion").set(var3.id_9088());
                 }
             }
 
             if (var3.id_11409()) {
                 if (var1.getUniform("Time") != null) {
-                    id_8653(
-                        var1.getUniform(
-                            Cls_268("헳즥깼苓", id_11435(-1298117436) ^ 195549672, 1884135413, -1820322307)
-                        ),
-                        (float)(System.nanoTime() / 1.0E9)
-                    );
+                    var1.getUniform(
+                            Cls_268("헳즥깼苓", Integer.reverse(-1298117436) ^ 195549672, 1884135413, -1820322307)
+                        ).set((float)(System.nanoTime() / 1.0E9));
                 }
 
                 if (var1.getUniform("BlurSize") != null) {
-                    var1.getUniform("BlurSize").set(id_11436(var3));
+                    var1.getUniform("BlurSize").set(var3.id_11447());
                 }
 
                 if (var1.getUniform(
-                        id_4808(
-                            "\u1af3id_11437慱䷂ꦼ鐅\uf0f7퍅㼦᯼",
-                            -34716651,
-                            id_5489(-1613719452, 28),
-                            -1820322307
-                        )
+                        Cls_268("\u1af3id_11437慱䷂ꦼ鐅\uf0f7퍅㼦᯼", -34716651, Integer.rotateLeft(-1613719452, 28), -1820322307)
                     )
                     != null) {
                     var1.getUniform("Refraction").set(var3.Cls_211());
@@ -739,13 +671,13 @@ public final class Cls_805 {
 
                 if (var1.getUniform("Brightness") != null) {
                     var1.getUniform(
-                            Cls_268("id_11438᪭絫凂떠蠇\uecf8콜⌮ߴ", 1583925007, -1234200074, id_11439(-1550106924) ^ -1191392200)
+                            Cls_268("id_11438᪭絫凂떠蠇\uecf8콜⌮ߴ", 1583925007, -1234200074, Integer.reverse(-1550106924) ^ -1191392200)
                         )
                         .set(var3.id_11440());
                 }
 
                 if (var1.getUniform("EnableChromatic") != null) {
-                    id_10069(id_2821(var1, "EnableChromatic"), id_11441(var3) ? 1 : 0);
+                    var1.getUniform("EnableChromatic").set(var3.id_11449() ? 1 : 0);
                 }
             }
 
@@ -756,12 +688,12 @@ public final class Cls_805 {
                         .set(
                             var4.id_0349() / 255.0F,
                             var4.id_0325() / 255.0F,
-                            id_7436(var4) / 255.0F
+                            var4.id_0352() / 255.0F
                         );
                 }
 
                 if (var1.getUniform(
-                        Cls_268("㹧∲䗭楎购낺푸", id_7992(631545353) ^ -1686477449, -284189040, -1820322307).concat("tensity")
+                        Cls_268("㹧∲䗭楎购낺푸", Integer.reverse(631545353) ^ -1686477449, -284189040, -1820322307).concat("tensity")
                     )
                     != null) {
                     var1.getUniform("SmokeIntensity").set(var3.id_11442());
@@ -816,50 +748,6 @@ public final class Cls_805 {
         return var2 << (16) ^ var4 & (65535L);
     }
 
-    private static int id_11396(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static List id_11425(Collection var0) {
-        return List.copyOf(var0);
-    }
-
-    private static GlUniform Cls_040(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
-    private static int id_0185(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_11444(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static int id_11435(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_11445(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static String id_11446(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static float Cls_301(Cls_349 var0) {
-        return var0.id_0349();
-    }
-
-    private static int id_11431(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static GlUniform id_11432(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
     private static String Cls_268(String var0, int var1, int var2, int var3) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -880,50 +768,5 @@ public final class Cls_805 {
         } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    private static void id_2997() {
-        Cls_834.id_0022();
-    }
-
-    private static void id_11434(GlUniform var0, float var1) {
-        var0.set(var1);
-    }
-
-    private static void id_8653(GlUniform var0, float var1) {
-        var0.set(var1);
-    }
-
-    private static float id_11436(Cls_833 var0) {
-        return var0.id_11447();
-    }
-
-    private static GlUniform id_11429(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
-    private static String[] ywsq8y3v(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String id_11448(String var0, int var1, int var2, int var3) {
-        return Cls_268(var0, var1, var2, var3);
-    }
-
-    private static boolean id_11441(Cls_833 var0) {
-        return var0.id_11449();
-    }
-
-    private static int id_11439(int var0) {
-        return Integer.reverse(var0);
     }
 }

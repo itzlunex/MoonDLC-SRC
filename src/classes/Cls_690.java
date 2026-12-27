@@ -19,10 +19,6 @@ public final class Cls_690 {
         return this.id_6037;
     }
 
-    private static void id_6539(Cls_690 var0, int var1) {
-        var0.id_10300(var1);
-    }
-
     public double id_2082(int var1) {
         return this.id_10297[var1];
     }
@@ -35,25 +31,12 @@ public final class Cls_690 {
         return this.id_9928[var1];
     }
 
-    private static String[] id_10301(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void id_10300(int var1) {
         int var2 = 0;
 
         if (var1 > this.StreamSpoofModule.length) {
             var2 = Math.max(var1, this.StreamSpoofModule.length * 2);
-            this.StreamSpoofModule = Cls_176(this.StreamSpoofModule, var2);
+            this.StreamSpoofModule = Arrays.copyOf(this.StreamSpoofModule, var2);
             this.id_10297 = Arrays.copyOf(this.id_10297, var2);
             this.id_9928 = Arrays.copyOf(this.id_9928, var2);
             return;
@@ -61,7 +44,7 @@ public final class Cls_690 {
     }
 
     public void id_2072(Vec3d var1) {
-        id_6539(this, this.id_6037 + 1);
+        this.id_10300(this.id_6037 + 1);
         this.StreamSpoofModule[this.id_6037] = var1.x;
         this.id_10297[this.id_6037] = var1.y;
         this.id_9928[this.id_6037] = var1.z;
@@ -70,9 +53,5 @@ public final class Cls_690 {
 
     public double id_2081(int var1) {
         return this.StreamSpoofModule[var1];
-    }
-
-    private static double[] Cls_176(double[] var0, int var1) {
-        return Arrays.copyOf(var0, var1);
     }
 }

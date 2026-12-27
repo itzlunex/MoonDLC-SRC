@@ -25,34 +25,18 @@ public class Cls_356 {
         float var1 = this.CrystalOptimizerModule * 0.017453292F;
         float var2 = -this.id_6259 * 0.017453292F;
         float var3 = MathHelper.cos(var2);
-        float var4 = id_5103(var2);
+        float var4 = MathHelper.sin(var2);
         float var5 = MathHelper.cos(var1);
-        float var6 = Cls_476(var1);
+        float var6 = MathHelper.sin(var1);
         return new Vec3d(var4 * var5, -var6, var3 * var5);
-    }
-
-    private static float Cls_476(float var0) {
-        return MathHelper.sin(var0);
-    }
-
-    private static float id_6266(Cls_356 var0, float var1, float var2, double var3) {
-        return var0.id_1890(var1, var2, var3);
     }
 
     public void id_3883(float var1) {
         this.CrystalOptimizerModule = var1;
     }
 
-    private static Cls_767 Cls_416() {
-        return Cls_767.id_6267();
-    }
-
     public void id_6268(float var1) {
         this.id_6259 = var1;
-    }
-
-    private static float id_5103(float var0) {
-        return MathHelper.sin(var0);
     }
 
     private float id_1890(float var1, float var2, double var3) {
@@ -66,8 +50,8 @@ public class Cls_356 {
 
     public Cls_356 id_6269() {
         double var1 = Cls_009.id_0282();
-        Cls_356 var3 = Cls_416().id_0563();
-        float var4 = id_6266(this, this.id_6259, var3.id_6259, var1);
+        Cls_356 var3 = Cls_767.id_6267().id_0563();
+        float var4 = this.id_1890(this.id_6259, var3.id_6259, var1);
         float var5 = this.id_1890(this.CrystalOptimizerModule, var3.CrystalOptimizerModule, var1);
         return new Cls_356(
             var4,
@@ -82,14 +66,6 @@ public class Cls_356 {
     }
 
     public Cls_356 Cls_765(Cls_356 var1) {
-        return id_2334(this, var1);
-    }
-
-    private static String[] id_6272(String var0) {
-        return var0.split("\u0007\u0013", -1);
-    }
-
-    private static Cls_356 id_2334(Cls_356 var0, Cls_356 var1) {
-        return Cls_449.Cls_002(var0, var1);
+        return Cls_449.Cls_002(this, var1);
     }
 }

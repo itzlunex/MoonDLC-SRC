@@ -23,24 +23,8 @@ public class Cls_831 implements Cls_412 {
         Moondlc.getInstance().getEventManager().id_3618(this);
     }
 
-    private static Cls_177 id_2824() {
-        return id_7043.id_11348();
-    }
-
     private static Packet id_6442(int var0) {
         return new PlayerInteractItemC2SPacket(Hand.MAIN_HAND, var0, mc.player.getYaw(), mc.player.getPitch());
-    }
-
-    private static int id_0590(Cls_391 var0) {
-        return var0.id_5805();
-    }
-
-    private static String id_11354(String var0, int var1, int var2, int var3) {
-        return id_11640(var0, var1, var2, var3);
-    }
-
-    private static String[] id_7484(String var0) {
-        return var0.split("\u0002\u000e", -1);
     }
 
     private void id_11641() {
@@ -57,7 +41,7 @@ public class Cls_831 implements Cls_412 {
                     if (var4 > 1415916703) {
                         if (var4 > 1551929689) {
                             if (var4 == 1667680166) {
-                                Cls_391 var1 = id_6887();
+                                Cls_391 var1 = id_3873.id_11646();
                                 id_3873.id_5955(this.id_11637.Cls_649(), this.id_10539.id_5805());
                                 this.id_11642();
                                 var3 = -1498318693 + var2;
@@ -311,49 +295,15 @@ public class Cls_831 implements Cls_412 {
         this.id_11637 = null;
     }
 
-    private static String id_11640(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -1519810664) + var2 ^ var5 * 1561773321) ^ id_7375) + id_11639);
-        }
-
-        return new String(var4);
-    }
-
-    private static Cls_177 id_11644() {
-        return id_7043.id_11645();
-    }
-
-    private static ItemStack Cls_165(Cls_500 var0) {
-        return var0.Cls_184();
-    }
-
-    private static Cls_391 id_6887() {
-        return id_3873.id_11646();
-    }
-
-    private static String id_11647(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static Item id_10661(Cls_391 var0) {
-        return var0.id_8401();
-    }
-
     public void id_11648(Item var1) {
         if (mc.player != null && mc.world != null && mc.interactionManager != null && mc.currentScreen == null && !this.id_11636) {
-            Cls_177 var2 = id_11644().id_3377(id_2824());
+            Cls_177 var2 = id_7043.id_11645().id_3377(id_7043.id_11348());
             Cls_500 var3 = var2.Cls_378(var1);
             if (var3 == null) {
                 Moondlc.getInstance()
                     .getNotificationManager()
-                    .id_0118(Cls_754.id_0120, id_11647("Item SpeedModule", "t Found"), "You need to have " + var1.getName().getString() + " in your inventory");
-            } else if (!mc.player.getItemCooldownManager().isCoolingDown(Cls_165(var3))) {
+                    .id_0118(Cls_754.id_0120, "Item SpeedModule".concat("t Found"), "You need to have " + var1.getName().getString() + " in your inventory");
+            } else if (!mc.player.getItemCooldownManager().isCoolingDown(var3.Cls_184())) {
                 this.id_7852 = var1;
                 this.id_10539 = id_3873.id_11646();
                 this.id_11637 = var3;
@@ -361,26 +311,13 @@ public class Cls_831 implements Cls_412 {
                 this.id_0990 = Cls_662.id_9984;
                 this.id_8881.id_0237();
                 if (var3 instanceof Cls_391 var4) {
-                    if (id_10661(id_3873.id_11646()) != var1) {
+                    if (id_3873.id_11646().id_8401() != var1) {
                     }
                 } else if ((Object)var3 instanceof id_4772 var5) {
                     Cls_391 var6 = id_3873.id_11646();
-                    id_3873.id_5955(var5.Cls_649(), id_0590(var6));
+                    id_3873.id_5955(var5.Cls_649(), var6.id_5805());
                 }
             }
         }
-    }
-
-    private static String[] utfuaa9f2i9p7(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

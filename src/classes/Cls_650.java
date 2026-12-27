@@ -28,8 +28,4 @@ public class Cls_650 extends Cls_093 {
     public void id_6912(boolean var1) {
         this.id_1924(var1);
     }
-
-    private static String[] bank22v1so4(String var0) {
-        return var0.split("\u0007\u0019", -1);
-    }
 }

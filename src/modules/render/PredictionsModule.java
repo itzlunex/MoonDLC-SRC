@@ -64,9 +64,9 @@ public class PredictionsModule extends ModuleBase {
 
     private Vec3d id_11217(Entity var1, Vec3d var2) {
         Vec3d var3 = var2;
-        var3 = id_1283(var1)
+        var3 = var1.isTouchingWater()
             ? var3.multiply(0.8)
-            : id_10070(var3, 0.99);
+            : var3.multiply(0.99);
         if (!var1.hasNoGravity()) {
             var3 = var3.subtract(0.0, 0.03, 0.0);
         }
@@ -168,37 +168,6 @@ public class PredictionsModule extends ModuleBase {
         return !this.id_11691.id_0179();
     }
 
-    private static String[] id_11183(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Vec3d id_10070(Vec3d var0, double var1) {
-        return var0.multiply(var1);
-    }
-
-    private static String id_11697(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -1988552220) + var2 ^ var5 * -1331484375) ^ id_6185) + Cls_031);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] tn2x85h4q(String var0) {
-        return var0.split("\u0003\u0014", -1);
-    }
-
     private void id_10521(Entity var1, boolean var2, ItemStack var3, String var4, MatrixStack var5) {
         Cls_349 var6 = var2 && this.id_11691.id_0179() ? this.id_4839.id_0337() : Cls_312.AutoToolModule();
         Vec3d var7 = var1.getVelocity();
@@ -239,9 +208,5 @@ public class PredictionsModule extends ModuleBase {
 
             var10++;
         }
-    }
-
-    private static boolean id_1283(Entity var0) {
-        return var0.isTouchingWater();
     }
 }

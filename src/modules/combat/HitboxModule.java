@@ -125,18 +125,18 @@ public final class HitboxModule extends ModuleBase {
         this.id_3079();
         this.id_3080();
         this.id_3081();
-        id_3082(this);
-        Cls_021(this);
+        this.id_3086();
+        this.id_3113();
     }
 
     @Override
     public void nc() {
-        if (id_3083()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        id_3084(this);
-        id_3085(this);
+        this.id_3079();
+        this.id_3080();
         this.id_3081();
         this.id_3086();
         this.id_3064 = false;
@@ -203,24 +203,12 @@ public final class HitboxModule extends ModuleBase {
         }
     }
 
-    private static boolean id_3095(HitboxModule var0, LivingEntity var1) {
-        return var0.id_3087(var1);
-    }
-
     public float id_3096(Entity var1) {
-        return id_3098(this) && !this.id_3064 && var1 instanceof LivingEntity var2 && this.id_3087(var2) ? this.id_3099() : 0.0F;
+        return this.id_0007() && !this.id_3064 && var1 instanceof LivingEntity var2 && this.id_3087(var2) ? this.id_3099() : 0.0F;
     }
 
     public static HitboxModule id_3100() {
         return id_3025;
-    }
-
-    private static boolean id_3101(HitboxModule var0, LivingEntity var1) {
-        return var0.id_3102(var1);
-    }
-
-    private static void id_3082(HitboxModule var0) {
-        var0.id_3086();
     }
 
     private boolean id_0135() {
@@ -256,13 +244,13 @@ public final class HitboxModule extends ModuleBase {
     }
 
     public void id_3104(Entity var1) {
-        if (id_3105()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        if (Cls_680(this) && this.id_3032.id_0179() && var1 instanceof LivingEntity var2 && this.id_3088(var2)) {
+        if (this.id_0007() && this.id_3032.id_0179() && var1 instanceof LivingEntity var2 && this.id_3088(var2)) {
             this.id_3062 = var2;
-            this.id_3063 = System.currentTimeMillis() + Math.round(id_3106(this.id_3033) * 1000.0F);
+            this.id_3063 = System.currentTimeMillis() + Math.round(this.id_3033.id_0175() * 1000.0F);
         }
     }
 
@@ -275,14 +263,14 @@ public final class HitboxModule extends ModuleBase {
             throw null;
         }
 
-        if (var2 != null && this.id_0007() && !this.id_3035.id_0179() && var1 instanceof LivingEntity var4 && id_3108(this, var4)) {
+        if (var2 != null && this.id_0007() && !this.id_3035.id_0179() && var1 instanceof LivingEntity var4 && this.id_3087(var4)) {
             if (!this.id_3066) {
                 this.id_3066 = true;
                 this.id_1156 = 0.0F;
                 this.id_3065 = System.nanoTime();
             }
 
-            float var5 = this.id_3064 ? 0.0F : id_3109(this);
+            float var5 = this.id_3064 ? 0.0F : this.id_3099();
             this.id_3110(var5);
             return this.id_1156 <= 1.0E-4F ? var2 : id_3111(var2, this.id_1156);
         } else {
@@ -311,11 +299,11 @@ public final class HitboxModule extends ModuleBase {
     public boolean id_3114(Entity var1) {
         if (!this.id_0007() || !(mc.player != null && var1 instanceof LivingEntity var2) || this.id_3096(var2) <= 0.0F) {
             return false;
-        } else if (this.id_3058.id_0179() && id_3115(id_3116(mc.player), id_3117(var2)) > id_3118(this.id_3059.id_0175())) {
+        } else if (this.id_3058.id_0179() && id_3115(mc.player.getEyePos(), var2.getBoundingBox()) > MathHelper.square(this.id_3059.id_0175())) {
             return true;
         } else {
-            return this.id_3047.id_0179() && id_3101(this, var2)
-                ? this.id_3067 != var2 || !this.id_3070 || !this.id_3119(var2.getBoundingBox(), mc.player.getEyePos(), id_3120(this.id_3069, this.Cls_018), this.id_3052.id_0175())
+            return this.id_3047.id_0179() && this.id_3102(var2)
+                ? this.id_3067 != var2 || !this.id_3070 || !this.id_3119(var2.getBoundingBox(), mc.player.getEyePos(), id_3139(this.id_3069, this.Cls_018), this.id_3052.id_0175())
                 : false;
         }
     }
@@ -359,8 +347,8 @@ public final class HitboxModule extends ModuleBase {
     public void id_3121() {
         if (this.id_3061.id_0179()) {
             if (mc.player != null) {
-                id_3122(mc.player, Hand.MAIN_HAND);
-                Cls_514(mc.player);
+                mc.player.swingHand(Hand.MAIN_HAND);
+                mc.player.resetLastAttackedTicks();
             }
         }
     }
@@ -444,11 +432,11 @@ public final class HitboxModule extends ModuleBase {
         double var6 = var3 * var3;
 
         for (Entity var9 : mc.world.getEntities()) {
-            if (var9 instanceof LivingEntity var10 && id_3095(this, var10)) {
-                float var11 = id_3127(this, var10);
+            if (var9 instanceof LivingEntity var10 && this.id_3087(var10)) {
+                float var11 = this.id_3096(var10);
                 if (!(var11 <= 0.0F)) {
-                    Box var12 = Cls_074(var10);
-                    if (!id_3128(this, var12, var1, var2, var3) && this.id_3119(id_3129(var12, var11), var1, var2, var3)) {
+                    Box var12 = var10.getBoundingBox();
+                    if (!this.id_3119(var12, var1, var2, var3) && this.id_3119(id_3111(var12, (double)var11), var1, var2, var3)) {
                         double var13 = mc.player.squaredDistanceTo(var10);
                         if (var13 < var6) {
                             var6 = var13;
@@ -463,16 +451,13 @@ public final class HitboxModule extends ModuleBase {
     }
 
     private Vec3d id_3125(LivingEntity var1) {
-        Box var2 = id_3130(var1);
+        Box var2 = var1.getBoundingBox();
         float var3 = this.id_3096(var1);
-        Vec3d var4 = id_3131(mc.player);
+        Vec3d var4 = mc.player.getEyePos();
         Vec3d var5 = mc.player.getRotationVec(1.0F);
-        Vec3d var6 = var4.add(id_3132(var5, id_3133(this.id_3052)));
-        Vec3d var7 = id_1023(id_3134(var2, var3), var4, var6).orElse(var2.getCenter());
-        double var8 = id_3135(
-            0.2,
-            Math.min(var2.getLengthX(), var2.getLengthZ()) * 0.25
-        );
+        Vec3d var6 = var4.add(var5.multiply((double)this.id_3052.id_0175()));
+        Vec3d var7 = id_3111(var2, (double)var3).raycast(var4, var6).orElse(var2.getCenter());
+        double var8 = Math.min(0.2, Math.min(var2.getLengthX(), var2.getLengthZ()) * 0.25);
         Vec3d var10 = var7.add(var1.getVelocity().multiply(0.1));
         return new Vec3d(
             MathHelper.clamp(var10.x, var2.minX + var8, var2.maxX - var8),
@@ -639,133 +624,7 @@ public final class HitboxModule extends ModuleBase {
         this.id_3066 = false;
     }
 
-    private static boolean id_3098(HitboxModule var0) {
-        return var0.id_0007();
-    }
-
-    private static Vec3d id_3116(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
-    private static void id_3084(HitboxModule var0) {
-        var0.id_3079();
-    }
-
-    private static String id_3140(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1063210387) + id_3076 ^ Integer.reverse(var2 + var5 * -712361471), 5) - id_3077);
-        }
-
-        return new String(var4);
-    }
-
-    private static float id_3106(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Vec3d id_3120(float var0, float var1) {
-        return id_3139(var0, var1);
-    }
-
-    private static void Cls_021(HitboxModule var0) {
-        var0.id_3113();
-    }
-
-    private static void id_3085(HitboxModule var0) {
-        var0.id_3080();
-    }
-
-    private static boolean id_3108(HitboxModule var0, LivingEntity var1) {
-        return var0.id_3087(var1);
-    }
-
-    private static boolean id_3105() {
-        return Cls_834.id_0025();
-    }
-
-    private static float id_3118(float var0) {
-        return MathHelper.square(var0);
-    }
-
-    private static float id_3109(HitboxModule var0) {
-        return var0.id_3099();
-    }
-
-    private static Box id_3117(LivingEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static void id_3122(ClientPlayerEntity var0, Hand var1) {
-        var0.swingHand(var1);
-    }
-
-    private static boolean id_3083() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean Cls_680(HitboxModule var0) {
-        return var0.id_0007();
-    }
-
-    private static String[] id_3094(String var0) {
-        return var0.split("\u0006\u0018", -1);
-    }
-
-    private static double id_3135(double var0, double var2) {
-        return Math.min(var0, var2);
-    }
-
-    private static Box Cls_074(LivingEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static Box id_3134(Box var0, double var1) {
-        return id_3111(var0, var1);
-    }
-
-    private static Vec3d id_3132(Vec3d var0, double var1) {
-        return var0.multiply(var1);
-    }
-
-    private static float id_3133(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Vec3d id_3131(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
-    private static float id_3127(HitboxModule var0, Entity var1) {
-        return var0.id_3096(var1);
-    }
-
-    private static Box id_3129(Box var0, double var1) {
-        return id_3111(var0, var1);
-    }
-
-    private static void Cls_514(ClientPlayerEntity var0) {
-        var0.resetLastAttackedTicks();
-    }
-
-    private static Optional<Vec3d> id_1023(Box var0, Vec3d var1, Vec3d var2) {
-        return var0.raycast(var1, var2);
-    }
-
-    private static Box id_3130(LivingEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static boolean Cls_391(HitboxModule var0) {
-        return var0.id_0007();
-    }
-
-    private static boolean id_3128(HitboxModule var0, Box var1, Vec3d var2, Vec3d var3, double var4) {
-        return var0.id_3119(var1, var2, var3, var4);
-    }
-
     public boolean id_2800() {
-        return Cls_391(this) && this.id_3036.id_0179() && mc.targetedEntity instanceof LivingEntity var1 && this.id_3087(var1) && this.id_3102(var1);
+        return this.id_0007() && this.id_3036.id_0179() && mc.targetedEntity instanceof LivingEntity var1 && this.id_3087(var1) && this.id_3102(var1);
     }
 }

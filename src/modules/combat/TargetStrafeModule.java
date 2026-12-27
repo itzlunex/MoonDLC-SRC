@@ -50,18 +50,6 @@ public class TargetStrafeModule extends ModuleBase {
         this.id_0746 = 0;
     }
 
-    private static boolean id_7851(KeyBinding var0) {
-        return var0.isPressed();
-    }
-
-    private static int id_6992() {
-        return Cls_834.id_0661();
-    }
-
-    private static String[] mfz5ayw2jw(String var0) {
-        return var0.split("\u0004\u0019", -1);
-    }
-
     private LivingEntity id_7852() {
         return Cls_052.id_1118();
     }
@@ -73,25 +61,6 @@ public class TargetStrafeModule extends ModuleBase {
             new Vec3d(var1.x + var3, var2.y, var1.z + var3),
             new Vec3d(var1.x + var3, var2.y, var1.z - var3)
         };
-    }
-
-    private static boolean id_7854(KeyBinding var0) {
-        return var0.isPressed();
-    }
-
-    private static String id_7855(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1066724678) + var5 ^ id_4660, 18) ^ var2 + id_7849);
-        }
-
-        return new String(var4);
     }
 
     private int id_7856() {
@@ -188,12 +157,12 @@ public class TargetStrafeModule extends ModuleBase {
 
     private boolean id_3877() {
         int var6 = !mc.options.forwardKey.isPressed()
-                && !id_7851(mc.options.backKey)
+                && !mc.options.backKey.isPressed()
                 && !mc.options.leftKey.isPressed()
-                && !id_7854(mc.options.rightKey)
+                && !mc.options.rightKey.isPressed()
             ? 0
             : 1;
-        if (id_6992() == 0) {
+        if (Cls_834.id_0661() == 0) {
             var6 ^= 25163;
         }
 

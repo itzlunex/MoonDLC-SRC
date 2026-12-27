@@ -47,19 +47,11 @@ public class SwordReplaceModule extends ModuleBase {
         String var2 = var1.getName();
         CustomModelDataComponent var3 = (CustomModelDataComponent)this.id_10723.get(var2);
         if (var3 == null) {
-            var3 = new CustomModelDataComponent(List.of(), List.of(), Cls_348(var2), List.of());
+            var3 = new CustomModelDataComponent(List.of(), List.of(), List.of(var2), List.of());
             this.id_10723.put(var2, var3);
         }
 
         return var3;
-    }
-
-    private static String[] e3vlh34fva8s(String var0) {
-        return var0.split("\u0002\u001e", -1);
-    }
-
-    private static List Cls_348(Object var0) {
-        return List.of(var0);
     }
 
     public ItemStack id_7457(ItemStack var1) {
@@ -75,15 +67,5 @@ public class SwordReplaceModule extends ModuleBase {
         } else {
             return var1;
         }
-    }
-
-    private static String id_8704(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1477729833) + var5 ^ id_1476, 16) ^ var2 + id_10724);
-        }
-
-        return new String(var4);
     }
 }

@@ -67,16 +67,12 @@ public class ChestStealerModule extends ModuleBase {
 
     @Override
     public void nt() {
-        id_9161(this);
+        this.id_9164();
     }
 
     @Override
     public void nc() {
-        id_3884(this);
-    }
-
-    private static void id_9162(ChestStealerModule var0) {
-        var0.id_9164();
+        this.id_9164();
     }
 
     private boolean id_7669() {
@@ -86,10 +82,6 @@ public class ChestStealerModule extends ModuleBase {
         }
 
         return var5 != 0;
-    }
-
-    private static int id_7019(ItemStack var0) {
-        return var0.getMaxCount();
     }
 
     private boolean id_8874() {
@@ -109,8 +101,8 @@ public class ChestStealerModule extends ModuleBase {
         int var3 = var1.getRows() * (9);
 
         for (int var4 = var3; var4 < var1.slots.size(); var4++) {
-            ItemStack var5 = id_2946(var1, var4).getStack();
-            if (var5.isEmpty() || id_0238(var5, var2) && var5.getCount() < id_7019(var5)) {
+            ItemStack var5 = var1.getSlot(var4).getStack();
+            if (var5.isEmpty() || ItemStack.areItemsAndComponentsEqual(var5, var2) && var5.getCount() < var5.getMaxCount()) {
                 return true;
             }
         }
@@ -119,14 +111,14 @@ public class ChestStealerModule extends ModuleBase {
     }
 
     private void id_9166(GenericContainerScreenHandler var1, long var2) {
-        if (id_9167(this.id_9155)) {
+        if (this.id_9155.id_0179()) {
             if (this.id_9157 == 0L) {
                 this.id_9157 = var2;
             }
 
-            if (var2 - this.id_9157 >= Math.round(id_9168(this.id_8129))) {
+            if (var2 - this.id_9157 >= Math.round(this.id_8129.id_1840())) {
                 mc.player.closeHandledScreen();
-                id_9162(this);
+                this.id_9164();
             }
         }
     }
@@ -137,27 +129,27 @@ public class ChestStealerModule extends ModuleBase {
         } else if (this.id_9150.id_0328()) {
             return true;
         } else {
-            Item var2 = id_9169(var1);
+            Item var2 = var1.getItem();
             if (var2 instanceof SwordItem) {
-                return id_9170(this.id_9151);
+                return this.id_9151.id_0525();
             } else if (var2 instanceof ArmorItem) {
-                return id_9171(this.id_9152);
+                return this.id_9152.id_0525();
             } else if (var2 instanceof MiningToolItem) {
-                return id_9172(this.id_6640);
-            } else if (id_9173(var1).contains(DataComponentTypes.FOOD)) {
-                return id_3196(this.id_7297);
+                return this.id_6640.id_0525();
+            } else if (var1.getComponents().contains(DataComponentTypes.FOOD)) {
+                return this.id_7297.id_0525();
             } else if (var2 instanceof BlockItem) {
-                return id_9174(this.Cls_081);
+                return this.Cls_081.id_0525();
             } else if (var2 instanceof PotionItem) {
-                return id_9175(this.id_9153);
+                return this.id_9153.id_0525();
             } else {
                 return var2 != Items.ENDER_PEARL
                         && var2 != Items.TOTEM_OF_UNDYING
                         && var2 != Items.FIREWORK_ROCKET
                         && var2 != Items.GOLDEN_APPLE
                         && var2 != Items.ENCHANTED_GOLDEN_APPLE
-                    ? id_9176(this.id_9154)
-                    : Cls_656(this.id_7874);
+                    ? this.id_9154.id_0525()
+                    : this.id_7874.id_0525();
             }
         }
     }
@@ -237,93 +229,7 @@ public class ChestStealerModule extends ModuleBase {
     }
 
     private boolean id_9177(GenericContainerScreenHandler var1, int var2) {
-        ItemStack var3 = id_9178(var1.getSlot(var2));
-        return this.id_7568(var3) && (!this.id_8302.id_0179() || id_9179(this, var1, var3));
-    }
-
-    private static ComponentMap id_9173(ItemStack var0) {
-        return var0.getComponents();
-    }
-
-    private static boolean id_3196(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static Item id_9169(ItemStack var0) {
-        return var0.getItem();
-    }
-
-    private static boolean id_9174(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_9175(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static void id_9161(ChestStealerModule var0) {
-        var0.id_9164();
-    }
-
-    private static void id_3884(ChestStealerModule var0) {
-        var0.id_9164();
-    }
-
-    private static boolean id_9171(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_9176(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean Cls_656(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static String id_9180(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1340785058) + id_9160 ^ Integer.reverse(var2 + var5 * -1038427745), 9) - id_6212);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_9170(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_9172(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static ItemStack id_9178(Slot var0) {
-        return var0.getStack();
-    }
-
-    private static String[] id_9165(String var0) {
-        return var0.split("\b\u0010", -1);
-    }
-
-    private static boolean id_9167(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean id_9179(ChestStealerModule var0, GenericContainerScreenHandler var1, ItemStack var2) {
-        return var0.id_0299(var1, var2);
-    }
-
-    private static boolean id_0238(ItemStack var0, ItemStack var1) {
-        return ItemStack.areItemsAndComponentsEqual(var0, var1);
-    }
-
-    private static Slot id_2946(GenericContainerScreenHandler var0, int var1) {
-        return var0.getSlot(var1);
-    }
-
-    private static float id_9168(Cls_366 var0) {
-        return var0.id_1840();
+        ItemStack var3 = var1.getSlot(var2).getStack();
+        return this.id_7568(var3) && (!this.id_8302.id_0179() || this.id_0299(var1, var3));
     }
 }

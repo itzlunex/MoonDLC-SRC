@@ -9,10 +9,6 @@ public class Cls_048 extends Cls_384 {
         this.id_1066 = var1;
     }
 
-    private static String[] vvqv7mv9kai(String var0) {
-        return var0.split("\u0001\u001f", -1);
-    }
-
     public Entity id_0453() {
         return this.id_1066;
     }

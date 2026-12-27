@@ -45,8 +45,4 @@ public final class Cls_647 {
     public boolean vararg() {
         return this.id_0508;
     }
-
-    private static String[] vxqi59517jkj11(String var0) {
-        return var0.split("\b\u000f", -1);
-    }
 }

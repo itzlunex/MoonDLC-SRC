@@ -30,27 +30,6 @@ public class Cls_216 implements Cls_412 {
     private long id_3687 = 0L;
     private boolean id_4434 = true;
 
-    private static boolean id_4436() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_4140(Cls_216 var0, ClientPlayerEntity var1) {
-        return var0.id_1439(var1);
-    }
-
-    private static String[] id_4437(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public boolean id_4438(ClientPlayerEntity var1, boolean var2, boolean var3, boolean var4, boolean var5) {
         if (var1 == null) {
             return false;
@@ -61,7 +40,7 @@ public class Cls_216 implements Cls_412 {
         }
 
         boolean var6 = id_2373.id_4439();
-        boolean var7 = id_4440(var1) || var6 && !HitMarkerModule(var1) || CriticalsModule.nfI() != null && CriticalsModule.nfI().id_0007() && CriticalsModule.nfI().nU();
+        boolean var7 = id_4449.id_4468(var1) || var6 && !var1.isOnGround() || CriticalsModule.nfI() != null && CriticalsModule.nfI().id_0007() && CriticalsModule.nfI().nU();
         float var8 = !var5 && !var7 ? this.id_4441(var3, var4, var5) : 0.9F;
         if (var1.getAttackCooldownProgress(0.5F) < var8) {
             this.id_4433 = 0L;
@@ -70,11 +49,11 @@ public class Cls_216 implements Cls_412 {
 
         if (!var5 && !this.id_4434 && !var7) {
             if (this.id_4433 == 0L) {
-                this.id_4433 = id_4442();
+                this.id_4433 = System.nanoTime();
                 this.id_3687 = (long)(
                     (
                             5.0
-                                + id_4443() * 15.0
+                                + Math.random() * 15.0
                         )
                         * 1000000.0
                 );
@@ -268,8 +247,8 @@ public class Cls_216 implements Cls_412 {
             throw null;
         }
 
-        var1 = id_4463(this);
-        return id_4464(Float.intBitsToFloat(id_4465(872415240, 27)) / var1, 1.0F, 3.0F);
+        var1 = this.id_4494();
+        return MathHelper.clamp(Float.intBitsToFloat(Integer.rotateLeft(872415240, 27)) / var1, 1.0F, 3.0F);
     }
 
     private int id_4467(ClientPlayerEntity var1) {
@@ -306,7 +285,7 @@ public class Cls_216 implements Cls_412 {
     // $VF: Could not verify finally blocks. A semaphore variable has been added to preserve control flow.
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
     private void id_4458(ClientPlayerEntity var1, LivingEntity var2, boolean var3) {
-        if (!id_4436()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -314,8 +293,8 @@ public class Cls_216 implements Cls_412 {
         int var5 = -1;
         int var6 = -1;
         int var7 = -1;
-        if (var3 && id_4469(this, var2)) {
-            var5 = id_4470(this, var1);
+        if (var3 && this.id_4490(var2)) {
+            var5 = this.id_1900(var1);
             if (var5 == -1) {
                 var6 = this.id_3287(var1);
                 if (var6 != -1) {
@@ -336,13 +315,13 @@ public class Cls_216 implements Cls_412 {
 
         try {
             var14 = true;
-            id_3002(mc.interactionManager, var1, var2);
+            mc.interactionManager.attackEntity(var1, var2);
             var1.swingHand(Hand.MAIN_HAND);
             var14 = false;
         } finally {
             if (var14) {
                 if (var8) {
-                    id_4473(var1).selectedSlot = var4;
+                    var1.getInventory().selectedSlot = var4;
                 }
             }
         }
@@ -355,17 +334,13 @@ public class Cls_216 implements Cls_412 {
         this.id_4429++;
     }
 
-    private static float id_4474(float var0, float var1) {
-        return Math.min(var0, var1);
-    }
-
     private boolean id_0571(ClientPlayerEntity var1, LivingEntity var2, double var3) {
         if (var1 != null && var2 != null) {
-            double var5 = id_4476(var1, var2.getBoundingBox().expand(id_4477(var2)));
+            double var5 = id_4449.id_0578(var1, var2.getBoundingBox().expand(var2.getTargetingMargin()));
             if (var5 >= var3 - 0.15000000596046448) {
                 Vec3d var7 = var1.getVelocity();
                 Vec3d var8 = var2.getVelocity();
-                double var9 = var2.getX() - id_4478(var1);
+                double var9 = var2.getX() - var1.getX();
                 double var11 = var2.getZ() - var1.getZ();
                 double var13 = Math.hypot(var9, var11);
                 if (var13 > 1.0E-4) {
@@ -387,21 +362,9 @@ public class Cls_216 implements Cls_412 {
         }
     }
 
-    private static ItemStack id_4479(PlayerEntity var0) {
-        return var0.getActiveItem();
-    }
-
-    private static double id_4443() {
-        return Math.random();
-    }
-
-    private static boolean LogoutSpotModule(PlayerEntity var0) {
-        return var0.isUsingItem();
-    }
-
     private void id_4480(ClientPlayerEntity var1) {
         if (!Cls_834.id_0021()) {
-            id_0372();
+            Cls_834.id_0022();
         }
 
         if (var1 != null) {
@@ -425,8 +388,8 @@ public class Cls_216 implements Cls_412 {
             return true;
         }
 
-        CriticalsModule var7 = id_4481();
-        if (var7 != null && id_4482(var7) && id_4483(var7)) {
+        CriticalsModule var7 = CriticalsModule.nfI();
+        if (var7 != null && var7.id_0007() && var7.nU()) {
             return true;
         }
 
@@ -447,11 +410,11 @@ public class Cls_216 implements Cls_412 {
             return true;
         }
 
-        if (!id_4487(var1)) {
+        if (!var1.isOnGround()) {
             return false;
         }
 
-        boolean var9 = mc.options != null && id_4488(mc.options.jumpKey);
+        boolean var9 = mc.options != null && mc.options.jumpKey.isPressed();
         return !var9;
     }
 
@@ -469,7 +432,7 @@ public class Cls_216 implements Cls_412 {
             return var12 != 0;
         } else {
             ItemStack var3 = var2.getOffHandStack();
-            ItemStack var4 = id_4491(var2);
+            ItemStack var4 = var2.getMainHandStack();
             boolean var5 = var3.getItem() instanceof ShieldItem || var4.getItem() instanceof ShieldItem;
             if (!var5) {
                 return false;
@@ -479,12 +442,12 @@ public class Cls_216 implements Cls_412 {
                 return true;
             }
 
-            if (!LogoutSpotModule(var2)) {
+            if (!var2.isUsingItem()) {
                 return false;
             }
 
-            ItemStack var6 = id_4479(var2);
-            return id_4492(var6) instanceof ShieldItem || var6.isEmpty() && (var3.getItem() instanceof ShieldItem || Cls_464(var4) instanceof ShieldItem);
+            ItemStack var6 = var2.getActiveItem();
+            return var6.getItem() instanceof ShieldItem || var6.isEmpty() && (var3.getItem() instanceof ShieldItem || var4.getItem() instanceof ShieldItem);
         }
     }
 
@@ -499,11 +462,11 @@ public class Cls_216 implements Cls_412 {
         if (var3 != Cls_830.id_4451) {
             if (var2 != Cls_307.id_4456) {
                 if (!var1.getMainHandStack().isOf(Items.MACE)) {
-                    if (!id_4140(this, var1)) {
+                    if (!this.id_1439(var1)) {
                         return;
                     }
 
-                    id_4493(this, var1);
+                    this.id_4480(var1);
                     return;
                 }
             }
@@ -548,15 +511,15 @@ public class Cls_216 implements Cls_412 {
     }
 
     private void id_4459(float var1, float var2, boolean var3, boolean var4) {
-        float var5 = Math.max(1.0F, id_4474(var1, var2));
-        float var6 = Math.max(var5, id_4496(var1, var2));
+        float var5 = Math.max(1.0F, Math.min(var1, var2));
+        float var6 = Math.max(var5, Math.max(var1, var2));
         float var7 = var4 ? var6 : var5 + (float)(Math.random() * (var6 - var5));
         long var8 = (long)(1.0E9F / var7);
         if (var3) {
             var8 = Math.max(50000000L, (long)((float)var8 * this.id_4462()));
         }
 
-        this.id_4431 = id_4498() + var8;
+        this.id_4431 = System.nanoTime() + var8;
     }
 
     private boolean id_4450(ClientPlayerEntity var1, Cls_307 var2, boolean var3, boolean var4) {
@@ -708,115 +671,11 @@ public class Cls_216 implements Cls_412 {
         AuraModule.id_4446 = false;
     }
 
-    private static Item id_4492(ItemStack var0) {
-        return var0.getItem();
-    }
-
-    private static boolean HitMarkerModule(ClientPlayerEntity var0) {
-        return var0.isOnGround();
-    }
-
-    private static int id_4465(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_4487(ClientPlayerEntity var0) {
-        return var0.isOnGround();
-    }
-
-    private static double id_4478(ClientPlayerEntity var0) {
-        return var0.getX();
-    }
-
-    private static float id_4464(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static String[] o702elfe(String var0) {
-        return var0.split("\u0007\u0015", -1);
-    }
-
-    private static float id_4496(float var0, float var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static boolean id_4482(CriticalsModule var0) {
-        return var0.id_0007();
-    }
-
-    private static boolean id_4483(CriticalsModule var0) {
-        return var0.nU();
-    }
-
-    private static double id_4476(ClientPlayerEntity var0, Box var1) {
-        return id_4449.id_0578(var0, var1);
-    }
-
-    private static Item Cls_464(ItemStack var0) {
-        return var0.getItem();
-    }
-
-    private static void id_0372() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean id_4469(Cls_216 var0, LivingEntity var1) {
-        return var0.id_4490(var1);
-    }
-
-    private static CriticalsModule id_4481() {
-        return CriticalsModule.nfI();
-    }
-
-    private static long id_4442() {
-        return System.nanoTime();
-    }
-
-    private static boolean id_4440(ClientPlayerEntity var0) {
-        return id_4449.id_4468(var0);
-    }
-
-    private static ItemStack id_4491(PlayerEntity var0) {
-        return var0.getMainHandStack();
-    }
-
     public float id_4503() {
         return this.Cls_585;
     }
 
-    private static void id_3002(ClientPlayerInteractionManager var0, PlayerEntity var1, Entity var2) {
-        var0.attackEntity(var1, var2);
-    }
-
-    private static void id_4493(Cls_216 var0, ClientPlayerEntity var1) {
-        var0.id_4480(var1);
-    }
-
-    private static float id_4463(Cls_216 var0) {
-        return var0.id_4494();
-    }
-
-    private static int id_4470(Cls_216 var0, ClientPlayerEntity var1) {
-        return var0.id_1900(var1);
-    }
-
-    private static boolean id_4488(KeyBinding var0) {
-        return var0.isPressed();
-    }
-
     public int id_2379() {
         return this.id_4429;
-    }
-
-    private static PlayerInventory id_4473(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static float id_4477(LivingEntity var0) {
-        return var0.getTargetingMargin();
-    }
-
-    private static long id_4498() {
-        return System.nanoTime();
     }
 }

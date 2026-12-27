@@ -71,8 +71,4 @@ public class Cls_170 {
         this.id_3289.id_3293(var1.id_0352());
         this.id_3290.id_3293(var1.id_0326());
     }
-
-    private static String[] vasel6xs1nfcrc(String var0) {
-        return var0.split("\u0002\u0011", -1);
-    }
 }

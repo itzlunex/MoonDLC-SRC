@@ -20,15 +20,15 @@ public class Cls_812 {
         this.id_6444(new Cls_437().id_4169());
         this.id_6444(new Cls_502().id_8421());
         this.id_6444(new Cls_610().id_9434());
-        id_7986(this, new Cls_816().id_11484());
+        this.id_6444(new Cls_816().id_11484());
         this.id_6444(new Cls_562().id_8104());
-        id_8392(this, id_7471(new Cls_199()));
-        this.id_6444(Cls_027(new Cls_667()));
-        this.id_6444(id_11485(new Cls_453()));
-        id_11486(this, new Cls_035().id_0947());
+        this.id_6444(new Cls_199().id_3945());
+        this.id_6444(new Cls_667().id_8082());
+        this.id_6444(new Cls_453().id_6082());
+        this.id_6444(new Cls_035().id_0947());
         this.id_6444(new Cls_022().id_0048());
-        id_7358(this, new Cls_676().id_10144());
-        this.id_6444(id_4431(new Cls_379()));
+        this.id_6444(new Cls_676().id_10144());
+        this.id_6444(new Cls_379().id_6478());
     }
 
     public String id_4970() {
@@ -46,7 +46,7 @@ public class Cls_812 {
     private Cls_745 id_6225(List var1, Cls_046 var2, int var3) {
         List<Cls_046> var4 = var2 == null ? this.id_3905 : var2.subcommands();
         if (var3 >= var1.size()) {
-            return id_7559(this, var2, var3 - 1);
+            return this.id_7217(var2, var3 - 1);
         }
 
         String var5 = (String)var1.get(var3);
@@ -54,7 +54,7 @@ public class Cls_812 {
         for (Cls_046 var7 : var4) {
             for (String var9 : var7.names()) {
                 if (var9.equalsIgnoreCase(var5)) {
-                    Cls_745 var10 = id_5734(this, var1, var7, var3 + 1);
+                    Cls_745 var10 = this.id_6225(var1, var7, var3 + 1);
                     if (var10 != null) {
                         return var10;
                     }
@@ -73,7 +73,7 @@ public class Cls_812 {
 
     private List id_9741(Cls_046 var1, String[] var2, int var3) {
         if (!Cls_834.id_0021()) {
-            id_11488();
+            Cls_834.id_0022();
         }
 
         List<Cls_647> var4 = var1.parameters();
@@ -105,7 +105,7 @@ public class Cls_812 {
 
                 var5.add(null);
             } else {
-                Cls_714 var10 = id_9493(var9).validate(var2[var6]);
+                Cls_714 var10 = var9.validator().validate(var2[var6]);
                 if (var10 instanceof Cls_609) {
                     return null;
                 }
@@ -119,12 +119,12 @@ public class Cls_812 {
     }
 
     public CompletableFuture id_11489(String var1, int var2) {
-        if (var1.startsWith(this.id_11326) && var2 >= id_10084(this.id_11326)) {
+        if (var1.startsWith(this.id_11326) && var2 >= this.id_11326.length()) {
             String var3 = var1.substring(0, Math.min(var2, var1.length()));
             String var4 = var3.substring(this.id_11326.length());
             boolean var5 = var4.endsWith(" ");
             String var6 = var4.trim();
-            String[] var7 = var6.isEmpty() ? new String[0] : id_3997(var6, "\\s+");
+            String[] var7 = var6.isEmpty() ? new String[0] : var6.split("\\s+");
             List<Cls_046> var8 = this.id_3905;
             Cls_046 var9 = null;
             int var10 = 0;
@@ -145,7 +145,7 @@ public class Cls_812 {
 
             int var25 = var7.length - var10;
             String var26 = !var5 && var7.length > 0 ? var7[var7.length - 1] : "";
-            int var13 = id_11490(this.id_11326.length(), var1.lastIndexOf(32, Math.max(0, var2 - 1)) + 1);
+            int var13 = Math.max(this.id_11326.length(), var1.lastIndexOf(32, Math.max(0, var2 - 1)) + 1);
             StringRange var14 = StringRange.between(var13, var2);
             ArrayList var15 = new ArrayList();
             if (var9 == null) {
@@ -162,7 +162,7 @@ public class Cls_812 {
 
                 for (Cls_046 var32 : var8) {
                     String var34 = (String)var32.names().getFirst();
-                    if (id_11491(var34.toLowerCase(), var28)) {
+                    if (var34.toLowerCase().startsWith(var28)) {
                         var15.add(new Suggestion(var14, var34));
                     }
                 }
@@ -197,113 +197,8 @@ public class Cls_812 {
         }
     }
 
-    private static String id_5153(String var0, int var1) {
-        return var0.substring(var1);
-    }
-
-    private static Cls_046 id_7471(Cls_199 var0) {
-        return var0.id_3945();
-    }
-
-    private static StringBuilder id_7570(StringBuilder var0, String var1) {
-        return var0.append(var1);
-    }
-
-    private static StringBuilder id_11175(StringBuilder var0, String var1) {
-        return var0.append(var1);
-    }
-
-    private static String id_6328(String var0, int var1, int var2, int var3) {
-        return id_4180(var0, var1, var2, var3);
-    }
-
-    private static Cls_745 id_5734(Cls_812 var0, List var1, Cls_046 var2, int var3) {
-        return var0.id_6225(var1, var2, var3);
-    }
-
     public void id_4958(String var1) {
         this.id_11326 = var1;
-    }
-
-    private static String id_7497(String var0, int var1, int var2, int var3) {
-        return id_4180(var0, var1, var2, var3);
-    }
-
-    private static void id_11488() {
-        Cls_834.id_0022();
-    }
-
-    private static String id_11492(String var0, int var1, int var2, int var3) {
-        return id_4180(var0, var1, var2, var3);
-    }
-
-    private static Cls_677 id_9493(Cls_647 var0) {
-        return var0.validator();
-    }
-
-    private static int id_10084(String var0) {
-        return var0.length();
-    }
-
-    private static Cls_046 Cls_027(Cls_667 var0) {
-        return var0.id_8082();
-    }
-
-    private static String[] id_3997(String var0, String var1) {
-        return var0.split(var1);
-    }
-
-    private static String id_9850(String var0, int var1, int var2, int var3) {
-        return id_4180(var0, var1, var2, var3);
-    }
-
-    private static int id_11490(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static void id_7663(Text var0) {
-        id_0847.id_0850(var0);
-    }
-
-    private static boolean id_11491(String var0, String var1) {
-        return var0.startsWith(var1);
-    }
-
-    private static String[] ehfguajk(String var0) {
-        return var0.split("\u0003\u001e", -1);
-    }
-
-    private static boolean id_10067(String var0) {
-        return var0.isEmpty();
-    }
-
-    private static String id_11493(String var0, int var1, int var2, int var3) {
-        return id_4180(var0, var1, var2, var3);
-    }
-
-    private static String[] id_7262(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void id_11486(Cls_812 var0, Cls_046 var1) {
-        var0.id_6444(var1);
-    }
-
-    private static Cls_046 id_11485(Cls_453 var0) {
-        return var0.id_6082();
-    }
-
-    private static Text id_8922(String var0) {
-        return Text.of(var0);
     }
 
     private Cls_046 Cls_351(List<Cls_046> var1, String var2) {
@@ -318,26 +213,6 @@ public class Cls_812 {
         return null;
     }
 
-    private static Cls_046 id_4431(Cls_379 var0) {
-        return var0.id_6478();
-    }
-
-    private static Cls_745 id_7559(Cls_812 var0, Cls_046 var1, int var2) {
-        return var0.id_7217(var1, var2);
-    }
-
-    private static int id_11494(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_11495(String var0, int var1, int var2, int var3) {
-        return id_4180(var0, var1, var2, var3);
-    }
-
-    private static void id_11496(Exception var0) {
-        var0.printStackTrace();
-    }
-
     private static String id_4180(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -348,59 +223,42 @@ public class Cls_812 {
         return new String(var4);
     }
 
-    private static void id_7358(Cls_812 var0, Cls_046 var1) {
-        var0.id_6444(var1);
-    }
-
-    private static void id_7986(Cls_812 var0, Cls_046 var1) {
-        var0.id_6444(var1);
-    }
-
-    private static void id_8392(Cls_812 var0, Cls_046 var1) {
-        var0.id_6444(var1);
-    }
-
     public boolean id_7886(String var1) {
         if (!var1.startsWith(this.id_11326)) {
             return false;
         }
 
         try {
-            String[] var2 = id_5153(var1, this.id_11326.length()).split("\\s+");
-            if (var2.length == 0 || id_10067(var2[0])) {
+            String[] var2 = var1.substring(this.id_11326.length()).split("\\s+");
+            if (var2.length == 0 || var2[0].isEmpty()) {
                 return true;
             }
 
             List var3 = Arrays.asList(var2);
             Cls_745 var4 = this.id_6225(var3, null, 0);
             if (var4 == null) {
-                id_0847.id_0850(id_8922("Unknown command."));
+                id_0847.id_0850(Text.of("Unknown command."));
                 return true;
             }
 
             Cls_046 var5 = (Cls_046)var4.command();
             int var6 = (Integer)var4.index();
             if (!var5.executable()) {
-                id_7663(Text.of("Command is not executable."));
+                id_0847.id_0850(Text.of("Command is not executable."));
                 return true;
             }
 
             List var7 = this.id_9741(var5, var2, var6);
             if (var7 == null) {
                 StringBuilder var8 = new StringBuilder(
-                    id_11492(
-                        "䁽\ue848ၧ롭怒蠀〠\ud897Âꣳ僢\uf894₵좩煖餌䅾\ue978ᄃ뤢愯觘㇁\ud9eeƆ꧉凲輦≋쩋牢騕䉙\uea7d",
-                        -1398764735,
-                        -581041081,
-                        id_11494(951890356, 4)
-                    )
+                    id_4180("䁽\ue848ၧ롭怒蠀〠\ud897Âꣳ僢\uf894₵좩煖餌䅾\ue978ᄃ뤢愯觘㇁\ud9eeƆ꧉凲輦≋쩋牢騕䉙\uea7d", -1398764735, -581041081, Integer.rotateLeft(951890356, 4))
                 );
-                id_7570(var8, this.id_11326).append((String)var5.names().getFirst());
+                var8.append(this.id_11326).append((String)var5.names().getFirst());
 
                 for (Cls_647 var10 : var5.parameters()) {
                     var8.append(" ");
                     if (var10.required()) {
-                        id_11175(var8, "<").append(var10.name()).append(">");
+                        var8.append("<").append(var10.name()).append(">");
                     } else {
                         var8.append("[").append(var10.name()).append("]");
                     }
@@ -413,7 +271,7 @@ public class Cls_812 {
             var5.handler().execute(new Cls_041(var5, var7));
         } catch (Exception var13) {
             id_0847.id_0850(Text.of("Error executing command: " + var13.getMessage()));
-            id_11496(var13);
+            var13.printStackTrace();
         }
 
         return true;

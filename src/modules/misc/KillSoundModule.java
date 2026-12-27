@@ -50,10 +50,6 @@ public class KillSoundModule extends ModuleBase {
         this.id_6686 = null;
     }
 
-    private static int id_6699(LivingEntity var0) {
-        return var0.getId();
-    }
-
     private void Cls_553(byte[] var1, float var2) {
         try {
             AudioInputStream var3 = AudioSystem.getAudioInputStream(new ByteArrayInputStream(var1));
@@ -67,7 +63,7 @@ public class KillSoundModule extends ModuleBase {
                         20.0
                             * Math.log10(Math.max(0.01F, var2))
                     );
-                    var5.setValue(Math.max(var5.getMinimum(), id_1548(var6, var5.getMaximum())));
+                    var5.setValue(Math.max(var5.getMinimum(), Math.min(var6, var5.getMaximum())));
                 }
 
                 this.id_6687 = var4;
@@ -93,24 +89,12 @@ public class KillSoundModule extends ModuleBase {
         }
     }
 
-    private static float id_1548(float var0, float var1) {
-        return Math.min(var0, var1);
-    }
-
     private static Clip id_5573() {
         try {
             return AudioSystem.getClip();
         } catch (javax.sound.sampled.LineUnavailableException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    private static int id_4751(LivingEntity var0) {
-        return var0.getId();
-    }
-
-    private static int id_6701(LivingEntity var0) {
-        return var0.getId();
     }
 
     private static void id_5471(AudioInputStream var0) {
@@ -120,43 +104,8 @@ public class KillSoundModule extends ModuleBase {
         }
     }
 
-    private static String[] id_6702(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void id_1615(byte[] var1, float var2) {
         this.Cls_553(var1, var2);
-    }
-
-    private static void id_6703(KillSoundModule var0, String var1) {
-        var0.id_6704(var1);
-    }
-
-    private static String id_6705(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 482123889) + var2 ^ var5 * 830513151) ^ id_5000) + id_1243);
-        }
-
-        return new String(var4);
-    }
-
-    private static LivingEntity id_3348(LivingEntity var0) {
-        return var0.getPrimeAdversary();
-    }
-
-    private static String[] f92qu6ip3wdr6(String var0) {
-        return var0.split("\u0004\u001c", -1);
     }
 
     private void id_6706(Entity var1, long var2) {
@@ -232,12 +181,12 @@ public class KillSoundModule extends ModuleBase {
     private boolean id_6708(LivingEntity var1, Entity var2) {
         if (mc.player != null && var1 != null && var1 != mc.player && var1 instanceof PlayerEntity) {
             long var3 = System.currentTimeMillis();
-            Long var5 = (Long)this.id_6685.get(id_4751(var1));
+            Long var5 = (Long)this.id_6685.get(var1.getId());
             if (var5 != null && var3 - var5 <= (12000L)) {
                 return true;
-            } else if (this.id_6686 != null && this.id_6686.getId() == id_6701(var1) && var3 - this.id_5114 <= (12000L)) {
+            } else if (this.id_6686 != null && this.id_6686.getId() == var1.getId() && var3 - this.id_5114 <= (12000L)) {
                 return true;
-            } else if (var2 != mc.player && id_3348(var1) != mc.player) {
+            } else if (var2 != mc.player && var1.getPrimeAdversary() != mc.player) {
                 LivingEntity var6 = Cls_052.id_1118();
                 return var6 != null
                     && var6.getId() == var1.getId()
@@ -260,14 +209,14 @@ public class KillSoundModule extends ModuleBase {
 
         this.id_6688 = var1;
         this.id_6698();
-        id_6703(this, id_5033[this.Cls_731.nextInt(id_5033.length)]);
+        this.id_6704(id_5033[this.Cls_731.nextInt(id_5033.length)]);
     }
 
     private void id_6709(LivingEntity var1) {
         if (var1 != null) {
             this.id_6685.remove(var1.getId());
             if (this.id_6686 != null) {
-                if (this.id_6686.getId() == id_6699(var1)) {
+                if (this.id_6686.getId() == var1.getId()) {
                     this.id_6686 = null;
                 }
             }

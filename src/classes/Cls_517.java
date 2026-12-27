@@ -34,7 +34,7 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
         block1: {
             var3 = this.id_0506();
             var4 = this.id_0507();
-            var5 = id_8518(id_8519(Cls_557.id_2209(var2, var3, var4)));
+            var5 = MathHelper.wrapDegrees(Math.toDegrees(Cls_557.id_2209(var2, var3, var4)));
             if (var3 == 0.0F) {
                 if (var4 == 0.0F) {
                     break block1;
@@ -46,7 +46,7 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
             var9 = 3.4028235E38F;
             var10 = -1.0F;
             while (var10 <= 1.0F) {
-                var11 = Float.intBitsToFloat(id_8517(2119000931) ^ 2034676350);
+                var11 = Float.intBitsToFloat(Integer.reverse(2119000931) ^ 2034676350);
                 loop3:
                 while (var11 <= 1.0F) {
                     block2: {
@@ -78,7 +78,7 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
 
     public void id_4860(float var1) {
         if (mc.player != null) {
-            id_8214(this, var1, mc.player.getYaw());
+            this.id_8516(var1, mc.player.getYaw());
         }
     }
 
@@ -114,20 +114,8 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
         return this.id_8511;
     }
 
-    private static double id_8519(double var0) {
-        return Math.toDegrees(var0);
-    }
-
-    private static double id_8518(double var0) {
-        return MathHelper.wrapDegrees(var0);
-    }
-
     public double id_6997() {
         return this.id_7057;
-    }
-
-    private static int id_8517(int var0) {
-        return Integer.reverse(var0);
     }
 
     public boolean id_8520() {
@@ -140,9 +128,5 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
 
     public boolean id_3370() {
         return this.id_7371;
-    }
-
-    private static void id_8214(Cls_517 var0, float var1, float var2) {
-        var0.id_8516(var1, var2);
     }
 }

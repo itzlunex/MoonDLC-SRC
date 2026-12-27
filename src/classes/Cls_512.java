@@ -16,10 +16,6 @@ public abstract class Cls_512 implements Cls_195 {
         return this.id_8490;
     }
 
-    private static String[] id_8492(String var0) {
-        return var0.split("\u0007\u001c", -1);
-    }
-
     public void id_8493(float var1) {
         this.id_8490 = var1;
     }

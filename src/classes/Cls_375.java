@@ -20,19 +20,6 @@ public class Cls_375 {
         var1.id_5880.add(this);
     }
 
-    private static String[] d2whduubeyxy(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void id_5896(boolean var1) {
         this.id_6427 = var1;
     }

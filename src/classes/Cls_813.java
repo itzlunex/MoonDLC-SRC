@@ -42,7 +42,7 @@ public final class Cls_813 {
         this.id_11521[var8 + 1] = var2;
         this.id_11521[var8 + 2] = var3;
         this.id_11521[var8 + 3] = var4;
-        this.id_11521[var8 + 4] = id_11524(var5);
+        this.id_11521[var8 + 4] = Float.intBitsToFloat(var5);
         this.id_11521[var8 + 5] = var6;
         this.id_11522++;
     }
@@ -102,26 +102,5 @@ public final class Cls_813 {
                 BufferRenderer.drawWithGlobalProgram(var27);
             }
         }
-    }
-
-    private static String[] xqyoifwksuqah(String var0) {
-        return var0.split("\u0004\u0019", -1);
-    }
-
-    private static float id_11524(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static String[] id_5982(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

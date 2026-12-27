@@ -36,19 +36,6 @@ public final class Cls_521 implements Cls_595 {
         }
     }
 
-    private static String[] fxwj5z6qxmn8(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void id_8540(float var1, float var2) {
         boolean var3 = this.Cls_085 || !this.id_4377;
         this.id_7538();

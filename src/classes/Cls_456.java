@@ -15,13 +15,9 @@ public class Cls_456 {
         this.id_4899 = 0;
     }
 
-    private static void id_2915() {
-        Cls_834.id_0022();
-    }
-
     public void id_7335(int var1, Cls_702... var2) {
         if (!Cls_834.id_0021()) {
-            id_2915();
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -35,22 +31,10 @@ public class Cls_456 {
         this.id_4899 = this.id_4899 + (int)(var5 / this.id_6397);
         this.id_7085 = this.id_7085 + this.id_4899 * this.id_6397;
 
-        for (this.id_4899 = id_2347(this.id_4899, this.id_4092 ? Math.min(this.id_0428, id_7896(MinecraftClient.getInstance())) : this.id_0428); this.id_4899 > 0; this.id_4899--) {
+        for (this.id_4899 = Math.min(this.id_4899, this.id_4092 ? Math.min(this.id_0428, MinecraftClient.getInstance().getCurrentFps()) : this.id_0428); this.id_4899 > 0; this.id_4899--) {
             for (Cls_702 var10 : var2) {
                 var10.execute();
             }
         }
-    }
-
-    private static int id_7896(MinecraftClient var0) {
-        return var0.getCurrentFps();
-    }
-
-    private static String[] id_7895(String var0) {
-        return var0.split("\u0007\u0014", -1);
-    }
-
-    private static int id_2347(int var0, int var1) {
-        return Math.min(var0, var1);
     }
 }

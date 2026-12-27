@@ -32,10 +32,6 @@ public class Cls_366 extends Cls_241 {
         return this.id_6399;
     }
 
-    private static String[] jfafntda(String var0) {
-        return var0.split("\u0006\u000f", -1);
-    }
-
     public Cls_366 id_6402(Cls_726 var1) {
         this.OutlinesModule = var1;
         return this;

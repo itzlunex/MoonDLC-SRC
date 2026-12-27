@@ -51,23 +51,23 @@ public class FakePlayerModule extends ModuleBase {
     @Override
     public void nt() {
         if (mc != null && mc.world != null && mc.player != null) {
-            GameProfile var1 = new GameProfile(id_4814(), id_4815(mc.player.getGameProfile()));
-            id_4816(var1.getProperties(), mc.player.getGameProfile().getProperties());
+            GameProfile var1 = new GameProfile(UUID.randomUUID(), mc.player.getGameProfile().getName());
+            var1.getProperties().putAll(mc.player.getGameProfile().getProperties());
             id_4805 = new OtherClientPlayerEntity(mc.world, var1);
             id_4805.copyFrom(mc.player);
-            id_4817(id_4805, mc.player.getHealth());
+            id_4805.setHealth(mc.player.getHealth());
             id_4805.setAbsorptionAmount(mc.player.getAbsorptionAmount());
             id_4805.hurtTime = 0;
             id_4805.maxHurtTime = 10;
-            id_4805.setCustomName(id_4818(id_4805));
+            id_4805.setCustomName(id_4805.getName());
             id_4805.setCustomNameVisible(true);
-            if (id_4819(this.id_4801)) {
-                id_4820(id_4805, Hand.MAIN_HAND, id_4821(mc.player.getMainHandStack()));
-                id_4822(id_4805, Hand.OFF_HAND, mc.player.getOffHandStack().copy());
-                id_4805.getInventory().setStack(36, id_2897(id_4823(id_4824(mc.player), 36)));
-                id_2674(id_4805).setStack(37, id_4825(mc.player.getInventory(), 37).copy());
-                id_4826(id_4805.getInventory(), 38, id_4827(mc.player.getInventory(), 38).copy());
-                id_2983(id_4828(id_4805), 39, id_4829(mc.player.getInventory().getStack(id_4830(1805172167) ^ -474146319)));
+            if (this.id_4801.id_0179()) {
+                id_4805.setStackInHand(Hand.MAIN_HAND, mc.player.getMainHandStack().copy());
+                id_4805.setStackInHand(Hand.OFF_HAND, mc.player.getOffHandStack().copy());
+                id_4805.getInventory().setStack(36, mc.player.getInventory().getStack(36).copy());
+                id_4805.getInventory().setStack(37, mc.player.getInventory().getStack(37).copy());
+                id_4805.getInventory().setStack(38, mc.player.getInventory().getStack(38).copy());
+                id_4805.getInventory().setStack(39, mc.player.getInventory().getStack(Integer.reverse(1805172167) ^ -474146319).copy());
             }
 
             mc.world.addEntity(id_4805);
@@ -92,26 +92,6 @@ public class FakePlayerModule extends ModuleBase {
         this.id_4807 = 0;
         this.id_4809 = 0;
         this.id_4810 = 0;
-    }
-
-    private static boolean id_4816(PropertyMap var0, Multimap var1) {
-        return var0.putAll(var1);
-    }
-
-    private static String[] rp8i9yl76gi(String var0) {
-        return var0.split("\b\u001a", -1);
-    }
-
-    private static int id_4830(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static ItemStack id_4832(OtherClientPlayerEntity var0) {
-        return var0.getOffHandStack();
-    }
-
-    private static boolean id_4834(PlayerEntity var0) {
-        return var0.isClimbing();
     }
 
     private void id_4427(Cls_048 var1) {
@@ -176,10 +156,6 @@ public class FakePlayerModule extends ModuleBase {
         }
     }
 
-    private static StatusEffectInstance id_4800(OtherClientPlayerEntity var0, RegistryEntry var1) {
-        return var0.getStatusEffect(var1);
-    }
-
     private boolean id_4804() {
         return !this.id_4803.id_0179();
     }
@@ -198,19 +174,19 @@ public class FakePlayerModule extends ModuleBase {
             }
         }
 
-        return Math.max(0.1F, id_4840(this, var5));
+        return Math.max(0.1F, this.id_4849(var5));
     }
 
     private boolean id_4837(PlayerEntity var1) {
         return var1.fallDistance > 0.0F
-            && !id_4841(var1)
-            && !id_4834(var1)
+            && !var1.isOnGround()
+            && !var1.isClimbing()
             && !var1.isTouchingWater()
-            && !id_4842(var1)
+            && !var1.isSubmergedInWater()
             && !var1.isInLava()
-            && !id_2912(var1, StatusEffects.BLINDNESS)
+            && !var1.hasStatusEffect(StatusEffects.BLINDNESS)
             && !var1.hasVehicle()
-            && !id_4843(var1)
+            && !var1.isSprinting()
             && !var1.getAbilities().flying;
     }
 
@@ -221,15 +197,15 @@ public class FakePlayerModule extends ModuleBase {
 
         if (id_4805 != null) {
             id_4805.hurtTime = 10;
-            id_4805.maxHurtTime = id_4844(-669583873) ^ -5281775;
+            id_4805.maxHurtTime = Integer.reverse(-669583873) ^ -5281775;
             id_4805.timeUntilRegen = 10;
             this.id_4845((boolean)var2);
-            id_4846(this);
+            this.id_4852();
             var3 = id_4805.getAbsorptionAmount();
             var4 = Math.min(var3, var1);
             id_4805.setAbsorptionAmount(Math.max(0.0F, var3 - var4));
             var1 -= var4;
-            var5 = id_4847(id_4805) - var1;
+            var5 = id_4805.getHealth() - var1;
             if (var5 <= 0.0F) {
                 if (this.id_4803.id_0179()) {
                     if (!(this.id_4809 <= 0)) {
@@ -262,7 +238,7 @@ public class FakePlayerModule extends ModuleBase {
             20.0F
         );
         var1 *= 1.0F - var5 / 25.0F;
-        StatusEffectInstance var6 = id_4800(id_4805, StatusEffects.RESISTANCE);
+        StatusEffectInstance var6 = id_4805.getStatusEffect(StatusEffects.RESISTANCE);
         if (var6 != null) {
             var1 *= Math.max(0.0F, 1.0F - (var6.getAmplifier() + 1) * 0.2F);
         }
@@ -273,7 +249,7 @@ public class FakePlayerModule extends ModuleBase {
     private void id_4848() {
         if (id_4805 != null) {
             if (mc.world != null) {
-                if (!id_4850(id_4832(id_4805), Items.TOTEM_OF_UNDYING)) {
+                if (!id_4805.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
                     id_4805.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
                 }
 
@@ -302,133 +278,6 @@ public class FakePlayerModule extends ModuleBase {
                 return;
             }
         }
-    }
-
-    private static UUID id_4814() {
-        return UUID.randomUUID();
-    }
-
-    private static boolean id_4819(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static PlayerInventory id_4824(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static String id_4815(GameProfile var0) {
-        return var0.getName();
-    }
-
-    private static ItemStack id_2897(ItemStack var0) {
-        return var0.copy();
-    }
-
-    private static ItemStack id_4821(ItemStack var0) {
-        return var0.copy();
-    }
-
-    private static ItemStack id_4825(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static ItemStack id_4827(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static void id_4826(PlayerInventory var0, int var1, ItemStack var2) {
-        var0.setStack(var1, var2);
-    }
-
-    private static PlayerInventory id_4828(OtherClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static boolean id_4842(PlayerEntity var0) {
-        return var0.isSubmergedInWater();
-    }
-
-    private static void id_4822(OtherClientPlayerEntity var0, Hand var1, ItemStack var2) {
-        var0.setStackInHand(var1, var2);
-    }
-
-    private static ItemStack id_4823(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static float id_4847(OtherClientPlayerEntity var0) {
-        return var0.getHealth();
-    }
-
-    private static String id_4851(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -939621959 ^ var2 ^ var5 * -1603986555 ^ id_4812, 16) ^ id_4197);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_4843(PlayerEntity var0) {
-        return var0.isSprinting();
-    }
-
-    private static boolean id_4850(ItemStack var0, Item var1) {
-        return var0.isOf(var1);
-    }
-
-    private static Text id_4818(OtherClientPlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static String[] id_4839(String var0) {
-        return var0.split("\u0002\u0019", -1);
-    }
-
-    private static PlayerInventory id_2674(OtherClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static float id_4840(FakePlayerModule var0, float var1) {
-        return var0.id_4849(var1);
-    }
-
-    private static ItemStack id_4829(ItemStack var0) {
-        return var0.copy();
-    }
-
-    private static boolean id_2912(PlayerEntity var0, RegistryEntry var1) {
-        return var0.hasStatusEffect(var1);
-    }
-
-    private static int id_4844(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_4846(FakePlayerModule var0) {
-        var0.id_4852();
-    }
-
-    private static void id_2983(PlayerInventory var0, int var1, ItemStack var2) {
-        var0.setStack(var1, var2);
-    }
-
-    private static boolean id_4841(PlayerEntity var0) {
-        return var0.isOnGround();
-    }
-
-    private static void id_4817(OtherClientPlayerEntity var0, float var1) {
-        var0.setHealth(var1);
-    }
-
-    private static void id_4820(OtherClientPlayerEntity var0, Hand var1, ItemStack var2) {
-        var0.setStackInHand(var1, var2);
     }
 
     private void id_4831() {

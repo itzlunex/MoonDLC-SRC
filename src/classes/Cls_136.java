@@ -49,10 +49,6 @@ public class Cls_136 extends Cls_211 {
         this.id_2742 = "";
     }
 
-    private static String[] pd01tz4gj4i(String var0) {
-        return var0.split("\u0002\u0015", -1);
-    }
-
     public float id_2746() {
         return this.id_2743;
     }

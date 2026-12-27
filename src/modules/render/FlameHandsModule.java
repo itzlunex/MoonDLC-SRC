@@ -99,15 +99,11 @@ public class FlameHandsModule extends ModuleBase {
     @Override
     public void nc() {
         this.id_7994.clear();
-        id_5158(this.id_7148);
+        this.id_7148.clear();
         this.id_1895.clear();
         this.id_6653.clear();
         this.id_7995.clear();
         this.id_6425.clear();
-    }
-
-    private static Cls_349 id_4994(Cls_208 var0) {
-        return var0.id_0337();
     }
 
     public static FlameHandsModule id_2617() {
@@ -271,18 +267,18 @@ public class FlameHandsModule extends ModuleBase {
 
     private Cls_349 id_8005(float var1, Cls_349 var2) {
         if (!Cls_834.id_0021()) {
-            id_8008();
+            Cls_834.id_0022();
         }
 
         Cls_349 var3 = var2;
-        Cls_349 var4 = id_8009(this.id_5373) == this.VehicleBoostModule ? id_4994(this.Cls_809) : var2;
-        Cls_349 var5 = id_8010(var3, var4, var1);
+        Cls_349 var4 = this.id_5373.id_0343() == this.VehicleBoostModule ? this.Cls_809.id_0337() : var2;
+        Cls_349 var5 = var3.id_0248(var4, var1);
         float var6 = 1.0F - var1;
         return var5.id_0251(var6);
     }
 
     private Cls_349 id_8002(long var1) {
-        if (id_8011()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else if (this.id_5373.id_0343() == this.id_0834) {
             return this.id_7988.id_0337();
@@ -296,52 +292,5 @@ public class FlameHandsModule extends ModuleBase {
             float var3 = (float)(var1 % (4000L)) / 4000.0F;
             return Cls_349.id_0686(var3, 1.0F, 1.0F);
         }
-    }
-
-    private static boolean id_8011() {
-        return Cls_834.id_0025();
-    }
-
-    private static String id_8013(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1291280977) + var2 ^ var5 * -876727663) ^ Cls_407) + Cls_084);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_7999(String var0) {
-        return var0.split("\u0007\u0013", -1);
-    }
-
-    private static void id_8008() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] xgw13diz(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void id_5158(CopyOnWriteArrayList var0) {
-        var0.clear();
-    }
-
-    private static Cls_743 id_8009(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static Cls_349 id_8010(Cls_349 var0, Cls_349 var1, float var2) {
-        return var0.id_0248(var1, var2);
     }
 }

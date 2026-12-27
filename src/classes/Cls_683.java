@@ -27,17 +27,4 @@ public class Cls_683 extends Cls_733 {
         this.Cls_524 = this.id_1958("Time");
         this.id_7718 = this.id_1958("Accent");
     }
-
-    private static String[] k810x5hfct(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 }

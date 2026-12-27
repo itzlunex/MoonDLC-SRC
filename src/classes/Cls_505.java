@@ -11,10 +11,6 @@ public final class Cls_505 {
         this.id_8482 = var3;
     }
 
-    private static String[] b5daiquq97zlt(String var0) {
-        return var0.split("\u0003\u001b", -1);
-    }
-
     public float id_3715() {
         return this.id_8481;
     }

@@ -57,34 +57,9 @@ public class DamageMarkersModule extends ModuleBase {
         this.id_7014();
     }
 
-    private static void id_3413() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] z97xgdnomyfqc(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Cls_769 id_4803(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static int id_9091(Color var0) {
-        return var0.getRed();
-    }
-
     private boolean id_9092(LivingEntity var1) {
         if (!Cls_834.id_0021()) {
-            id_3413();
+            Cls_834.id_0022();
         }
 
         if (var1 == mc.player) {
@@ -109,7 +84,7 @@ public class DamageMarkersModule extends ModuleBase {
         if (var4 == mc.player) {
             return true;
         } else {
-            return this.id_9078.id_0179() && id_3543(this, var4) ? true : this.id_9078.id_0179() && id_9093(this, var1);
+            return this.id_9078.id_0179() && this.id_7206(var4) ? true : this.id_9078.id_0179() && this.id_7162(var1);
         }
     }
 
@@ -118,11 +93,11 @@ public class DamageMarkersModule extends ModuleBase {
     }
 
     private boolean id_7206(Entity var1) {
-        return var1 instanceof PlayerEntity var2 && id_9094(id_4803(Moondlc.getInstance()), id_9095(var2).getName());
+        return var1 instanceof PlayerEntity var2 && Moondlc.getInstance().getFriendManager().id_0177(var2.getGameProfile().getName());
     }
 
     private boolean id_7162(LivingEntity var1) {
-        if (id_9096()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -130,7 +105,7 @@ public class DamageMarkersModule extends ModuleBase {
 
         for (Entry<Integer, Long> var5 : this.id_9081.entrySet()) {
             if (var2 - (Long)var5.getValue() <= (2500L)) {
-                Entity var6 = mc.world != null ? id_9097(mc.world, (Integer)var5.getKey()) : null;
+                Entity var6 = mc.world != null ? mc.world.getEntityById((int)((Integer)var5.getKey())) : null;
                 if (this.id_7206(var6) && var6.squaredDistanceTo(var1) <= 16.0) {
                     return true;
                 }
@@ -227,14 +202,14 @@ public class DamageMarkersModule extends ModuleBase {
         double var7 = 0.0;
         double var9 = 0.0;
 
-        if (!id_9107()) {
-            String var3 = id_9108(BigDecimal.valueOf(var2), 1, RoundingMode.HALF_UP).toPlainString();
+        if (!Cls_834.id_0025()) {
+            String var3 = BigDecimal.valueOf(var2).setScale(1, RoundingMode.HALF_UP).toPlainString();
             ThreadLocalRandom var4 = ThreadLocalRandom.current();
             var5 = var1.getX()
                 + var4.nextDouble(
                     -0.25, 0.25
                 );
-            var7 = id_9109(var1).minY
+            var7 = var1.getBoundingBox().minY
                 + var1.getHeight() * 0.62
                 + var4.nextDouble(
                     -0.05,
@@ -245,7 +220,7 @@ public class DamageMarkersModule extends ModuleBase {
                     -0.25,
                     0.25
                 );
-            this.id_7598.add(new Cls_824(var1, var3, var2, new Vec3d(var5, var7, var9), System.currentTimeMillis(), Math.round(id_9110(this.Cls_138))));
+            this.id_7598.add(new Cls_824(var1, var3, var2, new Vec3d(var5, var7, var9), System.currentTimeMillis(), Math.round(this.Cls_138.id_0175())));
             return;
         }
 
@@ -255,7 +230,7 @@ public class DamageMarkersModule extends ModuleBase {
     private Color id_9104(float var1) {
         Color var2 = null;
 
-        if (!id_9111()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -272,35 +247,19 @@ public class DamageMarkersModule extends ModuleBase {
                 var2 = new Color(-48060, true);
             }
         } else {
-            var2 = new Color(id_9112(this.id_8546).Cls_623(), true);
+            var2 = new Color(this.id_8546.id_0337().Cls_623(), true);
         }
 
         return var2;
     }
 
     private Color id_7550(Color var1, int var2) {
-        if (!id_5537()) {
-            id_5798();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
             throw null;
         } else {
-            return new Color(id_9091(var1), var1.getGreen(), var1.getBlue(), MathHelper.clamp(var2, 0, 255));
+            return new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), MathHelper.clamp(var2, 0, 255));
         }
-    }
-
-    private static void id_5798() {
-        Cls_834.id_0022();
-    }
-
-    private static BigDecimal id_9108(BigDecimal var0, int var1, RoundingMode var2) {
-        return var0.setScale(var1, var2);
-    }
-
-    private static Box id_9109(LivingEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static boolean id_9111() {
-        return Cls_834.id_0021();
     }
 
     private static boolean id_9100(long var0, Entry var2) {
@@ -310,38 +269,6 @@ public class DamageMarkersModule extends ModuleBase {
         }
 
         return var8 != 0;
-    }
-
-    private static boolean id_9096() {
-        return Cls_834.id_0025();
-    }
-
-    private static Entity id_9097(ClientWorld var0, int var1) {
-        return var0.getEntityById(var1);
-    }
-
-    private static boolean id_5537() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_9093(DamageMarkersModule var0, LivingEntity var1) {
-        return var0.id_7162(var1);
-    }
-
-    private static GameProfile id_9095(PlayerEntity var0) {
-        return var0.getGameProfile();
-    }
-
-    private static float id_9110(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static boolean id_3543(DamageMarkersModule var0, Entity var1) {
-        return var0.id_7206(var1);
-    }
-
-    private static Cls_349 id_9112(Cls_208 var0) {
-        return var0.id_0337();
     }
 
     private void id_7014() {
@@ -370,23 +297,5 @@ public class DamageMarkersModule extends ModuleBase {
         }
 
         return var0 - (Long)var2.getValue() > (2500L);
-    }
-
-    private static String id_9114(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1281647318) + var5 ^ id_9087, 25) ^ var2 + id_9088);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_9094(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
-    private static boolean id_9107() {
-        return Cls_834.id_0025();
     }
 }

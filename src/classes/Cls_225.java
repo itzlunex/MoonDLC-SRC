@@ -34,8 +34,4 @@ public enum Cls_225 {
     public float getX() {
         return this.id_1160;
     }
-
-    private static String[] r9k90mqz(String var0) {
-        return var0.split("\u0003\u001f", -1);
-    }
 }

@@ -27,7 +27,7 @@ public class Cls_513 implements Cls_525, Comparable<Cls_513> {
     }
 
     public int compareTo(Cls_513 var1) {
-        return em38xyic237(var1).compareToIgnoreCase(this.id_4529);
+        return var1.getName().compareToIgnoreCase(this.id_4529);
     }
 
     public void load(JsonObject var1) {
@@ -85,7 +85,7 @@ public class Cls_513 implements Cls_525, Comparable<Cls_513> {
     }
 
     public int getKeyCode() {
-        return qj5yh7q2(this.id_0103.id_2791());
+        return toJavelinBind(this.id_0103.id_2791());
     }
 
     private static int toMoonBind(int var0) {
@@ -96,20 +96,12 @@ public class Cls_513 implements Cls_525, Comparable<Cls_513> {
         }
     }
 
-    private static int qj5yh7q2(int var0) {
-        return toJavelinBind(var0);
-    }
-
-    private static void dcw5b2do(Cls_323 var0, boolean var1) {
-        var0.id_1625(var1);
-    }
-
     public void setEnabled(boolean var1) {
         this.id_0103.id_1384(var1, true);
     }
 
     public void refreshAnimations() {
-        dcw5b2do(this.id_8459, this.isEnabled());
+        this.id_8459.id_1625(this.isEnabled());
         Cls_730.id_6666(this.id_8494);
     }
 
@@ -144,27 +136,6 @@ public class Cls_513 implements Cls_525, Comparable<Cls_513> {
 
     public Cls_323 getAnimation() {
         return this.id_8459;
-    }
-
-    private static String em38xyic237(Cls_513 var0) {
-        return var0.getName();
-    }
-
-    private static String[] sn7rxtkwt66v0(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String[] bncmzkr6ctkg(String var0) {
-        return var0.split("\u0005\u001e", -1);
     }
 
     public List<Cls_211> getSettings() {

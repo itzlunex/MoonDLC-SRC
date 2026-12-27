@@ -33,12 +33,4 @@ public enum Cls_084 {
         var3[7] = id_1724;
         return var3;
     }
-
-    private static Enum v7loh0zzjapmb(Class var0, String var1) {
-        return Enum.valueOf(var0, var1);
-    }
-
-    private static String[] v0d9m98okf3geh(String var0) {
-        return var0.split("\b\u0018", -1);
-    }
 }

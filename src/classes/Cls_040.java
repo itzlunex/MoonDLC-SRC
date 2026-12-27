@@ -8,19 +8,6 @@ public class Cls_040 extends Cls_707 {
     public Cls_040() {
     }
 
-    private static String[] lrw46tx3e50ht(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     @Override
     public float ease(float var1, float var2, float var3, float var4) {
         float var5 = this.id_0991();

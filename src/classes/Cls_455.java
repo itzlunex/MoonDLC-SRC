@@ -24,8 +24,4 @@ public final class Cls_455 {
     public float Cls_717(long var1) {
         return (float)(var1 - this.id_1578) / this.id_0456;
     }
-
-    private static String[] un6ryaq9c6(String var0) {
-        return var0.split("\u0001\u001e", -1);
-    }
 }

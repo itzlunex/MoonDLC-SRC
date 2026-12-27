@@ -9,50 +9,39 @@ public final class Cls_379 {
     private static final int id_6474 = -2019545937;
     private static final int id_6475 = 1928054873;
 
-    private static boolean id_6477() {
-        return Cls_834.id_0025();
-    }
-
     public Cls_046 id_6478() {
-        if (id_6477()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         this.id_6473.id_4192();
-        return id_6479(
-                id_6480(
-                    Cls_104.id_2195("neuro"),
-                    id_6481(
+        return Cls_104.id_2195("neuro").WaypointsModule(id_6481(
                         "쀡\u0ff1畞ꃉ\u0fbd뀔竪⬮햋骸䀇\uf5ff덮泆▢큚誂䅪\uffc9뛶搏ᾌ텨賋㾨\uf45cꪑ捦\ue9d2㋸簭㦏፲壆ꆳ\uec23튋攰⿸\uf657령侍ᔵ\ud8cc湈㠼\uf290荮䗪ቋꠣ",
                         -1253485259,
-                        id_6482(-1858288402) ^ 1167254250,
+                        Integer.reverse(-1858288402) ^ 1167254250,
                         -1799437135
-                    )
-                ),
-                "action",
-                p -> id_2758((Cls_142)p)
-            )
+                    )).id_0854("action", p -> id_2758((Cls_142)p))
             .id_0855(this::id_6483)
             .id_0839();
     }
 
     private void id_6483(Cls_041 var1) {
-        if (!id_6484()) {
-            id_6485();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
             throw null;
         }
 
         String var2 = ((String)var1.arguments().getFirst()).toLowerCase(Locale.ROOT);
         String var4 = var2;
         byte var5 = -1;
-        switch (id_6486(var4)) {
+        switch (var4.hashCode()) {
             case -934908847:
                 if (var4.equals("record")) {
                     var5 = 0;
                 }
                 break;
             case -892481550:
-                if (id_6487(var4, "status")) {
+                if (var4.equals("status")) {
                     var5 = 3;
                 }
                 break;
@@ -76,14 +65,10 @@ public final class Cls_379 {
             case 1 -> this.id_6473.id_4227();
             case 2 -> this.id_6473.id_4207();
             case 3 -> this.id_6473.id_0005();
-            case 4 -> id_6488(this.id_6473);
+            case 4 -> this.id_6473.id_4229();
             default -> throw new IllegalArgumentException("Unsupported Neuro action: " + var2);
         };
-        id_6489(id_6311(var3));
-    }
-
-    private static int id_6486(String var0) {
-        return var0.hashCode();
+        id_0847.id_0848(Text.of(var3));
     }
 
     private static String id_6481(String var0, int var1, int var2, int var3) {
@@ -96,46 +81,6 @@ public final class Cls_379 {
         return new String(var4);
     }
 
-    private static boolean id_6484() {
-        return Cls_834.id_0021();
-    }
-
-    private static int id_6482(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_6490(String var0, int var1, int var2, int var3) {
-        return id_6481(var0, var1, var2, var3);
-    }
-
-    private static void id_6485() {
-        Cls_834.id_0022();
-    }
-
-    private static String id_6488(Cls_209 var0) {
-        return var0.id_4229();
-    }
-
-    private static boolean id_6487(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static void id_6489(Text var0) {
-        id_0847.id_0848(var0);
-    }
-
-    private static Cls_104 id_6480(Cls_104 var0, String var1) {
-        return var0.WaypointsModule(var1);
-    }
-
-    private static String id_6493(String var0, int var1, int var2, int var3) {
-        return id_6481(var0, var1, var2, var3);
-    }
-
-    private static Cls_104 id_6479(Cls_104 var0, String var1, Consumer var2) {
-        return var0.id_0854(var1, var2);
-    }
-
     private static void id_2758(Cls_142 var0) {
         if (!Cls_834.id_0025()) {
             var0.id_0831("record", "stop", "clear", "status", "play");
@@ -143,13 +88,5 @@ public final class Cls_379 {
         }
 
         throw null;
-    }
-
-    private static Text id_6311(String var0) {
-        return Text.of(var0);
-    }
-
-    private static String[] fqrre435h3ej(String var0) {
-        return var0.split("\u0002\u001a", -1);
     }
 }

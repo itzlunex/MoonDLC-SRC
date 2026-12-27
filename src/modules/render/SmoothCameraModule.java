@@ -107,26 +107,12 @@ public class SmoothCameraModule extends ModuleBase {
         this.id_1964 = System.nanoTime();
     }
 
-    private static String id_5279(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -382493101) + var2 ^ var5 * -1794690149) ^ id_5269) + id_2542);
-        }
-
-        return new String(var4);
-    }
-
     private void id_0211(double var1, double var3, double var5) {
         float var7 = this.id_5257.id_0175();
         float var8 = this.id_5258.id_0175();
         this.id_5262 = this.id_5262 * var7 + var1 * (1.0 - var7);
         this.id_5263 = this.id_5263 * var8 + var3 * (1.0 - var8);
         this.id_5264 = this.id_5264 * var7 + var5 * (1.0 - var7);
-    }
-
-    private static void id_5280() {
-        Cls_834.id_0022();
     }
 
     private void id_1491(double var1, double var3, double var5) {
@@ -146,10 +132,6 @@ public class SmoothCameraModule extends ModuleBase {
         }
 
         this.id_5282(var3, var11, var7);
-    }
-
-    private static String[] uaefxn8l(String var0) {
-        return var0.split("\u0002\u0018", -1);
     }
 
     private void id_5282(double var1, double var3, double var5) {
@@ -180,7 +162,7 @@ public class SmoothCameraModule extends ModuleBase {
 
     private double id_5283(double var1, double var3, double var5) {
         if (!Cls_834.id_0021()) {
-            id_5280();
+            Cls_834.id_0022();
             throw null;
         } else {
             double var7 = var3 - var1;
@@ -198,19 +180,6 @@ public class SmoothCameraModule extends ModuleBase {
             this.id_1964 = var1;
             return var3 <= 0.0 ? 0.0 : Math.min(var3, 0.05);
         }
-    }
-
-    private static String[] id_5274(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private void id_3885() {

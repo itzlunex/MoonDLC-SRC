@@ -44,43 +44,9 @@ public class AutoLeaveModule extends ModuleBase {
                 mc.player.networkHandler.sendChatCommand("hub");
             } else if (this.Cls_477.id_0328()) {
                 mc.player.networkHandler.sendChatCommand("spawn");
-            } else if (id_9335(this.id_2764)) {
+            } else if (this.id_2764.id_0328()) {
                 mc.player.networkHandler.sendChatCommand("home home");
             }
         }
-    }
-
-    private static boolean id_9335(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static String id_9337(String var0, int var1, int var2, int var3) {
-        return id_1575(var0, var1, var2, var3);
-    }
-
-    private static String id_1575(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1687725248 ^ var2 ^ var5 * -715378893 ^ id_3204, 24) ^ id_6548);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_9333(String var0) {
-        return var0.split("\u0003\u000f", -1);
-    }
-
-    private static String id_9338(String var0, int var1, int var2, int var3) {
-        return id_1575(var0, var1, var2, var3);
-    }
-
-    private static String id_9339(String var0, int var1, int var2, int var3) {
-        return id_1575(var0, var1, var2, var3);
-    }
-
-    private static String[] snj0w46f0jemi(String var0) {
-        return var0.split("\u0004\u0011", -1);
     }
 }

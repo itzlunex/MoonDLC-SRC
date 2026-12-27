@@ -83,15 +83,11 @@ public class WingsModule extends ModuleBase {
     @Override
     public void nc() {
         if (!Cls_834.id_0021()) {
-            id_3745();
+            Cls_834.id_0022();
         }
 
         this.Cls_215 = false;
         super.nc();
-    }
-
-    private static int ElytraMotionModule(int var0) {
-        return var0 >> 8 & 255;
     }
 
     private float id_3072(PlayerEntity var1, float var2) {
@@ -103,7 +99,7 @@ public class WingsModule extends ModuleBase {
             if (var1 == mc.player) {
                 if (this.Cls_215) {
                     if (!(var1.age < 2)) {
-                        this.id_3740 = id_3746(this.id_3740, var3, 14.0F);
+                        this.id_3740 = id_3797(this.id_3740, var3, 14.0F);
                         var4 = this.id_3740;
                         break block1;
                     }
@@ -120,49 +116,17 @@ public class WingsModule extends ModuleBase {
         return var4;
     }
 
-    private static int M3DCubeModule(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
     private int id_3749(int var1) {
-        return id_3750(
-            id_0549(
-                Cls_349.id_1261(var1),
-                new Cls_349(
+        return Cls_349.id_1261(var1).id_0248(new Cls_349(
                     255.0F,
                     255.0F,
                     255.0F,
                     255.0F
-                ),
-                0.55F
-            )
-        );
-    }
-
-    private static Cls_349 KillEffectsModule(Cls_349 var0, Cls_349 var1, float var2) {
-        return var0.id_0248(var1, var2);
-    }
-
-    private static int id_3752(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
+                ), 0.55F).Cls_623();
     }
 
     private boolean id_3753(PlayerEntity var1) {
         return var1.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA);
-    }
-
-    private static int id_1430(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_2118(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -1163658776) + var2 ^ var5 * -1210864513) ^ id_3741) + id_3742);
-        }
-
-        return new String(var4);
     }
 
     private void id_2112(MatrixStack var1, float var2, float var3, int var4, int var5) {
@@ -225,38 +189,14 @@ public class WingsModule extends ModuleBase {
         }
     }
 
-    private static boolean id_1669(PlayerEntity var0) {
-        return var0.isGliding();
-    }
-
     private void HatModule(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, int var6) {
-        id_3771(var1, var2, var3, var4, var5)
+        var1.vertex(var2, var3, var4, var5)
             .color(
-                NoServerPackModule(var6) / 255.0F,
-                ElytraMotionModule(var6) / 255.0F,
-                id_3667(var6) / 255.0F,
-                id_3772(var6) / 255.0F
+                (var6 >> 16 & 255) / 255.0F,
+                (var6 >> 8 & 255) / 255.0F,
+                (var6 & 255) / 255.0F,
+                (var6 >> (24) & (255)) / 255.0F
             );
-    }
-
-    private static int id_3750(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static String[] id_1025(String var0) {
-        return var0.split("\u0006\u001a", -1);
-    }
-
-    private static Cls_349 id_0549(Cls_349 var0, Cls_349 var1, float var2) {
-        return var0.id_0248(var1, var2);
-    }
-
-    private static String[] rhh995xt3hdsv(String var0) {
-        return var0.split("\u0007\u001e", -1);
-    }
-
-    private static float id_3774(int var0) {
-        return Float.intBitsToFloat(var0);
     }
 
     private void Cls_157(Cls_657 var1) {
@@ -320,9 +260,9 @@ public class WingsModule extends ModuleBase {
                     )
                     / 2.0
             );
-            var3 = KillEffectsModule(this.id_3736.id_0337(), id_3776(this.id_3738), var2).Cls_623();
+            var3 = this.id_3736.id_0337().id_0248(this.id_3738.id_0337(), var2).Cls_623();
         } else {
-            var3 = id_3777(Cls_217.id_1860(var1));
+            var3 = Cls_217.id_1860(var1).getRGB();
         }
 
         return var3;
@@ -339,9 +279,9 @@ public class WingsModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        var3 = id_3778(var2, var1.prevPitch, var1.getPitch());
-        if (!id_1669(var1)) {
-            if (id_3786(var1)) {
+        var3 = MathHelper.lerp(var2, var1.prevPitch, var1.getPitch());
+        if (!var1.isGliding()) {
+            if (var1.isTouchingWater()) {
                 var7 = null;
             } else if (var1.isSneaking()) {
                 var7 = new Cls_738(
@@ -365,14 +305,14 @@ public class WingsModule extends ModuleBase {
                 var7 = new Cls_738(
                     0.0F,
                     0.0F,
-                    Float.intBitsToFloat(id_3752(1945831997, 4)),
+                    Float.intBitsToFloat(Integer.rotateLeft(1945831997, 4)),
                     0.1F,
                     0.0F,
                     0.0F,
                     1.0F,
                     1.0F,
                     0.18F,
-                    id_3779(id_1430(-1404881392) ^ 1224524341),
+                    Float.intBitsToFloat(Integer.reverse(-1404881392) ^ 1224524341),
                     0.06F,
                     0.02F,
                     -11.0F,
@@ -382,7 +322,7 @@ public class WingsModule extends ModuleBase {
             }
         } else {
             var4 = var1.getGlidingTicks() + var2;
-            var5 = id_3783(var4 * var4 / 100.0F, 0.0F, 1.0F);
+            var5 = MathHelper.clamp(var4 * var4 / 100.0F, 0.0F, 1.0F);
             var6 = var5 * (-90.0F - var3);
             var7 = new Cls_738(
                 0.34F,
@@ -391,13 +331,13 @@ public class WingsModule extends ModuleBase {
                 0.0F,
                 var6,
                 0.0F,
-                Float.intBitsToFloat(id_3784(1547649679, 8)),
+                Float.intBitsToFloat(Integer.rotateLeft(1547649679, 8)),
                 0.92F,
                 0.1F,
                 0.58F,
                 0.05F,
                 0.06F,
-                id_3774(SkyShaderModule(24656, 17)),
+                Float.intBitsToFloat(Integer.rotateLeft(24656, 17)),
                 -2.0F,
                 0.13F
             );
@@ -429,10 +369,6 @@ public class WingsModule extends ModuleBase {
         GL11.glDisable(2848);
     }
 
-    private static int id_1738(int var0) {
-        return var0 >> 16 & 255;
-    }
-
     private void id_3789(MatrixStack var1, float var2, float var3, int var4) {
         Matrix4f var5 = var1.peek().getPositionMatrix();
         int[] var6 = new int[]{2, 4, 7, 9, 11};
@@ -441,7 +377,7 @@ public class WingsModule extends ModuleBase {
 
         for (int var11 : var6) {
             Cls_607 var12 = id_3730[var11];
-            this.HatModule(var7, var5, 0.0F, 0.0F, 0.0F, id_3790(var4, Math.max(8, (int)(id_3772(var4) * 0.75F))));
+            this.HatModule(var7, var5, 0.0F, 0.0F, 0.0F, id_3790(var4, Math.max(8, (int)((var4 >> (24) & (255)) * 0.75F))));
             this.HatModule(var7, var5, var2 * var12.id_3754 * var3, var12.id_3755 * var3, 0.0F, this.id_3756(var4, var12.Cls_035));
         }
 
@@ -451,35 +387,20 @@ public class WingsModule extends ModuleBase {
         }
     }
 
-    private static int id_3772(int var0) {
-        return var0 >> (24) & (255);
-    }
-
     private int id_3763() {
         return this.id_3775(0);
     }
 
-    private static int id_3791(int var0, int var1, int var2, int var3) {
-        return var3 << 24
-            | var0 << (16)
-            | var1 << 8
-            | var2;
-    }
-
     private static int id_3790(int var0, int var1) {
-        return M3DCubeModule(var1, 0, 255) << 24 | var0 & (16777215);
+        return MathHelper.clamp(var1, 0, 255) << 24 | var0 & (16777215);
     }
 
     private int id_3756(int var1, float var2) {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_3790(var1, Math.max(0, Math.min(255, (int)(id_3772(var1) * var2))));
+            return id_3790(var1, Math.max(0, Math.min(255, (int)((var1 >> (24) & (255)) * var2))));
         }
-    }
-
-    private static int id_3667(int var0) {
-        return var0 & 255;
     }
 
     private int id_3764(int var1) {
@@ -489,16 +410,12 @@ public class WingsModule extends ModuleBase {
             throw null;
         }
 
-        var2 = id_3792(
-                Cls_349.id_1261(var1),
-                new Cls_349(
+        var2 = Cls_349.id_1261(var1).id_0248(new Cls_349(
                     255.0F,
                     255.0F,
                     255.0F,
                     255.0F
-                ),
-                0.28F
-            )
+                ), 0.28F)
             .Cls_623();
         return var2;
     }
@@ -522,67 +439,11 @@ public class WingsModule extends ModuleBase {
 
     private static float id_3797(float var0, float var1, float var2) {
         float var3 = MathHelper.wrapDegrees(var1 - var0);
-        var3 = id_3798(var3, -var2, var2);
+        var3 = MathHelper.clamp(var3, -var2, var2);
         return var0 + var3;
-    }
-
-    private static Cls_349 id_3776(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int SkyShaderModule(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_3777(Color var0) {
-        return var0.getRGB();
-    }
-
-    private static int NoServerPackModule(int var0) {
-        return id_1738(var0);
-    }
-
-    private static VertexConsumer id_3771(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static float id_3778(float var0, float var1, float var2) {
-        return MathHelper.lerp(var0, var1, var2);
-    }
-
-    private static float id_3746(float var0, float var1, float var2) {
-        return id_3797(var0, var1, var2);
-    }
-
-    private static float id_3783(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static void id_3745() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean id_3786(PlayerEntity var0) {
-        return var0.isTouchingWater();
-    }
-
-    private static int id_3784(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static float id_3779(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static float id_3798(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
     }
 
     public static WingsModule id_3799() {
         return id_3727;
-    }
-
-    private static Cls_349 id_3792(Cls_349 var0, Cls_349 var1, float var2) {
-        return var0.id_0248(var1, var2);
     }
 }

@@ -21,18 +21,4 @@ public final class Cls_582 {
     private Cls_582() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
-
-    private static String id_9291(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -887903222) + id_8953 ^ Integer.reverse(var2 + var5 * -1568890049), 7) - id_9289);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] aeu8w3sq(String var0) {
-        return var0.split("\u0005\u0015", -1);
-    }
 }

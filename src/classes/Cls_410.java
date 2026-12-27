@@ -182,10 +182,6 @@ public enum Cls_410 implements Cls_107 {
         return 2.0F;
     }
 
-    private static String[] w1g00q3m(String var0) {
-        return var0.split("\u0004\u0018", -1);
-    }
-
     @Override
     public boolean isDark() {
         return this == id_0523;

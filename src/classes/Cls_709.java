@@ -21,37 +21,16 @@ public final class Cls_709 extends Cls_329 {
     public void id_1210(JsonObject var1) {
     }
 
-    private static void id_10508() {
-        Cls_834.id_0022();
-    }
-
     public void id_10507() {
         if (!Cls_834.id_0021()) {
-            id_10508();
+            Cls_834.id_0022();
         }
 
         for (Cls_375 var2 : this.id_3175()) {
             if (var2 instanceof Cls_337 var3) {
-                id_10509(var3);
+                var3.id_6051();
             }
         }
-    }
-
-    private static void id_10509(Cls_337 var0) {
-        var0.id_6051();
-    }
-
-    private static String[] id_10510(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     @Override

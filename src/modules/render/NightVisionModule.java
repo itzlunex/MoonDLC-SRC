@@ -19,10 +19,6 @@ public class NightVisionModule extends ModuleBase {
         }
     }
 
-    private static String[] rpa07hc8r4qz(String var0) {
-        return var0.split("\u0004\u0015", -1);
-    }
-
     private static void id_3167(Cls_024 var0) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();

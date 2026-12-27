@@ -29,8 +29,4 @@ public enum Cls_294 {
         var2[5] = id_5521;
         return var2;
     }
-
-    private static String[] rnu6uuwuf(String var0) {
-        return var0.split("\u0001\u001a", -1);
-    }
 }

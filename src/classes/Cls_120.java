@@ -22,26 +22,9 @@ public final class Cls_120 {
     }
 
     public static String id_2570(String var0) {
-        Pattern var1 = id_2571(id_2572("ꔀꕗꕐꕎꔁꕿꕐꔉꔙꕿꕐꔉꔂꔈꕻꕾꔂꕽꔋꔉꔃ", 1832637521, AnimationModule(-287192530) ^ 1113682631, -633178768));
+        Pattern var1 = Pattern.compile(id_2572("ꔀꕗꕐꕎꔁꕿꕐꔉꔙꕿꕐꔉꔂꔈꕻꕾꔂꕽꔋꔉꔃ", 1832637521, Integer.reverse(-287192530) ^ 1113682631, -633178768));
         Matcher var2 = var1.matcher(var0);
         return var2.find() ? var2.group(1).replace("\\/", "/") : null;
-    }
-
-    private static void id_2573(HttpURLConnection var0, int var1) {
-        var0.setConnectTimeout(var1);
-    }
-
-    private static String[] id_2569(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public static NativeImage id_1230(BufferedImage var0, boolean var1) {
@@ -63,27 +46,6 @@ public final class Cls_120 {
         return var4;
     }
 
-    private static String id_2574(String var0, int var1, int var2, int var3) {
-        return id_2572(var0, var1, var2, var3);
-    }
-
-    private static int AnimationModule(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String[] bf7lpyfitm61x(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public static String id_2575(String var0) throws IOException {
         if (Cls_834.id_0025()) {
             throw null;
@@ -91,8 +53,8 @@ public final class Cls_120 {
 
         URL var1 = new URL(var0);
         HttpURLConnection var2 = (HttpURLConnection)var1.openConnection();
-        id_2576(var2, "User-Agent", "Mozilla/5.0");
-        id_2573(var2, 5000);
+        var2.setRequestProperty("User-Agent", "Mozilla/5.0");
+        var2.setConnectTimeout(5000);
         var2.setReadTimeout(10000);
 
         try (InputStream var3 = var2.getInputStream()) {
@@ -100,22 +62,11 @@ public final class Cls_120 {
         }
     }
 
-    private static String id_2577(String var0, int var1, int var2, int var3) {
-        return id_2572(var0, var1, var2, var3);
-    }
-
     public static void id_2578(String var0) {
         try {
             Desktop.getDesktop().browse(new URI(var0));
         } catch (Exception var4) {
-            id_2579(System.err, "Failed to open link: " + var0 + " - " + var4.getMessage());
-        }
-    }
-
-    private static void id_2580(InputStream var0) {
-        try {
-            var0.close();
-        } catch (java.io.IOException ignored) {
+            System.err.println("Failed to open link: " + var0 + " - " + var4.getMessage());
         }
     }
 
@@ -127,25 +78,5 @@ public final class Cls_120 {
         }
 
         return new String(var4);
-    }
-
-    private static String Cls_042(String var0, int var1, int var2, int var3) {
-        return id_2572(var0, var1, var2, var3);
-    }
-
-    private static void id_2579(PrintStream var0, String var1) {
-        var0.println(var1);
-    }
-
-    private static Pattern id_2571(String var0) {
-        return Pattern.compile(var0);
-    }
-
-    private static String id_2583(String var0, int var1, int var2, int var3) {
-        return id_2572(var0, var1, var2, var3);
-    }
-
-    private static void id_2576(HttpURLConnection var0, String var1, String var2) {
-        var0.setRequestProperty(var1, var2);
     }
 }

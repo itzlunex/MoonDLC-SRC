@@ -37,9 +37,9 @@ public class Cls_640 {
         int var2 = Math.round(this.id_6943 * 100.0F);
         String var3 = var2 >= 85
             ? "§4"
-            : (var2 >= 60 ? Cls_441("放퀑", FireworkESPModule(-1218195821) ^ -88720350, -136633431, -504390611) : "§e");
+            : (var2 >= 60 ? Cls_441("放퀑", Integer.reverse(-1218195821) ^ -88720350, -136633431, -504390611) : "§e");
         StringBuilder var4 = new StringBuilder();
-        id_2967(id_9679(var4, "§8[§6PhysicsAuditor§8] ").append(this.Cls_704.getPrefix()).append(" §8| §f[").append(this.id_9674), "] §7")
+        var4.append("§8[§6PhysicsAuditor§8] ").append(this.Cls_704.getPrefix()).append(" §8| §f[").append(this.id_9674).append("] §7")
             .append(this.id_9675)
             .append(" ")
             .append(var3)
@@ -53,7 +53,7 @@ public class Cls_640 {
                         .concat(
                             Cls_441(
                                 "ꋀ啽\uefc5㪥䖣끇試id_9680Ô",
-                                id_9681(-1807509082, 17),
+                                Integer.rotateLeft(-1807509082, 17),
                                 -1510518489,
                                 -504390611
                             )
@@ -67,14 +67,6 @@ public class Cls_640 {
 
     public String id_5011() {
         return this.id_9675;
-    }
-
-    private static StringBuilder id_2967(StringBuilder var0, String var1) {
-        return var0.append(var1);
-    }
-
-    private static String id_8128(String var0, int var1, int var2, int var3) {
-        return Cls_441(var0, var1, var2, var3);
     }
 
     public double id_9682() {
@@ -101,31 +93,6 @@ public class Cls_640 {
         return this.Cls_324;
     }
 
-    private static String[] Cls_178(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static int id_9681(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int FireworkESPModule(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static StringBuilder id_9679(StringBuilder var0, String var1) {
-        return var0.append(var1);
-    }
-
     private static String Cls_441(String var0, int var1, int var2, int var3) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -138,9 +105,5 @@ public class Cls_640 {
         }
 
         return new String(var4);
-    }
-
-    private static String[] pgm60wrgq8dk(String var0) {
-        return var0.split("\u0004\u0014", -1);
     }
 }

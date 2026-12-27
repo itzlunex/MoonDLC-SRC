@@ -46,26 +46,8 @@ public class SmoothTabModule extends ModuleBase {
         }
     }
 
-    private static String[] id_9847(String var0) {
-        return var0.split("\u0002\u001c", -1);
-    }
-
     public static SmoothTabModule id_9848() {
         return id_9844;
-    }
-
-    private static String id_9849(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 67330855 ^ var2 ^ var5 * -1356717295 ^ id_9846, 14) ^ id_8401);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] y1zo7jc0(String var0) {
-        return var0.split("\u0001\u001d", -1);
     }
 
     public Cls_054 id_2044() {

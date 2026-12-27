@@ -26,8 +26,4 @@ public class Cls_063 extends Cls_395 {
     public ServerAddress id_1315() {
         return this.id_1308;
     }
-
-    private static String[] buitqwlayj(String var0) {
-        return var0.split("\u0006\u0018", -1);
-    }
 }

@@ -39,17 +39,4 @@ public final class Cls_345 {
     public float id_1601() {
         return this.id_1471 - this.id_2195;
     }
-
-    private static String[] qfxvbj2mtjw(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 }

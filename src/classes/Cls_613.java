@@ -26,17 +26,9 @@ public class Cls_613 implements Cls_595 {
         return true;
     }
 
-    private static BlockPos id_3043(BlockHitResult var0) {
-        return var0.getBlockPos();
-    }
-
     public static BlockHitResult id_9477(double var0, boolean var2, Vec3d var3, Vec3d var4, Entity var5) {
         Vec3d var6 = var3.add(var4.x * var0, var4.y * var0, var4.z * var0);
         return mc.world.raycast(new RaycastContext(var3, var6, ShapeType.OUTLINE, var2 ? FluidHandling.ANY : FluidHandling.NONE, var5));
-    }
-
-    private static Vec3d id_9478(BlockHitResult var0) {
-        return var0.getPos();
     }
 
     public static BlockHitResult id_2413(Cls_356 var0, double var1, boolean var3, float var4) {
@@ -47,12 +39,8 @@ public class Cls_613 implements Cls_595 {
         return true;
     }
 
-    private static Type id_9482(BlockHitResult var0) {
-        return var0.getType();
-    }
-
     private static boolean id_9483(Vec3d var0, Vec3d var1, BlockHitResult var2) {
-        if (var2 == null || id_9482(var2) != Type.BLOCK) {
+        if (var2 == null || var2.getType() != Type.BLOCK) {
             return false;
         } else if (mc.world == null) {
             return false;
@@ -60,8 +48,8 @@ public class Cls_613 implements Cls_595 {
             BlockState var3 = mc.world.getBlockState(var2.getBlockPos());
             if (var3 == null) {
                 return false;
-            } else if (!id_9484(id_9485(var3, mc.world, id_3043(var2)))) {
-                Vec3d var4 = id_9478(var2);
+            } else if (!var3.getCollisionShape(mc.world, var2.getBlockPos()).isEmpty()) {
+                Vec3d var4 = var2.getPos();
                 return var4.squaredDistanceTo(var0) < var1.squaredDistanceTo(var0);
             } else {
                 return false;
@@ -69,29 +57,8 @@ public class Cls_613 implements Cls_595 {
         }
     }
 
-    private static VoxelShape id_9485(BlockState var0, BlockView var1, BlockPos var2) {
-        return var0.getCollisionShape(var1, var2);
-    }
-
     private static boolean Cls_409(Predicate var0, Entity var1) {
         return var1.canHit() && var1.isAlive() && !var1.isSpectator() && var0.test(var1);
-    }
-
-    private static boolean id_9484(VoxelShape var0) {
-        return var0.isEmpty();
-    }
-
-    private static String[] hfedq8i5(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public static EntityHitResult id_9486(double var0, Cls_356 var2, boolean var3, float var4) {

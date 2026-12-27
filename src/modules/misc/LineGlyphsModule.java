@@ -53,14 +53,6 @@ public class LineGlyphsModule extends ModuleBase {
         this.id_7763.clear();
     }
 
-    private static int id_7677(int var0, int var1) {
-        return Math.min(var0, var1);
-    }
-
-    private static Vec3d id_7770(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
     public int[] id_7771() {
         return new int[]{this.id_6598.nextInt(0, 4) * 90, this.id_6598.nextInt(-1, 2) * 90};
     }
@@ -77,7 +69,7 @@ public class LineGlyphsModule extends ModuleBase {
         int[] var13 = null;
 
         var1 = ((Number)mc.options.getFov().getValue()).doubleValue();
-        var3 = Math.round((float)(id_4107(mc.player) - var1 * 0.75));
+        var3 = Math.round((float)(mc.player.getYaw() - var1 * 0.75));
         var4 = Math.round((float)(mc.player.getYaw() + var1 * 0.75)) + 1;
         if (var4 <= var3) {
             var4 = var3 + 1;
@@ -88,19 +80,9 @@ public class LineGlyphsModule extends ModuleBase {
         var9 = (int)(-(Math.sin(var5) * var7));
         var10 = this.id_6598.nextInt(0, 12);
         var11 = (int)(Math.cos(var5) * var7);
-        Vec3d var12 = id_7770(mc.player);
+        Vec3d var12 = mc.player.getEyePos();
         var13 = new int[]{(int)var12.x + var9, (int)var12.y + var10, (int)var12.z + var11};
         return var13;
-    }
-
-    private static String id_7774(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1208678981 ^ var2 - var5) + id_0706, 19) ^ id_7766 + var5 * 1147859267);
-        }
-
-        return new String(var4);
     }
 
     public int[] id_1664(int[] var1, int[] var2, int var3) {
@@ -113,7 +95,7 @@ public class LineGlyphsModule extends ModuleBase {
         int[] var13 = null;
 
         var4 = Math.toRadians(var2[0]);
-        var6 = id_7776(var2[1]);
+        var6 = Math.toRadians((double)var2[1]);
         var8 = var3;
         var10 = (int)(Math.sin(var6) * var8);
         if (var6 != 0.0) {
@@ -121,34 +103,9 @@ public class LineGlyphsModule extends ModuleBase {
         }
 
         var11 = (int)(-(Math.sin(var4) * var8));
-        var12 = (int)(id_7775(var4) * var8);
+        var12 = (int)(Math.cos(var4) * var8);
         var13 = new int[]{var1[0] + var11, var1[1] + var10, var1[2] + var12};
         return var13;
-    }
-
-    private static double id_3556(double var0, double var2) {
-        return Math.min(var0, var2);
-    }
-
-    private static String[] gt81mwjeei75(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static float id_4107(ClientPlayerEntity var0) {
-        return var0.getYaw();
-    }
-
-    private static double id_7777(Vec3d var0, Vec3d var1) {
-        return var0.distanceTo(var1);
     }
 
     private void id_7779(MatrixStack var1, List var2, Cls_522 var3, Vec3d var4, int var5, float var6, float var7) {
@@ -180,16 +137,16 @@ public class LineGlyphsModule extends ModuleBase {
     }
 
     private Color id_7781(int var1, float var2) {
-        String var4 = id_6146(id_7782(this.id_2765));
+        String var4 = this.id_2765.id_0343().getName();
         byte var5 = -1;
-        switch (id_7783(var4)) {
+        switch (var4.hashCode()) {
             case -1818398616:
                 if (var4.equals("Single")) {
                     var5 = 1;
                 }
                 break;
             case -1656737386:
-                if (id_7784(var4, "Rainbow")) {
+                if (var4.equals("Rainbow")) {
                     var5 = 0;
                 }
         }
@@ -203,8 +160,8 @@ public class LineGlyphsModule extends ModuleBase {
             case 1 -> Cls_217.id_1905();
             default -> Cls_217.id_1860(var1);
         };
-        int var9 = Math.max(0, id_7677(255, (int)(var2 * 255.0F)));
-        return new Color(var3.getRed(), var3.getGreen(), id_7785(var3), var9);
+        int var9 = Math.max(0, Math.min(255, (int)(var2 * 255.0F)));
+        return new Color(var3.getRed(), var3.getGreen(), var3.getBlue(), var9);
     }
 
     private void id_7786() {
@@ -278,8 +235,8 @@ public class LineGlyphsModule extends ModuleBase {
         } else {
             int[] var3 = (int[])var1.id_7308.getFirst();
             Vec3d var4 = new Vec3d(var3[0], var3[1], var3[2]);
-            var5 = id_7777(var2, var4);
-            var7 = (float)id_7790(0.0, id_3556(1.0, 1.0 - var5 / 20.0));
+            var5 = var2.distanceTo(var4);
+            var7 = (float)Math.max(0.0, Math.min(1.0, 1.0 - var5 / 20.0));
             var8 = 0.15F + 2.85F * var7;
         }
 
@@ -304,47 +261,7 @@ public class LineGlyphsModule extends ModuleBase {
         return new int[]{var7, var4};
     }
 
-    private static double id_7775(double var0) {
-        return Math.cos(var0);
-    }
-
-    private static int id_7785(Color var0) {
-        return var0.getBlue();
-    }
-
-    private static int id_7783(String var0) {
-        return var0.hashCode();
-    }
-
-    private static String id_7792(String var0, int var1, int var2, int var3) {
-        return id_7774(var0, var1, var2, var3);
-    }
-
-    private static String[] id_7778(String var0) {
-        return var0.split("\u0002\u0015", -1);
-    }
-
-    private static double id_7790(double var0, double var2) {
-        return Math.max(var0, var2);
-    }
-
-    private static Cls_743 id_7782(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static double id_7776(double var0) {
-        return Math.toRadians(var0);
-    }
-
     public static LineGlyphsModule id_7793() {
         return id_2682;
-    }
-
-    private static boolean id_7784(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_6146(Cls_743 var0) {
-        return var0.getName();
     }
 }

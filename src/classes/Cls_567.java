@@ -73,35 +73,15 @@ public final class Cls_567 {
     }
 
     public float alphaFactor(long var1, long var3, float var5) {
-        float var6 = p1vwoipcmy93s(0.0F, (float)(var1 - this.id_9121));
+        float var6 = Math.max(0.0F, (float)(var1 - this.id_9121));
         float var7 = Math.max(0.0F, (float)var3 - var6);
-        float var8 = mqjwxc38i(1.0F, var5);
-        float var9 = var5 <= 0.0F ? 1.0F : jp7dixvudwc(var6 / var8, 0.0F, 1.0F);
+        float var8 = Math.max(1.0F, var5);
+        float var9 = var5 <= 0.0F ? 1.0F : MathHelper.clamp(var6 / var8, 0.0F, 1.0F);
         float var10 = var5 <= 0.0F ? 1.0F : MathHelper.clamp(var7 / var8, 0.0F, 1.0F);
         return TotemAnimationModule.id_9124(Math.min(var9, var10));
     }
 
     public long spawnTime() {
         return this.id_9121;
-    }
-
-    private static float jp7dixvudwc(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static String[] azpi8ts333tyi5(String var0) {
-        return var0.split("\u0002\u0012", -1);
-    }
-
-    private static float p1vwoipcmy93s(float var0, float var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static String[] uaoydszds7fp(String var0) {
-        return var0.split("\u0003\u000e", -1);
-    }
-
-    private static float mqjwxc38i(float var0, float var1) {
-        return Math.max(var0, var1);
     }
 }

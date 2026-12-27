@@ -156,29 +156,21 @@ public final class HitBubblesModule extends ModuleBase {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_TEX_COLOR);
     }
 
-    private static float id_10360(float var0) {
-        return (float)Math.sin(
-            MathHelper.clamp(var0, 0.0F, 1.0F)
-                * 3.141592653589793
-                * 0.5
-        );
-    }
-
     private static Vec3d id_3445(float var0, float var1) {
         float var2 = var1 * 0.017453292F;
         float var3 = -var0 * 0.017453292F;
         float var4 = MathHelper.cos(var2);
-        return new Vec3d(id_10361(var3) * var4, -MathHelper.sin(var2), MathHelper.cos(var3) * var4);
-    }
-
-    private static int Cls_518(int var0) {
-        return Integer.reverse(var0);
+        return new Vec3d(MathHelper.sin(var3) * var4, -MathHelper.sin(var2), MathHelper.cos(var3) * var4);
     }
 
     private void id_4683(MatrixStack var1, Cls_345 var2, Camera var3, Vec3d var4) {
         float var5 = var2.Cls_329(this.id_5579);
         float var6 = MathHelper.clamp(var5 / var2.id_6128, 0.0F, 1.0F);
-        float var7 = id_10360(var6);
+        float var7 = (float)Math.sin(
+            MathHelper.clamp(var6, 0.0F, 1.0F)
+                * 3.141592653589793
+                * 0.5
+        );
         float var8 = MathHelper.clamp((var5 - var2.id_1601()) / var2.id_2195, 0.0F, 1.0F);
         boolean var9 = var2.Cls_429 && var8 > 0.0F;
         float var10 = var9 ? 0.0F : var7 * (1.0F - id_4446(var8));
@@ -204,10 +196,6 @@ public final class HitBubblesModule extends ModuleBase {
         }
 
         var1.pop();
-    }
-
-    private static boolean id_10000(Cls_743 var0) {
-        return var0.id_0328();
     }
 
     private boolean id_10348() {
@@ -303,14 +291,14 @@ public final class HitBubblesModule extends ModuleBase {
 
     private Vec3d id_7506(LivingEntity var1) {
         Vec3d var2 = null;
-        if (mc.crosshairTarget instanceof EntityHitResult var3 && id_10366(var3) == var1) {
-            var2 = id_10367(var3);
+        if (mc.crosshairTarget instanceof EntityHitResult var3 && var3.getEntity() == var1) {
+            var2 = var3.getPos();
         }
 
-        Box var10 = id_10368(var1).expand(var1.getTargetingMargin() + 0.02);
+        Box var10 = var1.getBoundingBox().expand(var1.getTargetingMargin() + 0.02);
         if (var2 == null) {
             Vec3d var11 = mc.player.getEyePos();
-            Vec3d var5 = id_5268(this);
+            Vec3d var5 = this.id_8595();
             double var6 = Math.max(3.0, var11.distanceTo(var10.getCenter()) + 1.0);
             var2 = (Vec3d)var10.raycast(var11, var11.add(var5.multiply(var6))).orElse(null);
             if (var2 == null) {
@@ -320,16 +308,16 @@ public final class HitBubblesModule extends ModuleBase {
 
         Vec3d var12 = var2.subtract(var10.getCenter());
         if (var12.lengthSquared() < 1.0E-6) {
-            var12 = id_10370(mc.player).subtract(id_10371(var10));
+            var12 = mc.player.getEyePos().subtract(var10.getCenter());
         }
 
-        if (id_7193(var12) < 1.0E-6) {
+        if (var12.lengthSquared() < 1.0E-6) {
             var12 = new Vec3d(0.0, 0.0, 1.0);
         } else {
             var12 = var12.normalize();
         }
 
-        return id_10372(var2, id_10373(var12, Cls_137(this.id_5302)));
+        return var2.add(var12.multiply((double)this.id_5302.id_0175()));
     }
 
     private boolean id_10364(Cls_346 var1) {
@@ -361,7 +349,7 @@ public final class HitBubblesModule extends ModuleBase {
                     var1.id_6132
                         .add(
                             new Cls_346(
-                                id_10374(this.id_3372) * 360.0F,
+                                this.id_3372.nextFloat() * 360.0F,
                                 -120.0F
                                     + this.id_3372.nextFloat() * 240.0F,
                                 0.5F + this.id_3372.nextFloat(),
@@ -426,14 +414,14 @@ public final class HitBubblesModule extends ModuleBase {
         if (!this.id_5681.id_0328()) {
             if (this.id_10347.id_0328()) {
                 var3 = this.id_5056.id_0337().Cls_623();
-            } else if (id_10000(this.id_7041)) {
+            } else if (this.id_7041.id_0328()) {
                 var4 = 0.5F
                     + 0.5F
                         * (float)Math.sin(
                             this.id_5579 / 300.0
                                 + var1 * 0.045
                         );
-                var3 = id_9854(id_5536(this.id_5056).Cls_623(), JumpEffectModule(this.id_5970).Cls_623(), var4);
+                var3 = Cls_252(this.id_5056.id_0337().Cls_623(), this.id_5970.id_0337().Cls_623(), var4);
             } else {
                 var3 = this.id_10353;
             }
@@ -441,7 +429,7 @@ public final class HitBubblesModule extends ModuleBase {
             var4 = (float)(this.id_5579 % (3000L)) / 3000.0F
                 + var1 / 360.0F;
             var3 = -16777216
-                | id_10377(var4 - (float)Math.floor(var4), 0.72F, 1.0F)
+                | Color.HSBtoRGB(var4 - (float)Math.floor(var4), 0.72F, 1.0F)
                     & 16777215;
         }
 
@@ -510,89 +498,6 @@ public final class HitBubblesModule extends ModuleBase {
         throw null;
     }
 
-    private static Vec3d id_10371(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static float id_1953(float var0) {
-        return MathHelper.cos(var0);
-    }
-
-    private static int id_10377(float var0, float var1, float var2) {
-        return Color.HSBtoRGB(var0, var1, var2);
-    }
-
-    private static Vec3d id_10370(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
-    private static Entity id_10366(EntityHitResult var0) {
-        return var0.getEntity();
-    }
-
-    private static int id_9854(int var0, int var1, float var2) {
-        return Cls_252(var0, var1, var2);
-    }
-
-    private static float id_8778(float var0) {
-        return MathHelper.sin(var0);
-    }
-
-    private static String id_10379(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1753461300) + var2 ^ var5 * 1982618073) ^ id_4599) + id_10221);
-        }
-
-        return new String(var4);
-    }
-
-    private static Vec3d id_10367(EntityHitResult var0) {
-        return var0.getPos();
-    }
-
-    private static float id_10380(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static Box id_10368(LivingEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static Vec3d id_10373(Vec3d var0, double var1) {
-        return var0.multiply(var1);
-    }
-
-    private static float id_10374(Random var0) {
-        return var0.nextFloat();
-    }
-
-    private static float id_10361(float var0) {
-        return MathHelper.sin(var0);
-    }
-
-    private static Cls_349 id_5536(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static String[] id_10363(String var0) {
-        return var0.split("\u0002\u000e", -1);
-    }
-
-    private static double id_7193(Vec3d var0) {
-        return var0.lengthSquared();
-    }
-
-    private static Vec3d id_10372(Vec3d var0, Vec3d var1) {
-        return var0.add(var1);
-    }
-
     private Cls_206[] id_9396(int var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -621,13 +526,13 @@ public final class HitBubblesModule extends ModuleBase {
                 + var9 * (0.32F + this.id_3372.nextFloat() * 0.36F);
             float var12 = 0.68F
                 + this.id_3372.nextFloat() * 0.3F;
-            float var13 = id_1953(var7);
+            float var13 = MathHelper.cos(var7);
             float var14 = MathHelper.sin(var7);
             float var15 = MathHelper.cos(var11) * var12;
             float var16 = MathHelper.sin(var11) * var12;
-            float var17 = id_7696(var10);
-            float var18 = id_8778(var10);
-            float var19 = (var7 + var10) * id_10380(Cls_518(-661553285) ^ -503412453)
+            float var17 = MathHelper.cos(var10);
+            float var18 = MathHelper.sin(var10);
+            float var19 = (var7 + var10) * Float.intBitsToFloat(Integer.reverse(-661553285) ^ -503412453)
                 + (this.id_3372.nextFloat() - 0.5F)
                     * 0.22F;
             float var20 = MathHelper.cos(var19);
@@ -639,22 +544,6 @@ public final class HitBubblesModule extends ModuleBase {
         }
 
         return var27;
-    }
-
-    private static float Cls_137(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Vec3d id_5268(HitBubblesModule var0) {
-        return var0.id_8595();
-    }
-
-    private static float id_7696(float var0) {
-        return MathHelper.cos(var0);
-    }
-
-    private static Cls_349 JumpEffectModule(Cls_208 var0) {
-        return var0.id_0337();
     }
 
     private boolean id_1565() {

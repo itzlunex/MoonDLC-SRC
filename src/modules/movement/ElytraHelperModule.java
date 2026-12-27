@@ -56,7 +56,7 @@ public class ElytraHelperModule extends ModuleBase {
         this.id_2692 = Cls_228.id_4674;
         this.id_2795 = false;
         this.Cls_553.id_0237();
-        id_11024(this.id_7161);
+        this.id_7161.id_0237();
     }
 
     @Override
@@ -117,7 +117,7 @@ public class ElytraHelperModule extends ModuleBase {
         boolean var2 = false;
 
         block1: {
-            if (id_11033(this.id_1096)) {
+            if (this.id_1096.id_0179()) {
                 var1 = mc.player
                     .getEquippedStack(
                         EquipmentSlot.CHEST
@@ -153,11 +153,11 @@ public class ElytraHelperModule extends ModuleBase {
                                     }
 
                                     if (this.id_7161.Cls_363((long)this.id_8155.id_0175())) {
-                                        id_11034(mc.player);
+                                        mc.player.jump();
                                         this.id_0915 = true;
                                         this.Cls_719 = this.id_10360.id_0179();
                                         this.id_11023 = true;
-                                        id_11035(this.id_7161);
+                                        this.id_7161.id_0237();
                                         var2 = true;
                                         break block1;
                                     }
@@ -202,13 +202,13 @@ public class ElytraHelperModule extends ModuleBase {
     }
 
     private void id_8968() {
-        boolean var1 = id_9495(mc.player.getEquippedStack(EquipmentSlot.CHEST), Items.ELYTRA);
+        boolean var1 = mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA);
         if (!var1) {
             this.id_11023 = false;
         } else if (mc.player.isOnGround() || mc.player.isTouchingWater() || mc.player.isSubmergedInWater() || mc.player.isInLava()) {
             this.id_11023 = false;
         } else if (this.id_11019.id_0179() && !mc.player.isGliding() && !(mc.player.fallDistance <= 0.0F)) {
-            id_7673(this, this.id_1535.id_0179() && !this.id_11023);
+            this.id_11032((boolean)(this.id_1535.id_0179() && !this.id_11023));
             this.id_11023 = true;
         }
     }
@@ -220,7 +220,7 @@ public class ElytraHelperModule extends ModuleBase {
             if (this.id_2692 != Cls_228.id_4674) {
                 if (mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
                     if (!mc.player.isOnGround()) {
-                        if (!id_11036(mc.player)) {
+                        if (!mc.player.isTouchingWater()) {
                             if (!mc.player.isSubmergedInWater()) {
                                 if (!mc.player.isInLava()) {
                                     if (this.id_2692 != Cls_228.id_4675) {
@@ -232,9 +232,9 @@ public class ElytraHelperModule extends ModuleBase {
 
                                     mc.player.startGliding();
                                     mc.player.networkHandler.sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_FALL_FLYING));
-                                    id_8328(mc.options.jumpKey, true);
+                                    mc.options.jumpKey.setPressed(true);
                                     if (this.id_2795) {
-                                        id_10626(this);
+                                        this.id_11037();
                                         this.Cls_553.id_0237();
                                     }
 
@@ -248,7 +248,7 @@ public class ElytraHelperModule extends ModuleBase {
                     }
                 }
 
-                id_2667(this);
+                this.id_11025();
                 this.id_2692 = Cls_228.id_4674;
                 this.id_2795 = false;
                 var1 = true;
@@ -263,7 +263,7 @@ public class ElytraHelperModule extends ModuleBase {
     private void id_11025() {
         if (mc.options != null) {
             if (mc.getWindow() != null) {
-                id_5726(mc.options.jumpKey, id_6689(mc.getWindow().getHandle(), id_8539(mc.options.jumpKey.getDefaultKey())));
+                mc.options.jumpKey.setPressed(InputUtil.isKeyPressed(mc.getWindow().getHandle(), mc.options.jumpKey.getDefaultKey().getCode()));
                 return;
             }
         }
@@ -285,17 +285,17 @@ public class ElytraHelperModule extends ModuleBase {
     }
 
     private void id_11031() {
-        if (id_7897(this.id_3672)) {
+        if (this.id_3672.id_0179()) {
             if (!this.id_4956.id_0179() || mc.player.isGliding()) {
-                LivingEntity var1 = id_11038().id_4673();
+                LivingEntity var1 = AuraModule.id_4217().id_4673();
                 boolean var2 = var1 != null;
                 if (!this.id_11021.id_0179() || var2) {
-                    if (id_11039(this.Cls_553, (long)id_11040(this.id_4740))) {
-                        double var3 = Math.hypot(id_11041(mc.player).x, mc.player.getVelocity().z)
+                    if (this.Cls_553.Cls_363((long)this.id_4740.id_0175())) {
+                        double var3 = Math.hypot(mc.player.getVelocity().x, mc.player.getVelocity().z)
                             * 20.0;
                         if (var2) {
-                            double var5 = id_11042(mc.player.getPos(), var1.getPos());
-                            double var7 = Math.hypot(var1.getVelocity().x, id_0495(var1).z)
+                            double var5 = mc.player.getPos().distanceTo(var1.getPos());
+                            double var7 = Math.hypot(var1.getVelocity().x, var1.getVelocity().z)
                                 * 20.0;
                             if (var5 < 5.0
                                 && var3 > var7 * 0.9) {
@@ -306,7 +306,7 @@ public class ElytraHelperModule extends ModuleBase {
                         }
 
                         this.id_11037();
-                        id_4149(this.Cls_553);
+                        this.Cls_553.id_0237();
                     }
                 }
             }
@@ -314,8 +314,8 @@ public class ElytraHelperModule extends ModuleBase {
     }
 
     private void id_11037() {
-        if (!id_11043()) {
-            Cls_835();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -333,128 +333,18 @@ public class ElytraHelperModule extends ModuleBase {
             if (var1 != -1) {
                 int var7 = mc.player.getInventory().selectedSlot;
                 mc.player.getInventory().selectedSlot = var1;
-                id_11044(mc.interactionManager, mc.player, Hand.MAIN_HAND);
+                mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
                 mc.player.swingHand(Hand.MAIN_HAND);
                 mc.player.getInventory().selectedSlot = var7;
             }
         }
     }
 
-    private static void id_10626(ElytraHelperModule var0) {
-        var0.id_11037();
-    }
-
-    private static void Cls_835() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean id_7897(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static ActionResult id_11044(ClientPlayerInteractionManager var0, PlayerEntity var1, Hand var2) {
-        return var0.interactItem(var1, var2);
-    }
-
-    private static String Cls_775(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 772766585) + var2 ^ var5 * -1754083523) ^ id_5755) + Cls_148);
-        }
-
-        return new String(var4);
-    }
-
-    private static void id_11035(Cls_447 var0) {
-        var0.id_0237();
-    }
-
-    private static boolean id_6689(long var0, int var2) {
-        return InputUtil.isKeyPressed(var0, var2);
-    }
-
-    private static boolean id_11036(ClientPlayerEntity var0) {
-        return var0.isTouchingWater();
-    }
-
-    private static int id_8539(Key var0) {
-        return var0.getCode();
-    }
-
-    private static String[] id_7978(String var0) {
-        return var0.split("\u0007\u001d", -1);
-    }
-
-    private static boolean id_11039(Cls_447 var0, long var1) {
-        return var0.Cls_363(var1);
-    }
-
-    private static AuraModule id_11038() {
-        return AuraModule.id_4217();
-    }
-
-    private static double id_11042(Vec3d var0, Vec3d var1) {
-        return var0.distanceTo(var1);
-    }
-
-    private static float id_11040(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static void id_5726(KeyBinding var0, boolean var1) {
-        var0.setPressed(var1);
-    }
-
-    private static Vec3d id_11041(ClientPlayerEntity var0) {
-        return var0.getVelocity();
-    }
-
-    private static boolean id_11043() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_11033(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static void id_11034(ClientPlayerEntity var0) {
-        var0.jump();
-    }
-
-    private static void id_11024(Cls_447 var0) {
-        var0.id_0237();
-    }
-
-    private static void id_8328(KeyBinding var0, boolean var1) {
-        var0.setPressed(var1);
-    }
-
-    private static boolean id_9495(ItemStack var0, Item var1) {
-        return var0.isOf(var1);
-    }
-
-    private static void id_2667(ElytraHelperModule var0) {
-        var0.id_11025();
-    }
-
     private boolean id_7846() {
         return !this.id_11019.id_0179();
     }
 
-    private static void id_4149(Cls_447 var0) {
-        var0.id_0237();
-    }
-
     private boolean id_5484() {
         return !this.id_3672.id_0179();
-    }
-
-    private static void id_7673(ElytraHelperModule var0, boolean var1) {
-        var0.id_11032((boolean)var1);
-    }
-
-    private static Vec3d id_0495(LivingEntity var0) {
-        return var0.getVelocity();
     }
 }

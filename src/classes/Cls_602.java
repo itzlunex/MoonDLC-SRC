@@ -19,42 +19,14 @@ public class Cls_602 implements Cls_595 {
 
     private static void id_9368(Cls_468 var0, Vector3f var1) {
         if (var0.id_6909) {
-            id_6219(var1, var0.id_3007);
+            var1.rotate(var0.id_3007);
         }
 
         if (var0.id_7409) {
-            id_9369(var1, var0.id_0131);
+            var1.rotate(var0.id_0131);
         }
 
         var1.add(var0.id_7977, var0.Cls_021, 0.0F);
-    }
-
-    private static double id_9370(Vec3d var0) {
-        return var0.getZ();
-    }
-
-    private static boolean id_9371() {
-        return Cls_834.id_0025();
-    }
-
-    private static Vector2f id_9372(double var0, double var2, double var4) {
-        return id_1059(var0, var2, var4);
-    }
-
-    private static Cls_468 id_9373() {
-        return id_9374();
-    }
-
-    private static Vector3f id_9369(Vector3f var0, Quaternionfc var1) {
-        return var0.rotate(var1);
-    }
-
-    private static void Cls_341(Cls_468 var0) {
-        id_9375(var0);
-    }
-
-    private static Vector2f id_9376(Vector3f var0, double var1) {
-        return id_9377(var0, var1);
     }
 
     private static void id_9375(Cls_468 var0) {
@@ -103,21 +75,21 @@ public class Cls_602 implements Cls_595 {
     }
 
     public static Vector2f id_1059(double var0, double var2, double var4) {
-        Cls_468 var6 = id_9373();
+        Cls_468 var6 = id_9374();
         Vector3f var7 = new Vector3f((float)(var6.id_6318 - var0), (float)(var6.id_7976 - var2), (float)(var6.id_2888 - var4));
-        id_9379(var7, var6.id_6874);
+        var7.rotate(var6.id_6874);
         if (var6.id_7978) {
             id_9368(var6, var7);
         }
 
-        return id_9376(var7, var6.id_3403);
+        return id_9377(var7, var6.id_3403);
     }
 
     private static Cls_468 id_9374() {
         Cls_468 var0 = null;
 
         if (id_5349 <= 0) {
-            id_4581(id_9367);
+            id_9375(id_9367);
             var0 = id_9367;
         } else {
             var0 = id_9366;
@@ -126,29 +98,8 @@ public class Cls_602 implements Cls_595 {
         return var0;
     }
 
-    private static Vector3f id_9379(Vector3f var0, Quaternionfc var1) {
-        return var0.rotate(var1);
-    }
-
-    private static String[] ukp0aiw5rc4fi(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void id_4581(Cls_468 var0) {
-        id_9375(var0);
-    }
-
     public static Vector2f FlameHandsModule(Vec3d var0) {
-        return id_9372(var0.getX(), var0.getY(), id_9370(var0));
+        return id_1059(var0.getX(), var0.getY(), var0.getZ());
     }
 
     private static Vector2f id_9377(Vector3f var0, double var1) {
@@ -163,21 +114,17 @@ public class Cls_602 implements Cls_595 {
 
     public static void id_1060() {
         if (id_5349++ == 0) {
-            Cls_341(id_9366);
+            id_9375(id_9366);
         }
     }
 
     public static void id_1061() {
-        if (id_9371()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         if (id_5349 > 0) {
             id_5349--;
         }
-    }
-
-    private static Vector3f id_6219(Vector3f var0, Quaternionfc var1) {
-        return var0.rotate(var1);
     }
 }

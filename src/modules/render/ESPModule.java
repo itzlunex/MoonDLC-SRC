@@ -130,10 +130,6 @@ public class ESPModule extends ModuleBase {
     private static final int id_4593 = -1849859144;
     private static final int id_4594 = 999306144;
 
-    private static double id_4597(Entity var0) {
-        return var0.getZ();
-    }
-
     private void id_4600(MatrixStack var1, PlayerEntity var2, float var3, Cls_349 var4) {
         Vec3d var5 = new Vec3d(
             MathHelper.lerp(var3, var2.prevX, var2.getX()),
@@ -214,9 +210,9 @@ public class ESPModule extends ModuleBase {
     }
 
     private String id_4456(ItemEntity var1) {
-        String var2 = id_4601(var1).getName().getString();
-        if (id_4602(var1.getStack()) > 1) {
-            var2 = var2 + " x" + id_4603(var1).getCount();
+        String var2 = var1.getStack().getName().getString();
+        if (var1.getStack().getCount() > 1) {
+            var2 = var2 + " x" + var1.getStack().getCount();
         }
 
         return var2;
@@ -525,13 +521,13 @@ public class ESPModule extends ModuleBase {
     }
 
     private Cls_600 id_4619(Entity var1, float var2) {
-        double var3 = id_4627(var2, var1.prevX, var1.getX());
+        double var3 = MathHelper.lerp((double)var2, var1.prevX, var1.getX());
         double var5 = MathHelper.lerp(var2, var1.prevY, var1.getY());
         double var7 = MathHelper.lerp(var2, var1.prevZ, var1.getZ());
-        Box var9 = id_4628(var1).offset(var3 - var1.getX(), var5 - id_4629(var1), var7 - id_4597(var1));
+        Box var9 = var1.getBoundingBox().offset(var3 - var1.getX(), var5 - var1.getY(), var7 - var1.getZ());
         float var10 = 3.4028235E38F;
         float var11 = 3.4028235E38F;
-        float var12 = Float.intBitsToFloat(id_4630(-1598043779) ^ 1105986298);
+        float var12 = Float.intBitsToFloat(Integer.reverse(-1598043779) ^ 1105986298);
         float var13 = -3.4028235E38F;
         boolean var14 = false;
 
@@ -539,7 +535,7 @@ public class ESPModule extends ModuleBase {
             double var16 = (var15 & 1) == 0 ? var9.minX : var9.maxX;
             double var18 = (var15 & 2) == 0 ? var9.minY : var9.maxY;
             double var20 = (var15 & 4) == 0 ? var9.minZ : var9.maxZ;
-            Vector2f var22 = id_4631(var16, var18, var20);
+            Vector2f var22 = Cls_047.id_0701(var16, var18, var20);
             if (var22.x != 3.4028235E38F && var22.y != 3.4028235E38F) {
                 var14 = true;
                 var10 = Math.min(var10, var22.x);
@@ -568,26 +564,26 @@ public class ESPModule extends ModuleBase {
     private Cls_552 id_4608(Entity var1) {
         if (Cls_834.id_0025()) {
             throw null;
-        } else if (var1 instanceof PlayerEntity var2 && id_4634(Moondlc.getInstance()).id_0177(id_4426(var2).getString())) {
-            Cls_349 var10 = this.id_4621(id_4635(this.id_4573), var1);
+        } else if (var1 instanceof PlayerEntity var2 && Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString())) {
+            Cls_349 var10 = this.id_4621(this.id_4573.id_0337(), var1);
             return new Cls_552(var10, var10.id_0248(Cls_349.Cls_121, 0.12F));
         } else if (this.id_4567.id_0328()) {
             Cls_349 var9 = Cls_312.AutoToolModule();
             return new Cls_552(var9, var9.id_0248(Cls_349.id_2368, 0.15F));
         } else if (this.id_4568.id_0328()) {
             Cls_349 var8 = this.id_4621(this.id_4636(var1, 0.0F), var1);
-            Cls_349 var3 = this.id_4621(id_4637(this, var1, 0.28F), var1);
+            Cls_349 var3 = this.id_4621(this.id_4636(var1, 0.28F), var1);
             return new Cls_552(var8, var3);
         } else {
             Cls_349 var7 = this.id_4621(this.id_4569.id_0337(), var1);
-            return new Cls_552(var7, id_4638(var7, Cls_349.Cls_121, 0.05F));
+            return new Cls_552(var7, var7.id_0248(Cls_349.Cls_121, 0.05F));
         }
     }
 
     private Cls_349 id_4621(Cls_349 var1, Entity var2) {
         if (var2 instanceof LivingEntity var3 && var3.hurtTime > 0) {
-            float var4 = id_4639(var3.hurtTime / 8.0F, 0.0F, 1.0F);
-            return Cls_349.id_2386(id_4640("啿⤺ⴺⅩ╬㥩㵬", -1268023891, 1934546228, id_2865(-1094897058) ^ -154343971)).id_0249(var1.id_0326()).id_0248(var1, var4);
+            float var4 = MathHelper.clamp(var3.hurtTime / 8.0F, 0.0F, 1.0F);
+            return Cls_349.id_2386(id_2878("啿⤺ⴺⅩ╬㥩㵬", -1268023891, 1934546228, Integer.reverse(-1094897058) ^ -154343971)).id_0249(var1.id_0326()).id_0248(var1, var4);
         } else {
             return var1;
         }
@@ -605,7 +601,7 @@ public class ESPModule extends ModuleBase {
         }
 
         var3 = this.id_4189.id_0175() * 0.12;
-        var5 = id_4641() / 1000.0 * var3
+        var5 = System.currentTimeMillis() / 1000.0 * var3
             + var1.getId() * 0.17
             + var2;
         var7 = (float)(
@@ -624,43 +620,15 @@ public class ESPModule extends ModuleBase {
         return var9;
     }
 
-    private static int id_4630(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static Cls_349 id_4637(ESPModule var0, Entity var1, float var2) {
-        return var0.id_4636(var1, var2);
-    }
-
-    private static Cls_769 id_4634(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static float id_4639(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static int id_2865(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_4640(String var0, int var1, int var2, int var3) {
-        return id_2878(var0, var1, var2, var3);
-    }
-
-    private static Cls_349 id_4638(Cls_349 var0, Cls_349 var1, float var2) {
-        return var0.id_0248(var1, var2);
-    }
-
     private boolean id_2688() {
-        return id_4644(this.id_3399) && id_0442(this.id_2471);
+        return this.id_3399.id_0525() && this.id_2471.id_0525();
     }
 
     private boolean id_1657() {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_3665(this.id_3399) && (id_4645(this.id_1218) || id_4646(this.id_4559));
+            return this.id_3399.id_0525() && (this.id_1218.id_0525() || this.id_4559.id_0525());
         }
     }
 
@@ -683,66 +651,6 @@ public class ESPModule extends ModuleBase {
         return var6 != 0;
     }
 
-    private static ItemStack id_4601(ItemEntity var0) {
-        return var0.getStack();
-    }
-
-    private static int id_4602(ItemStack var0) {
-        return var0.getCount();
-    }
-
-    private static ItemStack id_4603(ItemEntity var0) {
-        return var0.getStack();
-    }
-
-    private static double id_4627(double var0, double var2, double var4) {
-        return MathHelper.lerp(var0, var2, var4);
-    }
-
-    private static Vector2f id_4631(double var0, double var2, double var4) {
-        return Cls_047.id_0701(var0, var2, var4);
-    }
-
-    private static Text id_4426(PlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static Cls_349 id_4635(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static Box id_4628(Entity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static double id_4629(Entity var0) {
-        return var0.getY();
-    }
-
-    private static boolean id_4646(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_3665(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static boolean id_4644(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static long id_4641() {
-        return System.currentTimeMillis();
-    }
-
-    private static String[] du18pmuh(String var0) {
-        return var0.split("\u0002\u0019", -1);
-    }
-
-    private static boolean id_4645(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
     private void id_4616(Cls_721 var1, float var2, float var3, float var4, float var5, float var6, boolean var7, Cls_349 var8) {
         float var9 = Math.min(var2, var2 + var4) - (var4 == 0.0F ? 0.25F : 0.0F);
         float var10 = Math.min(var3, var3 + var5) - (var5 == 0.0F ? 0.25F : 0.0F);
@@ -755,16 +663,8 @@ public class ESPModule extends ModuleBase {
         }
     }
 
-    private static String[] Cls_088(String var0) {
-        return var0.split("\u0001\u0011", -1);
-    }
-
     private void id_4625(Cls_721 var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
         var1.drawRect(var2, var3, var4, var5, var6);
-    }
-
-    private static boolean id_0442(Cls_658 var0) {
-        return var0.id_0525();
     }
 
     private void id_4610(Cls_721 var1, Cls_600 var2, Cls_552 var3) {

@@ -76,10 +76,6 @@ public class Cls_817 implements Cls_595 {
         }
     }
 
-    private static String[] h1cxmcvqjdf98(String var0) {
-        return var0.split("\u0003\u001b", -1);
-    }
-
     private static void id_11568(Matrix4f var0) {
         BufferBuilder var1 = Tessellator.getInstance().begin(DrawMode.QUADS, VertexFormats.POSITION);
         var1.vertex(-1.0F, -1.0F, 0.0F);

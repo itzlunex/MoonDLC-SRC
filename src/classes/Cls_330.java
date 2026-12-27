@@ -80,7 +80,7 @@ public abstract class Cls_330 {
                 try {
                     id_5902(var2);
                 } catch (Throwable var7) {
-                    id_5903(var8, var7);
+                    var8.addSuppressed(var7);
                 }
 
                 throw var8;
@@ -93,7 +93,7 @@ public abstract class Cls_330 {
     }
 
     private Path id_5900() {
-        return id_5904(Cls_096.id_0913, new String[]{this.Cls_223() + ".json"});
+        return Path.of(Cls_096.id_0913, new String[]{this.Cls_223() + ".json"});
     }
 
     public List id_4068() {
@@ -115,31 +115,11 @@ public abstract class Cls_330 {
         return this.id_0751.size();
     }
 
-    private static Path id_5904(String var0, String[] var1) {
-        return Path.of(var0, var1);
-    }
-
-    private static void Cls_686(Throwable var0, Throwable var1) {
-        var0.addSuppressed(var1);
-    }
-
     public boolean id_0150(String var1) {
         return this.id_0751.contains(var1);
     }
 
-    private static void id_5903(Throwable var0, Throwable var1) {
-        var0.addSuppressed(var1);
-    }
-
-    private static String[] id_5906(String var0) {
-        return var0.split("\b\u001b", -1);
-    }
-
     private static void id_5902(FileReader var0) {
         try { var0.close(); } catch (IOException ignored) {}
-    }
-
-    private static String[] ehmdu53yn8dxf(String var0) {
-        return var0.split("\u0001\u0012", -1);
     }
 }

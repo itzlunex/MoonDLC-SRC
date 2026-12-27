@@ -45,7 +45,7 @@ public final class Cls_691 {
 
     public static Cls_691 top(float var0, float var1) {
         if (!Cls_834.id_0021()) {
-            avcswdgkcs2();
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -101,13 +101,5 @@ public final class Cls_691 {
 
     public static Cls_691 bottomRight(float var0) {
         return new Cls_691(0.0F, 0.0F, var0, 0.0F);
-    }
-
-    private static void avcswdgkcs2() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] rjnc8bkmzw0g(String var0) {
-        return var0.split("\u0001\u0014", -1);
     }
 }

@@ -60,7 +60,7 @@ public class Cls_369 implements Cls_595 {
 
     public boolean isActive() {
         if (!Cls_834.id_0021()) {
-            ma16umsakzvf();
+            Cls_834.id_0022();
             throw null;
         } else {
             return this.dragging || this.resizing;
@@ -87,7 +87,7 @@ public class Cls_369 implements Cls_595 {
             var1 = 1.0F;
         }
 
-        this.scale = Math.max(Float.intBitsToFloat(jfg3ellx(1008, 20)), Math.min(2.0F, var1));
+        this.scale = Math.max(Float.intBitsToFloat(Integer.rotateLeft(1008, 20)), Math.min(2.0F, var1));
     }
 
     public float getY() {
@@ -169,32 +169,8 @@ public class Cls_369 implements Cls_595 {
         return this.dragging;
     }
 
-    private static Collection ic6oxgke7u(LinkedHashMap var0) {
-        return var0.values();
-    }
-
-    private static float psn40u1f(Cls_369 var0) {
-        return var0.getScaledWidth();
-    }
-
-    private static int h7uzuhy3(Cls_369 var0) {
-        return var0.normaliseX();
-    }
-
     public void setX(float var1) {
         this.x = var1;
-    }
-
-    private static int dqwzkw7fuw(Cls_369 var0) {
-        return var0.normaliseY();
-    }
-
-    private static int jfg3ellx(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean zi289kdbtz() {
-        return Cls_834.id_0021();
     }
 
     public void setStartY(float var1) {
@@ -217,20 +193,8 @@ public class Cls_369 implements Cls_595 {
         this.height = var1;
     }
 
-    private static int lvzk8raxiq(Window var0) {
-        return var0.getScaledHeight();
-    }
-
-    private static Window gaunpvga0(MinecraftClient var0) {
-        return var0.getWindow();
-    }
-
-    private static void f2z9jbwkqh() {
-        Cls_834.id_0022();
-    }
-
     public int normaliseY() {
-        return (int)(ulhjygs4f3x4o4(mc.mouse) / mc.getWindow().getScaleFactor());
+        return (int)(mc.mouse.getY() / mc.getWindow().getScaleFactor());
     }
 
     public final void onClick(int var1) {
@@ -240,11 +204,11 @@ public class Cls_369 implements Cls_595 {
             block1: {
                 if (var1 == 0) {
                     if (this.isHovering()) {
-                        var2 = ((java.util.Collection<Cls_369>)ic6oxgke7u(pfjvvp8h7xu5(Cls_133.id_1797()))).stream().anyMatch(Cls_369::isActive);
+                        var2 = ((java.util.Collection<Cls_369>)Cls_133.id_1797().id_2692().values()).stream().anyMatch(Cls_369::isActive);
                         if (!var2) {
                             if (this.isResizeHovering()) {
                                 this.resizing = true;
-                                this.resizeStartMouseX = jmxa2tdw7jcx5(this);
+                                this.resizeStartMouseX = this.normaliseX();
                                 this.resizeStartMouseY = this.normaliseY();
                                 this.resizeStartScale = this.scale;
                                 this.resizeStartWidth = this.getScaledWidth();
@@ -259,7 +223,7 @@ public class Cls_369 implements Cls_595 {
 
                         this.dragging = true;
                         this.startX = (int)(this.normaliseX() - this.x);
-                        this.startY = (int)(wiiighayla3b29(this) - this.y);
+                        this.startY = (int)(this.normaliseY() - this.y);
                         this.dragStartX = this.x;
                         this.dragStartY = this.y;
                         this.shiftAxis = 0;
@@ -324,14 +288,14 @@ public class Cls_369 implements Cls_595 {
             this.resizing = false;
             this.shiftAxis = 0;
             if (var2) {
-                r62vrnaydwl().id_1798();
+                Cls_133.id_1797().id_1798();
             }
         }
     }
 
     public boolean isHovering() {
-        return this.normaliseX() > Math.min(this.x, this.x + psn40u1f(this))
-            && h7uzuhy3(this) < x0k7zc7mujphl4z(this.x, this.x + this.getScaledWidth())
+        return this.normaliseX() > Math.min(this.x, this.x + this.getScaledWidth())
+            && this.normaliseX() < Math.max(this.x, this.x + this.getScaledWidth())
             && this.normaliseY() > Math.min(this.y, this.y + this.getScaledHeight())
             && this.normaliseY() < Math.max(this.y, this.y + this.getScaledHeight());
     }
@@ -352,11 +316,11 @@ public class Cls_369 implements Cls_595 {
     }
 
     public boolean isResizeHovering() {
-        if (!(pkwa56kw5akd8(this) <= 0.0F) && !(this.getScaledHeight() <= 0.0F)) {
+        if (!(this.getScaledWidth() <= 0.0F) && !(this.getScaledHeight() <= 0.0F)) {
             float var1 = this.getResizeHandleSize();
-            float var2 = this.x + s00u4cyod0a(this) - var1;
+            float var2 = this.x + this.getScaledWidth() - var1;
             float var3 = this.y + this.getScaledHeight() - var1;
-            return this.normaliseX() >= var2 && q5qydajp151(this) <= var2 + var1 && dqwzkw7fuw(this) >= var3 && this.normaliseY() <= var3 + var1;
+            return this.normaliseX() >= var2 && this.normaliseX() <= var2 + var1 && this.normaliseY() >= var3 && this.normaliseY() <= var3 + var1;
         } else {
             return false;
         }
@@ -367,10 +331,10 @@ public class Cls_369 implements Cls_595 {
         float var2 = 0.0F;
         float var3 = 0.0F;
 
-        if (zi289kdbtz()) {
+        if (Cls_834.id_0021()) {
             var1 = 3.0F;
             var2 = mc.getWindow().getScaledWidth();
-            var3 = lvzk8raxiq(gaunpvga0(mc));
+            var3 = mc.getWindow().getScaledHeight();
             if (this.x < var1) {
                 this.x = var1;
             }
@@ -378,10 +342,10 @@ public class Cls_369 implements Cls_595 {
             block1: {
                 if (this.y < var1) {
                     this.y = var1;
-                    if (!(this.x + k7p0psifm251gf(this) > var2 - var1)) {
+                    if (!(this.x + this.getScaledWidth() > var2 - var1)) {
                         break block1;
                     }
-                } else if (!(this.x + k7p0psifm251gf(this) > var2 - var1)) {
+                } else if (!(this.x + this.getScaledWidth() > var2 - var1)) {
                     break block1;
                 }
 
@@ -395,7 +359,7 @@ public class Cls_369 implements Cls_595 {
             return;
         }
 
-        f2z9jbwkqh();
+        Cls_834.id_0022();
         throw null;
     }
 
@@ -439,36 +403,12 @@ public class Cls_369 implements Cls_595 {
         this.dragStartX = var1;
     }
 
-    private static LinkedHashMap pfjvvp8h7xu5(Cls_133 var0) {
-        return var0.id_2692();
-    }
-
-    private static Cls_133 r62vrnaydwl() {
-        return Cls_133.id_1797();
-    }
-
-    private static int q5qydajp151(Cls_369 var0) {
-        return var0.normaliseX();
-    }
-
     public void setDragStartY(float var1) {
         this.dragStartY = var1;
     }
 
     public void setDragging(boolean var1) {
         this.dragging = var1;
-    }
-
-    private static int wiiighayla3b29(Cls_369 var0) {
-        return var0.normaliseY();
-    }
-
-    private static float x0k7zc7mujphl4z(float var0, float var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static void ma16umsakzvf() {
-        Cls_834.id_0022();
     }
 
     public void setResizing(boolean var1) {
@@ -479,31 +419,7 @@ public class Cls_369 implements Cls_595 {
         this.initialYVal = var1;
     }
 
-    private static float pkwa56kw5akd8(Cls_369 var0) {
-        return var0.getScaledWidth();
-    }
-
-    private static float k7p0psifm251gf(Cls_369 var0) {
-        return var0.getScaledWidth();
-    }
-
-    private static double ulhjygs4f3x4o4(Mouse var0) {
-        return var0.getY();
-    }
-
-    private static String[] sofq4edvahjf(String var0) {
-        return var0.split("\u0002\u0012", -1);
-    }
-
     public void setShiftAxis(int var1) {
         this.shiftAxis = var1;
-    }
-
-    private static int jmxa2tdw7jcx5(Cls_369 var0) {
-        return var0.normaliseX();
-    }
-
-    private static float s00u4cyod0a(Cls_369 var0) {
-        return var0.getScaledWidth();
     }
 }

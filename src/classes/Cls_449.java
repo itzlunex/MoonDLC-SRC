@@ -9,22 +9,6 @@ import net.minecraft.entity.EntityPose;
 import net.minecraft.client.network.ClientPlayerEntity;
 
 public class Cls_449 implements Cls_595 {
-    private static double Cls_312(double var0, double var2, double var4) {
-        return MathHelper.clamp(var0, var2, var4);
-    }
-
-    private static String[] id_7799(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 
     public static Vec3d id_7800(Entity var0, Vec3d var1) {
         Box var2 = var0.getBoundingBox();
@@ -93,22 +77,6 @@ public class Cls_449 implements Cls_595 {
         return !(var6 > var27) && !(var6 < 0.0) ? var3.add(var11.multiply(var6)) : var1;
     }
 
-    private static double id_7801(double var0) {
-        return Math.toDegrees(var0);
-    }
-
-    private static float id_7802(ClientPlayerEntity var0, EntityPose var1) {
-        return var0.getEyeHeight(var1);
-    }
-
-    private static String[] ye98569g(String var0) {
-        return var0.split("\u0005\u0016", -1);
-    }
-
-    private static EntityPose id_7803(ClientPlayerEntity var0) {
-        return var0.getPose();
-    }
-
     public static Cls_356 id_5765(Vec3d var0) {
         if (Cls_834.id_0021()) {
             return new Cls_356(
@@ -124,10 +92,6 @@ public class Cls_449 implements Cls_595 {
         }
     }
 
-    private static float Cls_736(float var0) {
-        return MathHelper.wrapDegrees(var0);
-    }
-
     public static Cls_356 id_7805(Vec3d var0) {
         float var2 = 0.0F;
         float var3 = 0.0F;
@@ -138,13 +102,13 @@ public class Cls_449 implements Cls_595 {
         Cls_356 var8 = null;
 
         if (var0 != null) {
-            Vec3d var1 = mc.player.getPos().add(0.0, id_7802(mc.player, id_7803(mc.player)), 0.0);
+            Vec3d var1 = mc.player.getPos().add(0.0, mc.player.getEyeHeight(mc.player.getPose()), 0.0);
             var2 = (float)(var0.x - var1.x);
             var3 = (float)(var0.y - var1.y);
             var4 = (float)(var0.z - var1.z);
             var5 = (float)Math.sqrt(var2 * var2 + var4 * var4);
             var6 = (float)(Math.toDegrees(Math.atan2(var4, var2)) - 90.0);
-            var7 = (float)(-id_7801(Math.atan2(var3, var5)));
+            var7 = (float)(-Math.toDegrees(Math.atan2(var3, var5)));
             var8 = new Cls_356(var6, var7);
         } else {
             var8 = Cls_356.id_6260;
@@ -153,18 +117,14 @@ public class Cls_449 implements Cls_595 {
         return var8;
     }
 
-    private static float id_7806(float var0) {
-        return MathHelper.wrapDegrees(var0);
-    }
-
     public static boolean id_7807(Vec3d var0, float var1) {
         if (Cls_834.id_0025()) {
             throw null;
         }
 
         Cls_356 var2 = id_7805(var0);
-        float var3 = id_7806(var2.id_4529() - mc.player.getYaw());
-        float var4 = Cls_736(var2.id_6263() - mc.player.getPitch());
+        float var3 = MathHelper.wrapDegrees(var2.id_4529() - mc.player.getYaw());
+        float var4 = MathHelper.wrapDegrees(var2.id_6263() - mc.player.getPitch());
         return Math.abs(var3) <= var1 && Math.abs(var4) <= var1;
     }
 
@@ -172,14 +132,10 @@ public class Cls_449 implements Cls_595 {
         Vec3d var1 = mc.player.getEyePos();
         Box var2 = var0.getBoundingBox();
         return new Vec3d(
-            Cls_312(var1.x, var2.minX, var2.maxX),
-            id_4536(var1.y, var2.minY, var2.maxY),
+            MathHelper.clamp(var1.x, var2.minX, var2.maxX),
+            MathHelper.clamp(var1.y, var2.minY, var2.maxY),
             MathHelper.clamp(var1.z, var2.minZ, var2.maxZ)
         );
-    }
-
-    private static double id_4536(double var0, double var2, double var4) {
-        return MathHelper.clamp(var0, var2, var4);
     }
 
     public static Cls_356 id_6030(Vec2f var0) {

@@ -79,19 +79,6 @@ public class Cls_082 {
         this.id_1614 = var10 == null ? this.id_1616 : var10;
     }
 
-    private static String[] baa5z0ich(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private static Cls_431 id_1629(List<Cls_431> var0, String var1) {
         if (var1 == null) {
             return null;

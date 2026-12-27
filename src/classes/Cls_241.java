@@ -39,8 +39,4 @@ public abstract class Cls_241 implements Cls_113 {
     public void id_2294(Cls_570 var1) {
         var1.id_1382().add(this);
     }
-
-    private static String[] hs2etyzwgaaru(String var0) {
-        return var0.split("\u0004\u0016", -1);
-    }
 }

@@ -12,20 +12,12 @@ public class Cls_185 extends Cls_733 {
 
     @Override
     public void Cls_756(ShaderProgram var1) {
-        if (id_3566()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         if (ChamsModule.id_3561 != null) {
             ChamsModule.id_3561.id_2120(var1, Color.WHITE, 0.0F);
         }
-    }
-
-    private static String[] ss05kin06oo(String var0) {
-        return var0.split("\b\u0012", -1);
-    }
-
-    private static boolean id_3566() {
-        return Cls_834.id_0025();
     }
 }

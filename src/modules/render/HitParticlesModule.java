@@ -187,7 +187,7 @@ public class HitParticlesModule extends ModuleBase {
                         var2.nextDouble(-var4, var4),
                         var2.nextDouble(-var4, var4),
                         var2.nextFloat(0.0F, 360.0F),
-                        id_2937(var2, 20.0F, 80.0F),
+                        var2.nextFloat(20.0F, 80.0F),
                         this.id_0750.size()
                     )
                 );
@@ -252,40 +252,5 @@ public class HitParticlesModule extends ModuleBase {
                     .add(0.0, mc.player.getHeight() / 2.0, 0.0)
             );
         }
-    }
-
-    private static float id_2937(ThreadLocalRandom var0, float var1, float var2) {
-        return var0.nextFloat(var1, var2);
-    }
-
-    private static String id_2941(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1049216966) + id_1035 ^ Integer.reverse(var2 + var5 * -1775601981), 4) - id_2921);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] y6vhdqzp(String var0) {
-        return var0.split("\u0004\u0019", -1);
-    }
-
-    private static String[] id_2926(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

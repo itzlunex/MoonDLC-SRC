@@ -68,8 +68,4 @@ public class Cls_176 {
     public boolean id_3363() {
         return System.currentTimeMillis() - this.id_3356 > (long)(this.id_1961 * 1000.0F);
     }
-
-    private static String[] h26s5tp6wiraz(String var0) {
-        return var0.split("\u0006\u000e", -1);
-    }
 }

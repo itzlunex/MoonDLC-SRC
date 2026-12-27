@@ -40,14 +40,6 @@ public abstract class Cls_493 implements Cls_595 {
         return MathHelper.lerp(var1, id_6800, id_8361);
     }
 
-    private static RenderTickCounter id_5589(MinecraftClient var0) {
-        return var0.getRenderTickCounter();
-    }
-
-    private static LivingEntity id_8213() {
-        return Cls_052.id_1118();
-    }
-
     public static double id_4037() {
         return id_0405;
     }
@@ -107,18 +99,18 @@ public abstract class Cls_493 implements Cls_595 {
     }
 
     public boolean id_8365() {
-        if (id_8366().Cls_696().id_0179()) {
+        if (TargetEspModule.Cls_479().Cls_696().id_0179()) {
             return mc.world != null && mc.crosshairTarget instanceof EntityHitResult var1 && var1.getType() == Type.ENTITY
                 ? var1.getEntity() instanceof LivingEntity
                 : false;
         } else {
-            return id_8213() != null;
+            return Cls_052.id_1118() != null;
         }
     }
 
     public Vec3d id_1500(LivingEntity var1) {
-        float var2 = id_5589(mc).getTickDelta(false);
-        double var3 = Cls_798.id_1130(var1.prevX, id_4532(var1), var2);
+        float var2 = mc.getRenderTickCounter().getTickDelta(false);
+        double var3 = Cls_798.id_1130(var1.prevX, var1.getX(), var2);
         double var5 = Cls_798.id_1130(var1.prevY, var1.getY(), var2);
         double var7 = Cls_798.id_1130(var1.prevZ, var1.getZ(), var2);
         return new Vec3d(var3, var5, var7);
@@ -138,13 +130,5 @@ public abstract class Cls_493 implements Cls_595 {
 
     public boolean id_4034() {
         return mc.player != null && mc.world != null ? id_4042.id_1127() > 0.0 : false;
-    }
-
-    private static double id_4532(LivingEntity var0) {
-        return var0.getX();
-    }
-
-    private static TargetEspModule id_8366() {
-        return TargetEspModule.Cls_479();
     }
 }

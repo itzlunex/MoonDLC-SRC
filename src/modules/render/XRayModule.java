@@ -60,7 +60,7 @@ public class XRayModule extends ModuleBase {
 
     @Override
     public void nc() {
-        if (id_10459()) {
+        if (Cls_834.id_0021()) {
             this.id_7693 = true;
             this.id_10458();
             return;
@@ -68,19 +68,6 @@ public class XRayModule extends ModuleBase {
 
         Cls_834.id_0022();
         throw null;
-    }
-
-    private static String[] eoyaop6avc8fo(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public static XRayModule id_10460() {
@@ -110,7 +97,7 @@ public class XRayModule extends ModuleBase {
     }
 
     private void id_10458() {
-        if (!id_6735()) {
+        if (!Cls_834.id_0025()) {
             if (mc.worldRenderer != null) {
                 mc.worldRenderer.reload();
             }
@@ -121,27 +108,5 @@ public class XRayModule extends ModuleBase {
         }
 
         throw null;
-    }
-
-    private static boolean id_10459() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] id_10462(String var0) {
-        return var0.split("\b\u001b", -1);
-    }
-
-    private static String id_10463(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1561550734) + id_10456 ^ Integer.reverse(var2 + var5 * 365205777), 20) - id_9464);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_6735() {
-        return Cls_834.id_0025();
     }
 }

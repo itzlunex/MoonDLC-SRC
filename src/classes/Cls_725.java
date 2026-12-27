@@ -33,10 +33,6 @@ public class Cls_725 extends Cls_733 implements Cls_079 {
         this.id_10651.set(1.0F, 1.0F, 1.0F);
     }
 
-    private static String[] b3p194k4uv(String var0) {
-        return var0.split("\u0005\u0018", -1);
-    }
-
     public void FakePlayerModule(float var1, int var2, int var3) {
         if (this.id_7911 == null || this.id_7378 == null || this.id_4709 == null || this.id_10650 == null || this.id_10651 == null) {
             return;

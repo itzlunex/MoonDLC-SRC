@@ -57,7 +57,7 @@ public class Cls_200 implements Cls_288 {
             this.id_3983 = 0.0F;
             this.id_3984 = 0.0F;
             this.id_1227 = false;
-            id_4002(this);
+            this.id_3999();
             this.id_3985 = System.nanoTime();
             return;
         }
@@ -144,60 +144,36 @@ public class Cls_200 implements Cls_288 {
         }
     }
 
-    private static float id_4005(Cls_200 var0, float var1, float var2) {
-        return var0.id_4006(var1, var2);
-    }
-
-    private static double id_4007(double var0) {
-        return Math.cos(var0);
-    }
-
-    private static float id_2533(Cls_200 var0, float var1, float var2) {
-        return var0.id_4006(var1, var2);
-    }
-
     private float id_4006(float var1, float var2) {
         return var1 + this.Cls_670.nextFloat() * (var2 - var1);
     }
 
-    private static float id_2755(Cls_200 var0, float var1, float var2) {
-        return var0.id_4006(var1, var2);
-    }
-
-    private static double id_4010(double var0) {
-        return Math.sin(var0);
-    }
-
-    private static String[] id_2052(String var0) {
-        return var0.split("\u0001\u0013", -1);
-    }
-
     private float[] id_4004() {
         double var1 = Math.max(1.0E-10, this.Cls_670.nextDouble());
-        double var3 = id_4012(this.Cls_670);
+        double var3 = this.Cls_670.nextDouble();
         double var5 = Math.sqrt(-2.0 * Math.log(var1));
         return new float[]{
-            (float)(var5 * id_4007(6.283185307179586 * var3)),
-            (float)(var5 * id_4010(6.283185307179586 * var3))
+            (float)(var5 * Math.cos(6.283185307179586 * var3)),
+            (float)(var5 * Math.sin(6.283185307179586 * var3))
         };
     }
 
     private float id_3356(float var1, float var2) {
         if (!Cls_834.id_0021()) {
-            id_4014();
+            Cls_834.id_0022();
             throw null;
         }
 
         this.id_3987 += var2;
         if (this.id_3987 >= this.id_3988) {
             this.id_3986 = !this.id_3986;
-            this.id_3988 = this.id_3986 ? id_4015(this, this.id_3218, this.id_3990) : id_4016(this, this.id_3991, this.Cls_738);
+            this.id_3988 = this.id_3986 ? this.id_4006(this.id_3218, this.id_3990) : this.id_4006(this.id_3991, this.Cls_738);
             this.id_3987 = 0.0F;
         }
 
         float var3 = this.id_3986 ? this.id_3992 : this.id_3993;
         float var4 = this.id_3986 ? 7.0F : 2.5F;
-        this.id_0663 = this.id_0663 + (var3 - this.id_0663) * (1.0F - (float)id_4018(-var4 * var2));
+        this.id_0663 = this.id_0663 + (var3 - this.id_0663) * (1.0F - (float)Math.exp((double)(-var4 * var2)));
         float var5 = this.id_0663;
         this.id_3989 = MathHelper.clamp(this.id_3989 + var2 * this.id_3994 * 0.233F, 0.0F, this.id_3995);
         var5 += this.id_3989;
@@ -217,17 +193,17 @@ public class Cls_200 implements Cls_288 {
         this.id_3991 = this.id_4006(0.5F, 1.0F);
         this.Cls_738 = this.id_4006(3.0F, 3.25F);
         this.id_3992 = this.id_4006(0.5F, 1.2F);
-        this.id_3993 = id_2533(this, 0.08F, 0.2F);
+        this.id_3993 = this.id_4006(0.08F, 0.2F);
         this.id_3994 = this.id_4006(0.018F, 0.023F);
-        this.id_3995 = id_4019(this, 0.15F, 0.35F);
+        this.id_3995 = this.id_4006(0.15F, 0.35F);
         this.id_3996 = this.id_4006(2.0F, 2.5F);
-        this.id_1175 = id_2755(this, 6.0F, 9.0F);
+        this.id_1175 = this.id_4006(6.0F, 9.0F);
         this.id_2770 = this.id_4006(
             0.15F, 0.2F
         );
         this.id_3986 = false;
         this.id_3987 = 0.0F;
-        this.id_3988 = id_4005(this, this.id_3991, this.Cls_738);
+        this.id_3988 = this.id_4006(this.id_3991, this.Cls_738);
         this.id_0663 = this.id_3993;
         this.id_3989 = 0.0F;
     }
@@ -238,33 +214,5 @@ public class Cls_200 implements Cls_288 {
         this.id_3980 *= var2;
         this.id_3981 *= var2;
         this.id_3982 *= var2;
-    }
-
-    private static double id_4018(double var0) {
-        return Math.exp(var0);
-    }
-
-    private static void id_4014() {
-        Cls_834.id_0022();
-    }
-
-    private static float id_4015(Cls_200 var0, float var1, float var2) {
-        return var0.id_4006(var1, var2);
-    }
-
-    private static float id_4016(Cls_200 var0, float var1, float var2) {
-        return var0.id_4006(var1, var2);
-    }
-
-    private static float id_4019(Cls_200 var0, float var1, float var2) {
-        return var0.id_4006(var1, var2);
-    }
-
-    private static double id_4012(SecureRandom var0) {
-        return var0.nextDouble();
-    }
-
-    private static void id_4002(Cls_200 var0) {
-        var0.id_3999();
     }
 }

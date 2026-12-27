@@ -74,10 +74,6 @@ public class FireFlyModule extends ModuleBase {
         this.id_9690.clear();
     }
 
-    private static boolean id_6632() {
-        return Cls_834.id_0021();
-    }
-
     private static void id_9700(
         BufferBuilder var0,
         Matrix4f var1,
@@ -102,8 +98,8 @@ public class FireFlyModule extends ModuleBase {
         float var22 = 0.0F;
         float var23 = 0.0F;
 
-        if (!id_6632()) {
-            id_9701();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         var20 = var9 * var13;
@@ -169,13 +165,13 @@ public class FireFlyModule extends ModuleBase {
     private static void id_6259(
         BufferBuilder var0, Matrix4f var1, double var2, double var4, double var6, float var8, float var9, float var10, float var11, float var12, int var13
     ) {
-        float var14 = (var13 >> 16 & 255) / Float.intBitsToFloat(id_9707(-1387998202) ^ 592716469);
+        float var14 = (var13 >> 16 & 255) / Float.intBitsToFloat(Integer.reverse(-1387998202) ^ 592716469);
         float var15 = (var13 >> 8 & 255)
             / 255.0F;
-        float var16 = (var13 & (id_7908(-1966101167) ^ -1967787090)) / 255.0F;
+        float var16 = (var13 & (Integer.reverse(-1966101167) ^ -1967787090)) / 255.0F;
         float var17 = (var13 >> 24 & 255) / 255.0F;
         id_9700(var0, var1, var2, var4, var6, -var12, var12, var8, var9, var10, var11, 0.0F, 1.0F, var14, var15, var16, var17);
-        Cls_150(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, 1.0F, 1.0F, var14, var15, var16, var17);
+        id_9700(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, 1.0F, 1.0F, var14, var15, var16, var17);
         id_9700(var0, var1, var2, var4, var6, var12, -var12, var8, var9, var10, var11, 1.0F, 0.0F, var14, var15, var16, var17);
         id_9700(var0, var1, var2, var4, var6, -var12, -var12, var8, var9, var10, var11, 0.0F, 0.0F, var14, var15, var16, var17);
     }
@@ -235,9 +231,9 @@ public class FireFlyModule extends ModuleBase {
 
     private int id_3693(Cls_285 var1) {
         if (this.id_4790.id_0328()) {
-            return id_9709().Cls_623();
+            return Cls_312.AutoToolModule().Cls_623();
         } else {
-            return this.id_7401.id_0328() ? id_9710(id_5993(this.id_2252)) : var1.id_4814;
+            return this.id_7401.id_0328() ? this.id_2252.id_0337().Cls_623() : var1.id_4814;
         }
     }
 
@@ -250,13 +246,13 @@ public class FireFlyModule extends ModuleBase {
             ThreadLocalRandom var1 = ThreadLocalRandom.current();
             double var2 = var1.nextDouble(5.0, this.id_9687.id_0175());
             double var4 = Math.toRadians(var1.nextDouble(0.0, 360.0));
-            double var6 = -id_9711(var4) * var2;
+            double var6 = -Math.sin(var4) * var2;
             double var8 = Math.cos(var4) * var2;
             double var10 = var1.nextDouble(
                 -5.0, 10.0
             );
-            double var12 = id_9712(this.id_8934);
-            double var14 = Cls_525(var1.nextDouble(0.0, 360.0));
+            double var12 = this.id_8934.id_0175();
+            double var14 = Math.toRadians(var1.nextDouble(0.0, 360.0));
             double var16 = Math.toRadians(
                 var1.nextDouble(
                     -30.0,
@@ -265,7 +261,7 @@ public class FireFlyModule extends ModuleBase {
             );
             Vec3d var18 = new Vec3d(
                 -Math.sin(var14) * Math.cos(var16) * var12,
-                id_3844(var16) * var12 * 0.5,
+                Math.sin(var16) * var12 * 0.5,
                 Math.cos(var14) * Math.cos(var16) * var12
             );
             Vec3d var19 = mc.player.getPos().add(var6, var10, var8);
@@ -336,108 +332,5 @@ public class FireFlyModule extends ModuleBase {
     private int id_9706(int var1, float var2) {
         int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
         return var3 << (24) | var1 & 16777215;
-    }
-
-    private static float id_9712(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static int id_7908(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static double Cls_525(double var0) {
-        return Math.toRadians(var0);
-    }
-
-    private static int id_9707(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void Cls_150(
-        BufferBuilder var0,
-        Matrix4f var1,
-        double var2,
-        double var4,
-        double var6,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        float var12,
-        float var13,
-        float var14,
-        float var15,
-        float var16,
-        float var17,
-        float var18,
-        float var19
-    ) {
-        id_9700(var0, var1, var2, var4, var6, var8, var9, var10, var11, var12, var13, var14, var15, var16, var17, var18, var19);
-    }
-
-    private static void id_9701() {
-        Cls_834.id_0022();
-    }
-
-    private static double id_9711(double var0) {
-        return Math.sin(var0);
-    }
-
-    private static Cls_349 id_5993(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int id_9710(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static String id_9714(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 511314557 ^ var2 - var5) + id_9695, 26) ^ id_9694 + var5 * -2083241413);
-        }
-
-        return new String(var4);
-    }
-
-    private static double id_3844(double var0) {
-        return Math.sin(var0);
-    }
-
-    private static Cls_349 id_9709() {
-        return Cls_312.AutoToolModule();
-    }
-
-    private static String[] id_9698(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String[] r14xjupai(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

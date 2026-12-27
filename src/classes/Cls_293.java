@@ -26,10 +26,6 @@ public class Cls_293 implements Cls_595, Cls_144 {
         this.id_4395 = var1;
     }
 
-    private static Cls_788 Cls_190() {
-        return new Cls_788(false).setLinear();
-    }
-
     public void id_2619(float var1) {
         this.id_5509 = var1;
     }
@@ -46,23 +42,6 @@ public class Cls_293 implements Cls_595, Cls_144 {
 
     public static int id_5514() {
         return ((Cls_788)id_5505.get()).getColorAttachment();
-    }
-
-    private static Cls_788 id_5510() {
-        return new Cls_788(false).setLinear();
-    }
-
-    private static String[] h7ib7xjrci(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public void id_5515() {

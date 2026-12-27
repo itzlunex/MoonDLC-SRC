@@ -57,13 +57,9 @@ public final class Cls_629 {
         return Math.max(var2, Math.min(var4, var0));
     }
 
-    private static int id_9604(int var0, int var1) {
-        return Math.min(var0, var1);
-    }
-
     public float id_7250() {
         float var1 = Math.min(1.0F, (float)this.id_7252 / Math.min(8, this.id_3692));
-        float var2 = Math.min(1.0F, (float)(this.id_3692 - this.id_7252) / id_9604(18, this.id_3692));
+        float var2 = Math.min(1.0F, (float)(this.id_3692 - this.id_7252) / Math.min(18, this.id_3692));
         float var3 = 0.84F
             + 0.16F
                 * MathHelper.sin(this.id_7252 * 0.18F + this.Cls_358);
@@ -151,9 +147,5 @@ public final class Cls_629 {
         double var40 = this.Cls_750 - var7;
         double var42 = var53 * var53 + var54 * var54 + var40 * var40;
         return this.id_7252 >= this.id_3692 || var42 > var9 || this.id_4241 < var1.getBottomY() - 2.0;
-    }
-
-    private static String[] dtcz4vyamlh9(String var0) {
-        return var0.split("\u0006\u0017", -1);
     }
 }

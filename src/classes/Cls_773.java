@@ -31,16 +31,6 @@ public class Cls_773 extends Cls_493 {
         this.id_9392 = var1;
     }
 
-    private static String id_9242(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -972543803) + var5 ^ id_6020, 11) ^ var2 + id_11176);
-        }
-
-        return new String(var4);
-    }
-
     @Override
     public void id_0448() {
         if (id_4035 != null && this.id_4034()) {
@@ -104,22 +94,5 @@ public class Cls_773 extends Cls_493 {
     @Override
     public boolean id_5399() {
         return true;
-    }
-
-    private static String[] tp5ar3ydixm(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String[] id_11178(String var0) {
-        return var0.split("\u0002\u0018", -1);
     }
 }

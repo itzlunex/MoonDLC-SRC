@@ -14,7 +14,7 @@ public class Cls_344 implements Cls_288 {
     @Override
     public void id_0401() {
         if (!Cls_834.id_0021()) {
-            id_6121();
+            Cls_834.id_0022();
         }
 
         this.id_6116 = 0.0F;
@@ -53,18 +53,6 @@ public class Cls_344 implements Cls_288 {
         } else {
             return var1 != null ? var1 : var2;
         }
-    }
-
-    private static void id_6121() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] ki97vwil3(String var0) {
-        return var0.split("\u0004\u001e", -1);
-    }
-
-    private static String[] id_6123(String var0) {
-        return var0.split("\u0005\u001d", -1);
     }
 
     private float id_6122(float var1, float var2) {

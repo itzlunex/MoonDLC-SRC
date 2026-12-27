@@ -6,10 +6,6 @@ public class NameProtectModule extends ModuleBase {
         this.id_1612(true);
     }
 
-    private static String[] lqlkuqgby(String var0) {
-        return var0.split("\u0003\u0017", -1);
-    }
-
     public String id_5145(String var1) {
         return var1;
     }

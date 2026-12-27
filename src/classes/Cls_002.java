@@ -29,8 +29,4 @@ public abstract class Cls_002 extends Cls_314 {
     public void setClosing(boolean var1) {
         this.id_0005 = var1;
     }
-
-    private static String[] jycx67j1h(String var0) {
-        return var0.split("\u0005\u000e", -1);
-    }
 }

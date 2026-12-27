@@ -60,8 +60,4 @@ public final class Cls_661 {
     public boolean friend() {
         return this.id_5021;
     }
-
-    private static String[] eqamxejj1(String var0) {
-        return var0.split("\u0007\u001d", -1);
-    }
 }

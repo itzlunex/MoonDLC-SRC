@@ -3,16 +3,8 @@ package us.m0vy.moondlc.m0vyguard;
 public class Cls_627 extends Cls_110 {
     private boolean id_9029 = false;
 
-    private static String[] k6ujflektwqmg0(String var0) {
-        return var0.split("\u0001\u0016", -1);
-    }
-
     protected Object id_9121() {
         return this;
-    }
-
-    private static void id_9593(Cls_627 var0, Object var1) {
-        var0.id_2262(var1);
     }
 
     public void id_9594(boolean var1) {
@@ -29,7 +21,7 @@ public class Cls_627 extends Cls_110 {
         }
 
         this.id_9029 = false;
-        id_9593(this, var1);
+        this.id_2262(var1);
         return this.id_9029;
     }
 

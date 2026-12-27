@@ -77,10 +77,6 @@ public class Cls_392 implements Cls_595 {
         }
     }
 
-    private static boolean id_6799() {
-        return Cls_834.id_0021();
-    }
-
     private List id_6802(PlayerEntity var1) {
         ArrayList var2 = new ArrayList();
 
@@ -106,8 +102,8 @@ public class Cls_392 implements Cls_595 {
     }
 
     private List id_6804(Cls_748 var1) {
-        if (!id_6799()) {
-            id_6805();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -118,10 +114,10 @@ public class Cls_392 implements Cls_595 {
                 return List.of();
             }
 
-            List var4 = id_6808(var3).toList();
-            return var4.isEmpty() ? Cls_527() : var4;
+            List var4 = var3.stream().toList();
+            return var4.isEmpty() ? List.of() : var4;
         } else {
-            return id_6165();
+            return List.of();
         }
     }
 
@@ -157,14 +153,14 @@ public class Cls_392 implements Cls_595 {
 
     private Cls_630 id_6814(PlayerEntity var1) {
         ArrayList var2 = new ArrayList();
-        boolean var3 = id_1755(this.id_6786, var1);
-        String var4 = id_6815(this, var1);
+        boolean var3 = this.id_6786.id_6871(var1);
+        String var4 = this.id_6842(var1);
         if (this.id_6786.id_6816()) {
-            var2.add(new id_6817(var4, Cls_121.id_1879, 7.1F, var3 ? id_6818() : id_6819()));
+            var2.add(new id_6817(var4, Cls_121.id_1879, 7.1F, var3 ? Cls_217.id_4527() : Cls_217.id_1880()));
         }
 
         if (this.id_6786.id_6820()) {
-            id_6821(this, var2, var1);
+            this.id_6875(var2, var1);
         }
 
         if (this.id_6786.id_1524()) {
@@ -177,14 +173,14 @@ public class Cls_392 implements Cls_595 {
         }
 
         if (this.id_6786.id_5996()) {
-            int var5 = id_6823(this, var1);
+            int var5 = this.id_6879(var1);
             if (var5 >= 0) {
                 this.id_6822(var2);
                 var2.add(new id_6817(var5 + " ms", Cls_121.id_1890, 6.8F, Cls_217.id_1880()));
             }
         }
 
-        if (id_5405(this.id_6786)) {
+        if (this.id_6786.id_6843()) {
             String var9 = this.id_5826(var1);
             if (!var9.isBlank()) {
                 this.id_6822(var2);
@@ -193,14 +189,10 @@ public class Cls_392 implements Cls_595 {
         }
 
         if (var2.isEmpty()) {
-            var2.add(new id_6817(var4, Cls_121.id_1879, 7.1F, id_6824()));
+            var2.add(new id_6817(var4, Cls_121.id_1879, 7.1F, Cls_217.id_1880()));
         }
 
         return new Cls_630(var2, this.id_6825(var2));
-    }
-
-    private static ProtectModule id_4927() {
-        return ProtectModule.id_1095();
     }
 
     private String id_6826(String var1, int var2) {
@@ -291,14 +283,6 @@ public class Cls_392 implements Cls_595 {
         return var1 * 12.8F + Math.max(0, var1 - 1) * 3.5F;
     }
 
-    private static Color id_6638(Cls_392 var0, LivingEntity var1) {
-        return var0.Cls_338(var1);
-    }
-
-    private static List id_6165() {
-        return List.of();
-    }
-
     private List id_6828(PlayerEntity var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -362,10 +346,6 @@ public class Cls_392 implements Cls_595 {
         this.id_6785(var1, var2, var3, var4, true);
     }
 
-    private static int id_6840(ItemStack var0) {
-        return var0.getCount();
-    }
-
     private boolean id_6841(String var1) {
         for (String var3 : id_6785) {
             if (var1.contains(var3)) {
@@ -374,26 +354,6 @@ public class Cls_392 implements Cls_595 {
         }
 
         return false;
-    }
-
-    private static void id_5108(Cls_392 var0, List var1) {
-        var0.id_6822(var1);
-    }
-
-    private static String id_6815(Cls_392 var0, PlayerEntity var1) {
-        return var0.id_6842(var1);
-    }
-
-    private static float Cls_202(LivingEntity var0) {
-        return var0.getAbsorptionAmount();
-    }
-
-    private static boolean id_5405(NametagsModule var0) {
-        return var0.id_6843();
-    }
-
-    private static boolean id_3617(String var0) {
-        return var0.isBlank();
     }
 
     private Cls_748 id_1071(List<ItemEntity> var1) {
@@ -441,21 +401,21 @@ public class Cls_392 implements Cls_595 {
 
         ArrayList var2 = new ArrayList();
         String var3 = this.id_6846(Formatting.strip(var1.getDisplayName().getString()));
-        if ((var3 == null || id_3617(var3)) && this.id_6786.id_6816()) {
-            var3 = id_6847(var1).getString();
+        if ((var3 == null || var3.isBlank()) && this.id_6786.id_6816()) {
+            var3 = var1.getName().getString();
         }
 
-        if (Cls_029(this.id_6786) && var3 != null && !var3.isBlank()) {
+        if (this.id_6786.id_6816() && var3 != null && !var3.isBlank()) {
             var2.add(new id_6817(var3, Cls_121.id_1879, 7.1F, Cls_217.id_1880()));
         }
 
-        if (id_6848(this.id_6786)) {
+        if (this.id_6786.id_6820()) {
             if (!var2.isEmpty()) {
-                var2.add(new id_6817(" [", Cls_121.id_1890, 6.8F, id_6849()));
+                var2.add(new id_6817(" [", Cls_121.id_1890, 6.8F, Cls_217.id_1872()));
             } else {
                 var2.add(
                     new id_6817(
-                        id_6850("㨉", id_6851(1362723959) ^ 784750195, -497753101, 1185953689),
+                        id_3643("㨉", Integer.reverse(1362723959) ^ 784750195, -497753101, 1185953689),
                         Cls_121.id_1890,
                         6.8F,
                         Cls_217.id_1872()
@@ -465,7 +425,7 @@ public class Cls_392 implements Cls_595 {
 
             var2.add(
                 new id_6817(
-                    String.valueOf(Math.max(0, id_6852(var1.getHealth()))),
+                    String.valueOf(Math.max(0, Math.round(var1.getHealth()))),
                     Cls_121.id_1879,
                     6.8F,
                     this.Cls_338(var1)
@@ -474,7 +434,7 @@ public class Cls_392 implements Cls_595 {
             if (this.id_6786.id_0476() && var1.getAbsorptionAmount() > 0.0F) {
                 var2.add(
                     new id_6817(
-                        "+" + Math.round(Cls_202(var1)),
+                        "+" + Math.round(var1.getAbsorptionAmount()),
                         Cls_121.id_1890,
                         6.8F,
                         new Color(255, 199, 68, 255)
@@ -482,7 +442,7 @@ public class Cls_392 implements Cls_595 {
                 );
             }
 
-            var2.add(new id_6817("]", Cls_121.id_1890, 6.8F, id_6853()));
+            var2.add(new id_6817("]", Cls_121.id_1890, 6.8F, Cls_217.id_1872()));
         }
 
         return var2;
@@ -800,7 +760,7 @@ public class Cls_392 implements Cls_595 {
             var2 = var1.getItem().toString();
         }
 
-        if (id_6840(var1) > 1) {
+        if (var1.getCount() > 1) {
             var2 = var2 + " x" + var1.getCount();
         }
 
@@ -813,17 +773,17 @@ public class Cls_392 implements Cls_595 {
         }
 
         if (!var1.isEmpty()) {
-            id_5108(this, var1);
+            this.id_6822(var1);
         }
 
-        var1.add(new id_6817(id_6876(Math.max(0, Math.round(var2.getHealth()))), Cls_121.id_1879, 6.8F, id_6638(this, var2)));
+        var1.add(new id_6817(String.valueOf(Math.max(0, Math.round(var2.getHealth()))), Cls_121.id_1879, 6.8F, this.Cls_338(var2)));
         var1.add(
             new id_6817(
                 id_3643(
                     "꽼\ue2b1㐧",
                     2047230487,
                     -1870499045,
-                    id_6878(-834552887) ^ 1231157658
+                    Integer.reverse(-834552887) ^ 1231157658
                 ),
                 Cls_121.id_1890,
                 6.8F,
@@ -834,7 +794,7 @@ public class Cls_392 implements Cls_595 {
             if (var2.getAbsorptionAmount() > 0.0F) {
                 var1.add(
                     new id_6817(
-                        " +" + Math.round(id_4871(var2)),
+                        " +" + Math.round(var2.getAbsorptionAmount()),
                         Cls_121.id_1890,
                         6.8F,
                         new Color(
@@ -860,7 +820,7 @@ public class Cls_392 implements Cls_595 {
             Cls_834.id_0022();
         }
 
-        ProtectModule var2 = id_4927();
+        ProtectModule var2 = ProtectModule.id_1095();
         Team var3 = var1.getScoreboardTeam();
         String var4 = var3 != null ? Formatting.strip(var3.getPrefix().getString()) : "";
         String var5 = var3 != null ? Formatting.strip(var3.getSuffix().getString()) : "";
@@ -977,54 +937,6 @@ public class Cls_392 implements Cls_595 {
         return var8 == null ? var2 : var8;
     }
 
-    private static Color id_6849() {
-        return Cls_217.id_1872();
-    }
-
-    private static int id_6823(Cls_392 var0, PlayerEntity var1) {
-        return var0.id_6879(var1);
-    }
-
-    private static Color id_6818() {
-        return Cls_217.id_4527();
-    }
-
-    private static void id_6821(Cls_392 var0, List var1, PlayerEntity var2) {
-        var0.id_6875(var1, var2);
-    }
-
-    private static Color id_6824() {
-        return Cls_217.id_1880();
-    }
-
-    private static int id_6852(float var0) {
-        return Math.round(var0);
-    }
-
-    private static boolean id_6848(NametagsModule var0) {
-        return var0.id_6820();
-    }
-
-    private static String id_6850(String var0, int var1, int var2, int var3) {
-        return id_3643(var0, var1, var2, var3);
-    }
-
-    private static int id_6851(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_6805() {
-        Cls_834.id_0022();
-    }
-
-    private static Text id_6847(LivingEntity var0) {
-        return var0.getName();
-    }
-
-    private static int id_6878(int var0) {
-        return Integer.reverse(var0);
-    }
-
     private static String id_3643(String var0, int var1, int var2, int var3) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -1037,55 +949,6 @@ public class Cls_392 implements Cls_595 {
         }
 
         return new String(var4);
-    }
-
-    private static Stream id_6808(ContainerComponent var0) {
-        return var0.stream();
-    }
-
-    private static List Cls_527() {
-        return List.of();
-    }
-
-    private static Color id_6819() {
-        return Cls_217.id_1880();
-    }
-
-    private static String id_6881(String var0, int var1, int var2, int var3) {
-        return id_3643(var0, var1, var2, var3);
-    }
-
-    private static String id_6876(int var0) {
-        return String.valueOf(var0);
-    }
-
-    private static String[] id_6874(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_1755(NametagsModule var0, PlayerEntity var1) {
-        return var0.id_6871(var1);
-    }
-
-    private static float id_4871(PlayerEntity var0) {
-        return var0.getAbsorptionAmount();
-    }
-
-    private static Color id_6853() {
-        return Cls_217.id_1872();
-    }
-
-    private static boolean Cls_029(NametagsModule var0) {
-        return var0.id_6816();
     }
 
     private static double id_6794(TntEntity var0) {

@@ -32,13 +32,9 @@ public class Cls_467 {
     private static final int id_7950 = 105074050;
     private static final int id_7951 = -347162668;
 
-    private static boolean id_7953(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
     public void id_5357() {
         if (!Cls_834.id_0021()) {
-            id_7954();
+            Cls_834.id_0022();
         }
 
         this.id_7597.clear();
@@ -61,28 +57,12 @@ public class Cls_467 {
         this.id_7949 = 0.0F;
     }
 
-    private static Float id_5036(float var0) {
-        return var0;
-    }
-
-    private static int id_4923(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int Cls_065(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_7955(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
     public List id_5350(ClientPlayerEntity var1, float var2, float var3, String var4, boolean var5) {
         ArrayList var6 = new ArrayList();
         float var7 = Math.abs(var2);
         float var8 = Math.abs(var3);
         float var9 = (float)Math.hypot(var2, var3);
-        this.id_7597.add(id_7956(var2));
+        this.id_7597.add((Float)var2);
         if (this.id_7597.size() > (24)) {
             this.id_7597.removeFirst();
         }
@@ -97,11 +77,11 @@ public class Cls_467 {
             this.id_4848.removeFirst();
         }
 
-        float var10 = id_7957(var9 - (this.id_4848.size() > 1 ? this.Cls_805() : 0.0F));
-        float var11 = id_5159(var10 - this.id_7945);
+        float var10 = Math.abs(var9 - (this.id_4848.size() > 1 ? this.Cls_805() : 0.0F));
+        float var11 = Math.abs(var10 - this.id_7945);
         this.id_5355 = var11;
         this.id_6770.add(var10);
-        if (this.id_6770.size() > id_7507(1572864, 16)) {
+        if (this.id_6770.size() > Integer.rotateLeft(1572864, 16)) {
             this.id_6770.removeFirst();
         }
 
@@ -114,18 +94,18 @@ public class Cls_467 {
         byte var15 = -1;
         switch (var14.hashCode()) {
             case -1808119063:
-                if (id_7958(var14, "Strict")) {
+                if (var14.equals("Strict")) {
                     var15 = 1;
                 }
                 break;
             case 1727163223:
-                if (id_6016(var14, "Lenient")) {
+                if (var14.equals("Lenient")) {
                     var15 = 2;
                 }
                 break;
             case 1838807491:
                 if (var14.equals(
-                    id_3285("긩篆ִ\uef69륉䍊ⳟ\uf6a3", id_2532(-569899575) ^ -1959385734, id_7959(-1549755395, 21), 354634614)
+                    id_3285("긩篆ִ\uef69륉䍊ⳟ\uf6a3", Integer.reverse(-569899575) ^ -1959385734, Integer.rotateLeft(-1549755395, 21), 354634614)
                         .concat("terprise")
                 )) {
                     var15 = 0;
@@ -143,10 +123,10 @@ public class Cls_467 {
                 new Cls_640(
                     id_1775.id_4147,
                     "POLAR-AIM-A",
-                    "Snap & Angula".concat(id_3285("笲꺰킫㩔汰阸旅⎧喴뽼\ue10dᓓ", id_7961(-2103549044) ^ 544864824, 578526120, 354634614)),
+                    "Snap & Angula".concat(id_3285("笲꺰킫㩔汰阸旅⎧喴뽼\ue10dᓓ", Integer.reverse(-2103549044) ^ 544864824, 578526120, 354634614)),
                     var22,
                     String.format(
-                        id_7962(id_7963("Extreme 3rd deriv", "ative jerk (j: %"), ".1f°/t² > limit: %.1").concat("f°/t², Δθ: %.1f°)"), id_5036(var11), var12, var9
+                        "Extreme 3rd deriv".concat("ative jerk (j: %").concat(".1f°/t² > limit: %.1").concat("f°/t², Δθ: %.1f°)"), (Float)var11, var12, var9
                     ),
                     var11,
                     var12,
@@ -156,13 +136,13 @@ public class Cls_467 {
         }
 
         if (this.id_7597.size() >= (8)) {
-            float var23 = id_7964(this, this.id_7597);
+            float var23 = this.id_7970(this.id_7597);
             this.id_4380 = var23;
 
             double var27;
-            if ("Polar E".concat(id_5552("늈杂ᤢ\uf3e5ꗔ徇ぬ\uea21鰇", id_4923(2061215573, 17), 1542865169, 354634614)).equals(var4)) {
+            if ("Polar E".concat(id_3285("늈杂ᤢ\uf3e5ꗔ徇ぬ\uea21鰇", Integer.rotateLeft(2061215573, 17), 1542865169, 354634614)).equals(var4)) {
                 var27 = 0.985;
-            } else if (id_3285("䍕隢\ue8d5Ȟ吧깡", -1119842901, 1872667738, id_1067(-1003130225) ^ -462559403).equals(var4)) {
+            } else if (id_3285("䍕隢\ue8d5Ȟ吧깡", -1119842901, 1872667738, Integer.reverse(-1003130225) ^ -462559403).equals(var4)) {
                 var27 = 0.99;
             } else {
                 var27 = 0.995;
@@ -193,9 +173,7 @@ public class Cls_467 {
                 byte var33 = -1;
                 switch (var30.hashCode()) {
                     case -1808119063:
-                        if (id_7953(
-                            var30, id_7955("蠁巶⎁쥊齳攵", 2110319373, Cls_065(572267969, 25), 354634614)
-                        )) {
+                        if (var30.equals(id_3285("蠁巶⎁쥊齳攵", 2110319373, Integer.rotateLeft(572267969, 25), 354634614))) {
                             var33 = 1;
                         }
                         break;
@@ -324,14 +302,6 @@ public class Cls_467 {
         this.id_7947 = this.id_7944;
     }
 
-    private static int id_1067(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static float id_7957(float var0) {
-        return Math.abs(var0);
-    }
-
     private float Cls_805() {
         if (Cls_834.id_0025()) {
             throw null;
@@ -353,22 +323,6 @@ public class Cls_467 {
         }
 
         return 0.0F;
-    }
-
-    private static int id_2532(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_7967(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static String id_7210(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static String id_1721(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
     }
 
     private static String id_3285(String var0, int var1, int var2, int var3) {
@@ -501,94 +455,5 @@ public class Cls_467 {
         }
 
         return false;
-    }
-
-    private static String id_7971(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static int id_7959(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String[] id_7969(String var0) {
-        return var0.split("\u0007\u000e", -1);
-    }
-
-    private static String id_7972(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static float id_7964(Cls_467 var0, Deque var1) {
-        return var0.id_7970(var1);
-    }
-
-    private static String id_5552(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static boolean id_7958(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_7963(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_7973(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static float id_5159(float var0) {
-        return Math.abs(var0);
-    }
-
-    private static String id_7974(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static String[] ghlbb8p9(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Float id_7956(float var0) {
-        return var0;
-    }
-
-    private static int id_7961(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_7954() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean id_6016(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_7975(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static String id_7962(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_5923(String var0, int var1, int var2, int var3) {
-        return id_3285(var0, var1, var2, var3);
-    }
-
-    private static int id_7507(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 }

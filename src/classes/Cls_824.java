@@ -19,8 +19,4 @@ public final class Cls_824 {
         this.id_9102 = var5;
         this.id_0075 = Math.max(1L, var7);
     }
-
-    private static String[] id_2943(String var0) {
-        return var0.split("\u0002\u0011", -1);
-    }
 }

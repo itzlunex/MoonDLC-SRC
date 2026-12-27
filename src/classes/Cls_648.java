@@ -23,10 +23,6 @@ public class Cls_648 extends Cls_744 {
         }
     }
 
-    private static String[] c8z8w3qrq71uk(String var0) {
-        return var0.split("\u0004\u001a", -1);
-    }
-
     public Cls_462 id_9856() {
         return this.id_6971;
     }

@@ -65,7 +65,7 @@ public class TrapEscaperModule extends ModuleBase {
     @Override
     public void nc() {
         this.id_8678();
-        id_8679(this);
+        this.id_8681();
     }
 
     private static int id_3451(Cls_408 var0, Cls_408 var1) {
@@ -82,10 +82,6 @@ public class TrapEscaperModule extends ModuleBase {
         }
 
         throw null;
-    }
-
-    private static Box id_6758(Entity var0) {
-        return var0.getBoundingBox();
     }
 
     private boolean id_8680(Entity var1) {
@@ -282,10 +278,6 @@ public class TrapEscaperModule extends ModuleBase {
         return var6;
     }
 
-    private static boolean id_8688(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
     private void id_0055() {
         if (mc.player != null && mc.world != null && mc.interactionManager != null) {
             BlockPos var1 = mc.player.getBlockPos().up(2);
@@ -355,18 +347,6 @@ public class TrapEscaperModule extends ModuleBase {
         }
     }
 
-    private static Block id_2104(BlockState var0) {
-        return var0.getBlock();
-    }
-
-    private static boolean id_6683(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static String[] tsp5682lvmw(String var0) {
-        return var0.split("\b\u0012", -1);
-    }
-
     private long id_7252() {
         return this.id_8671;
     }
@@ -379,9 +359,9 @@ public class TrapEscaperModule extends ModuleBase {
         if (mc.player != null && mc.world != null) {
             ArrayList<Cls_408> var1 = new ArrayList<>();
             BlockPos var2 = mc.player.getBlockPos();
-            int var3 = (int)id_5794(this.id_8664.id_0175());
+            int var3 = (int)Math.ceil((double)this.id_8664.id_0175());
             Vec3d var4 = mc.player.getEyePos();
-            double var5 = Cls_249(this.id_8664);
+            double var5 = this.id_8664.id_0175();
             double var7 = var5 * var5;
 
             for (int var9 = -var3; var9 <= var3; var9++) {
@@ -390,7 +370,7 @@ public class TrapEscaperModule extends ModuleBase {
                         BlockPos var12 = var2.add(var9, var10, var11);
                         BlockState var13 = mc.world.getBlockState(var12);
                         if (!var13.isAir()) {
-                            Block var14 = id_2104(var13);
+                            Block var14 = var13.getBlock();
                             byte var15 = -1;
                             if (var14 instanceof AbstractBannerBlock) {
                                 var15 = 0;
@@ -403,9 +383,9 @@ public class TrapEscaperModule extends ModuleBase {
                             }
 
                             if (var15 != -1) {
-                                Vec3d var16 = id_8693(var12);
+                                Vec3d var16 = var12.toCenterPos();
                                 double var17 = var4.squaredDistanceTo(var16);
-                                if (var17 <= var7 && (this.id_8665.id_0179() || id_8694(this, var12))) {
+                                if (var17 <= var7 && (this.id_8665.id_0179() || this.id_7063(var12))) {
                                     var1.add(new Cls_408(var12, var15, var17));
                                 }
                             }
@@ -415,7 +395,7 @@ public class TrapEscaperModule extends ModuleBase {
             }
 
             for (Entity var22 : mc.world.getEntities()) {
-                if (var22 != null && id_8695(var22)) {
+                if (var22 != null && var22.isAlive()) {
                     byte var23 = -1;
                     boolean var24 = var22 instanceof AbstractMinecartEntity;
                     boolean var25 = var22 instanceof ArmorStandEntity;
@@ -432,11 +412,11 @@ public class TrapEscaperModule extends ModuleBase {
                     if (var23 != -2147483648 && var23 != -1) {
                         Vec3d var27 = var22.getBoundingBox().getCenter();
                         double var29 = var4.squaredDistanceTo(var27);
-                        if (var29 <= var7 && (id_8688(this.id_8665) || this.id_8696(var22))) {
+                        if (var29 <= var7 && (this.id_8665.id_0179() || this.id_8696(var22))) {
                             var1.add(new Cls_408(var22, var23, var29));
                         }
-                    } else if ((var24 && id_6683(this.id_8666) || var25 && id_3144(this.Cls_592)) && this.id_8680(var22)) {
-                        Vec3d var26 = id_8697(var22.getBoundingBox());
+                    } else if ((var24 && this.id_8666.id_0179() || var25 && this.Cls_592.id_0179()) && this.id_8680(var22)) {
+                        Vec3d var26 = var22.getBoundingBox().getCenter();
                         double var28 = var4.squaredDistanceTo(var26);
                         if (var28 <= var7) {
                             var1.add(new Cls_408(var22, -1, var28));
@@ -465,9 +445,9 @@ public class TrapEscaperModule extends ModuleBase {
         int var2 = -1;
 
         for (int var3 = 0; var3 < 9; var3++) {
-            ItemStack var4 = id_8698(mc.player).getStack(var3);
+            ItemStack var4 = mc.player.getInventory().getStack(var3);
             if (var4.getItem() instanceof SwordItem) {
-                int var5 = Cls_350(id_8699(var4));
+                int var5 = Cls_350(var4.getItem());
                 if (var5 > var2) {
                     var2 = var5;
                     var1 = var3;
@@ -504,8 +484,8 @@ public class TrapEscaperModule extends ModuleBase {
 
     private boolean id_8696(Entity var1) {
         if (mc.world != null && mc.player != null) {
-            Vec3d var2 = id_8700(id_6758(var1));
-            BlockHitResult var3 = id_8701(mc.world, new RaycastContext(id_5561(mc.player), var2, ShapeType.COLLIDER, FluidHandling.NONE, mc.player));
+            Vec3d var2 = var1.getBoundingBox().getCenter();
+            BlockHitResult var3 = mc.world.raycast(new RaycastContext(mc.player.getEyePos(), var2, ShapeType.COLLIDER, FluidHandling.NONE, mc.player));
             return var3 == null || var3.getType() == net.minecraft.util.hit.HitResult.Type.MISS;
         } else {
             return false;
@@ -522,7 +502,7 @@ public class TrapEscaperModule extends ModuleBase {
             if (var1 >= (9)) {
                 var2 = -1;
             } else {
-                if (!id_7569(mc.player.getInventory(), var1).isOf(Items.WATER_BUCKET)) {
+                if (!mc.player.getInventory().getStack(var1).isOf(Items.WATER_BUCKET)) {
                     var1++;
                     continue loop1;
                 }
@@ -583,7 +563,7 @@ public class TrapEscaperModule extends ModuleBase {
         loop1:
         while (true) {
             if (var1 < (9)) {
-                if (!id_8702(mc.player).getStack(var1).isOf(Items.BUCKET)) {
+                if (!mc.player.getInventory().getStack(var1).isOf(Items.BUCKET)) {
                     var1++;
                     continue loop1;
                 }
@@ -651,79 +631,5 @@ public class TrapEscaperModule extends ModuleBase {
         } else {
             return false;
         }
-    }
-
-    private static String id_7549(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 122905953) + id_8675 ^ Integer.reverse(var2 + var5 * -1688228727), 23) - id_7830);
-        }
-
-        return new String(var4);
-    }
-
-    private static Vec3d id_8693(BlockPos var0) {
-        return var0.toCenterPos();
-    }
-
-    private static boolean id_8694(TrapEscaperModule var0, BlockPos var1) {
-        return var0.id_7063(var1);
-    }
-
-    private static boolean id_8695(Entity var0) {
-        return var0.isAlive();
-    }
-
-    private static Vec3d id_8697(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static PlayerInventory id_8698(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static Item id_8699(ItemStack var0) {
-        return var0.getItem();
-    }
-
-    private static Vec3d id_8700(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static void id_8679(TrapEscaperModule var0) {
-        var0.id_8681();
-    }
-
-    private static double id_5794(double var0) {
-        return Math.ceil(var0);
-    }
-
-    private static Vec3d id_5561(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
-    private static BlockHitResult id_8701(ClientWorld var0, RaycastContext var1) {
-        return var0.raycast(var1);
-    }
-
-    private static float Cls_249(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static ItemStack id_7569(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static PlayerInventory id_8702(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static String[] id_8692(String var0) {
-        return var0.split("\u0002\u0010", -1);
-    }
-
-    private static boolean id_3144(Cls_214 var0) {
-        return var0.id_0179();
     }
 }

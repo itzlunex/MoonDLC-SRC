@@ -100,10 +100,6 @@ public abstract class Cls_248 extends Cls_541 {
         return String.format(Locale.US, "%d:%02d", var3, var4);
     }
 
-    private static String[] lbelqtpdr(String var0) {
-        return var0.split("\u0006\u000f", -1);
-    }
-
     protected String id_4988(float var1) {
         int var2 = Math.max(0, (int)var1);
         int var3 = var2 / 60;

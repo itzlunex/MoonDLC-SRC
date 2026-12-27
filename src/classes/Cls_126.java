@@ -29,7 +29,7 @@ public enum Cls_126 {
             this.id_2654 = true;
 
             try {
-                vxi71ns9u(Cls_411.id_1619());
+                Cls_411.id_1619().id_1621();
             } catch (Exception var4) {
             }
 
@@ -63,9 +63,9 @@ public enum Cls_126 {
     public Screen createMenuScreen() {
         Cls_716 var1 = null;
 
-        hb3f4qkzh(this);
+        this.init();
         loadShadersIfReady();
-        febp2axs6b80(this.Cls_470);
+        this.Cls_470.Cls_614();
         if (this.id_2653 == null) {
             this.id_2653 = new Cls_716();
         }
@@ -75,44 +75,9 @@ public enum Cls_126 {
         return var1;
     }
 
-    private static String ark23dkdrc7q(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -2016870672) + var5 ^ id_2656, 15) ^ var2 + id_2657);
-        }
-
-        return new String(var4);
-    }
-
     public Cls_716 getFigmaMenuScreen() {
         this.init();
         return this.id_2653;
-    }
-
-    private static void febp2axs6b80(Cls_364 var0) {
-        var0.Cls_614();
-    }
-
-    private static void vxi71ns9u(Cls_411 var0) {
-        var0.id_1621();
-    }
-
-    private static String[] h9xp522oa(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void hb3f4qkzh(Cls_126 var0) {
-        var0.init();
     }
 
     public Cls_364 getModuleManager() {

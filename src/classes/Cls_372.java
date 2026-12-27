@@ -75,10 +75,6 @@ public final class Cls_372 {
         id_1532(var0, var1, var2, var3, var4, var5, var6, var7, var8, var9, var10);
     }
 
-    private static String[] id_4716(String var0) {
-        return var0.split("\b\u0013", -1);
-    }
-
     public static void id_1532(
         Cls_258 var0, Text var1, float var2, Matrix4f var3, float var4, float var5, float var6, boolean var7, float var8, float var9, float var10
     ) {
@@ -128,29 +124,11 @@ public final class Cls_372 {
         Cls_713(var0, var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);
     }
 
-    private static String id_6419(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1288644780 ^ var2 ^ var5 * -668699197 ^ id_6413, 14) ^ id_6414);
-        }
-
-        return new String(var4);
-    }
-
     public static void id_2480(Cls_258 var0, Text var1, float var2, Matrix4f var3, float var4, float var5, float var6) {
         id_1532(var0, var1, var2, var3, var4, var5, var6, false, 0.0F, 1.0F, 0.0F);
     }
 
     public static void id_0860(Cls_258 var0, String var1, float var2, int var3, Matrix4f var4, float var5, float var6, float var7) {
         Cls_713(var0, var1, var2, var3, var4, var5, var6, var7, false, 0.0F, 1.0F, 0.0F);
-    }
-
-    private static String[] yjjtu23t(String var0) {
-        return var0.split("\u0004\u0012", -1);
     }
 }

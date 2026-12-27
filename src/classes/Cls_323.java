@@ -30,10 +30,6 @@ public class Cls_323 {
         this.id_5697 = true;
     }
 
-    private static String[] jj9godadgszmc(String var0) {
-        return var0.split("\b\u001e", -1);
-    }
-
     public void id_5856() {
         this.id_5857(0.0F);
     }

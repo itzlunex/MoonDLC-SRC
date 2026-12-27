@@ -42,10 +42,6 @@ public class Cls_828 {
         return 1000L / this.id_11620;
     }
 
-    private static String[] orf99lh8(String var0) {
-        return var0.split("\u0001\u000e", -1);
-    }
-
     public int id_11621() {
         return this.TargetEspModule;
     }

@@ -34,16 +34,6 @@ public class TridentBoostModule extends ModuleBase {
         id_7819 = this;
     }
 
-    private static String id_10659(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 1214346571) + id_10656 ^ Integer.reverse(var2 + var5 * -812519569), 28) - id_10657);
-        }
-
-        return new String(var4);
-    }
-
     public static TridentBoostModule id_10660() {
         return id_7819;
     }

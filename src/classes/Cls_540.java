@@ -73,15 +73,15 @@ public class Cls_540 {
 
     public static void id_0454(String var0, int var1) {
         Identifier var2 = Identifier.of("moondlc", "sounds/" + var0);
-        id_6998().execute(() -> id_8752(var2, var1));
+        MinecraftClient.getInstance().execute(() -> id_8752(var2, var1));
     }
 
     public static void id_8754(String var0) {
-        if (id_6682()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        Identifier var1 = id_8755("moondlc", "sounds/" + var0);
+        Identifier var1 = Identifier.of("moondlc", "sounds/" + var0);
         MinecraftClient.getInstance().execute(() -> id_8748(var1));
     }
 
@@ -113,28 +113,8 @@ public class Cls_540 {
         }
     }
 
-    private static String id_8757(String var0, int var1, int var2, int var3) {
-        return id_8758(var0, var1, var2, var3);
-    }
-
     private static Optional<Path> id_3149(String var0, ModContainer var1) {
         return var1.findPath(var0);
-    }
-
-    private static float Cls_691(float var0, float var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static String id_5637(String var0, int var1, int var2, int var3) {
-        return id_8758(var0, var1, var2, var3);
-    }
-
-    private static boolean id_6682() {
-        return Cls_834.id_0025();
-    }
-
-    private static void Cls_290(FloatControl var0, float var1) {
-        var0.setValue(var1);
     }
 
     private static InputStream id_2802(Path var0) {
@@ -147,7 +127,7 @@ public class Cls_540 {
 
     public static void id_8759(String var0) {
         if (!Cls_834.id_0021()) {
-            id_8760();
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -167,10 +147,6 @@ public class Cls_540 {
         MinecraftClient.getInstance().execute(() -> id_8762(var1));
     }
 
-    private static void id_8763(Throwable var0, Throwable var1) {
-        var0.addSuppressed(var1);
-    }
-
     private static Optional<Path> id_8751(String var0, ModContainer var1) {
         return var1.findPath(var0);
     }
@@ -188,7 +164,7 @@ public class Cls_540 {
                 var3.open(var2);
                 FloatControl var4 = (FloatControl)var3.getControl(javax.sound.sampled.FloatControl.Type.MASTER_GAIN);
                 float var5 = (float)(20.0 * Math.log10(var1));
-                Cls_290(var4, Math.min(Cls_691(var5, var4.getMinimum()), var4.getMaximum()));
+                var4.setValue(Math.min(Math.max(var5, var4.getMinimum()), var4.getMaximum()));
                 var3.start();
                 var3.addLineListener(varEv -> id_8764(var3, varEv));
             }
@@ -217,28 +193,6 @@ public class Cls_540 {
             System.err.println("Error loading sound: " + var10.getMessage());
             var10.printStackTrace();
         }
-    }
-
-    private static String id_8758(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1203059645 ^ var2 - var5) + id_8746, 8) ^ Cls_692 + var5 * -1474273375);
-        }
-
-        return new String(var4);
-    }
-
-    private static void id_8760() {
-        Cls_834.id_0022();
-    }
-
-    private static Identifier id_8755(String var0, String var1) {
-        return Identifier.of(var0, var1);
-    }
-
-    private static MinecraftClient id_6998() {
-        return MinecraftClient.getInstance();
     }
 
     private static void id_8752(Identifier var0, int var1) {
@@ -276,9 +230,5 @@ public class Cls_540 {
             System.err.println("Error playing MP3: " + var8.getMessage());
             var8.printStackTrace();
         }
-    }
-
-    private static String[] id_8753(String var0) {
-        return var0.split("\b\u0016", -1);
     }
 }

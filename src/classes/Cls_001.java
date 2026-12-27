@@ -20,10 +20,6 @@ public class Cls_001 extends net.minecraft.client.render.RenderPhase.ShaderProgr
         return this.id_0001.hashCode() ^ Float.hashCode(this.id_0002);
     }
 
-    private static String[] iqiw3eu6ijw(String var0) {
-        return var0.split("\u0005\u0018", -1);
-    }
-
     public void startDrawing() {
         super.startDrawing();
         net.minecraft.client.gl.ShaderProgram var1 = RenderSystem.getShader();

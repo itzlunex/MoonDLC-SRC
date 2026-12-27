@@ -41,10 +41,6 @@ public class FireworkESPModule extends ModuleBase {
         this.id_3098.clear();
     }
 
-    private static int id_0319(Color var0) {
-        return var0.getRed();
-    }
-
     private void CrossHairModule(DrawContext var1, ItemStack var2, float var3, float var4, float var5, float var6) {
         var1.getMatrices().push();
         var1.getMatrices().translate(var3, var4, 0.0F);
@@ -65,10 +61,6 @@ public class FireworkESPModule extends ModuleBase {
 
     private int Cls_246(float var1, int var2) {
         return Math.max(0, Math.min(var2, Math.round(var2 * var1)));
-    }
-
-    private static String[] gm1qf0fpedvtv(String var0) {
-        return var0.split("\u0004\u001a", -1);
     }
 
     private void Cls_023(Cls_657 var1) {
@@ -151,7 +143,7 @@ public class FireworkESPModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        var3 = new Color(id_0319(var1), id_5104(var1), id_5105(var1), id_5106(0, id_5107(255, var2)));
+        var3 = new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), Math.max(0, Math.min(255, var2)));
         return var3;
     }
 
@@ -160,7 +152,7 @@ public class FireworkESPModule extends ModuleBase {
 
         block1: {
             if (var1.id_5108 != null) {
-                if (!id_5109(var1.id_5108)) {
+                if (!var1.id_5108.isEmpty()) {
                     var2 = var1.id_5108;
                     break block1;
                 }
@@ -174,35 +166,5 @@ public class FireworkESPModule extends ModuleBase {
 
     public static FireworkESPModule id_5110() {
         return id_5085;
-    }
-
-    private static int id_5104(Color var0) {
-        return var0.getGreen();
-    }
-
-    private static int id_5105(Color var0) {
-        return var0.getBlue();
-    }
-
-    private static int id_5107(int var0, int var1) {
-        return Math.min(var0, var1);
-    }
-
-    private static int id_5106(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static String id_5111(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 172324315 ^ var2 ^ var5 * 418186703 ^ id_0007, 26) ^ id_5094);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_5109(ItemStack var0) {
-        return var0.isEmpty();
     }
 }

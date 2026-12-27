@@ -44,10 +44,6 @@ public class AutoMessageModule extends ModuleBase {
         this.id_6633 = 0L;
     }
 
-    private static String id_4777(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
     private static String id_4404(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -58,35 +54,18 @@ public class AutoMessageModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static String id_5523(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
-    private static String[] id_6640(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private boolean id_6628() {
         return !this.id_6627.id_0179();
     }
 
     private String id_6642() {
         Path var1 = this.id_6643();
-        id_6644(this, var1);
+        this.id_5910(var1);
 
         try {
-            String var2 = id_6645(var1, StandardCharsets.UTF_8).replace("\r", " ").replace("\n", " ").trim();
-            return id_6646(var2)
-                ? "type your spam".concat(id_4404("㨱ዘ毭䃙馷\uf651콥␄細嗔ꋩid_6647킠⥌id_6648开", 81175865, id_6649(1285696287) ^ 1736120900, 877314831))
+            String var2 = Files.readString(var1, StandardCharsets.UTF_8).replace("\r", " ").replace("\n", " ").trim();
+            return var2.isEmpty()
+                ? "type your spam".concat(id_4404("㨱ዘ毭䃙馷\uf651콥␄細嗔ꋩid_6647킠⥌id_6648开", 81175865, Integer.reverse(1285696287) ^ 1736120900, 877314831))
                 : var2;
         } catch (IOException var5) {
             return "type your spammer message here";
@@ -161,17 +140,12 @@ public class AutoMessageModule extends ModuleBase {
 
         for (int var3 = 0; var3 < 4; var3++) {
             var2.append(
-                id_6652("abcdefghijk", "lmnopqrstuvwxy")
+                "abcdefghijk".concat("lmnopqrstuvwxy")
                     .concat("z0123456789")
                     .charAt(
                         this.id_6631
                             .nextInt(
-                                id_4777(
-                                        "霈뿪웉\ueda8㒊孧扄褪퀍\uf8ec࿒嚷綐",
-                                        341798293,
-                                        id_6653(65016294) ^ 525334234,
-                                        355563047
-                                    )
+                                id_4404("霈뿪웉\ueda8㒊孧扄褪퀍\uf8ec࿒嚷綐", 341798293, Integer.reverse(65016294) ^ 525334234, 355563047)
                                     .concat("nopqrstuv")
                                     .concat("wxyz0123456789")
                                     .length()
@@ -180,18 +154,18 @@ public class AutoMessageModule extends ModuleBase {
             );
         }
 
-        return id_6654(var2);
+        return var2.toString();
     }
 
     private void id_6651(String var1, String var2) {
         if (mc.player != null && mc.getNetworkHandler() != null) {
-            long var3 = id_6655();
+            long var3 = System.currentTimeMillis();
             if (var3 - this.id_6632 >= (900L)) {
                 String var5 = var2 == null ? "" : var2;
                 String var6 = var1.replace("%player%", var5).trim();
-                if (!id_6656(var6)) {
+                if (!var6.isEmpty()) {
                     if (this.id_6629.id_0179()) {
-                        var6 = var6 + " [" + id_6657(this) + "]";
+                        var6 = var6 + " [" + this.id_2753() + "]";
                     }
 
                     mc.player.networkHandler.sendChatMessage(var6);
@@ -201,33 +175,17 @@ public class AutoMessageModule extends ModuleBase {
         }
     }
 
-    private static int id_6658(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_2594(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
-    private static String id_6659(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
-    private static String id_2505(String var0) {
-        return var0.toLowerCase();
-    }
-
     private void id_5910(Path var1) {
         try {
             if (Cls_834.id_0025()) {
                 throw null;
             }
 
-            id_3995(var1.getParent(), new FileAttribute[0]);
+            Files.createDirectories(var1.getParent(), new FileAttribute[0]);
             if (!Files.exists(var1)) {
                 Files.writeString(
                     var1,
-                    id_4404("仺昖Ἵ㑎\ued28芟뮫僐ৱ⅁혭轌ꑻ嶖", id_6516(1971053184, 6), 2053770327, 835227221).concat("mer message here"),
+                    id_4404("仺昖Ἵ㑎\ued28芟뮫僐ৱ⅁혭轌ꑻ嶖", Integer.rotateLeft(1971053184, 6), 2053770327, 835227221).concat("mer message here"),
                     StandardCharsets.UTF_8
                 );
             }
@@ -235,71 +193,11 @@ public class AutoMessageModule extends ModuleBase {
         }
     }
 
-    private static void id_6644(AutoMessageModule var0, Path var1) {
-        var0.id_5910(var1);
-    }
-
-    private static int id_6653(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_6645(Path var0, Charset var1) throws IOException {
-        return Files.readString(var0, var1);
-    }
-
-    private static int id_6649(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_0129(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
-    private static long id_6655() {
-        return System.currentTimeMillis();
-    }
-
-    private static String id_6657(AutoMessageModule var0) {
-        return var0.id_2753();
-    }
-
-    private static String id_6660(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
-    private static int id_6516(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_6661(String var0, int var1, int var2, int var3) {
-        return id_4404(var0, var1, var2, var3);
-    }
-
-    private static boolean id_6656(String var0) {
-        return var0.isEmpty();
-    }
-
-    private static boolean id_6646(String var0) {
-        return var0.isEmpty();
-    }
-
-    private static String id_6652(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_6654(StringBuilder var0) {
-        return var0.toString();
-    }
-
-    private static Path id_3995(Path var0, FileAttribute[] var1) throws IOException {
-        return Files.createDirectories(var0, var1);
-    }
-
     private Path id_6643() {
         return MinecraftClient.getInstance()
             .runDirectory
             .toPath()
-            .resolve(id_2505(id_4404("焙姚\u20f8ட튶뵐葽", id_6658(-670984590) ^ -780484400, 1777246874, 2085280825)))
+            .resolve(id_4404("焙姚\u20f8ட튶뵐葽", Integer.reverse(-670984590) ^ -780484400, 1777246874, 2085280825).toLowerCase())
             .resolve("spammer.txt");
     }
 }

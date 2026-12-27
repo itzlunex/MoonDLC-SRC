@@ -222,10 +222,6 @@ public class Cls_679 implements Cls_595 {
             .normal(var16, var18.x, var18.y, var18.z);
     }
 
-    private static String[] s7by1vmtjn(String var0) {
-        return var0.split("\b\u001e", -1);
-    }
-
     private void id_10169(List<id_4273> var1, Frustum var2, MatrixStack var3) {
         if (!var1.isEmpty()) {
             for (id_4273 var5 : var1) {

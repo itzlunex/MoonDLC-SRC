@@ -13,15 +13,7 @@ public class Cls_553 extends Cls_080 {
             return var1;
         }
 
-        id_8972();
-        throw null;
-    }
-
-    private static void id_8972() {
         Cls_834.id_0022();
-    }
-
-    private static String[] uhx2884wmxqu(String var0) {
-        return var0.split("\u0007\u0018", -1);
+        throw null;
     }
 }

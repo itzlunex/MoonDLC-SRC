@@ -12,7 +12,7 @@ public class Cls_689 implements Cls_255<Cls_024> {
 
     @Override
     public int getPriority() {
-        return id_10294(536870915, 5);
+        return Integer.rotateLeft(536870915, 5);
     }
 
     public void onEvent(Cls_024 var1) {
@@ -33,9 +33,5 @@ public class Cls_689 implements Cls_255<Cls_024> {
                 }
             }
         }
-    }
-
-    private static int id_10294(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 }

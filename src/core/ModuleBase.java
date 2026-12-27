@@ -39,8 +39,8 @@ public abstract class ModuleBase implements IModule {
 
     @Override
     public void Cls_368(boolean var1) {
-        if (!Cls_430()) {
-            id_5596();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -53,26 +53,26 @@ public abstract class ModuleBase implements IModule {
 
     @Override
     public void id_2790() {
-        id_5597(this, false, false);
+        this.id_1384((boolean)false, false);
     }
 
     @Override
     public void id_3000() {
         if (!Cls_834.id_0021()) {
-            id_5599();
+            Cls_834.id_0022();
         }
 
-        id_3861(this, !this.id_5587, false);
+        this.id_1384((boolean)(!this.id_5587), (boolean)false);
     }
 
     @Override
     public void Cls_149() {
-        Cls_221(this, true, false);
+        this.id_1384(true, (boolean)false);
     }
 
     @Override
     public void id_1384(boolean var1, boolean var2) {
-        if (!id_5600()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -84,29 +84,25 @@ public abstract class ModuleBase implements IModule {
             }
 
             if (this.id_5587) {
-                id_5601(Moondlc.getInstance()).id_3618(this);
+                Moondlc.getInstance().getEventManager().id_3618(this);
                 if (!var2) {
-                    id_5602(
-                        Moondlc.getInstance().getNotificationManager(),
-                        Cls_754.id_0119,
-                        this.id_5590.replace(" ", "")
+                    Moondlc.getInstance().getNotificationManager().id_1397(Cls_754.id_0119, this.id_5590.replace(" ", "")
                             + " "
-                            + id_5603(id_5604("㨎㨅㨊㨉㨇㨎㨏", id_5605(-408735973, 21), -1387757636, -743182911))
-                            + (Cls_681.id_5606() == Cls_474.Cls_259 ? id_3556.id_5607(this.id_5590) : "")
-                    );
+                            + Cls_681.id_1398(id_5613("㨎㨅㨊㨉㨇㨎㨏", Integer.rotateLeft(-408735973, 21), -1387757636, -743182911))
+                            + (Cls_681.id_5606() == Cls_474.Cls_259 ? id_3556.id_5607(this.id_5590) : ""));
                 }
 
-                id_5608(this);
+                this.nt();
             } else {
                 Moondlc.getInstance().getEventManager().id_2585(this);
                 if (!var2) {
-                    id_5609(Moondlc.getInstance())
+                    Moondlc.getInstance().getNotificationManager()
                         .id_1397(
                             Cls_754.id_0120,
                             this.id_5590.replace(" ", "")
                                 + " "
-                                + id_5610(id_5611("㽼㽱㽫㽹㽺㽴㽽㽼", -596620317, id_5612(-2137145174, 11), -743182911))
-                                + (id_5286() == Cls_474.Cls_259 ? id_3556.id_5607(this.id_5590) : "")
+                                + Cls_681.id_1398(id_5613("㽼㽱㽫㽹㽺㽴㽽㽼", -596620317, Integer.rotateLeft(-2137145174, 11), -743182911))
+                                + (Cls_681.id_5606() == Cls_474.Cls_259 ? id_3556.id_5607(this.id_5590) : "")
                         );
                 }
 
@@ -118,10 +114,6 @@ public abstract class ModuleBase implements IModule {
     @Override
     public boolean id_0007() {
         return this.id_5587;
-    }
-
-    private static void id_5602(Cls_311 var0, Cls_754 var1, String var2) {
-        var0.id_1397(var1, var2);
     }
 
     private static String id_5613(String var0, int var1, int var2, int var3) {
@@ -139,30 +131,6 @@ public abstract class ModuleBase implements IModule {
         return new String(var4);
     }
 
-    private static boolean id_5600() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean Cls_430() {
-        return Cls_834.id_0021();
-    }
-
-    private static String Cls_352(ModuleBase var0) {
-        return var0.getName();
-    }
-
-    private static String id_5614(String var0, CharSequence var1, CharSequence var2) {
-        return var0.replace(var1, var2);
-    }
-
-    private static Cls_311 id_5609(Moondlc var0) {
-        return var0.getNotificationManager();
-    }
-
-    private static String id_3433(String var0, int var1, int var2, int var3) {
-        return id_5613(var0, var1, var2, var3);
-    }
-
     private static ModuleCategory id_5595(String var0, ModuleCategory var1) {
         String var2 = id_2793(var0);
         int var3 = var2.indexOf(0);
@@ -172,78 +140,6 @@ public abstract class ModuleBase implements IModule {
         } else {
             return var1;
         }
-    }
-
-    private static Cls_474 id_5286() {
-        return Cls_681.id_5606();
-    }
-
-    private static int id_5615(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_5616(String var0, int var1, int var2, int var3) {
-        return id_5613(var0, var1, var2, var3);
-    }
-
-    private static int id_5612(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_5603(String var0) {
-        return Cls_681.id_1398(var0);
-    }
-
-    private static void id_5596() {
-        Cls_834.id_0022();
-    }
-
-    private static void id_5597(ModuleBase var0, boolean var1, boolean var2) {
-        var0.id_1384((boolean)var1, var2);
-    }
-
-    private static String id_5611(String var0, int var1, int var2, int var3) {
-        return id_5613(var0, var1, var2, var3);
-    }
-
-    private static String[] euac73uddw(String var0) {
-        return var0.split("\u0005\u0015", -1);
-    }
-
-    private static String id_5610(String var0) {
-        return Cls_681.id_1398(var0);
-    }
-
-    private static void id_3861(ModuleBase var0, boolean var1, boolean var2) {
-        var0.id_1384((boolean)var1, (boolean)var2);
-    }
-
-    private static String[] id_5598(String var0) {
-        return var0.split("\u0005\u001b", -1);
-    }
-
-    private static void id_5608(ModuleBase var0) {
-        var0.nt();
-    }
-
-    private static Cls_606 id_5601(Moondlc var0) {
-        return var0.getEventManager();
-    }
-
-    private static String id_5604(String var0, int var1, int var2, int var3) {
-        return id_5613(var0, var1, var2, var3);
-    }
-
-    private static void id_5599() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_5605(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void Cls_221(ModuleBase var0, boolean var1, boolean var2) {
-        var0.id_1384(var1, (boolean)var2);
     }
 
     @Override
@@ -258,11 +154,7 @@ public abstract class ModuleBase implements IModule {
 
     public String id_0573(String var1) {
         return "modules.settings."
-            + id_5614(
-                Cls_352(this).toLowerCase(),
-                id_3433("꺺", 1045365731, 277863644, id_5615(-333242272, 3)),
-                "_"
-            )
+            + this.getName().toLowerCase().replace(id_5613("꺺", 1045365731, 277863644, Integer.rotateLeft(-333242272, 3)), "_")
             + "."
             + var1;
     }

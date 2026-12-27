@@ -19,10 +19,6 @@ public class Cls_795 extends Cls_493 {
     private Entity id_4955 = null;
     private LivingEntity id_11319 = null;
 
-    private static boolean OutlinesModule() {
-        return Cls_834.id_0021();
-    }
-
     private Color id_0913(LivingEntity var1) {
         Color var2 = TargetEspModule.Cls_479().id_1505();
         if (var1.hurtTime > 0) {
@@ -92,7 +88,7 @@ public class Cls_795 extends Cls_493 {
     }
 
     private void id_11321(Entity var1) {
-        if (!OutlinesModule()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -252,18 +248,5 @@ public class Cls_795 extends Cls_493 {
                 )
             );
         this.id_11318 = System.currentTimeMillis();
-    }
-
-    private static String[] id_11325(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

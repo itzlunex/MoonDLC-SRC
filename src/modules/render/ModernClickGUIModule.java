@@ -13,14 +13,6 @@ public class ModernClickGUIModule extends ModuleBase {
 
     @Override
     public void nt() {
-        id_9348(mc, new Cls_445());
-    }
-
-    private static String[] utmjic1rix(String var0) {
-        return var0.split("\u0001\u001a", -1);
-    }
-
-    private static void id_9348(MinecraftClient var0, Screen var1) {
-        var0.setScreen(var1);
+        mc.setScreen(new Cls_445());
     }
 }

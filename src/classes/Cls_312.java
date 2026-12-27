@@ -27,13 +27,13 @@ public final class Cls_312 {
     }
 
     public static Cls_349 id_5714() {
-        return id_5715(id_5711, id_5391().getOutlineColor());
+        return id_5715(id_5711, Moondlc.getInstance().getThemeManager().id_2364().getOutlineColor());
     }
 
     private static Cls_349 id_5716() {
         Cls_736 var0 = Cls_411.id_1619().id_1638();
         if (var0 == null) {
-            Cls_410 var3 = id_5391();
+            Cls_410 var3 = Moondlc.getInstance().getThemeManager().id_2364();
             return var3 == null ? id_4282 : var3.getAccentColor();
         }
 
@@ -52,11 +52,11 @@ public final class Cls_312 {
     }
 
     public static Cls_349 id_5717() {
-        return id_5715(id_0349, id_5391().getEnabledModulesColor());
+        return id_5715(id_0349, Moondlc.getInstance().getThemeManager().id_2364().getEnabledModulesColor());
     }
 
     public static Cls_349 id_5718() {
-        return id_5715(id_4730, id_5391().getFlatColor());
+        return id_5715(id_4730, Moondlc.getInstance().getThemeManager().id_2364().getFlatColor());
     }
 
     private static Cls_349 id_5715(Cls_170 var0, Cls_349 var1) {
@@ -65,30 +65,22 @@ public final class Cls_312 {
     }
 
     public static Cls_349 id_2373() {
-        return id_5715(id_5710, id_5391().getTextColor());
-    }
-
-    private static String[] iwem7rxnjg(String var0) {
-        return var0.split("\u0003\u000e", -1);
+        return id_5715(id_5710, Moondlc.getInstance().getThemeManager().id_2364().getTextColor());
     }
 
     public static Cls_349 id_2365() {
-        return id_5715(id_5708, id_5391().getBackgroundColor());
-    }
-
-    private static Cls_410 id_5391() {
-        return Moondlc.getInstance().getThemeManager().id_2364();
+        return id_5715(id_5708, Moondlc.getInstance().getThemeManager().id_2364().getBackgroundColor());
     }
 
     public static Cls_349 Cls_100() {
-        return id_5715(id_5709, id_5391().getAdditionalColor());
+        return id_5715(id_5709, Moondlc.getInstance().getThemeManager().id_2364().getAdditionalColor());
     }
 
     public static Cls_349 id_5719() {
-        return id_5715(id_5713, id_5391().getIconsColor());
+        return id_5715(id_5713, Moondlc.getInstance().getThemeManager().id_2364().getIconsColor());
     }
 
     public static Cls_349 id_5720() {
-        return Cls_349.id_2368.id_0249(255.0F * (id_5391() == Cls_410.id_0523 ? 0.08F : 0.05F));
+        return Cls_349.id_2368.id_0249(255.0F * (Moondlc.getInstance().getThemeManager().id_2364() == Cls_410.id_0523 ? 0.08F : 0.05F));
     }
 }

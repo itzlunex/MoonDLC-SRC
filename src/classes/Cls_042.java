@@ -8,8 +8,4 @@ public final class Cls_042 {
 
     public Cls_042() {
     }
-
-    private static String[] id_1000(String var0) {
-        return var0.split("\u0001\u000e", -1);
-    }
 }

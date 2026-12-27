@@ -75,10 +75,6 @@ public class InventorySorterModule extends ModuleBase {
         this.id_9219 = 0;
     }
 
-    private static String id_9991(String var0, int var1, int var2, int var3) {
-        return id_7423(var0, var1, var2, var3);
-    }
-
     private ItemStack Cls_482(int var1) {
         ItemStack var2 = null;
 
@@ -88,7 +84,7 @@ public class InventorySorterModule extends ModuleBase {
                     if (mc.player.playerScreenHandler != null) {
                         if (var1 >= 0) {
                             if (!(var1 >= mc.player.playerScreenHandler.slots.size())) {
-                                var2 = id_3215(mc.player.playerScreenHandler, var1).getStack();
+                                var2 = mc.player.playerScreenHandler.getSlot(var1).getStack();
                                 break block1;
                             }
                         }
@@ -104,7 +100,7 @@ public class InventorySorterModule extends ModuleBase {
             return var2;
         }
 
-        id_10201();
+        Cls_834.id_0022();
         throw null;
     }
 
@@ -117,7 +113,7 @@ public class InventorySorterModule extends ModuleBase {
                     if (mc.interactionManager != null) {
                         if (mc.currentScreen instanceof CreativeInventoryScreen) {
                             if (var1) {
-                                id_10204(Text.literal("Inventory Sorter does not support creative inventory."));
+                                id_0847.id_4240(Text.literal("Inventory Sorter does not support creative inventory."));
                             }
 
                             var2 = false;
@@ -139,17 +135,15 @@ public class InventorySorterModule extends ModuleBase {
 
                                     if (var1) {
                                         id_0847.id_4240(
-                                            id_7811(
-                                                "Open only normal inventory or"
+                                            Text.literal("Open only normal inventory or"
                                                     .concat(
                                                         id_7423(
                                                             "ᅼ皒\ude6a➴輛ᓘ籲얓ⵜ늬ᨾ揀쬣僧롏ƚ楢캏",
                                                             1221444491,
-                                                            id_10203(2041647724) ^ -803091660,
+                                                            Integer.reverse(2041647724) ^ -803091660,
                                                             1273150384
                                                         )
-                                                    )
-                                            )
+                                                    ))
                                         );
                                     }
 
@@ -171,12 +165,7 @@ public class InventorySorterModule extends ModuleBase {
                                 Text.literal(
                                     "Close chests and containers be"
                                         .concat(
-                                            id_10205(
-                                                "\ue67a臞⤴탾砈\ue38e譽㋕\uda00䗠\ued30钔㰮",
-                                                -1647694013,
-                                                -1291070068,
-                                                id_8711(2106705598) ^ 914436622
-                                            )
+                                            id_7423("\ue67a臞⤴탾砈\ue38e譽㋕\uda00䗠\ued30钔㰮", -1647694013, -1291070068, Integer.reverse(2106705598) ^ 914436622)
                                         )
                                 )
                             );
@@ -203,7 +192,7 @@ public class InventorySorterModule extends ModuleBase {
         if (this.id_10195.id_0179()) {
             var1.add(5);
             var1.add(6);
-            var1.add(id_10207(7));
+            var1.add((Integer)7);
             var1.add(8);
         }
 
@@ -255,8 +244,8 @@ public class InventorySorterModule extends ModuleBase {
 
     private void id_10208() {
         JsonObject var1 = new JsonObject();
-        id_10209(var1, id_7423("咐㌮鯎戒쪻全㦆", id_10210(1559820985) ^ 917285243, 2041858851, 1124286328), 1);
-        var1.addProperty("savedAt", id_6134());
+        var1.addProperty(id_7423("咐㌮鯎戒쪻全㦆", Integer.reverse(1559820985) ^ 917285243, 2041858851, 1124286328), (Number)1);
+        var1.addProperty("savedAt", System.currentTimeMillis());
         JsonArray var2 = new JsonArray();
 
         for (Cls_532 var4 : this.id_3313.values()) {
@@ -274,129 +263,8 @@ public class InventorySorterModule extends ModuleBase {
         }
     }
 
-    private static Slot id_3215(PlayerScreenHandler var0, int var1) {
-        return var0.getSlot(var1);
-    }
-
-    private static MutableText id_10211(String var0) {
-        return Text.literal(var0);
-    }
-
-    private static boolean id_10212(InventorySorterModule var0, int var1) {
-        return var0.id_10213(var1);
-    }
-
-    private static boolean id_10214(InventorySorterModule var0, ItemStack var1) {
-        return var0.id_10215(var1);
-    }
-
-    private static boolean id_2335(Cls_532 var0, ItemStack var1, boolean var2) {
-        return var0.id_8624(var1, var2);
-    }
-
-    private static String id_0057(String var0, int var1, int var2, int var3) {
-        return id_7423(var0, var1, var2, var3);
-    }
-
-    private static int id_10210(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_10203(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_3147(InventorySorterModule var0) {
-        var0.id_10208();
-    }
-
-    private static int id_8711(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static long id_6134() {
-        return System.currentTimeMillis();
-    }
-
-    private static void id_10209(JsonObject var0, String var1, Number var2) {
-        var0.addProperty(var1, var2);
-    }
-
-    private static String[] id_10216(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static int id_10217(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static Integer id_10218(int var0) {
-        return var0;
-    }
-
-    private static String id_10205(String var0, int var1, int var2, int var3) {
-        return id_7423(var0, var1, var2, var3);
-    }
-
-    private static ItemStack id_4585(InventorySorterModule var0, int var1) {
-        return var0.Cls_482(var1);
-    }
-
     private static List<Integer> id_2519(InventorySorterModule var0) {
         return var0.id_10206();
-    }
-
-    private static List id_5983(InventorySorterModule var0) {
-        return var0.id_10206();
-    }
-
-    private static void id_10219(Text var0) {
-        id_0847.id_0848(var0);
-    }
-
-    private static boolean id_10220(Cls_532 var0) {
-        return var0.id_8628();
-    }
-
-    private static void id_10204(Text var0) {
-        id_0847.id_4240(var0);
-    }
-
-    private static Integer id_10207(int var0) {
-        return var0;
-    }
-
-    private static void id_10221(Text var0) {
-        id_0847.id_4240(var0);
-    }
-
-    private static boolean id_6741(Cls_532 var0, ItemStack var1, boolean var2) {
-        return var0.id_8624(var1, (boolean)var2);
-    }
-
-    private static boolean id_10222(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static void id_10201() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_5406(Integer var0) {
-        return var0;
-    }
-
-    private static MutableText id_7811(String var0) {
-        return Text.literal(var0);
     }
 
     private static String id_7423(String var0, int var1, int var2, int var3) {
@@ -409,32 +277,20 @@ public class InventorySorterModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static boolean id_10223(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static void Cls_561(ClientPlayerInteractionManager var0, int var1, int var2, int var3, SlotActionType var4, PlayerEntity var5) {
-        var0.clickSlot(var1, var2, var3, var4, var5);
-    }
-
-    private static String id_5262(String var0, int var1, int var2, int var3) {
-        return id_7423(var0, var1, var2, var3);
-    }
-
     private void id_2911() {
         if (this.id_10202(true)) {
             this.id_3313.clear();
-            Iterator var1 = id_5983(this).iterator();
+            Iterator var1 = this.id_10206().iterator();
 
             while (var1.hasNext()) {
-                int var2 = id_5406((Integer)var1.next());
+                int var2 = (int)((Integer)var1.next());
                 ItemStack var3 = this.Cls_482(var2);
                 Cls_532 var4 = Cls_532.id_8632(var2, var3);
                 this.id_3313.put(var2, var4);
             }
 
-            id_3147(this);
-            id_10219(Text.literal("Inventory layout saved: " + this.id_3313.size() + " slots."));
+            this.id_10208();
+            id_0847.id_0848(Text.literal("Inventory layout saved: " + this.id_3313.size() + " slots."));
         }
     }
 
@@ -457,7 +313,7 @@ public class InventorySorterModule extends ModuleBase {
         }
 
         if (this.id_3313.isEmpty()) {
-            id_10221(id_10211("SpeedModule saved inventory layout."));
+            id_0847.id_4240(Text.literal("SpeedModule saved inventory layout."));
         } else if (this.id_10202(true)) {
             this.id_0055 = true;
             this.id_1261 = 0;
@@ -465,7 +321,7 @@ public class InventorySorterModule extends ModuleBase {
             id_0847.id_0848(
                 Text.literal(
                     "Inventory resto"
-                        .concat(id_5262("埗ね食慑짥別㫙荪殨\uf454峉", 91562617, 282201998, id_10217(934022099, 14)))
+                        .concat(id_7423("埗ね食慑짥別㫙荪殨\uf454峉", 91562617, 282201998, Integer.rotateLeft(934022099, 14)))
                 )
             );
         }
@@ -536,7 +392,7 @@ public class InventorySorterModule extends ModuleBase {
         }
 
         for (Cls_532 var3 : this.id_3313.values()) {
-            if (!var3.id_8628() && id_2335(var3, var1, id_10222(this.id_6551))) {
+            if (!var3.id_8628() && var3.id_8624(var1, this.id_6551.id_0179())) {
                 return true;
             }
         }
@@ -558,7 +414,7 @@ public class InventorySorterModule extends ModuleBase {
         for (int var4 : this.id_10206()) {
             if (var4 != var2) {
                 ItemStack var5 = this.Cls_482(var4);
-                if (!var5.isEmpty() && !this.id_7522(var4) && id_6741(var1, var5, this.id_6551.id_0179())) {
+                if (!var5.isEmpty() && !this.id_7522(var4) && var1.id_8624(var5, (boolean)this.id_6551.id_0179())) {
                     return var4;
                 }
             }
@@ -582,7 +438,7 @@ public class InventorySorterModule extends ModuleBase {
                 Cls_532 var3 = (Cls_532)this.id_3313.get(var2);
                 if (var3 != null) {
                     ItemStack var4 = this.Cls_482(var2);
-                    if (id_10220(var3)) {
+                    if (var3.id_8628()) {
                         if (this.id_10194.id_0179() && !var4.isEmpty() && !this.id_10215(var4) && this.id_10213(var2)) {
                             return true;
                         }
@@ -593,7 +449,7 @@ public class InventorySorterModule extends ModuleBase {
                             return true;
                         }
 
-                        if (!var4.isEmpty() && !id_10214(this, var4) && this.id_10213(var2)) {
+                        if (!var4.isEmpty() && !this.id_10215(var4) && this.id_10213(var2)) {
                             return true;
                         }
                     }
@@ -601,8 +457,8 @@ public class InventorySorterModule extends ModuleBase {
             }
 
             for (int var9 : this.id_10206()) {
-                ItemStack var10 = id_4585(this, var9);
-                if (!var10.isEmpty() && !this.id_10215(var10) && id_10212(this, var9)) {
+                ItemStack var10 = this.Cls_482(var9);
+                if (!var10.isEmpty() && !this.id_10215(var10) && this.id_10213(var9)) {
                     return true;
                 }
             }
@@ -644,7 +500,7 @@ public class InventorySorterModule extends ModuleBase {
             return false;
         }
 
-        if (id_10223(this.id_10142)) {
+        if (this.id_10142.id_0328()) {
             this.id_10226(var1);
             return true;
         }
@@ -663,7 +519,7 @@ public class InventorySorterModule extends ModuleBase {
     private int id_2225(int var1) {
         for (int var3 : this.id_10206()) {
             if (var3 != var1) {
-                Cls_532 var4 = (Cls_532)this.id_3313.get(id_10218(var3));
+                Cls_532 var4 = (Cls_532)this.id_3313.get((Integer)var3);
                 if (var4 != null && var4.id_8628() && this.Cls_482(var3).isEmpty()) {
                     return var3;
                 }
@@ -679,7 +535,7 @@ public class InventorySorterModule extends ModuleBase {
         if (mc.player != null) {
             if (mc.interactionManager != null) {
                 var2 = mc.player.currentScreenHandler.syncId;
-                Cls_561(mc.interactionManager, var2, var1, 1, SlotActionType.THROW, mc.player);
+                mc.interactionManager.clickSlot(var2, var1, 1, SlotActionType.THROW, mc.player);
                 return;
             }
         }

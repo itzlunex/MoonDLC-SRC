@@ -20,8 +20,4 @@ public enum Cls_474 {
     public String getCode() {
         return this.id_3828;
     }
-
-    private static String[] xlcowj51nni4jo(String var0) {
-        return var0.split("\u0003\u0013", -1);
-    }
 }

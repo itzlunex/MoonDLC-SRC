@@ -24,21 +24,17 @@ public class Cls_532 {
         this.id_7464 = var5;
     }
 
-    private static Integer id_1982(int var0) {
-        return var0;
-    }
-
     public boolean id_8624(ItemStack var1, boolean var2) {
         if (!this.id_8622) {
             if (var1 == null || var1.isEmpty()) {
                 return false;
             } else {
-                return var2 && this.id_7464 != null && !id_6720(this.id_7464)
-                    ? id_8626(this.id_7464, var1)
+                return var2 && this.id_7464 != null && !this.id_7464.isEmpty()
+                    ? ItemStack.areItemsAndComponentsEqual(this.id_7464, var1)
                     : this.id_0179.equals(Registries.ITEM.getId(var1.getItem()).toString());
             }
         } else {
-            return var1 == null || id_8627(var1);
+            return var1 == null || var1.isEmpty();
         }
     }
 
@@ -48,45 +44,19 @@ public class Cls_532 {
 
     public JsonObject id_8629() {
         if (!Cls_834.id_0021()) {
-            id_8630();
+            Cls_834.id_0022();
             throw null;
         }
 
         JsonObject var1 = new JsonObject();
-        id_7647(var1, "screenSlot", this.id_8620);
+        var1.addProperty("screenSlot", (Number)this.id_8620);
         var1.addProperty("empty", this.id_8622);
         if (!this.id_8622) {
-            id_8537(var1, "itemId", this.id_0179);
-            var1.addProperty("count", id_1982(this.id_8621));
+            var1.addProperty("itemId", this.id_0179);
+            var1.addProperty("count", (Integer)this.id_8621);
         }
 
         return var1;
-    }
-
-    private static void id_7647(JsonObject var0, String var1, Number var2) {
-        var0.addProperty(var1, var2);
-    }
-
-    private static String id_7691(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1014783517 ^ var2 - var5) + Cls_599, 22) ^ id_8623 + var5 * 529880535);
-        }
-
-        return new String(var4);
-    }
-
-    private static String id_6526(String var0, int var1, int var2, int var3) {
-        return id_7691(var0, var1, var2, var3);
-    }
-
-    private static boolean id_8627(ItemStack var0) {
-        return var0.isEmpty();
-    }
-
-    private static void id_8630() {
-        Cls_834.id_0022();
     }
 
     public static Cls_532 id_8632(int var0, ItemStack var1) {
@@ -96,7 +66,7 @@ public class Cls_532 {
             if (var1 != null) {
                 if (!var1.isEmpty()) {
                     String var2 = Registries.ITEM.getId(var1.getItem()).toString();
-                    var3 = new Cls_532(var0, var2, var1.getCount(), false, id_8633(var1));
+                    var3 = new Cls_532(var0, var2, var1.getCount(), false, var1.copy());
                     break block1;
                 }
             }
@@ -107,69 +77,17 @@ public class Cls_532 {
         return var3;
     }
 
-    private static String id_8634(String var0, int var1, int var2, int var3) {
-        return id_7691(var0, var1, var2, var3);
-    }
-
-    private static boolean id_6720(ItemStack var0) {
-        return var0.isEmpty();
-    }
-
-    private static JsonElement id_5551(JsonObject var0, String var1) {
-        return var0.get(var1);
-    }
-
-    private static String id_8635(String var0, int var1, int var2, int var3) {
-        return id_7691(var0, var1, var2, var3);
-    }
-
-    private static void id_8537(JsonObject var0, String var1, String var2) {
-        var0.addProperty(var1, var2);
-    }
-
     public static Cls_532 id_8636(JsonObject var0) {
-        int var1 = id_8637(var0.get("screenSlot"));
-        boolean var2 = id_8638(var0, "empty").getAsBoolean();
+        int var1 = var0.get("screenSlot").getAsInt();
+        boolean var2 = var0.get("empty").getAsBoolean();
         if (var2) {
             return new Cls_532(var1, "", 0, true, ItemStack.EMPTY);
         }
 
-        String var3 = id_5551(var0, "itemId").getAsString();
-        int var4 = var0.has("count") ? id_8639(var0, "count").getAsInt() : 1;
+        String var3 = var0.get("itemId").getAsString();
+        int var4 = var0.has("count") ? var0.get("count").getAsInt() : 1;
         Item var5 = (Item)Registries.ITEM.get(Identifier.of(var3));
         ItemStack var6 = new ItemStack(var5, var4);
         return new Cls_532(var1, var3, var4, false, var6);
-    }
-
-    private static String id_3863(String var0, int var1, int var2, int var3) {
-        return id_7691(var0, var1, var2, var3);
-    }
-
-    private static JsonElement id_8639(JsonObject var0, String var1) {
-        return var0.get(var1);
-    }
-
-    private static String[] vy8odg2r(String var0) {
-        return var0.split("\u0001\u001a", -1);
-    }
-
-    private static String id_8640(String var0, int var1, int var2, int var3) {
-        return id_7691(var0, var1, var2, var3);
-    }
-
-    private static ItemStack id_8633(ItemStack var0) {
-        return var0.copy();
-    }
-
-    private static int id_8637(JsonElement var0) {
-        return var0.getAsInt();
-    }
-
-    private static JsonElement id_8638(JsonObject var0, String var1) {
-        return var0.get(var1);
-    }
-
-    private static boolean id_8626(ItemStack var0, ItemStack var1) {
-        return ItemStack.areItemsAndComponentsEqual(var0, var1);
     }
 }

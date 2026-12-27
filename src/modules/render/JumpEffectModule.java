@@ -56,9 +56,9 @@ public class JumpEffectModule extends ModuleBase {
     private int id_1579(int var1) {
         if (Cls_834.id_0025()) {
             throw null;
-        } else if (id_11703(this.id_11698)) {
+        } else if (this.id_11698.id_0179()) {
             Cls_349 var12 = Cls_312.AutoToolModule();
-            return id_8623(var12);
+            return var12.Cls_623();
         } else {
             float var2 = (float)(
                 (
@@ -70,22 +70,18 @@ public class JumpEffectModule extends ModuleBase {
                     )
                     / 2.0
             );
-            Cls_349 var3 = id_2005(this.Cls_237);
+            Cls_349 var3 = this.Cls_237.id_0337();
             Cls_349 var4 = this.id_11699.id_0337();
-            float var5 = MathHelper.lerp(var2, var3.id_0349(), id_10533(var4));
-            float var6 = Cls_160(var2, var3.id_0325(), id_11704(var4));
+            float var5 = MathHelper.lerp(var2, var3.id_0349(), var4.id_0349());
+            float var6 = MathHelper.lerp(var2, var3.id_0325(), var4.id_0325());
             float var7 = MathHelper.lerp(var2, var3.id_0352(), var4.id_0352());
-            float var8 = MathHelper.lerp(var2, id_11705(var3), var4.id_0326());
+            float var8 = MathHelper.lerp(var2, var3.id_0326(), var4.id_0326());
             return new Cls_349(var5, var6, var7, var8).Cls_623();
         }
     }
 
     private boolean id_6497() {
         return this.id_11698.id_0179();
-    }
-
-    private static String[] npy8bytetc9rns(String var0) {
-        return var0.split("\u0007\u0017", -1);
     }
 
     private boolean id_11700() {
@@ -121,47 +117,5 @@ public class JumpEffectModule extends ModuleBase {
                 var3.id_11707(var1);
             }
         }
-    }
-
-    private static float id_11704(Cls_349 var0) {
-        return var0.id_0325();
-    }
-
-    private static float id_11705(Cls_349 var0) {
-        return var0.id_0326();
-    }
-
-    private static float id_10533(Cls_349 var0) {
-        return var0.id_0349();
-    }
-
-    private static float Cls_160(float var0, float var1, float var2) {
-        return MathHelper.lerp(var0, var1, var2);
-    }
-
-    private static boolean id_11703(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static int id_8623(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static Cls_349 id_2005(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static String id_11708(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1663849665 ^ var2 - var5) + id_10171, 6) ^ Cls_246 + var5 * -437079533);
-        }
-
-        return new String(var4);
     }
 }

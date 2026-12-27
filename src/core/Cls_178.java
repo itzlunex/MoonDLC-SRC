@@ -236,10 +236,10 @@ public abstract class Cls_178 extends ModuleBase {
         int var28 = (int)var27.id_0349();
         int var29 = (int)var27.id_0325();
         int var30 = (int)var27.id_0352();
-        int var31 = (int)id_3468(var27);
+        int var31 = (int)var27.id_0326();
         var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var28, var29, var30, var31);
         var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var28, var29, var30, var31);
-        id_2348(var1, var2, (float)var15, (float)var17, (float)var19).color(var28, var29, var30, var31);
+        var1.vertex(var2, (float)var15, (float)var17, (float)var19).color(var28, var29, var30, var31);
         var1.vertex(var2, (float)var21, (float)var23, (float)var25).color(var28, var29, var30, var31);
     }
 
@@ -252,7 +252,7 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     public static void id_3192() {
-        MinecraftClient var0 = id_3471();
+        MinecraftClient var0 = MinecraftClient.getInstance();
         if (var0.player != null && var0.interactionManager != null) {
             if (id_3455 != -1) {
                 int var1 = id_3455;
@@ -623,8 +623,8 @@ public abstract class Cls_178 extends ModuleBase {
                     new Full(
                         var1.player.getX(),
                         var1.player.getY(),
-                        id_3485(var1.player),
-                        id_3486(var1.player),
+                        var1.player.getZ(),
+                        var1.player.getYaw(),
                         var1.player.getPitch(),
                         var1.player.isOnGround(),
                         var1.player.horizontalCollision
@@ -852,7 +852,7 @@ public abstract class Cls_178 extends ModuleBase {
             return var10;
         } else {
             for (int var3 = 9; var3 <= 44; var3++) {
-                ItemStack var4 = id_3503(var2.player.currentScreenHandler.getSlot(var3));
+                ItemStack var4 = var2.player.currentScreenHandler.getSlot(var3).getStack();
                 if (!var4.isEmpty() && var4.getItem() instanceof BlockItem var5 && var1.contains(var5.getBlock())) {
                     return var3;
                 }
@@ -868,8 +868,8 @@ public abstract class Cls_178 extends ModuleBase {
             if (this.id_3427.id_1907("Alternative")) {
                 int var4 = this.id_3502(var2);
                 if (var4 != -1) {
-                    id_3504(var3.interactionManager, var3.player.currentScreenHandler.syncId, var4, 0, SlotActionType.SWAP, var3.player);
-                    id_3505(var3.player).selectedSlot = 0;
+                    var3.interactionManager.clickSlot(var3.player.currentScreenHandler.syncId, var4, 0, SlotActionType.SWAP, var3.player);
+                    var3.player.getInventory().selectedSlot = 0;
                 }
             } else {
                 var3.player.getInventory().selectedSlot = var1;
@@ -883,16 +883,16 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     private void Cls_807(int var1) {
-        if (!id_2099()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         MinecraftClient var2 = MinecraftClient.getInstance();
         if (var2.player != null && var2.interactionManager != null) {
-            if (id_3507(this.id_3427, "Alternative")) {
+            if (this.id_3427.id_1907("Alternative")) {
                 var2.interactionManager.clickSlot(var2.player.currentScreenHandler.syncId, var1, 0, SlotActionType.SWAP, var2.player);
             } else {
-                id_3508(var2.player).selectedSlot = var1;
+                var2.player.getInventory().selectedSlot = var1;
                 var2.player.networkHandler.sendPacket(new UpdateSelectedSlotC2SPacket(var1));
             }
         }
@@ -921,7 +921,7 @@ public abstract class Cls_178 extends ModuleBase {
     }
 
     protected int id_3489(List var1) {
-        if (id_3511()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -931,8 +931,8 @@ public abstract class Cls_178 extends ModuleBase {
         }
 
         for (int var3 = 0; var3 <= (8); var3++) {
-            ItemStack var4 = id_3512(var2.player.getInventory(), var3);
-            if (!var4.isEmpty() && id_3513(var4) instanceof BlockItem var5 && var1.contains(id_3514(var5))) {
+            ItemStack var4 = var2.player.getInventory().getStack(var3);
+            if (!var4.isEmpty() && var4.getItem() instanceof BlockItem var5 && var1.contains(var5.getBlock())) {
                 return var3;
             }
         }
@@ -952,7 +952,7 @@ public abstract class Cls_178 extends ModuleBase {
                         var3.player.getZ(),
                         var1,
                         var2,
-                        id_3515(var3.player),
+                        var3.player.isOnGround(),
                         var3.player.horizontalCollision
                     )
                 );
@@ -966,42 +966,6 @@ public abstract class Cls_178 extends ModuleBase {
         int var19 = (int)var15.id_0326();
         var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var16, var17, var18, var19);
         var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var16, var17, var18, var19);
-    }
-
-    private static String id_3516(String var0, int var1, int var2, int var3) {
-        return id_3517(var0, var1, var2, var3);
-    }
-
-    private static boolean id_3507(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
-    }
-
-    private static int id_3518(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String Cls_153(String var0, int var1, int var2, int var3) {
-        return id_3517(var0, var1, var2, var3);
-    }
-
-    private static ItemStack id_3512(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static float id_3468(Cls_349 var0) {
-        return var0.id_0326();
-    }
-
-    private static void id_3504(ClientPlayerInteractionManager var0, int var1, int var2, int var3, SlotActionType var4, PlayerEntity var5) {
-        var0.clickSlot(var1, var2, var3, var4, var5);
-    }
-
-    private static PlayerInventory id_3505(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static PlayerInventory id_3508(ClientPlayerEntity var0) {
-        return var0.getInventory();
     }
 
     private static String id_3517(String var0, int var1, int var2, int var3) {
@@ -1018,77 +982,25 @@ public abstract class Cls_178 extends ModuleBase {
         return new String(var4);
     }
 
-    private static Item id_3513(ItemStack var0) {
-        return var0.getItem();
-    }
-
-    private static float id_3486(ClientPlayerEntity var0) {
-        return var0.getYaw();
-    }
-
-    private static MinecraftClient id_3471() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static boolean id_3511() {
-        return Cls_834.id_0025();
-    }
-
-    private static Block id_3514(BlockItem var0) {
-        return var0.getBlock();
-    }
-
-    private static ItemStack id_3503(Slot var0) {
-        return var0.getStack();
-    }
-
     private static void id_3472(int var0) {
-    }
-
-    private static boolean id_3515(ClientPlayerEntity var0) {
-        return var0.isOnGround();
-    }
-
-    private static double id_3485(ClientPlayerEntity var0) {
-        return var0.getZ();
-    }
-
-    private static boolean id_3519(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
-    }
-
-    private static boolean id_3520(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
     }
 
     private static boolean id_3477(long var0, long var2, Cls_354 var4) {
         return var0 - var4.id_1982 > var2;
     }
 
-    private static VertexConsumer id_2348(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static boolean id_2099() {
-        return Cls_834.id_0021();
-    }
-
     private boolean Cls_646() {
         return !this.id_3390.id_1907("Vanilla");
-    }
-
-    private static String id_3521(String var0, int var1, int var2, int var3) {
-        return id_3517(var0, var1, var2, var3);
     }
 
     protected Cls_130 id_2102() {
         Cls_130 var1 = null;
 
-        if (id_3520(this.id_0302, "Grim")) {
+        if (this.id_0302.id_1907("Grim")) {
             var1 = Cls_130.id_2671;
-        } else if (this.id_0302.id_1907(id_3517("떞둹됿들뒮띹", 1606137897, id_3518(1429514538, 1), -634249755))) {
+        } else if (this.id_0302.id_1907(id_3517("떞둹됿들뒮띹", 1606137897, Integer.rotateLeft(1429514538, 1), -634249755))) {
             var1 = Cls_130.id_0244;
-        } else if (!id_3519(this.id_0302, "Vanilla")) {
+        } else if (!this.id_0302.id_1907("Vanilla")) {
             var1 = Cls_130.id_2673;
         } else {
             var1 = Cls_130.id_2672;

@@ -28,24 +28,7 @@ public class Cls_547 implements Cls_677 {
         return Arrays.stream(this.id_8800).filter(s -> Cls_547.id_8803(var1, s)).toList();
     }
 
-    private static String[] id_8804(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private static boolean id_8803(String var0, String var1) {
         return var1.toLowerCase().startsWith(var0.toLowerCase());
-    }
-
-    private static String[] s4v1ipqu(String var0) {
-        return var0.split("\u0007\u000e", -1);
     }
 }

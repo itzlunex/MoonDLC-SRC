@@ -129,10 +129,6 @@ public class Cls_087 extends Cls_248 {
         return Math.max(12.0F, this.id_1786().id_1795(var1, 6.5F) + 7.5F);
     }
 
-    private static String[] oa1bpop7x(String var0) {
-        return var0.split("\u0001\u0010", -1);
-    }
-
     private float id_1796() {
         return mc.getWindow() == null ? 180.0F : Math.max(84.0F, mc.getWindow().getScaledWidth() - this.id_1768().getX() - 8.0F);
     }

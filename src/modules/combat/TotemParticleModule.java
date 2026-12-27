@@ -100,14 +100,6 @@ public class TotemParticleModule extends ModuleBase {
         this.id_1674.clear();
     }
 
-    private static int id_1683(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_1684(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
     private void id_1685(BufferBuilder var1, MatrixStack var2, Cls_497 var3, Vec3d var4, float var5, float var6, float var7, long var8) {
         float var10 = var3.Cls_289(var8);
         if (!(var10 <= 0.01F)) {
@@ -149,14 +141,6 @@ public class TotemParticleModule extends ModuleBase {
         );
     }
 
-    private static double id_1688(ThreadLocalRandom var0, double var1, double var3) {
-        return var0.nextDouble(var1, var3);
-    }
-
-    private static boolean id_1689(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
     private boolean id_1661() {
         return !this.Cls_400.id_0328();
     }
@@ -183,7 +167,7 @@ public class TotemParticleModule extends ModuleBase {
     public void id_1694(Entity var1) {
         ThreadLocalRandom var2 = ThreadLocalRandom.current();
         float var3 = this.Cls_008.id_0175();
-        List var4 = id_1695(this);
+        List var4 = this.Cls_481();
         synchronized (this.id_1674) {
             for (int var6 = 0; var6 < (int)this.id_1654.id_0175(); var6++) {
                 this.id_1674
@@ -192,16 +176,12 @@ public class TotemParticleModule extends ModuleBase {
                             new Vec3d(var1.getX(), var1.getY() + var2.nextDouble(0.0, var1.getHeight()), var1.getZ()),
                             new Vec3d(
                                 var2.nextDouble(-var3, var3),
-                                id_1688(
-                                    var2,
-                                    -var3 * 0.75,
-                                    var3 * 0.1
-                                ),
+                                var2.nextDouble(-var3 * 0.75, var3 * 0.1),
                                 var2.nextDouble(-var3, var3)
                             ),
                             this.id_1674.size(),
                             this.NoSlowModule().getRGB(),
-                            id_1697(this, (String)var4.get(var2.nextInt(var4.size())))
+                            this.id_1708((String)var4.get(var2.nextInt(var4.size())))
                         )
                     );
             }
@@ -219,10 +199,10 @@ public class TotemParticleModule extends ModuleBase {
     private int Cls_086(Cls_497 var1) {
         int var2 = 0;
 
-        if (id_1700(this.id_1659)) {
-            var2 = id_1702(id_1703());
+        if (this.id_1659.id_0328()) {
+            var2 = Cls_312.AutoToolModule().Cls_623();
         } else if (this.Cls_400.id_0328()) {
-            var2 = id_1699(this.id_1660).Cls_623();
+            var2 = this.id_1660.id_0337().Cls_623();
         } else {
             var2 = var1.id_1701;
         }
@@ -312,7 +292,7 @@ public class TotemParticleModule extends ModuleBase {
                 }
                 break;
             case 64280035:
-                if (id_1684(var2, "Bloom")) {
+                if (var2.equals("Bloom")) {
                     var3 = 2;
                 }
                 break;
@@ -353,17 +333,17 @@ public class TotemParticleModule extends ModuleBase {
                 id_1709(
                     "봻\uf40d⼫昩",
                     -47952387,
-                    id_1683(-1055332968, 14),
+                    Integer.rotateLeft(-1055332968, 14),
                     -1999654926
                 )
             );
         }
 
-        if (id_1689(this.id_1665)) {
+        if (this.id_1665.id_0525()) {
             var1.add("Spark");
         }
 
-        if (id_1710(this.id_1666)) {
+        if (this.id_1666.id_0525()) {
             var1.add("Bloom");
         }
 
@@ -371,7 +351,7 @@ public class TotemParticleModule extends ModuleBase {
             var1.add("Snowflake");
         }
 
-        if (id_1711(this.Cls_800)) {
+        if (this.Cls_800.id_0525()) {
             var1.add("Heart");
         }
 
@@ -380,10 +360,6 @@ public class TotemParticleModule extends ModuleBase {
         }
 
         return var1.isEmpty() ? List.of("Glow") : var1;
-    }
-
-    private static boolean id_1700(Cls_743 var0) {
-        return var0.id_0328();
     }
 
     private static String id_1709(String var0, int var1, int var2, int var3) {
@@ -401,59 +377,6 @@ public class TotemParticleModule extends ModuleBase {
         return new String(var4);
     }
 
-    private static Cls_349 id_1699(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static String id_1712(String var0, int var1, int var2, int var3) {
-        return id_1709(var0, var1, var2, var3);
-    }
-
-    private static String[] id_1691(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Cls_349 id_1703() {
-        return Cls_312.AutoToolModule();
-    }
-
-    private static boolean id_1711(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static String id_1713(String var0, int var1, int var2, int var3) {
-        return id_1709(var0, var1, var2, var3);
-    }
-
-    private static Identifier id_1697(TotemParticleModule var0, String var1) {
-        return var0.id_1708(var1);
-    }
-
-    private static boolean id_1710(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static int id_1702(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static String id_1714(String var0, int var1, int var2, int var3) {
-        return id_1709(var0, var1, var2, var3);
-    }
-
-    private static List id_1695(TotemParticleModule var0) {
-        return var0.Cls_481();
-    }
-
     private void id_1705(EntityStatusS2CPacket var1) {
         if (mc.world != null) {
             Entity var2 = var1.getEntity(mc.world);
@@ -461,18 +384,5 @@ public class TotemParticleModule extends ModuleBase {
                 this.id_1694(var2);
             }
         }
-    }
-
-    private static String[] mvr6rflof1uu(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

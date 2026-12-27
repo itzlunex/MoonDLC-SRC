@@ -267,10 +267,6 @@ public class Cls_298 {
         return this.id_5553;
     }
 
-    private static String[] x365snth4s(String var0) {
-        return var0.split("\u0007\u001b", -1);
-    }
-
     public void id_5567() {
         if (this.id_5553 != null) {
             MinecraftClient.getInstance().getTextureManager().destroyTexture(this.id_5553);

@@ -20,26 +20,9 @@ public final class Cls_825 extends Cls_519 {
         throw null;
     }
 
-    private static String[] id_11615(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static int id_5534(Integer var0) {
-        return Cls_730.id_10698(var0);
-    }
-
     @Override
     public String id_6886() {
-        return id_4971(this.id_6958());
+        return Cls_322.getKeyName(this.id_6958());
     }
 
     @Override
@@ -52,20 +35,12 @@ public final class Cls_825 extends Cls_519 {
 
     @Override
     public void id_8524(int var1) {
-        id_5132(this.id_11613, Cls_730.id_2341(var1));
+        this.id_11613.id_0887(Cls_730.id_2341(var1));
         super.id_8524(var1);
     }
 
     @Override
     public int id_6958() {
-        return id_5534(this.id_11613.id_1934());
-    }
-
-    private static String id_4971(int var0) {
-        return Cls_322.getKeyName(var0);
-    }
-
-    private static void id_5132(Cls_095 var0, int var1) {
-        var0.id_0887(var1);
+        return Cls_730.id_10698((Integer)this.id_11613.id_1934());
     }
 }

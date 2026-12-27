@@ -143,10 +143,6 @@ public class Cls_698 extends Cls_248 {
         return var1.rawName().equals(var0.getKey());
     }
 
-    private static String[] i0xqrvdk(String var0) {
-        return var0.split("\u0003\u0018", -1);
-    }
-
     private static boolean Cls_490(String var0, AbstractClientPlayerEntity var1) {
         return var1.getGameProfile().getName().equals(var0);
     }

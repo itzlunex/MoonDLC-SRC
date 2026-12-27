@@ -49,10 +49,6 @@ public abstract class Cls_672 extends Cls_178 {
         }
     }
 
-    private static String[] yuetptpcwvtvql(String var0) {
-        return var0.split("\u0002\u001b", -1);
-    }
-
     public boolean id_10038(PlayerEntity var1) {
         List var2 = this.id_9842(var1);
         return !var2.isEmpty() ? this.id_3501(var2, this.id_2827.id_3488()) : false;
@@ -174,14 +170,14 @@ public abstract class Cls_672 extends Cls_178 {
     }
 
     private BlockPos id_10044(Vec3d var1) {
-        if (id_10045()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         double var2 = var1.getY() - Math.floor(var1.getY()) > 0.8
-            ? Math.floor(id_10046(var1)) + 1.0
+            ? Math.floor(var1.getY()) + 1.0
             : Math.floor(var1.getY());
-        return new BlockPos(id_10047(id_10048(var1)), (int)var2, MathHelper.floor(id_3938(var1)));
+        return new BlockPos(MathHelper.floor(var1.getX()), (int)var2, MathHelper.floor(var1.getZ()));
     }
 
     private List<BlockPos> id_5810(Vec3d var1) {
@@ -218,7 +214,7 @@ public abstract class Cls_672 extends Cls_178 {
     }
 
     private int id_9125(double var1, boolean var3) {
-        if (id_10049()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else if (var3) {
             return var1 <= 0.3 ? 1 : 0;
@@ -248,8 +244,8 @@ public abstract class Cls_672 extends Cls_178 {
     }
 
     private int id_10050(double var1) {
-        if (!id_1342()) {
-            F5ControllerModule();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
             throw null;
         } else {
             return var1 >= 0.7
@@ -396,7 +392,7 @@ public abstract class Cls_672 extends Cls_178 {
     }
 
     private BlockPos id_8978(BlockPos var1, double var2, double var4, double var6) {
-        if (id_9084(var1) < 0) {
+        if (var1.getX() < 0) {
             var2 = -var2;
         }
 
@@ -408,11 +404,11 @@ public abstract class Cls_672 extends Cls_178 {
             var6 = -var6;
         }
 
-        return id_5550(var1, (int)var2, (int)var4, (int)var6);
+        return var1.add((int)var2, (int)var4, (int)var6);
     }
 
     private boolean id_1856(BlockPos var1) {
-        MinecraftClient var2 = id_8500();
+        MinecraftClient var2 = MinecraftClient.getInstance();
         if (var2.world == null) {
             return false;
         }
@@ -420,7 +416,7 @@ public abstract class Cls_672 extends Cls_178 {
         Box var3 = new Box(var1);
 
         for (PlayerEntity var5 : id_5572(var2.world)) {
-            if (!id_0631(var5) && id_10053(var5) && var3.intersects(var5.getBoundingBox())) {
+            if (!var5.isSpectator() && var5.isAlive() && var3.intersects(var5.getBoundingBox())) {
                 return true;
             }
         }
@@ -477,72 +473,6 @@ public abstract class Cls_672 extends Cls_178 {
         }
 
         return var3.stream().distinct().toList();
-    }
-
-    private static boolean id_10049() {
-        return Cls_834.id_0025();
-    }
-
-    private static MinecraftClient id_8500() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static double id_10046(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static boolean id_10045() {
-        return Cls_834.id_0025();
-    }
-
-    private static int id_9084(BlockPos var0) {
-        return var0.getX();
-    }
-
-    private static BlockPos id_5550(BlockPos var0, int var1, int var2, int var3) {
-        return var0.add(var1, var2, var3);
-    }
-
-    private static boolean id_1342() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_0631(PlayerEntity var0) {
-        return var0.isSpectator();
-    }
-
-    private static int id_10047(double var0) {
-        return MathHelper.floor(var0);
-    }
-
-    private static boolean id_10053(PlayerEntity var0) {
-        return var0.isAlive();
-    }
-
-    private static String id_10054(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -513969522 ^ var2 ^ var5 * -659387187 ^ id_8985, 20) ^ id_10035);
-        }
-
-        return new String(var4);
-    }
-
-    private static double id_3938(Vec3d var0) {
-        return var0.getZ();
-    }
-
-    private static void F5ControllerModule() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] id_10037(String var0) {
-        return var0.split("\u0001\u0015", -1);
-    }
-
-    private static double id_10048(Vec3d var0) {
-        return var0.getX();
     }
 
     private boolean id_4802(Vec3d var1, Vec3d var2, BlockPos var3) {

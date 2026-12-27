@@ -80,10 +80,6 @@ public class HUDModule extends ModuleBase {
         }
     }
 
-    private static HUDModule id_4109() {
-        return id_1874();
-    }
-
     public boolean id_4110() {
         return true;
     }
@@ -92,16 +88,12 @@ public class HUDModule extends ModuleBase {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_4112(this)
+            return this.id_0007()
                 && this.id_4086
                     .id_0343()
                     .getName()
-                    .equals(id_4113("ꭊ\uf4f4薅\udb53쇰\uec42", id_4114(-472911595, 9), 1752645523, -1459949543));
+                    .equals(id_4129("ꭊ\uf4f4薅\udb53쇰\uec42", Integer.rotateLeft(-472911595, 9), 1752645523, -1459949543));
         }
-    }
-
-    private static boolean id_1253(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
     }
 
     private boolean PhysicsAuditorModule() {
@@ -110,10 +102,6 @@ public class HUDModule extends ModuleBase {
 
     public static float id_4115() {
         return id_1874().id_4102.id_1840();
-    }
-
-    private static int id_4116(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 
     public static HUDModule id_1874() {
@@ -169,14 +157,14 @@ public class HUDModule extends ModuleBase {
             Cls_834.id_0022();
             throw null;
         } else {
-            return id_4121() != null && id_4122(id_1874()) && id_1874().id_4103.id_1907("Classic");
+            return id_1874() != null && id_1874().id_0007() && id_1874().id_4103.id_1907("Classic");
         }
     }
 
     public static boolean id_4123() {
         return id_1874() != null
-            && id_4124().id_0007()
-            && id_1874().id_4103.id_1907(id_4125("榈㎺䝳ᩃ耂ⵇ톥螈\ue4fb븷쬿", id_4126(-1284123980) ^ 200571928, 1748201325, -840711068));
+            && id_1874().id_0007()
+            && id_1874().id_4103.id_1907(id_4129("榈㎺䝳ᩃ耂ⵇ톥螈\ue4fb븷쬿", Integer.reverse(-1284123980) ^ 200571928, 1748201325, -840711068));
     }
 
     public static float id_4127() {
@@ -190,26 +178,23 @@ public class HUDModule extends ModuleBase {
     public static boolean id_1884() {
         return id_1874() != null
             && id_1874().id_0007()
-            && id_1253(
-                id_1874().id_4103,
-                "Liquid G"
+            && id_1874().id_4103.id_1907("Liquid G"
                     .concat(
                         id_4129(
                             "༃夢∊续",
                             -2087712051,
                             -1560735704,
-                            id_4116(1312625713, 21)
+                            Integer.rotateLeft(1312625713, 21)
                         )
-                    )
-            );
+                    ));
     }
 
     public static int Cls_777() {
-        return (int)id_4130().LogoutSpotModule.id_1840();
+        return (int)id_1874().LogoutSpotModule.id_1840();
     }
 
     public static float id_4131() {
-        return id_4109().id_4106.id_1840();
+        return id_1874().id_4106.id_1840();
     }
 
     public static String id_4132() {
@@ -225,11 +210,7 @@ public class HUDModule extends ModuleBase {
     }
 
     public boolean id_0187() {
-        return id_4133(this);
-    }
-
-    private static String id_4134(String var0, int var1, int var2, int var3) {
-        return id_4129(var0, var1, var2, var3);
+        return this.id_4110();
     }
 
     private static String id_4129(String var0, int var1, int var2, int var3) {
@@ -240,49 +221,5 @@ public class HUDModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static boolean id_4133(HUDModule var0) {
-        return var0.id_4110();
-    }
-
-    private static int id_4114(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static HUDModule id_4130() {
-        return id_1874();
-    }
-
-    private static int id_4126(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static HUDModule id_4121() {
-        return id_1874();
-    }
-
-    private static boolean id_4122(HUDModule var0) {
-        return var0.id_0007();
-    }
-
-    private static String[] id_4118(String var0) {
-        return var0.split("\u0006\u0018", -1);
-    }
-
-    private static String id_4125(String var0, int var1, int var2, int var3) {
-        return id_4129(var0, var1, var2, var3);
-    }
-
-    private static String id_4113(String var0, int var1, int var2, int var3) {
-        return id_4129(var0, var1, var2, var3);
-    }
-
-    private static boolean id_4112(HUDModule var0) {
-        return var0.id_0007();
-    }
-
-    private static HUDModule id_4124() {
-        return id_1874();
     }
 }

@@ -30,10 +30,6 @@ public class Cls_442 extends Cls_093 {
         this.id_1924(var2);
     }
 
-    private static String[] iss2ett6ibaajq(String var0) {
-        return var0.split("\u0003\u0010", -1);
-    }
-
     public List id_4160() {
         return this.id_7473;
     }

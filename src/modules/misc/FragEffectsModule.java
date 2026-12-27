@@ -52,7 +52,7 @@ public class FragEffectsModule extends ModuleBase {
     @Override
     public void nc() {
         if (!Cls_834.id_0021()) {
-            id_3729();
+            Cls_834.id_0022();
         }
 
         this.id_9620.clear();
@@ -127,7 +127,7 @@ public class FragEffectsModule extends ModuleBase {
     private void id_9903(LivingEntity var1) {
         if (this.id_9904(var1) && var1.age >= 2 && !(var1.getHealth() <= 0.0F)) {
             for (Cls_359 var3 : this.id_9620) {
-                if (id_3578(var3) && id_9905(var3, var1)) {
+                if (var3.id_6315() && var3.id_6318(var1)) {
                     var3.id_6320(var1, 1000L);
                     return;
                 }
@@ -139,25 +139,11 @@ public class FragEffectsModule extends ModuleBase {
         }
     }
 
-    private static String id_9907(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 856872656) + var2 ^ var5 * -2042368929) ^ id_6481) + id_9900);
-        }
-
-        return new String(var4);
-    }
-
-    private static void Cls_694(FragEffectsModule var0, LivingEntity var1, int var2, float var3) {
-        var0.id_9908(var1, var2, var3);
-    }
-
     private void id_9908(LivingEntity var1, int var2, float var3) {
         if (var1 != null) {
             float var4 = 0.1F;
             float var5 = var4 / 2.0F;
-            Vec3d var6 = id_9909(var1.getPos(), 0.0, var1.getHeight() * 0.45F, 0.0);
+            Vec3d var6 = var1.getPos().add(0.0, (double)(var1.getHeight() * 0.45F), 0.0);
 
             for (int var7 = 0; var7 < var2; var7++) {
                 float var8 = (float)var7 / var2;
@@ -173,7 +159,7 @@ public class FragEffectsModule extends ModuleBase {
                         new id_6954(
                             var6.add(0.0, var9, 0.0),
                             var8 * 360.0F,
-                            Float.intBitsToFloat(id_9910(8064, 17)),
+                            Float.intBitsToFloat(Integer.rotateLeft(8064, 17)),
                             0.5F + var10,
                             36.0F * (float)Math.random(),
                             var11,
@@ -202,10 +188,6 @@ public class FragEffectsModule extends ModuleBase {
                 this.Cls_774(var2);
             }
         }
-    }
-
-    private static float id_8904(Entity var0) {
-        return var0.getHeight();
     }
 
     private void id_5284(Cls_048 var1) {
@@ -265,13 +247,13 @@ public class FragEffectsModule extends ModuleBase {
     }
 
     private boolean id_9912(LivingEntity var1) {
-        if (!id_9918()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
         for (Cls_359 var3 : this.id_9620) {
-            if (id_9919(var3) && var3.id_6318(var1)) {
+            if (var3.id_6315() && var3.id_6318(var1)) {
                 return true;
             }
         }
@@ -290,7 +272,7 @@ public class FragEffectsModule extends ModuleBase {
         long var3 = 0L;
         float var5 = 0.0F;
 
-        if (!Cls_433()) {
+        if (!Cls_834.id_0025()) {
             if (!this.id_4705) {
                 var5 = 0.0F;
             } else {
@@ -304,7 +286,7 @@ public class FragEffectsModule extends ModuleBase {
                     }
                 } else {
                     var5 = 0.5F
-                        + 0.5F * id_6994(this, (float)var1 / 260.0F);
+                        + 0.5F * this.id_9921((float)var1 / 260.0F);
                 }
             }
 
@@ -346,14 +328,14 @@ public class FragEffectsModule extends ModuleBase {
             this.id_9920();
             this.id_0547();
             this.id_3744(var1);
-            Cls_694(this, var1, 2400, 150.0F);
+            this.id_9908(var1, 2400, 150.0F);
             this.id_9908(var1, 3600, 450.0F);
             this.id_9895 = var1;
         }
     }
 
     private float id_4162(boolean var1) {
-        float var2 = var1 ? id_9924(this) : this.id_8592();
+        float var2 = var1 ? this.id_9922() : this.id_8592();
         if (var2 < 0.005F) {
             return 0.0F;
         } else {
@@ -364,14 +346,14 @@ public class FragEffectsModule extends ModuleBase {
     private void id_3744(Entity var1) {
         if (mc.player != null && var1 != null) {
             Vec3d var2 = mc.player.getEyePos();
-            Vec3d var3 = var1.getPos().add(0.0, id_8904(var1) * 0.5, 0.0);
-            Vec3d var4 = id_5808(var3, var2);
+            Vec3d var3 = var1.getPos().add(0.0, var1.getHeight() * 0.5, 0.0);
+            Vec3d var4 = var3.subtract(var2);
             double var5 = Math.sqrt(var4.x * var4.x + var4.z * var4.z);
             float var7 = (float)MathHelper.wrapDegrees(
                 Math.toDegrees(Math.atan2(var4.z, var4.x)) - 90.0
             );
             float var8 = (float)(-Math.toDegrees(Math.atan2(var4.y, var5)));
-            if (Math.abs(MathHelper.wrapDegrees(id_9925(mc.player) - var7)) > Float.intBitsToFloat(id_9926(1207959568, 26))
+            if (Math.abs(MathHelper.wrapDegrees(mc.player.getYaw() - var7)) > Float.intBitsToFloat(Integer.rotateLeft(1207959568, 26))
                 || Math.abs(MathHelper.wrapDegrees(mc.player.getPitch() - var8)) > 5.0F) {
                 mc.player.setYaw(var7);
                 mc.player.setPitch(var8);
@@ -384,7 +366,7 @@ public class FragEffectsModule extends ModuleBase {
             (int)(255.0F * var1), 0, 255
         );
         int var4 = MathHelper.clamp((int)(255.0F * var2), 0, 255);
-        int var5 = MathHelper.clamp((int)(255.0F * var1 * var2), 0, id_9927(66846720, 14));
+        int var5 = MathHelper.clamp((int)(255.0F * var1 * var2), 0, Integer.rotateLeft(66846720, 14));
         return var3 << (24) | var4 << 16 | var5 << (8) | var5;
     }
 
@@ -434,67 +416,7 @@ public class FragEffectsModule extends ModuleBase {
         return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
     }
 
-    private static int id_9910(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void id_3729() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean id_9905(Cls_359 var0, LivingEntity var1) {
-        return var0.id_6318(var1);
-    }
-
-    private static boolean Cls_433() {
-        return Cls_834.id_0025();
-    }
-
-    private static Vec3d id_9909(Vec3d var0, double var1, double var3, double var5) {
-        return var0.add(var1, var3, var5);
-    }
-
-    private static float id_6994(FragEffectsModule var0, float var1) {
-        return var0.id_9921(var1);
-    }
-
-    private static float id_9925(ClientPlayerEntity var0) {
-        return var0.getYaw();
-    }
-
-    private static boolean id_9918() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_3578(Cls_359 var0) {
-        return var0.id_6315();
-    }
-
-    private static Vec3d id_5808(Vec3d var0, Vec3d var1) {
-        return var0.subtract(var1);
-    }
-
-    private static String[] fzwa75r9(String var0) {
-        return var0.split("\u0007\u0012", -1);
-    }
-
     public static FragEffectsModule id_9928() {
         return id_8021;
-    }
-
-    private static boolean id_9919(Cls_359 var0) {
-        return var0.id_6315();
-    }
-
-    private static int id_9926(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_9927(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static float id_9924(FragEffectsModule var0) {
-        return var0.id_9922();
     }
 }

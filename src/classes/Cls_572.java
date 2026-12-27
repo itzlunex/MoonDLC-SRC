@@ -17,19 +17,6 @@ public class Cls_572 {
     private final ModelPart id_4501 = id_9189();
     private final ModelPart id_9190 = this.id_4501.getChild("santa_hat");
 
-    private static String[] nce34vf73k5d(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void id_0176(MatrixStack var1, VertexConsumerProvider var2, int var3, Identifier var4) {
         VertexConsumer var5 = var2.getBuffer(RenderLayer.getEntityCutoutNoCull(var4));
         this.id_4501.render(var1, var5, var3, OverlayTexture.DEFAULT_UV);

@@ -38,8 +38,8 @@ public final class ElytraBoosterModule extends ModuleBase {
 
         var3 = id_6187(var1);
         var4 = id_6187(var2);
-        var5 = id_6188(this.id_6178[var3]);
-        var6 = id_4786(this.id_6179[var4]);
+        var5 = this.id_6178[var3].id_0175();
+        var6 = this.id_6179[var4].id_0175();
         if (var6 > var5) {
             var5 = var6;
         }
@@ -67,8 +67,8 @@ public final class ElytraBoosterModule extends ModuleBase {
         float var5 = 0.0F;
         float var6 = 0.0F;
 
-        if (!id_6195()) {
-            id_6194();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         var2 = id_6190(var0);
@@ -82,8 +82,8 @@ public final class ElytraBoosterModule extends ModuleBase {
                 + 0.74F * (float)Math.sin(Math.toRadians(var2 * 2.0F));
             var5 = 1.61F
                 + 0.63F
-                    * (float)Math.sin(Math.toRadians(id_6191(var3, 90.0F) * 2.0F));
-            var6 = id_6192(1.61F, Math.max(var4, var5));
+                    * (float)Math.sin(Math.toRadians(Math.min(var3, 90.0F) * 2.0F));
+            var6 = Math.max(1.61F, Math.max(var4, var5));
         } else {
             var6 = 1.615F;
         }
@@ -92,16 +92,16 @@ public final class ElytraBoosterModule extends ModuleBase {
     }
 
     private static Vec2f id_6196(float var0, float var1, float var2) {
-        float var3 = id_6197(var0);
+        float var3 = id_6202(var0);
         float var4 = 1.0F - var3 / 45.0F;
-        float var5 = id_6199(var1);
+        float var5 = id_6205(var1);
         float var6 = Math.min(var2 * 0.7F, 1.67F);
         float var7 = var6 + (var2 - var6) * var4 * var5;
         return new Vec2f(var7, var7);
     }
 
     private static int id_6187(float var0) {
-        float var1 = id_6200(var0);
+        float var1 = id_6190(var0);
         return Math.min((int)(var1 / 5.0F), id_0062.length - 1);
     }
 
@@ -133,12 +133,10 @@ public final class ElytraBoosterModule extends ModuleBase {
         float var1 = 0.0F;
         float var2 = 0.0F;
 
-        var1 = id_6206(
-            MathHelper.clamp(var0, -90.0F, 90.0F)
-        );
+        var1 = Math.abs(MathHelper.clamp(var0, -90.0F, 90.0F));
         if (var1 <= 5.0F) {
             var2 = 1.0F;
-        } else if (var1 <= Float.intBitsToFloat(id_6208(-1073741563, 22))) {
+        } else if (var1 <= Float.intBitsToFloat(Integer.rotateLeft(-1073741563, 22))) {
             var2 = 0.95F;
         } else if (!(var1 <= 25.0F)) {
             if (var1 <= 35.0F) {
@@ -165,100 +163,14 @@ public final class ElytraBoosterModule extends ModuleBase {
         return var2;
     }
 
-    private static String id_6209(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1740038437) + var5 ^ id_6180, 17) ^ var2 + id_1962);
-        }
-
-        return new String(var4);
-    }
-
-    private static float id_6210(LivingEntity var0) {
-        return var0.getPitch();
-    }
-
-    private static float id_3189(float var0, float var1) {
-        return id_2848(var0, var1);
-    }
-
-    private static Vec2f id_1317(float var0, float var1, float var2) {
-        return id_6196(var0, var1, var2);
-    }
-
-    private static Vec2f id_0929(ElytraBoosterModule var0, float var1, float var2) {
-        return var0.id_6186(var1, var2);
-    }
-
-    private static boolean id_6212(Cls_575 var0, Cls_743 var1) {
-        return var0.id_0172(var1);
-    }
-
-    private static float Cls_471(LivingEntity var0) {
-        return var0.getYaw();
-    }
-
-    private static float id_6213(LivingEntity var0) {
-        return var0.getYaw();
-    }
-
-    private static Vec2f id_6214(float var0, float var1, float var2) {
-        return id_6196(var0, var1, var2);
-    }
-
-    private static float id_6188(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static float id_6197(float var0) {
-        return id_6202(var0);
-    }
-
-    private static float id_6199(float var0) {
-        return id_6205(var0);
-    }
-
-    private static float id_6191(float var0, float var1) {
-        return Math.min(var0, var1);
-    }
-
-    private static float id_4786(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static boolean id_6195() {
-        return Cls_834.id_0021();
-    }
-
-    private static float id_6200(float var0) {
-        return id_6190(var0);
-    }
-
-    private static int id_6208(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static float id_6192(float var0, float var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static float id_6206(float var0) {
-        return Math.abs(var0);
-    }
-
-    private static void id_6194() {
-        Cls_834.id_0022();
-    }
-
     public Vec2f id_6215(LivingEntity var1) {
         float var2 = 0.0F;
         Vec2f var3 = null;
 
         if (var1 != null) {
             if (!this.id_4739.id_0172(this.id_6176)) {
-                if (id_6212(this.id_4739, this.id_4449)) {
-                    var2 = id_3189(var1.getYaw(), var1.getPitch());
+                if (this.id_4739.id_0172(this.id_4449)) {
+                    var2 = id_2848(var1.getYaw(), var1.getPitch());
                     var3 = new Vec2f(var2, var2);
                 } else if (!this.id_4739.id_0172(this.id_6177)) {
                     if (!this.id_4739.id_0172(this.id_2869)) {
@@ -270,13 +182,13 @@ public final class ElytraBoosterModule extends ModuleBase {
                             );
                         }
                     } else {
-                        var3 = id_6214(id_6213(var1), var1.getPitch(), 1.66F);
+                        var3 = id_6196(var1.getYaw(), var1.getPitch(), 1.66F);
                     }
                 } else {
-                    var3 = id_1317(Cls_471(var1), var1.getPitch(), 1.95F);
+                    var3 = id_6196(var1.getYaw(), var1.getPitch(), 1.95F);
                 }
             } else {
-                var3 = id_0929(this, var1.getYaw(), id_6210(var1));
+                var3 = this.id_6186(var1.getYaw(), var1.getPitch());
             }
         } else {
             var3 = new Vec2f(1.5F, 1.5F);

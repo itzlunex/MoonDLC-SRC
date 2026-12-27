@@ -19,8 +19,4 @@ public class Cls_542 extends Cls_395 {
     public ItemStack id_7155() {
         return this.id_8775;
     }
-
-    private static String[] y9tmklh3h92td(String var0) {
-        return var0.split("\u0003\u001e", -1);
-    }
 }

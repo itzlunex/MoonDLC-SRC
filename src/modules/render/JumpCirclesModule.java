@@ -129,13 +129,13 @@ public final class JumpCirclesModule extends ModuleBase {
 
     private int id_11065(int var1, float var2) {
         int var3;
-        if (Cls_811(this.id_5462)) {
-            float var4 = (float)(this.id_7228 % (3000L)) / Float.intBitsToFloat(id_11066(35447, 15))
+        if (this.id_5462.id_0328()) {
+            float var4 = (float)(this.id_7228 % (3000L)) / Float.intBitsToFloat(Integer.rotateLeft(35447, 15))
                 + var1 / 360.0F;
             var3 = -16777216
-                | id_10426(var4 - (float)Math.floor(var4), 0.72F, 1.0F) & 16777215;
+                | Color.HSBtoRGB(var4 - (float)Math.floor(var4), 0.72F, 1.0F) & 16777215;
         } else if (this.id_3926.id_0328()) {
-            var3 = id_0723(this.id_3752).Cls_623();
+            var3 = this.id_3752.id_0337().Cls_623();
         } else if (this.id_11052.id_0328()) {
             float var8 = 0.5F
                 + 0.5F
@@ -143,41 +143,23 @@ public final class JumpCirclesModule extends ModuleBase {
                         this.id_7228 / 300.0
                             + var1 * 0.045
                     );
-            var3 = Cls_605(id_10264(id_11067(this.id_3752)), id_5030(id_11068(this.id_9345)), var8);
+            var3 = Cls_605(this.id_3752.id_0337().Cls_623(), this.id_9345.id_0337().Cls_623(), var8);
         } else {
             var3 = this.Cls_065;
         }
 
-        var3 = id_11069(var3, -1, 0.125F);
-        int var9 = Cls_016(Math.round((var3 >>> 24) * MathHelper.clamp(var2, 0.0F, 1.0F)), 0, 255);
+        var3 = Cls_605(var3, -1, 0.125F);
+        int var9 = MathHelper.clamp(Math.round((var3 >>> 24) * MathHelper.clamp(var2, 0.0F, 1.0F)), 0, 255);
         int var12 = var9 << (24) | var3 & (16777215);
-        if (id_10857() == 0) {
+        if (Cls_834.id_0661() == 0) {
             var12 ^= 51364;
         }
 
         return var12;
     }
 
-    private static int id_10857() {
-        return Cls_834.id_0661();
-    }
-
-    private static Identifier[] id_6295(String var0, int var1, String var2) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        Identifier[] var3 = new Identifier[var1];
-
-        for (int var4 = 0; var4 < var1; var4++) {
-            var3[var4] = id_3288("animated/" + var0 + "/circleframe_" + (var4 + 1) + "." + var2);
-        }
-
-        return var3;
-    }
-
     private boolean id_5831() {
-        if (id_4090()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
             return this.id_1717 != null && this.id_11049 != null && (this.id_1717.id_0328() || this.id_11049.id_0328());
@@ -308,13 +290,13 @@ public final class JumpCirclesModule extends ModuleBase {
     }
 
     private Vec3d Cls_068(Vec3d var1) {
-        BlockPos var2 = id_5246(var1.x, var1.y - 0.05, var1.z);
-        BlockState var3 = id_3364(mc.world, var2);
+        BlockPos var2 = BlockPos.ofFloored(var1.x, var1.y - 0.05, var1.z);
+        BlockState var3 = mc.world.getBlockState(var2);
         VoxelShape var4 = var3.getCollisionShape(mc.world, var2);
         double var5 = var1.y + 0.01;
         if (!var4.isEmpty()) {
-            var5 = id_6380(var2) + var4.getMax(Axis.Y) + 0.01;
-        } else if (var3.isOf(Blocks.SNOW) || id_7364(var3, Blocks.SOUL_SAND)) {
+            var5 = var2.getY() + var4.getMax(Axis.Y) + 0.01;
+        } else if (var3.isOf(Blocks.SNOW) || var3.isOf(Blocks.SOUL_SAND)) {
             var5 += 0.14;
         }
 
@@ -347,12 +329,20 @@ public final class JumpCirclesModule extends ModuleBase {
         float var4 = (float)(this.id_7228 - var2.id_1578);
         float var5;
         if (var4 < var2.id_7893) {
-            var5 = id_0614(var4 / var2.id_7893);
+            var5 = (float)Math.sin(
+            MathHelper.clamp(var4 / var2.id_7893, 0.0F, 1.0F)
+                * 3.141592653589793
+                * 0.5
+        );
         } else if (var4 < var2.id_7893 + var2.id_7894) {
             var5 = 1.0F;
         } else {
             float var6 = (var4 - var2.id_7893 - var2.id_7894) / var2.id_5070;
-            var5 = 1.0F - id_0614(MathHelper.clamp(var6, 0.0F, 1.0F));
+            var5 = 1.0F - ((float)Math.sin(
+            MathHelper.clamp(MathHelper.clamp(var6, 0.0F, 1.0F), 0.0F, 1.0F)
+                * 3.141592653589793
+                * 0.5
+        ));
         }
 
         if (!(var5 <= 0.001F)) {
@@ -462,18 +452,18 @@ public final class JumpCirclesModule extends ModuleBase {
     private Identifier id_11077(int var1, float var2) {
         if (Cls_834.id_0025()) {
             throw null;
-        } else if (id_11078(this.id_11047)) {
+        } else if (this.id_11047.id_0328()) {
             int var7 = (int)(
                 (this.id_7228 + var1 * (30L))
                     % (1500L)
                     * id_10238.length
                     / (1500L)
             );
-            return id_10238[id_11079(var7, 0, id_10238.length - 1)];
+            return id_10238[MathHelper.clamp(var7, 0, id_10238.length - 1)];
         } else if (this.id_11048.id_0328()) {
             float var3 = (var2 + 0.6F) % 1.0F;
-            int var4 = Math.min((int)(var3 * (id_4191.length - Float.intBitsToFloat(id_11080(1588212730) ^ 1624003962))), id_4191.length - 1);
-            return id_4191[id_11081(0, var4)];
+            int var4 = Math.min((int)(var3 * (id_4191.length - Float.intBitsToFloat(Integer.reverse(1588212730) ^ 1624003962))), id_4191.length - 1);
+            return id_4191[Math.max(0, var4)];
         } else {
             return this.id_7806.id_0328() ? id_8865 : id_1687;
         }
@@ -487,13 +477,13 @@ public final class JumpCirclesModule extends ModuleBase {
             throw null;
         }
 
-        if (id_11082(this.id_8373)) {
+        if (this.id_8373.id_0328()) {
             var1 = 0.05F;
         } else if (!this.id_7806.id_0328()) {
             if (!this.id_11047.id_0328()) {
                 var1 = 0.15F;
             } else {
-                var1 = Float.intBitsToFloat(id_11083(-1436388638) ^ 2062389599);
+                var1 = Float.intBitsToFloat(Integer.reverse(-1436388638) ^ 2062389599);
             }
         } else {
             var1 = 0.04F;
@@ -527,16 +517,8 @@ public final class JumpCirclesModule extends ModuleBase {
         return var1;
     }
 
-    private static float id_0614(float var0) {
-        return (float)Math.sin(
-            MathHelper.clamp(var0, 0.0F, 1.0F)
-                * 3.141592653589793
-                * 0.5
-        );
-    }
-
     private static int id_11075(int var0, float var1) {
-        int var2 = id_11084(Math.round((var0 >>> (24)) * id_11085(var1, 0.0F, 1.0F)), 0, 255);
+        int var2 = MathHelper.clamp(Math.round((var0 >>> (24)) * MathHelper.clamp(var1, 0.0F, 1.0F)), 0, 255);
         return var2 << (24) | var0 & (16777215);
     }
 
@@ -649,13 +631,13 @@ public final class JumpCirclesModule extends ModuleBase {
         int var6 = 0;
         int var7 = 0;
 
-        if (!id_11087()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        var2 = id_8872(var2, 0.0F, 1.0F);
-        var3 = id_7078(id_11088(var2, var0 >>> 24, var1 >>> (24)));
+        var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
+        var3 = Math.round((float)MathHelper.lerp(var2, var0 >>> 24, var1 >>> (24)));
         var4 = Math.round(
             MathHelper.lerp(
                 var2,
@@ -687,145 +669,11 @@ public final class JumpCirclesModule extends ModuleBase {
         return var1 << 24 | var2 << (16) | var3 << (8) | var4;
     }
 
-    private static Identifier id_3288(String var0) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        return Identifier.of("minecraft", "vegaline/modules/jumpcircles/" + var0);
-    }
-
     private boolean id_10196() {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
             return !this.id_5831();
         }
-    }
-
-    private static float id_8872(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static boolean id_7364(BlockState var0, Block var1) {
-        return var0.isOf(var1);
-    }
-
-    private static Cls_349 id_11068(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int Cls_016(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static String[] id_11089(String var0) {
-        return var0.split("\u0007\u0016", -1);
-    }
-
-    private static boolean id_11087() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_11082(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static Cls_349 id_11067(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static Cls_349 id_0723(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int id_11080(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static float id_11085(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static int id_11084(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static boolean id_11078(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static int id_7078(float var0) {
-        return Math.round(var0);
-    }
-
-    private static int id_11081(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static int id_11069(int var0, int var1, float var2) {
-        return Cls_605(var0, var1, var2);
-    }
-
-    private static String id_11090(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1717981570) + id_11063 ^ Integer.reverse(var2 + var5 * -659527041), 3) - id_9903);
-        }
-
-        return new String(var4);
-    }
-
-    private static BlockState id_3364(ClientWorld var0, BlockPos var1) {
-        return var0.getBlockState(var1);
-    }
-
-    private static int id_6380(BlockPos var0) {
-        return var0.getY();
-    }
-
-    private static int id_11083(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_11079(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static BlockPos id_5246(double var0, double var2, double var4) {
-        return BlockPos.ofFloored(var0, var2, var4);
-    }
-
-    private static int id_10264(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static int id_5030(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static int id_11088(float var0, int var1, int var2) {
-        return MathHelper.lerp(var0, var1, var2);
-    }
-
-    private static boolean id_4090() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean Cls_811(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static int id_10426(float var0, float var1, float var2) {
-        return Color.HSBtoRGB(var0, var1, var2);
-    }
-
-    private static int id_11066(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 }

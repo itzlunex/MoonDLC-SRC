@@ -8,10 +8,6 @@ public class Cls_604 extends Cls_723 {
     public Cls_604() {
     }
 
-    private static String[] edws9jlrf0az2d(String var0) {
-        return var0.split("\u0007\u0017", -1);
-    }
-
     @Override
     public float ease(float var1, float var2, float var3, float var4) {
         float var5 = this.id_4724();

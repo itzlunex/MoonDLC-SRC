@@ -41,10 +41,6 @@ public class Cls_790 {
         return this.Cls_317;
     }
 
-    private static String[] cc79aj83h(String var0) {
-        return var0.split("\u0001\u0013", -1);
-    }
-
     public Cls_772 id_5706() {
         return this.id_9136;
     }

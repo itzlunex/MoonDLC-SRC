@@ -218,8 +218,4 @@ public class Cls_749 extends Cls_248 {
     private float id_10829() {
         return mc.getWindow() == null ? 180.0F : Math.max(84.0F, mc.getWindow().getScaledWidth() - this.id_1768().getX() - 8.0F);
     }
-
-    private static String[] e3jb7ta78muayi(String var0) {
-        return var0.split("\b\u001f", -1);
-    }
 }

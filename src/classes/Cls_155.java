@@ -25,10 +25,6 @@ public abstract class Cls_155 extends Cls_736 {
 
     public abstract Color id_0438();
 
-    private static String[] fwz4xs2p(String var0) {
-        return var0.split("\u0003\u001a", -1);
-    }
-
     public Cls_155 id_2961() {
         for (Cls_774 var2 : (java.util.List<Cls_774>)this.id_1636()) {
             switch (var2.getName()) {

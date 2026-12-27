@@ -9,14 +9,6 @@ public class Cls_035 {
     private static final int Cls_691 = -1278622601;
     private static final int id_0928 = -1661202197;
 
-    private static void Cls_676(MinecraftClient var0, Runnable var1) {
-        var0.execute(var1);
-    }
-
-    private static Cls_046 id_0932(Cls_104 var0) {
-        return var0.id_0839();
-    }
-
     private static void id_0933() {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -25,20 +17,16 @@ public class Cls_035 {
         MinecraftClient.getInstance().setScreen(new Cls_445());
     }
 
-    private static int id_0934(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     private void id_0935(Cls_041 var1) {
-        String var2 = var1.arguments().size() > 0 ? (String)id_0936(var1).get(0) : null;
-        String var3 = id_0937(var1).size() > 1 ? (String)var1.arguments().get(1) : null;
+        String var2 = var1.arguments().size() > 0 ? (String)var1.arguments().get(0) : null;
+        String var3 = var1.arguments().size() > 1 ? (String)var1.arguments().get(1) : null;
         if (var2 == null || var2.equalsIgnoreCase("open")) {
-            Cls_676(MinecraftClient.getInstance(), Cls_035::id_0933);
-        } else if (id_0938(var2, "bind")) {
+            MinecraftClient.getInstance().execute(Cls_035::id_0933);
+        } else if (var2.equalsIgnoreCase("bind")) {
             if (var3 == null) {
                 id_0847.id_0850(
                     Text.of(
-                        id_0939("Ꙟ這㶨콏飪櫔瑭Ƃ印㴞꺸塓\u05fc", 745665133, 292155862, id_0934(796566566, 7))
+                        id_0953("Ꙟ這㶨콏飪櫔瑭Ƃ印㴞꺸塓\u05fc", 745665133, 292155862, Integer.rotateLeft(796566566, 7))
                             .concat("gui bind <key>")
                     )
                 );
@@ -47,34 +35,26 @@ public class Cls_035 {
 
             int var4 = Cls_119.id_0940(var3);
             if (var4 == -1) {
-                id_0941(Text.of("Key " + var3 + " not found."));
+                id_0847.id_0850(Text.of("Key " + var3 + " not found."));
                 return;
             }
 
             ClickGUIModule var5 = (ClickGUIModule)Moondlc.getInstance().getModuleManager().id_0006(ClickGUIModule.class);
             if (var5 != null) {
                 var5.id_0942(var4);
-                id_0847.id_0848(id_0943("Click GUI bound to " + Cls_119.id_0944(var4) + "."));
+                id_0847.id_0848(Text.of("Click GUI bound to " + Cls_119.id_0944(var4) + "."));
             } else {
-                id_0945(Text.of("Click GUI module not found."));
+                id_0847.id_0850(Text.of("Click GUI module not found."));
             }
         }
     }
 
-    private static List id_0937(Cls_041 var0) {
-        return var0.arguments();
-    }
-
-    private static boolean id_0946() {
-        return Cls_834.id_0021();
-    }
-
     public Cls_046 id_0947() {
-        if (!id_0946()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        return id_0932(Cls_104.id_0856("clickgui", this::id_0948));
+        return Cls_104.id_0856("clickgui", this::id_0948).id_0839();
     }
 
     private void id_0948(Cls_104 var1) {
@@ -86,45 +66,8 @@ public class Cls_035 {
         throw null;
     }
 
-    private static List id_0936(Cls_041 var0) {
-        return var0.arguments();
-    }
-
-    private static boolean id_0938(String var0, String var1) {
-        return var0.equalsIgnoreCase(var1);
-    }
-
-    private static void id_0945(Text var0) {
-        id_0847.id_0850(var0);
-    }
-
     private static void id_0952(Cls_142 var0) {
         var0.id_0827().id_0828(Cls_714::Cls_521);
-    }
-
-    private static String Cls_186(String var0, int var1, int var2, int var3) {
-        return id_0953(var0, var1, var2, var3);
-    }
-
-    private static String[] id_0950(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String id_0939(String var0, int var1, int var2, int var3) {
-        return id_0953(var0, var1, var2, var3);
-    }
-
-    private static String id_0954(String var0, int var1, int var2, int var3) {
-        return id_0953(var0, var1, var2, var3);
     }
 
     private static String id_0953(String var0, int var1, int var2, int var3) {
@@ -137,36 +80,11 @@ public class Cls_035 {
         return new String(var4);
     }
 
-    private static void id_0941(Text var0) {
-        id_0847.id_0850(var0);
-    }
-
-    private static Text id_0943(String var0) {
-        return Text.of(var0);
-    }
-
-    private static String id_0955(String var0, int var1, int var2, int var3) {
-        return id_0953(var0, var1, var2, var3);
-    }
-
     private static void id_0951(Cls_142 var0) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         var0.id_0827().id_0831("open", "bind");
-    }
-
-    private static String[] q3knu4sb59von(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

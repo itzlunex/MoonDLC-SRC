@@ -22,12 +22,4 @@ public enum Cls_425 implements Cls_290 {
     private static Cls_425[] $values() {
         return new Cls_425[]{id_7190, id_3637, id_1627, id_7191, id_7192};
     }
-
-    private static String[] hklq070i1xs(String var0) {
-        return var0.split("\u0007\u001c", -1);
-    }
-
-    private static String[] kd4znrj3(String var0) {
-        return var0.split("\u0005\u0015", -1);
-    }
 }

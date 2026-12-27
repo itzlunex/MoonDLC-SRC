@@ -95,31 +95,6 @@ public class HitMarkerModule extends ModuleBase {
         this.id_9503.clear();
     }
 
-    private static double id_9249(LivingEntity var0) {
-        return var0.getZ();
-    }
-
-    private static double id_9240(double var0, double var2, double var4) {
-        return MathHelper.clamp(var0, var2, var4);
-    }
-
-    private static double id_3036(double var0, double var2) {
-        return Math.max(var0, var2);
-    }
-
-    private static String[] ptgo7xsnbe8cy(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void id_9332(Cls_764 var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -148,15 +123,11 @@ public class HitMarkerModule extends ModuleBase {
         this.id_9509(var1, var2, -var5, -var5, var5, -var5, var5, var5, var4);
     }
 
-    private static World id_4925(LivingEntity var0) {
-        return var0.getWorld();
-    }
-
     private Vec3d Cls_001() {
         Cls_802 var1 = Moondlc.getInstance().getRotationHandler();
-        if (var1 != null && !id_9510(var1)) {
+        if (var1 != null && !var1.id_0504()) {
             Cls_772 var2 = var1.id_0505();
-            return id_9511(this, id_9512(var2), var2.id_0029());
+            return this.id_0312(var2.id_0036(), var2.id_0029());
         } else {
             return mc.player.getRotationVec(1.0F);
         }
@@ -164,10 +135,10 @@ public class HitMarkerModule extends ModuleBase {
 
     private Vec3d id_7272(LivingEntity var1) {
         Vec3d var2 = mc.player.getEyePos();
-        Vec3d var3 = id_9513(this);
-        double var4 = id_3036(3.0, var2.distanceTo(id_1300(var1.getBoundingBox())) + 1.0);
-        Box var6 = id_9514(var1).expand(var1.getTargetingMargin() + 0.04);
-        return id_5571(var6, var2, id_9515(var2, var3.multiply(var4))).orElse(id_9516(var6));
+        Vec3d var3 = this.Cls_001();
+        double var4 = Math.max(3.0, var2.distanceTo(var1.getBoundingBox().getCenter()) + 1.0);
+        Box var6 = var1.getBoundingBox().expand(var1.getTargetingMargin() + 0.04);
+        return var6.raycast(var2, var2.add(var3.multiply(var4))).orElse(var6.getCenter());
     }
 
     private void id_9508(LivingEntity var1) {
@@ -177,17 +148,13 @@ public class HitMarkerModule extends ModuleBase {
         double var6 = Math.cos(var4);
         double var8 = Math.sin(var4);
         double var10 = -Math.sin(var4);
-        double var12 = Cls_621(var4);
-        double var14 = var2.x - id_6434(var1);
+        double var12 = Math.cos(var4);
+        double var14 = var2.x - var1.getX();
         double var16 = var2.z - var1.getZ();
         double var18 = var14 * var6 + var16 * var8;
         double var20 = var14 * var10 + var16 * var12;
-        double var22 = id_9240(
-            var2.y - id_9517(var1),
-            0.05,
-            Math.max(0.05, id_9301(var1) - 0.05)
-        );
-        float var24 = id_9519(this.id_3684)
+        double var22 = MathHelper.clamp(var2.y - var1.getY(), 0.05, Math.max(0.05, var1.getHeight() - 0.05));
+        float var24 = this.id_3684.id_0179()
             ? (float)ThreadLocalRandom.current().nextDouble(0.0, 360.0)
             : 0.0F;
         this.id_9503.add(new Cls_102(var1, var18, var22, var20, var24, this.id_2215++, var2));
@@ -203,11 +170,11 @@ public class HitMarkerModule extends ModuleBase {
 
         if (!Cls_834.id_0025()) {
             var3 = var2 * 0.017453292F;
-            var4 = -var1 * Float.intBitsToFloat(id_6629(1786322420, 7));
+            var4 = -var1 * Float.intBitsToFloat(Integer.rotateLeft(1786322420, 7));
             var5 = MathHelper.cos(var4);
-            var6 = id_9521(var4);
+            var6 = MathHelper.sin(var4);
             var7 = MathHelper.cos(var3);
-            var8 = id_9522(var3);
+            var8 = MathHelper.sin(var3);
             return new Vec3d(var6 * var7, -var8, var5 * var7);
         }
 
@@ -242,15 +209,15 @@ public class HitMarkerModule extends ModuleBase {
 
     private Vec3d id_9526(Cls_102 var1, float var2) {
         LivingEntity var3 = var1.Cls_321;
-        if (var3 != null && !id_4560(var3) && id_4925(var3) == mc.world) {
+        if (var3 != null && !var3.isRemoved() && var3.getWorld() == mc.world) {
             double var4 = MathHelper.lerp(var2, var3.prevX, var3.getX());
             double var6 = MathHelper.lerp(var2, var3.prevY, var3.getY());
-            double var8 = MathHelper.lerp(var2, var3.prevZ, id_9249(var3));
+            double var8 = MathHelper.lerp(var2, var3.prevZ, var3.getZ());
             float var10 = MathHelper.lerpAngleDegrees(var2, var3.prevBodyYaw, var3.bodyYaw);
             double var11 = Math.toRadians(var10);
-            double var13 = id_9527(var11);
+            double var13 = Math.cos(var11);
             double var15 = Math.sin(var11);
-            double var17 = -id_7500(var11);
+            double var17 = -Math.sin(var11);
             double var19 = Math.cos(var11);
             double var21 = MathHelper.clamp(
                 var1.id_2020,
@@ -271,48 +238,8 @@ public class HitMarkerModule extends ModuleBase {
 
     private void Cls_759(BufferBuilder var1, Matrix4f var2, float var3, int var4, int var5, int var6, int var7) {
         float var8 = var3 * 0.5F;
-        id_9528(
-            this,
-            var1,
-            var2,
-            -var8,
-            -var8,
-            var8,
-            var8,
-            -var8,
-            var8,
-            var8,
-            var8,
-            var8,
-            -var8,
-            var8,
-            var8,
-            id_9529(this, var4, 1.1F),
-            this.id_9530(var5, 1.1F),
-            this.id_9530(var6, 1.1F),
-            var7
-        );
-        id_9531(
-            this,
-            var1,
-            var2,
-            var8,
-            -var8,
-            -var8,
-            -var8,
-            -var8,
-            -var8,
-            -var8,
-            var8,
-            -var8,
-            var8,
-            var8,
-            -var8,
-            this.id_9530(var4, 0.75F),
-            id_9532(this, var5, 0.75F),
-            this.id_9530(var6, 0.75F),
-            var7
-        );
+        this.id_9533(var1, var2, -var8, -var8, var8, var8, -var8, var8, var8, var8, var8, -var8, var8, var8, this.id_9530(var4, 1.1F), this.id_9530(var5, 1.1F), this.id_9530(var6, 1.1F), var7);
+        this.id_9533(var1, var2, var8, -var8, -var8, -var8, -var8, -var8, -var8, var8, -var8, var8, var8, -var8, this.id_9530(var4, 0.75F), this.id_9530(var5, 0.75F), this.id_9530(var6, 0.75F), var7);
         this.id_9533(
             var1,
             var2,
@@ -328,7 +255,7 @@ public class HitMarkerModule extends ModuleBase {
             -var8,
             var8,
             -var8,
-            id_4022(this, var4, 0.88F),
+            this.id_9530(var4, 0.88F),
             this.id_9530(var5, 0.88F),
             this.id_9530(var6, 0.88F),
             var7
@@ -498,165 +425,6 @@ public class HitMarkerModule extends ModuleBase {
         throw null;
     }
 
-    private static Vec3d id_9513(HitMarkerModule var0) {
-        return var0.Cls_001();
-    }
-
-    private static Vec3d id_1300(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static Box id_9514(LivingEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static float id_9522(float var0) {
-        return MathHelper.sin(var0);
-    }
-
-    private static double id_7500(double var0) {
-        return Math.sin(var0);
-    }
-
-    private static void id_9531(
-        HitMarkerModule var0,
-        BufferBuilder var1,
-        Matrix4f var2,
-        float var3,
-        float var4,
-        float var5,
-        float var6,
-        float var7,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        float var12,
-        float var13,
-        float var14,
-        int var15,
-        int var16,
-        int var17,
-        int var18
-    ) {
-        var0.id_9533(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15, var16, var17, var18);
-    }
-
-    private static int id_4022(HitMarkerModule var0, int var1, float var2) {
-        return var0.id_9530(var1, var2);
-    }
-
-    private static String[] id_9534(String var0) {
-        return var0.split("\u0001\u0012", -1);
-    }
-
-    private static float id_9521(float var0) {
-        return MathHelper.sin(var0);
-    }
-
-    private static boolean id_9535(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
-    private static double id_9517(LivingEntity var0) {
-        return var0.getY();
-    }
-
-    private static double Cls_621(double var0) {
-        return Math.cos(var0);
-    }
-
-    private static boolean id_4560(LivingEntity var0) {
-        return var0.isRemoved();
-    }
-
-    private static float id_9512(Cls_772 var0) {
-        return var0.id_0036();
-    }
-
-    private static String id_6620(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -754880051 ^ var2 - var5) + id_9506, 26) ^ PhysicsAuditorModule + var5 * -655907051);
-        }
-
-        return new String(var4);
-    }
-
-    private static double id_9527(double var0) {
-        return Math.cos(var0);
-    }
-
-    private static int id_9529(HitMarkerModule var0, int var1, float var2) {
-        return var0.id_9530(var1, var2);
-    }
-
-    private static Vec3d id_9515(Vec3d var0, Vec3d var1) {
-        return var0.add(var1);
-    }
-
-    private static Vec3d id_9511(HitMarkerModule var0, float var1, float var2) {
-        return var0.id_0312(var1, var2);
-    }
-
-    private static Vec3d id_9516(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static boolean id_9510(Cls_802 var0) {
-        return var0.id_0504();
-    }
-
-    private static void id_9528(
-        HitMarkerModule var0,
-        BufferBuilder var1,
-        Matrix4f var2,
-        float var3,
-        float var4,
-        float var5,
-        float var6,
-        float var7,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        float var12,
-        float var13,
-        float var14,
-        int var15,
-        int var16,
-        int var17,
-        int var18
-    ) {
-        var0.id_9533(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15, var16, var17, var18);
-    }
-
-    private static int id_9532(HitMarkerModule var0, int var1, float var2) {
-        return var0.id_9530(var1, var2);
-    }
-
-    private static float id_9301(LivingEntity var0) {
-        return var0.getHeight();
-    }
-
-    private static boolean id_9519(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static Optional<Vec3d> id_5571(Box var0, Vec3d var1, Vec3d var2) {
-        return var0.raycast(var1, var2);
-    }
-
-    private static double id_6434(LivingEntity var0) {
-        return var0.getX();
-    }
-
     private void id_9505(Cls_657 var1) {
         if (!this.id_9503.isEmpty() && mc.world != null && mc.gameRenderer != null) {
             long var2 = System.currentTimeMillis();
@@ -722,7 +490,7 @@ public class HitMarkerModule extends ModuleBase {
             if (!(var1 instanceof PlayerEntity)) {
                 if (!(var1 instanceof PassiveEntity)) {
                     if (!(var1 instanceof AmbientEntity)) {
-                        var2 = id_9535(this.id_2644);
+                        var2 = this.id_2644.id_0525();
                         break block1;
                     }
                 }
@@ -738,10 +506,6 @@ public class HitMarkerModule extends ModuleBase {
 
     private boolean Cls_502() {
         return this.id_9492.id_0328();
-    }
-
-    private static int id_6629(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 
     private boolean id_9498() {

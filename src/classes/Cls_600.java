@@ -53,8 +53,4 @@ public final class Cls_600 {
     public float minX() {
         return this.id_4612;
     }
-
-    private static String[] q4omdcox0(String var0) {
-        return var0.split("\b\u0017", -1);
-    }
 }

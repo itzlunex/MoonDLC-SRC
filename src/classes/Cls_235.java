@@ -12,10 +12,6 @@ public class Cls_235 extends Cls_395 {
         this.id_4793 = var2;
     }
 
-    private static String[] ab2p8xmyz49g5(String var0) {
-        return var0.split("\b\u000e", -1);
-    }
-
     public DamageSource id_4148() {
         return this.id_4793;
     }

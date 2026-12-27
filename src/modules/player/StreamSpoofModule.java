@@ -14,7 +14,7 @@ public class StreamSpoofModule extends ModuleBase {
 
     @Override
     public void nt() {
-        id_4454(this);
+        this.id_1805();
     }
 
     @Override
@@ -28,14 +28,6 @@ public class StreamSpoofModule extends ModuleBase {
         this.id_4625 = "";
     }
 
-    private static void id_4454(StreamSpoofModule var0) {
-        var0.id_1805();
-    }
-
-    private static String[] id_6352(String var0) {
-        return var0.split("\u0007\u0014", -1);
-    }
-
     public boolean id_6353() {
         if (Cls_834.id_0025()) {
             throw null;
@@ -47,26 +39,12 @@ public class StreamSpoofModule extends ModuleBase {
     private void id_1805() {
         if (this.id_6341.id_0172(this.id_0070)) {
             Cls_028.id_0881();
-            this.id_6343 = Cls_038();
+            this.id_6343 = id_6350.id_6355();
             this.id_4625 = this.id_6341.id_0343().getName();
         } else {
             this.id_6343 = this.id_6341.id_0172(this.id_6342) ? id_6350.id_6354() : id_6350.id_6355();
             this.id_4625 = this.id_6341.id_0343().getName();
         }
-    }
-
-    private static String id_6356(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -2010798199) + id_6346 ^ Integer.reverse(var2 + var5 * 1846842539), 15) - id_6347);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean Cls_038() {
-        return id_6350.id_6355();
     }
 
     private void id_6345(Cls_024 var1) {

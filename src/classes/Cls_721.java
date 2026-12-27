@@ -76,7 +76,7 @@ public class Cls_721 extends DrawContext implements Cls_412 {
     }
 
     public void popMatrix() {
-        jmbwxl5m(v7cu6s9e1(this));
+        this.getMatrices().pop();
     }
 
     public void pushMatrix() {
@@ -89,18 +89,6 @@ public class Cls_721 extends DrawContext implements Cls_412 {
 
     public VertexConsumerProvider getVertexConsumerProvider() {
         return ((DrawContextAccessor)this).getVertexConsumers();
-    }
-
-    private static String crashItemFoil(ItemStack var0) throws Exception {
-        return String.valueOf(var0.hasGlint());
-    }
-
-    private static String crashItemType(ItemStack var0) throws Exception {
-        return String.valueOf(var0.getItem());
-    }
-
-    private static String crashItemComponents(ItemStack var0) throws Exception {
-        return String.valueOf(var0.getComponents());
     }
 
     public void drawSprite(Cls_225 var1, float var2, float var3, float var4, float var5, Cls_349 var6) {
@@ -127,10 +115,6 @@ public class Cls_721 extends DrawContext implements Cls_412 {
         Cls_097.id_1976(this.getMatrices(), var1, var2, var3);
     }
 
-    private static void jmbwxl5m(MatrixStack var0) {
-        var0.pop();
-    }
-
     public void drawItem(Item var1, float var2, float var3, float var4) {
         this.drawItem(var1.getDefaultStack(), var2, var3, var4);
     }
@@ -147,10 +131,6 @@ public class Cls_721 extends DrawContext implements Cls_412 {
 
     public void drawBezier(Vec2f var1, Vec2f var2, Vec2f var3, Vec2f var4, Cls_349 var5, int var6) {
         Cls_097.id_1978(this.getMatrices(), var1, var2, var3, var4, var5, var6);
-    }
-
-    private static MatrixStack v7cu6s9e1(Cls_721 var0) {
-        return var0.getMatrices();
     }
 
     public DrawContext getOriginalContext() {
@@ -281,18 +261,14 @@ public class Cls_721 extends DrawContext implements Cls_412 {
             } catch (Throwable var14) {
                 CrashReport var12 = CrashReport.create(var14, "Rendering item");
                 CrashReportSection var13 = var12.addElement("Item being rendered");
-                var13.add("Item Type", () -> crashItemType(var3));
-                var13.add("Item Components", () -> crashItemComponents(var3));
-                var13.add("Item Foil", () -> crashItemFoil(var3));
+                var13.add("Item Type", () -> String.valueOf(var3.getItem()));
+                var13.add("Item Components", () -> String.valueOf(var3.getComponents()));
+                var13.add("Item Foil", () -> String.valueOf(var3.hasGlint()));
                 throw new CrashException(var12);
             }
 
             var8.pop();
         }
-    }
-
-    private static String[] hxogjc5yak08(String var0) {
-        return var0.split("\u0003\u001c", -1);
     }
 
     public void drawFadeoutText(Cls_481 var1, String var2, float var3, float var4, Cls_349 var5, float var6, float var7) {

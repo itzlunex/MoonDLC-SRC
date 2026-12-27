@@ -27,21 +27,10 @@ public class PacketLoggerModule extends ModuleBase {
 
     @Override
     public void nt() {
-        id_8373(
-            this,
-            "Packet Logger Enable"
-                .concat(id_8039("횄蔈煌ⷾ首瑘•鳥䢼❿鍿伦㮙鞢䈘㸎\ueae5䚨㕺\ue132巪ৗ\ue5c4", 249925583, 1945732523, id_8374(718701040) ^ 1066981735))
-        );
+        this.id_8376("Packet Logger Enable"
+                .concat(id_8039("횄蔈煌ⷾ首瑘•鳥䢼❿鍿伦㮙鞢䈘㸎\ueae5䚨㕺\ue132巪ৗ\ue5c4", 249925583, 1945732523, Integer.reverse(718701040) ^ 1066981735)));
         this.id_8368 = 0;
         this.id_8367 = System.currentTimeMillis();
-    }
-
-    private static String[] id_3443(String var0) {
-        return var0.split("\u0006\u0010", -1);
-    }
-
-    private static String[] nh397gtmjde6xe(String var0) {
-        return var0.split("\u0004\u001f", -1);
     }
 
     private static String id_8039(String var0, int var1, int var2, int var3) {
@@ -138,17 +127,5 @@ public class PacketLoggerModule extends ModuleBase {
         if (mc.player != null) {
             mc.player.sendMessage(Text.of("§8[§bLogger§8] §f" + var1), false);
         }
-    }
-
-    private static String id_8378(String var0, int var1, int var2, int var3) {
-        return id_8039(var0, var1, var2, var3);
-    }
-
-    private static void id_8373(PacketLoggerModule var0, String var1) {
-        var0.id_8376(var1);
-    }
-
-    private static int id_8374(int var0) {
-        return Integer.reverse(var0);
     }
 }

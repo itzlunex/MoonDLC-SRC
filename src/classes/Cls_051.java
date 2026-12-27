@@ -66,8 +66,4 @@ public final class Cls_051 {
     public long logoutTime() {
         return this.id_1082;
     }
-
-    private static String[] r39o1pphb3(String var0) {
-        return var0.split("\b\u001d", -1);
-    }
 }

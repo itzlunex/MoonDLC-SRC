@@ -115,8 +115,4 @@ public final class Cls_418 {
     public boolean forceDualPass() {
         return this.id_7159;
     }
-
-    private static String[] cgjrtme9(String var0) {
-        return var0.split("\b\u0015", -1);
-    }
 }

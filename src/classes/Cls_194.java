@@ -17,14 +17,6 @@ public class Cls_194 extends Cls_493 {
     private LivingEntity id_3819 = null;
     private static final Identifier id_3820 = Identifier.of("moondlc", "textures/images/particles/glow.png");
 
-    private static int id_3823(int var0, int var1) {
-        return Math.min(var0, var1);
-    }
-
-    private static int id_1145(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
     @Override
     public void id_0448() {
         this.id_3804();
@@ -72,10 +64,6 @@ public class Cls_194 extends Cls_493 {
             var3.pop();
             RenderSystem.enableDepthTest();
         }
-    }
-
-    private static int id_3833(Color var0) {
-        return var0.getGreen();
     }
 
     private void id_3829(LivingEntity var1) {
@@ -283,13 +271,13 @@ public class Cls_194 extends Cls_493 {
                 Color var3 = new Color(
                     255,
                     50,
-                    id_3838(-1514695075) ^ -1167463017,
+                    Integer.reverse(-1514695075) ^ -1167463017,
                     255
                 );
                 float var4 = var1.hurtTime / 10.0F;
-                int var5 = (int)(var3.getRed() * var4 + id_3839(var2) * (1.0F - var4));
-                int var6 = (int)(id_3840(var3) * var4 + id_3833(var2) * (1.0F - var4));
-                int var7 = (int)(id_3841(var3) * var4 + var2.getBlue() * (1.0F - var4));
+                int var5 = (int)(var3.getRed() * var4 + var2.getRed() * (1.0F - var4));
+                int var6 = (int)(var3.getGreen() * var4 + var2.getGreen() * (1.0F - var4));
+                int var7 = (int)(var3.getBlue() * var4 + var2.getBlue() * (1.0F - var4));
                 return new Color(var5, var6, var7, 255);
             } else {
                 return var2;
@@ -298,35 +286,6 @@ public class Cls_194 extends Cls_493 {
     }
 
     private int id_3842(int var1, int var2) {
-        return id_1145(0, id_3823(255, var2)) << (24) | var1 & 16777215;
-    }
-
-    private static int id_3838(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_3839(Color var0) {
-        return var0.getRed();
-    }
-
-    private static int id_3840(Color var0) {
-        return var0.getGreen();
-    }
-
-    private static int id_3841(Color var0) {
-        return var0.getBlue();
-    }
-
-    private static String[] id_3825(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
+        return Math.max(0, Math.min(255, var2)) << (24) | var1 & 16777215;
     }
 }

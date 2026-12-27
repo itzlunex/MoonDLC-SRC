@@ -35,7 +35,7 @@ public class Cls_642 {
     }
 
     public Cls_335 id_9251(Cls_356 var1, Object var2) {
-        if (!id_9749()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -51,32 +51,16 @@ public class Cls_642 {
         return this;
     }
 
-    private static Cls_335 id_8672(Cls_335 var0, boolean var1) {
-        return var0.id_6028(var1);
-    }
-
-    private static boolean id_4433() {
-        return Cls_834.id_0025();
-    }
-
     public Cls_642 id_7555(boolean var1) {
         this.id_0787 = var1;
         return this;
     }
 
     public Cls_335 id_9752(Cls_356 var1, Vec3d var2, Entity var3, boolean var4, boolean var5, Object var6) {
-        if (id_4433()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        return id_8672(new Cls_335(var1, var2, var3, this.id_9746, this.id_1549, 2.0F, var4, var5, var6), this.id_0787);
-    }
-
-    private static boolean id_9749() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] xvlmk2xui1z(String var0) {
-        return var0.split("\u0002\u0012", -1);
+        return new Cls_335(var1, var2, var3, this.id_9746, this.id_1549, 2.0F, var4, var5, var6).id_6028(this.id_0787);
     }
 }

@@ -156,10 +156,6 @@ public class SwingAnimationModule extends ModuleBase {
         var1.translate(var4 * 0.56F, -0.52F + var3 * -0.6F, -0.72F);
     }
 
-    private static LivingEntity Cls_806() {
-        return Cls_052.id_1118();
-    }
-
     private void id_10991(MatrixStack var1, float var2, Arm var3, ItemStack var4) {
         float var5 = mc.player.getItemUseTimeLeft() - var2 + 1.0F;
         float var6 = var5 / var4.getMaxUseTime(mc.player);
@@ -176,16 +172,8 @@ public class SwingAnimationModule extends ModuleBase {
         var1.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(var8 * var9 * 30.0F));
     }
 
-    private static boolean id_7404(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static Cls_743 id_1553(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
     private boolean id_4725() {
-        return id_1553(this.id_10637) == this.id_4205 || this.id_10637.id_0343() == this.id_10513;
+        return this.id_10637.id_0343() == this.id_4205 || this.id_10637.id_0343() == this.id_10513;
     }
 
     private boolean id_8799() {
@@ -194,14 +182,6 @@ public class SwingAnimationModule extends ModuleBase {
 
     public static SwingAnimationModule id_10992() {
         return id_2008;
-    }
-
-    private static Cls_743 id_7891(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static float id_1422(float var0) {
-        return Math.abs(var0);
     }
 
     public void id_3895(LivingEntity var1, ItemStack var2, ModelTransformationMode var3, boolean var4, MatrixStack var5, VertexConsumerProvider var6, int var7) {
@@ -256,9 +236,9 @@ public class SwingAnimationModule extends ModuleBase {
             throw null;
         }
 
-        float var2 = id_2389(var1, 0.0F, 1.0F);
+        float var2 = MathHelper.clamp(var1, 0.0F, 1.0F);
         float var3 = this.id_4804.id_0175();
-        if (id_1422(var3 - 1.0F) > 0.001F) {
+        if (Math.abs(var3 - 1.0F) > 0.001F) {
             var2 = (float)Math.pow(var2, var3);
         }
 
@@ -408,10 +388,10 @@ public class SwingAnimationModule extends ModuleBase {
     }
 
     public boolean id_11000() {
-        if (id_7491()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return !id_7404(this.id_3948) || Cls_806() != null;
+            return !this.id_3948.id_0179() || Cls_052.id_1118() != null;
         }
     }
 
@@ -650,46 +630,16 @@ public class SwingAnimationModule extends ModuleBase {
         }
     }
 
-    private static Cls_743 id_10565(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static String[] id_11008(String var0) {
-        return var0.split("\u0005\u001b", -1);
-    }
-
-    private static String id_11009(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 343569926 ^ var2 ^ var5 * -1634554049 ^ id_9377, 7) ^ Cls_175);
-        }
-
-        return new String(var4);
-    }
-
     private boolean id_11004() {
         return !this.id_10786.id_0179() || Cls_052.id_1118() != null;
     }
 
     private boolean id_11010() {
-        return id_7891(this.id_10637) == this.id_10967 || id_10565(this.id_10637) == this.id_10968;
-    }
-
-    private static float id_2389(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
+        return this.id_10637.id_0343() == this.id_10967 || this.id_10637.id_0343() == this.id_10968;
     }
 
     private boolean id_11011() {
         return this.id_10637.id_0343() == this.id_8514 || this.id_10637.id_0343() == this.id_0305 || this.id_10637.id_0343() == this.id_4458;
-    }
-
-    private static boolean id_7491() {
-        return Cls_834.id_0025();
     }
 
     private boolean id_10972() {

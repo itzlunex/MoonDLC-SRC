@@ -19,7 +19,7 @@ public class VehicleBoostModule extends ModuleBase {
 
     @Override
     public void nt() {
-        if (id_1560()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -52,41 +52,5 @@ public class VehicleBoostModule extends ModuleBase {
             this.id_1554 = var2;
             return;
         }
-    }
-
-    private static String id_1562(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1712120977 ^ var2 - var5) + Cls_498, 10) ^ id_1557 + var5 * 1026545843);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_1563(String var0) {
-        return var0.split("\u0005\u001f", -1);
-    }
-
-    private static boolean id_1560() {
-        return Cls_834.id_0025();
-    }
-
-    private static String[] dwx4th9fa(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

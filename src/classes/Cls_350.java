@@ -57,10 +57,6 @@ public class Cls_350 extends Cls_241 {
         return this;
     }
 
-    private static String[] qnflv0384(String var0) {
-        return var0.split("\u0001\u0019", -1);
-    }
-
     public void id_6218(Block var1) {
         String var2 = Registries.BLOCK.getId(var1).toString();
         this.id_6216.remove(var2);

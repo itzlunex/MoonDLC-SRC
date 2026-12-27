@@ -33,10 +33,6 @@ public class Cls_101 implements Cls_546 {
         return var2 + var3 * var7;
     }
 
-    private static String[] ebdjzjhq(String var0) {
-        return var0.split("\u0006\u001d", -1);
-    }
-
     private float id_2017(float var1, float var2, float var3) {
         return 3.0F * (1.0F - var1) * (1.0F - var1) * var1 * var2 + 3.0F * (1.0F - var1) * var1 * var1 * var3 + var1 * var1 * var1;
     }

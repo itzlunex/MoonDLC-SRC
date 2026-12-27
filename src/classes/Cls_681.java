@@ -25,7 +25,7 @@ public final class Cls_681 {
             Cls_834.id_0022();
         }
 
-        String var0 = "/assets/" + Moondlc.id_2669 + "/lang/" + id_9035(id_0924) + ".lang";
+        String var0 = "/assets/" + Moondlc.id_2669 + "/lang/" + id_0924.getCode() + ".lang";
 
         try {
             InputStream var1 = Cls_681.class.getResourceAsStream(var0);
@@ -55,28 +55,16 @@ public final class Cls_681 {
     }
 
     public static String id_3153(String var0, Object... var1) {
-        String var2 = id_8470.getOrDefault(var0, id_10236(var0, var0));
+        String var2 = id_8470.getOrDefault(var0, id_2124(var0, var0));
         return String.format(var2, var1);
     }
 
-    private static int id_0296(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static boolean id_3054(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
     public static String id_1398(String var0) {
-        return id_8470.getOrDefault(var0, id_10237(var0, var0));
+        return id_8470.getOrDefault(var0, id_2124(var0, var0));
     }
 
     public static Cls_474 id_5606() {
         return id_0924;
-    }
-
-    private static String id_10238(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
     }
 
     private static String id_2124(String var0, String var1) {
@@ -90,7 +78,7 @@ public final class Cls_681 {
                     }
                     break;
                 case -1762542654:
-                    if (id_10240(var2, "modules.settings.crop_farm.crop.nether_wart")) {
+                    if (var2.equals("modules.settings.crop_farm.crop.nether_wart")) {
                         var3 = 13;
                     }
                     break;
@@ -140,7 +128,7 @@ public final class Cls_681 {
                     }
                     break;
                 case -1085986244:
-                    if (var2.equals(id_9120(id_10241("modules.se", "ttings.aut").concat("o_farm.sword.rel"), "ist_cooldown"))) {
+                    if (var2.equals("modules.se".concat("ttings.aut").concat("o_farm.sword.rel").concat("ist_cooldown"))) {
                         var3 = 10;
                     }
                     break;
@@ -156,12 +144,12 @@ public final class Cls_681 {
                     break;
                 case -973353055:
                     if (var2.equals(
-                        id_10100("鞕ꃟ넝䉗劇揱簮ധᶳ⻢㿊적\ud945\ue98d", 1247675417, 1921939336, id_10242(1609966939) ^ 1922431376)
+                        id_10100("鞕ꃟ넝䉗劇揱簮ധᶳ⻢㿊적\ud945\ue98d", 1247675417, 1921939336, Integer.reverse(1609966939) ^ 1922431376)
                             .concat("gs.crop_farm")
                             .concat(
                                 id_10100(
                                     "\uee73\ud96e좲㯺⬦ᩛփ瓳搀坑䙫",
-                                    id_10243(-1034551882, 2),
+                                    Integer.rotateLeft(-1034551882, 2),
                                     924505710,
                                     -1473145238
                                 )
@@ -191,7 +179,7 @@ public final class Cls_681 {
                     }
                     break;
                 case -417461448:
-                    if (var2.equals(id_10244("modules.settings.auto_f", "arm.modes.auto_sell"))) {
+                    if (var2.equals("modules.settings.auto_f".concat("arm.modes.auto_sell"))) {
                         var3 = 6;
                     }
                     break;
@@ -213,7 +201,7 @@ public final class Cls_681 {
                                     "\u1a9bⷕ㰈켎\udf88\ueee3\uf12b聫邒ꏬ닒䔊呌擀",
                                     -800470337,
                                     2069575274,
-                                    id_4429(1137469581) ^ 422028712
+                                    Integer.reverse(1137469581) ^ 422028712
                                 )
                             )
                             .concat("sword.craft_all")
@@ -232,13 +220,10 @@ public final class Cls_681 {
                     }
                     break;
                 case 185970791:
-                    if (id_3054(
-                        var2,
-                        "modules.sett"
-                            .concat(id_10238("\uedff\udabf쭿㠰⢤ᦖid_10245眈柞咶䖶뉺ꌰ", id_6625(-1892400648) ^ -82604788, 2078027208, -1473145238))
-                            .concat("m.scan_radius")
-                    )) {
-                        var3 = id_3590(-1073741820, 2);
+                    if (var2.equals("modules.sett"
+                            .concat(id_10100("\uedff\udabf쭿㠰⢤ᦖid_10245眈柞咶䖶뉺ꌰ", Integer.reverse(-1892400648) ^ -82604788, 2078027208, -1473145238))
+                            .concat("m.scan_radius"))) {
+                        var3 = Integer.rotateLeft(-1073741820, 2);
                     }
                     break;
                 case 214945481:
@@ -257,12 +242,12 @@ public final class Cls_681 {
                     }
                     break;
                 case 531351679:
-                    if (id_10246(var2, "modules.settings.crop_farm.crop.carrots")) {
+                    if (var2.equals("modules.settings.crop_farm.crop.carrots")) {
                         var3 = 15;
                     }
                     break;
                 case 880291357:
-                    if (Cls_531(var2, "modules.settings.crop_farm.crop")) {
+                    if (var2.equals("modules.settings.crop_farm.crop")) {
                         var3 = 12;
                     }
                     break;
@@ -287,7 +272,7 @@ public final class Cls_681 {
                             "\ue726큣송㋫∻ፍಒ綔洀幑佹뢲꧶餾詎id_10247풕쐟㕇♡ិÇ瀷態劑䏉덓걕鵽躯￩\uef7c\ud849즉㫀⨊ᭅ瑧斮囮䘠",
                             978150803,
                             914738303,
-                            id_0296(1920497852) ^ -1792047068
+                            Integer.reverse(1920497852) ^ -1792047068
                         )
                     )) {
                         var3 = 17;
@@ -303,7 +288,7 @@ public final class Cls_681 {
                         id_10100(
                             "ך㊞⍜퀖샆\uf1b0\uee6f齩追벬궄婏䬋篃梳ᥬ㙨⛠ힽ쒇\uf555\ue23a鋊莶끬ꄴ冮亦羝汙ᴁො㫸⭲\ud82a죬了",
                             748776435,
-                            id_10248(553376090) ^ -1792857884,
+                            Integer.reverse(553376090) ^ -1792857884,
                             -1473145238
                         )
                     )) {
@@ -312,7 +297,7 @@ public final class Cls_681 {
                     break;
                 case 2072159343:
                     if (var2.equals("modules.settings.crop_farm.crop.sugar_cane")) {
-                        var3 = id_10249(4608, 24);
+                        var3 = Integer.rotateLeft(4608, 24);
                     }
             }
             return switch (var3) {
@@ -361,18 +346,6 @@ public final class Cls_681 {
         }
     }
 
-    private static String id_1568(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static int id_6625(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_3170(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
     private static String id_10100(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -383,22 +356,6 @@ public final class Cls_681 {
         return new String(var4);
     }
 
-    private static int id_4429(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_10250(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_7546(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_9120(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
     public static String id_10251(String var0) {
         return id_8470.getOrDefault(var0, id_2124(var0, " "));
     }
@@ -406,46 +363,6 @@ public final class Cls_681 {
     public static void id_10252(@Nonnull Cls_474 var0) {
         id_0924 = var0;
         id_5994();
-    }
-
-    private static boolean id_10240(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_10253(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_10254(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_10255(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_10241(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static int id_10249(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_10256(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_10257(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_10258(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_9035(Cls_474 var0) {
-        return var0.getCode();
     }
 
     private static void id_10235(String var0, int var1, String var2) {
@@ -466,79 +383,5 @@ public final class Cls_681 {
     private static String id_10234(String var0) {
         int var1 = var0.indexOf("#");
         return var1 != -1 ? var0.substring(0, var1) : var0;
-    }
-
-    private static String id_10237(String var0, String var1) {
-        return id_2124(var0, var1);
-    }
-
-    private static String id_10259(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String id_10236(String var0, String var1) {
-        return id_2124(var0, var1);
-    }
-
-    private static String id_10244(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static boolean Cls_531(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static int id_3590(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_10242(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String[] id_10239(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_10246(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static int id_10243(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_10260(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static int id_10248(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_10261(String var0, int var1, int var2, int var3) {
-        return id_10100(var0, var1, var2, var3);
-    }
-
-    private static String[] owdr15nykww(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

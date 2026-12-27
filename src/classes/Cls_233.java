@@ -47,10 +47,6 @@ public final class Cls_233 {
         return System.currentTimeMillis() - this.id_4786 >= Math.round(this.id_4787.id_1017.id_0175() * 1000.0F);
     }
 
-    private static String[] id_4790(String var0) {
-        return var0.split("\u0006\u0013", -1);
-    }
-
     public float id_1049() {
         long var1 = System.currentTimeMillis() - this.id_4786;
         long var3 = Math.max(1L, Math.round(this.id_4787.id_1017.id_0175() * 1000.0F));

@@ -1374,10 +1374,6 @@ public class Cls_529 extends Cls_797 implements Cls_341 {
         return this.id_1130;
     }
 
-    private static String[] qpl6ebhcfi2(String var0) {
-        return var0.split("\u0004\u000e", -1);
-    }
-
     private float id_7004(Cls_113 var1) {
         if (var1 instanceof Cls_682) {
             return 27.0F;

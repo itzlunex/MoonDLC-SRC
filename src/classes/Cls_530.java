@@ -23,8 +23,4 @@ public final class Cls_530 {
     public static boolean id_8618() {
         return true;
     }
-
-    private static String[] u56kozzxryz(String var0) {
-        return var0.split("\u0003\u001a", -1);
-    }
 }

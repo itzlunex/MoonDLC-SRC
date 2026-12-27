@@ -59,8 +59,4 @@ public final class Cls_827 {
     public float minX() {
         return this.id_11618;
     }
-
-    private static String[] gptokw44z36vg(String var0) {
-        return var0.split("\u0005\u0010", -1);
-    }
 }

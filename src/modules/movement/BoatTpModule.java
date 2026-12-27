@@ -31,43 +31,21 @@ public class BoatTpModule extends ModuleBase {
     private static final int id_2824 = 112925214;
     private static final int id_2825 = -628429150;
 
-    private static BlockPos id_2827(BlockHitResult var0) {
-        return var0.getBlockPos();
-    }
-
-    private static MinecraftClient id_2829() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static String id_2832(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 671689750) + id_2824 ^ Integer.reverse(var2 + var5 * -37515153), 14) - id_2825);
-        }
-
-        return new String(var4);
-    }
-
-    private static Vec3d id_2833(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
     private Vec3d id_2834(double var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         } else {
-            MinecraftClient var3 = id_2829();
+            MinecraftClient var3 = MinecraftClient.getInstance();
             if (var3.player == null) {
                 return null;
             } else {
-                Vec3d var4 = id_2833(var3.player);
+                Vec3d var4 = var3.player.getEyePos();
                 Vec3d var5 = var3.player.getRotationVec(1.0F);
                 Vec3d var6 = var4.add(var5.multiply(var1));
                 BlockHitResult var7 = var3.world.raycast(new RaycastContext(var4, var6, ShapeType.COLLIDER, FluidHandling.NONE, var3.player));
                 if (var7 != null && var7.getType() == Type.BLOCK) {
-                    BlockPos var8 = id_2827(var7);
+                    BlockPos var8 = var7.getBlockPos();
                     BlockPos var9 = var8.offset(var7.getSide());
                     return Vec3d.ofBottomCenter(var9);
                 } else {
@@ -115,9 +93,5 @@ public class BoatTpModule extends ModuleBase {
                 }
             }
         }
-    }
-
-    private static String[] csrv44p5mspw(String var0) {
-        return var0.split("\u0006\u000e", -1);
     }
 }

@@ -41,19 +41,6 @@ public class CrossHairModule extends ModuleBase {
         }
     }
 
-    private static String[] ykbwyd8tu86tv(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void Cls_031(Cls_021 var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -64,8 +51,8 @@ public class CrossHairModule extends ModuleBase {
 
     private int id_1259(int var1, float var2) {
         Color var3 = new Color(var1);
-        int var4 = Math.min(255, id_1265(0, (int)(var3.getRed() * var2)));
-        int var5 = id_1266(255, id_1267(0, (int)(var3.getGreen() / var2)));
+        int var4 = Math.min(255, Math.max(0, (int)(var3.getRed() * var2)));
+        int var5 = Math.min(255, Math.max(0, (int)(var3.getGreen() / var2)));
         int var6 = Math.min(255, Math.max(0, (int)(var3.getBlue() / var2)));
         return new Color(var4, var5, var6, var3.getAlpha()).getRGB();
     }
@@ -89,31 +76,5 @@ public class CrossHairModule extends ModuleBase {
         }
 
         return var5;
-    }
-
-    private static String id_1269(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -841399198) + var5 ^ id_1253, 25) ^ var2 + id_1254);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_1265(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static int id_1267(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static int id_1266(int var0, int var1) {
-        return Math.min(var0, var1);
     }
 }

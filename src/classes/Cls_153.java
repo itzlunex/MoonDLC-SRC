@@ -19,14 +19,6 @@ public class Cls_153 {
     public Cls_153() {
     }
 
-    private static Integer id_2950(Cls_491 var0) {
-        return var0.unicode();
-    }
-
-    private static String[] ye50st9oxl(String var0) {
-        return var0.split("\u0004\u000f", -1);
-    }
-
     private static void id_2951(AbstractTexture var0) {
         var0.setFilter(true, false);
     }
@@ -48,20 +40,6 @@ public class Cls_153 {
         }
 
         var2.put(var1.rightChar(), var1.advance());
-    }
-
-    private static String id_2952(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -31913417 ^ var2 - var5) + id_2949, 3) ^ id_2948 + var5 * 201578125);
-        }
-
-        return new String(var4);
     }
 
     public Cls_153 id_2953(String var1) {
@@ -91,7 +69,7 @@ public class Cls_153 {
         RenderSystem.recordRenderCall(() -> id_2951(var2));
         float var3 = var1.atlas().width();
         float var4 = var1.atlas().height();
-        Map var5 = (Map)var1.glyphs().stream().collect(Collectors.toMap(g -> id_2950((Cls_491)g), g -> Cls_801(var3, var4, (Cls_491)g)));
+        Map var5 = (Map)var1.glyphs().stream().collect(Collectors.toMap(g -> ((Integer)((Cls_491)g).unicode()), g -> Cls_801(var3, var4, (Cls_491)g)));
         HashMap var6 = new HashMap();
         var1.kernings().forEach(k -> id_0660(var6, (Cls_234)k));
         return new Cls_258(this.id_2946, var2, var1.atlas(), var1.metrics(), var5, var6);

@@ -150,8 +150,4 @@ public class Cls_462 {
     public long id_7582() {
         return this.id_7908;
     }
-
-    private static String[] x0pqemdwxf0u(String var0) {
-        return var0.split("\u0007\u0010", -1);
-    }
 }

@@ -44,12 +44,8 @@ public class Cls_577 {
         return new Vec3d(this.id_4132, this.id_9212, this.id_9213);
     }
 
-    private static BlockState id_9219(ClientWorld var0, BlockPos var1) {
-        return var0.getBlockState(var1);
-    }
-
     private boolean id_8142(double var1, double var3, double var5) {
-        if (id_3001()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -58,8 +54,8 @@ public class Cls_577 {
         }
 
         BlockPos var7 = BlockPos.ofFloored(var1, var3, var5);
-        BlockState var8 = id_9219(Cls_412.mc.world, var7);
-        return !Cls_569(id_3664(var8, Cls_412.mc.world, var7));
+        BlockState var8 = Cls_412.mc.world.getBlockState(var7);
+        return !var8.getCollisionShape(Cls_412.mc.world, var7).isEmpty();
     }
 
     public void id_0675(boolean var1, float var2) {
@@ -71,7 +67,7 @@ public class Cls_577 {
     }
 
     public void id_0676(int var1, int var2) {
-        if (!id_9223()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -122,41 +118,17 @@ public class Cls_577 {
         return var3 * var3 + var5 * var5 + var7 * var7 >= 6400.0 || var2;
     }
 
-    private static VoxelShape id_3664(BlockState var0, BlockView var1, BlockPos var2) {
-        return var0.getCollisionShape(var1, var2);
-    }
-
-    private static boolean id_6615() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_3001() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean Cls_569(VoxelShape var0) {
-        return var0.isEmpty();
-    }
-
-    private static boolean id_9223() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] id_9226(String var0) {
-        return var0.split("\u0007\u001f", -1);
-    }
-
     private double id_9228(double var1, double var3, double var5) {
         return TrailsModule.id_0671(var1, var3, var5, 5);
     }
 
     private void id_9221(float var1) {
-        if (!id_6615()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        this.id_9215 = id_9229(-0.2, this.id_9215 - 0.002);
+        this.id_9215 = Math.max(-0.2, this.id_9215 - 0.002);
         double var2 = this.id_4132 + this.id_9214;
         double var4 = this.id_9212 + this.id_9215;
         double var6 = this.id_9213 + this.id_6570;
@@ -188,10 +160,6 @@ public class Cls_577 {
         this.id_6570 = this.id_6570 * 0.99;
     }
 
-    private static double id_9229(double var0, double var2) {
-        return Math.max(var0, var2);
-    }
-
     private void id_9222() {
         this.id_4132 = this.id_4132 + this.id_9214;
         this.id_9212 = this.id_9212 + this.id_9215;
@@ -199,9 +167,5 @@ public class Cls_577 {
         this.id_9214 *= 0.999;
         this.id_9215 *= 0.999;
         this.id_6570 *= 0.999;
-    }
-
-    private static String[] oidcea6er5(String var0) {
-        return var0.split("\u0005\u001e", -1);
     }
 }

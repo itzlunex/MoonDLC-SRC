@@ -40,12 +40,4 @@ public final class Cls_469 {
     public Cls_356 rotation() {
         return this.id_7979;
     }
-
-    private static String[] cr5957a2n(String var0) {
-        return var0.split("\u0005\u0010", -1);
-    }
-
-    private static String[] vclz38dyfhct(String var0) {
-        return var0.split("\u0005\u0016", -1);
-    }
 }

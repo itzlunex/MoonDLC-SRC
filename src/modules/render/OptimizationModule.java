@@ -42,16 +42,6 @@ public class OptimizationModule extends ModuleBase {
         id_6932 = this;
     }
 
-    private static String id_2782(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -136442928) + var2 ^ var5 * -381242823) ^ id_1399) + id_6935);
-        }
-
-        return new String(var4);
-    }
-
     public boolean id_6937() {
         return this.id_0007() && this.id_6930.id_0179();
     }
@@ -67,7 +57,7 @@ public class OptimizationModule extends ModuleBase {
             if (!this.id_6919.id_0179()) {
                 if (!this.Cls_763.id_0179()) {
                     var2 = true;
-                } else if (this.id_4129 < id_6940(this.id_6920.id_1840())) {
+                } else if (this.id_4129 < Math.round(this.id_6920.id_1840())) {
                     this.id_4129++;
                     var2 = true;
                 } else {
@@ -143,18 +133,10 @@ public class OptimizationModule extends ModuleBase {
     }
 
     public boolean id_6946() {
-        return id_6947(this) && this.id_6928.id_0179();
+        return this.id_0007() && this.id_6928.id_0179();
     }
 
     public boolean id_6948() {
         return this.id_0007() && this.id_6929.id_0179();
-    }
-
-    private static int id_6940(float var0) {
-        return Math.round(var0);
-    }
-
-    private static boolean id_6947(OptimizationModule var0) {
-        return var0.id_0007();
     }
 }

@@ -35,87 +35,87 @@ public class Cls_250 {
         this.id_5045(AutoTrapModule.id_4671());
         this.id_5045(AutoWebModule.id_5046());
         this.id_5045(new ScaffoldModule());
-        id_5047(this, AutoTotemModule.nbo());
+        this.id_5045(AutoTotemModule.nbo());
         this.id_5045(new AutoArmorModule());
-        id_5048(this, new AutoGAppleModule());
-        id_5049(this, new AimAssistModule());
-        id_5050(this, new BacktrackModule());
+        this.id_5045(new AutoGAppleModule());
+        this.id_5045(new AimAssistModule());
+        this.id_5045(new BacktrackModule());
         this.id_5045(new CrystalTapModule());
         this.id_5045(new AnchorTapModule());
         this.id_5045(new VelocityModule());
         this.id_5045(new CrystalOptimizerModule());
         this.id_5045(new NukerModule());
-        id_3349(this, new ReplacerModule());
-        id_5051(this, new AutoPotionModule());
-        id_1199(this, new TriggerBotModule());
+        this.id_5045(new ReplacerModule());
+        this.id_5045(new AutoPotionModule());
+        this.id_5045(new TriggerBotModule());
         this.id_5045(new ShiftTapModule());
         this.id_5045(new NoPushModule());
         this.id_5045(new NoDelayModule());
-        id_0616(this, new SprintModule());
-        id_2591(this, new StrafeModule());
+        this.id_5045(new SprintModule());
+        this.id_5045(new StrafeModule());
         this.id_5045(new InventoryMoveModule());
         this.id_5045(new AirJumpModule());
         this.id_5045(new AirStuckModule());
-        id_5052(this, new NoWebModule());
+        this.id_5045(new NoWebModule());
         this.id_5045(new JesusModule());
         this.id_5045(new NoSlowModule());
         this.id_5045(new HighJumpModule());
         this.id_5045(new NoFallModule());
         this.id_5045(new FlyModule());
-        id_5053(this, new SpeedModule());
+        this.id_5045(new SpeedModule());
         this.id_5045(new DashModule());
-        id_5054(this, new SpiderModule());
+        this.id_5045(new SpiderModule());
         this.id_5045(new NoClipModule());
-        id_5055(this, new TargetStrafeModule());
+        this.id_5045(new TargetStrafeModule());
         this.id_5045(new AuraModule());
-        id_5056(this, new ElytraBoosterModule());
+        this.id_5045(new ElytraBoosterModule());
         this.id_5045(new ElytraHelperModule());
-        id_5057(this, new ElytraMotionModule());
+        this.id_5045(new ElytraMotionModule());
         this.id_5045(new TridentBoostModule());
         this.id_5045(new VehicleControlModule());
         this.id_5045(new VehicleBoostModule());
-        id_5058(this, new BoatTpModule());
-        id_5059(this, new TimerModule());
+        this.id_5045(new BoatTpModule());
+        this.id_5045(new TimerModule());
         this.id_5045(new AutoToolModule());
         this.id_5045(new MultiTaskModule());
         this.id_5045(new AutoLeaveModule());
-        id_5060(this, new SlotLockerModule());
-        id_5061(this, new BlinkModule());
+        this.id_5045(new SlotLockerModule());
+        this.id_5045(new BlinkModule());
         this.id_5045(new FakeLagModule());
         this.id_5045(new ClickPearlModule());
         this.id_5045(new ElytraSwapModule());
         this.id_5045(new NoDesyncModule());
         this.id_5045(new UpwardPearlModule());
-        id_5062(this, new FakePlayerModule());
-        id_5063(this, new PacketLoggerModule());
+        this.id_5045(new FakePlayerModule());
+        this.id_5045(new PacketLoggerModule());
         this.id_5045(new PhysicsAuditorModule());
         this.id_5045(new AutoRespawnModule());
-        id_5064(this, new ChestStealerModule());
+        this.id_5045(new ChestStealerModule());
         this.id_5045(new FastBreakModule());
-        id_5065(this, new AutoMessageModule());
+        this.id_5045(new AutoMessageModule());
         this.id_5045(new TapeMouseModule());
         this.id_5045(new DeathCoordsModule());
         this.id_5045(new NoServerPackModule());
         this.id_5045(new NightVisionModule());
-        id_5066(this, new NoHurtCamModule());
-        Cls_035(this, new CameraClipModule());
+        this.id_5045(new NoHurtCamModule());
+        this.id_5045(new CameraClipModule());
         this.id_5045(new ExtraTabModule());
         this.id_5045(new FreeCamModule());
         this.id_5045(new FreeLookModule());
-        id_5067(this, new AspectRatioModule());
+        this.id_5045(new AspectRatioModule());
         this.id_5045(new SeeInvisiblesModule());
         this.id_5045(new ViewModelModule());
-        id_5068(this, new HitSoundModule());
-        id_5069(this, new KillSoundModule());
+        this.id_5045(new HitSoundModule());
+        this.id_5045(new KillSoundModule());
         this.id_5045(new F5ControllerModule());
-        id_1466(this, new DamageMarkersModule());
+        this.id_5045(new DamageMarkersModule());
         this.id_5045(new AnimationModule());
-        id_5070(this, new ItemPhysicModule());
+        this.id_5045(new ItemPhysicModule());
         this.id_5045(new SmoothTabModule());
         this.id_5045(new SmoothCameraModule());
-        id_5071(this, new StreamSpoofModule());
+        this.id_5045(new StreamSpoofModule());
         this.id_5045(new VisualRangeModule());
-        id_5072(this, new TracersModule());
+        this.id_5045(new TracersModule());
         this.id_5045(new LogoutSpotModule());
         this.id_5045(new CrossHairModule());
         this.id_5045(new HatModule());
@@ -189,10 +189,6 @@ public class Cls_250 {
                 var2.Cls_149();
             }
         }
-    }
-
-    private static void id_5068(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
     }
 
     public IModule id_0006(Class var1) {
@@ -281,16 +277,6 @@ public class Cls_250 {
         }
     }
 
-    private static String Cls_679(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -2062519197) + var2 ^ var5 * 676130077) ^ id_5040) + id_5041);
-        }
-
-        return new String(var4);
-    }
-
     public Cls_255 id_5083() {
         return this.Cls_422;
     }
@@ -305,146 +291,5 @@ public class Cls_250 {
 
     private IModule id_2207(Class var1) {
         return this.Cls_078.computeIfAbsent(var1, Cls_250::id_5082);
-    }
-
-    private static void id_2591(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5061(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5056(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5064(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5069(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_1466(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5067(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5048(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5053(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5052(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5049(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5065(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5062(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5072(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5060(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5055(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5070(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static String[] id_4279(String var0) {
-        return var0.split("\u0001\u000f", -1);
-    }
-
-    private static String[] z3y95um2lm(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void id_5051(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5066(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void Cls_035(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5071(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5054(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_1199(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5059(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5063(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_3349(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5050(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_0616(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5057(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5058(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
-    }
-
-    private static void id_5047(Cls_250 var0, ModuleBase var1) {
-        var0.id_5045(var1);
     }
 }

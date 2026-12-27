@@ -163,19 +163,6 @@ public final class Cls_446 implements Cls_595, Cls_144 {
         Cls_097.id_1978(var0, var1, var2, var3, var4, id_7753(var5), var6);
     }
 
-    private static String[] prvh35zol(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public static void id_2325(MatrixStack var0, float var1, float var2, float var3, float var4, float var5, Cls_146 var6, Cls_574 var7) {
         Cls_097.id_1989(var0, var1, var2, var3, var4, var5, id_7022(var6), id_7753(var7));
     }

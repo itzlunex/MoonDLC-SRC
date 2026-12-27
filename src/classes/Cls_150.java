@@ -17,14 +17,6 @@ public final class Cls_150 {
     private Cls_150() {
     }
 
-    private static String[] kyds7tv2wlgjr(String var0) {
-        return var0.split("\u0005\u0019", -1);
-    }
-
-    private static int id_2899(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     public static boolean id_2900(CapesModule var0, MatrixStack var1, VertexConsumerProvider var2, int var3, PlayerEntityRenderState var4) {
         Cls_568 var5 = var0.id_2518(var4.id);
         Identifier var6 = var4.skinTextures.capeTexture();
@@ -96,7 +88,7 @@ public final class Cls_150 {
         VertexConsumer var0, Entry var1, float var2, float var3, float var4, float var5, float var6, int var7, float var8, float var9, float var10
     ) {
         var0.vertex(var1, var2, var3, var4)
-            .color(255, id_2899(16711680, 16), 255, 255)
+            .color(255, Integer.rotateLeft(16711680, 16), 255, 255)
             .texture(var5, var6)
             .overlay(OverlayTexture.DEFAULT_UV)
             .light(var7)

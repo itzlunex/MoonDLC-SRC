@@ -16,8 +16,4 @@ public class Cls_548 extends Cls_395 {
     public int id_5076() {
         return this.id_8965;
     }
-
-    private static String[] e10w384x43a9f(String var0) {
-        return var0.split("\u0003\u0010", -1);
-    }
 }

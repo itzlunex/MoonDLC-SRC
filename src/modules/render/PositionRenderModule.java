@@ -221,12 +221,8 @@ public class PositionRenderModule extends ModuleBase {
         this.id_10091.clear();
         this.id_10092.clear();
         this.id_10093.clear();
-        id_3446(this.id_10094);
+        this.id_10094.id_10106();
         id_10061.remove();
-    }
-
-    private static String[] id_10099(String var0) {
-        return var0.split("\u0007\u000f", -1);
     }
 
     public Cls_783 id_3394(AbstractClientPlayerEntity var1) {
@@ -234,12 +230,8 @@ public class PositionRenderModule extends ModuleBase {
             return Cls_783.id_10100;
         }
 
-        boolean var2 = id_10101(id_10102()).id_0177(id_10103(var1).getString());
+        boolean var2 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
         return var2 ? Cls_783.id_9339 : Cls_783.id_10104;
-    }
-
-    private static void id_3446(Cls_805 var0) {
-        var0.id_10106();
     }
 
     public boolean id_2909() {
@@ -249,10 +241,6 @@ public class PositionRenderModule extends ModuleBase {
         } else {
             return this.id_8613.id_0343() != this.id_10067;
         }
-    }
-
-    private static boolean id_9715() {
-        return Cls_834.id_0021();
     }
 
     public boolean id_9079() {
@@ -266,7 +254,7 @@ public class PositionRenderModule extends ModuleBase {
     public void id_10108() {
         int var1 = 0;
 
-        var1 = Math.max(1, id_10109(id_10110(this.id_4443)));
+        var1 = Math.max(1, Math.round(this.id_4443.id_0175()));
         if (this.id_10091.size() <= var1) {
             return;
         }
@@ -291,24 +279,16 @@ public class PositionRenderModule extends ModuleBase {
     }
 
     public boolean id_1701() {
-        return id_10113(this.id_2380) == this.HitColorModule;
-    }
-
-    private static Cls_349 id_7441(Cls_208 var0) {
-        return var0.id_0337();
+        return this.id_2380.id_0343() == this.HitColorModule;
     }
 
     public void id_10114() {
         id_10061.remove();
     }
 
-    private static Cls_783 id_2504(Cls_761 var0) {
-        return var0.target();
-    }
-
     public boolean id_10078() {
-        int var5 = !this.id_9361() && !id_10115(this) && !this.id_1701() && !this.id_8582() ? 0 : 1;
-        if (id_10116() == 0) {
+        int var5 = !this.id_9361() && !this.id_9214() && !this.id_1701() && !this.id_8582() ? 0 : 1;
+        if (Cls_834.id_0661() == 0) {
             var5 ^= 34525;
         }
 
@@ -525,11 +505,11 @@ public class PositionRenderModule extends ModuleBase {
         if (var2 != Cls_783.id_10100 || this.Cls_017.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON) {
             if (mc.getEntityRenderDispatcher().getRenderer(var1) instanceof PlayerEntityRenderer var6) {
                 PlayerEntityRenderState var7 = var6.createRenderState();
-                id_10122(var6, var1, var7, 1.0F);
+                var6.updateRenderState(var1, var7, 1.0F);
                 Vec3d var8 = new Vec3d(var7.x, var7.y, var7.z);
-                id_10123(this, var7);
+                this.id_2038(var7);
                 this.id_10091.add(new Cls_761(var1, var6, var7, var8, var2, var1.getName().getString(), var3));
-                id_8494(this);
+                this.id_10108();
             }
         }
     }
@@ -543,14 +523,14 @@ public class PositionRenderModule extends ModuleBase {
             return Cls_312.AutoToolModule();
         }
 
-        if (id_7064(this.id_8613) == this.id_10067) {
+        if (this.id_8613.id_0343() == this.id_10067) {
             return this.id_10068.id_0337();
         }
 
-        return switch (id_2504(var1).ordinal()) {
-            case 0 -> id_7441(this.id_10069);
+        return switch (var1.target().ordinal()) {
+            case 0 -> this.id_10069.id_0337();
             case 1 -> this.id_10070.id_0337();
-            case 2 -> id_10126(this.id_7864);
+            case 2 -> this.id_7864.id_0337();
             default -> throw new MatchException(null, null);
         };
     }
@@ -565,15 +545,15 @@ public class PositionRenderModule extends ModuleBase {
     }
 
     public boolean id_10117() {
-        if (!id_9715()) {
-            id_10128();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         return this.id_2380.id_0343() == this.id_1152;
     }
 
     public int id_10119() {
-        return Math.max(1, Math.round(Cls_216(this.id_6241) * Float.intBitsToFloat(id_10129(-2106978732) ^ 1846171201)));
+        return Math.max(1, Math.round(this.id_6241.id_0175() * Float.intBitsToFloat(Integer.reverse(-2106978732) ^ 1846171201)));
     }
 
     public void id_10121(Cls_761 var1, float var2) {
@@ -585,7 +565,7 @@ public class PositionRenderModule extends ModuleBase {
             Cls_834.id_0022();
             throw null;
         } else {
-            return id_10130(this.id_2380) == this.id_2317;
+            return this.id_2380.id_0343() == this.id_2317;
         }
     }
 
@@ -615,94 +595,12 @@ public class PositionRenderModule extends ModuleBase {
         return 1.0F - (float)Math.pow(1.0F - var1, 3.0);
     }
 
-    private static void id_8494(PositionRenderModule var0) {
-        var0.id_10108();
-    }
-
-    private static void id_10122(PlayerEntityRenderer var0, AbstractClientPlayerEntity var1, PlayerEntityRenderState var2, float var3) {
-        var0.updateRenderState(var1, var2, var3);
-    }
-
-    private static float id_10110(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Cls_769 id_10101(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static void id_10128() {
-        Cls_834.id_0022();
-    }
-
     public boolean id_9214() {
-        if (id_10135()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
             return this.id_2380.id_0343() == this.id_2787;
         }
-    }
-
-    private static boolean id_10135() {
-        return Cls_834.id_0025();
-    }
-
-    private static Cls_743 id_7064(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static float Cls_216(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static void id_10123(PositionRenderModule var0, PlayerEntityRenderState var1) {
-        var0.id_2038(var1);
-    }
-
-    private static String id_10136(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 875626495 ^ var2 - var5) + id_5617, 21) ^ id_10097 + var5 * 496344807);
-        }
-
-        return new String(var4);
-    }
-
-    private static Moondlc id_10102() {
-        return Moondlc.getInstance();
-    }
-
-    private static Text id_10103(AbstractClientPlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static int id_10129(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static Cls_743 id_10130(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static Cls_743 id_10113(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static boolean id_10115(PositionRenderModule var0) {
-        return var0.id_9214();
-    }
-
-    private static int id_10109(float var0) {
-        return Math.round(var0);
-    }
-
-    private static Cls_349 id_10126(Cls_208 var0) {
-        return var0.id_0337();
     }
 
     public boolean id_10118() {
@@ -711,13 +609,5 @@ public class PositionRenderModule extends ModuleBase {
 
     public boolean id_8582() {
         return this.id_2380.id_0343() == this.id_10062;
-    }
-
-    private static int id_10116() {
-        return Cls_834.id_0661();
-    }
-
-    private static String[] twbj8xq6(String var0) {
-        return var0.split("\u0004\u000e", -1);
     }
 }

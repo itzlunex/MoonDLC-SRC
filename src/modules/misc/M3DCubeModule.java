@@ -183,26 +183,12 @@ public class M3DCubeModule extends ModuleBase {
         return this.id_7812.id_0179();
     }
 
-    private static String id_7830(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 2019421510) + var2 ^ var5 * 1766869021) ^ id_7820) + PacketLoggerModule);
-        }
-
-        return new String(var4);
-    }
-
     public static M3DCubeModule id_7831() {
         return id_7809;
     }
 
     private static int id_7823(int var0, float var1) {
-        int var2 = Math.clamp((int)(var1 * 255.0F), 0, id_4974(-1113307580) ^ 576857410);
+        int var2 = Math.clamp((int)(var1 * 255.0F), 0, Integer.reverse(-1113307580) ^ 576857410);
         return var2 << (24) | var0 & 16777215;
     }
 
@@ -290,10 +276,6 @@ public class M3DCubeModule extends ModuleBase {
         var2.vertex(var9, var13, var14, var15).color(var5, var6, var7, var8);
         var2.vertex(var9, var10, var11, var15).color(var5, var6, var7, var8);
         var2.vertex(var9, var10, var14, var15).color(var5, var6, var7, var8);
-    }
-
-    private static int id_4974(int var0) {
-        return Integer.reverse(var0);
     }
 
     private void id_7825(MatrixStack var1, BufferBuilder var2, Box var3, int var4) {

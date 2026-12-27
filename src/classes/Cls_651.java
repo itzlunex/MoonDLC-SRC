@@ -38,8 +38,4 @@ public class Cls_651 extends Cls_211 {
     public String id_6665() {
         return this.id_4028.id_1111() == null ? "" : this.id_4028.id_1111();
     }
-
-    private static String[] atlftgj1e2w384(String var0) {
-        return var0.split("\u0007\u0017", -1);
-    }
 }

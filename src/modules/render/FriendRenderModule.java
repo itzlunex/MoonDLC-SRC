@@ -132,7 +132,7 @@ public class FriendRenderModule extends ModuleBase {
             if ((!var1.invisible || this.id_9457.id_0179()) && !var1.spectator && var1.name != null) {
                 return var1.id != mc.player.getId()
                     ? this.id_9462(var1.name)
-                    : this.id_6203.id_0179() && mc.options.getPerspective() != Perspective.FIRST_PERSON && id_9463(this, var1.name);
+                    : this.id_6203.id_0179() && mc.options.getPerspective() != Perspective.FIRST_PERSON && this.id_9462(var1.name);
             } else {
                 return false;
             }
@@ -311,17 +311,17 @@ public class FriendRenderModule extends ModuleBase {
         float var11,
         float var12
     ) {
-        if (!id_7169()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
         var1.vertex(var2, var3, var4, var5).color(var9, var10, var11, var12);
-        id_9469(var1, var2, var6, var7, var8).color(var9, var10, var11, var12);
+        var1.vertex(var2, var6, var7, var8).color(var9, var10, var11, var12);
     }
 
     private float id_1021(float var1) {
-        return id_9470(var1, 0.0F, 1.0F);
+        return MathHelper.clamp(var1, 0.0F, 1.0F);
     }
 
     private void id_9466(Matrix4f var1, float var2, float var3, float var4, float var5, float var6) {
@@ -413,40 +413,6 @@ public class FriendRenderModule extends ModuleBase {
     }
 
     private boolean id_9462(String var1) {
-        return var1 != null && id_9472(Moondlc.getInstance()).id_0177(var1);
-    }
-
-    private static boolean id_9463(FriendRenderModule var0, String var1) {
-        return var0.id_9462(var1);
-    }
-
-    private static boolean id_7169() {
-        return Cls_834.id_0021();
-    }
-
-    private static String id_9473(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1070449228 ^ var2 ^ var5 * 2040015275 ^ id_9336, 6) ^ id_9460);
-        }
-
-        return new String(var4);
-    }
-
-    private static VertexConsumer id_9469(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static float id_9470(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static String[] id_1673(String var0) {
-        return var0.split("\u0001\u001c", -1);
-    }
-
-    private static Cls_769 id_9472(Moondlc var0) {
-        return var0.getFriendManager();
+        return var1 != null && Moondlc.getInstance().getFriendManager().id_0177(var1);
     }
 }

@@ -55,7 +55,7 @@ public class PhysicsAuditorModule extends ModuleBase {
 
     @Override
     public void nt() {
-        id_5344(this);
+        this.id_5346();
         this.id_5345("§aEnabled§f. Polar Enterprise ML, Kinematics, Protocol & Statistical Auditing active.");
     }
 
@@ -269,10 +269,10 @@ public class PhysicsAuditorModule extends ModuleBase {
         if (!Cls_834.id_0025()) {
             this.id_5336 = false;
             this.TracersModule.id_5357();
-            id_5358(this.id_5332);
+            this.id_5332.id_5371();
             this.id_0830.id_3333();
-            id_5359(this.id_0072);
-            id_5360(this.id_5333);
+            this.id_0072.id_5372();
+            this.id_5333.id_5211();
             this.id_5334.id_5361();
             this.id_5337.clear();
             this.id_5338.clear();
@@ -283,20 +283,20 @@ public class PhysicsAuditorModule extends ModuleBase {
     }
 
     private LivingEntity Cls_587() {
-        AuraModule var1 = id_5362();
+        AuraModule var1 = AuraModule.id_4217();
         return var1 != null && var1.id_0007() ? var1.id_4673() : null;
     }
 
     private void id_5351(List<Cls_640> var1) {
         if (var1 != null && !var1.isEmpty()) {
-            float var2 = Cls_275(this.id_5331);
+            float var2 = this.id_5331.id_1840();
 
             for (Cls_640 var4 : var1) {
                 String var5 = var4.id_5363();
-                float var6 = this.id_5337.getOrDefault(var5, 0.0F) + id_5364(var4);
+                float var6 = this.id_5337.getOrDefault(var5, 0.0F) + var4.id_5370();
                 this.id_5337.put(var5, var6);
                 if (var6 >= var2) {
-                    id_5365(this, var4, var6);
+                    this.id_4046(var4, var6);
                 }
             }
         }
@@ -304,13 +304,13 @@ public class PhysicsAuditorModule extends ModuleBase {
 
     private void id_5345(String var1) {
         if (mc.player != null) {
-            mc.player.sendMessage(id_5366("§8[§6PhysicsAuditor§8] §f" + var1), false);
+            mc.player.sendMessage(Text.literal("§8[§6PhysicsAuditor§8] §f" + var1), false);
         }
     }
 
     private void id_4046(Cls_640 var1, float var2) {
         if (!Cls_834.id_0021()) {
-            id_5367();
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -320,8 +320,8 @@ public class PhysicsAuditorModule extends ModuleBase {
         if (var6 == null || var3 - var6 >= (1400L)) {
             this.id_5338.put(var5, var3);
             if (this.id_5328.id_0179() && mc.player != null) {
-                String var7 = id_5368(var1, this.id_5330.id_0179());
-                id_3718(mc.player, Text.literal(var7), false);
+                String var7 = var1.id_5373(this.id_5330.id_0179());
+                mc.player.sendMessage(Text.literal(var7), false);
             }
 
             if (this.id_0236.id_0179() && mc.player != null && mc.world != null) {
@@ -330,7 +330,7 @@ public class PhysicsAuditorModule extends ModuleBase {
                         mc.player,
                         mc.player.getX(),
                         mc.player.getY(),
-                        id_5369(mc.player),
+                        mc.player.getZ(),
                         (SoundEvent)SoundEvents.BLOCK_NOTE_BLOCK_PLING.value(),
                         SoundCategory.PLAYERS,
                         0.7F,
@@ -338,14 +338,6 @@ public class PhysicsAuditorModule extends ModuleBase {
                     );
             }
         }
-    }
-
-    private static float Cls_275(Cls_366 var0) {
-        return var0.id_1840();
-    }
-
-    private static float id_5364(Cls_640 var0) {
-        return var0.id_5370();
     }
 
     private static boolean id_5349(Entry var0) {
@@ -356,76 +348,5 @@ public class PhysicsAuditorModule extends ModuleBase {
 
         var0.setValue(var1);
         return false;
-    }
-
-    private static void id_5365(PhysicsAuditorModule var0, Cls_640 var1, float var2) {
-        var0.id_4046(var1, var2);
-    }
-
-    private static void id_5367() {
-        Cls_834.id_0022();
-    }
-
-    private static void id_5358(Cls_655 var0) {
-        var0.id_5371();
-    }
-
-    private static void id_5360(Cls_262 var0) {
-        var0.id_5211();
-    }
-
-    private static AuraModule id_5362() {
-        return AuraModule.id_4217();
-    }
-
-    private static String id_2605(String var0, int var1, int var2, int var3) {
-        return Cls_095(var0, var1, var2, var3);
-    }
-
-    private static void id_5359(Cls_814 var0) {
-        var0.id_5372();
-    }
-
-    private static void id_5344(PhysicsAuditorModule var0) {
-        var0.id_5346();
-    }
-
-    private static String Cls_095(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 544403546) + var2 ^ var5 * -179144779) ^ id_5342) + id_5343);
-        }
-
-        return new String(var4);
-    }
-
-    private static double id_5369(ClientPlayerEntity var0) {
-        return var0.getZ();
-    }
-
-    private static String id_5368(Cls_640 var0, boolean var1) {
-        return var0.id_5373(var1);
-    }
-
-    private static MutableText id_5366(String var0) {
-        return Text.literal(var0);
-    }
-
-    private static void id_3718(ClientPlayerEntity var0, Text var1, boolean var2) {
-        var0.sendMessage(var1, var2);
-    }
-
-    private static String[] sxt7msv1cd2z(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

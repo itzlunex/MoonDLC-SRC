@@ -20,16 +20,6 @@ public class NoWebModule extends ModuleBase {
         id_4993 = this;
     }
 
-    private static String id_4998(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1768375719) + var5 ^ id_0019, 19) ^ var2 + id_3307);
-        }
-
-        return new String(var4);
-    }
-
     private void id_4995(Cls_024 var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -64,27 +54,6 @@ public class NoWebModule extends ModuleBase {
         }
     }
 
-    private static boolean id_5000(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static String[] id_5002(String var0) {
-        return var0.split("\u0006\u000e", -1);
-    }
-
-    private static String[] ih2o647fk(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private boolean id_3037() {
         int var5 = !this.id_2222.id_0328() ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
@@ -99,7 +68,7 @@ public class NoWebModule extends ModuleBase {
     }
 
     public boolean id_4999() {
-        return id_5000(this.id_4990);
+        return this.id_4990.id_0328();
     }
 
     public boolean id_5005() {

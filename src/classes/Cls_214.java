@@ -56,19 +56,6 @@ public class Cls_214 extends Cls_241 implements Cls_527 {
         return this;
     }
 
-    private static String[] i83ztqb5hp(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void ESPModule(boolean var1) {
         this.id_4415(var1);
     }

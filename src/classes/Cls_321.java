@@ -160,8 +160,4 @@ public class Cls_321 {
             return "";
         }
     }
-
-    private static String[] tencmqptg0zi(String var0) {
-        return var0.split("\u0004\u0015", -1);
-    }
 }

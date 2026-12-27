@@ -81,30 +81,12 @@ public class TracersModule extends ModuleBase {
     public void nc() {
     }
 
-    private static String id_6446(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 293397094 ^ var2 ^ var5 * 392066273 ^ id_6441, 20) ^ id_6442);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_1428(Color var0) {
-        return var0.getAlpha();
-    }
-
-    private static VertexConsumer Cls_575(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
     private boolean id_6449(LivingEntity var1) {
         if (var1 instanceof PlayerEntity var2) {
             if (!this.id_6433.id_0179()) {
                 return false;
             } else {
-                return id_6450(Moondlc.getInstance().getFriendManager(), var2.getName().getString()) && !id_6451(this.id_5339) ? false : !id_6452(var2);
+                return Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString()) && !this.id_5339.id_0179() ? false : !var2.isSpectator();
             }
         } else {
             return this.id_6434.id_0179() && var1 instanceof MobEntity;
@@ -166,11 +148,11 @@ public class TracersModule extends ModuleBase {
         Vector3f var6 = this.id_6456(
             (float)(var4.x - var3.x), (float)(var4.y - var3.y), (float)(var4.z - var3.z)
         );
-        Cls_575(var1, var2.getPositionMatrix(), (float)var3.x, (float)var3.y, (float)var3.z)
-            .color(var5.getRed(), var5.getGreen(), var5.getBlue(), id_1428(var5))
+        var1.vertex(var2.getPositionMatrix(), (float)var3.x, (float)var3.y, (float)var3.z)
+            .color(var5.getRed(), var5.getGreen(), var5.getBlue(), var5.getAlpha())
             .normal(var2, var6.x, var6.y, var6.z);
         var1.vertex(var2.getPositionMatrix(), (float)var4.x, (float)var4.y, (float)var4.z)
-            .color(var5.getRed(), var5.getGreen(), id_6457(var5), id_6458(var5))
+            .color(var5.getRed(), var5.getGreen(), var5.getBlue(), var5.getAlpha())
             .normal(var2, var6.x, var6.y, var6.z);
     }
 
@@ -180,7 +162,7 @@ public class TracersModule extends ModuleBase {
             throw null;
         } else {
             return var1 instanceof PlayerEntity var2
-                ? new Color((id_5451(id_6459()).id_0177(id_6460(var2).getString()) ? this.id_6438.id_0337() : id_6461(this.id_4983)).Cls_623(), true)
+                ? new Color((Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString()) ? this.id_6438.id_0337() : this.id_4983.id_0337()).Cls_623(), true)
                 : new Color(this.id_5927.id_0337().Cls_623(), true);
         }
     }
@@ -193,7 +175,7 @@ public class TracersModule extends ModuleBase {
         float var4 = 0.0F;
         Vector3f var5 = null;
 
-        var4 = id_6464(var1 * var1 + var2 * var2 + var3 * var3);
+        var4 = MathHelper.sqrt(var1 * var1 + var2 * var2 + var3 * var3);
         if (var4 <= 1.0E-4F) {
             var5 = new Vector3f(0.0F, 1.0F, 0.0F);
         } else {
@@ -201,62 +183,5 @@ public class TracersModule extends ModuleBase {
         }
 
         return var5;
-    }
-
-    private static boolean id_6452(PlayerEntity var0) {
-        return var0.isSpectator();
-    }
-
-    private static Text id_6460(PlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static int id_6458(Color var0) {
-        return var0.getAlpha();
-    }
-
-    private static Moondlc id_6459() {
-        return Moondlc.getInstance();
-    }
-
-    private static Cls_349 id_6461(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int id_6457(Color var0) {
-        return var0.getBlue();
-    }
-
-    private static Cls_769 id_5451(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static String[] id_6448(String var0) {
-        return var0.split("\b\u000e", -1);
-    }
-
-    private static String[] nnu4uv9f0(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_6450(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
-    private static float id_6464(float var0) {
-        return MathHelper.sqrt(var0);
-    }
-
-    private static boolean id_6451(Cls_214 var0) {
-        return var0.id_0179();
     }
 }

@@ -23,10 +23,6 @@ public class Cls_727 implements Cls_255<Cls_024> {
         return 100;
     }
 
-    private static boolean id_4652(MinecraftClient var0, BlockPos var1) {
-        return var0.world.getBlockState(var1).isReplaceable();
-    }
-
     public void onEvent(Cls_024 var1) {
         MinecraftClient var2 = MinecraftClient.getInstance();
         this.id_9970.id_4317 = false;
@@ -42,8 +38,8 @@ public class Cls_727 implements Cls_255<Cls_024> {
                     ArrayList<BlockPos> var6 = new ArrayList<>();
                     ArrayList<BlockPos> var7 = new ArrayList<>();
                     this.id_9970.id_9826(var5, var6, var7);
-                    List<BlockPos> var8 = var6.stream().distinct().filter(varP -> id_10652(var2, varP)).collect(Collectors.toList());
-                    List<BlockPos> var9 = var7.stream().distinct().filter(varP -> id_4652(var2, varP)).collect(Collectors.toList());
+                    List<BlockPos> var8 = var6.stream().distinct().filter(varP -> var2.world.getBlockState(varP).isReplaceable()).collect(Collectors.toList());
+                    List<BlockPos> var9 = var7.stream().distinct().filter(varP -> var2.world.getBlockState(varP).isReplaceable()).collect(Collectors.toList());
                     var8 = this.id_9970.id_9827(var5, var8);
                     var9 = this.id_9970.id_9827(var5, var9);
                     if (!var8.isEmpty() || !var9.isEmpty()) {
@@ -70,22 +66,5 @@ public class Cls_727 implements Cls_255<Cls_024> {
                 }
             }
         }
-    }
-
-    private static boolean id_10652(MinecraftClient var0, BlockPos var1) {
-        return var0.world.getBlockState(var1).isReplaceable();
-    }
-
-    private static String[] t4ey8gs92akh(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

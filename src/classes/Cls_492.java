@@ -17,19 +17,6 @@ public abstract class Cls_492 implements Cls_595 {
         this(0.0F, 0.0F, 0.0F, 0.0F);
     }
 
-    private static String[] sapmhj9otroeq(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void id_2012(double var1, double var3, Cls_669 var5) {
     }
 

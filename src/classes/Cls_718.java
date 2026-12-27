@@ -20,7 +20,7 @@ public final class Cls_718 implements Cls_288 {
 
     @Override
     public void Cls_787(LivingEntity var1) {
-        id_10615(this);
+        this.id_0401();
     }
 
     @Override
@@ -74,17 +74,9 @@ public final class Cls_718 implements Cls_288 {
         }
     }
 
-    private static int Cls_771(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     @Override
     public float id_0417() {
-        return id_10621(
-            id_10622(this.id_10613) * 0.55F,
-            Float.intBitsToFloat(id_9633(-1701007102) ^ 866649),
-            12.0F
-        );
+        return MathHelper.clamp(this.id_10613.id_4197() * 0.55F, Float.intBitsToFloat(Integer.reverse(-1701007102) ^ 866649), 12.0F);
     }
 
     private void id_3768(Cls_772 var1) {
@@ -172,7 +164,7 @@ public final class Cls_718 implements Cls_288 {
         if (Float.isFinite(var0)) {
             var3 = Math.min(var2, Math.abs(var1) * 1.35F + 1.25F);
             var4 = MathHelper.clamp(var0, -var3, var3);
-            if (id_3154(var1) > 2.0F) {
+            if (Math.abs(var1) > 2.0F) {
                 if (Math.signum(var4) != Math.signum(var1)) {
                     var4 *= 0.15F;
                 }
@@ -199,38 +191,10 @@ public final class Cls_718 implements Cls_288 {
         }
 
         if (Math.abs(var1) < 0.05F) {
-            return MathHelper.clamp(var0, -0.35F, Float.intBitsToFloat(Cls_771(-1288490178, 24)));
+            return MathHelper.clamp(var0, -0.35F, Float.intBitsToFloat(Integer.rotateLeft(-1288490178, 24)));
         }
 
         float var2 = var1 - var0;
-        return Math.abs(var2) > Math.abs(var1) + 1.0F ? id_10623(var0, -Math.abs(var1), Math.abs(var1)) : var0;
-    }
-
-    private static float id_3154(float var0) {
-        return Math.abs(var0);
-    }
-
-    private static String[] id_10620(String var0) {
-        return var0.split("\u0005\u0014", -1);
-    }
-
-    private static float id_10622(Cls_209 var0) {
-        return var0.id_4197();
-    }
-
-    private static float id_10621(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static int id_9633(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_10615(Cls_718 var0) {
-        var0.id_0401();
-    }
-
-    private static float id_10623(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
+        return Math.abs(var2) > Math.abs(var1) + 1.0F ? MathHelper.clamp(var0, -Math.abs(var1), Math.abs(var1)) : var0;
     }
 }

@@ -59,7 +59,7 @@ public class CustomFogModule extends ModuleBase {
     }
 
     public boolean id_6101(Object var1) {
-        return id_3576(this);
+        return this.id_0007();
     }
 
     public Cls_214 Cls_761() {
@@ -76,27 +76,5 @@ public class CustomFogModule extends ModuleBase {
 
     public Cls_528 id_7447() {
         return this.id_7436;
-    }
-
-    private static String[] id_7448(String var0) {
-        return var0.split("\u0005\u0015", -1);
-    }
-
-    private static String Cls_636(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -626876499 ^ var2 ^ var5 * -1268756597 ^ id_7438, 11) ^ id_7439);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_3576(CustomFogModule var0) {
-        return var0.id_0007();
-    }
-
-    private static String[] umvqu3c5fic(String var0) {
-        return var0.split("\u0006\u001d", -1);
     }
 }

@@ -85,24 +85,12 @@ public class NametagsModule extends ModuleBase {
         return this.id_6204.id_0524("Enchants");
     }
 
-    private static boolean id_3466(Cls_019 var0, String var1) {
-        return var0.id_0524(var1);
-    }
-
     public float id_6797() {
         return this.id_10431.id_0175();
     }
 
-    private static boolean id_10439(Cls_019 var0, String var1) {
-        return var0.id_0524(var1);
-    }
-
     public Color Cls_744() {
-        return new Color(id_10440(Cls_219(this.id_7807)), true);
-    }
-
-    private static float id_10194(Cls_366 var0) {
-        return var0.id_0175();
+        return new Color(this.id_7807.id_0337().Cls_623(), true);
     }
 
     public boolean id_2108() {
@@ -120,10 +108,6 @@ public class NametagsModule extends ModuleBase {
         } else {
             return false;
         }
-    }
-
-    private static String id_8089(String var0, int var1, int var2, int var3) {
-        return id_9599(var0, var1, var2, var3);
     }
 
     public static NametagsModule id_10443() {
@@ -157,7 +141,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public boolean id_6871(PlayerEntity var1) {
-        return id_10444(Moondlc.getInstance()).id_0177(var1.getGameProfile().getName());
+        return Moondlc.getInstance().getFriendManager().id_0177(var1.getGameProfile().getName());
     }
 
     private void id_10436(Cls_563 var1) {
@@ -179,16 +163,16 @@ public class NametagsModule extends ModuleBase {
             throw null;
         }
 
-        var1 = id_2053(this.id_6204, "Health");
+        var1 = this.id_6204.id_0524("Health");
         return var1;
     }
 
     public boolean id_6816() {
-        return this.id_6204.id_0524(id_9599("狝썞ᆧ柳", id_10446(-287822851, 12), 816038077, -1661213254));
+        return this.id_6204.id_0524(id_9599("狝썞ᆧ柳", Integer.rotateLeft(-287822851, 12), 816038077, -1661213254));
     }
 
     public boolean id_0476() {
-        return id_7055(this.id_6204, id_9599("巄\uec4b㺯䣯魅▪矺虔킏拺", id_10447(-1419644322) ^ -195294854, 302825522, 2034045878));
+        return this.id_6204.id_0524(id_9599("巄\uec4b㺯䣯魅▪矺虔킏拺", Integer.reverse(-1419644322) ^ -195294854, 302825522, 2034045878));
     }
 
     public boolean id_1524() {
@@ -208,7 +192,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public boolean id_6843() {
-        return id_3466(this.id_6204, "Special Item");
+        return this.id_6204.id_0524("Special Item");
     }
 
     public boolean id_6872() {
@@ -216,7 +200,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public boolean id_6829() {
-        char var5 = id_10448(this.id_6204, id_9599("邠ℿ\uf3d5薋嘡", id_10449(1382175935) ^ -614364451, -284258133, 524165088)) ? '\1' : '\0';
+        char var5 = this.id_6204.id_0524(id_9599("邠ℿ\uf3d5薋嘡", Integer.reverse(1382175935) ^ -614364451, -284258133, 524165088)) ? '\1' : '\0';
         if (Cls_834.id_0661() == 0) {
             var5 ^= '\u813E';
         }
@@ -229,7 +213,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public boolean id_5996() {
-        return id_10439(this.id_6204, "Ping");
+        return this.id_6204.id_0524("Ping");
     }
 
     public List id_10450() {
@@ -237,7 +221,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public float id_6858() {
-        return id_10194(this.id_10430);
+        return this.id_10430.id_0175();
     }
 
     public Color id_6864() {
@@ -253,23 +237,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public Color id_6873() {
-        return new Color(id_6238(this.id_10435.id_0337()), true);
-    }
-
-    private static int id_6238(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static Cls_769 id_10444(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static boolean id_7055(Cls_019 var0, String var1) {
-        return var0.id_0524(var1);
-    }
-
-    private static boolean id_10448(Cls_019 var0, String var1) {
-        return var0.id_0524(var1);
+        return new Color(this.id_10435.id_0337().Cls_623(), true);
     }
 
     private static String id_9599(String var0, int var1, int var2, int var3) {
@@ -280,45 +248,5 @@ public class NametagsModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static int id_10449(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static boolean id_2053(Cls_019 var0, String var1) {
-        return var0.id_0524(var1);
-    }
-
-    private static Cls_349 Cls_219(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int id_10440(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static int id_10447(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_9194(String var0, int var1, int var2, int var3) {
-        return id_9599(var0, var1, var2, var3);
-    }
-
-    private static String[] id_10442(String var0) {
-        return var0.split("\u0001\u0017", -1);
-    }
-
-    private static int id_10446(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_10451(String var0, int var1, int var2, int var3) {
-        return id_9599(var0, var1, var2, var3);
-    }
-
-    private static String[] cybx9hfzb37(String var0) {
-        return var0.split("\u0007\u001b", -1);
     }
 }

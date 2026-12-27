@@ -34,18 +34,13 @@ public enum Cls_163 {
 
     private void saveConfig(String var1) {
         if (var1 != null) {
-            qsl4fwgc(Cls_067.id_0873(), var1);
+            Cls_067.id_0873().id_1240(var1);
             id_0847.id_0848(
                 Text.of(
-                    owe27chaxo2t66(
-                        "commands.co"
+                    Cls_681.id_3153("commands.co"
                             .concat(
-                                i5zkgpza0yo2u(
-                                    "꓂ꕟ\uabefꩴ껖꼶꦳\ua8c9뭡맵", 508288437, 357563535, xtqtn44ba1(-2117909842, 28)
-                                )
-                            ),
-                        new Object[]{var1}
-                    )
+                                s7708ceiw("꓂ꕟ\uabefꩴ껖꼶꦳\ua8c9뭡맵", 508288437, 357563535, Integer.rotateLeft(-2117909842, 28))
+                            ), new Object[]{var1})
                 )
             );
         }
@@ -94,14 +89,6 @@ public enum Cls_163 {
         return Arrays.stream(values()).map(Cls_163::deobf_lambda_allNames_5).collect(Collectors.toList());
     }
 
-    private static int xtqtn44ba1(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String[] smcfxmgk(String var0) {
-        return var0.split("\u0004\u0013", -1);
-    }
-
     private static String s7708ceiw(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -110,31 +97,6 @@ public enum Cls_163 {
         }
 
         return new String(var4);
-    }
-
-    private static void qsl4fwgc(Cls_067 var0, String var1) {
-        var0.id_1240(var1);
-    }
-
-    private static String i5zkgpza0yo2u(String var0, int var1, int var2, int var3) {
-        return s7708ceiw(var0, var1, var2, var3);
-    }
-
-    private static String[] ms0aa5h7q0qzbd(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Enum cmnxpb5q7hhe(Class var0, String var1) {
-        return Enum.valueOf(var0, var1);
     }
 
     private static boolean deobf_lambda_from_4(String var0, Cls_163 var1) {
@@ -154,9 +116,5 @@ public enum Cls_163 {
             case 4 -> Cls_163::deobf_lambda_createHandler_3;
             default -> throw new MatchException(null, null);
         };
-    }
-
-    private static String owe27chaxo2t66(String var0, Object[] var1) {
-        return Cls_681.id_3153(var0, var1);
     }
 }

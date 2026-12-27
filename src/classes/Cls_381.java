@@ -210,17 +210,4 @@ public enum Cls_381 {
     private static Double deobf_lambda_static_17(Double var0) {
         return var0 == 0.0 ? 0.0 : Math.pow(2.0, 10.0 * var0 - 10.0);
     }
-
-    private static String[] m9ra238wc(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 }

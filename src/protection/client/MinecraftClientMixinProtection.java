@@ -7,7 +7,7 @@ import us.movy.moondlc.Moondlc;
 
 public class MinecraftClientMixinProtection {
     public static void shutdown() {
-        uj7w77lg4zs2(Moondlc.INSTANCE);
+        Moondlc.INSTANCE.shutdown();
     }
 
     public static void init() {
@@ -19,9 +19,5 @@ public class MinecraftClientMixinProtection {
         if (!Moondlc.INSTANCE.isPanic()) {
             var0.setReturnValue(Cls_799.id_11347());
         }
-    }
-
-    private static void uj7w77lg4zs2(Moondlc var0) {
-        var0.shutdown();
     }
 }

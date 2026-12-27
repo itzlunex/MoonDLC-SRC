@@ -13,12 +13,8 @@ public final class Cls_373 {
 
     public static Color Cls_699(float var0) {
         Color var1 = Cls_217.id_1905();
-        int var2 = Math.round((86.0F + 40.0F * id_6421()) * var0);
+        int var2 = Math.round((86.0F + 40.0F * Math.max(0.0F, Math.min(1.0F, HUDModule.id_4115() / 100.0F))) * var0);
         return new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), var2);
-    }
-
-    private static float id_6421() {
-        return Math.max(0.0F, Math.min(1.0F, HUDModule.id_4115() / 100.0F));
     }
 
     public static int id_6422(float var0) {
@@ -34,7 +30,7 @@ public final class Cls_373 {
     }
 
     private static int id_0452(float var0, float var1) {
-        float var2 = 0.82F + id_6421() * 0.78F;
+        float var2 = 0.82F + Math.max(0.0F, Math.min(1.0F, HUDModule.id_4115() / 100.0F)) * 0.78F;
         return Math.round(255.0F * Math.min(0.85F, var0 * var2) * var1);
     }
 
@@ -65,7 +61,7 @@ public final class Cls_373 {
             Cls_349 var11 = Cls_312.id_2365().id_0249(51.0F * var5);
             Cls_097.id_1989(var0, var1, var2, var3, var4, var12, var10, var11);
         } else {
-            float var7 = id_6421();
+            float var7 = Math.max(0.0F, Math.min(1.0F, HUDModule.id_4115() / 100.0F));
             int var8 = HUDModule.id_1887() ? Math.round(255.0F * var5) : Math.round((82.0F + 92.0F * var7) * var5);
             int var9 = HUDModule.id_1887() ? 10 : 15;
             Cls_058.id_1192.id_1790(var0, var1, var2, var3, var4, var6, new Color(var9, var9, var9, var8));
@@ -93,7 +89,7 @@ public final class Cls_373 {
     }
 
     public static void id_1781(MatrixStack var0, float var1, float var2, float var3, float var4) {
-        Cls_058.id_1192.id_1790(var0, var1, var2, var3, 0.8F, 0.0F, new Color(255, 255, 255, Math.round((5.0F - id_6421()) * var4)));
+        Cls_058.id_1192.id_1790(var0, var1, var2, var3, 0.8F, 0.0F, new Color(255, 255, 255, Math.round((5.0F - Math.max(0.0F, Math.min(1.0F, HUDModule.id_4115() / 100.0F))) * var4)));
     }
 
     public static void id_0044(MatrixStack var0, float var1, float var2, float var3, float var4, Vector4f var5, float var6, float var7) {
@@ -122,6 +118,6 @@ public final class Cls_373 {
     }
 
     public static Color id_6423(float var0) {
-        return Cls_117.id_2408(Cls_217.id_1905(), Math.round((95.0F + 40.0F * id_6421()) * var0));
+        return Cls_117.id_2408(Cls_217.id_1905(), Math.round((95.0F + 40.0F * Math.max(0.0F, Math.min(1.0F, HUDModule.id_4115() / 100.0F))) * var0));
     }
 }

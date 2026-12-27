@@ -207,8 +207,4 @@ public class Cls_180 extends Cls_797 {
     public Cls_160 id_3560() {
         return this.id_3545;
     }
-
-    private static String[] vb9m5ixlr(String var0) {
-        return var0.split("\u0007\u0012", -1);
-    }
 }

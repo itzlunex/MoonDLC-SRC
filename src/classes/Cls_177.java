@@ -33,7 +33,7 @@ public class Cls_177 {
     }
 
     public List id_3373(Item var1) {
-        if (id_3374()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
             return this.id_3366.stream().filter(x -> Cls_177.id_3375(var1, x)).toList();
@@ -55,25 +55,12 @@ public class Cls_177 {
         return var1.id_3379(var0);
     }
 
-    private static String[] id_0392(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private static boolean id_3368(Item var0, Cls_500 var1) {
         return var1.Cls_539(var0);
     }
 
     public Cls_500 id_3380() {
-        return (Cls_500)id_0959(this.id_3366.stream().filter(Cls_500::id_3381).findFirst(), null);
+        return (Cls_500)this.id_3366.stream().filter(Cls_500::id_3381).findFirst().orElse(null);
     }
 
     private static boolean CometsModule(Predicate var0, Cls_500 var1) {
@@ -81,7 +68,7 @@ public class Cls_177 {
     }
 
     public Cls_500 id_3383(Predicate var1) {
-        return (Cls_500)id_3384(this.id_3366.stream().filter(x -> Cls_177.CometsModule(var1, x)).findFirst(), null);
+        return (Cls_500)this.id_3366.stream().filter(x -> Cls_177.CometsModule(var1, x)).findFirst().orElse(null);
     }
 
     private static boolean id_3375(Item var0, Cls_500 var1) {
@@ -92,20 +79,8 @@ public class Cls_177 {
         return this.id_3366.stream().filter(x -> Cls_177.id_3378(var1, x)).toList();
     }
 
-    private static Object id_3384(Optional var0, Object var1) {
-        return var0.orElse(var1);
-    }
-
-    private static String[] tk2o1xjt4(String var0) {
-        return var0.split("\u0007\u001d", -1);
-    }
-
     private static boolean id_3386(Item var0, Cls_500 var1) {
         return var1.Cls_539(var0);
-    }
-
-    private static Object id_0959(Optional var0, Object var1) {
-        return var0.orElse(var1);
     }
 
     public int id_3387(Item var1) {
@@ -114,10 +89,6 @@ public class Cls_177 {
 
     public boolean id_3388(Item var1) {
         return this.id_3366.stream().anyMatch(x -> Cls_177.id_3372(var1, x));
-    }
-
-    private static boolean id_3374() {
-        return Cls_834.id_0025();
     }
 
     public Cls_177 id_3389(Cls_500 var1) {

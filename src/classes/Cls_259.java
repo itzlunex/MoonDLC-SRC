@@ -195,10 +195,6 @@ public class Cls_259 {
         return this.id_5169()[1];
     }
 
-    private static String[] snz04y4eg6r2(String var0) {
-        return var0.split("\u0005\u001f", -1);
-    }
-
     public Cls_259 id_5177(float var1) {
         return new Cls_259(this.id_5158, this.id_5159, this.id_3131, (int)var1);
     }

@@ -49,7 +49,7 @@ public class NoSlowModule extends ModuleBase {
     }
 
     public boolean Cls_729() {
-        int var5 = id_9997(this) && !this.id_8054.id_0328() && mc.player != null && mc.player.isUsingItem() && !id_9998(mc.player) && this.Cls_650() ? 1 : 0;
+        int var5 = this.id_0007() && !this.id_8054.id_0328() && mc.player != null && mc.player.isUsingItem() && !mc.player.isTouchingWater() && this.Cls_650() ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var5 ^= 31700;
         }
@@ -79,40 +79,18 @@ public class NoSlowModule extends ModuleBase {
     // $VF: Unable to simplify switch on enum
     // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
     private boolean Cls_650() {
-        if (mc.player != null && Cls_307(mc.player)) {
-            UseAction var1 = id_7440(mc.player).getUseAction();
+        if (mc.player != null && mc.player.isUsingItem()) {
+            UseAction var1 = mc.player.getActiveItem().getUseAction();
 
             return switch (var1.ordinal()) {
                 case 1, 2 -> this.id_2603.id_0179();
                 case 3 -> this.id_4074.id_0179();
-                case 4, 5, 6, 7, 8, 9 -> id_3203(this.id_0738);
+                case 4, 5, 6, 7, 8, 9 -> this.id_0738.id_0179();
                 default -> false;
             };
         } else {
             return false;
         }
-    }
-
-    private static String id_10001(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1014815644) + var2 ^ var5 * -932144953) ^ id_4401) + id_9994);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_3203(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean Cls_307(ClientPlayerEntity var0) {
-        return var0.isUsingItem();
-    }
-
-    private static ItemStack id_7440(ClientPlayerEntity var0) {
-        return var0.getActiveItem();
     }
 
     private void id_4722() {
@@ -123,17 +101,5 @@ public class NoSlowModule extends ModuleBase {
 
         this.Cls_659 = 0;
         this.id_0329 = false;
-    }
-
-    private static String[] id_9999(String var0) {
-        return var0.split("\u0007\u0015", -1);
-    }
-
-    private static boolean id_9998(ClientPlayerEntity var0) {
-        return var0.isTouchingWater();
-    }
-
-    private static boolean id_9997(NoSlowModule var0) {
-        return var0.id_0007();
     }
 }

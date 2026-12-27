@@ -330,10 +330,6 @@ public class Cls_231 extends Cls_248 {
         Cls_133.id_1797().id_1798();
     }
 
-    private static String[] rg5gvozw(String var0) {
-        return var0.split("\u0005\u001a", -1);
-    }
-
     private void id_4776(MatrixStack var1, float var2, float var3, float var4, float var5) {
         Cls_373.id_4282(var1, var2, var3, var4, var4, 1.0F, 5.0F);
         Cls_373.Cls_550(var1, var2, var3, var4, var4, 5.0F, 0.18F, 1.0F);

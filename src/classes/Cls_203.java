@@ -15,75 +15,6 @@ public class Cls_203 {
     private static final int id_4045 = -2132262032;
     private static final int Cls_127 = -731674577;
 
-    private static String[] id_3393(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_4049(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static String id_2622(String var0, int var1, int var2, int var3) {
-        return id_4050(var0, var1, var2, var3);
-    }
-
-    private static Cls_214 id_4051(ProtectModule var0) {
-        return var0.id_1099();
-    }
-
-    private static String id_4052(String var0, int var1, int var2, int var3) {
-        return id_4050(var0, var1, var2, var3);
-    }
-
-    private static boolean id_4053(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static String id_4055(Session var0) {
-        return var0.getUsername();
-    }
-
-    private static String id_4056(String var0, int var1, int var2, int var3) {
-        return id_4050(var0, var1, var2, var3);
-    }
-
-    private static String[] je6819u4(String var0) {
-        return var0.split("\u0001\u0012", -1);
-    }
-
-    private static String id_4057(String var0, int var1, int var2, int var3) {
-        return id_4050(var0, var1, var2, var3);
-    }
-
-    private static boolean id_4058(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean id_4059(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static ProtectModule id_4060() {
-        return ProtectModule.id_1095();
-    }
-
-    private static int id_4061(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_4062(String var0, int var1, int var2, int var3) {
-        return id_4050(var0, var1, var2, var3);
-    }
-
     public static Text id_3123(Text var0, String var1, String var2) {
         if (var0 != null && var1 != null && var2 != null) {
             MutableText var3 = Text.empty().setStyle(var0.getStyle());
@@ -156,34 +87,34 @@ public class Cls_203 {
             throw null;
         }
 
-        ProtectModule var1 = id_4060();
+        ProtectModule var1 = ProtectModule.id_1095();
         if (var1 == null) {
             return var0;
         }
 
         String var2 = var0;
         if (var1.id_0007()) {
-            if (id_4059(id_3986(var1))) {
+            if (var1.id_1098().id_0179()) {
                 if (MinecraftClient.getInstance().getSession() != null && MinecraftClient.getInstance().getSession().getUsername() != null) {
-                    var2 = var2.replace(id_4055(MinecraftClient.getInstance().getSession()), var1.Cls_557());
+                    var2 = var2.replace(MinecraftClient.getInstance().getSession().getUsername(), var1.Cls_557());
                 }
 
-                if (id_4058(id_4065(var1))) {
+                if (var1.id_1102().id_0179()) {
                     for (String var4 : Cls_048(Cls_277.id_0149())) {
-                        var2 = id_4066(var2, var4, var1.id_1100(var4));
+                        var2 = var2.replace(var4, var1.id_1100(var4));
                     }
                 }
             }
 
-            if (id_4051(var1).id_0179()) {
+            if (var1.id_1099().id_0179()) {
                 String var8 = var2.toLowerCase();
-                if (var8.contains("fun") || id_4049(var8, "time") && !var8.contains("r")) {
+                if (var8.contains("fun") || var8.contains("time") && !var8.contains("r")) {
                     var2 = var2.replaceAll("(?i)fun", "Von").replaceAll("(?i)time", "Tam");
                 }
 
-                if (id_4053(var8, id_4050("璤轿쇻鉶ᳯ㙼槒荱", 78434927, id_4061(-2017206968, 16), -1490143304))
+                if (var8.contains(id_4050("璤轿쇻鉶ᳯ㙼槒荱", 78434927, Integer.rotateLeft(-2017206968, 16), -1490143304))
                     || var8.contains(
-                            id_4052("᷾\ue621ꢡ鎟疵弦\u0088\uea2b", 1796024283, id_4067(-940783536, 2), -1490143304)
+                            id_4050("᷾\ue621ꢡ鎟疵弦\u0088\uea2b", 1796024283, Integer.rotateLeft(-940783536, 2), -1490143304)
                         )
                         && !var8.contains("р")) {
                     var2 = var2.replaceAll("(?i)fun", "Вон").replaceAll("(?i)time", "Там");
@@ -196,14 +127,6 @@ public class Cls_203 {
 
     private static List<String> Cls_048(Cls_277 var0) {
         return var0.id_4068();
-    }
-
-    private static Cls_214 id_4065(ProtectModule var0) {
-        return var0.id_1102();
-    }
-
-    private static String id_4066(String var0, CharSequence var1, CharSequence var2) {
-        return var0.replace(var1, var2);
     }
 
     private static String id_4050(String var0, int var1, int var2, int var3) {
@@ -435,18 +358,6 @@ public class Cls_203 {
         }
 
         return var0;
-    }
-
-    private static Cls_214 id_3986(ProtectModule var0) {
-        return var0.id_1098();
-    }
-
-    private static int id_4067(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_2863(String var0, int var1, int var2, int var3) {
-        return id_4050(var0, var1, var2, var3);
     }
 
     private static void id_4063(MutableText var0, Text var1, String var2, String var3) {

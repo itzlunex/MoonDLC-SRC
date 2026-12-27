@@ -86,10 +86,6 @@ public class Cls_036 extends RenderLayer {
         return var2;
     }
 
-    private static String[] rujev8drgiqsjw(String var0) {
-        return var0.split("\u0001\u000f", -1);
-    }
-
     private static RenderLayer deobf_lambda_getChamsThroughWalls_2(Identifier var0) {
         return RenderLayer.of(
             "chams_through_walls",

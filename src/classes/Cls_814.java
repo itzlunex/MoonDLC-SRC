@@ -34,18 +34,6 @@ public class Cls_814 {
     private static final int id_6008 = 663611260;
     private static final int id_11526 = -1753365580;
 
-    private static boolean id_6057(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_4935(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static String id_4566(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
     public List id_5354(MinecraftClient var1, Packet var2, String var3) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -62,24 +50,24 @@ public class Cls_814 {
             } else if (var2 instanceof PlayerInteractEntityC2SPacket) {
                 this.id_3596++;
                 long var6 = System.currentTimeMillis();
-                if (!this.id_10925 && id_6057(var3, "Polar Enterprise")) {
+                if (!this.id_10925 && var3.equals("Polar Enterprise")) {
                     var4.add(
                         new Cls_640(
                             id_1775.id_4849,
                             "POLAR-"
                                 .concat(
-                                    id_8587("坫漩id_11529\u0e6c㘒ⷊ앿", 1066250531, HitSoundModule(1043214937) ^ 554772678, -1475421218)
+                                    id_8587("坫漩id_11529\u0e6c㘒ⷊ앿", 1066250531, Integer.reverse(1043214937) ^ 554772678, -1475421218)
                                 ),
-                            id_8587("ᲱⓌ䴲ׁ㷗♍캏웱\udf5dꞯ述졚㣭ᤫॷবᨐ㩭쫌ଡ଼㭅寓", 999373737, MenuModule(2139475524) ^ -1404058628, -1475421218)
+                            id_8587("ᲱⓌ䴲ׁ㷗♍캏웱\udf5dꞯ述졚㣭ᤫॷবᨐ㩭쫌ଡ଼㭅寓", 999373737, Integer.reverse(2139475524) ^ -1404058628, -1475421218)
                                 .concat(
                                     id_8587(
                                         "郃ꂔ텳쇙\uf1e4\ue22c㋈ʵግ揵叾䰣듥鵄\uf52e跸附븦嚉体",
                                         -1496907999,
                                         52842025,
-                                        id_11530(661336923) ^ 1925319994
+                                        Integer.reverse(661336923) ^ 1925319994
                                     )
                                 ),
-                            Float.intBitsToFloat(id_11531(-590558001, 26)),
+                            Float.intBitsToFloat(Integer.rotateLeft(-590558001, 26)),
                             "Attack packet sent before movement/rotation packet in the same tick",
                             0.0,
                             0.0,
@@ -93,15 +81,10 @@ public class Cls_814 {
                         new Cls_640(
                             id_1775.id_4849,
                             "POLAR-ORDER-B",
-                            id_11532("Duplicate Attack Packets in", " Single Tick"),
+                            "Duplicate Attack Packets in".concat(" Single Tick"),
                             0.99F,
                             String.format(
-                                id_7067(
-                                    "囎ẹ睔濲垛ᰭ\uf4f5쳚핦鷈뗕ꈷ勉ꍴ댌쏀큺\u0007\uf0b9\ue136턏憹繂䛡꺶蝈뿶꟎챞꓾볙䔣涋և稴嫈䭨\ueb04id_11533\ud83aꠄ袭른夛䧧깔웠\udeb1\ue750",
-                                    1531297509,
-                                    id_11534(1003667426, 29),
-                                    -1475421218
-                                ),
+                                id_8587("囎ẹ睔濲垛ᰭ\uf4f5쳚핦鷈뗕ꈷ勉ꍴ댌쏀큺\u0007\uf0b9\ue136턏憹繂䛡꺶蝈뿶꟎챞꓾볙䔣涋և稴嫈䭨\ueb04id_11533\ud83aꠄ袭른夛䧧깔웠\udeb1\ue750", 1531297509, Integer.rotateLeft(1003667426, 29), -1475421218),
                                 this.id_3596
                             ),
                             this.id_3596,
@@ -125,12 +108,12 @@ public class Cls_814 {
                             }
                             break;
                         case 1727163223:
-                            if (id_2523(var12, "Lenient")) {
+                            if (var12.equals("Lenient")) {
                                 var13 = 2;
                             }
                             break;
                         case 1838807491:
-                            if (id_11535(var12, "Polar Enterprise")) {
+                            if (var12.equals("Polar Enterprise")) {
                                 var13 = 0;
                             }
                     }
@@ -152,7 +135,7 @@ public class Cls_814 {
                                     "POLAR-COMBAT-A",
                                     "Bot Pattern 8 (0ms Cooldown Reaction Delay)",
                                     var17,
-                                    String.format("Attacked immediately (%dms < %dms) upon 100%% weapon charge across %d hits", id_11537(var8), var10, this.id_9631),
+                                    String.format("Attacked immediately (%dms < %dms) upon 100%% weapon charge across %d hits", (Long)var8, var10, this.id_9631),
                                     var8,
                                     var10,
                                     "Add randomized human reaction latency (25-85ms) after weapon charge completes."
@@ -337,24 +320,8 @@ public class Cls_814 {
         }
     }
 
-    private static double id_5292(double var0, double var2, double var4) {
-        return MathHelper.clamp(var0, var2, var4);
-    }
-
-    private static boolean id_2523(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static boolean id_0611() {
-        return Cls_834.id_0021();
-    }
-
-    private static String id_10390(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
     private LivingEntity id_11538(ClientPlayerEntity var1, Vec3d var2, Vec3d var3) {
-        if (!id_6792()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -386,8 +353,8 @@ public class Cls_814 {
         double var5 = 0.0;
         double var7 = 0.0;
 
-        if (id_0611()) {
-            var3 = id_5292(var1.x, var2.minX, var2.maxX);
+        if (Cls_834.id_0021()) {
+            var3 = MathHelper.clamp(var1.x, var2.minX, var2.maxX);
             var5 = MathHelper.clamp(var1.y, var2.minY, var2.maxY);
             var7 = MathHelper.clamp(var1.z, var2.minZ, var2.maxZ);
             return var1.distanceTo(new Vec3d(var3, var5, var7));
@@ -395,54 +362,6 @@ public class Cls_814 {
 
         Cls_834.id_0022();
         throw null;
-    }
-
-    private static String id_11532(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_7067(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static String id_11542(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static boolean id_6792() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] FriendRenderModule(String var0) {
-        return var0.split("\u0005\u0016", -1);
-    }
-
-    private static String[] glxre117(String var0) {
-        return var0.split("\u0002\u000e", -1);
-    }
-
-    private static String id_11543(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static Long id_11537(long var0) {
-        return var0;
-    }
-
-    private static String id_11544(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static int HitSoundModule(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int MenuModule(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_11530(int var0) {
-        return Integer.reverse(var0);
     }
 
     private static String id_8587(String var0, int var1, int var2, int var3) {
@@ -453,25 +372,5 @@ public class Cls_814 {
         }
 
         return new String(var4);
-    }
-
-    private static int id_11534(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_11545(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static boolean id_11535(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_11546(String var0, int var1, int var2, int var3) {
-        return id_8587(var0, var1, var2, var3);
-    }
-
-    private static int id_11531(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 }

@@ -8,10 +8,6 @@ public class Cls_117 {
         return id_2398(var0, var1, 1.0F);
     }
 
-    private static String[] mva54x5dbze(String var0) {
-        return var0.split("\u0002\u0013", -1);
-    }
-
     public static float[] id_2399(int var0) {
         int[] var1 = id_2400(var0);
         return new float[]{var1[0] / 255.0F, var1[1] / 255.0F, var1[2] / 255.0F, var1[3] / 255.0F};

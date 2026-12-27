@@ -12,8 +12,4 @@ public class Cls_261 extends Cls_384 {
     public Packet id_1704() {
         return this.Cls_291;
     }
-
-    private static String[] cl38cj1ili(String var0) {
-        return var0.split("\u0005\u001f", -1);
-    }
 }

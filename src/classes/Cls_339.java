@@ -23,7 +23,7 @@ public class Cls_339 implements Cls_412 {
     private Comparator<Entity> id_6063 = (a, b) -> 0;
 
     public boolean id_4588(Entity var1) {
-        if (!id_0617()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -33,7 +33,7 @@ public class Cls_339 implements Cls_412 {
         }
 
         if (var1 instanceof LivingEntity && var1 != mc.player) {
-            if (var1 instanceof LivingEntity var2 && id_6067(var2)) {
+            if (var1 instanceof LivingEntity var2 && var2.isDead()) {
                 return false;
             } else {
                 if (!this.id_6068(var1)) {
@@ -49,7 +49,7 @@ public class Cls_339 implements Cls_412 {
                 }
 
                 if (var1 instanceof PlayerEntity var3) {
-                    boolean var4 = id_6069(id_6070(id_4713()), id_6071(var3).getString());
+                    boolean var4 = Moondlc.getInstance().getFriendManager().id_0177(var3.getName().getString());
                     if (!this.Cls_713 && var4) {
                         return false;
                     } else {
@@ -103,7 +103,7 @@ public class Cls_339 implements Cls_412 {
 
     private boolean id_3026(PlayerEntity var1) {
         for (ItemStack var3 : var1.getAllArmorItems()) {
-            if (var3 != null && !id_6078(var3)) {
+            if (var3 != null && !var3.isEmpty()) {
                 return false;
             }
         }
@@ -119,61 +119,7 @@ public class Cls_339 implements Cls_412 {
         return this.id_6077() <= 0.0F ? true : var1.distanceTo(mc.player) <= this.id_6077();
     }
 
-    private static boolean id_0617() {
-        return Cls_834.id_0021();
-    }
-
-    private static Cls_769 id_6070(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static String[] g621gjhe3(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Text id_6071(PlayerEntity var0) {
-        return var0.getName();
-    }
-
     public Comparator id_5013() {
         return this.id_6063;
-    }
-
-    private static String[] id_6081(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_6069(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
-    private static boolean id_6078(ItemStack var0) {
-        return var0.isEmpty();
-    }
-
-    private static Moondlc id_4713() {
-        return Moondlc.getInstance();
-    }
-
-    private static boolean id_6067(LivingEntity var0) {
-        return var0.isDead();
     }
 }

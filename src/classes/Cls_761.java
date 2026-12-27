@@ -71,23 +71,11 @@ public final class Cls_761 {
         float var7 = Math.max(0.0F, (float)var3 - var6);
         float var8 = Math.max(1.0F, var5);
         float var9 = var5 <= 0.0F ? 1.0F : MathHelper.clamp(var6 / var8, 0.0F, 1.0F);
-        float var10 = var5 <= 0.0F ? 1.0F : jhbduroi8ndcgh(var7 / var8, 0.0F, 1.0F);
-        return ya4z8uqhg8h9opw(Math.min(var9, var10));
+        float var10 = var5 <= 0.0F ? 1.0F : MathHelper.clamp(var7 / var8, 0.0F, 1.0F);
+        return PositionRenderModule.id_10134(Math.min(var9, var10));
     }
 
     public long spawnTime() {
         return this.Cls_249;
-    }
-
-    private static float jhbduroi8ndcgh(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static float ya4z8uqhg8h9opw(float var0) {
-        return PositionRenderModule.id_10134(var0);
-    }
-
-    private static String[] d7sy9vib6dll9(String var0) {
-        return var0.split("\u0001\u0017", -1);
     }
 }

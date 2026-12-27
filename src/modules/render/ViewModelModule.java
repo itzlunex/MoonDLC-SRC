@@ -59,16 +59,12 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private boolean Cls_655() {
-        return id_10898(this) && mc.player != null && mc.currentScreen instanceof ChatScreen;
-    }
-
-    private static GlUniform id_0496(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
+        return this.id_0007() && mc.player != null && mc.currentScreen instanceof ChatScreen;
     }
 
     public boolean Cls_445() {
         if (!Cls_834.id_0021()) {
-            id_2991();
+            Cls_834.id_0022();
         }
 
         return this.id_0007() && this.Cls_655() && this.id_10885 != null;
@@ -78,14 +74,6 @@ public final class ViewModelModule extends ModuleBase {
         if (var1.getUniform(var2) != null) {
             var1.getUniform(var2).set(var3, var4, var5, var6);
         }
-    }
-
-    private static int id_4870(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_2973() {
-        return Cls_834.id_0021();
     }
 
     private void id_10889(Cls_538 var1) {
@@ -183,7 +171,7 @@ public final class ViewModelModule extends ModuleBase {
             Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
                 this.id_10907(var1.textureWidth, var1.textureHeight);
-                id_9185(this.id_9908, true);
+                this.id_9908.beginWrite((boolean)true);
                 var1.draw(this.id_9908.textureWidth, this.id_9908.textureHeight);
                 var1.beginWrite(true);
             }
@@ -215,15 +203,15 @@ public final class ViewModelModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        if (id_10911(this)) {
+        if (this.Cls_445()) {
             Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
                 int var2 = var1.textureWidth;
                 int var3 = var1.textureHeight;
-                id_8113(this, var2, var3);
+                this.id_10907(var2, var3);
                 this.Cls_323.beginWrite(true);
-                id_2524(var1, var2, var3);
-                id_10912(this.Cls_323, var1);
+                var1.draw(var2, var3);
+                this.Cls_323.copyDepthFrom(var1);
                 var1.beginWrite(true);
                 this.id_10902(var1, var2, var3);
             }
@@ -252,12 +240,12 @@ public final class ViewModelModule extends ModuleBase {
             this.id_9904.id_2628(0.0F);
             this.id_10882.id_2628(0.0F);
             this.id_8529.id_2628(0.0F);
-            id_10913(this.id_10108, 1.0F);
+            this.id_10108.id_2628(1.0F);
         } else {
             this.Cls_497.id_2628(0.0F);
             this.id_7771.id_2628(0.0F);
             this.Cls_473.id_2628(0.0F);
-            id_10914(this.id_2474, 1.0F);
+            this.id_2474.id_2628(1.0F);
         }
     }
 
@@ -278,8 +266,8 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private void id_10897() {
-        if (!id_2973()) {
-            id_10915();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         this.id_10885 = null;
@@ -297,7 +285,7 @@ public final class ViewModelModule extends ModuleBase {
 
     private void Cls_299(ShaderProgram var1, String var2, float var3) {
         if (var1.getUniform(var2) != null) {
-            id_1751(id_0496(var1, var2), var3);
+            var1.getUniform(var2).set(var3);
         }
     }
 
@@ -321,12 +309,12 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private void id_10059(SimpleFramebuffer var1) {
-        id_10916(var1.getColorAttachment());
-        GlStateManager._texParameter(3553, 10241, id_10917(155664, 28));
-        id_2027(3553, 10240, 9729);
+        GlStateManager._bindTexture(var1.getColorAttachment());
+        GlStateManager._texParameter(3553, 10241, Integer.rotateLeft(155664, 28));
+        GlStateManager._texParameter(3553, 10240, 9729);
         if (var1.getDepthAttachment() != -1) {
-            id_10026(var1.getDepthAttachment());
-            GlStateManager._texParameter(3553, id_4870(268436096, 4), 9729);
+            GlStateManager._bindTexture(var1.getDepthAttachment());
+            GlStateManager._texParameter(3553, Integer.rotateLeft(268436096, 4), 9729);
             GlStateManager._texParameter(3553, 10240, 9729);
         }
 
@@ -340,22 +328,22 @@ public final class ViewModelModule extends ModuleBase {
             var1.resize(var2, var3);
         }
 
-        id_10918(this, var1);
+        this.id_10059(var1);
         return var1;
     }
 
     private void id_10907(int var1, int var2) {
-        if (id_4551()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
-        this.Cls_323 = id_5816(this, this.Cls_323, var1, var2, true);
+        this.Cls_323 = this.id_5791(this.Cls_323, var1, var2, true);
         this.id_9908 = this.id_5791(this.id_9908, var1, var2, false);
     }
 
     private void id_10903(ShaderProgram var1, String var2, float var3, float var4) {
         if (!Cls_834.id_0021()) {
-            id_4101();
+            Cls_834.id_0022();
             throw null;
         }
 
@@ -365,12 +353,12 @@ public final class ViewModelModule extends ModuleBase {
     }
 
     private void id_7212() {
-        if (!id_10919()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        id_10920(this, this.Cls_323);
+        this.id_10921(this.Cls_323);
         this.id_10921(this.id_9908);
         this.Cls_323 = null;
         this.id_9908 = null;
@@ -390,13 +378,10 @@ public final class ViewModelModule extends ModuleBase {
         Cls_366 var3 = null;
 
         if (!Cls_834.id_0021()) {
-            id_10922();
+            Cls_834.id_0022();
         }
 
-        var3 = Cls_458(
-                id_10923(new Cls_366(this, var1, ViewModelModule::id_2076), -3.5F),
-                3.5F
-            )
+        var3 = new Cls_366(this, var1, ViewModelModule::id_2076).id_0154(-3.5F).id_0155(3.5F)
             .id_0156(0.01F)
             .id_0157(var2);
         return var3;
@@ -409,8 +394,8 @@ public final class ViewModelModule extends ModuleBase {
     private Cls_366 id_10883(String var1) {
         Cls_366 var2 = null;
 
-        if (!id_10925()) {
-            id_10924();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         var2 = new Cls_366(this, var1, ViewModelModule::id_9961)
@@ -419,145 +404,5 @@ public final class ViewModelModule extends ModuleBase {
             .id_0156(0.05F)
             .id_0157(1.0F);
         return var2;
-    }
-
-    private static String id_5843(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 466765732) + id_10894 ^ Integer.reverse(var2 + var5 * 1527307497), 18) - id_10895);
-        }
-
-        return new String(var4);
-    }
-
-    private static void id_9185(SimpleFramebuffer var0, boolean var1) {
-        var0.beginWrite((boolean)var1);
-    }
-
-    private static void id_10912(SimpleFramebuffer var0, Framebuffer var1) {
-        var0.copyDepthFrom(var1);
-    }
-
-    private static boolean id_4551() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean id_10925() {
-        return Cls_834.id_0021();
-    }
-
-    private static SimpleFramebuffer id_5816(ViewModelModule var0, SimpleFramebuffer var1, int var2, int var3, boolean var4) {
-        return var0.id_5791(var1, var2, var3, var4);
-    }
-
-    private static void id_2524(Framebuffer var0, int var1, int var2) {
-        var0.draw(var1, var2);
-    }
-
-    private static void id_10918(ViewModelModule var0, SimpleFramebuffer var1) {
-        var0.id_10059(var1);
-    }
-
-    private static void id_2027(int var0, int var1, int var2) {
-        GlStateManager._texParameter(var0, var1, var2);
-    }
-
-    private static boolean id_10898(ViewModelModule var0) {
-        return var0.id_0007();
-    }
-
-    private static void id_10914(Cls_366 var0, float var1) {
-        var0.id_2628(var1);
-    }
-
-    private static void id_10915() {
-        Cls_834.id_0022();
-    }
-
-    private static void id_10916(int var0) {
-        GlStateManager._bindTexture(var0);
-    }
-
-    private static void id_10924() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] z52kahhge(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static void id_1751(GlUniform var0, float var1) {
-        var0.set(var1);
-    }
-
-    private static void id_10026(int var0) {
-        GlStateManager._bindTexture(var0);
-    }
-
-    private static void id_2991() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] id_10900(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_10911(ViewModelModule var0) {
-        return var0.Cls_445();
-    }
-
-    private static void id_4101() {
-        Cls_834.id_0022();
-    }
-
-    private static void id_10913(Cls_366 var0, float var1) {
-        var0.id_2628(var1);
-    }
-
-    private static void id_10920(ViewModelModule var0, SimpleFramebuffer var1) {
-        var0.id_10921(var1);
-    }
-
-    private static boolean id_10919() {
-        return Cls_834.id_0021();
-    }
-
-    private static Cls_366 Cls_458(Cls_366 var0, float var1) {
-        return var0.id_0155(var1);
-    }
-
-    private static void id_8113(ViewModelModule var0, int var1, int var2) {
-        var0.id_10907(var1, var2);
-    }
-
-    private static int id_10917(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static Cls_366 id_10923(Cls_366 var0, float var1) {
-        return var0.id_0154(var1);
-    }
-
-    private static void id_10922() {
-        Cls_834.id_0022();
     }
 }

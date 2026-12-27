@@ -6,8 +6,4 @@ public class Cls_457 extends Cls_627 {
     public static Cls_457 id_7898() {
         return id_7897;
     }
-
-    private static String[] y3lngyuubjnf(String var0) {
-        return var0.split("\u0002\u0012", -1);
-    }
 }

@@ -71,19 +71,6 @@ public class Cls_515 extends Cls_211 {
     public void id_4547(Block var1) {
     }
 
-    private static String[] wnwmlh9lqc8v(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void id_5528() {
         if (!this.id_8502.isEmpty()) {
             this.id_8502 = this.id_8502.substring(0, this.id_8502.length() - 1);

@@ -70,10 +70,10 @@ public class AutoWebModule extends Cls_178 {
     }
 
     private BlockPos id_9809(Vec3d var1) {
-        double var2 = id_9810(var1) - Math.floor(id_9811(var1)) > 0.8
-            ? Math.floor(id_9254(var1)) + 1.0
-            : Math.floor(id_9812(var1));
-        return new BlockPos(MathHelper.floor(id_9813(var1)), (int)var2, id_2026(var1.getZ()));
+        double var2 = var1.getY() - Math.floor(var1.getY()) > 0.8
+            ? Math.floor(var1.getY()) + 1.0
+            : Math.floor(var1.getY());
+        return new BlockPos(MathHelper.floor(var1.getX()), (int)var2, MathHelper.floor(var1.getZ()));
     }
 
     private BlockPos id_9814(BlockPos var1, double var2, double var4, double var6) {
@@ -82,7 +82,7 @@ public class AutoWebModule extends Cls_178 {
             throw null;
         }
 
-        if (id_9815(var1) < 0) {
+        if (var1.getX() < 0) {
             var2 = -var2;
         }
 
@@ -101,9 +101,9 @@ public class AutoWebModule extends Cls_178 {
         MinecraftClient var1 = MinecraftClient.getInstance();
         if (var1.player != null && var1.world != null) {
             AuraModule var2 = AuraModule.id_4217();
-            if (id_2514(var2) && var2.id_4673() instanceof PlayerEntity var3 && id_9817(var3)) {
+            if (var2.id_0007() && var2.id_4673() instanceof PlayerEntity var3 && id_9817(var3)) {
                 double var18 = var1.player.squaredDistanceTo(var3);
-                double var6 = id_9818(this.id_3431) + 1.0;
+                double var6 = this.id_3431.id_0175() + 1.0;
                 if (var18 <= var6 * var6) {
                     return var3;
                 }
@@ -111,11 +111,11 @@ public class AutoWebModule extends Cls_178 {
 
             PlayerEntity var17 = null;
             double var19 = 180.0;
-            double var20 = id_0301(this.id_3431) * id_7812(this.id_3431);
+            double var20 = this.id_3431.id_0175() * this.id_3431.id_0175();
 
             for (PlayerEntity var9 : var1.world.getPlayers()) {
                 if (var9 != var1.player && id_9817(var9)) {
-                    double var10 = id_9819(var1.player, var9);
+                    double var10 = var1.player.squaredDistanceTo(var9);
                     if (var10 <= var20) {
                         double var12 = id_9820(var9);
                         if (var12 < var19) {
@@ -144,11 +144,11 @@ public class AutoWebModule extends Cls_178 {
     }
 
     private static BlockPos id_9821(Vec3d var0) {
-        double var1 = id_9822(var0) - Math.floor(var0.getY());
+        double var1 = var0.getY() - Math.floor(var0.getY());
         int var3 = var1 > 0.8
-            ? (int)Math.floor(Cls_718(var0)) + 1
+            ? (int)Math.floor(var0.getY()) + 1
             : (int)Math.floor(var0.getY());
-        return new BlockPos((int)Math.floor(id_4100(var0)), var3, (int)Math.floor(id_9823(var0)));
+        return new BlockPos((int)Math.floor(var0.getX()), var3, (int)Math.floor(var0.getZ()));
     }
 
     public static AutoWebModule id_5046() {
@@ -171,14 +171,6 @@ public class AutoWebModule extends Cls_178 {
         }
     }
 
-    private static boolean id_7926(MinecraftClient var0, BlockPos var1) {
-        return var0.world.getBlockState(var1).isReplaceable();
-    }
-
-    private static boolean id_9824(MinecraftClient var0, BlockPos var1) {
-        return var0.world.getBlockState(var1).isReplaceable();
-    }
-
     public static boolean id_9825() {
         if (!id_9804.id_0007()) {
             return false;
@@ -197,8 +189,8 @@ public class AutoWebModule extends Cls_178 {
             return false;
         }
 
-        List<BlockPos> var4 = var1.stream().distinct().filter(varP -> id_9824(var3, varP)).collect(Collectors.toList());
-        List<BlockPos> var5 = var2.stream().distinct().filter(varP -> id_7926(var3, varP)).collect(Collectors.toList());
+        List<BlockPos> var4 = var1.stream().distinct().filter(varP -> var3.world.getBlockState(varP).isReplaceable()).collect(Collectors.toList());
+        List<BlockPos> var5 = var2.stream().distinct().filter(varP -> var3.world.getBlockState(varP).isReplaceable()).collect(Collectors.toList());
         List<BlockPos> var6 = id_9804.id_9827(var0, var4);
         List<BlockPos> var7 = id_9804.id_9827(var0, var5);
         return !var6.isEmpty() || !var7.isEmpty();
@@ -275,17 +267,17 @@ public class AutoWebModule extends Cls_178 {
     }
 
     private boolean id_4434(PlayerEntity var1) {
-        MinecraftClient var2 = id_9830();
+        MinecraftClient var2 = MinecraftClient.getInstance();
         if (var2.world == null) {
             return false;
         }
 
-        Box var3 = id_5625(var1);
+        Box var3 = var1.getBoundingBox();
         BlockPos var4 = var1.getBlockPos();
 
-        for (int var5 = id_9831(var4) - 1; var5 <= id_9832(var4) + 1; var5++) {
-            for (int var6 = id_9833(var4) - 1; var6 <= id_9834(var4) + 2; var6++) {
-                for (int var7 = id_3988(var4) - 1; var7 <= id_9835(var4) + 1; var7++) {
+        for (int var5 = var4.getX() - 1; var5 <= var4.getX() + 1; var5++) {
+            for (int var6 = var4.getY() - 1; var6 <= var4.getY() + 2; var6++) {
+                for (int var7 = var4.getZ() - 1; var7 <= var4.getZ() + 1; var7++) {
                     BlockPos var8 = new BlockPos(var5, var6, var7);
                     if (var3.intersects(new Box(var8)) && var2.world.getBlockState(var8).getBlock() == Blocks.COBWEB) {
                         return true;
@@ -330,14 +322,6 @@ public class AutoWebModule extends Cls_178 {
         return var3.stream().distinct().toList();
     }
 
-    private static double id_9254(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static int id_9815(BlockPos var0) {
-        return var0.getX();
-    }
-
     public static boolean id_4451() {
         return id_9804 != null && id_9804.id_0007() && id_9804.id_4317;
     }
@@ -355,7 +339,7 @@ public class AutoWebModule extends Cls_178 {
 
             return var4 != 0;
         } else {
-            return AntiBotModule.id_3137(var0) ? false : !Cls_617(Moondlc.getInstance()).id_0177(var0.getName().getString());
+            return AntiBotModule.id_3137(var0) ? false : !Moondlc.getInstance().getFriendManager().id_0177(var0.getName().getString());
         }
     }
 
@@ -393,23 +377,23 @@ public class AutoWebModule extends Cls_178 {
     }
 
     public List<BlockPos> id_9827(PlayerEntity var1, List<BlockPos> var2) {
-        MinecraftClient var3 = id_9837();
+        MinecraftClient var3 = MinecraftClient.getInstance();
         if (var3.player != null && var3.world != null) {
             AutoTrapModule var4 = AutoTrapModule.id_4671();
             if (var4.id_0007() && !var4.id_3433.id_0179()) {
-                List<BlockPos> var5 = (List<BlockPos>)id_1756(var4, var1);
+                List<BlockPos> var5 = (List<BlockPos>)var4.id_9842(var1);
                 if (var5.isEmpty()) {
                     return var2;
                 }
 
                 ArrayList<BlockPos> var6 = new ArrayList<>();
-                Vec3d var7 = id_9838(var3.player);
+                Vec3d var7 = var3.player.getEyePos();
 
                 for (BlockPos var9 : var2) {
                     boolean var10 = false;
 
                     for (BlockPos var12 : var5) {
-                        if (id_9839(id_9840(var3.world, var12)) && this.id_9841(var7, var12.toCenterPos(), var9)) {
+                        if (var3.world.getBlockState(var12).isReplaceable() && this.id_9841(var7, var12.toCenterPos(), var9)) {
                             var10 = true;
                             break;
                         }
@@ -449,142 +433,6 @@ public class AutoWebModule extends Cls_178 {
         return -1;
     }
 
-    private static int id_9831(BlockPos var0) {
-        return var0.getX();
-    }
-
-    private static double id_9811(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static Cls_769 Cls_617(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static List id_1756(AutoTrapModule var0, PlayerEntity var1) {
-        return var0.id_9842(var1);
-    }
-
-    private static String id_9843(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -2086731972) + var5 ^ id_2540, 17) ^ var2 + id_9808);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_9833(BlockPos var0) {
-        return var0.getY();
-    }
-
-    private static int id_2026(double var0) {
-        return MathHelper.floor(var0);
-    }
-
-    private static boolean id_2514(AuraModule var0) {
-        return var0.id_0007();
-    }
-
-    private static int id_9834(BlockPos var0) {
-        return var0.getY();
-    }
-
-    private static double Cls_718(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static double id_9823(Vec3d var0) {
-        return var0.getZ();
-    }
-
-    private static float id_0301(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static double id_9812(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static String id_0537(String var0, int var1, int var2, int var3) {
-        return id_9843(var0, var1, var2, var3);
-    }
-
-    private static BlockState id_9840(ClientWorld var0, BlockPos var1) {
-        return var0.getBlockState(var1);
-    }
-
-    private static MinecraftClient id_9837() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static double id_4100(Vec3d var0) {
-        return var0.getX();
-    }
-
-    private static Vec3d id_9838(ClientPlayerEntity var0) {
-        return var0.getEyePos();
-    }
-
-    private static String[] kosg76zbsi(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static float id_7812(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Box id_5625(PlayerEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static boolean id_9839(BlockState var0) {
-        return var0.isReplaceable();
-    }
-
-    private static int id_9832(BlockPos var0) {
-        return var0.getX();
-    }
-
-    private static double id_9813(Vec3d var0) {
-        return var0.getX();
-    }
-
-    private static double id_9819(ClientPlayerEntity var0, Entity var1) {
-        return var0.squaredDistanceTo(var1);
-    }
-
-    private static int id_3988(BlockPos var0) {
-        return var0.getZ();
-    }
-
-    private static MinecraftClient id_9830() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static String[] id_1027(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private boolean id_9841(Vec3d var1, Vec3d var2, BlockPos var3) {
         double var4 = var2.x - var1.x;
         double var6 = var2.y - var1.y;
@@ -603,21 +451,5 @@ public class AutoWebModule extends Cls_178 {
         }
 
         return false;
-    }
-
-    private static float id_9818(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static double id_9810(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static double id_9822(Vec3d var0) {
-        return var0.getY();
-    }
-
-    private static int id_9835(BlockPos var0) {
-        return var0.getZ();
     }
 }

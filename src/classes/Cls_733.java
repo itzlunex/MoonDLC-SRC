@@ -35,10 +35,6 @@ public class Cls_733 {
         return this.id_10025;
     }
 
-    private static String[] hdk90386rs(String var0) {
-        return var0.split("\u0006\u001d", -1);
-    }
-
     protected void id_3644() {
     }
 

@@ -30,10 +30,6 @@ public final class Cls_315 {
         this.id_5730();
     }
 
-    private static int id_1432(int var0) {
-        return Integer.reverse(var0);
-    }
-
     public float id_5731() {
         return (float)(System.currentTimeMillis() - this.id_5724) / this.id_3269.id_5732;
     }
@@ -73,7 +69,7 @@ public final class Cls_315 {
         this.id_3269.id_5737 = this.id_3269.id_5737 + 5.0 * this.id_3269.Cls_440;
         this.id_5730();
         if (this.id_5725) {
-            if (this.id_5731() < 0.3F && ClickPearlModule(this.id_5727.id_0089, id_1432(1422766802) ^ 1263383334) > 5) {
+            if (this.id_5731() < 0.3F && this.id_5727.id_0089.nextInt(Integer.reverse(1422766802) ^ 1263383334) > 5) {
                 int var2 = Math.max(1, Math.round((this.id_5727.id_4822.id_0179() ? 1.0F : 2.0F) * this.id_5727.id_5744.id_0175()));
 
                 for (int var3 = 0; var3 < var2; var3++) {
@@ -102,13 +98,5 @@ public final class Cls_315 {
             float var4 = this.id_5727.id_5751(var3 + 26.3F, this.id_3269.id_5750);
             this.id_1691 = !(var4 < 10.0F) && !(var4 > 160.0F) ? (Cls_412.mc.gameRenderer != null ? Cls_412.mc.gameRenderer.getCamera().getPitch() : 0.0F) : -90.0F;
         }
-    }
-
-    private static int ClickPearlModule(Random var0, int var1) {
-        return var0.nextInt(var1);
-    }
-
-    private static String[] id_5748(String var0) {
-        return var0.split("\u0007\u000e", -1);
     }
 }

@@ -17,16 +17,6 @@ public final class Cls_534 {
     private static final int id_8642 = 1352290594;
     private static final int Cls_256 = 868654671;
 
-    private static String id_3398(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -804960920) + var5 ^ id_8642, 5) ^ var2 + Cls_256);
-        }
-
-        return new String(var4);
-    }
-
     public static Identifier id_6415(String var0) {
         return Moondlc.id("core/" + var0);
     }
@@ -43,14 +33,6 @@ public final class Cls_534 {
         return id_8646(var0, "\n");
     }
 
-    private static String id_8647(String var0, int var1, int var2, int var3) {
-        return id_3398(var0, var1, var2, var3);
-    }
-
-    private static String[] dhpr1wzkcv2c(String var0) {
-        return var0.split("\u0001\u001e", -1);
-    }
-
     public static String id_8646(Identifier var0, String var1) {
         try {
             try (
@@ -62,9 +44,5 @@ public final class Cls_534 {
         } catch (IOException var12) {
             throw new RuntimeException(var12);
         }
-    }
-
-    private static void id_6663(Throwable var0, Throwable var1) {
-        var0.addSuppressed(var1);
     }
 }

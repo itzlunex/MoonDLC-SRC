@@ -21,7 +21,7 @@ public class Cls_504 implements Cls_412 {
         int var1 = 0;
 
         if (this.id_8449.isEmpty()) {
-            id_8456(Text.of(id_8457("commands.target.empty")));
+            id_0847.id_0848(Text.of(Cls_681.id_1398("commands.target.empty")));
         } else {
             var1 = 0;
             while (!(var1 >= this.id_8449.size())) {
@@ -34,13 +34,13 @@ public class Cls_504 implements Cls_412 {
                                     .concat(
                                         id_8453(
                                             "นㆉ砝嚚鴽\u0fe6ꋗ\ue839얁ఫㅷ秚匐",
-                                            id_8454(-2136801700) ^ -1248413374,
+                                            Integer.reverse(-2136801700) ^ -1248413374,
                                             -28908669,
-                                            id_8455(737569286, 14)
+                                            Integer.rotateLeft(737569286, 14)
                                         )
                                     )
                             ),
-                            CrystalTapModule(var1 + 1),
+                            (Integer)(var1 + 1),
                             var2
                         )
                     )
@@ -64,7 +64,7 @@ public class Cls_504 implements Cls_412 {
 
         if (mc.world != null) {
             Comparator var2 = Comparator.comparing(this::id_8458).thenComparing(var1.id_5013());
-            var3 = StreamSupport.<Entity>stream(id_8460(mc.world).spliterator(), false).filter(var1::id_4588).min((Comparator<Entity>)var2).orElse(null);
+            var3 = StreamSupport.<Entity>stream(mc.world.getEntities().spliterator(), false).filter(var1::id_4588).min((Comparator<Entity>)var2).orElse(null);
         } else {
             var3 = null;
         }
@@ -72,52 +72,12 @@ public class Cls_504 implements Cls_412 {
         return var3;
     }
 
-    private static String id_8461(String var0, int var1, int var2, int var3) {
-        return id_8453(var0, var1, var2, var3);
-    }
-
     public Entity id_5621() {
         return this.id_8448;
     }
 
-    private static String id_8462(String var0, int var1, int var2, int var3) {
-        return id_8453(var0, var1, var2, var3);
-    }
-
     public LivingEntity Cls_115() {
-        return id_5408(id_7626().getTargetManager()) instanceof LivingEntity var1 ? var1 : null;
-    }
-
-    private static Text id_8463(String var0) {
-        return Text.of(var0);
-    }
-
-    private static Text id_8464(String var0) {
-        return Text.of(var0);
-    }
-
-    private static Text id_8465(String var0) {
-        return Text.of(var0);
-    }
-
-    private static String id_8466(Session var0) {
-        return var0.getUsername();
-    }
-
-    private static Text id_8467(String var0) {
-        return Text.of(var0);
-    }
-
-    private static String id_8468(String var0, Object[] var1) {
-        return Cls_681.id_3153(var0, var1);
-    }
-
-    private static void id_3990(Text var0) {
-        id_0847.id_0848(var0);
-    }
-
-    private static int id_8454(int var0) {
-        return Integer.reverse(var0);
+        return Moondlc.getInstance().getTargetManager().id_5621() instanceof LivingEntity var1 ? var1 : null;
     }
 
     public void id_8469() {
@@ -128,24 +88,8 @@ public class Cls_504 implements Cls_412 {
         return this.id_8449.contains(var1);
     }
 
-    private static String id_8471(String var0, Object[] var1) {
-        return Cls_681.id_3153(var0, var1);
-    }
-
     public List id_8472() {
         return this.id_8449;
-    }
-
-    private static String id_8473(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static void id_8456(Text var0) {
-        id_0847.id_0848(var0);
-    }
-
-    private static int id_5740(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 
     private static String id_8453(String var0, int var1, int var2, int var3) {
@@ -162,63 +106,6 @@ public class Cls_504 implements Cls_412 {
         return new String(var4);
     }
 
-    private static Cls_769 id_8474(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static String id_2510(String var0) {
-        return Cls_681.id_1398(var0);
-    }
-
-    private static String id_8457(String var0) {
-        return Cls_681.id_1398(var0);
-    }
-
-    private static Entity id_5408(Cls_504 var0) {
-        return var0.id_5621();
-    }
-
-    private static Integer CrystalTapModule(int var0) {
-        return var0;
-    }
-
-    private static String[] id_8475(String var0) {
-        return var0.split("\u0006\u0016", -1);
-    }
-
-    private static Moondlc id_7626() {
-        return Moondlc.getInstance();
-    }
-
-    private static String[] i8uaelq6yd(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static int id_8455(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static Iterable<Entity> id_8460(ClientWorld var0) {
-        return var0.getEntities();
-    }
-
-    private static void Cls_583() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_8476(int var0) {
-        return Integer.reverse(var0);
-    }
-
     public void id_7699() {
         this.id_8448 = null;
     }
@@ -232,29 +119,23 @@ public class Cls_504 implements Cls_412 {
             this.id_8449.clear();
             id_0847.id_0848(
                 Text.of(
-                    id_2510(
-                        id_8453(
+                    Cls_681.id_1398(id_8453(
                             "编첼\uf6fb롹ቄ麍厢旷⢃ȟ춏\uf53e뭪\u0ffe鰪嚒摞⦗ŕ쬐\uf5bd룷㋄",
                             -381197603,
-                            id_8476(1431465129) ^ 339910962,
+                            Integer.reverse(1431465129) ^ 339910962,
                             -2038656402
-                        )
-                    )
+                        ))
                 )
             );
         } else {
-            id_3990(
-                id_8464(
-                    Cls_681.id_1398(
+            id_0847.id_0848(Text.of(Cls_681.id_1398(
                         id_8453(
                             "跐䅙\uea95Ꙕᐶ\udef4俬禺㝩讞쉉\ue8f3ꏘᔇ\udc94匏硪㒿踀뿅\ue907",
-                            id_5740(-1806711738, 26),
+                            Integer.rotateLeft(-1806711738, 26),
                             -24683842,
                             -2038656402
                         )
-                    )
-                )
-            );
+                    )));
         }
     }
 
@@ -268,19 +149,19 @@ public class Cls_504 implements Cls_412 {
 
     public void id_1654(String var1) {
         if (!Cls_834.id_0021()) {
-            Cls_583();
+            Cls_834.id_0022();
             throw null;
         }
 
-        if (id_8474(Moondlc.getInstance()).id_1107().contains(var1)) {
+        if (Moondlc.getInstance().getFriendManager().id_1107().contains(var1)) {
             id_0847.id_0850(Text.of(Cls_681.id_1398("commands.target.friend_error")));
         } else if (this.id_8449.contains(var1)) {
             id_0847.id_0850(Text.of(Cls_681.id_3153("commands.target.already_exists", var1)));
-        } else if (var1.equalsIgnoreCase(id_8466(mc.getSession()))) {
-            id_0847.id_0850(id_8465(Cls_681.id_1398("commands.target.self_error")));
+        } else if (var1.equalsIgnoreCase(mc.getSession().getUsername())) {
+            id_0847.id_0850(Text.of(Cls_681.id_1398("commands.target.self_error")));
         } else {
             this.id_8449.add(var1);
-            id_0847.id_0848(id_8467(id_8471(id_8473("commands.", "target.added"), new Object[]{var1})));
+            id_0847.id_0848(Text.of(Cls_681.id_3153("commands.".concat("target.added"), new Object[]{var1})));
         }
     }
 
@@ -289,7 +170,7 @@ public class Cls_504 implements Cls_412 {
             this.id_8449.remove(var1);
             id_0847.id_0848(Text.of(Cls_681.id_3153("commands.target.removed", var1)));
         } else {
-            id_0847.id_0850(id_8463(id_8468("commands.target.not_found", new Object[]{var1})));
+            id_0847.id_0850(Text.of(Cls_681.id_3153("commands.target.not_found", new Object[]{var1})));
         }
     }
 }

@@ -215,21 +215,21 @@ public class BlockESPModule extends ModuleBase {
         float var30
     ) {
         var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var27, var28, var29, var30);
-        id_1155(var1, var2, (float)var9, (float)var11, (float)var13).color(var27, var28, var29, var30);
-        id_1156(var1, var2, (float)var15, (float)var17, (float)var19).color(var27, var28, var29, var30);
-        id_1157(var1, var2, (float)var21, (float)var23, (float)var25).color(var27, var28, var29, var30);
+        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var27, var28, var29, var30);
+        var1.vertex(var2, (float)var15, (float)var17, (float)var19).color(var27, var28, var29, var30);
+        var1.vertex(var2, (float)var21, (float)var23, (float)var25).color(var27, var28, var29, var30);
     }
 
     private void id_1158(BlockPos var1, Set var2, Map var3) {
         for (int var4 = -1; var4 <= 1; var4++) {
             for (int var5 = -1; var5 <= 1; var5++) {
                 int var6 = (var1.getX() >> 4) + var4;
-                int var7 = (id_1159(var1) >> 4) + var5;
+                int var7 = (var1.getZ() >> 4) + var5;
                 if (mc.world.isChunkLoaded(var6, var7)) {
-                    WorldChunk var8 = id_1160(mc.world.getChunkManager(), var6, var7, false);
+                    WorldChunk var8 = mc.world.getChunkManager().getWorldChunk(var6, var7, false);
                     if (var8 != null) {
                         int var9 = var8.getPos().x << 4;
-                        int var10 = id_1161(var8).z << 4;
+                        int var10 = var8.getPos().z << 4;
 
                         for (int var11 = 0; var11 < 16; var11++) {
                             for (int var12 = 0; var12 < 16; var12++) {
@@ -287,16 +287,16 @@ public class BlockESPModule extends ModuleBase {
         for (int var8 = -var4; var8 <= var4; var8++) {
             for (int var9 = -var4; var9 <= var4; var9++) {
                 int var10 = (var1.getX() >> 4) + var8;
-                int var11 = (id_1165(var1) >> 4) + var9;
+                int var11 = (var1.getZ() >> 4) + var9;
                 if (mc.world.isChunkLoaded(var10, var11)) {
                     WorldChunk var12 = mc.world.getChunkManager().getWorldChunk(var10, var11, false);
                     if (var12 != null) {
-                        int var13 = id_1166(var12).x << 4;
-                        int var14 = id_1167(var12).z << 4;
+                        int var13 = var12.getPos().x << 4;
+                        int var14 = var12.getPos().z << 4;
 
                         for (int var15 = 0; var15 < (16); var15++) {
                             for (int var16 = 0; var16 < (16); var16++) {
-                                int var17 = id_1168(id_1169(mc.world), id_1170(var1) - var5);
+                                int var17 = Math.max(mc.world.getBottomY(), var1.getY() - var5);
                                 int var18 = Math.min(
                                     mc.world.getTopY(Type.WORLD_SURFACE, var13 + var15, var14 + var16), var1.getY() + var5
                                 );
@@ -381,11 +381,7 @@ public class BlockESPModule extends ModuleBase {
         float var18
     ) {
         var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var15, var16, var17, var18);
-        id_1174(var1, var2, (float)var9, (float)var11, (float)var13).color(var15, var16, var17, var18);
-    }
-
-    private static String id_1176(String var0) {
-        return var0.toLowerCase();
+        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var15, var16, var17, var18);
     }
 
     private static void id_1177(String var0, BlockPos var1) {
@@ -410,69 +406,10 @@ public class BlockESPModule extends ModuleBase {
         }
     }
 
-    private static WorldChunk id_1160(ClientChunkManager var0, int var1, int var2, boolean var3) {
-        return var0.getWorldChunk(var1, var2, var3);
-    }
-
-    private static Block id_1179(BlockState var0) {
-        return var0.getBlock();
-    }
-
-    private static int id_1168(int var0, int var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static boolean id_1180(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
     private void id_1178(Map var1) {
         this.id_1141.clear();
         this.id_1141.putAll(var1);
         this.id_1145 = false;
-    }
-
-    private static VertexConsumer id_1155(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static String id_1181(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1429551723 ^ var2 ^ var5 * 146096731 ^ id_1148, 9) ^ id_1149);
-        }
-
-        return new String(var4);
-    }
-
-    private static ChunkPos id_1167(WorldChunk var0) {
-        return var0.getPos();
-    }
-
-    private static int id_1169(ClientWorld var0) {
-        return var0.getBottomY();
-    }
-
-    private static String[] wlimnyok(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static ChunkPos id_1161(WorldChunk var0) {
-        return var0.getPos();
     }
 
     private boolean id_1173(Set var1, Entry var2) {
@@ -484,10 +421,6 @@ public class BlockESPModule extends ModuleBase {
         }
 
         return var5;
-    }
-
-    private static ChunkPos id_1166(WorldChunk var0) {
-        return var0.getPos();
     }
 
     private void id_1172(BlockPos var1, Set var2) {
@@ -513,13 +446,13 @@ public class BlockESPModule extends ModuleBase {
                 > var2
         )) {
             BlockState var6 = mc.world.getBlockState(var1);
-            Block var7 = id_1179(var6);
+            Block var7 = var6.getBlock();
             String var8 = Registries.BLOCK.getId(var7).toString().toLowerCase();
-            String var9 = id_1176(Registries.BLOCK.getId(var7).getPath());
+            String var9 = Registries.BLOCK.getId(var7).getPath().toLowerCase();
             if (var4.contains(var8) || var4.contains(var9)) {
                 BlockPos var10 = var1.toImmutable();
                 var5.put(var10, var6);
-                if (id_1180(this.id_1139) && this.id_1142.add(var10) && mc.player != null) {
+                if (this.id_1139.id_0179() && this.id_1142.add(var10) && mc.player != null) {
                     mc.execute(() -> BlockESPModule.id_1177(var9, var10));
                 }
             }
@@ -528,33 +461,5 @@ public class BlockESPModule extends ModuleBase {
 
     private void id_1182(Map var1) {
         this.id_1141.putAll(var1);
-    }
-
-    private static VertexConsumer id_1157(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static VertexConsumer id_1174(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static int id_1165(BlockPos var0) {
-        return var0.getZ();
-    }
-
-    private static int id_1159(BlockPos var0) {
-        return var0.getZ();
-    }
-
-    private static VertexConsumer id_1156(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static String[] id_1153(String var0) {
-        return var0.split("\b\u0017", -1);
-    }
-
-    private static int id_1170(BlockPos var0) {
-        return var0.getY();
     }
 }

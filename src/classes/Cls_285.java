@@ -30,19 +30,11 @@ public final class Cls_285 {
     public float id_5491() {
         double var1 = (Math.sin(this.id_5492() / 300.0) + 1.0)
             * 0.5;
-        return (float)Math.min(id_5493(this.id_5483), var1);
+        return (float)Math.min(this.id_5483.id_0228(), var1);
     }
 
     public long id_5492() {
         return System.currentTimeMillis() - this.id_0340;
-    }
-
-    private static String[] id_4183(String var0) {
-        return var0.split("\b\u0013", -1);
-    }
-
-    private static float id_5493(Cls_740 var0) {
-        return var0.id_0228();
     }
 
     public boolean id_3865(float var1, int var2, Vec3d var3) {

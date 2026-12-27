@@ -10,8 +10,4 @@ public enum Cls_064 {
     private static Cls_064[] $values() {
         return new Cls_064[]{id_1316, Cls_102, Cls_168};
     }
-
-    private static Enum d5pqaqgdhar2j1s(Class var0, String var1) {
-        return Enum.valueOf(var0, var1);
-    }
 }

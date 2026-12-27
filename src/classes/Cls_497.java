@@ -21,21 +21,17 @@ public final class Cls_497 {
         this.id_1707 = var5;
     }
 
-    private static boolean Cls_711() {
-        return Cls_834.id_0021();
-    }
-
     public float Cls_289(long var1) {
         float var3 = this.id_1686(var1);
         return (float)Math.pow(Math.max(0.0F, 1.0F - var3), 1.350000023841858);
     }
 
     public float id_1686(long var1) {
-        if (!Cls_711()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        return Math.min(1.0F, (float)(id_8394() - this.id_8389) / (float)var1);
+        return Math.min(1.0F, (float)(System.currentTimeMillis() - this.id_8389) / (float)var1);
     }
 
     public Vec3d id_0891(float var1) {
@@ -44,14 +40,6 @@ public final class Cls_497 {
             this.id_8390.y + (this.id_8391.y - this.id_8390.y) * var1,
             this.id_8390.z + (this.id_8391.z - this.id_8390.z) * var1
         );
-    }
-
-    private static String[] zkvn26xpqw(String var0) {
-        return var0.split("\u0005\u0014", -1);
-    }
-
-    private static long id_8394() {
-        return System.currentTimeMillis();
     }
 
     public boolean id_1693(float var1, long var2, Vec3d var4) {

@@ -60,7 +60,7 @@ public class DisablerModule extends ModuleBase {
 
     @Override
     public void nt() {
-        if (!id_8596()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -70,7 +70,7 @@ public class DisablerModule extends ModuleBase {
         this.id_8709 = 0L;
         this.id_3165 = 0L;
         if (mc.player != null) {
-            this.id_6374 = id_8732(mc.player).allowFlying;
+            this.id_6374 = mc.player.getAbilities().allowFlying;
             this.id_8724 = mc.player.getAbilities().flying;
         }
     }
@@ -81,15 +81,11 @@ public class DisablerModule extends ModuleBase {
             throw null;
         }
 
-        id_8733(this);
+        this.id_3289();
         if (mc.player != null) {
-            id_8734(mc.player).allowFlying = this.id_6374;
-            Cls_703(mc.player).flying = this.id_8724;
+            mc.player.getAbilities().allowFlying = this.id_6374;
+            mc.player.getAbilities().flying = this.id_8724;
         }
-    }
-
-    private static void id_8733(DisablerModule var0) {
-        var0.id_3289();
     }
 
     private boolean id_8720() {
@@ -121,27 +117,23 @@ public class DisablerModule extends ModuleBase {
             : new LookAndOnGround(var2, var3, var1.isOnGround(), mc.player.horizontalCollision));
     }
 
-    private static PlayerAbilities Cls_703(ClientPlayerEntity var0) {
-        return var0.getAbilities();
-    }
-
     private void id_8736() {
-        if (!id_5623()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        if (!id_0467(this.id_8715)) {
-            id_8737(this);
+        if (!this.id_8715.id_0179()) {
+            this.id_3289();
         } else {
-            long var1 = id_7589();
+            long var1 = System.currentTimeMillis();
             Iterator var3 = this.id_3833.iterator();
 
             while (var3.hasNext()) {
                 id_0672 var4 = (id_0672)var3.next();
                 if (var1 >= var4.id_8738) {
-                    if (id_3747(mc) != null) {
-                        id_8739(id_8740(mc), new CommonPongC2SPacket(var4.id_8741));
+                    if (mc.getNetworkHandler() != null) {
+                        mc.getNetworkHandler().sendPacket(new CommonPongC2SPacket(var4.id_8741));
                     }
 
                     var3.remove();
@@ -257,35 +249,6 @@ public class DisablerModule extends ModuleBase {
         }
     }
 
-    private static boolean id_0467(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static long id_7589() {
-        return System.currentTimeMillis();
-    }
-
-    private static ClientPlayNetworkHandler id_3747(MinecraftClient var0) {
-        return var0.getNetworkHandler();
-    }
-
-    private static PlayerAbilities id_8734(ClientPlayerEntity var0) {
-        return var0.getAbilities();
-    }
-
-    private static String[] ju0jg2er(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void id_3289() {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -293,61 +256,10 @@ public class DisablerModule extends ModuleBase {
 
         for (id_0672 var2 : this.id_3833) {
             if (mc.getNetworkHandler() != null) {
-                id_3612(mc).sendPacket(new CommonPongC2SPacket(var2.id_8741));
+                mc.getNetworkHandler().sendPacket(new CommonPongC2SPacket(var2.id_8741));
             }
         }
 
         this.id_3833.clear();
-    }
-
-    private static ClientPlayNetworkHandler id_3612(MinecraftClient var0) {
-        return var0.getNetworkHandler();
-    }
-
-    private static String id_8743(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1479123347) + id_8729 ^ Integer.reverse(var2 + var5 * -2037864099), 16) - id_8730);
-        }
-
-        return new String(var4);
-    }
-
-    private static ClientPlayNetworkHandler id_8740(MinecraftClient var0) {
-        return var0.getNetworkHandler();
-    }
-
-    private static void id_8737(DisablerModule var0) {
-        var0.id_3289();
-    }
-
-    private static String[] id_8742(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static PlayerAbilities id_8732(ClientPlayerEntity var0) {
-        return var0.getAbilities();
-    }
-
-    private static boolean id_5623() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_8596() {
-        return Cls_834.id_0021();
-    }
-
-    private static void id_8739(ClientPlayNetworkHandler var0, Packet var1) {
-        var0.sendPacket(var1);
     }
 }

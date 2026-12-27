@@ -13,10 +13,6 @@ public final class Cls_234 {
         return this.advance;
     }
 
-    private static String[] eoeytti98(String var0) {
-        return var0.split("\u0007\u0016", -1);
-    }
-
     public int rightChar() {
         return this.rightChar;
     }

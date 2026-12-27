@@ -14,13 +14,9 @@ public final class Cls_398 implements Cls_288 {
     private float id_6968;
     private float id_3469;
 
-    private static float id_3465(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
     @Override
     public void Cls_787(LivingEntity var1) {
-        id_6973(this);
+        this.id_0401();
     }
 
     @Override
@@ -31,7 +27,7 @@ public final class Cls_398 implements Cls_288 {
         this.id_6968 = 0.0F;
         this.id_3469 = 0.0F;
         this.id_6963.id_0426();
-        Cls_785(this.id_2875);
+        this.id_2875.id_0403();
     }
 
     @Override
@@ -84,11 +80,7 @@ public final class Cls_398 implements Cls_288 {
                     1.45F
                 );
             } else if (var9) {
-                var14 = id_3465(
-                    var7 + var6 * 0.1F + 0.14F,
-                    1.08F,
-                    1.28F
-                );
+                var14 = MathHelper.clamp(var7 + var6 * 0.1F + 0.14F, 1.08F, 1.28F);
             } else {
                 float var15 = 0.85F
                     + (float)this.id_5146.nextDouble() * 0.14999998F;
@@ -99,17 +91,13 @@ public final class Cls_398 implements Cls_288 {
 
             float var20 = !var10
                 ? Math.max(var13, 0.82F)
-                : (var9 ? Math.max(var13, Float.intBitsToFloat(id_6976(-918175492) ^ 3928959)) : Math.max(var13, 0.6F));
+                : (var9 ? Math.max(var13, Float.intBitsToFloat(Integer.reverse(-918175492) ^ 3928959)) : Math.max(var13, 0.6F));
             float var16 = var2 * var20 * var14;
             float var17 = Math.min(var11, Math.min(var2, var16));
             return Math.copySign(var17, var1);
         } else {
             return 0.0F;
         }
-    }
-
-    private static String[] ds0uzc6hsl0k30(String var0) {
-        return var0.split("\b\u0018", -1);
     }
 
     @Override
@@ -137,30 +125,5 @@ public final class Cls_398 implements Cls_288 {
             this.id_6966 = var1.id_0036();
             this.id_6967 = var1.id_0029();
         }
-    }
-
-    private static void Cls_785(Cls_770 var0) {
-        var0.id_0403();
-    }
-
-    private static String[] id_6978(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static int id_6976(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_6973(Cls_398 var0) {
-        var0.id_0401();
     }
 }

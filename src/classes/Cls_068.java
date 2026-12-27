@@ -52,10 +52,6 @@ public class Cls_068 implements Cls_288 {
         return new Cls_772(var12, var13);
     }
 
-    private static String[] ii80o1klqxc3cn(String var0) {
-        return var0.split("\u0005\u0018", -1);
-    }
-
     private float id_1476(float var1, float var2) {
         float var3 = 0.0F;
 

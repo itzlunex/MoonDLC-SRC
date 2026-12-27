@@ -280,8 +280,4 @@ public class Cls_332 extends Cls_248 {
     private void id_6010(MatrixStack var1, Cls_148 var2, String var3, float var4, float var5, float var6, float var7, float var8) {
         var2.id_1792(var1, var3, var4, var5 - var6 / 2.0F + 0.75F, var6, new Color(255, 255, 255, Math.round(255.0F * var7 * var8)), 0.0F);
     }
-
-    private static String[] do5wmz9dp784(String var0) {
-        return var0.split("\u0003\u0013", -1);
-    }
 }

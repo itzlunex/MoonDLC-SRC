@@ -19,7 +19,7 @@ public class IgnoreEntityModule extends ModuleBase {
     }
 
     public boolean id_10005(Entity var1) {
-        return id_10006(this, var1);
+        return this.id_1440(var1);
     }
 
     private boolean id_10004() {
@@ -37,14 +37,6 @@ public class IgnoreEntityModule extends ModuleBase {
                     || var1.isOf(Items.WATER_BUCKET)
                     || var1.isOf(Items.LAVA_BUCKET)
             );
-    }
-
-    private static String[] z8mz4skz(String var0) {
-        return var0.split("\u0007\u0010", -1);
-    }
-
-    private static boolean id_10006(IgnoreEntityModule var0, Entity var1) {
-        return var0.id_1440(var1);
     }
 
     public static IgnoreEntityModule id_10008() {

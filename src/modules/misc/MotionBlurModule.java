@@ -64,56 +64,11 @@ public class MotionBlurModule extends ModuleBase {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return this.id_5296.id_5311(id_5312(this.id_3332));
+            return this.id_5296.id_5311(this.id_3332.id_0343());
         }
-    }
-
-    private static String id_5313(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1392638691 ^ var2 ^ var5 * -315077117 ^ id_5298, 19) ^ id_1633);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_2286(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public int id_5314() {
         return this.id_5310() ? 1 : 0;
-    }
-
-    private static Cls_743 id_5312(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static String[] au2p993xxsvayu(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

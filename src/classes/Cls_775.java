@@ -30,21 +30,4 @@ public class Cls_775<T> implements Comparable<Cls_775<T>> {
     public Consumer getHandler() {
         return this.id_9907;
     }
-
-    private static String[] awxbs6za1(String var0) {
-        return var0.split("\u0001\u001c", -1);
-    }
-
-    private static String[] izj1a9at2(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 }

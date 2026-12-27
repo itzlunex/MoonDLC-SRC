@@ -34,8 +34,4 @@ public class Cls_514 extends Cls_707 {
 
         return -(var5 * (float)Math.pow(2.0, 10.0F * --var1) * (float)Cls_478.id_0256((var1 * var4 - var7) * 6.283185307179586 / var6)) + var2;
     }
-
-    private static String[] pv64ayh0(String var0) {
-        return var0.split("\u0003\u0010", -1);
-    }
 }

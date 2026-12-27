@@ -15,20 +15,12 @@ public final class Cls_359 {
         this.id_6311 = var5;
     }
 
-    private static String[] id_6314(String var0) {
-        return var0.split("\u0007\u000f", -1);
-    }
-
     public boolean id_6315() {
         return this.id_6310 != null && this.id_6309 != 0L && System.currentTimeMillis() - this.id_6308 < this.id_6309;
     }
 
     public boolean id_6318(LivingEntity var1) {
         return this.id_6310 != null && var1 != null && this.id_6310.getId() == var1.getId();
-    }
-
-    private static boolean id_3734(Cls_359 var0) {
-        return var0.id_6315();
     }
 
     public void id_6319() {
@@ -53,11 +45,7 @@ public final class Cls_359 {
         }
     }
 
-    private static String[] fvdun7ev(String var0) {
-        return var0.split("\u0001\u0012", -1);
-    }
-
     public boolean id_6321() {
-        return !id_3734(this);
+        return !this.id_6315();
     }
 }

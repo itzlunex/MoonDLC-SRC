@@ -226,7 +226,7 @@ public class TotemAnimationModule extends ModuleBase {
 
     @Override
     public void nc() {
-        if (!id_11585()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -255,10 +255,6 @@ public class TotemAnimationModule extends ModuleBase {
         }
     }
 
-    private static Cls_743 id_6174(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
     public boolean id_7837() {
         return this.id_4206.id_0343() != this.id_6419;
     }
@@ -270,7 +266,7 @@ public class TotemAnimationModule extends ModuleBase {
             throw null;
         }
 
-        var1 = Math.max(1, Math.round(AutoMessageModule(this.id_6306)));
+        var1 = Math.max(1, Math.round(this.id_6306.id_0175()));
         if (this.Cls_768.size() <= var1) {
             return;
         }
@@ -286,7 +282,7 @@ public class TotemAnimationModule extends ModuleBase {
             return Cls_385.id_6679;
         }
 
-        boolean var2 = id_11587().getFriendManager().id_0177(id_1753(var1).getString());
+        boolean var2 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
         return var2 ? Cls_385.id_1220 : Cls_385.id_1640;
     }
 
@@ -307,32 +303,24 @@ public class TotemAnimationModule extends ModuleBase {
         return var4 != 0;
     }
 
-    private static void id_6439(PlayerEntityRenderer var0, AbstractClientPlayerEntity var1, PlayerEntityRenderState var2, float var3) {
-        var0.updateRenderState(var1, var2, var3);
-    }
-
-    private static float AutoMessageModule(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
     public void Cls_072(Entity var1) {
         if (!Cls_834.id_0021()) {
-            id_5628();
+            Cls_834.id_0022();
             throw null;
         }
 
         if (var1 instanceof AbstractClientPlayerEntity var2 && mc.world != null && mc.player != null) {
             Cls_385 var3 = this.id_6130(var2);
-            if (var3 != Cls_385.id_6679 || this.id_7601.id_0179() && (this.id_11357.id_0179() || id_9960(mc.options) != Perspective.FIRST_PERSON)) {
+            if (var3 != Cls_385.id_6679 || this.id_7601.id_0179() && (this.id_11357.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON)) {
                 if (var3 != Cls_385.id_1220 || this.Cls_459.id_0179()) {
                     if (var3 != Cls_385.id_1640 || this.id_11456.id_0179()) {
-                        if (Cls_158(mc.getEntityRenderDispatcher(), var2) instanceof PlayerEntityRenderer var5) {
+                        if (mc.getEntityRenderDispatcher().getRenderer(var2) instanceof PlayerEntityRenderer var5) {
                             PlayerEntityRenderState var6 = var5.createRenderState();
-                            id_6439(var5, var2, var6, 1.0F);
+                            var5.updateRenderState(var2, var6, 1.0F);
                             Vec3d var7 = new Vec3d(var6.x, var6.y, var6.z);
                             this.id_11588(var6);
                             this.Cls_768.add(new Cls_567(var2, var5, var6, var7, var3, var2.getName().getString(), System.currentTimeMillis(), this.Cls_768.size()));
-                            id_11589(this);
+                            this.id_10345();
                         }
                     }
                 }
@@ -361,16 +349,6 @@ public class TotemAnimationModule extends ModuleBase {
         }
     }
 
-    private static String id_8076(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1418757283) + var2 ^ var5 * -2108216105) ^ id_0781) + id_0678);
-        }
-
-        return new String(var4);
-    }
-
     public boolean id_8071() {
         return !this.id_8314();
     }
@@ -385,10 +363,6 @@ public class TotemAnimationModule extends ModuleBase {
         } else {
             return !this.id_8333();
         }
-    }
-
-    private static boolean id_6499(TotemAnimationModule var0) {
-        return var0.id_3168();
     }
 
     public boolean id_10573() {
@@ -560,7 +534,7 @@ public class TotemAnimationModule extends ModuleBase {
 
     public static int id_11593(int var0) {
         Cls_488 var1 = (Cls_488)id_10758.get();
-        return var1 == null ? var0 : id_11594(var1, var0);
+        return var1 == null ? var0 : var1.id_8307(var0);
     }
 
     public static boolean id_7748() {
@@ -570,20 +544,20 @@ public class TotemAnimationModule extends ModuleBase {
 
     public Cls_349 id_8312(Cls_567 var1) {
         if (!Cls_834.id_0021()) {
-            id_0396();
+            Cls_834.id_0022();
         }
 
         if (this.id_4206.id_0343() == this.id_5282) {
             return Cls_312.AutoToolModule();
         }
 
-        if (id_8671(this.id_4206) == this.id_4475) {
-            return id_11595(this.id_11358);
+        if (this.id_4206.id_0343() == this.id_4475) {
+            return this.id_11358.id_0337();
         }
 
-        return switch (id_9677(var1).ordinal()) {
+        return switch (var1.target().ordinal()) {
             case 0 -> this.id_0918.id_0337();
-            case 1 -> Cls_672(this.id_11516);
+            case 1 -> this.id_11516.id_0337();
             case 2 -> this.id_11575.id_0337();
             default -> throw new MatchException(null, null);
         };
@@ -606,11 +580,11 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_8316() {
-        return id_9893(this.Cls_742) == this.id_0927;
+        return this.Cls_742.id_0343() == this.id_0927;
     }
 
     public boolean id_3854() {
-        return id_11597(this.Cls_742) == this.id_11572;
+        return this.Cls_742.id_0343() == this.id_11572;
     }
 
     public boolean id_8333() {
@@ -626,7 +600,7 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public int id_11590() {
-        return Math.max(1, Math.round(id_11598(this.id_7734) * 1000.0F));
+        return Math.max(1, Math.round(this.id_7734.id_0175() * 1000.0F));
     }
 
     public static float id_9124(float var0) {
@@ -644,24 +618,20 @@ public class TotemAnimationModule extends ModuleBase {
     }
 
     public boolean id_8311() {
-        if (id_3273()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_6174(this.Cls_742) == this.id_9270;
+            return this.Cls_742.id_0343() == this.id_9270;
         }
     }
 
     public boolean id_8306() {
         if (!Cls_834.id_0021()) {
-            id_11600();
+            Cls_834.id_0022();
             throw null;
         } else {
-            return this.id_8316() || id_6499(this) || this.id_8311();
+            return this.id_8316() || this.id_3168() || this.id_8311();
         }
-    }
-
-    private static boolean id_11585() {
-        return Cls_834.id_0021();
     }
 
     public boolean id_8315() {
@@ -670,81 +640,5 @@ public class TotemAnimationModule extends ModuleBase {
         } else {
             return this.Cls_742.id_0343() == this.id_3223;
         }
-    }
-
-    private static void id_5628() {
-        Cls_834.id_0022();
-    }
-
-    private static Perspective id_9960(GameOptions var0) {
-        return var0.getPerspective();
-    }
-
-    private static Cls_349 Cls_672(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static Cls_743 id_9893(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static boolean id_3273() {
-        return Cls_834.id_0025();
-    }
-
-    private static float id_11598(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static void id_11600() {
-        Cls_834.id_0022();
-    }
-
-    private static Cls_385 id_9677(Cls_567 var0) {
-        return var0.target();
-    }
-
-    private static String[] elgaxd91f(String var0) {
-        return var0.split("\u0005\u0016", -1);
-    }
-
-    private static void id_11589(TotemAnimationModule var0) {
-        var0.id_10345();
-    }
-
-    private static Comparator id_11586(ToLongFunction var0) {
-        return Comparator.comparingLong(var0);
-    }
-
-    private static Cls_743 id_11597(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static Moondlc id_11587() {
-        return Moondlc.getInstance();
-    }
-
-    private static Text id_1753(AbstractClientPlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static Cls_349 id_11595(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static EntityRenderer Cls_158(EntityRenderDispatcher var0, Entity var1) {
-        return var0.getRenderer(var1);
-    }
-
-    private static Cls_743 id_8671(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static void id_0396() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_11594(Cls_488 var0, int var1) {
-        return var0.id_8307(var1);
     }
 }

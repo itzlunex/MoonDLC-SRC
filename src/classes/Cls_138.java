@@ -40,20 +40,6 @@ public final class Cls_138 implements Cls_412 {
         return var16;
     }
 
-    private static String id_1137(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 2144401983 ^ var2 - var5) + id_2761, 5) ^ Cls_197 + var5 * -641220299);
-        }
-
-        return new String(var4);
-    }
-
     public static float[] id_0510(double var0, float var2) {
         double var3 = MathHelper.wrapDegrees(var0 - var2);
         float var5;
@@ -85,18 +71,5 @@ public final class Cls_138 implements Cls_412 {
         }
 
         return new float[]{var5, var6};
-    }
-
-    private static String[] a71d0i01iczg(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

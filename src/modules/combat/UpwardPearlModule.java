@@ -51,24 +51,24 @@ public class UpwardPearlModule extends ModuleBase {
         if (Cls_834.id_0021()) {
             this.id_5939 = false;
             this.id_5940 = false;
-            id_5951(this);
+            this.id_5632();
             return;
         }
 
-        id_5950();
+        Cls_834.id_0022();
         throw null;
     }
 
     @Override
     public void nc() {
-        if (id_1859()) {
-            id_5953(this);
+        if (Cls_834.id_0021()) {
+            this.id_5962();
             this.id_5939 = false;
             this.id_5940 = false;
             return;
         }
 
-        id_5952();
+        Cls_834.id_0022();
         throw null;
     }
 
@@ -83,7 +83,7 @@ public class UpwardPearlModule extends ModuleBase {
         loop1:
         while (true) {
             if (var2 < (36)) {
-                if (id_5956(mc.player.getInventory().getStack(var2), var1)) {
+                if (mc.player.getInventory().getStack(var2).isOf(var1)) {
                     var3 = var2;
                 } else {
                     var2++;
@@ -102,9 +102,9 @@ public class UpwardPearlModule extends ModuleBase {
 
         block1: {
             if (var1 != null) {
-                if (id_5958(id_5959(mc.player.getInventory(), var1.slot()), var2)) {
+                if (mc.player.getInventory().getStack(var1.slot()).isOf(var2)) {
                     ((ClientPlayerInteractionManagerAccessor)mc.interactionManager).invokeSendSequencedPacket(mc.world, this::id_5960);
-                    id_5961(mc.player, Hand.MAIN_HAND);
+                    mc.player.swingHand(Hand.MAIN_HAND);
                     var3 = true;
                     break block1;
                 }
@@ -117,10 +117,6 @@ public class UpwardPearlModule extends ModuleBase {
         return var3;
     }
 
-    private static int id_3047(Cls_320 var0) {
-        return var0.hotbarSlot();
-    }
-
     private int id_2101(Item var1) {
         int var2 = 0;
         int var3 = 0;
@@ -130,7 +126,7 @@ public class UpwardPearlModule extends ModuleBase {
         while (true) {
             if (var2 >= 9) {
                 var3 = -1;
-            } else if (id_5963(mc.player).getStack(var2).isOf(var1)) {
+            } else if (mc.player.getInventory().getStack(var2).isOf(var1)) {
                 var3 = var2;
             } else {
                 var2++;
@@ -254,7 +250,7 @@ public class UpwardPearlModule extends ModuleBase {
 
     private void id_4170(boolean var1) {
         boolean[] var2 = new boolean[9];
-        int var3 = Cls_353(this, Items.ENDER_PEARL);
+        int var3 = this.id_2101(Items.ENDER_PEARL);
         int var4 = this.id_2101(Items.WIND_CHARGE);
         if (var3 != -1) {
             var2[var3] = true;
@@ -265,7 +261,7 @@ public class UpwardPearlModule extends ModuleBase {
         }
 
         Cls_693 var5 = this.id_5967(Items.ENDER_PEARL, var3, var2);
-        Cls_693 var6 = id_5968(this, Items.WIND_CHARGE, var4, var2);
+        Cls_693 var6 = this.id_5967(Items.WIND_CHARGE, var4, var2);
         if (var5 != null && var6 != null) {
             this.id_0825 = var5;
             this.id_5539 = var6;
@@ -273,7 +269,7 @@ public class UpwardPearlModule extends ModuleBase {
             this.id_5938 = var1;
             this.id_1268 = Cls_123.id_2609;
         } else {
-            id_5969(this);
+            this.id_5632();
         }
     }
 
@@ -282,10 +278,6 @@ public class UpwardPearlModule extends ModuleBase {
         this.id_5943 = var1;
         Cls_187.id_0613(this.AutoTrapModule, this.id_5943);
         this.id_5937 = true;
-    }
-
-    private static void id_2616(UpwardPearlModule var0, float var1) {
-        var0.id_5970(var1);
     }
 
     private void id_5971() {
@@ -300,12 +292,8 @@ public class UpwardPearlModule extends ModuleBase {
             mc.player.jump();
             this.id_5970(89.5F);
         } else if (this.id_1268 == Cls_123.id_2614 || this.id_1268 == Cls_123.id_2616) {
-            id_2616(this, -89.5F);
+            this.id_5970(-89.5F);
         }
-    }
-
-    private static PlayerInventory id_5963(ClientPlayerEntity var0) {
-        return var0.getInventory();
     }
 
     private void id_3158(Cls_024 var1) {
@@ -337,11 +325,11 @@ public class UpwardPearlModule extends ModuleBase {
         if (var2 != -1) {
             var6 = new Cls_693(var2, null);
         } else {
-            var4 = id_5972(this, var1);
+            var4 = this.id_4687(var1);
             if (var4 == -1) {
                 var6 = null;
             } else {
-                var5 = id_0207(this, var3);
+                var5 = this.id_5973(var3);
                 if (var5 == -1) {
                     var6 = null;
                 } else {
@@ -356,9 +344,9 @@ public class UpwardPearlModule extends ModuleBase {
 
     private int id_5973(boolean[] var1) {
         for (int var2 = 0; var2 < 9; var2++) {
-            if (!var1[var2] && id_5974(mc.player.getInventory().getStack(var2))) {
+            if (!var1[var2] && mc.player.getInventory().getStack(var2).isEmpty()) {
                 int var10 = var2;
-                if (id_5975() == 0) {
+                if (Cls_834.id_0661() == 0) {
                     var10 = var2 ^ 48745;
                 }
 
@@ -367,13 +355,13 @@ public class UpwardPearlModule extends ModuleBase {
         }
 
         for (int var5 = 0; var5 < (9); var5++) {
-            if (!var1[var5] && var5 != id_5817(mc.player).selectedSlot && !(id_5976(mc.player.getInventory(), var5).getItem() instanceof SwordItem)) {
+            if (!var1[var5] && var5 != mc.player.getInventory().selectedSlot && !(mc.player.getInventory().getStack(var5).getItem() instanceof SwordItem)) {
                 return var5;
             }
         }
 
         for (int var6 = 0; var6 < 9; var6++) {
-            if (!var1[var6] && var6 != id_5977(mc.player).selectedSlot) {
+            if (!var1[var6] && var6 != mc.player.getInventory().selectedSlot) {
                 return var6;
             }
         }
@@ -388,8 +376,8 @@ public class UpwardPearlModule extends ModuleBase {
     }
 
     private void id_5962() {
-        if (!id_5978()) {
-            id_5979();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         if (mc.player != null) {
@@ -413,52 +401,6 @@ public class UpwardPearlModule extends ModuleBase {
         this.id_5632();
     }
 
-    private static String id_4542(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1668200295 ^ var2 - var5) + id_5948, 14) ^ id_5947 + var5 * -1044916569);
-        }
-
-        return new String(var4);
-    }
-
-    private static int Cls_353(UpwardPearlModule var0, Item var1) {
-        return var0.id_2101(var1);
-    }
-
-    private static boolean id_5958(ItemStack var0, Item var1) {
-        return var0.isOf(var1);
-    }
-
-    private static void id_5961(ClientPlayerEntity var0, Hand var1) {
-        var0.swingHand(var1);
-    }
-
-    private static int id_5972(UpwardPearlModule var0, Item var1) {
-        return var0.id_4687(var1);
-    }
-
-    private static boolean id_5974(ItemStack var0) {
-        return var0.isEmpty();
-    }
-
-    private static PlayerInventory id_5817(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static ItemStack id_5976(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static PlayerInventory id_5977(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static void id_5950() {
-        Cls_834.id_0022();
-    }
-
     private void id_5632() {
         this.id_1268 = Cls_123.id_2608;
         this.id_0825 = null;
@@ -474,67 +416,11 @@ public class UpwardPearlModule extends ModuleBase {
         this.id_5943 = 0.0F;
     }
 
-    private static void id_5951(UpwardPearlModule var0) {
-        var0.id_5632();
-    }
-
-    private static boolean id_1859() {
-        return Cls_834.id_0021();
-    }
-
-    private static void id_5952() {
-        Cls_834.id_0022();
-    }
-
-    private static Cls_693 id_5968(UpwardPearlModule var0, Item var1, int var2, boolean[] var3) {
-        return var0.id_5967(var1, var2, var3);
-    }
-
-    private static void id_5969(UpwardPearlModule var0) {
-        var0.id_5632();
-    }
-
-    private static int id_0207(UpwardPearlModule var0, boolean[] var1) {
-        return var0.id_5973(var1);
-    }
-
-    private static boolean id_5956(ItemStack var0, Item var1) {
-        return var0.isOf(var1);
-    }
-
-    private static ItemStack id_5959(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static int id_5975() {
-        return Cls_834.id_0661();
-    }
-
-    private static void id_5953(UpwardPearlModule var0) {
-        var0.id_5962();
-    }
-
-    private static boolean id_5978() {
-        return Cls_834.id_0021();
-    }
-
-    private static int id_5980(Cls_320 var0) {
-        return var0.inventorySlot();
-    }
-
-    private static Cls_320 id_5981(Cls_693 var0) {
-        return var0.move();
-    }
-
-    private static void id_5979() {
-        Cls_834.id_0022();
-    }
-
     private void id_4287(Cls_693 var1) {
         if (!Cls_834.id_0025()) {
             if (var1 != null) {
                 if (var1.move() != null) {
-                    id_5954(id_5980(var1.move()), id_3047(id_5981(var1)));
+                    id_5954(var1.move().inventorySlot(), var1.move().hotbarSlot());
                 }
             }
 

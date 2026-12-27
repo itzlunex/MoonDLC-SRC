@@ -31,15 +31,7 @@ public final class Cls_124 extends Cls_136 {
     }
 
     public void id_2631() {
-        super.id_2627(id_2632(this.id_2621));
-    }
-
-    private static String[] id_2630(String var0) {
-        return var0.split("\u0001\u001f", -1);
-    }
-
-    private static float id_2632(Cls_366 var0) {
-        return var0.id_0175();
+        super.id_2627(this.id_2621.id_0175());
     }
 
     @Override

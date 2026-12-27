@@ -25,10 +25,6 @@ public class MouseTweaksModule extends ModuleBase {
         return id_0152;
     }
 
-    private static String[] smgjslj64ob(String var0) {
-        return var0.split("\u0007\u0018", -1);
-    }
-
     private void id_0159(Cls_249 var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -53,19 +49,5 @@ public class MouseTweaksModule extends ModuleBase {
 
             this.Cls_701 = false;
         }
-    }
-
-    private static String MultiTaskModule(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1311702601) + var2 ^ var5 * -243656375) ^ id_0160) + id_0161);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_0167(String var0) {
-        return var0.split("\u0001\u0015", -1);
     }
 }

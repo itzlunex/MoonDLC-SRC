@@ -42,10 +42,6 @@ public final class Cls_746 extends Cls_493 {
     private static final int Cls_167 = 592002071;
     private static final int id_10778 = 1534065020;
 
-    private static void id_10779() {
-        Cls_834.id_0022();
-    }
-
     private void id_0321(
         BufferBuilder var1,
         Matrix4f var2,
@@ -63,27 +59,9 @@ public final class Cls_746 extends Cls_493 {
         int var14,
         int var15
     ) {
-        id_4086(var1, var2, var3, var4, var5).color(var12, var13, var14, var15);
+        var1.vertex(var2, var3, var4, var5).color(var12, var13, var14, var15);
         var1.vertex(var2, var6, var7, var8).color(var12, var13, var14, var15);
-        id_10780(var1, var2, var9, var10, var11).color(var12, var13, var14, var15);
-    }
-
-    private static boolean id_4414(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
-    }
-
-    private static String id_1559(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -2061712333) + Cls_167 ^ Integer.reverse(var2 + var5 * -1603720413), 11) - id_10778);
-        }
-
-        return new String(var4);
+        var1.vertex(var2, var9, var10, var11).color(var12, var13, var14, var15);
     }
 
     private void id_5947(
@@ -166,10 +144,6 @@ public final class Cls_746 extends Cls_493 {
         }
     }
 
-    private static String id_5184(String var0, int var1, int var2, int var3) {
-        return id_1559(var0, var1, var2, var3);
-    }
-
     private void id_5909(int var1, TargetEspModule var2, long var3) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -194,32 +168,24 @@ public final class Cls_746 extends Cls_493 {
         }
     }
 
-    private static Cls_575 Cls_779(TargetEspModule var0) {
-        return var0.id_8205();
-    }
-
-    private static boolean id_10786() {
-        return Cls_834.id_0021();
-    }
-
     public void id_8173(Entity var1) {
         if (!Cls_834.id_0021()) {
-            id_10779();
+            Cls_834.id_0022();
             throw null;
         }
 
-        if (var1 instanceof LivingEntity var2 && !id_10787(var2)) {
-            int var3 = id_7540(var2);
+        if (var1 instanceof LivingEntity var2 && !var2.isRemoved()) {
+            int var3 = var2.getId();
             LivingEntity var4 = this.id_1493();
             if (var4 != null && var4.getId() == var3) {
-                TargetEspModule var5 = id_10788();
+                TargetEspModule var5 = TargetEspModule.Cls_479();
                 long var6 = System.nanoTime();
                 if (this.id_5463 != var3) {
-                    id_10561(this, var3);
+                    this.id_0206(var3);
                 }
 
                 this.id_5909(var3, var5, var6);
-                id_6469(this, var3, var5, var6);
+                this.id_2837(var3, var5, var6);
             } else {
                 if (this.id_9701 != var3) {
                     this.id_9701 = var3;
@@ -343,18 +309,6 @@ public final class Cls_746 extends Cls_493 {
         }
     }
 
-    private static double id_10061(double var0, double var2, double var4) {
-        return MathHelper.clamp(var0, var2, var4);
-    }
-
-    private static VertexConsumer id_4086(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static boolean id_10624() {
-        return Cls_834.id_0025();
-    }
-
     private double id_10611(double var1) {
         return var1
             * var1
@@ -364,19 +318,15 @@ public final class Cls_746 extends Cls_493 {
             );
     }
 
-    private static void id_6469(Cls_746 var0, int var1, TargetEspModule var2, long var3) {
-        var0.id_2837(var1, var2, var3);
-    }
-
     private void id_2837(int var1, TargetEspModule var2, long var3) {
         int var5 = this.id_10791(var2);
-        double var6 = id_10792(this, var5, var3, var2);
+        double var6 = this.Cls_454(var5, var3, var2);
         double var8 = var2.id_8204().id_0175();
         int var10 = this.id_8901(var2);
         this.Cls_792[var5] = var6;
         this.id_5493[var5] = this.id_1915(this.id_5493[var5], var8) + var8 * var10;
         this.id_9482[var5] = var3;
-        long var11 = Math.max(1L, Math.round(id_10793(var2.id_0215()))) * (1000000L);
+        long var11 = Math.max(1L, Math.round(var2.id_0215().id_0175())) * (1000000L);
         this.id_10775[var5] = var11;
         this.id_0483 = var1;
         this.id_6169 = var3;
@@ -428,13 +378,13 @@ public final class Cls_746 extends Cls_493 {
         double var9 = 0.0;
         double var11 = 0.0;
 
-        if (id_10786()) {
+        if (Cls_834.id_0021()) {
             var5 = this.id_10775[var1];
             if (var5 <= 0L) {
                 this.id_0482[var1] = this.id_5493[var1];
                 var11 = this.id_0482[var1];
             } else {
-                var7 = id_10061((double)(var2 - this.id_9482[var1]) / var5, 0.0, 1.0);
+                var7 = MathHelper.clamp((double)(var2 - this.id_9482[var1]) / var5, 0.0, 1.0);
                 if (var7 >= 1.0) {
                     var9 = MathHelper.wrapDegrees(this.id_5493[var1]);
                     this.id_0482[var1] = var9;
@@ -443,8 +393,8 @@ public final class Cls_746 extends Cls_493 {
                     this.id_10775[var1] = 0L;
                     var11 = this.id_0482[var1];
                 } else {
-                    var9 = id_10516(this, var7, var4);
-                    this.id_0482[var1] = id_10798(var9, this.Cls_792[var1], this.id_5493[var1]);
+                    var9 = this.id_10803(var7, var4);
+                    this.id_0482[var1] = MathHelper.lerp(var9, this.Cls_792[var1], this.id_5493[var1]);
                     var11 = this.id_0482[var1];
                 }
             }
@@ -472,7 +422,7 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private void id_10784(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, float var6, int var7, int var8, int var9, int var10, int var11) {
-        if (id_10624()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -499,7 +449,7 @@ public final class Cls_746 extends Cls_493 {
                 float var30 = var3 + var20 * var12[var23];
                 float var31 = var5 + var20 * var13[var23];
                 if (var17 == 0) {
-                    id_10800(this, var1, var2, var3, var19, var5, var30, var21, var31, var28, var21, var29, var8, var9, var10, var11);
+                    this.id_0321(var1, var2, var3, var19, var5, var30, var21, var31, var28, var21, var29, var8, var9, var10, var11);
                 } else if (var17 == var16 - 1) {
                     this.id_0321(var1, var2, var24, var19, var25, var26, var19, var27, var3, var21, var5, var8, var9, var10, var11);
                 } else {
@@ -574,42 +524,8 @@ public final class Cls_746 extends Cls_493 {
                 float var42 = (var27 * var35[var38] + var32 * var36[var38]) * var9;
                 float var43 = (var28 * var35[var38] + var33 * var36[var38]) * var9;
                 float var44 = (var29 * var35[var38] + var34 * var36[var38]) * var9;
-                id_10801(
-                    this,
-                    var1,
-                    var2,
-                    var21 + var39,
-                    var22 + var40,
-                    var23 + var41,
-                    var24 + var39,
-                    var25 + var40,
-                    var26 + var41,
-                    var24 + var42,
-                    var25 + var43,
-                    var26 + var44,
-                    var11,
-                    var12,
-                    var13,
-                    var14
-                );
-                id_10802(
-                    this,
-                    var1,
-                    var2,
-                    var21 + var39,
-                    var22 + var40,
-                    var23 + var41,
-                    var24 + var42,
-                    var25 + var43,
-                    var26 + var44,
-                    var21 + var42,
-                    var22 + var43,
-                    var23 + var44,
-                    var11,
-                    var12,
-                    var13,
-                    var14
-                );
+                this.id_0321(var1, var2, var21 + var39, var22 + var40, var23 + var41, var24 + var39, var25 + var40, var26 + var41, var24 + var42, var25 + var43, var26 + var44, var11, var12, var13, var14);
+                this.id_0321(var1, var2, var21 + var39, var22 + var40, var23 + var41, var24 + var42, var25 + var43, var26 + var44, var21 + var42, var22 + var43, var23 + var44, var11, var12, var13, var14);
             }
         }
     }
@@ -618,7 +534,7 @@ public final class Cls_746 extends Cls_493 {
         double var5 = 0.0;
 
         if (!Cls_834.id_0021()) {
-            id_1955();
+            Cls_834.id_0022();
         }
 
         if (var3 <= 0.0) {
@@ -637,7 +553,7 @@ public final class Cls_746 extends Cls_493 {
 
         if (var3.id_8207().id_1907("Linear")) {
             return var1;
-        } else if (id_4414(var3.id_8207(), "Snappy")) {
+        } else if (var3.id_8207().id_1907("Snappy")) {
             double var4 = 1.0 - var1;
             return 1.0 - var4 * var4 * var4 * var4;
         } else {
@@ -646,11 +562,11 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private int id_10791(TargetEspModule var1) {
-        if (id_10804(var1).id_1907("Sideways")) {
+        if (var1.id_8205().id_1907("Sideways")) {
             return 1;
         }
 
-        if (id_10805(var1.id_8205(), "Flip")) {
+        if (var1.id_8205().id_1907("Flip")) {
             return 0;
         }
 
@@ -658,8 +574,8 @@ public final class Cls_746 extends Cls_493 {
             return 2;
         }
 
-        if (Cls_779(var1).id_1907("Random")) {
-            return id_5797(ThreadLocalRandom.current(), 3);
+        if (var1.id_8205().id_1907("Random")) {
+            return ThreadLocalRandom.current().nextInt(3);
         }
 
         int var2 = this.id_5438;
@@ -673,11 +589,11 @@ public final class Cls_746 extends Cls_493 {
     }
 
     private float id_10799(float var1) {
-        if (id_7159()) {
+        if (Cls_834.id_0021()) {
             return var1 * var1 * (3.0F - 2.0F * var1);
         }
 
-        id_10806();
+        Cls_834.id_0022();
         throw null;
     }
 
@@ -706,149 +622,5 @@ public final class Cls_746 extends Cls_493 {
         this.id_0483 = -2147483648;
         this.id_6169 = -9223372036854775808L;
         this.id_10796();
-    }
-
-    private static void id_10800(
-        Cls_746 var0,
-        BufferBuilder var1,
-        Matrix4f var2,
-        float var3,
-        float var4,
-        float var5,
-        float var6,
-        float var7,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        int var12,
-        int var13,
-        int var14,
-        int var15
-    ) {
-        var0.id_0321(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
-    }
-
-    private static int id_7540(LivingEntity var0) {
-        return var0.getId();
-    }
-
-    private static double id_10516(Cls_746 var0, double var1, TargetEspModule var3) {
-        return var0.id_10803(var1, var3);
-    }
-
-    private static String[] id_10795(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_10787(LivingEntity var0) {
-        return var0.isRemoved();
-    }
-
-    private static void id_1955() {
-        Cls_834.id_0022();
-    }
-
-    private static String id_4742(String var0, int var1, int var2, int var3) {
-        return id_1559(var0, var1, var2, var3);
-    }
-
-    private static void id_10561(Cls_746 var0, int var1) {
-        var0.id_0206(var1);
-    }
-
-    private static float id_10793(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static boolean id_7159() {
-        return Cls_834.id_0021();
-    }
-
-    private static void id_10806() {
-        Cls_834.id_0022();
-    }
-
-    private static TargetEspModule id_10788() {
-        return TargetEspModule.Cls_479();
-    }
-
-    private static void id_10801(
-        Cls_746 var0,
-        BufferBuilder var1,
-        Matrix4f var2,
-        float var3,
-        float var4,
-        float var5,
-        float var6,
-        float var7,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        int var12,
-        int var13,
-        int var14,
-        int var15
-    ) {
-        var0.id_0321(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
-    }
-
-    private static double id_10798(double var0, double var2, double var4) {
-        return MathHelper.lerp(var0, var2, var4);
-    }
-
-    private static boolean id_10805(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
-    }
-
-    private static VertexConsumer id_10780(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static void id_10802(
-        Cls_746 var0,
-        BufferBuilder var1,
-        Matrix4f var2,
-        float var3,
-        float var4,
-        float var5,
-        float var6,
-        float var7,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        int var12,
-        int var13,
-        int var14,
-        int var15
-    ) {
-        var0.id_0321(var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13, var14, var15);
-    }
-
-    private static String id_10807(String var0, int var1, int var2, int var3) {
-        return id_1559(var0, var1, var2, var3);
-    }
-
-    private static Cls_575 id_10804(TargetEspModule var0) {
-        return var0.id_8205();
-    }
-
-    private static int id_5797(ThreadLocalRandom var0, int var1) {
-        return var0.nextInt(var1);
-    }
-
-    private static double id_10792(Cls_746 var0, int var1, long var2, TargetEspModule var4) {
-        return var0.Cls_454(var1, var2, var4);
     }
 }

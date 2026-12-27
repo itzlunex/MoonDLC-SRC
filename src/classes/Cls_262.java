@@ -15,14 +15,6 @@ public class Cls_262 {
     private static final int id_5205 = 703858063;
     private static final int id_5206 = 68913623;
 
-    private static int id_5209(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_5210(int var0) {
-        return Integer.reverse(var0);
-    }
-
     public void id_5211() {
         this.Cls_365.clear();
         this.id_0402 = 0L;
@@ -33,12 +25,12 @@ public class Cls_262 {
     }
 
     public List id_5214(String var1) {
-        if (id_2046()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         ArrayList var2 = new ArrayList();
-        long var3 = id_5215();
+        long var3 = System.currentTimeMillis();
         if (this.id_0402 > 0L) {
             long var5 = var3 - this.id_0402;
             this.id_0402 = var3;
@@ -49,15 +41,10 @@ public class Cls_262 {
                         "POLAR-CLICK-D",
                         "Impossible Micro-Interval / Double-Click",
                         0.96F,
-                        id_5216("Click interval %dms is below physical switch debounce threshold", new Object[]{var5}),
+                        String.format("Click interval %dms is below physical switch debounce threshold", new Object[]{var5}),
                         var5,
                         30.0,
-                        id_2760(
-                            "㐑ᛄꫀꔐ끣鬿梭庮犞\uda70\ued3b\ue3d9\uf0cfid_5218Ž閧矦讟葜人㩌䧌뾛퍟뢸쳼㌰\u19ccⴆꏷ끞鴑꘧慅痱",
-                            -1128692743,
-                            -2055653554,
-                            id_5210(-863411302) ^ -1982409416
-                        )
+                        id_5221("㐑ᛄꫀꔐ끣鬿梭庮犞\uda70\ued3b\ue3d9\uf0cfid_5218Ž閧矦讟葜人㩌䧌뾛퍟뢸쳼㌰\u19ccⴆꏷ끞鴑꘧慅痱", -1128692743, -2055653554, Integer.reverse(-863411302) ^ -1982409416)
                     )
                 );
             }
@@ -75,22 +62,6 @@ public class Cls_262 {
         }
 
         return var2;
-    }
-
-    private static int id_1016(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_5219(String var0, Object[] var1) {
-        return String.format(var0, var1);
-    }
-
-    private static boolean id_2046() {
-        return Cls_834.id_0025();
-    }
-
-    private static String[] p44s4mnl90gz(String var0) {
-        return var0.split("\u0001\u000e", -1);
     }
 
     private void SeeInvisiblesModule(String var1, List var2) {
@@ -127,7 +98,7 @@ public class Cls_262 {
                 }
                 break;
             case 1838807491:
-                if (id_5220(var16, "Polar Enterprise")) {
+                if (var16.equals("Polar Enterprise")) {
                     var17 = 0;
                 }
         }
@@ -145,17 +116,17 @@ public class Cls_262 {
                     id_5221(
                         "類덋ꆥ⛔\u1a8cウ쐧쮨뤚홬㽦䡏㲷轟葦败瘭ኽ\u001cࠫ\uf331\ue1d1\ue6b5\uda13煍搪毨馴떱齠ꠋ᳚\u2fe0⎟쵙똿틡䃣䞦㭩凊",
                         1589661283,
-                        id_1016(-692845715, 26),
-                        id_5222(287856533, 6)
+                        Integer.rotateLeft(-692845715, 26),
+                        Integer.rotateLeft(287856533, 6)
                     ),
                     0.92F,
-                    String.format("Standard deviation of click intervals collapsed (σ: %.2fms < Min: %.2fms)", id_5223(var12), var14),
+                    String.format("Standard deviation of click intervals collapsed (σ: %.2fms < Min: %.2fms)", (Double)var12, var14),
                     var12,
                     var14,
                     id_5221(
                         "殎坒疞\ue1b4\ue605\udc92\uf056⎓ⷎ᧥늤鹜ꢊ号㿞䥁㩉캗쓨쮭\uf72cᙉĘid_5224粐逑葦浓妽犤帥\ue942\udb14\ueff6╃⨊\u1779㐒ꂩꜴ鶑䇉䘊㳳倆쑏췭맄ኬ︵ࢃid_5225迓蕷訄圢瓕惍杴\ude54\uf10f\ue2ddⳏᠢ㑶鿧ꦤ骔긷䥾㬟侖씥쨧뜰풭",
                         -1190891475,
-                        id_5209(-1076288901, 20),
+                        Integer.rotateLeft(-1076288901, 20),
                         1242948932
                     )
                 )
@@ -182,9 +153,9 @@ public class Cls_262 {
                     new Cls_640(
                         id_1775.Cls_501,
                         "POLAR-CLICK-A",
-                        id_5226("Artificial Clamped Distribution (U", "niform RNG Kurtosis)"),
+                        "Artificial Clamped Distribution (U".concat("niform RNG Kurtosis)"),
                         0.88F,
-                        id_5219("Click interval distribution is artificially flat (Kurtosis: %.2f < Min: 1.65)", new Object[]{var22}),
+                        String.format("Click interval distribution is artificially flat (Kurtosis: %.2f < Min: 1.65)", new Object[]{var22}),
                         var22,
                         1.65,
                         "Switch from uniform random(min, max) to right-skewed Log-Normal or Weibull distribution."
@@ -209,46 +180,6 @@ public class Cls_262 {
         }
     }
 
-    private static long id_5215() {
-        return System.currentTimeMillis();
-    }
-
-    private static boolean id_5220(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static int id_5222(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_3801(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String id_5230(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String id_5231(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String id_3535(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String Cls_106(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String id_5232(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String Cls_229(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
     private static String id_5221(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -257,29 +188,5 @@ public class Cls_262 {
         }
 
         return new String(var4);
-    }
-
-    private static String id_5226(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_5233(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String id_2760(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
-    }
-
-    private static String id_5216(String var0, Object[] var1) {
-        return String.format(var0, var1);
-    }
-
-    private static Double id_5223(double var0) {
-        return var0;
-    }
-
-    private static String id_5234(String var0, int var1, int var2, int var3) {
-        return id_5221(var0, var1, var2, var3);
     }
 }

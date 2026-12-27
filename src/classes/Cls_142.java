@@ -37,23 +37,6 @@ public class Cls_142 {
         return var1;
     }
 
-    private static int id_2810(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static Cls_714 id_2807(String var0) {
-        try {
-            if (Cls_834.id_0025()) {
-                throw null;
-            }
-
-            IModule var1 = Moondlc.getInstance().getModuleManager().id_2811(var0);
-            return Cls_714.Cls_521(var1);
-        } catch (Cls_062 var4) {
-            return Cls_714.id_0857("Module with name '%s' was not found".formatted(var0));
-        }
-    }
-
     public static Cls_142 id_2203(String var0) {
         return new Cls_142(var0);
     }
@@ -91,34 +74,14 @@ public class Cls_142 {
         return new String(var4);
     }
 
-    private static Cls_714 id_2806(String var0) {
-        try {
-            if (!Cls_834.id_0021()) {
-                Cls_834.id_0022();
-            }
-
-            return Cls_714.Cls_521(Integer.parseInt(var0));
-        } catch (NumberFormatException var4) {
-            return Cls_714.id_0857("'" + var0 + "' is not a number");
-        }
-    }
-
-    private static int id_2816(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     public void id_2817(String... var1) {
         this.id_2800 = List.of(var1);
-    }
-
-    private static String[] id_1372(String var0) {
-        return var0.split("\u0005\u0015", -1);
     }
 
     public Cls_142 id_0831(String... var1) {
         String var2 = Arrays.stream(var1)
             .map(Cls_142::id_2813)
-            .collect(Collectors.joining(id_2814("id_2818", id_2816(-199666596, 12), id_2810(-196416854) ^ -1218893953, 925902060)));
+            .collect(Collectors.joining(id_2814("id_2818", Integer.rotateLeft(-199666596, 12), Integer.reverse(-196416854) ^ -1218893953, 925902060)));
         this.id_2799 = new Cls_547(this, var1, var2);
         this.id_2800 = List.of(var1);
         return this;
@@ -127,9 +90,5 @@ public class Cls_142 {
     public Cls_142 id_0828(Cls_677 var1) {
         this.id_2799 = var1;
         return this;
-    }
-
-    private static String[] eyym2jwflhtc(String var0) {
-        return var0.split("\u0006\u0011", -1);
     }
 }

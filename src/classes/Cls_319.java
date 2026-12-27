@@ -26,25 +26,8 @@ public class Cls_319 {
         return this;
     }
 
-    private static Integer id_4165(Cls_666 var0) {
-        return var0.unicode();
-    }
-
     private static Cls_585 id_4543(float var0, float var1, Cls_666 var2) {
         return new Cls_585(var2, var0, var1);
-    }
-
-    private static String[] z220ympnva2o(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public Cls_319 id_5754(String var1) {
@@ -64,7 +47,7 @@ public class Cls_319 {
         RenderSystem.recordRenderCall(() -> id_5762(var2));
         float var3 = var1.atlas().width();
         float var4 = var1.atlas().height();
-        Map var5 = (Map)var1.glyphs().stream().collect(Collectors.toMap(g -> id_4165((Cls_666)g), g -> id_4543(var3, var4, (Cls_666)g)));
+        Map var5 = (Map)var1.glyphs().stream().collect(Collectors.toMap(g -> ((Integer)((Cls_666)g).unicode()), g -> id_4543(var3, var4, (Cls_666)g)));
         HashMap var6 = new HashMap();
         var1.kernings().forEach(k -> id_5763(var6, (Cls_782)k));
         return new Cls_701(this.Cls_720, var2, var1.atlas(), var1.metrics(), var5, var6);

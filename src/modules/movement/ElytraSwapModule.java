@@ -28,7 +28,7 @@ public class ElytraSwapModule extends ModuleBase {
     @Override
     public void nt() {
         this.id_9717 = false;
-        id_9724(this, false);
+        this.id_9725((boolean)false);
     }
 
     @Override
@@ -53,13 +53,13 @@ public class ElytraSwapModule extends ModuleBase {
     private int id_9414() {
         if (mc.player == null) {
             int var10 = -1;
-            if (id_7163() == 0) {
+            if (Cls_834.id_0661() == 0) {
                 var10 = ~10896;
             }
 
             return var10;
         } else {
-            if (!id_9727(mc.player, EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
+            if (!mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)) {
                 return this.id_9728(Items.ELYTRA);
             }
 
@@ -134,7 +134,7 @@ public class ElytraSwapModule extends ModuleBase {
         loop1:
         while (true) {
             if (var2 < (36)) {
-                if (!id_9734(mc.player).getStack(var2).isOf(var1)) {
+                if (!mc.player.getInventory().getStack(var2).isOf(var1)) {
                     var2++;
                     continue loop1;
                 }
@@ -149,8 +149,8 @@ public class ElytraSwapModule extends ModuleBase {
     }
 
     private void id_7226() {
-        if (this.id_9718 >= 0 && this.id_9718 < id_2654(9216, 24) && mc.player != null && mc.interactionManager != null) {
-            int var1 = this.id_9718 < id_9735(1073741826, 2) ? 36 + this.id_9718 : this.id_9718;
+        if (this.id_9718 >= 0 && this.id_9718 < Integer.rotateLeft(9216, 24) && mc.player != null && mc.interactionManager != null) {
+            int var1 = this.id_9718 < Integer.rotateLeft(1073741826, 2) ? 36 + this.id_9718 : this.id_9718;
             int var2 = mc.player.currentScreenHandler.syncId;
             mc.interactionManager.clickSlot(var2, var1, 0, SlotActionType.PICKUP, mc.player);
             mc.interactionManager.clickSlot(var2, 6, 0, SlotActionType.PICKUP, mc.player);
@@ -159,10 +159,10 @@ public class ElytraSwapModule extends ModuleBase {
     }
 
     private void id_9731() {
-        id_9736(this);
+        this.id_9726();
         if (this.id_9719 != null) {
             for (KeyBinding var4 : this.id_9719) {
-                Cls_546(var4, false);
+                var4.setPressed((boolean)false);
             }
         }
     }
@@ -173,11 +173,11 @@ public class ElytraSwapModule extends ModuleBase {
         }
 
         this.id_9726();
-        if (this.id_9719 != null && id_9474(mc) != null) {
-            long var1 = Cls_162(mc).getHandle();
+        if (this.id_9719 != null && mc.getWindow() != null) {
+            long var1 = mc.getWindow().getHandle();
 
             for (KeyBinding var6 : this.id_9719) {
-                id_9737(var6, id_9738(var1, id_9739(var6.getDefaultKey())));
+                var6.setPressed((boolean)InputUtil.isKeyPressed(var1, var6.getDefaultKey().getCode()));
             }
         }
     }
@@ -190,75 +190,5 @@ public class ElytraSwapModule extends ModuleBase {
                 this.id_9733();
             }
         }
-    }
-
-    private static ItemStack id_9727(ClientPlayerEntity var0, EquipmentSlot var1) {
-        return var0.getEquippedStack(var1);
-    }
-
-    private static String id_9740(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 431507820 ^ var2 ^ var5 * -364421819 ^ id_9421, 23) ^ id_9722);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_9739(Key var0) {
-        return var0.getCode();
-    }
-
-    private static void Cls_546(KeyBinding var0, boolean var1) {
-        var0.setPressed((boolean)var1);
-    }
-
-    private static Window Cls_162(MinecraftClient var0) {
-        return var0.getWindow();
-    }
-
-    private static int id_2654(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_7163() {
-        return Cls_834.id_0661();
-    }
-
-    private static int id_9735(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void id_9736(ElytraSwapModule var0) {
-        var0.id_9726();
-    }
-
-    private static boolean id_9738(long var0, int var2) {
-        return InputUtil.isKeyPressed(var0, var2);
-    }
-
-    private static String[] id_7214(String var0) {
-        return var0.split("\u0004\u001d", -1);
-    }
-
-    private static void id_9724(ElytraSwapModule var0, boolean var1) {
-        var0.id_9725((boolean)var1);
-    }
-
-    private static Window id_9474(MinecraftClient var0) {
-        return var0.getWindow();
-    }
-
-    private static PlayerInventory id_9734(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static void id_9737(KeyBinding var0, boolean var1) {
-        var0.setPressed((boolean)var1);
-    }
-
-    private static String[] zps0orj4p3w6(String var0) {
-        return var0.split("\u0007\u0011", -1);
     }
 }

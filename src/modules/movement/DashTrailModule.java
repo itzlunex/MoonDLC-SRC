@@ -140,7 +140,7 @@ public class DashTrailModule extends ModuleBase {
 
     @Override
     public void nt() {
-        if (!id_7668()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -158,24 +158,8 @@ public class DashTrailModule extends ModuleBase {
         this.id_7756.clear();
     }
 
-    private static int id_11021(Random var0, int var1) {
-        return var0.nextInt(var1);
-    }
-
     private int id_2931() {
         return (int)((550 + this.id_0089.nextInt(300)) * this.id_1177.id_0175());
-    }
-
-    private static double id_7066(double var0) {
-        return Math.sqrt(var0);
-    }
-
-    private static boolean id_7668() {
-        return Cls_834.id_0021();
-    }
-
-    private static int id_4557(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
     }
 
     private void id_7892(MatrixStack var1, float var2) {
@@ -206,33 +190,11 @@ public class DashTrailModule extends ModuleBase {
         this.id_11290();
     }
 
-    private static String id_1434(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 995857844 ^ var2 ^ var5 * -1635150109 ^ id_6360, 26) ^ id_1771);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_10189(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
-    private static String[] cc79aj83h(String var0) {
-        return var0.split("\u0001\u0013", -1);
-    }
-
     private void AnticheatDetectModule(BufferBuilder var1, boolean var2) {
         BuiltBuffer var3 = var1.endNullable();
         if (var2 && var3 != null) {
             BufferRenderer.drawWithGlobalProgram(var3);
         }
-    }
-
-    private static String id_9105(Cls_743 var0) {
-        return var0.getName();
     }
 
     private void Cls_198() {
@@ -251,9 +213,9 @@ public class DashTrailModule extends ModuleBase {
     }
 
     public int id_5729() {
-        String var1 = id_9105(id_11291(this.Cls_032));
+        String var1 = this.Cls_032.id_0343().getName();
         byte var2 = -1;
-        switch (id_11292(var1)) {
+        switch (var1.hashCode()) {
             case -1656737386:
                 if (var1.equals("Rainbow")) {
                     var2 = 2;
@@ -272,9 +234,9 @@ public class DashTrailModule extends ModuleBase {
 
         switch (var2) {
             case 0:
-                return id_11293(id_1878(this.id_0089.nextInt(360)));
+                return Cls_217.id_1860(this.id_0089.nextInt(360)).getRGB();
             case 1:
-                return id_11294(this.id_3102.id_0337());
+                return this.id_3102.id_0337().Cls_623();
             case 2:
                 return Color.getHSBColor(
                         (float)(System.currentTimeMillis() % (1000L)) / 1000.0F,
@@ -283,7 +245,7 @@ public class DashTrailModule extends ModuleBase {
                     )
                     .getRGB();
             default:
-                return Cls_434(Color.getHSBColor(this.id_0089.nextInt(255) / 255.0F, 1.0F, 1.0F));
+                return Color.getHSBColor(this.id_0089.nextInt(255) / 255.0F, 1.0F, 1.0F).getRGB();
         }
     }
 
@@ -304,7 +266,7 @@ public class DashTrailModule extends ModuleBase {
         double var4 = var3.x - var2.x;
         double var6 = var3.y - var2.y;
         double var8 = var3.z - var2.z;
-        double var10 = id_7066(var4 * var4 + var6 * var6 + var8 * var8);
+        double var10 = Math.sqrt(var4 * var4 + var6 * var6 + var8 * var8);
         double var12 = Math.sqrt(var4 * var4 + var8 * var8);
         double var14 = Math.max(0.001, this.id_11279.id_0175());
         if (!(var12 < var14)) {
@@ -313,21 +275,13 @@ public class DashTrailModule extends ModuleBase {
 
             for (int var18 = 0; var18 < var17; var18++) {
                 id_5722 var19 = new id_5722(
-                    this, var1, var2, var3, 0.04F, new id_11296(this), (float)var18 / var17, id_8889(this)
+                    this, var1, var2, var3, 0.04F, new id_11296(this), (float)var18 / var17, this.id_2931()
                 );
                 this.id_2034.add(new Cls_315(this, var19, var16));
             }
 
             this.Cls_198();
         }
-    }
-
-    private static int id_8889(DashTrailModule var0) {
-        return var0.id_2931();
-    }
-
-    private static String id_10063(String var0, int var1, int var2, int var3) {
-        return id_1434(var0, var1, var2, var3);
     }
 
     private float id_11271(float var1) {
@@ -355,7 +309,7 @@ public class DashTrailModule extends ModuleBase {
             ArrayList var2 = new ArrayList();
 
             for (int var3 = 1; var3 <= id_0068[var6 - 1]; var3++) {
-                var2.add(new Cls_383(id_11297("minecraft", "vegaline/modules/dashtrail/dashcubics/group_dashs/group" + var6 + "/dashcubic" + var3 + ".png")));
+                var2.add(new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/group_dashs/group" + var6 + "/dashcubic" + var3 + ".png")));
             }
 
             this.id_11280.add(var2);
@@ -486,11 +440,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private int id_11303(int var1, float var2) {
-        int var3 = id_3859(
-            Math.round(MathHelper.clamp(var2, 0.0F, 1.0F) * 255.0F),
-            0,
-            255
-        );
+        int var3 = MathHelper.clamp(Math.round(MathHelper.clamp(var2, 0.0F, 1.0F) * 255.0F), 0, 255);
         return var3 << 24 | var1 & 16777215;
     }
 
@@ -652,24 +602,16 @@ public class DashTrailModule extends ModuleBase {
             0,
             255
         );
-        int var6 = id_11308(
-            Math.round(
-                (var1 >> id_1945(16777216, 11) & 255) * var4 + (var2 >> (8) & (255)) * var3
-            ),
-            0,
-            255
-        );
+        int var6 = MathHelper.clamp(Math.round(
+                (var1 >> Integer.rotateLeft(16777216, 11) & 255) * var4 + (var2 >> (8) & (255)) * var3
+            ), 0, 255);
         int var7 = MathHelper.clamp(
             Math.round((var1 & 255) * var4 + (var2 & 255) * var3), 0, 255
         );
-        int var8 = id_4557(
-            Math.round(
-                (var1 >> 24 & id_11309(-1073741761, 2)) * var4
+        int var8 = MathHelper.clamp(Math.round(
+                (var1 >> 24 & Integer.rotateLeft(-1073741761, 2)) * var4
                     + (var2 >> 24 & 255) * var3
-            ),
-            0,
-            255
-        );
+            ), 0, 255);
         return var8 << (24) | var5 << (16) | var6 << 8 | var7;
     }
 
@@ -690,7 +632,7 @@ public class DashTrailModule extends ModuleBase {
     }
 
     private int Cls_244(int var1, float var2) {
-        var2 = id_11310(var2, 0.0F, 1.0F);
+        var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
         int var3 = MathHelper.clamp(
             Math.round((var1 >> (16) & 255) * var2), 0, 255
         );
@@ -721,17 +663,17 @@ public class DashTrailModule extends ModuleBase {
         if (var1 == null || !var1.isAlive() || var1.isInvisible()) {
             return false;
         } else if (var1 == mc.player) {
-            return this.Cls_500.id_0179() && (id_11311(this.id_6149) || mc.options.getPerspective() != Perspective.FIRST_PERSON);
-        } else if (mc.player != null && !(id_0263(mc.player, var1) > id_5236(this.id_3954))) {
-            boolean var2 = id_10189(id_11312().getFriendManager(), var1.getName().getString());
-            return var2 && id_11313(this.id_8287) || !var2 && this.id_9159.id_0179();
+            return this.Cls_500.id_0179() && (this.id_6149.id_0179() || mc.options.getPerspective() != Perspective.FIRST_PERSON);
+        } else if (mc.player != null && !(mc.player.distanceTo(var1) > this.id_3954.id_0175())) {
+            boolean var2 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
+            return var2 && this.id_8287.id_0179() || !var2 && this.id_9159.id_0179();
         } else {
             return false;
         }
     }
 
     private boolean id_11298() {
-        return id_11314(this.Cls_500) || this.id_9159.id_0179() || id_11315(this.id_8287);
+        return this.Cls_500.id_0179() || this.id_9159.id_0179() || this.id_8287.id_0179();
     }
 
     private Cls_383 id_6021() {
@@ -740,7 +682,7 @@ public class DashTrailModule extends ModuleBase {
         if (this.id_0159.isEmpty()) {
             var1 = null;
         } else {
-            var1 = (Cls_383)this.id_0159.get(id_11021(this.id_0089, this.id_0159.size()));
+            var1 = (Cls_383)this.id_0159.get(this.id_0089.nextInt(this.id_0159.size()));
         }
 
         return var1;
@@ -752,7 +694,7 @@ public class DashTrailModule extends ModuleBase {
         if (this.id_11280.isEmpty()) {
             var1 = List.of();
         } else {
-            var1 = (List)this.id_11280.get(id_8721(this.id_0089, this.id_11280.size()));
+            var1 = (List)this.id_11280.get(this.id_0089.nextInt(this.id_11280.size()));
         }
 
         return var1;
@@ -768,7 +710,7 @@ public class DashTrailModule extends ModuleBase {
                 }
                 break;
             case -730559037:
-                if (id_4528(var1, "Animated")) {
+                if (var1.equals("Animated")) {
                     var2 = 0;
                 }
         }
@@ -783,32 +725,8 @@ public class DashTrailModule extends ModuleBase {
         }
     }
 
-    private static float id_5236(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
     public static DashTrailModule id_11316() {
         return id_11271;
-    }
-
-    private static int id_11294(Cls_349 var0) {
-        return var0.Cls_623();
-    }
-
-    private static boolean id_11313(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static int id_8721(Random var0, int var1) {
-        return var0.nextInt(var1);
-    }
-
-    private static int id_11293(Color var0) {
-        return var0.getRGB();
-    }
-
-    private static int id_11308(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
     }
 
     private double id_11317(double var1, double var3) {
@@ -819,70 +737,6 @@ public class DashTrailModule extends ModuleBase {
         return Math.abs(MathHelper.wrapDegrees(var1 - var2));
     }
 
-    private static boolean id_11311(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static int id_11292(String var0) {
-        return var0.hashCode();
-    }
-
-    private static int Cls_434(Color var0) {
-        return var0.getRGB();
-    }
-
-    private static boolean id_11314(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static int id_3859(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static Color id_1878(int var0) {
-        return Cls_217.id_1860(var0);
-    }
-
-    private static int id_11309(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_4528(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static Identifier id_11297(String var0, String var1) {
-        return Identifier.of(var0, var1);
-    }
-
-    private static float id_0263(ClientPlayerEntity var0, Entity var1) {
-        return var0.distanceTo(var1);
-    }
-
-    private static Moondlc id_11312() {
-        return Moondlc.getInstance();
-    }
-
-    private static Cls_743 id_11291(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static String Cls_327(String var0, int var1, int var2, int var3) {
-        return id_1434(var0, var1, var2, var3);
-    }
-
-    private static float id_11310(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static int id_1945(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_11315(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
     public float id_5749(double var1, double var3) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -890,18 +744,5 @@ public class DashTrailModule extends ModuleBase {
 
         float var5 = (float)Math.toDegrees(Math.atan2(var3, var1) - 90.0);
         return var5 < 0.0F ? var5 + 360.0F : var5;
-    }
-
-    private static String[] id_8343(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

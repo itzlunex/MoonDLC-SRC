@@ -48,8 +48,4 @@ public final class Cls_362 {
         this.id_6357 = null;
         this.id_3921 = false;
     }
-
-    private static String[] id_6362(String var0) {
-        return var0.split("\u0001\u001d", -1);
-    }
 }

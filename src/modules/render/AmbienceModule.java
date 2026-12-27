@@ -41,7 +41,7 @@ public class AmbienceModule extends ModuleBase {
                     }
 
                     if (!this.id_3494.id_1907("Day")) {
-                        if (id_10308(this.id_3494, "Noon")) {
+                        if (this.id_3494.id_1907("Noon")) {
                             var3 = 6000L;
                             break block1;
                         }
@@ -120,49 +120,11 @@ public class AmbienceModule extends ModuleBase {
         return id_10302;
     }
 
-    private static String id_0213(String var0, int var1, int var2, int var3) {
-        return id_10314(var0, var1, var2, var3);
-    }
-
-    private static String id_10314(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1643332254) + var5 ^ id_10304, 16) ^ var2 + id_10305);
-        }
-
-        return new String(var4);
-    }
-
-    private static String id_7813(String var0, int var1, int var2, int var3) {
-        return id_10314(var0, var1, var2, var3);
-    }
-
-    private static String Cls_358(String var0, int var1, int var2, int var3) {
-        return id_10314(var0, var1, var2, var3);
-    }
-
     public boolean id_7114() {
         return false;
     }
 
-    private static String[] id_5134(String var0) {
-        return var0.split("\u0007\u0015", -1);
-    }
-
-    private static String id_7567(String var0, int var1, int var2, int var3) {
-        return id_10314(var0, var1, var2, var3);
-    }
-
-    private static boolean id_10308(Cls_575 var0, String var1) {
-        return var0.id_1907(var1);
-    }
-
     public Cls_349 id_9049() {
         return Cls_349.Cls_121;
-    }
-
-    private static String[] bngtl1wsa00(String var0) {
-        return var0.split("\u0006\u0014", -1);
     }
 }

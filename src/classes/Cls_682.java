@@ -41,10 +41,6 @@ public class Cls_682 extends Cls_241 {
         this.id_10264 = var1;
     }
 
-    private static String[] khcy3n81zjsa9s(String var0) {
-        return var0.split("\u0004\u000e", -1);
-    }
-
     public Cls_682 id_1085(String var1) {
         this.id_10264 = var1;
         return this;

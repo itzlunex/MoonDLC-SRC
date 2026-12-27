@@ -8,8 +8,4 @@ public class Cls_781 {
 
         return new Cls_789(1.0F, 1.0F);
     }
-
-    private static String[] id_3030(String var0) {
-        return var0.split("\u0002\u000f", -1);
-    }
 }

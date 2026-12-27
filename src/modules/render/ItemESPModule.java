@@ -101,18 +101,6 @@ public final class ItemESPModule extends ModuleBase {
         }
     }
 
-    private static float id_2067(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static double id_2068(double var0, double var2, double var4) {
-        return MathHelper.lerp(var0, var2, var4);
-    }
-
-    private static double id_2070(ItemEntity var0) {
-        return var0.getY();
-    }
-
     private boolean id_2071(Cls_690 var1, ItemEntity var2, float var3, Vec3d var4, int var5) {
         var1.id_1765();
         Vec3d var6 = new Vec3d(
@@ -140,10 +128,6 @@ public final class ItemESPModule extends ModuleBase {
         }
 
         return var1.id_2073() > 1;
-    }
-
-    private static int BacktrackModule(int var0) {
-        return Integer.reverse(var0);
     }
 
     private void id_2074(DrawContext var1, ItemStack var2, Cls_664 var3) {
@@ -264,10 +248,10 @@ public final class ItemESPModule extends ModuleBase {
     }
 
     private boolean Cls_015(ItemEntity var1) {
-        if (!var1.isOnGround() && !var1.isTouchingWater() && !id_2088(var1)) {
+        if (!var1.isOnGround() && !var1.isTouchingWater() && !var1.isSubmergedInWater()) {
             Vec3d var2 = var1.getVelocity();
             return var2.y < -0.0025
-                && id_2089(var2) >= 3.9999998989515007E-4;
+                && var2.lengthSquared() >= 3.9999998989515007E-4;
         } else {
             return false;
         }
@@ -279,10 +263,10 @@ public final class ItemESPModule extends ModuleBase {
             throw null;
         }
 
-        double var3 = MathHelper.lerp(var2, var1.prevX, id_2090(var1));
+        double var3 = MathHelper.lerp(var2, var1.prevX, var1.getX());
         double var5 = MathHelper.lerp(var2, var1.prevY, var1.getY());
-        double var7 = id_2068(var2, var1.prevZ, var1.getZ());
-        Box var9 = id_2091(var1.getBoundingBox(), var3 - id_2092(var1), var5 - id_2070(var1), var7 - id_2093(var1));
+        double var7 = MathHelper.lerp((double)var2, var1.prevZ, var1.getZ());
+        Box var9 = var1.getBoundingBox().offset(var3 - var1.getX(), var5 - var1.getY(), var7 - var1.getZ());
         float var10 = 3.4028235E38F;
         float var11 = 3.4028235E38F;
         float var12 = -3.4028235E38F;
@@ -293,7 +277,7 @@ public final class ItemESPModule extends ModuleBase {
             double var16 = (var15 & 1) == 0 ? var9.minX : var9.maxX;
             double var18 = (var15 & 2) == 0 ? var9.minY : var9.maxY;
             double var20 = (var15 & 4) == 0 ? var9.minZ : var9.maxZ;
-            Vector2f var22 = id_2094(var16, var18, var20);
+            Vector2f var22 = Cls_047.id_0701(var16, var18, var20);
             if (var22.x != 3.4028235E38F && var22.y != 3.4028235E38F) {
                 var14 = true;
                 var10 = Math.min(var10, var22.x);
@@ -337,13 +321,13 @@ public final class ItemESPModule extends ModuleBase {
     }
 
     private int id_2086(ItemEntity[] var1, double[] var2, int var3, boolean var4) {
-        if (!id_2096()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         int var5 = Math.min(var1.length, Math.max(1, var3));
         int var6 = 0;
-        double var7 = id_2067(this.id_2045) * this.id_2045.id_0175();
+        double var7 = this.id_2045.id_0175() * this.id_2045.id_0175();
 
         for (Entity var10 : mc.world.getEntities()) {
             if (var10 instanceof ItemEntity var11 && !var11.isRemoved() && !var11.getStack().isEmpty() && (!var4 || this.Cls_015(var11))) {
@@ -374,72 +358,9 @@ public final class ItemESPModule extends ModuleBase {
         return var6;
     }
 
-    private static boolean id_2088(ItemEntity var0) {
-        return var0.isSubmergedInWater();
-    }
-
-    private static String[] rmfgyktge(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static double id_2093(ItemEntity var0) {
-        return var0.getZ();
-    }
-
-    private static int id_2097(Color var0) {
-        return var0.getRGB();
-    }
-
-    private static double id_2092(ItemEntity var0) {
-        return var0.getX();
-    }
-
-    private static Box id_2091(Box var0, double var1, double var3, double var5) {
-        return var0.offset(var1, var3, var5);
-    }
-
-    private static boolean id_2096() {
-        return Cls_834.id_0021();
-    }
-
-    private static Vector2f id_2094(double var0, double var2, double var4) {
-        return Cls_047.id_0701(var0, var2, var4);
-    }
-
-    private static String[] id_2085(String var0) {
-        return var0.split("\u0005\u0016", -1);
-    }
-
     private static int id_2080(Color var0, int var1) {
         return MathHelper.clamp(var1, 0, 255) << 24
-            | id_2097(var0) & (BacktrackModule(1735960640) ^ 48947481);
-    }
-
-    private static String id_2098(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -817990257) + var5 ^ id_2063, 17) ^ var2 + id_2064);
-        }
-
-        return new String(var4);
-    }
-
-    private static double id_2089(Vec3d var0) {
-        return var0.lengthSquared();
+            | var0.getRGB() & (Integer.reverse(1735960640) ^ 48947481);
     }
 
     private void Cls_238(MatrixStack var1, int var2) {
@@ -464,9 +385,5 @@ public final class ItemESPModule extends ModuleBase {
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
-    }
-
-    private static double id_2090(ItemEntity var0) {
-        return var0.getX();
     }
 }

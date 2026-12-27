@@ -16,10 +16,6 @@ public class Cls_428 {
         return this.id_7281;
     }
 
-    private static String[] xkd12ucf(String var0) {
-        return var0.split("\u0004\u001e", -1);
-    }
-
     public LivingEntity id_7284() {
         return this.id_7280;
     }

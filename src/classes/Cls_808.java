@@ -15,49 +15,42 @@ public final class Cls_808 {
     private Cls_808() {
     }
 
-    private static String[] r868if7hynx(String var0) {
-        return var0.split("\u0006\u0014", -1);
-    }
-
     public static void id_10277() {
         Cls_834 var0 = Cls_834.id_4767();
-        if (!id_11455(var0)) {
+        if (!var0.id_5040()) {
             id_10887(
-                id_5920("롞减\ue708ᠯ醞뽡塇\uf1abἲ蠒뒠彫\ue86cᓆ༞쀣哂꽽⁆Ӱ", id_6222(-1390735211, 8), -709698021, -1245161602)
+                id_5920("롞减\ue708ᠯ醞뽡塇\uf1abἲ蠒뒠彫\ue86cᓆ༞쀣哂꽽⁆Ӱ", Integer.rotateLeft(-1390735211, 8), -709698021, -1245161602)
                     .concat(" official launcher.\nP")
                     .concat(
                         id_5920(
                             "妋\uef65⁚裏켳恉ꦱᝃq䧑圑뀞覍\uf77a偺\udcacꜤ途벣䝄\ud828곛蜔",
                             302553217,
                             -1187148733,
-                            id_0184(1119614382, 21)
+                            Integer.rotateLeft(1119614382, 21)
                         )
                     )
                     .concat("rough MegaSelfCode.")
             );
         }
 
-        if (id_11456(var0) > 0L && !id_11457(var0.id_11458())) {
+        if (var0.id_11458() > 0L && !id_11457(var0.id_11458())) {
             id_10887("Launcher process is not running.\nPlease start the game through MegaSelfCode.");
         }
 
         if (var0.id_4768().isEmpty()) {
             id_10887(
-                id_8335(
-                        "SpeedModule username provided by the lau",
-                        id_5920(
+                "SpeedModule username provided by the lau".concat(id_5920(
                             "\ue413㟉칹芽ឝ\uee6a䊬쟝癖ꊔ\ue7a1㘘ዱ箖陥犭㮀id_11459㋒鯫显몈\u0bbc☓\udaac毐셡ય",
                             -1784399817,
                             -949075359,
-                            id_9857(1552250859, 28)
-                        )
-                    )
+                            Integer.rotateLeft(1552250859, 28)
+                        ))
                     .concat("rt the game through MegaSelfCode.")
             );
         }
 
-        if (var0.id_4714().isEmpty() || id_11460("UNKNOWN-HWID", id_11461(var0))) {
-            id_2621("SpeedModule valid HWID provided by the launcher.\nPlease start the game through MegaSelfCode.");
+        if (var0.id_4714().isEmpty() || "UNKNOWN-HWID".equalsIgnoreCase(var0.id_4714())) {
+            id_10887("SpeedModule valid HWID provided by the launcher.\nPlease start the game through MegaSelfCode.");
         }
 
         if (var0.id_5042().isEmpty()) {
@@ -65,20 +58,18 @@ public final class Cls_808 {
         }
 
         id_3326 = true;
-        System.out.println("[LauncherGuard] Session verified: " + id_11462(var0) + " (uid=" + var0.id_7616() + ")");
+        System.out.println("[LauncherGuard] Session verified: " + var0.id_4768() + " (uid=" + var0.id_7616() + ")");
     }
 
     public static void id_5260() {
         if (!id_3326) {
-            RemovalsModule(
-                id_11464("LauncherGuard was n", "ever verified.\nPleas")
-                    .concat(id_9660("监잻派ᚖި終틣枌ᴪክ㞗씹狏韢ԡ䊋ퟵ敞ꈗ跊㔜", 1572385963, id_8722(268862196) ^ 148260287, 1007186597))
-                    .concat("ugh MegaSelfCode.")
-            );
+            id_10887("LauncherGuard was n".concat("ever verified.\nPleas")
+                    .concat(id_5920("监잻派ᚖި終틣枌ᴪክ㞗씹狏韢ԡ䊋ퟵ敞ꈗ跊㔜", 1572385963, Integer.reverse(268862196) ^ 148260287, 1007186597))
+                    .concat("ugh MegaSelfCode."));
         }
 
-        Cls_834 var0 = id_11465();
-        if (var0.id_11458() > 0L && !id_11457(id_7259(var0))) {
+        Cls_834 var0 = Cls_834.id_4767();
+        if (var0.id_11458() > 0L && !id_11457(var0.id_11458())) {
             id_10887("Launcher was closed.\nThe game requires the launcher to be running.");
         }
 
@@ -89,12 +80,8 @@ public final class Cls_808 {
 
         String var2 = var0.id_4768();
         if (var2 == null || var2.isEmpty()) {
-            SprintModule("Username was invalid or missing.\nTampering detected.");
+            id_10887("Username was invalid or missing.\nTampering detected.");
         }
-    }
-
-    private static int id_6222(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
     }
 
     private static void id_10887(String var0) {
@@ -113,18 +100,6 @@ public final class Cls_808 {
         return id_3326;
     }
 
-    private static String id_11466(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static int id_0184(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_11467(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
     private static String id_5920(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -135,25 +110,9 @@ public final class Cls_808 {
         return new String(var4);
     }
 
-    private static long id_11456(Cls_834 var0) {
-        return var0.id_11458();
-    }
-
-    private static boolean id_11455(Cls_834 var0) {
-        return var0.id_5040();
-    }
-
-    private static int id_9857(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_8335(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
     private static boolean id_11457(long var0) {
         try {
-            String var2 = System.getProperty(id_11468("䶛\ue84e捈귿硛䕥\ueda6", id_11469(515249121, 23), 1490054804, 556022415), "")
+            String var2 = System.getProperty(id_5920("䶛\ue84e捈귿硛䕥\ueda6", Integer.rotateLeft(515249121, 23), 1490054804, 556022415), "")
                 .toLowerCase(Locale.ROOT);
             if (!var2.contains("win")) {
                 return true;
@@ -187,102 +146,6 @@ public final class Cls_808 {
         } catch (Exception var13) {
             return true;
         }
-    }
-
-    private static String id_11470(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_7680(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static long id_7259(Cls_834 var0) {
-        return var0.id_11458();
-    }
-
-    private static void id_2621(String var0) {
-        id_10887(var0);
-    }
-
-    private static boolean id_11460(String var0, String var1) {
-        return var0.equalsIgnoreCase(var1);
-    }
-
-    private static String id_11461(Cls_834 var0) {
-        return var0.id_4714();
-    }
-
-    private static int id_8722(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_11471(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_9660(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_11472(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_11473(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_11474(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String[] id_7514(String var0) {
-        return var0.split("\u0006\u0017", -1);
-    }
-
-    private static String id_11464(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static void RemovalsModule(String var0) {
-        id_10887(var0);
-    }
-
-    private static String id_11475(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_11476(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static void SprintModule(String var0) {
-        id_10887(var0);
-    }
-
-    private static String id_11477(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static Cls_834 id_11465() {
-        return Cls_834.id_4767();
-    }
-
-    private static String id_10908(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
-    }
-
-    private static String id_11462(Cls_834 var0) {
-        return var0.id_4768();
-    }
-
-    private static int id_11469(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_11468(String var0, int var1, int var2, int var3) {
-        return id_5920(var0, var1, var2, var3);
     }
 
     private static void id_11014(BufferedReader var0) {

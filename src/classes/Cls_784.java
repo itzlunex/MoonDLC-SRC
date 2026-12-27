@@ -68,10 +68,6 @@ public class Cls_784 {
         }
     }
 
-    private static String[] f3ys9rng2(String var0) {
-        return var0.split("\u0004\u0017", -1);
-    }
-
     public static Cls_784 id_0998() {
         return id_3613;
     }

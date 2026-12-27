@@ -45,50 +45,14 @@ public class TapeMouseModule extends ModuleBase {
     }
 
     private void id_7263(float var1, Cls_447 var2, Runnable var3) {
-        if (var2.Cls_363((long)(var1 * Float.intBitsToFloat(id_7267(536871177, 22))))) {
+        if (var2.Cls_363((long)(var1 * Float.intBitsToFloat(Integer.rotateLeft(536871177, 22))))) {
             var3.run();
             var2.id_0237();
         }
     }
 
-    private static int id_7267(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String[] pwz7pytm2u(String var0) {
-        return var0.split("\u0005\u001a", -1);
-    }
-
     private static void id_7264() {
         ((MinecraftClientAccessor)mc).invokeDoItemUse();
-    }
-
-    private static String id_7269(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -1087548128) + var2 ^ var5 * 1077628667) ^ id_7261) + Cls_245);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_7266(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private static void id_6015() {

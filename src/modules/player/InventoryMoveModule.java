@@ -51,11 +51,7 @@ public class InventoryMoveModule extends ModuleBase {
 
         this.id_8984();
         this.id_8976 = Cls_064.id_1316;
-        id_8562(this);
-    }
-
-    private static boolean id_8985(Cls_214 var0) {
-        return var0.id_0179();
+        this.id_8983();
     }
 
     public boolean id_1277() {
@@ -116,7 +112,7 @@ public class InventoryMoveModule extends ModuleBase {
     }
 
     private boolean id_7321() {
-        if (!id_8079()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -159,7 +155,7 @@ public class InventoryMoveModule extends ModuleBase {
             long var1 = mc.getWindow().getHandle();
 
             for (KeyBinding var6 : this.id_1377) {
-                var6.setPressed(InputUtil.isKeyPressed(var1, id_8991(var6).getCode()));
+                var6.setPressed(InputUtil.isKeyPressed(var1, var6.getDefaultKey().getCode()));
             }
         }
     }
@@ -170,17 +166,12 @@ public class InventoryMoveModule extends ModuleBase {
                 this.Cls_778.clear();
                 Moondlc.id_0872
                     .warn(
-                        id_7566(
-                            "糽昹ଘⱡ텼渚龫肃ꗥ亸珗ᔯ㸉⌝쑮\ue94b銭럀墒緼曛ࠡⴱ혂id_8992鱚膺\uaafa侅热ᗄ㻕‼씄\uee78錂둟妱䊌柧id_8993ⷋ휶\uf84a鵱虴ꭒ䳮熇᫥㿯\u20c5쨢\uef16途딶幙䎩撍ঞ㋹\ud7c9蘆\ue27e蜐ꡣ䴋皷᮳㲕⇹쫇\uec28鄴먒彨䁉教",
-                            902592005,
-                            838986768,
-                            id_8719(1653102055, 28)
-                        )
+                        id_8995("糽昹ଘⱡ텼渚龫肃ꗥ亸珗ᔯ㸉⌝쑮\ue94b銭럀墒緼曛ࠡⴱ혂id_8992鱚膺\uaafa侅热ᗄ㻕‼씄\uee78錂둟妱䊌柧id_8993ⷋ휶\uf84a鵱虴ꭒ䳮熇᫥㿯\u20c5쨢\uef16途딶幙䎩撍ঞ㋹\ud7c9蘆\ue27e蜐ꡣ䴋皷᮳㲕⇹쫇\uec28鄴먒彨䁉教", 902592005, 838986768, Integer.rotateLeft(1653102055, 28))
                     );
             } else {
                 ClickSlotC2SPacket var1;
                 while ((var1 = (ClickSlotC2SPacket)this.Cls_778.pollFirst()) != null) {
-                    id_8666(this, var1);
+                    this.id_8994(var1);
                 }
             }
         }
@@ -201,38 +192,6 @@ public class InventoryMoveModule extends ModuleBase {
         }
     }
 
-    private static boolean id_8079() {
-        return Cls_834.id_0021();
-    }
-
-    private static void id_8562(InventoryMoveModule var0) {
-        var0.id_8983();
-    }
-
-    private static String id_7566(String var0, int var1, int var2, int var3) {
-        return id_8995(var0, var1, var2, var3);
-    }
-
-    private static String id_7249(String var0, int var1, int var2, int var3) {
-        return id_8995(var0, var1, var2, var3);
-    }
-
-    private static Key id_8991(KeyBinding var0) {
-        return var0.getDefaultKey();
-    }
-
-    private static boolean id_5006(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static int id_8719(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void id_8666(InventoryMoveModule var0, Packet var1) {
-        var0.id_8994(var1);
-    }
-
     private static String id_8995(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -245,15 +204,11 @@ public class InventoryMoveModule extends ModuleBase {
 
     private boolean id_6405() {
         if (mc.currentScreen != null && !(mc.currentScreen instanceof ChatScreen) && !(mc.currentScreen instanceof SignEditScreen) && !(mc.currentScreen instanceof AnvilScreen)) {
-            boolean var1 = this.id_8986() && id_8985(this.id_3803);
-            boolean var2 = mc.currentScreen instanceof Cls_716 && id_5006(this.id_1872);
+            boolean var1 = this.id_8986() && this.id_3803.id_0179();
+            boolean var2 = mc.currentScreen instanceof Cls_716 && this.id_1872.id_0179();
             return var1 || var2;
         } else {
             return false;
         }
-    }
-
-    private static String[] bvpmxikjiqn7d(String var0) {
-        return var0.split("\u0006\u0014", -1);
     }
 }

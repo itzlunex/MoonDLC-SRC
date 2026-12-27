@@ -36,10 +36,6 @@ public class Cls_742 extends Cls_241 {
         this.id_6173 = var1;
     }
 
-    private static String[] tto3s57tzcra(String var0) {
-        return var0.split("\u0002\u0015", -1);
-    }
-
     public Runnable id_7624() {
         return this.id_6173;
     }

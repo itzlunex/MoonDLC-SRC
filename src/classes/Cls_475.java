@@ -107,8 +107,4 @@ public class Cls_475 extends Cls_248 {
         this.id_1768().setScale(var1);
         Cls_133.id_1797().id_1798();
     }
-
-    private static String[] gwr4kwlv(String var0) {
-        return var0.split("\u0006\u000e", -1);
-    }
 }

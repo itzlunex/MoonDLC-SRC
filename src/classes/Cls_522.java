@@ -24,16 +24,12 @@ public final class Cls_522 {
         this.id_8553.id_3293(0.0F);
     }
 
-    private static boolean id_8558(Cls_740 var0) {
-        return var0.id_8559();
-    }
-
     public boolean id_7787() {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
-        return this.id_6423 == 0 && this.id_8553.id_0228() < 0.01 && id_8558(this.id_8553);
+        return this.id_6423 == 0 && this.id_8553.id_0228() < 0.01 && this.id_8553.id_8559();
     }
 
     public List id_7788(float var1) {
@@ -48,7 +44,7 @@ public final class Cls_522 {
                 int[] var11 = (int[])this.id_7308.get(var3 - 1);
                 float var12 = this.id_7898 > 0 ? Math.max(0.0F, Math.min(1.0F, 1.0F - (float)this.id_8555 / this.id_7898)) : 1.0F;
                 var12 = Math.max(var12, var1);
-                var5 = Cls_169(this, var11[0], var5, var12);
+                var5 = this.id_8561((double)var11[0], var5, var12);
                 var7 = this.id_8561(var11[1], var7, var12);
                 var9 = this.id_8561(var11[2], var9, var12);
             }
@@ -91,22 +87,5 @@ public final class Cls_522 {
         } else {
             return var1 + (var3 - var1) * var5;
         }
-    }
-
-    private static double Cls_169(Cls_522 var0, double var1, double var3, float var5) {
-        return var0.id_8561(var1, var3, var5);
-    }
-
-    private static String[] kt7wm1wrg4nc(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

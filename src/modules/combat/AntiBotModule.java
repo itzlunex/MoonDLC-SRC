@@ -36,10 +36,6 @@ public class AntiBotModule extends ModuleBase {
         this.id_2615();
     }
 
-    private static boolean id_5409(PlayerEntity var0) {
-        return var0.isAlive();
-    }
-
     private void id_4729(Cls_024 var1) {
         if (mc.player != null) {
             if (mc.world != null) {
@@ -58,35 +54,31 @@ public class AntiBotModule extends ModuleBase {
         id_5397.clear();
     }
 
-    private static UUID id_5411(PlayerEntity var0) {
-        return var0.getUuid();
-    }
-
     public static boolean id_5412(LivingEntity var0) {
         return var0 instanceof PlayerEntity var1 && id_3137(var1);
     }
 
     private boolean id_1569(PlayerEntity var1) {
-        if (var1 != null && var1 != mc.player && id_5409(var1) && !var1.isSpectator()) {
+        if (var1 != null && var1 != mc.player && var1.isAlive() && !var1.isSpectator()) {
             String var2 = var1.getName().getString();
-            if (var2.contains("NPC") || id_5413(var2, "[ZNPC]") || id_5414(id_5415(Moondlc.getInstance()), var2)) {
+            if (var2.contains("NPC") || var2.startsWith("[ZNPC]") || Moondlc.getInstance().getFriendManager().id_0177(var2)) {
                 return false;
             }
 
-            if (!id_5416(this.id_5402)) {
+            if (!this.id_5402.id_0179()) {
                 return false;
             }
 
             ItemStack var3 = var1.getInventory().getArmorStack(0);
-            ItemStack var4 = id_5417(var1.getInventory(), 1);
-            ItemStack var5 = id_5418(var1.getInventory(), 2);
-            ItemStack var6 = id_5419(id_2338(var1), 3);
-            boolean var7 = !var3.isEmpty() && !id_5420(var4) && !var5.isEmpty() && !var6.isEmpty();
-            boolean var8 = id_5421(var3) && id_5422(var4) && var5.isEnchantable() && var6.isEnchantable();
-            boolean var9 = id_5423(this, var3) && this.id_5424(var4) && this.id_5424(var5) && this.id_5424(var6);
+            ItemStack var4 = var1.getInventory().getArmorStack(1);
+            ItemStack var5 = var1.getInventory().getArmorStack(2);
+            ItemStack var6 = var1.getInventory().getArmorStack(3);
+            boolean var7 = !var3.isEmpty() && !var4.isEmpty() && !var5.isEmpty() && !var6.isEmpty();
+            boolean var8 = var3.isEnchantable() && var4.isEnchantable() && var5.isEnchantable() && var6.isEnchantable();
+            boolean var9 = this.id_5424(var3) && this.id_5424(var4) && this.id_5424(var5) && this.id_5424(var6);
             boolean var10 = var1.getOffHandStack().isEmpty();
             boolean var11 = !var1.getMainHandStack().isEmpty();
-            boolean var12 = !id_5425(var3) && !var4.isDamaged() && !var5.isDamaged() && !id_5426(var6);
+            boolean var12 = !var3.isDamaged() && !var4.isDamaged() && !var5.isDamaged() && !var6.isDamaged();
             boolean var13 = var1.getHungerManager().getFoodLevel() == (20);
             return var7 && var8 && var9 && var10 && var11 && var12 && var13;
         } else {
@@ -124,9 +116,9 @@ public class AntiBotModule extends ModuleBase {
 
         for (PlayerEntity var3 : mc.world.getPlayers()) {
             if (var3 != null && var3 != mc.player) {
-                UUID var4 = id_5411(var3);
+                UUID var4 = var3.getUuid();
                 var1.add(var4);
-                if (id_5429(this, var3)) {
+                if (this.id_1569(var3)) {
                     int var5 = this.id_5399.merge(var4, 1, Integer::sum);
                     if (var5 >= this.id_5401.id_0175()) {
                         id_5398.add(var4);
@@ -156,7 +148,7 @@ public class AntiBotModule extends ModuleBase {
 
     private boolean id_5424(ItemStack var1) {
         if (!Cls_834.id_0021()) {
-            id_5432();
+            Cls_834.id_0022();
         }
 
         return var1.isOf(Items.LEATHER_BOOTS)
@@ -164,7 +156,7 @@ public class AntiBotModule extends ModuleBase {
             || var1.isOf(Items.LEATHER_CHESTPLATE)
             || var1.isOf(Items.LEATHER_HELMET)
             || var1.isOf(Items.IRON_BOOTS)
-            || id_5433(var1, Items.IRON_LEGGINGS)
+            || var1.isOf(Items.IRON_LEGGINGS)
             || var1.isOf(Items.IRON_CHESTPLATE)
             || var1.isOf(Items.IRON_HELMET);
     }
@@ -188,122 +180,24 @@ public class AntiBotModule extends ModuleBase {
         return id_5398.contains(var0);
     }
 
-    private static boolean id_5429(AntiBotModule var0, PlayerEntity var1) {
-        return var0.id_1569(var1);
-    }
-
-    private static boolean id_5413(String var0, String var1) {
-        return var0.startsWith(var1);
-    }
-
-    private static Cls_769 id_5415(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static boolean id_5414(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
-    private static boolean id_5416(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
     public static boolean id_5436(Entity var0) {
-        if (id_5437()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return var0 instanceof PlayerEntity var1 && id_5438(var1);
+            return var0 instanceof PlayerEntity var1 && id_3137(var1);
         }
     }
 
     public static boolean id_5439(int var0) {
         if (!Cls_834.id_0021()) {
-            id_5440();
+            Cls_834.id_0022();
             throw null;
         } else {
-            return id_5441().world == null ? false : MinecraftClient.getInstance().world.getEntityById(var0) instanceof PlayerEntity var2 && id_5442(var2);
+            return MinecraftClient.getInstance().world == null ? false : MinecraftClient.getInstance().world.getEntityById(var0) instanceof PlayerEntity var2 && id_3137(var2);
         }
-    }
-
-    private static ItemStack id_5417(PlayerInventory var0, int var1) {
-        return var0.getArmorStack(var1);
-    }
-
-    private static ItemStack id_5418(PlayerInventory var0, int var1) {
-        return var0.getArmorStack(var1);
-    }
-
-    private static PlayerInventory id_2338(PlayerEntity var0) {
-        return var0.getInventory();
-    }
-
-    private static String id_5443(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -374031216) + var5 ^ id_5406, 8) ^ var2 + id_5407);
-        }
-
-        return new String(var4);
     }
 
     public static boolean id_3137(PlayerEntity var0) {
         return var0 != null && id_5398.contains(var0.getUuid());
-    }
-
-    private static boolean id_5437() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean id_5422(ItemStack var0) {
-        return var0.isEnchantable();
-    }
-
-    private static boolean id_5442(PlayerEntity var0) {
-        return id_3137(var0);
-    }
-
-    private static void id_5440() {
-        Cls_834.id_0022();
-    }
-
-    private static boolean id_5426(ItemStack var0) {
-        return var0.isDamaged();
-    }
-
-    private static void id_5432() {
-        Cls_834.id_0022();
-    }
-
-    private static ItemStack id_5419(PlayerInventory var0, int var1) {
-        return var0.getArmorStack(var1);
-    }
-
-    private static boolean id_5421(ItemStack var0) {
-        return var0.isEnchantable();
-    }
-
-    private static MinecraftClient id_5441() {
-        return MinecraftClient.getInstance();
-    }
-
-    private static boolean id_5438(PlayerEntity var0) {
-        return id_3137(var0);
-    }
-
-    private static boolean id_5420(ItemStack var0) {
-        return var0.isEmpty();
-    }
-
-    private static boolean id_5423(AntiBotModule var0, ItemStack var1) {
-        return var0.id_5424(var1);
-    }
-
-    private static boolean id_5425(ItemStack var0) {
-        return var0.isDamaged();
-    }
-
-    private static boolean id_5433(ItemStack var0, Item var1) {
-        return var0.isOf(var1);
     }
 }

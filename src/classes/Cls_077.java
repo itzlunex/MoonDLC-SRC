@@ -14,28 +14,10 @@ public final class Cls_077 {
     private Cls_077() {
     }
 
-    private static void id_1535() {
-        Cls_834.id_0022();
-    }
-
-    private static String id_1537(String var0, int var1, int var2, int var3) {
-        return id_1538(var0, var1, var2, var3);
-    }
-
-    private static String id_1538(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1712602714) + var2 ^ var5 * 146580665) ^ id_1531) + id_1532);
-        }
-
-        return new String(var4);
-    }
-
     private static Unsafe id_0488() {
         try {
             if (!Cls_834.id_0021()) {
-                id_1535();
+                Cls_834.id_0022();
             }
 
             Field var0 = Unsafe.class.getDeclaredField("theUnsafe");

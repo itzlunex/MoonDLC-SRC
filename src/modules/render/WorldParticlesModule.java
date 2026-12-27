@@ -126,11 +126,7 @@ public final class WorldParticlesModule extends ModuleBase {
 
     @Override
     public void nc() {
-        id_7227(this.id_7220);
-    }
-
-    private static int id_5254(float var0) {
-        return Math.round(var0);
+        this.id_7220.clear();
     }
 
     private int Cls_231() {
@@ -139,14 +135,10 @@ public final class WorldParticlesModule extends ModuleBase {
         if (this.id_7216.id_0328()) {
             var1 = Cls_312.AutoToolModule().Cls_623();
         } else {
-            var1 = id_7229(this.id_7218).Cls_623();
+            var1 = this.id_7218.id_0337().Cls_623();
         }
 
         return var1;
-    }
-
-    private static void id_7027() {
-        Cls_834.id_0022();
     }
 
     private void id_6626(Cls_657 var1) {
@@ -209,11 +201,11 @@ public final class WorldParticlesModule extends ModuleBase {
         float var18 = (var14 >>> (24) & 255)
             / 255.0F;
         float var19 = MathHelper.sin(var13);
-        float var20 = id_7233(var13);
+        float var20 = MathHelper.cos(var13);
         id_7234(var0, var1, var2, var4, var6, -var12, var12, var8, var9, var10, var11, var19, var20, 0.0F, 1.0F, var15, var16, var17, var18);
-        id_7235(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, var19, var20, 1.0F, 1.0F, var15, var16, var17, var18);
+        id_7234(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, var19, var20, 1.0F, 1.0F, var15, var16, var17, var18);
         id_7234(var0, var1, var2, var4, var6, var12, -var12, var8, var9, var10, var11, var19, var20, 1.0F, 0.0F, var15, var16, var17, var18);
-        id_7236(var0, var1, var2, var4, var6, -var12, -var12, var8, var9, var10, var11, var19, var20, 0.0F, 0.0F, var15, var16, var17, var18);
+        id_7234(var0, var1, var2, var4, var6, -var12, -var12, var8, var9, var10, var11, var19, var20, 0.0F, 0.0F, var15, var16, var17, var18);
     }
 
     private boolean id_7211() {
@@ -312,7 +304,7 @@ public final class WorldParticlesModule extends ModuleBase {
         double var24 = 0.0;
 
         if (Cls_834.id_0021()) {
-            ThreadLocalRandom var3 = id_7242();
+            ThreadLocalRandom var3 = ThreadLocalRandom.current();
             var4 = this.id_5897.id_0175();
             var6 = var3.nextDouble(var4 * 0.45, var4);
             var8 = var3.nextDouble(0.0, 6.283185307179586);
@@ -330,24 +322,20 @@ public final class WorldParticlesModule extends ModuleBase {
                 -var10 * 0.25,
                 var10 * 0.55
             );
-            var24 = id_7244(var12) * var10;
+            var24 = Math.sin(var12) * var10;
             this.id_7220
                 .add(
                     new Cls_629(
-                        id_7245(this, var3),
+                        this.id_7248(var3),
                         var14,
                         var16,
                         var18,
                         var20,
                         var22,
                         var24,
-                        id_7246(
-                            var3,
-                            0.75F,
-                            1.25F
-                        ),
+                        var3.nextFloat(0.75F, 1.25F),
                         var3.nextFloat(0.0F, 360.0F),
-                        id_7247(var3, -1.0F, 1.0F),
+                        var3.nextFloat(-1.0F, 1.0F),
                         var3.nextFloat(0.0F, 6.2831855F),
                         var2
                     )
@@ -355,7 +343,7 @@ public final class WorldParticlesModule extends ModuleBase {
             return;
         }
 
-        id_7027();
+        Cls_834.id_0022();
         throw null;
     }
 
@@ -434,43 +422,13 @@ public final class WorldParticlesModule extends ModuleBase {
         }
 
         int var11 = var6 >>> 24 & (255);
-        int var8 = MathHelper.clamp(id_5254(var11 * var5), 0, 255);
+        int var8 = MathHelper.clamp(Math.round(var11 * var5), 0, 255);
         int var15 = var8 << 24 | var6 & (16777215);
         if (Cls_834.id_0661() == 0) {
             var15 ^= 65244;
         }
 
         return var15;
-    }
-
-    private static void id_7227(ArrayList var0) {
-        var0.clear();
-    }
-
-    private static float id_7233(float var0) {
-        return MathHelper.cos(var0);
-    }
-
-    private static Cls_137 id_7245(WorldParticlesModule var0, ThreadLocalRandom var1) {
-        return var0.id_7248(var1);
-    }
-
-    private static String[] id_7239(String var0) {
-        return var0.split("\u0005\u000f", -1);
-    }
-
-    private static String id_7255(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1200044261 ^ var2 - var5) + id_7225, 16) ^ id_7224 + var5 * -1631244775);
-        }
-
-        return new String(var4);
-    }
-
-    private static float id_7247(ThreadLocalRandom var0, float var1, float var2) {
-        return var0.nextFloat(var1, var2);
     }
 
     private static double id_7251(double var0, double var2, float var4) {
@@ -507,69 +465,5 @@ public final class WorldParticlesModule extends ModuleBase {
         var0.vertex(var1, (float)var2 + var26, (float)var4 + var24, (float)var6 + var27)
             .texture(var16, var17)
             .color(var18, var19, var20, var21);
-    }
-
-    private static float id_7246(ThreadLocalRandom var0, float var1, float var2) {
-        return var0.nextFloat(var1, var2);
-    }
-
-    private static double id_7244(double var0) {
-        return Math.sin(var0);
-    }
-
-    private static Cls_349 id_7229(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static void id_7235(
-        BufferBuilder var0,
-        Matrix4f var1,
-        double var2,
-        double var4,
-        double var6,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        float var12,
-        float var13,
-        float var14,
-        float var15,
-        float var16,
-        float var17,
-        float var18,
-        float var19,
-        float var20,
-        float var21
-    ) {
-        id_7234(var0, var1, var2, var4, var6, var8, var9, var10, var11, var12, var13, var14, var15, var16, var17, var18, var19, var20, var21);
-    }
-
-    private static ThreadLocalRandom id_7242() {
-        return ThreadLocalRandom.current();
-    }
-
-    private static void id_7236(
-        BufferBuilder var0,
-        Matrix4f var1,
-        double var2,
-        double var4,
-        double var6,
-        float var8,
-        float var9,
-        float var10,
-        float var11,
-        float var12,
-        float var13,
-        float var14,
-        float var15,
-        float var16,
-        float var17,
-        float var18,
-        float var19,
-        float var20,
-        float var21
-    ) {
-        id_7234(var0, var1, var2, var4, var6, var8, var9, var10, var11, var12, var13, var14, var15, var16, var17, var18, var19, var20, var21);
     }
 }

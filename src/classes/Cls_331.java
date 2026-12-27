@@ -74,19 +74,6 @@ public class Cls_331 implements Cls_412 {
         this.id_5923 = var1;
     }
 
-    private static String[] w6p8yyxw(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public double id_5932() {
         return this.id_5923;
     }

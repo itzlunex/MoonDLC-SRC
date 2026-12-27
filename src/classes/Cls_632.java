@@ -35,26 +35,18 @@ public final class Cls_632 {
         this.id_9611 = System.currentTimeMillis();
     }
 
-    private static int id_6761(float var0) {
-        return Math.round(var0);
-    }
-
     public Color id_2933(float var1) {
         Color var2 = this.id_6395.id_2915.id_0179()
-            ? id_9613(
-                (float)(
+            ? Color.getHSBColor((float)(
                         (
                                 System.currentTimeMillis() / (12L)
                                     + this.id_9610 * (14L)
                             )
                             % (360L)
                     )
-                    / 360.0F,
-                0.7F,
-                1.0F
-            )
+                    / 360.0F, 0.7F, 1.0F)
             : new Color(this.id_6395.id_2908.id_0337().Cls_623(), true);
-        return new Color(var2.getRed(), id_9614(var2), var2.getBlue(), Math.max(0, Math.min(255, id_6761(var2.getAlpha() * var1))));
+        return new Color(var2.getRed(), var2.getGreen(), var2.getBlue(), Math.max(0, Math.min(255, Math.round(var2.getAlpha() * var1))));
     }
 
     public float Cls_789() {
@@ -62,23 +54,6 @@ public final class Cls_632 {
         long var3 = Math.max(1L, Math.round(this.id_6395.id_2911.id_0175() * 1000.0F));
         float var5 = Math.min(1.0F, (float)var1 / (float)var3);
         return (float)Math.pow(Math.max(0.0F, 1.0F - var5), this.id_6395.id_2914.id_0175());
-    }
-
-    private static int id_9614(Color var0) {
-        return var0.getGreen();
-    }
-
-    private static String[] t46erxefub5(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public boolean id_2925() {
@@ -94,9 +69,5 @@ public final class Cls_632 {
         this.id_9470 *= 0.98;
         this.id_2935 = this.id_2935 + this.id_9609 * 0.05F;
         return System.currentTimeMillis() - this.id_9611 >= Math.round(this.id_6395.id_2911.id_0175() * 1000.0F);
-    }
-
-    private static Color id_9613(float var0, float var1, float var2) {
-        return Color.getHSBColor(var0, var1, var2);
     }
 }

@@ -69,11 +69,11 @@ public class ArrowsModule extends ModuleBase {
     }
 
     private float id_1284(UUID var1, float var2) {
-        float var3 = id_1285(this.id_1275.getOrDefault(var1, var2));
+        float var3 = (float)this.id_1275.getOrDefault(var1, var2);
         float var4 = MathHelper.wrapDegrees(var2 - var3);
         float var5 = 0.08F;
         float var6 = var3 + var4 * var5;
-        this.id_1275.put(var1, id_1286(var6));
+        this.id_1275.put(var1, (Float)var6);
         return var6;
     }
 
@@ -121,7 +121,7 @@ public class ArrowsModule extends ModuleBase {
         float var6 = 0.0F;
 
         if (mc.player != null) {
-            var2 = var1.x - id_1296(mc.player);
+            var2 = var1.x - mc.player.getX();
             var4 = var1.y - mc.player.getZ();
             var6 = (float)(-(Math.atan2(var2, var4) * 57.29577951308232));
         } else {
@@ -166,44 +166,5 @@ public class ArrowsModule extends ModuleBase {
         float var7 = var4 + 8.0F;
         Identifier var8 = var6 ? id_1277 : id_1276;
         Cls_097.id_1298(var1.getMatrices(), var8, var2 - var7 / 2.0F, var3, var7, var7, var5);
-    }
-
-    private static float id_1285(Float var0) {
-        return var0;
-    }
-
-    private static double id_1296(ClientPlayerEntity var0) {
-        return var0.getX();
-    }
-
-    private static String id_1299(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1959881066 ^ var2 - var5) + id_1281, 9) ^ id_1280 + var5 * -956007245);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_1291(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static Float id_1286(float var0) {
-        return var0;
-    }
-
-    private static String[] ivabyl0y3z5eq(String var0) {
-        return var0.split("\u0003\u0010", -1);
     }
 }

@@ -17,12 +17,8 @@ public final class Cls_443 extends Cls_414 {
 
     @Override
     public void id_7058(boolean var1) {
-        id_7476(this.id_6521, (boolean)var1);
+        this.id_6521.id_4415((boolean)((boolean)var1));
         super.id_7058((boolean)var1);
-    }
-
-    private static void id_7476(Cls_214 var0, boolean var1) {
-        var0.id_4415((boolean)var1);
     }
 
     @Override
@@ -36,10 +32,6 @@ public final class Cls_443 extends Cls_414 {
     @Override
     public void id_1574() {
         this.id_7058(!this.id_6175());
-    }
-
-    private static String[] id_1276(String var0) {
-        return var0.split("\b\u001f", -1);
     }
 
     public void id_7477() {

@@ -232,10 +232,6 @@ public class Cls_390 extends Cls_248 {
         }
     }
 
-    private static String[] e1s5afufnx(String var0) {
-        return var0.split("\b\u0015", -1);
-    }
-
     private void id_6745(int var1) {
         if (var1 != 0 || !this.id_6740) {
             this.id_6740 = false;

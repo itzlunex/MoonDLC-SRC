@@ -60,28 +60,6 @@ public class HitColorModule extends ModuleBase {
         this.id_6836.clear();
     }
 
-    private static String id_7833(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -2111384720 ^ var2 - var5) + id_0193, 15) ^ id_5097 + var5 * -879121059);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_8789(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static float id_7685(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
     private float id_9662(LivingEntityRenderState var1) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -107,24 +85,24 @@ public class HitColorModule extends ModuleBase {
         float var3 = this.id_9662(var1);
         Cls_349 var4 = this.id_9657.id_0337();
         float var5 = 1.0F - this.id_9658.id_0175() + this.id_9658.id_0175() * var3;
-        if (id_1075(this.id_2777)) {
+        if (this.id_2777.id_0179()) {
             float var6 = (float)(
                 Math.sin(
                             System.nanoTime()
                                 / 1.0E9
-                                * id_7685(this.id_5717)
+                                * this.id_5717.id_0175()
                                 * 3.141592653589793
                                 * 2.0
                         )
                         * 0.5
                     + 0.5
             );
-            var5 *= 0.72F + var6 * Float.intBitsToFloat(id_9665(1364280496) ^ 867030691);
+            var5 *= 0.72F + var6 * Float.intBitsToFloat(Integer.reverse(1364280496) ^ 867030691);
         }
 
         int var13 = MathHelper.clamp(Math.round(this.id_1131.id_0175() * var5), 0, 255);
-        float var7 = Cls_330(this.id_9659);
-        int var8 = id_8789(Math.round(var4.id_0349() * var7), 0, id_9666(2139095040, 9));
+        float var7 = this.id_9659.id_0175();
+        int var8 = MathHelper.clamp(Math.round(var4.id_0349() * var7), 0, Integer.rotateLeft(2139095040, 9));
         int var9 = MathHelper.clamp(Math.round(var4.id_0325() * var7), 0, 255);
         int var10 = MathHelper.clamp(Math.round(var4.id_0352() * var7), 0, 255);
         return var13 << 24 | var8 << (16) | var9 << 8 | var10;
@@ -149,62 +127,17 @@ public class HitColorModule extends ModuleBase {
     }
 
     private long id_9663() {
-        if (!id_9668()) {
-            id_8359();
+        if (!Cls_834.id_0021()) {
+            Cls_834.id_0022();
         }
 
         return Math.max(
-            50L, Math.round(id_9669(this.id_9290) * 50.0F)
+            50L, Math.round(this.id_9290.id_0175() * 50.0F)
         );
     }
 
     public boolean id_9670(LivingEntityRenderState var1, int var2) {
-        return id_2374(this, var1) > 0.0F;
-    }
-
-    private static float id_2374(HitColorModule var0, LivingEntityRenderState var1) {
-        return var0.id_9662(var1);
-    }
-
-    private static boolean id_1075(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static float id_9669(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static boolean id_9668() {
-        return Cls_834.id_0021();
-    }
-
-    private static int id_9666(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void id_8359() {
-        Cls_834.id_0022();
-    }
-
-    private static int id_9665(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String[] id_9671(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static float Cls_330(Cls_366 var0) {
-        return var0.id_0175();
+        return this.id_9662(var1) > 0.0F;
     }
 
     public static HitColorModule id_9672() {

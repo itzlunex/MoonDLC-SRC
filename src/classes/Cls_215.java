@@ -39,8 +39,4 @@ public final class Cls_215 {
     public String small() {
         return this.id_4419;
     }
-
-    private static String[] supxi55q4282po(String var0) {
-        return var0.split("\u0002\u000f", -1);
-    }
 }

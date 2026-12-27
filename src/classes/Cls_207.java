@@ -52,10 +52,6 @@ public class Cls_207 extends Cls_211 {
         this.id_4141 = var1;
     }
 
-    private static Cls_259 id_4142(Cls_259 var0) {
-        return var0;
-    }
-
     public Cls_259 id_4146(float var1) {
         return this.id_4141.id_0724(var1);
     }
@@ -63,10 +59,6 @@ public class Cls_207 extends Cls_211 {
     @Override
     public void id_1218(JsonObject var1) {
         this.id_4144(var1.get(String.valueOf(this.id_2748)).getAsInt());
-    }
-
-    private static Cls_259 Cls_110(Cls_259 var0) {
-        return var0;
     }
 
     public void id_0558() {

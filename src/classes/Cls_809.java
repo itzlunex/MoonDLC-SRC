@@ -20,8 +20,4 @@ public enum Cls_809 {
         var3[5] = id_8053;
         return var3;
     }
-
-    private static String[] rd1swr657(String var0) {
-        return var0.split("\u0002\u001d", -1);
-    }
 }

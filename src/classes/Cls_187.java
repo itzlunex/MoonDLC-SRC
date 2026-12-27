@@ -148,8 +148,8 @@ public final class Cls_187 {
             var7 = 3.4028235E38F;
         } else {
             var1 = var0.x - mc.player.getX();
-            var3 = var0.z - id_3596(mc.player);
-            var5 = var0.y - (id_3597(mc.player) + mc.player.getEyeHeight(id_3598(mc.player)));
+            var3 = var0.z - mc.player.getZ();
+            var5 = var0.y - (mc.player.getY() + mc.player.getEyeHeight(mc.player.getPose()));
             var7 = (float)(var1 * var1 + var3 * var3 + var5 * var5);
         }
 
@@ -157,10 +157,10 @@ public final class Cls_187 {
     }
 
     public static Vec3d id_2172(Entity var0) {
-        if (id_3599()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return var0.getPos().add(0.0, id_3600(var0, var0.getPose()), 0.0);
+            return var0.getPos().add(0.0, var0.getEyeHeight(var0.getPose()), 0.0);
         }
     }
 
@@ -230,17 +230,17 @@ public final class Cls_187 {
             return false;
         }
 
-        BlockState var1 = id_3606(mc.world, var0);
+        BlockState var1 = mc.world.getBlockState(var0);
         if (var1.getBlock() instanceof AbstractSignBlock) {
             return false;
         }
 
-        String var2 = id_3607(var1.getBlock().getClass());
-        if (var2.contains("SignBlock") || var2.contains(id_3608("䁓♵\uef60諅", -15450525, 1101925546, id_3609(999931995) ^ -281231823))) {
+        String var2 = var1.getBlock().getClass().getSimpleName();
+        if (var2.contains("SignBlock") || var2.contains(id_3635("䁓♵\uef60諅", -15450525, 1101925546, Integer.reverse(999931995) ^ -281231823))) {
             return false;
         }
 
-        if (id_3610(var1)) {
+        if (var1.isSolid()) {
             return true;
         }
 
@@ -249,7 +249,7 @@ public final class Cls_187 {
             return false;
         }
 
-        long var4 = Cls_496() - var3;
+        long var4 = System.currentTimeMillis() - var3;
         if (var4 > (250L)) {
             if (mc.world.getBlockState(var0).isReplaceable()) {
                 id_3574.remove(var0);
@@ -644,46 +644,6 @@ public final class Cls_187 {
         }
     }
 
-    private static String id_3607(Class var0) {
-        return var0.getSimpleName();
-    }
-
-    private static BlockState id_3606(ClientWorld var0, BlockPos var1) {
-        return var0.getBlockState(var1);
-    }
-
-    private static float id_3600(Entity var0, EntityPose var1) {
-        return var0.getEyeHeight(var1);
-    }
-
-    private static int id_3609(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_3608(String var0, int var1, int var2, int var3) {
-        return id_3635(var0, var1, var2, var3);
-    }
-
-    private static double id_3597(ClientPlayerEntity var0) {
-        return var0.getY();
-    }
-
-    private static String[] t65sm6pacg(String var0) {
-        return var0.split("\u0004\u001b", -1);
-    }
-
-    private static long Cls_496() {
-        return System.currentTimeMillis();
-    }
-
-    private static EntityPose id_3598(ClientPlayerEntity var0) {
-        return var0.getPose();
-    }
-
-    private static double id_3596(ClientPlayerEntity var0) {
-        return var0.getZ();
-    }
-
     public static boolean id_3636(BlockPos var0, Cls_801 var1, Cls_670 var2, Cls_526 var3, int var4, boolean var5) {
         return id_3634(var0, var1, var2, var3, var4, var5, true);
     }
@@ -705,14 +665,6 @@ public final class Cls_187 {
 
     public static float[] id_3626(Vec3d var0) {
         return id_1224(id_2172(mc.player), var0);
-    }
-
-    private static boolean id_3599() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean id_3610(BlockState var0) {
-        return var0.isSolid();
     }
 
     public static boolean id_3586(BlockPos var0, Cls_670 var1, boolean var2, boolean var3) {

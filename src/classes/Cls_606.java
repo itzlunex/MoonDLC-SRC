@@ -23,7 +23,7 @@ public class Cls_606 {
 
     public void id_9397(Cls_395 var1) {
         Class var2 = var1.getClass();
-        List<Cls_255> var3 = (List<Cls_255>)id_3652(this.id_6814, var2);
+        List<Cls_255> var3 = (List<Cls_255>)this.id_6814.get(var2);
         if (var3 != null && !Moondlc.INSTANCE.isPanic()) {
             for (Cls_255 var5 : var3) {
                 try {
@@ -52,10 +52,10 @@ public class Cls_606 {
 
     public void id_3618(Object var1) {
         if (!Cls_834.id_0021()) {
-            id_9401();
+            Cls_834.id_0022();
         }
 
-        id_9402(this, var1, this::id_7478);
+        this.id_9403(var1, this::id_7478);
     }
 
     public void id_2585(Object var1) {
@@ -121,16 +121,8 @@ public class Cls_606 {
         }
     }
 
-    private static void id_9402(Cls_606 var0, Object var1, BiConsumer<Type, Cls_255> var2) {
-        var0.id_9403(var1, var2);
-    }
-
     private static CopyOnWriteArrayList<Cls_255> id_7038(Type var0) {
         return new CopyOnWriteArrayList<>();
-    }
-
-    private static Object id_3652(ConcurrentHashMap var0, Object var1) {
-        return var0.get(var1);
     }
 
     private static Field[] id_1250(Cls_606 var0, Class var1) {
@@ -139,19 +131,6 @@ public class Cls_606 {
 
     private Field[] id_9405(Class var1) {
         return this.id_2426.computeIfAbsent(var1, Cls_606::id_9406);
-    }
-
-    private static String[] ydgvx5rb(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private static Field[] id_9406(Class var0) {
@@ -164,9 +143,5 @@ public class Cls_606 {
         }
 
         return var1.toArray(new Field[0]);
-    }
-
-    private static void id_9401() {
-        Cls_834.id_0022();
     }
 }

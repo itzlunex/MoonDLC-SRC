@@ -36,30 +36,7 @@ public class SlotLockerModule extends ModuleBase {
         return this.id_0007() && var1 >= 0 && var1 < this.id_3749.length && this.id_3749[var1].id_0525();
     }
 
-    private static String id_7429(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 652538686) + var5 ^ id_7424, 25) ^ var2 + id_1007);
-        }
-
-        return new String(var4);
-    }
-
     public static SlotLockerModule id_7430() {
         return id_5670;
-    }
-
-    private static String[] id_7428(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

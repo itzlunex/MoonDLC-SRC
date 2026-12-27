@@ -10,8 +10,4 @@ public enum Cls_299 {
     private static Cls_299[] $values() {
         return new Cls_299[]{id_2450, id_3499, id_3496};
     }
-
-    private static String[] ng9wrp6eracoh(String var0) {
-        return var0.split("\u0002\u001d", -1);
-    }
 }

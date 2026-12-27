@@ -10,8 +10,4 @@ public class Cls_376 extends Cls_384 {
     public double id_6432() {
         return this.id_4831;
     }
-
-    private static String[] k08z8r1y25lv(String var0) {
-        return var0.split("\u0001\u000e", -1);
-    }
 }

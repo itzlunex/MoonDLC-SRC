@@ -99,20 +99,16 @@ public class BlockHighlightModule extends ModuleBase {
     }
 
     private void id_0323(BufferBuilder var1, Matrix4f var2, double var3, double var5, double var7, double var9, double var11, double var13, Cls_349 var15) {
-        int var16 = (int)id_0324(var15);
+        int var16 = (int)var15.id_0349();
         int var17 = (int)var15.id_0325();
-        int var18 = (int)Cls_393(var15);
+        int var18 = (int)var15.id_0352();
         int var19 = (int)var15.id_0326();
         var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var16, var17, var18, var19);
-        id_0327(var1, var2, (float)var9, (float)var11, (float)var13).color(var16, var17, var18, var19);
+        var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var16, var17, var18, var19);
     }
 
     private boolean id_0302() {
         return !this.id_0300.id_0328();
-    }
-
-    private static float id_0329(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
     }
 
     private void id_0330(MatrixStack var1, Box var2, Cls_349 var3, float var4) {
@@ -168,19 +164,6 @@ public class BlockHighlightModule extends ModuleBase {
 
     private boolean id_0316() {
         return !this.id_0297.id_0328();
-    }
-
-    private static String[] xw0n8shcuinl(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private void Cls_712(Cls_657 var1) {
@@ -280,12 +263,12 @@ public class BlockHighlightModule extends ModuleBase {
 
         block1: {
             if (this.id_0317 != null) {
-                if (!(id_0341(this.id_0317).squaredDistanceTo(id_0342(var1)) > 25.0)) {
+                if (!(this.id_0317.getCenter().squaredDistanceTo(var1.getCenter()) > 25.0)) {
                     var2 = this.id_0310.id_0175();
                     this.id_0317 = new Box(
-                        id_0339(var2, this.id_0317.minX, var1.minX),
+                        MathHelper.lerp(var2, this.id_0317.minX, var1.minX),
                         MathHelper.lerp(var2, this.id_0317.minY, var1.minY),
-                        id_0340(var2, this.id_0317.minZ, var1.minZ),
+                        MathHelper.lerp(var2, this.id_0317.minZ, var1.minZ),
                         MathHelper.lerp(var2, this.id_0317.maxX, var1.maxX),
                         MathHelper.lerp(var2, this.id_0317.maxY, var1.maxY),
                         MathHelper.lerp(var2, this.id_0317.maxZ, var1.maxZ)
@@ -346,14 +329,14 @@ public class BlockHighlightModule extends ModuleBase {
     }
 
     private Cls_349 id_0344(Cls_349 var1, float var2) {
-        if (id_0354()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         return new Cls_349(
             MathHelper.clamp(var1.id_0349() * var2, 0.0F, 255.0F),
-            id_0350(var1.id_0325() * var2, 0.0F, 255.0F),
-            id_0351(var1.id_0352() * var2, 0.0F, 255.0F),
+            MathHelper.clamp(var1.id_0325() * var2, 0.0F, 255.0F),
+            MathHelper.clamp(var1.id_0352() * var2, 0.0F, 255.0F),
             var1.id_0326()
         );
     }
@@ -478,13 +461,13 @@ public class BlockHighlightModule extends ModuleBase {
 
     private void id_0356(ShaderProgram var1, String var2, float var3, float var4, float var5) {
         if (var1.getUniform(var2) != null) {
-            id_0357(id_0358(var1, var2), var3, var4, var5);
+            var1.getUniform(var2).set(var3, var4, var5);
         }
     }
 
     private void id_0359(ShaderProgram var1, String var2, float var3) {
         if (var1.getUniform(var2) != null) {
-            id_0360(var1.getUniform(var2), var3);
+            var1.getUniform(var2).set(var3);
         }
     }
 
@@ -526,13 +509,13 @@ public class BlockHighlightModule extends ModuleBase {
         Cls_349 var27
     ) {
         int var28 = (int)var27.id_0349();
-        int var29 = (int)id_0361(var27);
+        int var29 = (int)var27.id_0325();
         int var30 = (int)var27.id_0352();
         int var31 = (int)var27.id_0326();
-        id_0362(var1, var2, (float)var3, (float)var5, (float)var7).color(var28, var29, var30, var31);
+        var1.vertex(var2, (float)var3, (float)var5, (float)var7).color(var28, var29, var30, var31);
         var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var28, var29, var30, var31);
         var1.vertex(var2, (float)var15, (float)var17, (float)var19).color(var28, var29, var30, var31);
-        id_0363(var1, var2, (float)var21, (float)var23, (float)var25).color(var28, var29, var30, var31);
+        var1.vertex(var2, (float)var21, (float)var23, (float)var25).color(var28, var29, var30, var31);
     }
 
     private void id_0364(ShaderProgram var1, String var2, float var3, float var4) {
@@ -541,7 +524,7 @@ public class BlockHighlightModule extends ModuleBase {
         }
 
         if (var1.getUniform(var2) != null) {
-            id_0365(id_0366(var1, var2), var3, var4);
+            var1.getUniform(var2).set(var3, var4);
         }
     }
 
@@ -549,7 +532,7 @@ public class BlockHighlightModule extends ModuleBase {
         return new Cls_349(
             MathHelper.clamp(var1.id_0349() * var2, 0.0F, 255.0F),
             MathHelper.clamp(var1.id_0325() * var2, 0.0F, 255.0F),
-            id_0329(var1.id_0352() * var2, 0.0F, 255.0F),
+            MathHelper.clamp(var1.id_0352() * var2, 0.0F, 255.0F),
             MathHelper.clamp(var3, 0.0F, 255.0F)
         );
     }
@@ -680,87 +663,5 @@ public class BlockHighlightModule extends ModuleBase {
         RenderSystem.enableDepthTest();
         RenderSystem.enableCull();
         RenderSystem.disableBlend();
-    }
-
-    private static float id_0361(Cls_349 var0) {
-        return var0.id_0325();
-    }
-
-    private static VertexConsumer id_0362(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static VertexConsumer id_0363(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static void id_0360(GlUniform var0, float var1) {
-        var0.set(var1);
-    }
-
-    private static GlUniform id_0366(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
-    private static void id_0365(GlUniform var0, float var1, float var2) {
-        var0.set(var1, var2);
-    }
-
-    private static String id_0367(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 55915143) + id_0319 ^ Integer.reverse(var2 + var5 * 1182894999), 6) - id_0320);
-        }
-
-        return new String(var4);
-    }
-
-    private static Vec3d id_0341(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static Vec3d id_0342(Box var0) {
-        return var0.getCenter();
-    }
-
-    private static double id_0339(double var0, double var2, double var4) {
-        return MathHelper.lerp(var0, var2, var4);
-    }
-
-    private static double id_0340(double var0, double var2, double var4) {
-        return MathHelper.lerp(var0, var2, var4);
-    }
-
-    private static float id_0324(Cls_349 var0) {
-        return var0.id_0349();
-    }
-
-    private static float Cls_393(Cls_349 var0) {
-        return var0.id_0352();
-    }
-
-    private static VertexConsumer id_0327(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static GlUniform id_0358(ShaderProgram var0, String var1) {
-        return var0.getUniform(var1);
-    }
-
-    private static float id_0351(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static boolean id_0354() {
-        return Cls_834.id_0025();
-    }
-
-    private static float id_0350(float var0, float var1, float var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
-    private static void id_0357(GlUniform var0, float var1, float var2, float var3) {
-        var0.set(var1, var2, var3);
     }
 }

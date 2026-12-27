@@ -15,12 +15,8 @@ public final class Cls_833 {
         this.id_6393 = var3;
     }
 
-    private static int id_3426(int var0, int var1, int var2) {
-        return MathHelper.clamp(var0, var1, var2);
-    }
-
     public boolean id_10273() {
-        return id_2122(this.id_11649);
+        return this.id_11649.id_8582();
     }
 
     public float id_9088() {
@@ -28,15 +24,11 @@ public final class Cls_833 {
     }
 
     public float Cls_211() {
-        return id_4550(this.id_11649.id_10084);
+        return this.id_11649.id_10084.id_0175();
     }
 
     public boolean id_9234() {
-        return id_7588(this.id_11649);
-    }
-
-    private static boolean id_2122(PositionRenderModule var0) {
-        return var0.id_8582();
+        return this.id_11649.id_10118();
     }
 
     public RenderLayer id_5285(Identifier var1, RenderLayer var2) {
@@ -51,24 +43,16 @@ public final class Cls_833 {
         return Math.max(1, Math.round(this.id_11649.id_10078.id_0175()));
     }
 
-    private static boolean Cls_606(PositionRenderModule var0) {
-        return var0.id_9361();
-    }
-
-    private static boolean id_7588(PositionRenderModule var0) {
-        return var0.id_10118();
-    }
-
     public Cls_349 Cls_251() {
         return this.id_11649.id_0264.id_0337();
     }
 
     public int id_11422() {
-        return id_3426(Math.round(this.id_11649.id_10072.id_0175() * this.id_6393), 0, 255);
+        return MathHelper.clamp(Math.round(this.id_11649.id_10072.id_0175() * this.id_6393), 0, 255);
     }
 
     public boolean id_11413() {
-        return Cls_606(this.id_11649);
+        return this.id_11649.id_9361();
     }
 
     public float id_11427() {
@@ -85,7 +69,7 @@ public final class Cls_833 {
 
     public int id_11426() {
         int var5 = MathHelper.clamp(Math.round(this.id_11649.id_10075.id_0175() * this.id_6393), 0, 255);
-        if (id_11651() == 0) {
+        if (Cls_834.id_0661() == 0) {
             var5 ^= 31450;
         }
 
@@ -93,11 +77,11 @@ public final class Cls_833 {
     }
 
     public boolean id_11420() {
-        return id_11652(this.id_11649.id_10074);
+        return this.id_11649.id_10074.id_0179();
     }
 
     public boolean id_11409() {
-        return id_11653(this.id_11649);
+        return this.id_11649.id_1701();
     }
 
     public boolean id_11411() {
@@ -106,19 +90,6 @@ public final class Cls_833 {
 
     public boolean id_7934() {
         return this.id_11649.id_10107();
-    }
-
-    private static String[] m040e4vj1cvte(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public boolean id_10112() {
@@ -143,8 +114,8 @@ public final class Cls_833 {
             return var2 << 24 | var1 & (16777215);
         }
 
-        Cls_349 var3 = id_7910(this.id_11649) ? this.id_11649.id_0264.id_0337() : this.id_11649.id_10125(this.InventorySorterModule);
-        return new Cls_349(var3.id_0349(), id_11211(var3), var3.id_0352(), var2).Cls_623();
+        Cls_349 var3 = this.id_11649.id_10107() ? this.id_11649.id_0264.id_0337() : this.id_11649.id_10125(this.InventorySorterModule);
+        return new Cls_349(var3.id_0349(), var3.id_0325(), var3.id_0352(), var2).Cls_623();
     }
 
     public float id_11440() {
@@ -159,48 +130,16 @@ public final class Cls_833 {
         return this.id_11649.id_3244.id_0175();
     }
 
-    private static boolean id_11653(PositionRenderModule var0) {
-        return var0.id_1701();
-    }
-
-    private static boolean id_11652(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static float id_11508(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
     public Cls_349 id_9600() {
-        return id_11655(this.id_11649.id_10087);
-    }
-
-    private static float id_11211(Cls_349 var0) {
-        return var0.id_0325();
-    }
-
-    private static Cls_349 id_11655(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static int id_11651() {
-        return Cls_834.id_0661();
-    }
-
-    private static float id_4550(Cls_366 var0) {
-        return var0.id_0175();
+        return this.id_11649.id_10087.id_0337();
     }
 
     public float id_11430() {
         return this.id_11649.id_10081.id_0175();
     }
 
-    private static boolean id_7910(PositionRenderModule var0) {
-        return var0.id_10107();
-    }
-
     public float id_11433() {
-        return id_11508(this.id_11649.id_0935);
+        return this.id_11649.id_0935.id_0175();
     }
 
     public float id_11428() {

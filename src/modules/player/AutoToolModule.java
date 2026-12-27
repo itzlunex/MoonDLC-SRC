@@ -20,25 +20,17 @@ public class AutoToolModule extends ModuleBase {
 
     @Override
     public void nc() {
-        id_7326(this);
-    }
-
-    private static String[] zm0r0lxfz(String var0) {
-        return var0.split("\b\u001e", -1);
-    }
-
-    private static String[] id_7327(String var0) {
-        return var0.split("\u0001\u001a", -1);
+        this.id_7154();
     }
 
     private int id_7328() {
         if (mc.crosshairTarget instanceof BlockHitResult var1) {
-            Block var10 = id_7329(mc.world, var1.getBlockPos()).getBlock();
+            Block var10 = mc.world.getBlockState(var1.getBlockPos()).getBlock();
             int var3 = mc.player.getInventory().selectedSlot;
             float var4 = 1.0F;
 
             for (int var5 = 0; var5 < 9; var5++) {
-                float var6 = id_7330(mc.player).getStack(var5).getMiningSpeedMultiplier(var10.getDefaultState());
+                float var6 = mc.player.getInventory().getStack(var5).getMiningSpeedMultiplier(var10.getDefaultState());
                 if (var6 > var4) {
                     var4 = var6;
                     var3 = var5;
@@ -112,31 +104,9 @@ public class AutoToolModule extends ModuleBase {
         this.id_7154();
     }
 
-    private static PlayerInventory id_7330(ClientPlayerEntity var0) {
-        return var0.getInventory();
-    }
-
     private void id_7154() {
         this.id_7322 = -1;
         this.id_7323 = -1;
         this.id_3346 = false;
-    }
-
-    private static BlockState id_7329(ClientWorld var0, BlockPos var1) {
-        return var0.getBlockState(var1);
-    }
-
-    private static String id_7334(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1746424209) + var5 ^ id_7324, 3) ^ var2 + id_6416);
-        }
-
-        return new String(var4);
-    }
-
-    private static void id_7326(AutoToolModule var0) {
-        var0.id_7154();
     }
 }

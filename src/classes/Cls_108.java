@@ -118,8 +118,4 @@ public class Cls_108 extends DrawContext implements Cls_466 {
     public void popMatrix() {
         this.getMatrices().pop();
     }
-
-    private static String[] ube7tkxcp(String var0) {
-        return var0.split("\u0005\u0014", -1);
-    }
 }

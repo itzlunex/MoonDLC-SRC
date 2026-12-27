@@ -72,10 +72,6 @@ public class Cls_735 {
         return new Cls_735(this.id_10714, this.id_5548, this.id_0134, var1);
     }
 
-    private static String[] df6ha12uo78(String var0) {
-        return var0.split("\u0001\u000f", -1);
-    }
-
     public Cls_735 id_10718(float var1) {
         return new Cls_735(var1, this.id_5548, this.id_0134, this.id_10715);
     }

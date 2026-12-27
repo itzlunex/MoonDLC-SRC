@@ -36,8 +36,4 @@ public final class Cls_263 {
             throw new RuntimeException(var11);
         }
     }
-
-    private static String[] fnsbnzt0r(String var0) {
-        return var0.split("\u0005\u0018", -1);
-    }
 }

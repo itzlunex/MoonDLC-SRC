@@ -122,10 +122,6 @@ public class KillEffectsModule extends ModuleBase {
         this.id_7095.clear();
     }
 
-    private static String id_7105(String var0, int var1, int var2, int var3) {
-        return id_7106(var0, var1, var2, var3);
-    }
-
     private void id_7107(Vec3d var1, float var2, int var3, Cls_349 var4, long var5, boolean var7, boolean var8) {
         for (int var9 = 0; var9 < var3; var9++) {
             double var10 = id_7073.nextDouble()
@@ -174,14 +170,6 @@ public class KillEffectsModule extends ModuleBase {
         }
     }
 
-    private static float Cls_099(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static int Cls_749(int var0) {
-        return Integer.reverse(var0);
-    }
-
     private boolean id_7084() {
         return this.id_7076.id_0172(this.id_7078);
     }
@@ -196,10 +184,6 @@ public class KillEffectsModule extends ModuleBase {
                 this.id_6619(var2);
             }
         }
-    }
-
-    private static String[] rht9vu8jn2dxmj(String var0) {
-        return var0.split("\u0001\u0017", -1);
     }
 
     private void id_1728(LivingEntity var1, Cls_349 var2) {
@@ -427,47 +411,6 @@ public class KillEffectsModule extends ModuleBase {
         }
     }
 
-    private static double id_7115(double var0, double var2, double var4) {
-        return var0 + (var2 - var0) * var4;
-    }
-
-    private static int id_7116(int var0, int var1, float var2) {
-        var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
-        int var3 = var0 >> (24) & 255;
-        int var4 = var0 >> (16) & 255;
-        int var5 = var0 >> (8) & (255);
-        int var6 = var0 & (255);
-        int var7 = var1 >> (24) & 255;
-        int var8 = var1 >> 16 & 255;
-        int var9 = var1 >> 8 & (255);
-        int var10 = var1 & (255);
-        int var11 = (int)(var3 + (var7 - var3) * var2);
-        int var12 = (int)(var4 + (var8 - var4) * var2);
-        int var13 = (int)(var5 + (var9 - var5) * var2);
-        int var14 = (int)(var6 + (var10 - var6) * var2);
-        return var11 << 24 | var12 << (16) | var13 << 8 | var14;
-    }
-
-    private static int id_7117(int var0, float var1) {
-        int var2 = MathHelper.clamp(
-            Math.round((var0 >> 24 & 255) * MathHelper.clamp(var1, 0.0F, 1.0F)),
-            0,
-            255
-        );
-        return var2 << (24) | var0 & (16777215);
-    }
-
-    private static float id_7118(float var0) {
-        var0 = MathHelper.clamp(var0, 0.0F, 1.0F);
-        return var0 < 0.5F
-            ? 4.0F * var0 * var0 * var0
-            : 1.0F
-                - (float)Math.pow(
-                        -2.0F * var0 + 2.0F, 3.0
-                    )
-                    / 2.0F;
-    }
-
     private void id_7108(
         Vec3d var1, double var2, double var4, double var6, double var8, double var10, double var12, Cls_349 var14, long var15, boolean var17, boolean var18
     ) {
@@ -495,86 +438,6 @@ public class KillEffectsModule extends ModuleBase {
                     var19
                 )
             );
-    }
-
-    private static float id_7119(float var0) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        } else {
-            var0 = MathHelper.clamp(var0, 0.0F, 1.0F);
-            return 1.0F - (float)Math.pow(1.0 - var0, 3.0);
-        }
-    }
-
-    private static Cls_349 id_0823(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static void id_0736(KillEffectsModule var0, LivingEntity var1, Cls_349 var2) {
-        var0.Cls_253(var1, var2);
-    }
-
-    private static int id_7121(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_0979(KillEffectsModule var0, LivingEntity var1, Cls_349 var2) {
-        var0.id_1728(var1, var2);
-    }
-
-    private static String id_7125(String var0, int var1, int var2, int var3) {
-        return id_7106(var0, var1, var2, var3);
-    }
-
-    private static boolean id_7127(Cls_575 var0, Cls_743 var1) {
-        return var0.id_0172(var1);
-    }
-
-    private static int id_7128(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_7131(Cls_575 var0, Cls_743 var1) {
-        return var0.id_0172(var1);
-    }
-
-    private static String id_7135(String var0, int var1, int var2, int var3) {
-        return id_7106(var0, var1, var2, var3);
-    }
-
-    private static String id_7136(EntityType var0) {
-        return var0.toString();
-    }
-
-    private static float id_7137(LivingEntity var0) {
-        return var0.getHeight();
-    }
-
-    private static int id_7138(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_7106(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -347340828 ^ var2 - var5) + id_7098, 13) ^ Cls_190 + var5 * 1238375803);
-        }
-
-        return new String(var4);
-    }
-
-    private static int id_7139(LivingEntity var0) {
-        return var0.getId();
-    }
-
-    private static EntityType id_7140(LivingEntity var0) {
-        return var0.getType();
     }
 
     private boolean id_7082() {
@@ -680,8 +543,8 @@ public class KillEffectsModule extends ModuleBase {
 
     private static List<id_1523> id_7111(LivingEntity var0) {
         ArrayList var1 = new ArrayList();
-        String var2 = id_7136(id_7140(var0)).toLowerCase();
-        float var3 = id_7137(var0);
+        String var2 = var0.getType().toString().toLowerCase();
+        float var3 = var0.getHeight();
         float var4 = var0.getWidth();
         if (!(var0 instanceof PlayerEntity) && !var2.contains("player")) {
             float var18 = Math.max(0.35F, var3 / 1.95F);
@@ -689,7 +552,7 @@ public class KillEffectsModule extends ModuleBase {
                 float var25 = 0.5F * var18;
                 float var31 = 0.5F * var18;
                 float var37 = 0.75F * var18;
-                float var42 = Float.intBitsToFloat(id_7128(-402653181, 28)) * var18;
+                float var42 = Float.intBitsToFloat(Integer.rotateLeft(-402653181, 28)) * var18;
                 float var47 = 0.22F * var18;
                 float var52 = 0.55F * var18;
                 float var57 = 0.75F * var18;
@@ -768,14 +631,14 @@ public class KillEffectsModule extends ModuleBase {
                         0.38F,
                         var26 + var32,
                         0.1F,
-                        Float.intBitsToFloat(Cls_749(-1046483091) ^ -144180861)
+                        Float.intBitsToFloat(Integer.reverse(-1046483091) ^ -144180861)
                     )
                 );
                 var1.add(
                     new id_1523(
                         -0.38F,
                         0.35F,
-                        Float.intBitsToFloat(id_7138(-1716012647, 11)),
+                        Float.intBitsToFloat(Integer.rotateLeft(-1716012647, 11)),
                         -0.25F,
                         var26 + var32,
                         0.1F,
@@ -800,7 +663,7 @@ public class KillEffectsModule extends ModuleBase {
                         -0.1F,
                         -0.04F,
                         var26,
-                        Cls_099(id_7121(-1899887616) ^ 1038913468),
+                        Float.intBitsToFloat(Integer.reverse(-1899887616) ^ 1038913468),
                         15.0F
                     )
                 );
@@ -1272,17 +1135,17 @@ public class KillEffectsModule extends ModuleBase {
 
         if (var1 != null && var1 != mc.player) {
             long var2 = System.currentTimeMillis();
-            int var4 = id_7139(var1);
+            int var4 = var1.getId();
             if (var2 - this.id_7095.getOrDefault(var4, 0L) >= (2000L)) {
                 this.id_7095.put(var4, var2);
-                Cls_349 var5 = id_0823(this.id_3191);
+                Cls_349 var5 = this.id_3191.id_0337();
                 Cls_349 var6 = this.id_7081.id_0337();
                 if (this.id_7076.id_0172(this.id_7079)) {
                     this.id_6996(var1, var5, var6);
-                } else if (id_7131(this.id_7076, this.id_7077)) {
-                    id_0979(this, var1, var5);
-                } else if (id_7127(this.id_7076, this.id_7078)) {
-                    id_0736(this, var1, var5);
+                } else if (this.id_7076.id_0172(this.id_7077)) {
+                    this.id_1728(var1, var5);
+                } else if (this.id_7076.id_0172(this.id_7078)) {
+                    this.Cls_253(var1, var5);
                 }
             }
         }

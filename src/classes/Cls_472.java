@@ -26,10 +26,6 @@ public class Cls_472 {
         this.id_8040 = var7;
     }
 
-    private static String[] qk696j8nq8x(String var0) {
-        return var0.split("\u0004\u001c", -1);
-    }
-
     public String id_8044() {
         return this.id_6543;
     }
@@ -77,11 +73,11 @@ public class Cls_472 {
                             var16 * (60000L)
                                 + var18 * 1000.0
                         );
-                        var14.add(id_8048(var20));
+                        var14.add((Long)var20);
                     }
 
                     if (!var14.isEmpty()) {
-                        String var31 = id_8049(var12, var15).trim();
+                        String var31 = var12.substring(var15).trim();
                         if (!var31.isEmpty()) {
                             for (Long var33 : var14) {
                                 var6.add(new id_4753(var33, var31));
@@ -92,7 +88,7 @@ public class Cls_472 {
             }
 
             if (var6.isEmpty()) {
-                return id_5793(var0, var1, var2, var3);
+                return id_8056(var0, var1, var2, var3);
             }
 
             var6.sort(Cls_472::id_8050);
@@ -114,13 +110,13 @@ public class Cls_472 {
                     var32 = Math.max(var28 + (800L), var29 - (80L));
                 }
 
-                List var19 = id_8051(var27.id_7374, var28, var32);
+                List var19 = id_8060(var27.id_7374, var28, var32);
                 var25.add(new id_4759(var28, var32, var27.id_7374, var19));
             }
 
             return new Cls_472(var0, var1, var2, var3, var25, true);
         } else {
-            return id_8052(var0, var1, var2, var3);
+            return id_8056(var0, var1, var2, var3);
         }
     }
 
@@ -135,14 +131,14 @@ public class Cls_472 {
 
         for (int var3 = 0; var3 < this.id_6478.size(); var3++) {
             id_4759 var4 = (id_4759)this.id_6478.get(var3);
-            if (var1 >= var4.id_8053() && var1 <= id_8054(var4)) {
+            if (var1 >= var4.id_8053() && var1 <= var4.id_5631()) {
                 return var4;
             }
 
-            if (var1 < id_5752(var4)) {
+            if (var1 < var4.id_8053()) {
                 if (var3 > 0) {
                     id_4759 var5 = (id_4759)this.id_6478.get(var3 - 1);
-                    if (var1 - id_8055(var5) < var4.id_8053() - var1) {
+                    if (var1 - var5.id_5631() < var4.id_8053() - var1) {
                         return var5;
                     }
 
@@ -163,11 +159,11 @@ public class Cls_472 {
 
         for (int var3 = 0; var3 < this.id_6478.size(); var3++) {
             id_4759 var4 = (id_4759)this.id_6478.get(var3);
-            if (var1 >= var4.id_8053() && var1 <= id_6933(var4)) {
+            if (var1 >= var4.id_8053() && var1 <= var4.id_5631()) {
                 return var3;
             }
 
-            if (var1 < id_7983(var4)) {
+            if (var1 < var4.id_8053()) {
                 return var3 > 0 ? var3 - 1 : 0;
             }
         }
@@ -176,14 +172,14 @@ public class Cls_472 {
     }
 
     public static Cls_472 id_8056(String var0, String var1, String var2, long var3) {
-        if (!id_0469()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
         String var5;
-        if (var1 == null || id_8057(var1)) {
-            var5 = id_3075("Music Pl", "aying");
+        if (var1 == null || var1.isEmpty()) {
+            var5 = "Music Pl".concat("aying");
         } else if (var2 != null && !var2.isEmpty()) {
             var5 = var1 + " • " + var2;
         } else {
@@ -191,23 +187,9 @@ public class Cls_472 {
         }
 
         long var6 = var3 > 0L ? var3 : 240000L;
-        List var8 = id_8058(var5, 0L, var6);
+        List var8 = id_8060(var5, 0L, var6);
         List var9 = List.of(new id_4759(0L, var6, var5, var8));
         return new Cls_472(var0, var1, var2, var3, var9, false);
-    }
-
-    private static String id_8059(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -12354163) + var5 ^ id_8041, 18) ^ var2 + id_8042);
-        }
-
-        return new String(var4);
-    }
-
-    private static long id_5752(id_4759 var0) {
-        return var0.id_8053();
     }
 
     private static List id_8060(String var0, long var1, long var3) {
@@ -240,67 +222,7 @@ public class Cls_472 {
         }
     }
 
-    private static long id_8054(id_4759 var0) {
-        return var0.id_5631();
-    }
-
     private static int id_8050(id_4753 var0, id_4753 var1) {
         return Long.compare(var0.id_1689, var1.id_1689);
-    }
-
-    private static boolean id_0469() {
-        return Cls_834.id_0021();
-    }
-
-    private static String id_8049(String var0, int var1) {
-        return var0.substring(var1);
-    }
-
-    private static long id_6933(id_4759 var0) {
-        return var0.id_5631();
-    }
-
-    private static Long id_8048(long var0) {
-        return var0;
-    }
-
-    private static List id_8051(String var0, long var1, long var3) {
-        return id_8060(var0, var1, var3);
-    }
-
-    private static String id_8061(String var0, int var1, int var2, int var3) {
-        return id_8059(var0, var1, var2, var3);
-    }
-
-    private static long id_7983(id_4759 var0) {
-        return var0.id_8053();
-    }
-
-    private static List id_8058(String var0, long var1, long var3) {
-        return id_8060(var0, var1, var3);
-    }
-
-    private static String[] id_0597(String var0) {
-        return var0.split("\u0004\u001b", -1);
-    }
-
-    private static boolean id_8057(String var0) {
-        return var0.isEmpty();
-    }
-
-    private static String id_3075(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static long id_8055(id_4759 var0) {
-        return var0.id_5631();
-    }
-
-    private static Cls_472 id_8052(String var0, String var1, String var2, long var3) {
-        return id_8056(var0, var1, var2, var3);
-    }
-
-    private static Cls_472 id_5793(String var0, String var1, String var2, long var3) {
-        return id_8056(var0, var1, var2, var3);
     }
 }

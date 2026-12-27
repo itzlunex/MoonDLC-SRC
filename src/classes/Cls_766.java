@@ -33,13 +33,13 @@ public class Cls_766 implements Cls_595 {
     }
 
     public static boolean id_2260() {
-        if (mc.player != null && id_5636(mc.player)) {
+        if (mc.player != null && mc.player.isUsingItem()) {
             ItemStack var0 = mc.player.getActiveItem();
             if (var0.isEmpty()) {
                 return false;
             }
 
-            if (id_0014(var0).contains(DataComponentTypes.FOOD)) {
+            if (var0.getComponents().contains(DataComponentTypes.FOOD)) {
                 return true;
             }
 
@@ -50,35 +50,10 @@ public class Cls_766 implements Cls_595 {
         }
     }
 
-    private static String[] id_11095(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_3536(Box var0, BlockPos var1) {
-        return id_11096(var0, var1);
-    }
-
     public static boolean id_11097(Vec3d var0) {
         BlockHitResult var1 = mc.world
-            .raycast(new RaycastContext(Cls_205(mc).getEyePos(), var0, ShapeType.OUTLINE, FluidHandling.NONE, mc.getCameraEntity()));
+            .raycast(new RaycastContext(mc.getCameraEntity().getEyePos(), var0, ShapeType.OUTLINE, FluidHandling.NONE, mc.getCameraEntity()));
         return var1 == null || var1.getType() == Type.MISS;
-    }
-
-    private static Box id_10505(ClientPlayerEntity var0) {
-        return var0.getBoundingBox();
-    }
-
-    private static BlockPos id_11098(ClientPlayerEntity var0) {
-        return var0.getBlockPos();
     }
 
     public static boolean id_11099() {
@@ -92,7 +67,7 @@ public class Cls_766 implements Cls_595 {
         } else {
             return mc.world == null
                 ? false
-                : id_10188(mc.player) || mc.world.getBlockState(mc.player.getBlockPos().add(0, 0, 0)).getBlock() == Blocks.WATER;
+                : mc.player.isSubmergedInWater() || mc.world.getBlockState(mc.player.getBlockPos().add(0, 0, 0)).getBlock() == Blocks.WATER;
         }
     }
 
@@ -114,54 +89,26 @@ public class Cls_766 implements Cls_595 {
         return var8 != 0;
     }
 
-    private static int id_11100(BlockPos var0) {
-        return var0.getY();
-    }
-
     private static boolean id_11096(Box var0, BlockPos var1) {
-        return var0.intersects(new Box(var1)) && mc.world != null && id_11101(id_8817(mc.world, var1)) == Blocks.COBWEB;
-    }
-
-    private static Block id_11101(BlockState var0) {
-        return var0.getBlock();
-    }
-
-    private static boolean Cls_041(Matcher var0) {
-        return var0.matches();
-    }
-
-    private static boolean id_10188(ClientPlayerEntity var0) {
-        return var0.isSubmergedInWater();
-    }
-
-    private static Entity Cls_205(MinecraftClient var0) {
-        return var0.getCameraEntity();
-    }
-
-    private static BlockState id_8817(ClientWorld var0, BlockPos var1) {
-        return var0.getBlockState(var1);
+        return var0.intersects(new Box(var1)) && mc.world != null && mc.world.getBlockState(var1).getBlock() == Blocks.COBWEB;
     }
 
     public static boolean id_3208(String var0) {
-        return Cls_041(id_11091.matcher(var0));
+        return id_11091.matcher(var0).matches();
     }
 
     public static boolean id_2064() {
         boolean var2 = false;
 
         if (mc.player != null) {
-            Box var0 = id_10505(mc.player);
-            BlockPos var1 = id_11098(mc.player);
-            var2 = id_11102(var1).stream().anyMatch(varP -> id_3536(var0, varP));
+            Box var0 = mc.player.getBoundingBox();
+            BlockPos var1 = mc.player.getBlockPos();
+            var2 = id_11102(var1).stream().anyMatch(varP -> id_11096(var0, varP));
         } else {
             var2 = false;
         }
 
         return var2;
-    }
-
-    private static ComponentMap id_0014(ItemStack var0) {
-        return var0.getComponents();
     }
 
     public static Block id_0967(float var0, float var1, float var2) {
@@ -171,15 +118,11 @@ public class Cls_766 implements Cls_595 {
             .getBlock();
     }
 
-    private static boolean id_5636(ClientPlayerEntity var0) {
-        return var0.isUsingItem();
-    }
-
     public static List<BlockPos> id_11102(BlockPos var0) {
         ArrayList var1 = new ArrayList();
 
         for (int var2 = var0.getX() - 2; var2 <= var0.getX() + 2; var2++) {
-            for (int var3 = id_11100(var0) - 1; var3 <= var0.getY() + 4; var3++) {
+            for (int var3 = var0.getY() - 1; var3 <= var0.getY() + 4; var3++) {
                 for (int var4 = var0.getZ() - 2; var4 <= var0.getZ() + 2; var4++) {
                     var1.add(new BlockPos(var2, var3, var4));
                 }

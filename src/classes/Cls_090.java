@@ -21,10 +21,6 @@ public final class Cls_090 {
         return id_1910.keySet().stream().anyMatch(x -> id_1914(var0, (Cls_780)x));
     }
 
-    private static String[] ai5frf32(String var0) {
-        return var0.split("\u0001\u001d", -1);
-    }
-
     private static boolean id_1914(BlockPos var0, Cls_780 var1) {
         return var1.pos().equals(var0);
     }

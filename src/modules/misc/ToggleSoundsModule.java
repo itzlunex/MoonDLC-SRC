@@ -23,47 +23,6 @@ public class ToggleSoundsModule extends ModuleBase {
         id_11229 = this;
     }
 
-    private static boolean id_11627(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String[] zda0dqpt46(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String id_10579(String var0, int var1, int var2, int var3) {
-        return id_8491(var0, var1, var2, var3);
-    }
-
-    private static int Cls_786(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_11628(String var0, int var1, int var2, int var3) {
-        return id_8491(var0, var1, var2, var3);
-    }
-
-    private static String id_3980(String var0, int var1, int var2, int var3) {
-        return id_8491(var0, var1, var2, var3);
-    }
-
-    private static String id_5485(String var0, int var1, int var2, int var3) {
-        return id_8491(var0, var1, var2, var3);
-    }
-
-    private static boolean Cls_132(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
     private static String id_8491(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -72,10 +31,6 @@ public class ToggleSoundsModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static String Cls_714(String var0, int var1, int var2, int var3) {
-        return id_8491(var0, var1, var2, var3);
     }
 
     public static ToggleSoundsModule id_9283() {
@@ -108,12 +63,12 @@ public class ToggleSoundsModule extends ModuleBase {
                     }
                     break;
                 case 2602678:
-                    if (Cls_132(var1, id_11628("趂ᱜ㚚辰", 177286141, 772265801, Cls_786(-918786843, 2)))) {
+                    if (var1.equals(id_8491("趂ᱜ㚚辰", 177286141, 772265801, Integer.rotateLeft(-918786843, 2)))) {
                         var2 = 3;
                     }
                     break;
                 case 2792514:
-                    if (id_11627(var1, "Nursultan")) {
+                    if (var1.equals("Nursultan")) {
                         var2 = 0;
                     }
                     break;

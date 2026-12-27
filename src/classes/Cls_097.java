@@ -775,13 +775,6 @@ public final class Cls_097 implements Cls_412, Cls_079 {
         }
     }
 
-    private static float id_1992(float var0, float var1, float var2, float var3, float var4) {
-        float var5 = 1.0F - var0;
-        float var6 = var0 * var0;
-        float var7 = var5 * var5;
-        return var7 * var5 * var1 + 3.0F * var7 * var0 * var2 + 3.0F * var5 * var6 * var3 + var6 * var0 * var4;
-    }
-
     public static synchronized void id_1993() {
         if (id_1945 == null || id_1952 == null) {
             id_1945 = new Cls_733(Moondlc.id("rectangle/data"), VertexFormats.POSITION_COLOR);
@@ -811,10 +804,6 @@ public final class Cls_097 implements Cls_412, Cls_079 {
         if (id_1945 == null || id_1952 == null) {
             id_1993();
         }
-    }
-
-    private static String[] h0ybfl5x31(String var0) {
-        return var0.split("\u0005\u0012", -1);
     }
 
     public static Cls_733 id_1995() {

@@ -26,17 +26,13 @@ public final class Cls_568 {
         float var4 = 0.0F;
 
         if (!Cls_834.id_0021()) {
-            id_9135();
+            Cls_834.id_0022();
         }
 
-        var2 = Cls_483(this.id_8551, this.id_9130[0], this.id_9127[0]);
+        var2 = MathHelper.lerp(this.id_8551, this.id_9130[0], this.id_9127[0]);
         var3 = MathHelper.lerp(this.id_8551, this.id_9130[var1], this.id_9127[var1]);
         var4 = Math.min(0.0F, var3 - var2) / 16.0F;
         return var4;
-    }
-
-    private static float id_9136(float var0) {
-        return MathHelper.sin(var0);
     }
 
     private void id_1815() {
@@ -59,7 +55,7 @@ public final class Cls_568 {
             Cls_834.id_0022();
         }
 
-        double var2 = Cls_560(var1) - var1.prevX;
+        double var2 = var1.getX() - var1.prevX;
         double var4 = var1.getY() - var1.prevY;
         double var6 = var1.getZ() - var1.prevZ;
         return var2 * var2 + var4 * var4 + var6 * var6 > 25.0;
@@ -190,10 +186,10 @@ public final class Cls_568 {
                     var4 = (float)Math.atan2(this.id_6578[var2 + 1] - this.id_6578[var2], this.id_9127[var2 + 1] - this.id_9127[var2]);
                     var5 = MathHelper.wrapDegrees((var4 - var3) * 57.295776F)
                         * 0.017453292F;
-                    if (!(id_9146(var5) <= var1)) {
+                    if (!(Math.abs(var5) <= var1)) {
                         var6 = var3 + Math.copySign(var1, var5);
                         this.id_9127[var2 + 1] = this.id_9127[var2] + MathHelper.cos(var6) * 1.0F;
-                        this.id_6578[var2 + 1] = this.id_6578[var2] + id_9136(var6) * 1.0F;
+                        this.id_6578[var2 + 1] = this.id_6578[var2] + MathHelper.sin(var6) * 1.0F;
                     }
 
                     var2++;
@@ -264,14 +260,6 @@ public final class Cls_568 {
         this.id_7931 = false;
     }
 
-    private static double Cls_560(AbstractClientPlayerEntity var0) {
-        return var0.getX();
-    }
-
-    private static float id_9146(float var0) {
-        return Math.abs(var0);
-    }
-
     public float id_2904(int var1) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -281,17 +269,5 @@ public final class Cls_568 {
             float var3 = MathHelper.lerp(this.id_8551, this.id_9131[var1], this.id_6578[var1]);
             return (var2 - var3) / 16.0F;
         }
-    }
-
-    private static void id_9135() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] id_9138(String var0) {
-        return var0.split("\u0005\u0010", -1);
-    }
-
-    private static float Cls_483(float var0, float var1, float var2) {
-        return MathHelper.lerp(var0, var1, var2);
     }
 }

@@ -49,7 +49,7 @@ public class Cls_104 {
     public Cls_104 id_2200() {
         Cls_104 var1 = null;
 
-        if (!AnchorTapModule()) {
+        if (!Cls_834.id_0025()) {
             this.id_2193 = false;
             var1 = this;
             return var1;
@@ -58,25 +58,13 @@ public class Cls_104 {
         throw null;
     }
 
-    private static boolean AnchorTapModule() {
-        return Cls_834.id_0025();
-    }
-
-    private static void id_2201() {
-        Cls_834.id_0022();
-    }
-
-    private static Cls_142 id_2202(String var0) {
-        return Cls_142.id_2203(var0);
-    }
-
     public Cls_104 id_0854(String var1, Consumer<Cls_142> var2) {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
 
-        Cls_142 var3 = id_2202(var1);
+        Cls_142 var3 = Cls_142.id_2203(var1);
         var2.accept(var3);
         this.id_2191.add(var3.id_2204());
         return this;
@@ -84,7 +72,7 @@ public class Cls_104 {
 
     public Cls_104 id_0855(Cls_719 var1) {
         if (!Cls_834.id_0021()) {
-            id_2201();
+            Cls_834.id_0022();
             throw null;
         } else {
             this.id_2194 = var1;

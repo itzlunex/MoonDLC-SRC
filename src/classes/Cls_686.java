@@ -49,12 +49,6 @@ public class Cls_686 implements PreLaunchEntrypoint {
         return new String(var4);
     }
 
-    private static String zidhkpy5(String var0, int var1, int var2, int var3) {
-        Object[] var4 = new Object[]{var0, var1, var2, var3};
-        jv$wy3ami0xod5(var4, -2131185876);
-        return (String)jv$ecgg8jjy("푨푔퐏퐘퐳푠퐎푙풩퓮풟풌퓻퓫퓒퓋픫핖픇픫핺필핉햪햡햃햆햼펳펏햻혹혜혝홴홬홝홗훃훧횼횋훳훵훕횊휺휦휆흾휥흨흘\ud7af\ud7a7힑힇\ud7aaퟋퟺퟭ큼퀊퀝큹큿큛퀄킰킬킐킈킿탒탆탑턽턫턑템턕턁턜퇯톨퇅퇞퇾톱", var4, 293610431);
-    }
-
     private static int f10bhq8zl(int var0) {
         Object[] var1 = new Object[]{var0};
         jv$wy3ami0xod5(var1, -1507650468);
@@ -79,10 +73,6 @@ public class Cls_686 implements PreLaunchEntrypoint {
             var2,
             1679856911
         );
-    }
-
-    private static String[] pko9iawxd6h(String var0) {
-        return var0.split("\u0001\u001f", -1);
     }
 
     private static String jv$ama63iqzvavd(String var0, int var1) {
@@ -153,19 +143,6 @@ public class Cls_686 implements PreLaunchEntrypoint {
             var2,
             1197608589
         );
-    }
-
-    private static String[] bv6l3god4eg0(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     private static Object jv$bxchepfhi0kz(String var0, Object[] var1, int var2) {

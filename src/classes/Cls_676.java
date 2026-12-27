@@ -8,45 +8,12 @@ public class Cls_676 {
     private static final int id_3807 = -697407292;
     private static final int id_7769 = -2004151531;
 
-    private static boolean id_10141(String var0, Object var1) {
-        return var0.equals(var1);
-    }
-
-    private static String id_10142(String var0, int var1, int var2, int var3) {
-        return id_7884(var0, var1, var2, var3);
-    }
-
-    private static List id_10143(Cls_041 var0) {
-        return var0.arguments();
-    }
-
     private static void id_5299(Cls_142 var0) {
         var0.id_0827().id_0828(Cls_714::Cls_521);
     }
 
-    private static int id_0556(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_7254(String var0, int var1, int var2, int var3) {
-        return id_7884(var0, var1, var2, var3);
-    }
-
-    private static String[] id_9963(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public Cls_046 id_10144() {
-        return id_10145(Cls_104.id_0856("macro", this::id_10146));
+        return Cls_104.id_0856("macro", this::id_10146).id_0839();
     }
 
     private void id_10146(Cls_104 var1) {
@@ -65,14 +32,14 @@ public class Cls_676 {
     }
 
     private void id_10150(Cls_041 var1) {
-        String var2 = (String)id_10151(var1).get(0);
-        String var3 = (String)Cls_700(var1).get(1);
+        String var2 = (String)var1.arguments().get(0);
+        String var3 = (String)var1.arguments().get(1);
         String var4 = (String)var1.arguments().get(2);
-        List var5 = (List)id_10143(var1).get(3);
+        List var5 = (List)var1.arguments().get(3);
         Cls_343 var6 = Cls_343.Cls_342();
         String var7 = var2.toLowerCase();
         byte var8 = -1;
-        switch (id_6313(var7)) {
+        switch (var7.hashCode()) {
             case -934610812:
                 if (var7.equals("remove")) {
                     var8 = 1;
@@ -89,7 +56,7 @@ public class Cls_676 {
                 }
                 break;
             case 94746189:
-                if (id_10141(var7, "clear")) {
+                if (var7.equals("clear")) {
                     var8 = 2;
                 }
         }
@@ -97,7 +64,7 @@ public class Cls_676 {
         switch (var8) {
             case 0:
                 if (var3 == null || var4 == null || var5 == null || var5.isEmpty()) {
-                    id_0847.id_0850(Text.of(id_10152("Usage: .macro", " add <name> <k").concat("ey> <message>")));
+                    id_0847.id_0850(Text.of("Usage: .macro".concat(" add <name> <k").concat("ey> <message>")));
                     return;
                 }
 
@@ -107,17 +74,10 @@ public class Cls_676 {
                     return;
                 }
 
-                if (id_10153(var6, var3)) {
-                    id_10154(
-                        Text.of(
-                            id_10155(
-                                "防鰮駏ꂉ钯麇靂ꅁ镈鳢驢鿒鐲鷔预ꊬᚊᬑᤱ•ᓫṿម≱ᗈᲗ᪬\u1f16ፋᴚ\u181e\ue2ef홠\udbd5\uda67\ue0e9풚\udee6",
-                                id_0273(695706458) ^ 1262993029,
-                                -382456356,
-                                170679084
-                            )
-                        )
-                    );
+                if (var6.id_3850(var3)) {
+                    id_0847.id_0850(Text.of(
+                            id_7884("防鰮駏ꂉ钯麇靂ꅁ镈鳢驢鿒鐲鷔预ꊬᚊᬑᤱ•ᓫṿម≱ᗈᲗ᪬\u1f16ፋᴚ\u181e\ue2ef홠\udbd5\uda67\ue0e9풚\udee6", Integer.reverse(695706458) ^ 1262993029, -382456356, 170679084)
+                        ));
                     return;
                 }
 
@@ -129,30 +89,25 @@ public class Cls_676 {
                 if (var3 == null) {
                     id_0847.id_0850(
                         Text.of(
-                            id_7254(
-                                "妑恮困子圾愜哞廼媝忽噦尛塎抯卉崳\ud947\ue16d횦\udb91ힵ\ue235퐉\ude7e\udafe\udf53핤",
-                                id_3359(-890526371) ^ -1661735954,
-                                -1895992994,
-                                170679084
-                            )
+                            id_7884("妑恮困子圾愜哞廼媝忽噦尛塎抯卉崳\ud947\ue16d횦\udb91ힵ\ue235퐉\ude7e\udafe\udf53핤", Integer.reverse(-890526371) ^ -1661735954, -1895992994, 170679084)
                         )
                     );
                     return;
                 }
 
-                if (!id_10156(var6, var3)) {
+                if (!var6.id_3850(var3)) {
                     id_0847.id_0850(Text.of("Macro with name '" + var3 + "' not found!"));
                     return;
                 }
 
                 var6.id_6115(var3);
-                id_9851(Text.of("Macro " + var3 + " was successfully deleted!"));
+                id_0847.id_0848(Text.of("Macro " + var3 + " was successfully deleted!"));
                 break;
             case 2:
-                id_10157(var6);
+                var6.id_6114();
                 id_0847.id_0848(
                     Text.of(
-                        id_7884("絗瓗芋瞁箐疵耿穚绥獍腓祸糒", -1453976633, id_0556(-902182504) ^ -1017449767, id_10158(864518647) ^ -441599264)
+                        id_7884("絗瓗芋瞁箐疵耿穚绥獍腓祸糒", -1453976633, Integer.reverse(-902182504) ^ -1017449767, Integer.reverse(864518647) ^ -441599264)
                             .concat("re deleted.")
                     )
                 );
@@ -160,17 +115,12 @@ public class Cls_676 {
             case 3:
                 if (var6.id_6104().isEmpty()) {
                     id_0847.id_0848(
-                        id_10159(
-                            id_10160(
-                                "List",
-                                id_7884(
+                        Text.of("List".concat(id_7884(
                                     "\ue051\uda79\udbd7훆\ue2af\ud89a\udd5f팗\udf44",
-                                    id_10161(2088614226) ^ 150185729,
+                                    Integer.reverse(2088614226) ^ 150185729,
                                     -162144132,
                                     170679084
-                                )
-                            )
-                        )
+                                )))
                     );
                     return;
                 }
@@ -201,18 +151,6 @@ public class Cls_676 {
         );
     }
 
-    private static void id_10154(Text var0) {
-        id_0847.id_0850(var0);
-    }
-
-    private static int id_0273(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_10157(Cls_343 var0) {
-        var0.id_6114();
-    }
-
     private static void id_10147(Cls_142 var0) {
         var0.id_0831("add", "remove", "clear", "list");
     }
@@ -231,46 +169,6 @@ public class Cls_676 {
         return new String(var4);
     }
 
-    private static boolean id_10156(Cls_343 var0, String var1) {
-        return var0.id_3850(var1);
-    }
-
-    private static String id_10164(String var0, int var1, int var2, int var3) {
-        return id_7884(var0, var1, var2, var3);
-    }
-
-    private static String id_10155(String var0, int var1, int var2, int var3) {
-        return id_7884(var0, var1, var2, var3);
-    }
-
-    private static String id_10165(String var0, int var1, int var2, int var3) {
-        return id_7884(var0, var1, var2, var3);
-    }
-
-    private static boolean id_10153(Cls_343 var0, String var1) {
-        return var0.id_3850(var1);
-    }
-
-    private static String id_10152(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static int id_10158(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_10160(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static List id_10151(Cls_041 var0) {
-        return var0.arguments();
-    }
-
-    private static Text id_10159(String var0) {
-        return Text.of(var0);
-    }
-
     private static List<Cls_800> id_10162(Cls_343 var0) {
         return var0.id_6104();
     }
@@ -282,33 +180,5 @@ public class Cls_676 {
         }
 
         var0.id_0827().id_2812().id_0828(Cls_714::Cls_521);
-    }
-
-    private static int id_10161(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static List Cls_700(Cls_041 var0) {
-        return var0.arguments();
-    }
-
-    private static Cls_046 id_10145(Cls_104 var0) {
-        return var0.id_0839();
-    }
-
-    private static int id_3359(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_6313(String var0) {
-        return var0.hashCode();
-    }
-
-    private static void id_9851(Text var0) {
-        id_0847.id_0848(var0);
-    }
-
-    private static String[] n0a75clleb7igx(String var0) {
-        return var0.split("\b\u001b", -1);
     }
 }

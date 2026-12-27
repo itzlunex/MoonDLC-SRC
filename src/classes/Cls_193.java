@@ -82,10 +82,6 @@ public class Cls_193 extends Cls_493 {
         }
     }
 
-    private static String[] mcd5s6jaldua(String var0) {
-        return var0.split("\b\u0010", -1);
-    }
-
     private void id_3805() {
         if (Cls_834.id_0025()) {
             throw null;
@@ -93,28 +89,24 @@ public class Cls_193 extends Cls_493 {
 
         this.Cls_446.clear();
         Random var1 = new Random();
-        int var2 = (int)id_3809(TargetEspModule.Cls_479()).id_0175();
+        int var2 = (int)TargetEspModule.Cls_479().id_3806().id_0175();
 
         for (int var3 = 0; var3 < var2; var3++) {
             float var4 = var1.nextFloat() * 360.0F;
-            float var5 = 0.4F + id_0199(var1) * 1.6F;
+            float var5 = 0.4F + var1.nextFloat() * 1.6F;
             float var6 = 0.4F + var1.nextFloat() * 0.35F;
             float var7 = (float)Math.cos(Math.toRadians(var4)) * var6;
             float var8 = (float)Math.sin(Math.toRadians(var4)) * var6;
-            var7 += (id_3811(var1) - 0.5F) * 0.15F;
-            var8 += (var1.nextFloat() - Float.intBitsToFloat(id_3813(16128, 16))) * 0.15F;
+            var7 += (var1.nextFloat() - 0.5F) * 0.15F;
+            var8 += (var1.nextFloat() - Float.intBitsToFloat(Integer.rotateLeft(16128, 16))) * 0.15F;
             this.Cls_446.add(new id_3807(new Vec3d(var7, var5, var8), var3));
         }
 
         this.Cls_180 = System.currentTimeMillis();
     }
 
-    private static float id_3811(Random var0) {
-        return var0.nextFloat();
-    }
-
     private Color id_3640(LivingEntity var1) {
-        Color var2 = id_3816().id_1505();
+        Color var2 = TargetEspModule.Cls_479().id_1505();
         if (var1.hurtTime > 0) {
             Color var3 = new Color(
                 255, 50, 50, 255
@@ -127,25 +119,5 @@ public class Cls_193 extends Cls_493 {
         } else {
             return var2;
         }
-    }
-
-    private static Cls_366 id_3809(TargetEspModule var0) {
-        return var0.id_3806();
-    }
-
-    private static float id_0199(Random var0) {
-        return var0.nextFloat();
-    }
-
-    private static int id_3813(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String[] Cls_647(String var0) {
-        return var0.split("\u0005\u0012", -1);
-    }
-
-    private static TargetEspModule id_3816() {
-        return TargetEspModule.Cls_479();
     }
 }

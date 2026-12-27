@@ -4,20 +4,8 @@ public final class Cls_645 {
     private Cls_645() {
     }
 
-    private static boolean id_9761() {
-        return HUDModule.id_1884();
-    }
-
-    private static boolean id_9763() {
-        return Cls_834.id_0025();
-    }
-
     public static boolean id_9764() {
-        return id_9761();
-    }
-
-    private static HUDModule id_7989() {
-        return HUDModule.id_1874();
+        return HUDModule.id_1884();
     }
 
     public static float id_9765() {
@@ -41,7 +29,7 @@ public final class Cls_645 {
     }
 
     public static float id_9768() {
-        return id_7989() != null
+        return HUDModule.id_1874() != null
             ? HUDModule.id_1874().id_0432.id_1840() * 100.0F
             : 20.0F;
     }
@@ -55,14 +43,10 @@ public final class Cls_645 {
     }
 
     public static float id_0985() {
-        if (id_9763()) {
+        if (Cls_834.id_0025()) {
             throw null;
         } else {
             return HUDModule.id_1874() != null ? HUDModule.id_1874().LogoutSpotModule.id_1840() : 0.5F;
         }
-    }
-
-    private static String[] omydx7n3fo4jyg(String var0) {
-        return var0.split("\u0004\u001c", -1);
     }
 }

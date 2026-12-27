@@ -49,14 +49,10 @@ public final class Cls_191 {
         return this.id_3661;
     }
 
-    private static String id_3672(String var0, int var1, int var2, int var3) {
-        return Cls_145(var0, var1, var2, var3);
-    }
-
     public static Cls_191 id_3673(DataInput var0) throws IOException {
         int var1 = var0.readInt();
         int var2 = var0.readInt();
-        if (var1 == 22 && var2 == (id_3674(-183399621) ^ -590247753)) {
+        if (var1 == 22 && var2 == (Integer.reverse(-183399621) ^ -590247753)) {
             float[] var3 = id_3675(var0, 22);
             float[] var4 = id_3676(var0, 22);
             float[] var5 = Cls_548(var0, 528);
@@ -82,7 +78,7 @@ public final class Cls_191 {
                     Cls_145(
                             "頦堊᠗\ud817預堕᠑\ud845頫堀᠐\ud817頊塅",
                             -2056465939,
-                            id_3678(-2033564804, 12),
+                            Integer.rotateLeft(-2033564804, 12),
                             1126409699
                         )
                         .concat("model metadata")
@@ -109,10 +105,6 @@ public final class Cls_191 {
         var1.writeFloat(this.id_3665);
     }
 
-    private static float[] id_3682(Cls_505 var0) {
-        return var0.id_3683();
-    }
-
     private static float[] Cls_548(DataInput var0, int var1) {
         try { return id_3675(var0, var1); } catch (IOException e) { throw new RuntimeException(e); }
     }
@@ -123,7 +115,7 @@ public final class Cls_191 {
 
     private static void id_3684(int[] var0, int var1, SplittableRandom var2) {
         if (!Cls_834.id_0021()) {
-            id_3685();
+            Cls_834.id_0022();
         }
 
         for (int var3 = var1 - 1; var3 > 0; var3--) {
@@ -138,10 +130,6 @@ public final class Cls_191 {
         try { id_3680(var0, var1); } catch (IOException e) { throw new RuntimeException(e); }
     }
 
-    private static String[] ljh82ul8l73t81(String var0) {
-        return var0.split("\u0001\u000f", -1);
-    }
-
     private static void id_3680(DataOutput var0, float[] var1) throws IOException {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -152,23 +140,6 @@ public final class Cls_191 {
         for (float var5 : var1) {
             var0.writeFloat(var5);
         }
-    }
-
-    private static float id_3686(
-        List var0,
-        int[] var1,
-        int var2,
-        int var3,
-        float[] var4,
-        float[] var5,
-        float[] var6,
-        float[] var7,
-        float[] var8,
-        float[] var9,
-        float[] var10,
-        float[] var11
-    ) {
-        return id_3550(var0, var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);
     }
 
     private static float[] id_3347(DataInput var0, int var1) {
@@ -197,96 +168,12 @@ public final class Cls_191 {
         return Math.max(var1, Math.min(var2, var0));
     }
 
-    private static int id_3688(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_3689(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String id_3690(String var0, int var1, int var2, int var3) {
-        return Cls_145(var0, var1, var2, var3);
-    }
-
-    private static int id_3678(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static void id_3692(float[] var0, float[] var1, id_3693 var2, int var3, float var4, long var5, float var7) {
-        id_3694(var0, var1, var2, var3, var4, var5, var7);
-    }
-
-    private static void id_3685() {
-        Cls_834.id_0022();
-    }
-
-    private static void id_2721(Object var0, int var1, Object var2, int var3, int var4) {
-        System.arraycopy(var0, var1, var2, var3, var4);
-    }
-
     private static float[] id_3677(DataInput var0, int var1) {
         try { return id_3675(var0, var1); } catch (IOException e) { throw new RuntimeException(e); }
     }
 
-    private static int id_2298(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_3674(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_3695(int[] var0, int var1, SplittableRandom var2) {
-        id_3684(var0, var1, var2);
-    }
-
-    private static String id_3696(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static void id_3697(Object var0, int var1, Object var2, int var3, int var4) {
-        System.arraycopy(var0, var1, var2, var3, var4);
-    }
-
-    private static float id_3698(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static void id_3699(float[] var0, float[] var1, id_3693 var2, int var3, float var4, long var5, float var7) {
-        id_3694(var0, var1, var2, var3, var4, var5, var7);
-    }
-
     private static float[] id_3676(DataInput var0, int var1) {
         try { return id_3675(var0, var1); } catch (IOException e) { throw new RuntimeException(e); }
-    }
-
-    private static String id_3701(String var0, int var1, int var2, int var3) {
-        return Cls_145(var0, var1, var2, var3);
-    }
-
-    private static int id_3702(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static int id_3703(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static void id_3704() {
-        id_3705();
-    }
-
-    private static int Cls_036(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_3706(int var0, int var1) {
-        return Math.min(var0, var1);
-    }
-
-    private static boolean id_3707(float var0) {
-        return Float.isFinite(var0);
     }
 
     private static void id_3141(DataOutput var0, float[] var1) {
@@ -304,9 +191,9 @@ public final class Cls_191 {
             if (var2.length >= 24) {
                 if (!(var3.length < 2)) {
                     var4 = 0;
-                    while (!(var4 >= id_3702(100663296, 10))) {
+                    while (!(var4 >= Integer.rotateLeft(100663296, 10))) {
                         var5 = this.CustomFogModule[var4];
-                        var6 = var4 * id_2298(1476395008, 6);
+                        var6 = var4 * Integer.rotateLeft(1476395008, 6);
                         var7 = 0;
                         while (!(var7 >= 22)) {
                             var8 = (var1[var7] - this.id_3657[var7]) * this.id_3658[var7];
@@ -339,7 +226,7 @@ public final class Cls_191 {
     public static Cls_191 id_3710(List var0, id_1256 var1) {
         if (var0.size() < (96)) {
             throw new IllegalArgumentException(
-                id_3689("Not enough", Cls_145("ཪ伄輯켿༸伥轪켹༫伧輺켦༯伹", id_3703(844677638) ^ 180755987, 571419354, 168667314))
+                "Not enough".concat(Cls_145("ཪ伄輯켿༸伥轪켹༫伧輺켦༯伹", Integer.reverse(844677638) ^ 180755987, 571419354, 168667314))
             );
         }
 
@@ -378,20 +265,20 @@ public final class Cls_191 {
         float[] var25 = (float[])var10.clone();
         float[] var26 = (float[])var11.clone();
         float[] var27 = (float[])var12.clone();
-        float var28 = id_3698(2139095040);
+        float var28 = Float.intBitsToFloat(2139095040);
         int var29 = 0;
         int var30 = 0;
         long var31 = 0L;
 
         for (int var33 = 1; var33 <= (50); var33++) {
-            id_3704();
-            id_3695(var3, var6, var2);
+            id_3705();
+            id_3684(var3, var6, var2);
             float var34 = 0.0035F
                 * (float)Math.pow(0.975, var33 - 1);
 
             for (byte var35 = 0; var35 < var6; var35 += 64) {
                 id_3705();
-                int var36 = id_3706(var6, var35 + 1891804985 + -1891804921);
+                int var36 = Math.min(var6, var35 + 1891804985 + -1891804921);
                 int var37 = var36 - var35;
                 Arrays.fill(var17, 0.0F);
                 Arrays.fill(var18, 0.0F);
@@ -400,13 +287,13 @@ public final class Cls_191 {
 
                 for (int var38 = var35; var38 < var36; var38++) {
                     Cls_505 var39 = (Cls_505)var0.get(var3[var38]);
-                    id_3714(id_3682(var39), var7, var8, var9, var10, var11, var12, var21, var22);
+                    id_3714(var39.id_3683(), var7, var8, var9, var10, var11, var12, var21, var22);
                     float var40 = var39.id_3715();
                     float var41 = var39.id_3716();
                     float var42 = 2.0F * (var22[0] - var40) * (1.0F - var22[0] * var22[0]);
                     float var43 = 2.0F * (var22[1] - var41) * (1.0F - var22[1] * var22[1]);
 
-                    for (int var44 = 0; var44 < (id_3688(-286357728) ^ 81885039); var44++) {
+                    for (int var44 = 0; var44 < (Integer.reverse(-286357728) ^ 81885039); var44++) {
                         var19[var44] += var42 * var21[var44];
                         var19[24 + var44] = var19[24 + var44] + var43 * var21[var44];
                         float var45 = var42 * var11[var44] + var43 * var11[24 + var44];
@@ -431,17 +318,17 @@ public final class Cls_191 {
 
                 id_3694(var9, var17, var13, var37, var34, ++var31, 1.0E-5F);
                 id_3694(var10, var18, var14, var37, var34, var31, 0.0F);
-                id_3692(var11, var19, var15, var37, var34, var31, 1.0E-5F);
-                id_3699(var12, var20, var16, var37, var34, var31, 0.0F);
+                id_3694(var11, var19, var15, var37, var34, var31, 1.0E-5F);
+                id_3694(var12, var20, var16, var37, var34, var31, 0.0F);
             }
 
-            float var53 = id_3686(var0, var3, var6, var5, var7, var8, var9, var10, var11, var12, var21, var22);
+            float var53 = id_3550(var0, var3, var6, var5, var7, var8, var9, var10, var11, var12, var21, var22);
             var1.onProgress(var33, var53);
             if (var53 + 1.0E-5F < var28) {
                 var28 = var53;
                 var29 = var33;
-                id_3697(var9, 0, var24, 0, var9.length);
-                id_2721(var10, 0, var25, 0, var10.length);
+                System.arraycopy(var9, 0, var24, 0, var9.length);
+                System.arraycopy(var10, 0, var25, 0, var10.length);
                 System.arraycopy(var11, 0, var26, 0, var11.length);
                 System.arraycopy(var12, 0, var27, 0, var12.length);
                 var30 = 0;
@@ -641,14 +528,14 @@ public final class Cls_191 {
 
         int var2 = var0.readInt();
         if (var2 != var1) {
-            throw new IOException(id_3696("Corrupt Neur", Cls_145("쁲耽䁪x쁴聺䁵i쀽聼䁯o쁼聤", Cls_036(-86733162) ^ 1649042088, -1118449502, -808518436)));
+            throw new IOException("Corrupt Neur".concat(Cls_145("쁲耽䁪x쁴聺䁵i쀽聼䁯o쁼聤", Integer.reverse(-86733162) ^ 1649042088, -1118449502, -808518436)));
         }
 
         float[] var3 = new float[var2];
 
         for (int var4 = 0; var4 < var2; var4++) {
             var3[var4] = var0.readFloat();
-            if (!id_3707(var3[var4])) {
+            if (!Float.isFinite(var3[var4])) {
                 throw new IOException("Non-finite value in Neuro model");
             }
         }

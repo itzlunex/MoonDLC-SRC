@@ -204,27 +204,19 @@ public class TrailsModule extends ModuleBase {
         }
     }
 
-    private static void id_0633() {
-        Cls_834.id_0022();
-    }
-
     private boolean id_0634(Entity var1) {
-        if (id_0635()) {
+        if (Cls_834.id_0025()) {
             throw null;
-        } else if (!(var1 instanceof PlayerEntity var2 && id_0636(var1) && !var1.isInvisible())) {
+        } else if (!(var1 instanceof PlayerEntity var2 && var1.isAlive() && !var1.isInvisible())) {
             return false;
         } else {
             if (var1 == mc.player) {
-                return id_0637(this.id_0560);
+                return this.id_0560.id_0179();
             }
 
             boolean var3 = Moondlc.getInstance().getFriendManager().id_0177(var2.getName().getString());
-            return var3 ? this.id_0561.id_0179() : id_0638(this.id_0563);
+            return var3 ? this.id_0561.id_0179() : this.id_0563.id_0179();
         }
-    }
-
-    private static String id_0639(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
     }
 
     private boolean id_0610() {
@@ -235,17 +227,13 @@ public class TrailsModule extends ModuleBase {
         }
     }
 
-    private static int id_0642(int var0) {
-        return Integer.reverse(var0);
-    }
-
     private void id_0643() {
         int var1 = 0;
         int var2 = 0;
 
         block1: {
-            var1 = id_0645(mc).getFramebufferWidth();
-            var2 = id_0646(mc).getFramebufferHeight();
+            var1 = mc.getWindow().getFramebufferWidth();
+            var2 = mc.getWindow().getFramebufferHeight();
             if (this.id_0621 == null) {
                 this.id_0621 = new SimpleFramebuffer(var1, var2, false);
             } else {
@@ -255,7 +243,7 @@ public class TrailsModule extends ModuleBase {
                     }
                 }
 
-                id_0644(this.id_0621, var1, var2);
+                this.id_0621.resize(var1, var2);
             }
         }
     }
@@ -499,8 +487,8 @@ public class TrailsModule extends ModuleBase {
                 var11 = var1.getBoundingBox().minY;
             }
 
-            var13 = var11 - id_0672(var1) + var5;
-            var15 = id_0673(var1) + var13 + this.id_0670(0.0F, 0.05F);
+            var13 = var11 - var1.getY() + var5;
+            var15 = var1.getY() + var13 + this.id_0670(0.0F, 0.05F);
             String var17 = (String)var2.get(this.Cls_818.nextInt(var2.size()));
             this.id_0617.add(new Cls_577(var7, var15, var9, this.id_0617.size(), var17));
             var6++;
@@ -588,14 +576,14 @@ public class TrailsModule extends ModuleBase {
         Cls_349 var3 = null;
 
         if (!Cls_834.id_0021()) {
-            id_0633();
+            Cls_834.id_0022();
         }
 
-        if (id_0687(this.id_0569) != this.id_0571) {
+        if (this.id_0569.id_0343() != this.id_0571) {
             if (this.id_0569.id_0343() == this.id_0572) {
                 var3 = this.id_0573.id_0337();
             } else {
-                Cls_349 var12 = id_0688();
+                Cls_349 var12 = Cls_312.AutoToolModule();
                 var3 = var12;
             }
         } else {
@@ -647,7 +635,7 @@ public class TrailsModule extends ModuleBase {
         if ("Star".equals(var1)) return this.id_0612;
         if ("Spark".equals(var1)) return this.id_0613;
         if ("Bloom".equals(var1)) return this.id_0038;
-        if (id_0692("㳱릍K阒῀\ude8b兙줒䋟", 1499063495, id_0693(1324038316, 4), -809919811).equals(var1)) return this.id_0614;
+        if (id_0641("㳱릍K阒῀\ude8b兙줒䋟", 1499063495, Integer.rotateLeft(1324038316, 4), -809919811).equals(var1)) return this.id_0614;
         if ("Heart".equals(var1)) return this.id_0615;
         if ("Rhombus".equals(var1)) return this.id_0616;
         return this.id_0611;
@@ -689,7 +677,7 @@ public class TrailsModule extends ModuleBase {
     }
 
     private void Cls_545() {
-        id_0695(this);
+        this.id_0643();
         this.id_0696();
     }
 
@@ -963,7 +951,7 @@ public class TrailsModule extends ModuleBase {
     private void id_0696() {
         Framebuffer var1 = mc.getFramebuffer();
         this.id_0621.beginWrite(false);
-        id_0705(36008, var1.fbo);
+        GL30.glBindFramebuffer(36008, var1.fbo);
         GL30.glBlitFramebuffer(
             0, 0, var1.textureWidth, var1.textureHeight, 0, 0, this.id_0621.textureWidth, this.id_0621.textureHeight, 16384, 9729
         );
@@ -988,7 +976,7 @@ public class TrailsModule extends ModuleBase {
             this.id_0619.add("Bloom");
         }
 
-        if (id_0706(this.id_0581)) {
+        if (this.id_0581.id_0525()) {
             this.id_0619.add("Snowflake");
         }
 
@@ -1016,14 +1004,11 @@ public class TrailsModule extends ModuleBase {
         }
 
         if (var1 == Cls_240.id_0651 || var1 == Cls_240.id_0653) {
-            ShaderProgram var2 = id_0707();
+            ShaderProgram var2 = RenderSystem.getShader();
             if (var2 != null
-                && var2.getUniform(id_0708("ዙ颴⁰뜲\u31ec쮐䕰\udc20員\ue2aa穰\uf13c", 1750423427, -1262095273, id_0709(2039591732) ^ 2016970928))
+                && var2.getUniform(id_0641("ዙ颴⁰뜲\u31ec쮐䕰\udc20員\ue2aa穰\uf13c", 1750423427, -1262095273, Integer.reverse(2039591732) ^ 2016970928))
                     != null) {
-                id_0710(
-                    var2.getUniform(id_0641("䲠웍簉\ueb4b掕駩ᄉ衙", 554946017, -1964278639, id_0642(-1208229888) ^ 1425202883).concat("city")),
-                    this.id_0609.id_0175()
-                );
+                var2.getUniform(id_0641("䲠웍簉\ueb4b掕駩ᄉ衙", 554946017, -1964278639, Integer.reverse(-1208229888) ^ 1425202883).concat("city")).set(this.id_0609.id_0175());
             }
         }
     }
@@ -1032,9 +1017,9 @@ public class TrailsModule extends ModuleBase {
         double var6 = var5 * var5;
         double var8 = var6 * var5;
         long var10 = var2.id_0631 + Math.round((float)(var3.id_0631 - var2.id_0631) * var5);
-        float var12 = id_0712(var5, var2.id_0713, var3.id_0713);
+        float var12 = MathHelper.lerp(var5, var2.id_0713, var3.id_0713);
         return new Cls_438(
-            id_0714(this, var1.id_0659, var2.id_0659, var3.id_0659, var4.id_0659, var5, var6, var8),
+            this.id_0715(var1.id_0659, var2.id_0659, var3.id_0659, var4.id_0659, var5, var6, var8),
             this.id_0715(var1.id_0587, var2.id_0587, var3.id_0587, var4.id_0587, var5, var6, var8),
             this.id_0715(var1.id_0660, var2.id_0660, var3.id_0660, var4.id_0660, var5, var6, var8),
             var12,
@@ -1182,10 +1167,6 @@ public class TrailsModule extends ModuleBase {
         return !this.id_0559.id_0179();
     }
 
-    private static String[] ra64srz2r83mi6(String var0) {
-        return var0.split("\u0005\u001c", -1);
-    }
-
     private Cls_349 id_0717(Cls_349 var1, Cls_663 var2, int var3, Cls_438 var4, long var5) {
         return switch (var2.ordinal()) {
             case 1 -> {
@@ -1216,85 +1197,8 @@ public class TrailsModule extends ModuleBase {
             && !Float.isNaN(var1.y);
     }
 
-    private static String id_0718(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static double id_0714(TrailsModule var0, double var1, double var3, double var5, double var7, float var9, double var10, double var12) {
-        return var0.id_0715(var1, var3, var5, var7, var9, var10, var12);
-    }
-
-    private static boolean id_0637(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static Window id_0646(MinecraftClient var0) {
-        return var0.getWindow();
-    }
-
-    private static void id_0710(GlUniform var0, float var1) {
-        var0.set(var1);
-    }
-
-    private static String id_0719(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static double id_0673(PlayerEntity var0) {
-        return var0.getY();
-    }
-
-    private static Cls_743 id_0687(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
-    private static int id_0709(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static boolean id_0638(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static String id_0720(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static float id_0712(float var0, float var1, float var2) {
-        return MathHelper.lerp(var0, var1, var2);
-    }
-
-    private static String[] id_0663(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_0706(Cls_658 var0) {
-        return var0.id_0525();
-    }
-
     public static TrailsModule id_0721() {
         return ToggleSoundsModule;
-    }
-
-    private static Window id_0645(MinecraftClient var0) {
-        return var0.getWindow();
-    }
-
-    private static ShaderProgram id_0707() {
-        return RenderSystem.getShader();
-    }
-
-    private static String id_0708(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
     }
 
     private float id_0670(float var1, float var2) {
@@ -1342,38 +1246,6 @@ public class TrailsModule extends ModuleBase {
         return !Double.isNaN(var1) && Math.abs(var0.getBoundingBox().minY - var1) <= 0.35;
     }
 
-    private static String id_0722(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static String id_0515(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static double id_0672(PlayerEntity var0) {
-        return var0.getY();
-    }
-
-    private static void id_0705(int var0, int var1) {
-        GL30.glBindFramebuffer(var0, var1);
-    }
-
-    private static Cls_349 id_0688() {
-        return Cls_312.AutoToolModule();
-    }
-
-    private static String id_0692(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static String Cls_230(String var0, int var1, int var2, int var3) {
-        return id_0641(var0, var1, var2, var3);
-    }
-
-    private static int id_0693(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     private static String id_0641(String var0, int var1, int var2, int var3) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -1386,21 +1258,5 @@ public class TrailsModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static boolean id_0635() {
-        return Cls_834.id_0025();
-    }
-
-    private static boolean id_0636(Entity var0) {
-        return var0.isAlive();
-    }
-
-    private static void id_0644(Framebuffer var0, int var1, int var2) {
-        var0.resize(var1, var2);
-    }
-
-    private static void id_0695(TrailsModule var0) {
-        var0.id_0643();
     }
 }

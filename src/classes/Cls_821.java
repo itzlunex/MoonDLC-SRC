@@ -15,20 +15,6 @@ public class Cls_821 implements Cls_412 {
         Moondlc.getInstance().getEventManager().id_3618(this);
     }
 
-    private static String id_3456(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 461725135 ^ var2 - var5) + id_9941, 15) ^ id_11607 + var5 * -1953464359);
-        }
-
-        return new String(var4);
-    }
-
     private void id_3029(Cls_024 var1) {
         if (this.id_8646) {
             if (!this.id_7300) {
@@ -49,9 +35,5 @@ public class Cls_821 implements Cls_412 {
     private void id_11605(Cls_063 var1) {
         this.id_8646 = true;
         this.id_7300 = false;
-    }
-
-    private static String[] q3phssney(String var0) {
-        return var0.split("\u0003\u001a", -1);
     }
 }

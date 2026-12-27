@@ -66,7 +66,7 @@ public class LogoutSpotModule extends ModuleBase {
 
     private void id_5014(BufferBuilder var1, Matrix4f var2, float var3, float var4, float var5, float var6, float var7, float var8, int var9) {
         var1.vertex(var2, var3, var4, var5).color(var9);
-        TotemParticleModule(var1, var2, var6, var7, var8).color(var9);
+        var1.vertex(var2, var6, var7, var8).color(var9);
     }
 
     private void id_1425(MatrixStack var1, Cls_051 var2, float var3) {
@@ -197,67 +197,20 @@ public class LogoutSpotModule extends ModuleBase {
 
     private Color id_5015(Color var1, int var2) {
         if (!Cls_834.id_0021()) {
-            id_5025();
+            Cls_834.id_0022();
         }
 
         return new Color(var1.getRed(), var1.getGreen(), var1.getBlue(), Math.max(0, Math.min(255, var2)));
     }
 
-    private static Text id_5026(PlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static VertexConsumer TotemParticleModule(BufferBuilder var0, Matrix4f var1, float var2, float var3, float var4) {
-        return var0.vertex(var1, var2, var3, var4);
-    }
-
-    private static String[] hb65bulr0(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_1310(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
     private Cls_661 id_5020(PlayerEntity var1) {
         return new Cls_661(
-            id_5027(var1),
-            id_5026(var1).getString(),
-            id_5028(var1),
+            var1.getUuid(),
+            var1.getName().getString(),
+            var1.getPos(),
             var1.getWidth(),
             var1.getHeight(),
-            id_1310(Moondlc.getInstance().getFriendManager(), var1.getName().getString())
+            Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString())
         );
-    }
-
-    private static void id_5025() {
-        Cls_834.id_0022();
-    }
-
-    private static Vec3d id_5028(PlayerEntity var0) {
-        return var0.getPos();
-    }
-
-    private static String id_5029(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1169942132 ^ var2 ^ var5 * 1848261651 ^ id_5011, 18) ^ id_5012);
-        }
-
-        return new String(var4);
-    }
-
-    private static UUID id_5027(PlayerEntity var0) {
-        return var0.getUuid();
     }
 }

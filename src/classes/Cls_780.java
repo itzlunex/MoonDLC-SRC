@@ -242,10 +242,6 @@ public final class Cls_780 {
         queueBox(var3, var4, injectAlpha(var5, (int)(var5.getAlpha() * var8)), var6, injectAlpha(var7, (int)(var7.getAlpha() * var8)));
     }
 
-    private static String[] xthmnxlnz(String var0) {
-        return var0.split("\u0004\u001d", -1);
-    }
-
     private static void queueBox(Box var0, Cls_489 var1, Color var2, int var3, Color var4) {
         if (var1 == Cls_489.id_8177 || var1 == Cls_489.id_8334) {
             Cls_058.id_1199

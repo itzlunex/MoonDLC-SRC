@@ -21,10 +21,6 @@ public final class Cls_591 {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
     }
 
-    private static String[] rfirduhnjk0y(String var0) {
-        return var0.split("\u0007\u0017", -1);
-    }
-
     public static void id_2323(Cls_701 var0, String var1, float var2, int var3, Matrix4f var4, float var5, float var6, float var7, boolean var8, float var9, float var10) {
         float var11 = var0.id_2008(var1, var2) * 2.0F;
         id_2322(var0, var1, var2, var3, var4, var5, var6, var7, var8, var9, var10, var11);

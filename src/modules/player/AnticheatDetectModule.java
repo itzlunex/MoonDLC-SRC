@@ -38,26 +38,18 @@ public class AnticheatDetectModule extends ModuleBase {
 
     @Override
     public void nt() {
-        if (id_10397()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         this.id_10398();
         this.id_10393 = mc.player != null && mc.world != null;
-        id_10399(this);
+        this.id_2587();
     }
 
     @Override
     public void nc() {
-        id_0008(this);
-    }
-
-    private static String id_6060(String var0, String var1) {
-        return var0.concat(var1);
-    }
-
-    private static String[] id_2923(String var0) {
-        return var0.split("\u0004\u0018", -1);
+        this.id_10398();
     }
 
     private void id_9208(String var1, int var2) {
@@ -139,26 +131,22 @@ public class AnticheatDetectModule extends ModuleBase {
             throw null;
         }
 
-        String var1 = id_7936(mc) != null ? this.id_10404(mc.getCurrentServerEntry().address) : "";
+        String var1 = mc.getCurrentServerEntry() != null ? this.id_10404(mc.getCurrentServerEntry().address) : "";
         if (!var1.isEmpty()) {
             if (var1.contains("hypixel")) {
                 this.id_9208("Watchdog", 90);
-            } else if (!var1.contains("grim") && !id_10405(var1, "grimac")) {
-                if (var1.contains(id_10406("ꮄ剬竌ʬष㆓", Cls_585(203800196) ^ -1700087103, 1674122400, 576007226))) {
+            } else if (!var1.contains("grim") && !var1.contains("grimac")) {
+                if (var1.contains(id_10406("ꮄ剬竌ʬष㆓", Integer.reverse(203800196) ^ -1700087103, 1674122400, 576007226))) {
                     this.id_9208("Vulcan", 85);
-                } else if (id_0002(var1, "matrix")) {
-                    id_10407(this, "Matrix", 85);
-                } else if (var1.contains(id_10406("䛇伳ញ翫②", -1951963743, id_6581(-55484776, 4), 576007226))) {
-                    id_10408(this, "Polar", 80);
+                } else if (var1.contains("matrix")) {
+                    this.id_9208("Matrix", 85);
+                } else if (var1.contains(id_10406("䛇伳ញ翫②", -1951963743, Integer.rotateLeft(-55484776, 4), 576007226))) {
+                    this.id_9208("Polar", 80);
                 }
             } else {
                 this.id_9208("Grim", 85);
             }
         }
-    }
-
-    private static float id_8369(Cls_366 var0) {
-        return var0.id_0175();
     }
 
     private boolean id_5012(int var1, int var2, int var3) {
@@ -169,18 +157,14 @@ public class AnticheatDetectModule extends ModuleBase {
         }
     }
 
-    private static boolean id_1280(String var0) {
-        return var0.isEmpty();
-    }
-
     private void id_10409(String var1) {
-        if (!id_7099()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         String var2 = this.id_10404(var1);
-        if (!id_1280(var2)) {
-            if (var2.contains("grimac") || id_10410(var2, id_6060("grim anti", "cheat")) || id_10411(var2, "[grim")) {
+        if (!var2.isEmpty()) {
+            if (var2.contains("grimac") || var2.contains("grim anti".concat("cheat")) || var2.contains("[grim")) {
                 this.id_9208("Grim", 95);
             } else if (var2.contains("vulcan")) {
                 this.id_9208("Vulcan", 95);
@@ -188,20 +172,20 @@ public class AnticheatDetectModule extends ModuleBase {
                 this.id_9208(
                     id_10406(
                         "ᖀే⓫㲂뜀⾺",
-                        id_10412(-939772623, 2),
+                        Integer.rotateLeft(-939772623, 2),
                         1443327276,
                         -20913231
                     ),
                     95
                 );
-            } else if (id_10298(var2, "polar")) {
+            } else if (var2.contains("polar")) {
                 this.id_9208(
-                    id_10406("甠賴ꑎ尬ឦ", -1509044947, 324715730, id_10413(-654352271, 9)),
+                    id_10406("甠賴ꑎ尬ឦ", -1509044947, 324715730, Integer.rotateLeft(-654352271, 9)),
                     90
                 );
             } else if (var2.contains("karhu")) {
-                Cls_506(this, "Karhu", 90);
-            } else if (id_0188(var2, "intave")) {
+                this.id_9208("Karhu", 90);
+            } else if (var2.contains("intave")) {
                 this.id_9208("Intave", 90);
             } else if (var2.contains("watchdog")) {
                 this.id_9208("Watchdog", 90);
@@ -213,22 +197,6 @@ public class AnticheatDetectModule extends ModuleBase {
                 this.id_9208("NoCheatPlus", 80);
             }
         }
-    }
-
-    private static int id_10414(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static int id_6581(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_7099() {
-        return Cls_834.id_0021();
-    }
-
-    private static String[] mg2t9oy22gf(String var0) {
-        return var0.split("\b\u0012", -1);
     }
 
     private void id_10394(Cls_261 var1) {
@@ -259,8 +227,8 @@ public class AnticheatDetectModule extends ModuleBase {
     }
 
     private void Cls_792(int var1) {
-        this.id_10391.add(id_6224(var1));
-        int var2 = Math.round(id_8369(this.id_1298));
+        this.id_10391.add((Integer)var1);
+        int var2 = Math.round(this.id_1298.id_0175());
         if (this.id_10391.size() > var2) {
             this.id_10391.remove(0);
         }
@@ -268,7 +236,7 @@ public class AnticheatDetectModule extends ModuleBase {
         if (this.id_10391.size() >= Math.min(5, var2)) {
             Cls_164 var3 = this.id_5936();
             if (var3 != null) {
-                this.id_9208(id_10416(var3), var3.confidence());
+                this.id_9208(var3.name(), var3.confidence());
             }
         }
     }
@@ -281,7 +249,7 @@ public class AnticheatDetectModule extends ModuleBase {
         if (!this.id_10392.isEmpty()) {
             if (this.id_10392.contains("paper")
                 || this.id_10392.contains("purpur")
-                || id_10417(this.id_10392, id_10406("뱓떻洛պừᙛ", 1229409183, id_10414(1561706613) ^ -997725781, -1907945913))) {
+                || this.id_10392.contains(id_10406("뱓떻洛պừᙛ", 1229409183, Integer.reverse(1561706613) ^ -997725781, -1907945913))) {
                 this.id_9208("Server brand: " + this.id_10392, 25);
             }
 
@@ -353,46 +321,6 @@ public class AnticheatDetectModule extends ModuleBase {
         }
     }
 
-    private static void id_10399(AnticheatDetectModule var0) {
-        var0.id_2587();
-    }
-
-    private static boolean id_0188(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static String id_10418(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
-    private static void id_0008(AnticheatDetectModule var0) {
-        var0.id_10398();
-    }
-
-    private static String id_3563(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
-    private static String id_10419(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
-    private static int id_10412(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static boolean id_0002(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static int id_10413(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_1188(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
     private static String id_10406(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -401,69 +329,5 @@ public class AnticheatDetectModule extends ModuleBase {
         }
 
         return new String(var4);
-    }
-
-    private static void id_10408(AnticheatDetectModule var0, String var1, int var2) {
-        var0.id_9208(var1, var2);
-    }
-
-    private static ServerInfo id_7936(MinecraftClient var0) {
-        return var0.getCurrentServerEntry();
-    }
-
-    private static Integer id_6224(int var0) {
-        return var0;
-    }
-
-    private static String id_10420(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
-    private static boolean id_10410(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static int Cls_585(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static boolean id_10298(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static boolean id_10411(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static void Cls_506(AnticheatDetectModule var0, String var1, int var2) {
-        var0.id_9208(var1, var2);
-    }
-
-    private static void id_10407(AnticheatDetectModule var0, String var1, int var2) {
-        var0.id_9208(var1, var2);
-    }
-
-    private static boolean id_10397() {
-        return Cls_834.id_0025();
-    }
-
-    private static String id_10421(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
-    private static String id_10422(String var0, int var1, int var2, int var3) {
-        return id_10406(var0, var1, var2, var3);
-    }
-
-    private static boolean id_10417(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static String id_10416(Cls_164 var0) {
-        return var0.name();
-    }
-
-    private static boolean id_10405(String var0, CharSequence var1) {
-        return var0.contains(var1);
     }
 }

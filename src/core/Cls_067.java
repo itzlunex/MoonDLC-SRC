@@ -452,10 +452,6 @@ public class Cls_067 {
         return var1;
     }
 
-    private static String[] vb9t3mcl8v(String var0) {
-        return var0.split("\u0004\u0015", -1);
-    }
-
     public Cls_803 id_1412(String var1) {
         Path var2 = this.id_1388(var1);
         long var3 = this.id_1376(var2, System.currentTimeMillis());

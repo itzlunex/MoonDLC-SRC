@@ -17,7 +17,7 @@ public class Cls_400 implements Cls_288 {
             return;
         }
 
-        id_6984();
+        Cls_834.id_0022();
         throw null;
     }
 
@@ -56,17 +56,5 @@ public class Cls_400 implements Cls_288 {
 
     private float id_6985(float var1, float var2) {
         return var1 + this.id_6979.nextFloat() * (var2 - var1);
-    }
-
-    private static String[] x9a9e4fbaiw(String var0) {
-        return var0.split("\u0001\u0011", -1);
-    }
-
-    private static void id_6984() {
-        Cls_834.id_0022();
-    }
-
-    private static String[] id_6987(String var0) {
-        return var0.split("\u0001\u001c", -1);
     }
 }

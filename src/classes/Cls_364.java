@@ -10,19 +10,11 @@ public final class Cls_364 {
     private final List<Cls_513> Cls_243 = new ArrayList<>();
     private final Map Cls_786 = new IdentityHashMap();
 
-    private static void id_6388(Cls_513 var0) {
-        var0.refreshAnimations();
-    }
-
-    private static Moondlc id_6389() {
-        return Moondlc.getInstance();
-    }
-
     public List<Cls_513> id_6390() {
         this.Cls_614();
 
         for (Cls_513 var2 : this.Cls_243) {
-            id_6388(var2);
+            var2.refreshAnimations();
         }
 
         return this.Cls_243;
@@ -33,7 +25,7 @@ public final class Cls_364 {
     }
 
     public void Cls_614() {
-        List<IModule> var1 = id_6389().getModuleManager().id_1400();
+        List<IModule> var1 = Moondlc.getInstance().getModuleManager().id_1400();
         boolean var2 = false;
 
         for (IModule var4 : var1) {
@@ -64,18 +56,5 @@ public final class Cls_364 {
                 var1.id_2465.id_5862(0.0F);
             }
         }
-    }
-
-    private static String[] id_6393(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 }

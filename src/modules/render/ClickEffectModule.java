@@ -79,10 +79,6 @@ public class ClickEffectModule extends ModuleBase {
         return this.id_10839.id_0179();
     }
 
-    private static float id_5253(Cls_349 var0) {
-        return var0.id_0352();
-    }
-
     private boolean id_10837() {
         if (Cls_834.id_0025()) {
             throw null;
@@ -91,25 +87,8 @@ public class ClickEffectModule extends ModuleBase {
         }
     }
 
-    private static Cls_349 id_10847(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static String[] ghg2j4oh7m(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private int id_10848(int var1) {
-        if (id_10601()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -121,15 +100,15 @@ public class ClickEffectModule extends ModuleBase {
             (
                     Math.sin(
                             var1 * 0.02
-                                + id_10849() * 0.002
+                                + System.currentTimeMillis() * 0.002
                         )
                         + 1.0
                 )
                 / 2.0
         );
-        int var3 = (int)(this.id_10840.id_0337().id_0349() * (1.0F - var2) + Cls_706(this.id_10841).id_0349() * var2);
-        int var4 = (int)(id_10847(this.id_10840).id_0325() * (1.0F - var2) + this.id_10841.id_0337().id_0325() * var2);
-        int var5 = (int)(id_3852(this.id_10840).id_0352() * (1.0F - var2) + id_5253(this.id_10841.id_0337()) * var2);
+        int var3 = (int)(this.id_10840.id_0337().id_0349() * (1.0F - var2) + this.id_10841.id_0337().id_0349() * var2);
+        int var4 = (int)(this.id_10840.id_0337().id_0325() * (1.0F - var2) + this.id_10841.id_0337().id_0325() * var2);
+        int var5 = (int)(this.id_10840.id_0337().id_0352() * (1.0F - var2) + this.id_10841.id_0337().id_0352() * var2);
         return new Color(var3, var4, var5).getRGB();
     }
 
@@ -196,20 +175,6 @@ public class ClickEffectModule extends ModuleBase {
         this.id_10843 = var2;
     }
 
-    private static String id_10852(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1596470617 ^ var2 - var5) + Cls_755, 25) ^ id_10845 + var5 * -1997807945);
-        }
-
-        return new String(var4);
-    }
-
     private boolean id_10842() {
         return this.id_10839.id_0179();
     }
@@ -231,25 +196,5 @@ public class ClickEffectModule extends ModuleBase {
         }
 
         return var0 - var3.id_9107 > var2;
-    }
-
-    private static boolean id_10601() {
-        return Cls_834.id_0025();
-    }
-
-    private static long id_10849() {
-        return System.currentTimeMillis();
-    }
-
-    private static Cls_349 Cls_706(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static Cls_349 id_3852(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
-    private static String[] id_5152(String var0) {
-        return var0.split("\u0005\u000e", -1);
     }
 }

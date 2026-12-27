@@ -42,7 +42,7 @@ public class Cls_335 implements Cls_595 {
 
         if (!Cls_834.id_0025()) {
             if (var2) {
-                var3 = this.id_6016.id_4394(var1, id_6023(id_6024(mc.player)));
+                var3 = this.id_6016.id_4394(var1, Cls_449.id_6030(mc.player.getRotationClient()));
             } else {
                 var3 = this.id_6016.id_4398(var1, this.id_6014, this.id_6015, this.id_0792);
             }
@@ -77,14 +77,6 @@ public class Cls_335 implements Cls_595 {
 
     public boolean id_6029() {
         return this.id_6019;
-    }
-
-    private static Vec2f id_6024(ClientPlayerEntity var0) {
-        return var0.getRotationClient();
-    }
-
-    private static Cls_356 id_6023(Vec2f var0) {
-        return Cls_449.id_6030(var0);
     }
 
     public float id_6031() {

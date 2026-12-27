@@ -36,8 +36,4 @@ public enum Cls_123 {
         var3[13] = id_2617;
         return var3;
     }
-
-    private static Enum w4kojkwrhxhaw(Class var0, String var1) {
-        return Enum.valueOf(var0, var1);
-    }
 }

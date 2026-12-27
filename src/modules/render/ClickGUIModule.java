@@ -20,8 +20,4 @@ public class ClickGUIModule extends ModuleBase {
     public static ClickGUIModule id_9408() {
         return id_9407;
     }
-
-    private static String[] mxtuxz0ri9m(String var0) {
-        return var0.split("\u0006\u0018", -1);
-    }
 }

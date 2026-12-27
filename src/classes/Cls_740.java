@@ -60,10 +60,6 @@ public class Cls_740 {
         }
     }
 
-    private static String[] jktswal8y(String var0) {
-        return var0.split("\u0005\u0016", -1);
-    }
-
     public boolean id_8559() {
         return this.id_9548;
     }

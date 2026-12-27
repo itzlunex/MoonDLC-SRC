@@ -16,10 +16,6 @@ public final class Cls_383 {
         this.id_6662 = var1;
     }
 
-    private static MinecraftClient id_6667() {
-        return MinecraftClient.getInstance();
-    }
-
     public int id_6670() {
         this.id_6671();
         int var6 = this.id_6663;
@@ -41,33 +37,20 @@ public final class Cls_383 {
             Cls_834.id_0022();
         }
 
-        id_6672(this);
+        this.id_6671();
         var1 = this.id_6664;
         return var1;
     }
 
-    private static String[] hglh5qn3z60wk(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void id_6671() {
-        if (id_6673()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
         if (this.id_6663 <= 0 || this.id_6664 <= 0) {
-            MinecraftClient var1 = id_6667();
+            MinecraftClient var1 = MinecraftClient.getInstance();
 
-            try (InputStream var2 = id_6674(var1).open(this.id_6662)) {
+            try (InputStream var2 = var1.getResourceManager().open(this.id_6662)) {
                 BufferedImage var3 = ImageIO.read(var2);
                 this.id_6663 = var3 != null ? var3.getWidth() : 32;
                 this.id_6664 = var3 != null ? var3.getHeight() : 32;
@@ -76,30 +59,5 @@ public final class Cls_383 {
                 this.id_6664 = 32;
             }
         }
-    }
-
-    private static String[] id_6676(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static boolean id_6673() {
-        return Cls_834.id_0025();
-    }
-
-    private static void id_6672(Cls_383 var0) {
-        var0.id_6671();
-    }
-
-    private static ResourceManager id_6674(MinecraftClient var0) {
-        return var0.getResourceManager();
     }
 }

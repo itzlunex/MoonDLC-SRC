@@ -16,8 +16,4 @@ public class Cls_183 extends Cls_733 {
             ChamsModule.id_3561.id_2120(var1, Color.WHITE, 0.0F);
         }
     }
-
-    private static String[] t2xj3f3wrk(String var0) {
-        return var0.split("\b\u0014", -1);
-    }
 }

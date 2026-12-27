@@ -16,7 +16,7 @@ public abstract class Cls_210 implements Cls_595, Cls_290 {
     }
 
     public Cls_356 id_4394(Cls_356 var1, Cls_356 var2) {
-        return id_4397(this, var1, var2, null, null);
+        return this.id_4398(var1, var2, null, null);
     }
 
     public Cls_356 id_3648(Cls_356 var1, Cls_356 var2, Vec3d var3) {
@@ -24,12 +24,4 @@ public abstract class Cls_210 implements Cls_595, Cls_290 {
     }
 
     public abstract Cls_356 id_4398(Cls_356 var1, Cls_356 var2, Vec3d var3, Entity var4);
-
-    private static Cls_356 id_4397(Cls_210 var0, Cls_356 var1, Cls_356 var2, Vec3d var3, Entity var4) {
-        return var0.id_4398(var1, var2, var3, var4);
-    }
-
-    private static String[] gw90nxb009l(String var0) {
-        return var0.split("\u0005\u0010", -1);
-    }
 }

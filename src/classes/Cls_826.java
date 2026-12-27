@@ -42,17 +42,4 @@ public class Cls_826 extends Cls_603 implements Cls_144 {
         this.id_11617.set(0.0F);
         this.id_8048.set(1.0F, 1.0F, 1.0F);
     }
-
-    private static String[] a458cz60u(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
 }

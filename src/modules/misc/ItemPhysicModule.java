@@ -13,47 +13,11 @@ public class ItemPhysicModule extends ModuleBase {
         id_4922 = this;
     }
 
-    private static String[] pfm85slasre46p(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public boolean id_3796() {
-        return id_4930(this.Cls_590);
+        return this.Cls_590.id_0328();
     }
 
     public static ItemPhysicModule id_4931() {
         return id_4922;
-    }
-
-    private static boolean id_4930(Cls_743 var0) {
-        return var0.id_0328();
-    }
-
-    private static String id_4933(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1232341119 ^ var2 - var5) + id_4926, 16) ^ id_4925 + var5 * -1590819469);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] id_4929(String var0) {
-        return var0.split("\u0005\u0018", -1);
     }
 }

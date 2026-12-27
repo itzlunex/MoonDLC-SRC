@@ -36,10 +36,6 @@ public class Cls_520 extends Cls_281 {
         return this;
     }
 
-    private static String[] n6n6boz10hj8jt(String var0) {
-        return var0.split("\u0003\u001c", -1);
-    }
-
     public boolean id_2326(String var1) {
         return ((String)this.id_4366).equals(var1);
     }

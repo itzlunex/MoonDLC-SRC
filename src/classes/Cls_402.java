@@ -41,12 +41,4 @@ public enum Cls_402 {
     public int getButtonIndex() {
         return this.id_6998;
     }
-
-    private static String[] hhsof2uzcx(String var0) {
-        return var0.split("\u0001\u000f", -1);
-    }
-
-    private static String[] u3skld3g(String var0) {
-        return var0.split("\u0002\u0012", -1);
-    }
 }

@@ -42,10 +42,6 @@ public class Cls_414 extends Cls_211 {
         return this.Cls_688;
     }
 
-    private static String[] snehx50wzzp9as(String var0) {
-        return var0.split("\u0002\u001e", -1);
-    }
-
     public void id_7058(boolean var1) {
         this.id_7055 = var1;
     }

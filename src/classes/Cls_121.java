@@ -34,10 +34,6 @@ public class Cls_121 {
         return Cls_148.id_2600(var0, () -> id_2601(var0));
     }
 
-    private static String[] bimg6hwur0(String var0) {
-        return var0.split("\u0001\u0012", -1);
-    }
-
     private static Cls_148 id_2601(String var0) {
         try {
             return Cls_148.id_2602().id_2603(var0).id_2604();

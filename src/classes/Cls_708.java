@@ -147,22 +147,6 @@ public class Cls_708 {
         return var2;
     }
 
-    private static boolean id_10480() {
-        return Cls_834.id_0021();
-    }
-
-    private static Cls_472 id_4674(Cls_708 var0, String var1, String var2, String var3, long var4, String var6) {
-        return var0.id_10476(var1, var2, var3, var4, var6);
-    }
-
-    private static boolean id_3755(Cls_472 var0) {
-        return var0.id_8046();
-    }
-
-    private static int id_10481(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     private static String id_10482(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -171,122 +155,6 @@ public class Cls_708 {
         }
 
         return new String(var4);
-    }
-
-    private static boolean id_6696(String var0) {
-        return var0.isEmpty();
-    }
-
-    private static boolean id_4719(Cls_472 var0) {
-        return var0.id_8046();
-    }
-
-    private static boolean id_10483(Cls_472 var0) {
-        return var0.id_8046();
-    }
-
-    private static String id_1617(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static boolean id_5488(String var0) {
-        return var0.isBlank();
-    }
-
-    private static JsonObject id_3412(JsonElement var0) {
-        return var0.getAsJsonObject();
-    }
-
-    private static String id_10484(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static Cls_472 id_10485(Cls_708 var0, String var1, String var2, String var3, long var4, String var6) {
-        return var0.id_10184(var1, var2, var3, var4, var6);
-    }
-
-    private static JsonObject id_0626(JsonObject var0, String var1) {
-        return var0.getAsJsonObject(var1);
-    }
-
-    private static String id_0930(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static boolean id_3439(JsonElement var0) {
-        return var0.isJsonNull();
-    }
-
-    private static boolean id_10486(JsonObject var0, String var1) {
-        return var0.has(var1);
-    }
-
-    private static String id_10487(Cls_708 var0, String var1) {
-        return var0.id_10477(var1);
-    }
-
-    private static boolean id_2516(JsonObject var0, String var1) {
-        return var0.has(var1);
-    }
-
-    private static boolean id_8896(JsonElement var0) {
-        return var0.isJsonNull();
-    }
-
-    private static String id_10488(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static JsonObject id_10489(JsonObject var0, String var1) {
-        return var0.getAsJsonObject(var1);
-    }
-
-    private static JsonElement id_3759(JsonObject var0, String var1) {
-        return var0.get(var1);
-    }
-
-    private static int id_10490(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_10491(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static String id_10492(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static String id_0293(Cls_708 var0, String var1) {
-        return var0.id_10477(var1);
-    }
-
-    private static boolean id_10493(String var0, CharSequence var1) {
-        return var0.contains(var1);
-    }
-
-    private static String id_6925(String var0, int var1, int var2, int var3) {
-        return id_10482(var0, var1, var2, var3);
-    }
-
-    private static boolean id_10494(String var0) {
-        return var0.isEmpty();
-    }
-
-    private static String id_10495(Cls_708 var0, String var1) {
-        return var0.id_10477(var1);
-    }
-
-    private static String id_10496(JsonElement var0) {
-        return var0.getAsString();
-    }
-
-    private static JsonElement id_10497(JsonObject var0, String var1) {
-        return var0.get(var1);
-    }
-
-    private static String[] e282325deg4(String var0) {
-        return var0.split("\b\u0011", -1);
     }
 
     public void id_10498(String var1, String var2, long var3) {
@@ -348,7 +216,7 @@ public class Cls_708 {
 
             long var7 = var5 > 0L ? var5 / (1000L) : 0L;
             ArrayList<String> var9 = new ArrayList<>();
-            if (!var3.isEmpty() && !id_6696(var2)) {
+            if (!var3.isEmpty() && !var2.isEmpty()) {
                 var9.add(var3 + " " + var2);
             }
 
@@ -356,11 +224,11 @@ public class Cls_708 {
                 var9.add(var2);
                 String var10 = var2.replaceAll("\\([^)]*\\)", "").trim();
                 if (!var10.isEmpty() && !var10.equalsIgnoreCase(var2)) {
-                    var9.add(!id_10494(var3) ? var3 + " " + var10 : var10);
+                    var9.add(!var3.isEmpty() ? var3 + " " + var10 : var10);
                 }
             }
 
-            if (var4 != null && !id_5488(var4) && !var4.equalsIgnoreCase(var2)) {
+            if (var4 != null && !var4.isBlank() && !var4.equalsIgnoreCase(var2)) {
                 var9.add(id_10475(var4));
             }
 
@@ -369,8 +237,8 @@ public class Cls_708 {
                     String var12 = "https://lrclib.net/api/search?q=" + this.id_10477(var11);
                     String var13 = this.id_10478(var12);
                     if (var13 != null) {
-                        Cls_472 var14 = id_4674(this, var1, var2, var3, var5, var13);
-                        if (var14 != null && id_3755(var14)) {
+                        Cls_472 var14 = this.id_10476(var1, var2, var3, var5, var13);
+                        if (var14 != null && var14.id_8046()) {
                             return var14;
                         }
                     }
@@ -378,22 +246,22 @@ public class Cls_708 {
             }
 
             if (!var2.isEmpty()) {
-                String var19 = "https://lrclib.net/api/search?track_name=" + id_10495(this, var2) + (var3.isEmpty() ? "" : "&artist_name=" + this.id_10477(var3));
+                String var19 = "https://lrclib.net/api/search?track_name=" + this.id_10477(var2) + (var3.isEmpty() ? "" : "&artist_name=" + this.id_10477(var3));
                 String var21 = this.id_10478(var19);
                 if (var21 != null) {
                     Cls_472 var23 = this.id_10476(var1, var2, var3, var5, var21);
-                    if (var23 != null && id_4719(var23)) {
+                    if (var23 != null && var23.id_8046()) {
                         return var23;
                     }
                 }
             }
 
             if (!var3.isEmpty() && !var2.isEmpty() && var7 > 0L) {
-                String var20 = "https://lrclib.net/api/get?artist_name=" + this.id_10477(var3) + "&track_name=" + id_0293(this, var2) + "&duration=" + var7;
+                String var20 = "https://lrclib.net/api/get?artist_name=" + this.id_10477(var3) + "&track_name=" + this.id_10477(var2) + "&duration=" + var7;
                 String var22 = this.id_10478(var20);
                 if (var22 != null) {
-                    Cls_472 var24 = id_10485(this, var1, var2, var3, var5, var22);
-                    if (var24 != null && id_10483(var24)) {
+                    Cls_472 var24 = this.id_10184(var1, var2, var3, var5, var22);
+                    if (var24 != null && var24.id_8046()) {
                         return var24;
                     }
                 }
@@ -405,7 +273,7 @@ public class Cls_708 {
     }
 
     private Cls_472 id_10504(String var1, String var2, String var3, String var4, long var5) {
-        if (!id_10480()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
             throw null;
         }
@@ -426,26 +294,21 @@ public class Cls_708 {
     private Cls_472 id_8308(String var1, String var2, String var3, long var4) {
         try {
             String var6 = (!var3.isEmpty() ? var3 + " " : "") + var2;
-            String var7 = "https://music.163.com/api/search/get/web?csrf_token=null&type=1&offset=0&total=true&limit=3&s=" + id_10487(this, var6);
+            String var7 = "https://music.163.com/api/search/get/web?csrf_token=null&type=1&offset=0&total=true&limit=3&s=" + this.id_10477(var6);
             String var8 = this.id_10478(var7);
             if (var8 == null || var8.isEmpty()) {
                 return null;
             }
 
             JsonObject var9 = JsonParser.parseString(var8).getAsJsonObject();
-            if (!var9.has("result") || id_3439(var9.get("result"))) {
+            if (!var9.has("result") || var9.get("result").isJsonNull()) {
                 return null;
             }
 
-            JsonObject var10 = id_0626(var9, "result");
-            if (!id_10486(var10, "songs")
+            JsonObject var10 = var9.getAsJsonObject("result");
+            if (!var10.has("songs")
                 || !var10.get(
-                        id_10488(
-                            "থ鈼䙺磶⯄",
-                            -1097093423,
-                            id_10481(-432457073, 22),
-                            -793552464
-                        )
+                        id_10482("থ鈼䙺磶⯄", -1097093423, Integer.rotateLeft(-432457073, 22), -793552464)
                     )
                     .isJsonArray()) {
                 return null;
@@ -456,7 +319,7 @@ public class Cls_708 {
                 return null;
             }
 
-            long var12 = id_10497(id_3412(var11.get(0)), "id").getAsLong();
+            long var12 = var11.get(0).getAsJsonObject().get("id").getAsLong();
             if (var12 <= 0L) {
                 return null;
             }
@@ -468,13 +331,13 @@ public class Cls_708 {
             }
 
             JsonObject var16 = JsonParser.parseString(var15).getAsJsonObject();
-            if (id_2516(var16, "lrc") && !id_8896(var16.get("lrc"))) {
-                JsonObject var17 = id_10489(var16, "lrc");
+            if (var16.has("lrc") && !var16.get("lrc").isJsonNull()) {
+                JsonObject var17 = var16.getAsJsonObject("lrc");
                 if (var17.has("lyric") && !var17.get("lyric").isJsonNull()) {
-                    String var18 = id_10496(id_3759(var17, "lyric"));
+                    String var18 = var17.get("lyric").getAsString();
                     if (var18 != null
                         && !var18.trim().isEmpty()
-                        && id_10493(var18, id_10491("鍔", 697634965, id_10490(-1366731875, 17), -793552464))) {
+                        && var18.contains(id_10482("鍔", 697634965, Integer.rotateLeft(-1366731875, 17), -793552464))) {
                         return Cls_472.id_6959(var1, var2, var3, var4, var18);
                     }
                 }

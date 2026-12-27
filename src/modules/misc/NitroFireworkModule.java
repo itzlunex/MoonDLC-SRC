@@ -13,8 +13,4 @@ public class NitroFireworkModule extends ModuleBase {
     public static NitroFireworkModule id_5948() {
         return id_3774;
     }
-
-    private static String[] fph0ra52bl1bk4(String var0) {
-        return var0.split("\b\u0014", -1);
-    }
 }

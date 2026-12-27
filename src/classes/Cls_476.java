@@ -11,10 +11,6 @@ public class Cls_476 {
         return this.id_2364().getFlatColor();
     }
 
-    private static String[] enj51ke6lcpcxz(String var0) {
-        return var0.split("\u0003\u001c", -1);
-    }
-
     public Cls_349 id_5535() {
         return this.id_2364().getEnabledModulesColor();
     }

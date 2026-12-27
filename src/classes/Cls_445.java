@@ -5443,10 +5443,6 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
         return this.id_7517;
     }
 
-    private static String[] a55folghjwioca(String var0) {
-        return var0.split("\u0006\u001f", -1);
-    }
-
     private Cls_008 mkField(String var1) {
         Cls_008 var2 = new Cls_008(Cls_295.id_2372.id_1295(7.0F));
         var2.id_0260(var1);

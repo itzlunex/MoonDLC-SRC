@@ -42,30 +42,12 @@ public class CrystalTapModule extends ModuleBase {
         this.Cls_385 = 0;
     }
 
-    private static String[] vtpm20vpj6qvr5(String var0) {
-        return var0.split("\u0005\u001b", -1);
-    }
-
     private void id_8281(Cls_024 var1) {
         this.id_8285();
     }
 
-    private static String[] id_8284(String var0) {
-        return var0.split("\u0006\u000e", -1);
-    }
-
     public static CrystalTapModule id_8286() {
         return id_2751;
-    }
-
-    private static String id_8288(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 1175892770) + id_7180 ^ Integer.reverse(var2 + var5 * -1248726917), 18) - id_4522);
-        }
-
-        return new String(var4);
     }
 
     private void id_8289() {

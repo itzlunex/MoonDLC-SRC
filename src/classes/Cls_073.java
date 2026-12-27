@@ -227,39 +227,19 @@ public class Cls_073 extends Cls_493 {
         var1.vertex(var2, var12, var13, var14).color(var15, var16, var17, var18);
     }
 
-    private static String[] j7rzlx02d5c34y(String var0) {
-        return var0.split("\u0004\u0018", -1);
-    }
-
     private Color id_1502(LivingEntity var1) {
-        Color var2 = id_1504().id_1505();
+        Color var2 = TargetEspModule.Cls_479().id_1505();
         if (var1.hurtTime > 0) {
             Color var3 = new Color(
-                id_1506(-528880116) ^ 813145848, 50, 50, 255
+                Integer.reverse(-528880116) ^ 813145848, 50, 50, 255
             );
             float var4 = var1.hurtTime / 10.0F;
             int var5 = (int)(var3.getRed() * var4 + var2.getRed() * (1.0F - var4));
             int var6 = (int)(var3.getGreen() * var4 + var2.getGreen() * (1.0F - var4));
-            int var7 = (int)(id_1507(var3) * var4 + var2.getBlue() * (1.0F - var4));
+            int var7 = (int)(var3.getBlue() * var4 + var2.getBlue() * (1.0F - var4));
             return new Color(var5, var6, var7, 255);
         } else {
             return var2;
         }
-    }
-
-    private static TargetEspModule id_1504() {
-        return TargetEspModule.Cls_479();
-    }
-
-    private static int id_1507(Color var0) {
-        return var0.getBlue();
-    }
-
-    private static String[] id_1509(String var0) {
-        return var0.split("\u0001\u0015", -1);
-    }
-
-    private static int id_1506(int var0) {
-        return Integer.reverse(var0);
     }
 }

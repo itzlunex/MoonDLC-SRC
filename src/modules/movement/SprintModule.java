@@ -69,33 +69,6 @@ public class SprintModule extends ModuleBase {
         return id_5379;
     }
 
-    private static String[] id_5385(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String id_5389(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1159805524 ^ var2 ^ var5 * 1114066085 ^ id_5382, 19) ^ id_5383);
-        }
-
-        return new String(var4);
-    }
-
-    private static String[] opbpaiys9e(String var0) {
-        return var0.split("\u0001\u0013", -1);
-    }
-
     public Cls_575 id_5390() {
         return this.id_5376;
     }

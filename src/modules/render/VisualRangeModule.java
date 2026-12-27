@@ -135,7 +135,7 @@ public class VisualRangeModule extends ModuleBase {
     }
 
     private boolean Cls_687(PlayerEntity var1, PlayerEntity var2, float var3) {
-        if (id_9037()) {
+        if (Cls_834.id_0025()) {
             throw null;
         }
 
@@ -150,7 +150,7 @@ public class VisualRangeModule extends ModuleBase {
             throw null;
         }
 
-        float var2 = id_9038(this.id_8995) + id_9039(var1) * 0.5F;
+        float var2 = this.id_8995.id_0175() + var1.getWidth() * 0.5F;
         if (var1 != mc.player) {
             return this.Cls_687(var1, mc.player, var2);
         }
@@ -159,7 +159,7 @@ public class VisualRangeModule extends ModuleBase {
             if (var4 != mc.player
                 && var4.isAlive()
                 && !var4.isSpectator()
-                && (id_2418(id_9041(id_9042()), var4.getName().getString()) ? id_9043(this.id_4339) : id_9044(this.id_9021))
+                && (Moondlc.getInstance().getFriendManager().id_0177(var4.getName().getString()) ? this.id_4339.id_0179() : this.id_9021.id_0179())
                 && this.Cls_687(var1, var4, var2)) {
                 return true;
             }
@@ -181,20 +181,6 @@ public class VisualRangeModule extends ModuleBase {
         BufferRenderer.drawWithGlobalProgram(var11.end());
     }
 
-    private static String id_6256(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -667330051) + var5 ^ id_9025, 20) ^ var2 + id_9026);
-        }
-
-        return new String(var4);
-    }
-
     private void id_9033(Matrix4f var1, double var2, double var4, double var6, float var8, Color var9, int var10) {
         int var11 = Math.max(0, Math.min(255, Math.round(this.id_9023.id_0175())));
         Color var12 = new Color(var9.getRed(), var9.getGreen(), var9.getBlue(), var11);
@@ -211,52 +197,7 @@ public class VisualRangeModule extends ModuleBase {
         BufferRenderer.drawWithGlobalProgram(var13.end());
     }
 
-    private static float id_9038(Cls_366 var0) {
-        return var0.id_0175();
-    }
-
-    private static Moondlc id_9042() {
-        return Moondlc.getInstance();
-    }
-
-    private static Cls_769 id_9041(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static boolean id_9044(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean id_9043(Cls_214 var0) {
-        return var0.id_0179();
-    }
-
-    private static boolean id_9037() {
-        return Cls_834.id_0025();
-    }
-
-    private static String[] id_9030(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private static List<net.minecraft.client.network.AbstractClientPlayerEntity> id_9040(ClientWorld var0) {
         return var0.getPlayers();
-    }
-
-    private static float id_9039(PlayerEntity var0) {
-        return var0.getWidth();
-    }
-
-    private static boolean id_2418(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
     }
 }

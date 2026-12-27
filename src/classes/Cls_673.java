@@ -27,7 +27,7 @@ public class Cls_673 extends Cls_776 {
             }
 
             var7 = 0.0F;
-            if (!(var5 < id_10056(var3))) {
+            if (!(var5 < Math.abs(var3))) {
                 var7 = var6 / 6.2831855F * (float)Math.asin(var3 / var5);
             } else {
                 var5 = var3;
@@ -42,13 +42,5 @@ public class Cls_673 extends Cls_776 {
         }
 
         return var8;
-    }
-
-    private static float id_10056(float var0) {
-        return Math.abs(var0);
-    }
-
-    private static String[] de0ozhrwf4(String var0) {
-        return var0.split("\u0001\u001d", -1);
     }
 }

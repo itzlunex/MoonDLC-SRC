@@ -64,15 +64,7 @@ public class VehicleControlModule extends ModuleBase {
     public void nt() {
         id_0847.id_0848(
             Text.of(
-                id_10636(
-                    id_10637(
-                        "澙\ud900请䑍㘧\ue0e1劙ཛྷ金ꯈ摗혬胤犅⽊餈䯂ш\uf67cꃞኁ콜륀毼⑾阴䃢㊇\uef1a太்쑮",
-                        id_0964(174481375, 10),
-                        -1087284824,
-                        id_10638(-2099794505, 25)
-                    ),
-                    " to go down, Jump Key to go up."
-                )
+                id_7631("澙\ud900请䑍㘧\ue0e1劙ཛྷ金ꯈ摗혬胤犅⽊餈䯂ш\uf67cꃞኁ콜륀毼⑾阴䃢㊇\uef1a太்쑮", Integer.rotateLeft(174481375, 10), -1087284824, Integer.rotateLeft(-2099794505, 25)).concat(" to go down, Jump Key to go up.")
             )
         );
         this.id_10488 = false;
@@ -87,10 +79,6 @@ public class VehicleControlModule extends ModuleBase {
     public void nc() {
         this.id_7953 = -1;
         super.nc();
-    }
-
-    private static Text id_10632(String var0) {
-        return Text.of(var0);
     }
 
     private boolean id_3616() {
@@ -128,10 +116,6 @@ public class VehicleControlModule extends ModuleBase {
 
     private boolean id_10630() {
         return !this.Cls_372.id_0179();
-    }
-
-    private static String id_10636(String var0, String var1) {
-        return var0.concat(var1);
     }
 
     private boolean id_10629() {
@@ -209,10 +193,6 @@ public class VehicleControlModule extends ModuleBase {
         }
     }
 
-    private static int id_0964(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
     private void Cls_381() {
         if (!this.Cls_372.id_0179()) {
             this.id_4000 = 0;
@@ -239,7 +219,7 @@ public class VehicleControlModule extends ModuleBase {
                         Entity var3 = var1.world.getEntityById(this.id_7953);
                         if (var3 != null && !var3.isRemoved()) {
                             double var4 = var1.player.squaredDistanceTo(var3);
-                            double var6 = id_10641(var1.player);
+                            double var6 = var1.player.getEntityInteractionRange();
                             if (var4 <= var6 * var6) {
                                 if (!this.id_10631) {
                                     var1.interactionManager.interactEntity(var1.player, var3, Hand.MAIN_HAND);
@@ -250,22 +230,20 @@ public class VehicleControlModule extends ModuleBase {
                                 }
                             } else {
                                 id_0847.id_0848(
-                                    id_10642(
-                                        "§c[VehicleControl] Rehook failed: V"
+                                    Text.of("§c[VehicleControl] Rehook failed: V"
                                             .concat(
                                                 id_7631(
                                                     "壷\ueea1뱩珔Ƃ흀敼㣧캥鱮厘\ue189띇䔯ᢴ꺪籵㏘솉霉",
                                                     907963461,
                                                     -2068725731,
-                                                    id_10286(1300281032, 29)
+                                                    Integer.rotateLeft(1300281032, 29)
                                                 )
-                                            )
-                                    )
+                                            ))
                                 );
                                 this.id_7953 = -1;
                             }
                         } else {
-                            id_0847.id_0848(id_10632("§c[VehicleControl] Rehook failed: Vehicle is gone."));
+                            id_0847.id_0848(Text.of("§c[VehicleControl] Rehook failed: Vehicle is gone."));
                             this.id_7953 = -1;
                         }
                     }
@@ -276,34 +254,6 @@ public class VehicleControlModule extends ModuleBase {
                 }
             }
         }
-    }
-
-    private static int id_10638(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static String id_10637(String var0, int var1, int var2, int var3) {
-        return id_7631(var0, var1, var2, var3);
-    }
-
-    private static double id_10641(ClientPlayerEntity var0) {
-        return var0.getEntityInteractionRange();
-    }
-
-    private static int id_10286(int var0, int var1) {
-        return Integer.rotateLeft(var0, var1);
-    }
-
-    private static Text id_10642(String var0) {
-        return Text.of(var0);
-    }
-
-    private static String id_6236(String var0, int var1, int var2, int var3) {
-        return id_7631(var0, var1, var2, var3);
-    }
-
-    private static String[] id_10640(String var0) {
-        return var0.split("\u0001\u001b", -1);
     }
 
     private static String id_7631(String var0, int var1, int var2, int var3) {

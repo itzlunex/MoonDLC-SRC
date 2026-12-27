@@ -2,7 +2,7 @@ package us.m0vy.moondlc.m0vyguard;
 
 public class Cls_009 implements Cls_595 {
     public static float id_0282() {
-        float var0 = id_0285((Double)mc.options.getMouseSensitivity().getValue()) * 0.6F
+        float var0 = ((Double)mc.options.getMouseSensitivity().getValue()).floatValue() * 0.6F
             + 0.2F;
         float var1 = var0 * var0 * var0 * 8.0F;
         return var1 * 0.15F;
@@ -17,7 +17,7 @@ public class Cls_009 implements Cls_595 {
             return true;
         }
 
-        double var14 = id_0288(var4 + var12, Math.min(var0, var4 + var8 - var12));
+        double var14 = Math.max(var4 + var12, Math.min(var0, var4 + var8 - var12));
         double var16 = Math.max(var6 + var12, Math.min(var2, var6 + var10 - var12));
         double var18 = var0 - var14;
         double var20 = var2 - var16;
@@ -48,21 +48,5 @@ public class Cls_009 implements Cls_595 {
 
     public static boolean id_0290(float var0, float var1, float var2, float var3, float var4, float var5) {
         return var0 >= var2 && var1 >= var3 && var0 <= var2 + var4 && var1 <= var3 + var5;
-    }
-
-    private static String[] id_0292(String var0) {
-        return var0.split("\u0006\u000f", -1);
-    }
-
-    private static double id_0288(double var0, double var2) {
-        return Math.max(var0, var2);
-    }
-
-    private static float id_0285(Double var0) {
-        return var0.floatValue();
-    }
-
-    private static String[] xlt9jh9hki(String var0) {
-        return var0.split("\u0005\u0011", -1);
     }
 }

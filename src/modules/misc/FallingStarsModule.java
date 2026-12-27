@@ -98,10 +98,6 @@ public class FallingStarsModule extends ModuleBase {
         this.id_0283.clear();
     }
 
-    private static Cls_349 Cls_432(Cls_208 var0) {
-        return var0.id_0337();
-    }
-
     private void id_1826(Cls_657 var1) {
         if (!this.id_0283.isEmpty() && mc.getEntityRenderDispatcher() != null && mc.getEntityRenderDispatcher().camera != null) {
             try {
@@ -156,10 +152,6 @@ public class FallingStarsModule extends ModuleBase {
         return this.ArrowsModule.id_0179();
     }
 
-    private static double id_1835(ClientPlayerEntity var0) {
-        return var0.getZ();
-    }
-
     private boolean id_1816() {
         return !this.id_1812.id_0179();
     }
@@ -191,21 +183,21 @@ public class FallingStarsModule extends ModuleBase {
     private void id_1841() {
         if (mc.player != null) {
             ThreadLocalRandom var1 = ThreadLocalRandom.current();
-            float var2 = id_1843(this.id_1810);
+            float var2 = this.id_1810.id_1840();
             float var3 = this.id_1811.id_1840();
             double var4 = mc.player.getX() + var1.nextDouble(-var2, var2);
             double var6 = mc.player.getY() + var1.nextDouble(var3 * 0.5, var3);
-            double var8 = id_1835(mc.player) + var1.nextDouble(-var2, var2);
+            double var8 = mc.player.getZ() + var1.nextDouble(-var2, var2);
             float var10 = this.id_1806.id_1840();
             float var11 = var1.nextFloat(-0.02F, 0.02F)
                 * var10;
-            float var12 = -id_1844(var1, 0.05F, 0.12F) * var10;
+            float var12 = -var1.nextFloat(0.05F, 0.12F) * var10;
             float var13 = var1.nextFloat(-0.02F, 0.02F) * var10;
             Cls_349 var14 = this.id_1846(var1.nextInt(360));
             float var15 = var1.nextFloat(0.0F, 360.0F);
             float var16 = var1.nextFloat(30.0F, 100.0F)
                 * (var1.nextBoolean() ? 1 : -1);
-            float var17 = var1.nextFloat(id_1849(id_1850(-2065543748) ^ 2113029921), 7.0F);
+            float var17 = var1.nextFloat(Float.intBitsToFloat(Integer.reverse(-2065543748) ^ 2113029921), 7.0F);
             this.id_0283.add(new id_1832(this, (float)var4, (float)var6, (float)var8, var11, var12, var13, var14, var15, var16, var17));
         }
     }
@@ -217,10 +209,10 @@ public class FallingStarsModule extends ModuleBase {
     private Cls_349 id_1846(int var1) {
         Cls_349 var2 = null;
 
-        if (id_1851(this.ArrowsModule)) {
-            var2 = id_1852(id_1853(var1).getRGB());
+        if (this.ArrowsModule.id_0179()) {
+            var2 = Cls_349.id_1261(Cls_217.id_1860(var1).getRGB());
         } else {
-            var2 = Cls_432(this.id_1817);
+            var2 = this.id_1817.id_0337();
         }
 
         return var2;
@@ -268,10 +260,6 @@ public class FallingStarsModule extends ModuleBase {
         return var0 + (var2 - var0) * var4;
     }
 
-    private static float id_1844(ThreadLocalRandom var0, float var1, float var2) {
-        return var0.nextFloat(var1, var2);
-    }
-
     private void id_1834(MatrixStack var1, BufferBuilder var2, id_1832 var3, float var4) {
         float var5 = this.id_1807.id_1840() * 2.5F;
         float var6 = 0.07F;
@@ -307,18 +295,6 @@ public class FallingStarsModule extends ModuleBase {
         var2.vertex(var21, var22, -var22, 0.0F).texture(1.0F, 0.0F).color(var20);
         var2.vertex(var21, -var22, -var22, 0.0F).texture(0.0F, 0.0F).color(var20);
         var1.pop();
-    }
-
-    private static Color id_1853(int var0) {
-        return Cls_217.id_1860(var0);
-    }
-
-    private static Cls_349 id_1852(int var0) {
-        return Cls_349.id_1261(var0);
-    }
-
-    private static int id_1850(int var0) {
-        return Integer.reverse(var0);
     }
 
     private void id_1831(MatrixStack var1, float var2) {
@@ -379,42 +355,7 @@ public class FallingStarsModule extends ModuleBase {
         RenderSystem.defaultBlendFunc();
     }
 
-    private static float id_1843(Cls_366 var0) {
-        return var0.id_1840();
-    }
-
-    private static String[] id_1838(String var0) {
-        return var0.split("\u0004\u001f", -1);
-    }
-
-    private static float id_1849(int var0) {
-        return Float.intBitsToFloat(var0);
-    }
-
-    private static String[] bv59r9ri6(String var0) {
-        return var0.split("\b\u0015", -1);
-    }
-
     public static FallingStarsModule id_0995() {
         return id_1804;
-    }
-
-    private static String id_1862(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -198116870) + var2 ^ var5 * 79424647) ^ id_1827) + id_1828);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_1851(Cls_214 var0) {
-        return var0.id_0179();
     }
 }

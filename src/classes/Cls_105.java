@@ -19,13 +19,13 @@ public class Cls_105 implements Cls_288 {
     private float id_2211(float var1, float var2, float var3) {
         float var4 = MathHelper.clamp(var3, 0.0F, 1.0F);
         float var5 = id_0406.id_1475(var1, var2);
-        if (id_2212(var5) < 0.5F) {
+        if (Math.abs(var5) < 0.5F) {
             return var2;
         }
 
         float var6 = var1 + var5 * var4;
         float var7 = this.id_2213(var1, var6);
-        float var8 = id_2214(var7, var2);
+        float var8 = id_0406.id_1475(var7, var2);
         return Math.abs(var8) < 0.5F ? var2 : var7;
     }
 
@@ -139,13 +139,5 @@ public class Cls_105 implements Cls_288 {
 
     private float id_2216(float var1, float var2) {
         return var1 + this.id_2209.nextFloat() * (var2 - var1);
-    }
-
-    private static float id_2214(float var0, float var1) {
-        return id_0406.id_1475(var0, var1);
-    }
-
-    private static float id_2212(float var0) {
-        return Math.abs(var0);
     }
 }

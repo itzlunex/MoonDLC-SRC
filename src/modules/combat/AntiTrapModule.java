@@ -41,7 +41,7 @@ public class AntiTrapModule extends ModuleBase {
 
     @Override
     public void nc() {
-        id_2423(this);
+        this.id_2422();
     }
 
     public static AntiTrapModule id_2424() {
@@ -106,7 +106,7 @@ public class AntiTrapModule extends ModuleBase {
     }
 
     public boolean id_2426(BlockState var1) {
-        if (id_2427(this) && var1 != null) {
+        if (this.id_0007() && var1 != null) {
             Block var2 = var1.getBlock();
             return var2 instanceof AbstractBannerBlock && this.id_2415.id_0179() || var2 instanceof AbstractSignBlock && this.id_0433.id_0179();
         } else {
@@ -114,45 +114,10 @@ public class AntiTrapModule extends ModuleBase {
         }
     }
 
-    private static void id_2423(AntiTrapModule var0) {
-        var0.id_2422();
-    }
-
-    private static String[] mtdqjf2ndov(String var0) {
-        return var0.split("\u0004\u0017", -1);
-    }
-
     private void id_2422() {
         if (mc != null && mc.worldRenderer != null) {
             mc.worldRenderer.reload();
         }
-    }
-
-    private static String[] id_2428(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static String id_2429(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1290472836 ^ var2 ^ var5 * 1338195353 ^ id_2418, 23) ^ Cls_730);
-        }
-
-        return new String(var4);
-    }
-
-    private static boolean id_2427(AntiTrapModule var0) {
-        return var0.id_0007();
     }
 
     public boolean id_2430(BlockState var1) {

@@ -32,20 +32,6 @@ public class Cls_496 implements Cls_412 {
         }
     }
 
-    private static String[] og5uhgx9k(String var0) {
-        return var0.split("\u0007\u0014", -1);
-    }
-
-    private static String id_8387(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -799742445 ^ var2 ^ var5 * -7831087 ^ Cls_152, 16) ^ id_8386);
-        }
-
-        return new String(var4);
-    }
-
     private static void id_8385(Cls_757 var0) {
         int var1 = var0.id_2836();
         int var2 = var0.id_2835();

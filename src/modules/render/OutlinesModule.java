@@ -104,7 +104,7 @@ public class OutlinesModule extends ModuleBase {
         this.id_7359 = false;
         if (mc.world != null && mc.player != null) {
             if (this.id_7337.id_0343() == this.id_4995) {
-                id_7366(this);
+                this.id_7370();
             } else {
                 this.id_7367();
             }
@@ -166,15 +166,11 @@ public class OutlinesModule extends ModuleBase {
     }
 
     public boolean id_7374(Entity var1) {
-        return id_7375(this) && id_2001(this.id_7337) == this.id_4995 && var1 != null && this.id_7358.contains(var1.getId());
+        return this.id_0007() && this.id_7337.id_0343() == this.id_4995 && var1 != null && this.id_7358.contains(var1.getId());
     }
 
     private boolean id_0865() {
         return this.id_7337.id_0343() != this.id_4995;
-    }
-
-    private static void id_7376(PostEffectProcessor var0, String var1, float var2) {
-        var0.setUniforms(var1, var2);
     }
 
     private boolean id_3611() {
@@ -311,18 +307,18 @@ public class OutlinesModule extends ModuleBase {
     private void id_7382(float var1, float var2, float var3) {
         if (mc.world != null && mc.player != null && mc.getShaderLoader() != null) {
             try {
-                PostEffectProcessor var4 = id_7383(mc.getShaderLoader(), id_7335, DefaultFramebufferSet.MAIN_AND_ENTITY_OUTLINE);
+                PostEffectProcessor var4 = mc.getShaderLoader().loadPostEffect(id_7335, DefaultFramebufferSet.MAIN_AND_ENTITY_OUTLINE);
                 if (var4 == null) {
                     return;
                 }
 
                 try {
-                    id_2726(var4, "uRadius", Math.max(0.1F, var1));
+                    var4.setUniforms("uRadius", Math.max(0.1F, var1));
                 } catch (Exception var12) {
                 }
 
                 try {
-                    id_7376(var4, "uIntensity", Math.max(0.0F, var2));
+                    var4.setUniforms("uIntensity", Math.max(0.0F, var2));
                 } catch (Exception var11) {
                 }
 
@@ -332,16 +328,16 @@ public class OutlinesModule extends ModuleBase {
                 }
 
                 try {
-                    id_7384(var4, "GlowIntensity", Math.max(0.0F, var2 * 10.0F));
+                    var4.setUniforms("GlowIntensity", Math.max(0.0F, var2 * 10.0F));
                 } catch (Exception var9) {
                 }
 
                 try {
-                    var4.setUniforms("OriginalIntensity", id_7385(0.0F, var3));
+                    var4.setUniforms("OriginalIntensity", Math.max(0.0F, var3));
                 } catch (Exception var8) {
                 }
             } catch (Exception var13) {
-                System.err.println("[Outlines] Failed to load outline post effect: " + id_7386(var13));
+                System.err.println("[Outlines] Failed to load outline post effect: " + var13.getMessage());
                 var13.printStackTrace();
                 this.id_7359 = true;
             }
@@ -365,7 +361,7 @@ public class OutlinesModule extends ModuleBase {
     }
 
     private boolean id_7381(PlayerEntity var1, boolean var2, double var3) {
-        if (var1 == null || !id_4042(var1)) {
+        if (var1 == null || !var1.isAlive()) {
             return false;
         }
 
@@ -373,24 +369,8 @@ public class OutlinesModule extends ModuleBase {
             return false;
         }
 
-        boolean var5 = id_7389(id_7390(Moondlc.getInstance()), id_4706(var1).getString());
+        boolean var5 = Moondlc.getInstance().getFriendManager().id_0177(var1.getName().getString());
         return var5 && !this.id_7338.id_0179() ? false : mc.player.squaredDistanceTo(var1) <= var3;
-    }
-
-    private static Cls_769 id_7390(Moondlc var0) {
-        return var0.getFriendManager();
-    }
-
-    private static Text id_4706(PlayerEntity var0) {
-        return var0.getName();
-    }
-
-    private static boolean id_7389(Cls_769 var0, String var1) {
-        return var0.id_0177(var1);
-    }
-
-    private static PostEffectProcessor id_7383(ShaderLoader var0, Identifier var1, Set var2) {
-        return var0.loadPostEffect(var1, var2);
     }
 
     public Cls_366 id_7391() {
@@ -413,21 +393,6 @@ public class OutlinesModule extends ModuleBase {
         return this.id_6483;
     }
 
-    private static String id_7394(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -698817455 ^ var2 ^ var5 * -1743502301 ^ id_7364, 9) ^ id_7365);
-        }
-
-        return new String(var4);
-    }
-
     public Cls_214 id_7395() {
         return this.id_7353;
     }
@@ -440,24 +405,12 @@ public class OutlinesModule extends ModuleBase {
         return this.id_7356;
     }
 
-    private static boolean id_7375(OutlinesModule var0) {
-        return var0.id_0007();
-    }
-
-    private static Cls_743 id_2001(Cls_575 var0) {
-        return var0.id_0343();
-    }
-
     public Cls_366 id_7398() {
         return this.id_7354;
     }
 
     public Cls_366 id_7399() {
         return this.Cls_662;
-    }
-
-    private static boolean id_4042(PlayerEntity var0) {
-        return var0.isAlive();
     }
 
     public Cls_366 id_7400() {
@@ -474,38 +427,5 @@ public class OutlinesModule extends ModuleBase {
 
     public Cls_214 id_7402() {
         return this.id_7338;
-    }
-
-    private static void id_7366(OutlinesModule var0) {
-        var0.id_7370();
-    }
-
-    private static void id_2726(PostEffectProcessor var0, String var1, float var2) {
-        var0.setUniforms(var1, var2);
-    }
-
-    private static void id_7384(PostEffectProcessor var0, String var1, float var2) {
-        var0.setUniforms(var1, var2);
-    }
-
-    private static String[] j1i5b3h4xn(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
-    private static float id_7385(float var0, float var1) {
-        return Math.max(var0, var1);
-    }
-
-    private static String id_7386(Exception var0) {
-        return var0.getMessage();
     }
 }

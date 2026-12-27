@@ -33,10 +33,6 @@ public final class Cls_297 {
         this.id_4886 = var4;
     }
 
-    private static int id_3391() {
-        return Cls_834.id_0661();
-    }
-
     public boolean id_5539(Object var1) {
         if (this == var1) {
             int var9 = 1;
@@ -60,7 +56,7 @@ public final class Cls_297 {
         var1 = (31) * var1 + Boolean.hashCode(this.Cls_181);
         var1 = (31) * var1 + Boolean.hashCode(this.id_4886);
         int var9 = var1;
-        if (id_3391() == 0) {
+        if (Cls_834.id_0661() == 0) {
             var9 = var1 ^ 8968;
         }
 
@@ -69,19 +65,6 @@ public final class Cls_297 {
 
     public void id_5541(boolean var1) {
         this.Cls_181 = var1;
-    }
-
-    private static String[] id_5543(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
     }
 
     public boolean FragEffectsModule() {
@@ -93,15 +76,11 @@ public final class Cls_297 {
     }
 
     public boolean id_3899() {
-        if (!id_1573()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
         return this.id_5198 || this.id_4791 || this.Cls_181 || this.id_4886;
-    }
-
-    private static boolean id_1573() {
-        return Cls_834.id_0021();
     }
 
     public void id_5470(boolean var1) {

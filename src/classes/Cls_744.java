@@ -57,19 +57,6 @@ public class Cls_744 {
         this.HitMarkerModule = var1;
     }
 
-    private static String[] rwaata6mqdb(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     public void id_10765(float var1, float var2, float var3, float var4) {
         this.id_9857 = var1;
         this.id_2620 = var2;

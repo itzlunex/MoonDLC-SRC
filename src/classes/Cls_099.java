@@ -30,8 +30,4 @@ public class Cls_099 {
     public float id_2011() {
         return this.id_2006;
     }
-
-    private static String[] alucgzwn(String var0) {
-        return var0.split("\u0001\u0018", -1);
-    }
 }

@@ -20,14 +20,6 @@ public class Cls_562 implements Cls_412, Cls_341 {
         Moondlc.getInstance().getEventManager().id_3618(this);
     }
 
-    private static Cls_104 id_9055(Cls_104 var0, String[] var1) {
-        return var0.VehicleBoostModule(var1);
-    }
-
-    private static List id_9056(Cls_041 var0) {
-        return var0.arguments();
-    }
-
     private static void id_7646(Cls_142 var0) {
         if (Cls_834.id_0025()) {
             throw null;
@@ -36,29 +28,10 @@ public class Cls_562 implements Cls_412, Cls_341 {
         var0.id_0831("add", "del", "clear");
     }
 
-    private static Cls_104 id_4564(Cls_104 var0, String var1) {
-        return var0.WaypointsModule(var1);
-    }
-
     public Cls_046 id_8104() {
-        return id_9057(
-                id_6956(
-                    id_1478(id_4564(id_9055(Cls_104.id_2195("waypoint"), new String[]{"way"}), "Manage waypoints").id_0854("action", Cls_562::id_7646).id_0854("name", Cls_562::id_9058), "x", x -> this.id_9059((Cls_142)x))
-                        .id_0854("y", this::id_3642),
-                    SwingAnimationModule("燂", 764488357, -1602243353, id_9060(-1170257918) ^ -579452537),
-                    x -> this.id_9061((Cls_142)x)
-                ),
-                this::id_4024
-            )
+        return Cls_104.id_2195("waypoint").VehicleBoostModule(new String[]{"way"}).WaypointsModule("Manage waypoints").id_0854("action", Cls_562::id_7646).id_0854("name", Cls_562::id_9058).id_0854("x", x -> this.id_9059((Cls_142)x))
+                        .id_0854("y", this::id_3642).id_0854(SwingAnimationModule("燂", 764488357, -1602243353, Integer.reverse(-1170257918) ^ -579452537), x -> this.id_9061((Cls_142)x)).id_0855(this::id_4024)
             .id_0839();
-    }
-
-    private static String id_8677(String var0, int var1, int var2, int var3) {
-        return SwingAnimationModule(var0, var1, var2, var3);
-    }
-
-    private static Cls_104 id_1478(Cls_104 var0, String var1, Consumer var2) {
-        return var0.id_0854(var1, var2);
     }
 
     private void Cls_484(Cls_021 var1, MatrixStack var2) {
@@ -120,10 +93,10 @@ public class Cls_562 implements Cls_412, Cls_341 {
 
     private void id_4024(Cls_041 var1) {
         String var2 = (String)var1.arguments().get(0);
-        String var3 = (String)id_9064(var1).get(1);
-        String var4 = (String)id_9056(var1).get(2);
+        String var3 = (String)var1.arguments().get(1);
+        String var4 = (String)var1.arguments().get(2);
         String var5 = (String)var1.arguments().get(3);
-        String var6 = (String)id_9065(var1).get(4);
+        String var6 = (String)var1.arguments().get(4);
         Cls_696 var7 = Moondlc.getInstance().getWayPointsManager();
         String var8 = var2.toLowerCase();
         if ("add".equals(var8)) {
@@ -133,13 +106,13 @@ public class Cls_562 implements Cls_412, Cls_341 {
             }
 
             try {
-                id_7504(var7, var3, Integer.parseInt(var4), Integer.parseInt(var5), Integer.parseInt(var6));
+                var7.id_9073(var3, Integer.parseInt(var4), Integer.parseInt(var5), Integer.parseInt(var6));
             } catch (NumberFormatException var14) {
                 id_0847.id_0850(Text.of("Coordinates must be numbers"));
             }
-        } else if (SwingAnimationModule("\ue31e\ue51f\ue716", id_9066(1960838270) ^ -315174221, 36667355, 949371844).equals(var8)) {
+        } else if (SwingAnimationModule("\ue31e\ue51f\ue716", Integer.reverse(1960838270) ^ -315174221, 36667355, 949371844).equals(var8)) {
             if (var3 == null) {
-                id_2378(id_9067("Specify name (.way del \"name\")"));
+                id_0847.id_0850(Text.of("Specify name (.way del \"name\")"));
                 return;
             }
 
@@ -180,34 +153,6 @@ public class Cls_562 implements Cls_412, Cls_341 {
         }
     }
 
-    private static List id_9065(Cls_041 var0) {
-        return var0.arguments();
-    }
-
-    private static String id_9070(String var0, int var1, int var2, int var3) {
-        return SwingAnimationModule(var0, var1, var2, var3);
-    }
-
-    private static Text id_9067(String var0) {
-        return Text.of(var0);
-    }
-
-    private static void id_2378(Text var0) {
-        id_0847.id_0850(var0);
-    }
-
-    private static Cls_104 id_6956(Cls_104 var0, String var1, Consumer var2) {
-        return var0.id_0854(var1, var2);
-    }
-
-    private static String[] id_9069(String var0) {
-        return var0.split("\u0001\u0016", -1);
-    }
-
-    private static int id_9060(int var0) {
-        return Integer.reverse(var0);
-    }
-
     private static String SwingAnimationModule(String var0, int var1, int var2, int var3) {
         char[] var4 = var0.toCharArray();
 
@@ -216,37 +161,5 @@ public class Cls_562 implements Cls_412, Cls_341 {
         }
 
         return new String(var4);
-    }
-
-    private static String id_9071(String var0, int var1, int var2, int var3) {
-        return SwingAnimationModule(var0, var1, var2, var3);
-    }
-
-    private static String[] z0kklf9h(String var0) {
-        return var0.split("\u0007\u001b", -1);
-    }
-
-    private static Cls_104 id_9057(Cls_104 var0, Cls_719 var1) {
-        return var0.id_0855(var1);
-    }
-
-    private static List id_9064(Cls_041 var0) {
-        return var0.arguments();
-    }
-
-    private static int id_9066(int var0) {
-        return Integer.reverse(var0);
-    }
-
-    private static String id_9072(String var0, int var1, int var2, int var3) {
-        return SwingAnimationModule(var0, var1, var2, var3);
-    }
-
-    private static String id_3671(String var0, int var1, int var2, int var3) {
-        return SwingAnimationModule(var0, var1, var2, var3);
-    }
-
-    private static void id_7504(Cls_696 var0, String var1, int var2, int var3, int var4) {
-        var0.id_9073(var1, var2, var3, var4);
     }
 }

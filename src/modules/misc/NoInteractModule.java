@@ -9,8 +9,4 @@ public class NoInteractModule extends ModuleBase {
     public boolean id_1613(Object var1) {
         return false;
     }
-
-    private static String[] l5p32urn(String var0) {
-        return var0.split("\u0005\u0014", -1);
-    }
 }

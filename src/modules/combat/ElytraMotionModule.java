@@ -40,7 +40,7 @@ public class ElytraMotionModule extends ModuleBase {
         }
 
         if (this.id_6793) {
-            id_2036(this);
+            this.id_8443();
             this.id_6793 = false;
         }
     }
@@ -69,7 +69,7 @@ public class ElytraMotionModule extends ModuleBase {
             var10001[3] = Items.GOLDEN_CHESTPLATE;
             var10001[4] = Items.CHAINMAIL_CHESTPLATE;
             var10001[5] = Items.LEATHER_CHESTPLATE;
-            var1 = id_7490(this, var10001);
+            var1 = this.id_7086(var10001);
             if (var1 != -1) {
                 mc.interactionManager
                     .clickSlot(
@@ -108,40 +108,15 @@ public class ElytraMotionModule extends ModuleBase {
         return !this.id_4436.id_0179() || !this.id_5639.id_0179();
     }
 
-    private static void id_8444() {
-        Cls_834.id_0022();
-    }
-
-    private static ItemStack id_8445(PlayerInventory var0, int var1) {
-        return var0.getStack(var1);
-    }
-
-    private static int Cls_004(DefaultedList var0) {
-        return var0.size();
-    }
-
-    private static String[] pgnrxaoirl(String var0) {
-        String[] var1 = new String[5];
-        int var2 = 0;
-
-        for (int var3 = 0; var3 < 5; var3++) {
-            char var4 = var0.charAt(var2++);
-            var1[var3] = var0.substring(var2, var2 + var4);
-            var2 += var4;
-        }
-
-        return var1;
-    }
-
     private void id_0516() {
         if (!Cls_834.id_0021()) {
-            id_8444();
+            Cls_834.id_0022();
         }
 
         int var1 = -1;
 
         for (int var2 = 0; var2 < 9; var2++) {
-            ItemStack var3 = id_8445(mc.player.getInventory(), var2);
+            ItemStack var3 = mc.player.getInventory().getStack(var2);
             if (!var3.isEmpty() && var3.getItem() == Items.FIREWORK_ROCKET) {
                 var1 = var2;
                 break;
@@ -167,7 +142,7 @@ public class ElytraMotionModule extends ModuleBase {
         }
 
         for (Item var5 : var1) {
-            for (int var6 = 0; var6 < Cls_004(mc.player.currentScreenHandler.slots); var6++) {
+            for (int var6 = 0; var6 < mc.player.currentScreenHandler.slots.size(); var6++) {
                 ItemStack var7 = mc.player.currentScreenHandler.getSlot(var6).getStack();
                 if (!var7.isEmpty() && var7.getItem() == var5) {
                     return var6;
@@ -176,24 +151,6 @@ public class ElytraMotionModule extends ModuleBase {
         }
 
         return -1;
-    }
-
-    private static String id_3728(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 925379457 ^ var2 - var5) + id_8438, 12) ^ id_8437 + var5 * -1796832797);
-        }
-
-        return new String(var4);
-    }
-
-    private static void id_2036(ElytraMotionModule var0) {
-        var0.id_8443();
-    }
-
-    private static int id_7490(ElytraMotionModule var0, Item[] var1) {
-        return var0.id_7086(var1);
     }
 
     private void id_6399(Cls_024 var1) {

@@ -23,7 +23,7 @@ public final class Cls_010 implements Cls_288 {
 
     @Override
     public void Cls_787(LivingEntity var1) {
-        id_0398(this);
+        this.id_0401();
     }
 
     public Cls_772 id_0399(Cls_772 var1, Cls_772 var2) {
@@ -42,7 +42,7 @@ public final class Cls_010 implements Cls_288 {
         this.id_0391 = 0.0F;
         this.id_0392 = 0.0F;
         this.id_0393 = 0;
-        id_0402(this.Cls_723);
+        this.Cls_723.id_0426();
         this.Cls_484.id_0403();
     }
 
@@ -115,7 +115,7 @@ public final class Cls_010 implements Cls_288 {
     }
 
     private void id_0410(LivingEntity var1, float var2, float var3, float var4) {
-        if (!id_0419()) {
+        if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
         }
 
@@ -129,7 +129,7 @@ public final class Cls_010 implements Cls_288 {
                 -90.0F,
                 90.0F
             );
-            if (id_0421(this, var1, var5, var6)) {
+            if (this.id_0423(var1, var5, var6)) {
                 this.id_0390 = var5;
                 this.id_0391 = var6;
             } else {
@@ -214,26 +214,6 @@ public final class Cls_010 implements Cls_288 {
             this.id_0386 = MathHelper.clamp(this.id_0386 + this.id_0388, -4.1F, 4.1F);
             this.id_0387 = MathHelper.clamp(this.id_0387 + this.id_0389, -2.85F, 2.85F);
         }
-    }
-
-    private static void id_0402(Cls_638 var0) {
-        var0.id_0426();
-    }
-
-    private static boolean id_0419() {
-        return Cls_834.id_0021();
-    }
-
-    private static boolean id_0421(Cls_010 var0, LivingEntity var1, float var2, float var3) {
-        return var0.id_0423(var1, var2, var3);
-    }
-
-    private static String[] cqhj5nd8u(String var0) {
-        return var0.split("\b\u0019", -1);
-    }
-
-    private static void id_0398(Cls_010 var0) {
-        var0.id_0401();
     }
 
     private boolean id_0423(LivingEntity var1, float var2, float var3) {

@@ -32,10 +32,6 @@ public final class Cls_799 {
         return id_6226() + " - You made the right choice".substring(0, var0);
     }
 
-    private static String[] rlskutiyvut(String var0) {
-        return var0.split("\u0004\u0012", -1);
-    }
-
     public static String id_6226() {
         return "Moondlc 2.0";
     }
