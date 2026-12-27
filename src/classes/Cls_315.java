@@ -69,7 +69,7 @@ public final class Cls_315 {
         this.id_3269.id_5737 = this.id_3269.id_5737 + 5.0 * this.id_3269.Cls_440;
         this.id_5730();
         if (this.id_5725) {
-            if (this.id_5731() < 0.3F && this.id_5727.id_0089.nextInt(Integer.reverse(1422766802) ^ 1263383334) > 5) {
+            if (this.id_5731() < 0.3F && this.id_5727.id_0089.nextInt(12) > 5) {
                 int var2 = Math.max(1, Math.round((this.id_5727.id_4822.id_0179() ? 1.0F : 2.0F) * this.id_5727.id_5744.id_0175()));
 
                 for (int var3 = 0; var3 < var2; var3++) {

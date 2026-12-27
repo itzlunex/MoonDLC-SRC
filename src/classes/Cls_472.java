@@ -70,7 +70,7 @@ public class Cls_472 {
                         long var16 = Long.parseLong(var13.group(1));
                         double var18 = Double.parseDouble(var13.group(2));
                         long var20 = (long)(
-                            var16 * (60000L)
+                            var16 * 60000L
                                 + var18 * 1000.0
                         );
                         var14.add((Long)var20);
@@ -97,17 +97,17 @@ public class Cls_472 {
             for (int var26 = 0; var26 < var6.size(); var26++) {
                 id_4753 var27 = (id_4753)var6.get(var26);
                 long var28 = var27.id_1689;
-                long var29 = var26 + 1 < var6.size() ? ((id_4753)var6.get(var26 + 1)).id_1689 : var28 + (4500L);
+                long var29 = var26 + 1 < var6.size() ? ((id_4753)var6.get(var26 + 1)).id_1689 : var28 + 4500L;
                 long var30 = var29 - var28;
                 long var32;
-                if (var30 > (7000L)) {
+                if (var30 > 7000L) {
                     var32 = var28
                         + Math.min(
                             var30,
-                            Math.max(3000L, var27.id_7374.length() * (110L))
+                            Math.max(3000L, var27.id_7374.length() * 110L)
                         );
                 } else {
-                    var32 = Math.max(var28 + (800L), var29 - (80L));
+                    var32 = Math.max(var28 + 800L, var29 - 80L);
                 }
 
                 List var19 = id_8060(var27.id_7374, var28, var32);
@@ -179,7 +179,7 @@ public class Cls_472 {
 
         String var5;
         if (var1 == null || var1.isEmpty()) {
-            var5 = "Music Pl".concat("aying");
+            var5 = "Music Playing";
         } else if (var2 != null && !var2.isEmpty()) {
             var5 = var1 + " • " + var2;
         } else {

@@ -37,10 +37,7 @@ public enum Cls_163 {
             Cls_067.id_0873().id_1240(var1);
             id_0847.id_0848(
                 Text.of(
-                    Cls_681.id_3153("commands.co"
-                            .concat(
-                                s7708ceiw("꓂ꕟ\uabefꩴ껖꼶꦳\ua8c9뭡맵", 508288437, 357563535, Integer.rotateLeft(-2117909842, 28))
-                            ), new Object[]{var1})
+                    Cls_681.id_3153("commands.config.saved", new Object[]{var1})
                 )
             );
         }
@@ -87,16 +84,6 @@ public enum Cls_163 {
 
     public static List allNames() {
         return Arrays.stream(values()).map(Cls_163::deobf_lambda_allNames_5).collect(Collectors.toList());
-    }
-
-    private static String s7708ceiw(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -77041496 ^ var2 - var5) + id_3149, 24) ^ id_2492 + var5 * 2130116715);
-        }
-
-        return new String(var4);
     }
 
     private static boolean deobf_lambda_from_4(String var0, Cls_163 var1) {

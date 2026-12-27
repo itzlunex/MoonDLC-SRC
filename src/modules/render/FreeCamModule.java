@@ -39,7 +39,7 @@ public class FreeCamModule extends ModuleBase {
         .id_0155(5.0F)
         .id_0156(0.05F)
         .id_0157(0.3F);
-    public final Cls_214 id_2102 = new Cls_214(this, "SpeedModule Chunk Cull").id_0305(false);
+    public final Cls_214 id_2102 = new Cls_214(this, "No Chunk Cull").id_0305(false);
     public final Cls_575 id_2103 = new Cls_575(this, "Render Position");
     public final Cls_743 id_0642 = new Cls_743(this.id_2103, "Hitbox").id_1416();
     public final Cls_743 id_2104 = new Cls_743(this.id_2103, "Player");

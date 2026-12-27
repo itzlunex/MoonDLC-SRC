@@ -16,8 +16,7 @@ public class Cls_453 {
                 if (var3 == null || var3.isBlank()) {
                     id_0847.id_0850(
                         Text.of(
-                            id_5767("莪ᗣ騹⺀닅㼾질城ᰲ遲id_7863素\uf778懚\ude50䩤", 323168525, Integer.reverse(-1812071750) ^ -2000315490, -852046447)
-                                .concat(" player name")
+                            "Please specify a player name"
                         )
                     );
                     return;
@@ -40,7 +39,7 @@ public class Cls_453 {
 
                 if (!var4.id_0150(var3)) {
                     id_0847.id_0850(
-                        Text.of(id_5767("ꐤ㑭릳༖镝ᚧ\ue246繝쮣䇭\udb0a겡\u20ff衘㖐ꏯ⤄튘䛬쩿羜\ueded朳Ⴣ賏㰽끻⟑\udd26༽髂☒뉧㧕䍜", 1139641633, Integer.reverse(131561445) ^ -1532806212, -852046447))
+                        Text.of("Player not found in the staff list.")
                     );
                 } else {
                     var4.id_5898(var3);
@@ -51,8 +50,7 @@ public class Cls_453 {
                 var4.Cls_534();
                 id_0847.id_0848(
                     Text.of(
-                        id_5767("᮷跥ร몙⋎꽥嶚쏊琯\uf87d", -1189783925, 1776168297, Integer.rotateLeft(919441869, 24))
-                            .concat(" cleared.")
+                        "Staff list cleared."
                     )
                 );
                 break;
@@ -68,7 +66,7 @@ public class Cls_453 {
 
     public Cls_046 id_6082() {
         return Cls_104.id_0856(
-                id_5767("᧶辄B듸Ⴏ鵗", Integer.reverse(1698399303) ^ -497101181, -1881531405, 839206823),
+                "staffs",
                 this::id_7875
             ).id_0839();
     }
@@ -86,16 +84,6 @@ public class Cls_453 {
         var10001[4] = "clear";
         var10001[5] = "list";
         var0.id_0831(var10001);
-    }
-
-    private static String id_5767(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1303543007 ^ var2 - var5) + id_7860, 24) ^ Cls_799 + var5 * -64785235);
-        }
-
-        return new String(var4);
     }
 
     private void id_7875(Cls_104 var1) {

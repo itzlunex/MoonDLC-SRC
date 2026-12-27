@@ -27,20 +27,9 @@ public class PacketLoggerModule extends ModuleBase {
 
     @Override
     public void nt() {
-        this.id_8376("Packet Logger Enable"
-                .concat(id_8039("횄蔈煌ⷾ首瑘•鳥䢼❿鍿伦㮙鞢䈘㸎\ueae5䚨㕺\ue132巪ৗ\ue5c4", 249925583, 1945732523, Integer.reverse(718701040) ^ 1066981735)));
+        this.id_8376("Packet Logger Enabled. Logging C2S packets.");
         this.id_8368 = 0;
         this.id_8367 = System.currentTimeMillis();
-    }
-
-    private static String id_8039(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -286448997 ^ var2 ^ var5 * 640279335 ^ Cls_049, 25) ^ id_3739);
-        }
-
-        return new String(var4);
     }
 
     private void id_8370(Cls_729 var1) {
@@ -51,7 +40,7 @@ public class PacketLoggerModule extends ModuleBase {
 
         Packet var2 = var1.id_2280();
         long var3 = System.currentTimeMillis();
-        if (var3 - this.id_8367 > (40L)) {
+        if (var3 - this.id_8367 > 40L) {
             this.id_8368++;
         }
 

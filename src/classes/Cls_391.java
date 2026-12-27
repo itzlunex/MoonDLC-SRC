@@ -10,7 +10,7 @@ public class Cls_391 extends Cls_500 {
     private static final int id_6752 = -1264801838;
 
     public Cls_391(int var1) {
-        if (var1 >= 0 && var1 <= (8)) {
+        if (var1 >= 0 && var1 <= 8) {
             this.id_6750 = var1;
         } else {
             throw new IllegalArgumentException("Hotbar Slot ID must be between 0 and 8");

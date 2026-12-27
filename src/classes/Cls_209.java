@@ -188,7 +188,7 @@ public final class Cls_209 implements Cls_412 {
                     this.id_4195(var1);
                 }
 
-                if (var1.size() < (96) || !this.id_4198(var2)) {
+                if (var1.size() < 96 || !this.id_4198(var2)) {
                     return;
                 }
 
@@ -282,16 +282,6 @@ public final class Cls_209 implements Cls_412 {
         return "Neuro: dataset i model zostały wyczyszczone.";
     }
 
-    private static String id_2412(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 2015282928 ^ var2 - var5) + id_4184, 15) ^ id_4183 + var5 * 1513433581);
-        }
-
-        return new String(var4);
-    }
-
     public String id_4177() {
         if (!Cls_834.id_0021()) {
             Cls_834.id_0022();
@@ -315,7 +305,7 @@ public final class Cls_209 implements Cls_412 {
             this.id_4181 = this.id_4162.submit(() -> this.id_4214(var1, var2));
         }
 
-        return var1.size() < (96)
+        return var1.size() < 96
             ? "Neuro: zapisano " + var1.size() + " próbek, ale potrzeba co najmniej 96. Nagraj dłuższą walkę."
             : "Neuro: zapisano " + var1.size() + " próbek z " + this.id_4176 + " ataków. Trening działa w tle.";
     }
@@ -351,17 +341,12 @@ public final class Cls_209 implements Cls_412 {
 
         synchronized (this.id_4159) {
             if (!this.id_4172) {
-                this.id_4182 = Cls_586.id_2782.toPath().resolve(id_2412("㥧抟䲚뚲\ue0da", Integer.reverse(1787807047) ^ -566478391, 235646287, 1150342167));
+                this.id_4182 = Cls_586.id_2782.toPath().resolve("neuro");
                 this.Cls_762 = this.id_4182
-                    .resolve("combat-sa".concat(id_2412("鞣챍\ue244ᡢ丁摏騲뀯\ue6d5", 1251684307, Integer.reverse(789772602) ^ 1878891492, 1150342167)));
+                    .resolve("combat-samples.nds");
                 this.Cls_577 = this.id_4182
                     .resolve(
-                        id_2412(
-                                "幯ց⮏통蟕귛叠秶⽘픫לּ",
-                                Integer.reverse(-1949492182) ^ 1522574884,
-                                332838137,
-                                1150342167
-                            ).concat(id_2412("䪉ᅻ㽧씊錿뤬䜒", 1727795257, Integer.reverse(1099819825) ^ -22206317, 1150342167))
+                        "rotation-model.nnm"
                     );
                 this.id_4211();
                 Moondlc.getInstance().getEventManager().id_3618(this);
@@ -431,10 +416,7 @@ public final class Cls_209 implements Cls_412 {
             return "Neuro: odtwarzanie zatrzymane.";
         } else if (this.id_4169) {
             this.id_2690();
-            return id_2412("쓶鼮넫䬃ᵫ㜭줊\ue349떢來憘㯠췲\ue7c8빢倯", -353794311, Integer.reverse(-1896574926) ^ -1557864451, 287935986)
-                .concat(id_2412("헐踶ꀥ娂\u0c74♳\ud842\uf25a꒠廑烟⫤\udcfa\uf6d2꼲", Integer.rotateLeft(965864545, 22), 353865751, 287935986))
-                .concat("chczasowy model")
-                .concat(" pozostał bez zmian.");
+            return "Neuro: trening zatrzymany; dotychczasowy model pozostał bez zmian.";
         } else {
             return "Neuro: żaden tryb nie jest aktywny.";
         }
@@ -627,7 +609,7 @@ public final class Cls_209 implements Cls_412 {
                     this.id_4161.add(var1);
                 } else {
                     long var3 = ThreadLocalRandom.current().nextLong(this.id_4175);
-                    if (var3 < (100000L)) {
+                    if (var3 < 100000L) {
                         this.id_4161.set((int)var3, var1);
                     }
                 }
@@ -636,7 +618,7 @@ public final class Cls_209 implements Cls_412 {
     }
 
     private void id_4245(int var1, Cls_505 var2) {
-        if (this.id_1352.size() == (32)) {
+        if (this.id_1352.size() == 32) {
             this.id_1352.removeFirst();
         }
 
@@ -699,13 +681,13 @@ public final class Cls_209 implements Cls_412 {
                     if (var2.readInt() == 1313100593 && var2.readInt() == 1) {
                         int var3 = var2.readInt();
                         int var4 = var2.readInt();
-                        if (var3 == 22 && var4 >= 0 && var4 <= (100000)) {
+                        if (var3 == 22 && var4 >= 0 && var4 <= 100000) {
                             var1.ensureCapacity(var4);
 
                             for (int var5 = 0; var5 < var4; var5++) {
                                 float[] var6 = new float[22];
 
-                                for (int var7 = 0; var7 < (22); var7++) {
+                                for (int var7 = 0; var7 < 22; var7++) {
                                     var6[var7] = var2.readFloat();
                                     if (!Float.isFinite(var6[var7])) {
                                         throw new IOException("Non-finite Neuro dataset feature");

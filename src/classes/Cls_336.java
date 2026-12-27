@@ -18,15 +18,15 @@ public class Cls_336 {
             var4[var5] = var5++;
         }
 
-        for (int var6 = 0; var6 < (256); var6++) {
+        for (int var6 = 0; var6 < 256; var6++) {
             int var7 = var3.nextInt(256 - var6) + var6;
             int var8 = var4[var6];
             var4[var6] = var4[var7];
             var4[var7] = var8;
         }
 
-        for (int var9 = 0; var9 < (256); var9++) {
-            this.id_4400[var9] = this.id_4400[var9 + (256)] = var4[var9];
+        for (int var9 = 0; var9 < 256; var9++) {
+            this.id_4400[var9] = this.id_4400[var9 + 256] = var4[var9];
         }
     }
 
@@ -35,8 +35,8 @@ public class Cls_336 {
             Cls_834.id_0022();
         }
 
-        int var7 = (int)Math.floor(var1) & (Integer.reverse(-977226727) ^ -1741880484);
-        int var8 = (int)Math.floor(var3) & (255);
+        int var7 = (int)Math.floor(var1) & (255);
+        int var8 = (int)Math.floor(var3) & 255;
         int var9 = (int)Math.floor(var5) & 255;
         var1 -= Math.floor(var1);
         var3 -= Math.floor(var3);
@@ -100,7 +100,7 @@ public class Cls_336 {
             throw null;
         }
 
-        int var7 = var0 & (15);
+        int var7 = var0 & 15;
         double var8 = var7 < 8 ? var1 : var3;
         double var10 = var7 < 4
             ? var3

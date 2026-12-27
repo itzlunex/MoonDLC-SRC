@@ -35,7 +35,7 @@ public final class Cls_051 {
 
     @Override
     public final String toString() {
-        return "Cls_051[" + "id_1078=" + this.id_1078 + ", " + "Cls_832=" + this.Cls_832 + ", " + "id_1079=" + this.id_1079 + ", " + "NoInteractModule=" + this.NoInteractModule + ", " + "id_1080=" + this.id_1080 + ", " + "id_1081=" + this.id_1081 + ", " + "id_1082=" + this.id_1082 + "]";
+        return "Cls_051[id_1078=" + this.id_1078 + ", " + "Cls_832=" + this.Cls_832 + ", " + "id_1079=" + this.id_1079 + ", " + "NoInteractModule=" + this.NoInteractModule + ", " + "id_1080=" + this.id_1080 + ", " + "id_1081=" + this.id_1081 + ", " + "id_1082=" + this.id_1082 + "]";
     }
 
     @Override

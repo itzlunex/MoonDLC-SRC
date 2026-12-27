@@ -40,7 +40,7 @@ public class Cls_004 implements Cls_412 {
         float var5 = (float)Math.sin(var4 * 3.141592653589793);
         float var6 = var1.id_0036() + this.id_0015 * var5;
         float var7 = Math.max(
-            -90.0F, Math.min(Float.intBitsToFloat(Integer.rotateLeft(69943296, 4)), var1.id_0029() + this.id_0016 * var5)
+            -90.0F, Math.min(90.0F, var1.id_0029() + this.id_0016 * var5)
         );
         return new Cls_772(var6, var7);
     }
@@ -51,7 +51,7 @@ public class Cls_004 implements Cls_412 {
         }
 
         this.id_0009 = Math.max(10, var1);
-        if (this.id_0010 == (35) || this.id_0010 < (10)) {
+        if (this.id_0010 == 35 || this.id_0010 < 10) {
             this.id_0023();
         }
     }

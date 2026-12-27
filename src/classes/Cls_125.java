@@ -59,7 +59,7 @@ public class Cls_125 implements Cls_195 {
         for (int var7 = 0; var7 < 8; var7++) {
             float var8 = this.id_2640(var4, var1, var2);
             float var9 = this.id_2644(var4, var1, var2);
-            if (Math.abs(var8 - var3) < 1.0E-5F || Math.abs(var9) < Float.intBitsToFloat(Integer.rotateLeft(-560282853, 9))
+            if (Math.abs(var8 - var3) < 1.0E-5F || Math.abs(var9) < 1.0E-6F
                 )
              {
                 break;

@@ -46,7 +46,7 @@ public class Cls_517 extends Cls_395 implements Cls_412 {
             var9 = 3.4028235E38F;
             var10 = -1.0F;
             while (var10 <= 1.0F) {
-                var11 = Float.intBitsToFloat(Integer.reverse(2119000931) ^ 2034676350);
+                var11 = -1.0F;
                 loop3:
                 while (var11 <= 1.0F) {
                     block2: {

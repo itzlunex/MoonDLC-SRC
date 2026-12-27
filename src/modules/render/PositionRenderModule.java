@@ -553,7 +553,7 @@ public class PositionRenderModule extends ModuleBase {
     }
 
     public int id_10119() {
-        return Math.max(1, Math.round(this.id_6241.id_0175() * Float.intBitsToFloat(Integer.reverse(-2106978732) ^ 1846171201)));
+        return Math.max(1, Math.round(this.id_6241.id_0175() * 1000.0F));
     }
 
     public void id_10121(Cls_761 var1, float var2) {

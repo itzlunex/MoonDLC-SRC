@@ -192,7 +192,7 @@ public class ElytraHelperModule extends ModuleBase {
         if (this.id_2692 == Cls_228.id_4674) {
             if (mc.player != null) {
                 if (!mc.player.isOnGround()) {
-                    this.id_2795 = (boolean)var1;
+                    this.id_2795 = var1;
                     mc.options.jumpKey.setPressed(false);
                     this.id_2692 = Cls_228.id_4675;
                     return;
@@ -208,7 +208,7 @@ public class ElytraHelperModule extends ModuleBase {
         } else if (mc.player.isOnGround() || mc.player.isTouchingWater() || mc.player.isSubmergedInWater() || mc.player.isInLava()) {
             this.id_11023 = false;
         } else if (this.id_11019.id_0179() && !mc.player.isGliding() && !(mc.player.fallDistance <= 0.0F)) {
-            this.id_11032((boolean)(this.id_1535.id_0179() && !this.id_11023));
+            this.id_11032(this.id_1535.id_0179() && !this.id_11023);
             this.id_11023 = true;
         }
     }
@@ -322,7 +322,7 @@ public class ElytraHelperModule extends ModuleBase {
         if (mc.player != null && mc.interactionManager != null) {
             int var1 = -1;
 
-            for (int var2 = 0; var2 < (9); var2++) {
+            for (int var2 = 0; var2 < 9; var2++) {
                 ItemStack var3 = mc.player.getInventory().getStack(var2);
                 if (!var3.isEmpty() && var3.getItem() == Items.FIREWORK_ROCKET) {
                     var1 = var2;

@@ -30,15 +30,7 @@ public class Cls_504 implements Cls_412 {
                     Text.of(
                         String.format(
                             Cls_681.id_1398(
-                                "commands.targ"
-                                    .concat(
-                                        id_8453(
-                                            "นㆉ砝嚚鴽\u0fe6ꋗ\ue839얁ఫㅷ秚匐",
-                                            Integer.reverse(-2136801700) ^ -1248413374,
-                                            -28908669,
-                                            Integer.rotateLeft(737569286, 14)
-                                        )
-                                    )
+                                "commands.target.list_entry"
                             ),
                             (Integer)(var1 + 1),
                             var2
@@ -92,20 +84,6 @@ public class Cls_504 implements Cls_412 {
         return this.id_8449;
     }
 
-    private static String id_8453(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 1707662070) + Cls_801 ^ Integer.reverse(var2 + var5 * -1963378447), 26) - id_8450);
-        }
-
-        return new String(var4);
-    }
-
     public void id_7699() {
         this.id_8448 = null;
     }
@@ -119,22 +97,12 @@ public class Cls_504 implements Cls_412 {
             this.id_8449.clear();
             id_0847.id_0848(
                 Text.of(
-                    Cls_681.id_1398(id_8453(
-                            "编첼\uf6fb롹ቄ麍厢旷⢃ȟ춏\uf53e뭪\u0ffe鰪嚒摞⦗ŕ쬐\uf5bd룷㋄",
-                            -381197603,
-                            Integer.reverse(1431465129) ^ 339910962,
-                            -2038656402
-                        ))
+                    Cls_681.id_1398("commands.target.cleared")
                 )
             );
         } else {
             id_0847.id_0848(Text.of(Cls_681.id_1398(
-                        id_8453(
-                            "跐䅙\uea95Ꙕᐶ\udef4俬禺㝩讞쉉\ue8f3ꏘᔇ\udc94匏硪㒿踀뿅\ue907",
-                            Integer.rotateLeft(-1806711738, 26),
-                            -24683842,
-                            -2038656402
-                        )
+                        "commands.target.empty"
                     )));
         }
     }
@@ -161,7 +129,7 @@ public class Cls_504 implements Cls_412 {
             id_0847.id_0850(Text.of(Cls_681.id_1398("commands.target.self_error")));
         } else {
             this.id_8449.add(var1);
-            id_0847.id_0848(Text.of(Cls_681.id_3153("commands.".concat("target.added"), new Object[]{var1})));
+            id_0847.id_0848(Text.of(Cls_681.id_3153("commands.target.added", new Object[]{var1})));
         }
     }
 

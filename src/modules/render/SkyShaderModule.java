@@ -227,12 +227,12 @@ public class SkyShaderModule extends ModuleBase {
                 }
                 break;
             case 80204865:
-                if (var1.equals(id_2539("괠붬谬鍀\ue3d4", Integer.reverse(312585484) ^ -1570999729, -448548845, -1665532415))) {
+                if (var1.equals("Stars")) {
                     var2 = 7;
                 }
                 break;
             case 1381026029:
-                if (var1.equals(id_2539("뎫ꌧ銧跋id_2560\uece6\udc16쾁", Integer.rotateLeft(1635364790, 3), 135341101, -1665532415))) {
+                if (var1.equals("Starfall")) {
                     var2 = 3;
                 }
                 break;
@@ -327,19 +327,5 @@ public class SkyShaderModule extends ModuleBase {
         RenderSystem.depthFunc(515);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.setProjectionMatrix(var0, ProjectionType.PERSPECTIVE);
-    }
-
-    private static String id_2539(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 348888198 ^ var2 - var5) + id_2535, 10) ^ id_2534 + var5 * 1866395499);
-        }
-
-        return new String(var4);
     }
 }

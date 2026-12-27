@@ -302,7 +302,7 @@ public class Cls_831 implements Cls_412 {
             if (var3 == null) {
                 Moondlc.getInstance()
                     .getNotificationManager()
-                    .id_0118(Cls_754.id_0120, "Item SpeedModule".concat("t Found"), "You need to have " + var1.getName().getString() + " in your inventory");
+                    .id_0118(Cls_754.id_0120, "Item SpeedModulet Found", "You need to have " + var1.getName().getString() + " in your inventory");
             } else if (!mc.player.getItemCooldownManager().isCoolingDown(var3.Cls_184())) {
                 this.id_7852 = var1;
                 this.id_10539 = id_3873.id_11646();

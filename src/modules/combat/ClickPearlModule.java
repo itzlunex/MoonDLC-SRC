@@ -103,7 +103,7 @@ public class ClickPearlModule extends ModuleBase {
         int var1 = this.id_0380();
         if (var1 != -1) {
             this.id_5856 = mc.player.getInventory().selectedSlot;
-            if (var1 == (45)) {
+            if (var1 == 45) {
                 this.id_6446 = 45;
                 this.id_5926 = Cls_809.id_11200;
             } else if (var1 < 9) {
@@ -124,7 +124,7 @@ public class ClickPearlModule extends ModuleBase {
 
     private void id_9147() {
         if (this.id_6446 >= 0) {
-            if (this.id_6446 <= (8)) {
+            if (this.id_6446 <= 8) {
                 if (this.id_6446 != this.id_5856) {
                     if (this.id_11192.id_0179()) {
                         id_0432.id_3491(this.id_6446);
@@ -156,7 +156,7 @@ public class ClickPearlModule extends ModuleBase {
                 Cls_768.id_4385 = var5;
             }
 
-            if (this.id_6446 != (45) && this.id_6446 != this.id_5856) {
+            if (this.id_6446 != 45 && this.id_6446 != this.id_5856) {
                 this.id_5926 = Cls_809.id_0460;
             } else if (this.id_6121) {
                 this.id_5926 = Cls_809.id_8053;
@@ -176,7 +176,7 @@ public class ClickPearlModule extends ModuleBase {
             return var6 != 0;
         } else {
             return this.id_6446 >= 0
-                && this.id_6446 < (9)
+                && this.id_6446 < 9
                 && mc.player.getInventory().getStack(this.id_6446).isOf(Items.ENDER_PEARL);
         }
     }
@@ -191,10 +191,10 @@ public class ClickPearlModule extends ModuleBase {
 
         block1: {
             if (mc.player.getOffHandStack().isOf(Items.ENDER_PEARL)) {
-                var2 = Integer.rotateLeft(1474560, 17);
+                var2 = 45;
             } else {
                 var1 = 0;
-                while (var1 < (36)) {
+                while (var1 < 36) {
                     if (!mc.player.getInventory().getStack(var1).isOf(Items.ENDER_PEARL)) {
                         var1++;
                     } else {
@@ -245,8 +245,8 @@ public class ClickPearlModule extends ModuleBase {
             if (mc.interactionManager != null) {
                 this.id_7090();
                 if (this.id_6121) {
-                    if (this.id_1069 >= (9)) {
-                        if (this.id_1069 < (36)) {
+                    if (this.id_1069 >= 9) {
+                        if (this.id_1069 < 36) {
                             if (this.id_6446 >= 0) {
                                 if (!(this.id_6446 >= 9)) {
                                     id_3873.id_5955(this.id_1069, this.id_6446);

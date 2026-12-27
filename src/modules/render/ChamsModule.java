@@ -297,15 +297,15 @@ public class ChamsModule extends ModuleBase {
             }
 
             if (var1.getUniform("TintOpacity") != null) {
-                float var4 = var2.getAlpha() / Float.intBitsToFloat(Integer.reverse(642916462) ^ 897272420);
-                var1.getUniform(id_6543("궎\u181f쇢掷鍦㛭\ue7b3嵛뫭\u033b환", Integer.reverse(-574140798) ^ -262478776, 869115289, -1040875018))
+                float var4 = var2.getAlpha() / 255.0F;
+                var1.getUniform("TintOpacity")
                     .set(this.id_6519.id_0175() * var4);
             }
 
             if ((this.id_6556() || this.id_6575() || this.id_6558()) && var1.getUniform("Time") != null) {
                 float var8 = this.id_6558() ? this.id_6533.id_0175() : this.id_6522.id_0175();
                 float var5 = (float)(
-                    System.currentTimeMillis() % (1000000L)
+                    System.currentTimeMillis() % 1000000L
                         / 1000.0
                 );
                 var1.getUniform("Time").set(var5 * var8);
@@ -316,7 +316,7 @@ public class ChamsModule extends ModuleBase {
             }
 
             if (this.id_6575()) {
-                if (var1.getUniform(id_6543("槗큃㘶菺屭\uf8bb\u0fe3ꩂ", 1246670591, Integer.reverse(1423852558) ^ 196999000, -1040875018))
+                if (var1.getUniform("BlurSize")
                     != null) {
                     var1.getUniform("BlurSize").set(this.id_6524.id_0175());
                 }
@@ -326,7 +326,7 @@ public class ChamsModule extends ModuleBase {
                 }
 
                 if (var1.getUniform("Refraction") != null) {
-                    var1.getUniform(id_6543("\ue6a4偼뗅ઝ\ude65科耊╼\uf3c4与", 2015968595, 1045228708, Integer.rotateLeft(-1338058690, 19)))
+                    var1.getUniform("Refraction")
                         .set(this.id_5464.id_0175());
                 }
 
@@ -355,16 +355,6 @@ public class ChamsModule extends ModuleBase {
                 }
             }
         }
-    }
-
-    private static String id_6543(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -1182171294) + Cls_156 ^ Integer.reverse(var2 + var5 * 793406451), 26) - id_0932);
-        }
-
-        return new String(var4);
     }
 
     public VertexConsumerProvider id_6567(VertexConsumerProvider var1, PlayerEntityRenderState var2) {
@@ -624,7 +614,7 @@ public class ChamsModule extends ModuleBase {
 
     public int id_6585(PlayerEntityRenderState var1) {
         Color var2 = this.id_6550(var1);
-        float var3 = var2.getAlpha() / Float.intBitsToFloat(Integer.reverse(865389982) ^ 986458572);
+        float var3 = var2.getAlpha() / 255.0F;
         Cls_349 var4 = Cls_349.id_1261(var2.getRGB()).id_0249(this.id_6512.id_0175() * var3);
         return var4.Cls_623();
     }
@@ -1040,7 +1030,7 @@ public class ChamsModule extends ModuleBase {
                             var11 = var7.getBlue();
                             var12 = MathHelper.clamp(var8, 0, 255) << 24
                                 | var9 << 16
-                                | var10 << (8)
+                                | var10 << 8
                                 | var11;
                             var1.vertex(var2, var3.x(), var3.y(), var3.z()).texture(var5.u(), var5.v()).color(var12);
                             var1.vertex(var2, var4.x(), var4.y(), var4.z()).texture(var6.u(), var6.v()).color(var12);
@@ -1151,7 +1141,7 @@ public class ChamsModule extends ModuleBase {
     private long id_6594() {
         long var1 = mc.world != null ? mc.world.getTime() : 0L;
         int var3 = Math.round(mc.getRenderTickCounter().getTickDelta(false) * 10000.0F);
-        return var1 << 16 ^ var3 & (65535L);
+        return var1 << 16 ^ var3 & 65535L;
     }
 
     private static Object id_6600(Field var0, Object var1) {

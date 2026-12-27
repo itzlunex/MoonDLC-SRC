@@ -30,12 +30,12 @@ public class Cls_816 {
                     }
                     break;
                 case 113762:
-                    if (var7.equals(id_11547("펚평팧", 1781946643, -799766690, Integer.reverse(1408277255) ^ -624202568))) {
+                    if (var7.equals("set")) {
                         var8 = 4;
                     }
                     break;
                 case 3322014:
-                    if (var7.equals(id_11547("ᗍᖍᕨᔪ", -2036658477, Integer.rotateLeft(-1516101678, 21), 974283634))) {
+                    if (var7.equals("list")) {
                         var8 = 0;
                     }
                     break;
@@ -45,12 +45,12 @@ public class Cls_816 {
                     }
                     break;
                 case 108404047:
-                    if (var7.equals(id_11547("㏄㎖㍿㌬㋶", -1659394545, 54880004, Integer.reverse(-1777449315) ^ -2089807077))) {
+                    if (var7.equals("reset")) {
                         var8 = 3;
                     }
                     break;
                 case 1544803905:
-                    if (var7.equals(id_11547("ᷞᶚᵦᴤ\u1cfbᲿᱠ", 889862737, Integer.reverse(-1508878219) ^ 1625027841, Integer.reverse(-1797433899) ^ -1850156965))) {
+                    if (var7.equals("default")) {
                         var8 = 2;
                     }
             }
@@ -68,21 +68,13 @@ public class Cls_816 {
                 case 4:
                 case 5:
                     if (var3 == null || var3.isEmpty()) {
-                        id_0847.id_0850(Text.of(Cls_681.id_1398("commands.".concat("prefix.empty"))));
+                        id_0847.id_0850(Text.of(Cls_681.id_1398("commands.prefix.empty")));
                         return;
                     }
 
                     var4.id_4958(var3);
                     id_0847.id_0848(Text.of(Cls_681.id_3153(
-                                "commands."
-                                    .concat(
-                                        id_11547(
-                                            "\uf748\uf70f\uf7e7\uf7a1\uf665\uf629\uf6b8\uf6a8\uf685\uf551",
-                                            1981893795,
-                                            Integer.reverse(-226319066) ^ 234390576,
-                                            974283634
-                                        )
-                                    ),
+                                "commands.prefix.set",
                                 var3
                             )));
             }
@@ -95,21 +87,6 @@ public class Cls_816 {
 
     public Cls_046 id_11484() {
         return Cls_104.id_0856("prefix", this::id_3201).id_0839();
-    }
-
-    private static String id_11547(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -282649278 ^ var2 - var5) + id_3264, 7) ^ id_0309 + var5 * -1319043131);
-        }
-
-        return new String(var4);
     }
 
     private static void id_11557(Cls_142 var0) {

@@ -161,7 +161,7 @@ public class FallingStarsModule extends ModuleBase {
             try {
                 this.id_0283.removeIf(id_1832::id_1839);
                 long var2 = System.currentTimeMillis();
-                if (var2 - this.id_1820 > (100L)) {
+                if (var2 - this.id_1820 > 100L) {
                     this.id_1820 = var2;
                     int var4 = (int)this.id_1805.id_1840();
                     int var5 = Math.min(var4 - this.id_0283.size(), 3);
@@ -197,7 +197,7 @@ public class FallingStarsModule extends ModuleBase {
             float var15 = var1.nextFloat(0.0F, 360.0F);
             float var16 = var1.nextFloat(30.0F, 100.0F)
                 * (var1.nextBoolean() ? 1 : -1);
-            float var17 = var1.nextFloat(Float.intBitsToFloat(Integer.reverse(-2065543748) ^ 2113029921), 7.0F);
+            float var17 = var1.nextFloat(3.0F, 7.0F);
             this.id_0283.add(new id_1832(this, (float)var4, (float)var6, (float)var8, var11, var12, var13, var14, var15, var16, var17));
         }
     }

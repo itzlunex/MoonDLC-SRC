@@ -102,7 +102,7 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
     }
 
     private static int getGradientColor(int var0, int var1, int var2, int var3, long var4) {
-        float var6 = (float)((var1 + var4 / (10L)) % (360L));
+        float var6 = (float)((var1 + var4 / 10L) % 360L);
         float var7 = var6 / 360.0F;
         float var8 = (float)(
             (
@@ -122,9 +122,9 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
     private static int blendColors(int var0, int var1, float var2) {
         int var3 = var0 >> 24 & 255;
         int var4 = var0 >> 16 & 255;
-        int var5 = var0 >> (8) & (Integer.reverse(509502063) ^ -163153273);
+        int var5 = var0 >> 8 & (255);
         int var6 = var0 & 255;
-        int var7 = var1 >> (24) & 255;
+        int var7 = var1 >> 24 & 255;
         int var8 = var1 >> 16 & 255;
         int var9 = var1 >> 8 & 255;
         int var10 = var1 & 255;
@@ -132,7 +132,7 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
         int var12 = (int)(var4 + (var8 - var4) * var2);
         int var13 = (int)(var5 + (var9 - var5) * var2);
         int var14 = (int)(var6 + (var10 - var6) * var2);
-        return var11 << 24 | var12 << (16) | var13 << 8 | var14;
+        return var11 << 24 | var12 << 16 | var13 << 8 | var14;
     }
 
     private boolean shouldRender(HatModule var1, PlayerEntityRenderState var2) {
@@ -156,7 +156,7 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
 
     private static int withAlpha(int var0, float var1) {
         int var2 = MathHelper.clamp(
-            Math.round((var0 >>> 24 & (Integer.reverse(837638372) ^ 656062323)) * MathHelper.clamp(var1, 0.0F, 1.0F)),
+            Math.round((var0 >>> 24 & (255)) * MathHelper.clamp(var1, 0.0F, 1.0F)),
             0,
             255
         );
@@ -169,9 +169,9 @@ public class Cls_405 extends FeatureRenderer<PlayerEntityRenderState, PlayerEnti
         }
 
         int var6 = var5 >> 16 & 255;
-        int var7 = var5 >> (8) & 255;
-        int var8 = var5 & (255);
-        int var9 = var5 >> 24 & (255);
+        int var7 = var5 >> 8 & 255;
+        int var8 = var5 & 255;
+        int var9 = var5 >> 24 & 255;
         var0.vertex(var1, var2, var3, var4).color(var6, var7, var8, var9);
     }
 }

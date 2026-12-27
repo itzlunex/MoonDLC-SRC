@@ -52,7 +52,7 @@ public final class Cls_191 {
     public static Cls_191 id_3673(DataInput var0) throws IOException {
         int var1 = var0.readInt();
         int var2 = var0.readInt();
-        if (var1 == 22 && var2 == (Integer.reverse(-183399621) ^ -590247753)) {
+        if (var1 == 22 && var2 == (24)) {
             float[] var3 = id_3675(var0, 22);
             float[] var4 = id_3676(var0, 22);
             float[] var5 = Cls_548(var0, 528);
@@ -75,13 +75,7 @@ public final class Cls_191 {
                 return new Cls_191(var3, var4, var5, var6, var7, var8, var9, var10, var11, var12, var13);
             } else {
                 throw new IOException(
-                    Cls_145(
-                            "頦堊᠗\ud817預堕᠑\ud845頫堀᠐\ud817頊塅",
-                            -2056465939,
-                            Integer.rotateLeft(-2033564804, 12),
-                            1126409699
-                        )
-                        .concat("model metadata")
+                    "Corrupt Neuro model metadata"
                 );
             }
         } else {
@@ -146,20 +140,6 @@ public final class Cls_191 {
         try { return id_3675(var0, var1); } catch (IOException e) { throw new RuntimeException(e); }
     }
 
-    private static String Cls_145(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1734992059) + var5 ^ id_3667, 18) ^ var2 + id_3668);
-        }
-
-        return new String(var4);
-    }
-
     public float id_3687() {
         return this.id_3666;
     }
@@ -191,9 +171,9 @@ public final class Cls_191 {
             if (var2.length >= 24) {
                 if (!(var3.length < 2)) {
                     var4 = 0;
-                    while (!(var4 >= Integer.rotateLeft(100663296, 10))) {
+                    while (!(var4 >= 24)) {
                         var5 = this.CustomFogModule[var4];
-                        var6 = var4 * Integer.rotateLeft(1476395008, 6);
+                        var6 = var4 * 22;
                         var7 = 0;
                         while (!(var7 >= 22)) {
                             var8 = (var1[var7] - this.id_3657[var7]) * this.id_3658[var7];
@@ -206,9 +186,9 @@ public final class Cls_191 {
                     var4 = 0;
                     while (var4 < 2) {
                         var5 = this.id_0748[var4];
-                        var6 = var4 * (24);
+                        var6 = var4 * 24;
                         var7 = 0;
-                        while (!(var7 >= (24))) {
+                        while (!(var7 >= 24)) {
                             var5 += this.id_3660[var6 + var7] * var2[var7];
                             var7++;
                         }
@@ -224,9 +204,9 @@ public final class Cls_191 {
     }
 
     public static Cls_191 id_3710(List var0, id_1256 var1) {
-        if (var0.size() < (96)) {
+        if (var0.size() < 96) {
             throw new IllegalArgumentException(
-                "Not enough".concat(Cls_145("ཪ伄輯켿༸伥轪켹༫伧輺켦༯伹", Integer.reverse(844677638) ^ 180755987, 571419354, 168667314))
+                "Not enough Neuro samples"
             );
         }
 
@@ -234,11 +214,11 @@ public final class Cls_191 {
         int[] var3 = id_3711(var0.size(), var2);
         int var4 = Math.min(var3.length, 30000);
         int var5 = Math.max(
-            16, Math.min(3000, var4 / (10))
+            16, Math.min(3000, var4 / 10)
         );
         int var6 = var4 - var5;
         if (var6 < 48) {
-            var5 = Math.max(8, var4 / (20));
+            var5 = Math.max(8, var4 / 20);
             var6 = var4 - var5;
         }
 
@@ -270,7 +250,7 @@ public final class Cls_191 {
         int var30 = 0;
         long var31 = 0L;
 
-        for (int var33 = 1; var33 <= (50); var33++) {
+        for (int var33 = 1; var33 <= 50; var33++) {
             id_3705();
             id_3684(var3, var6, var2);
             float var34 = 0.0035F
@@ -293,7 +273,7 @@ public final class Cls_191 {
                     float var42 = 2.0F * (var22[0] - var40) * (1.0F - var22[0] * var22[0]);
                     float var43 = 2.0F * (var22[1] - var41) * (1.0F - var22[1] * var22[1]);
 
-                    for (int var44 = 0; var44 < (Integer.reverse(-286357728) ^ 81885039); var44++) {
+                    for (int var44 = 0; var44 < (24); var44++) {
                         var19[var44] += var42 * var21[var44];
                         var19[24 + var44] = var19[24 + var44] + var43 * var21[var44];
                         float var45 = var42 * var11[var44] + var43 * var11[24 + var44];
@@ -307,9 +287,9 @@ public final class Cls_191 {
                     for (int var55 = 0; var55 < 24; var55++) {
                         float var46 = var23[var55];
                         var18[var55] += var46;
-                        int var47 = var55 * (22);
+                        int var47 = var55 * 22;
 
-                        for (int var48 = 0; var48 < (22); var48++) {
+                        for (int var48 = 0; var48 < 22; var48++) {
                             float var49 = (var54[var48] - var7[var48]) * var8[var48];
                             var17[var47 + var48] = var17[var47 + var48] + var46 * var49;
                         }
@@ -332,7 +312,7 @@ public final class Cls_191 {
                 System.arraycopy(var11, 0, var26, 0, var11.length);
                 System.arraycopy(var12, 0, var27, 0, var12.length);
                 var30 = 0;
-            } else if (++var30 >= (7)) {
+            } else if (++var30 >= 7) {
                 break;
             }
         }
@@ -350,7 +330,7 @@ public final class Cls_191 {
         var9 = 0;
         while (var9 < 24) {
             var10 = var4[var9];
-            var11 = var9 * (22);
+            var11 = var9 * 22;
             var12 = 0;
             while (var12 < 22) {
                 var10 += var3[var11 + var12] * (var0[var12] - var1[var12]) * var2[var12];
@@ -362,9 +342,9 @@ public final class Cls_191 {
         var9 = 0;
         while (!(var9 >= 2)) {
             var10 = var6[var9];
-            var11 = var9 * (24);
+            var11 = var9 * 24;
             var12 = 0;
-            while (!(var12 >= (24))) {
+            while (!(var12 >= 24)) {
                 var10 += var5[var11 + var12] * var7[var12];
                 var12++;
             }
@@ -528,7 +508,7 @@ public final class Cls_191 {
 
         int var2 = var0.readInt();
         if (var2 != var1) {
-            throw new IOException("Corrupt Neur".concat(Cls_145("쁲耽䁪x쁴聺䁵i쀽聼䁯o쁼聤", Integer.reverse(-86733162) ^ 1649042088, -1118449502, -808518436)));
+            throw new IOException("Corrupt Neuro weight array");
         }
 
         float[] var3 = new float[var2];

@@ -33,7 +33,7 @@ public interface IModule extends Cls_527, Cls_412, Cls_341, Cls_570 {
         }
 
         ModuleInfo var3 = this.id_2792();
-        return var3 != null && !id_2793(var3.desc()).isBlank() ? id_2793(var3.desc()) : "SpeedModule description available";
+        return var3 != null && !id_2793(var3.desc()).isBlank() ? id_2793(var3.desc()) : "No description available";
     }
 
     ModuleInfo id_2792();

@@ -198,7 +198,7 @@ public final class WorldParticlesModule extends ModuleBase {
         float var15 = (var14 >>> 16 & 255) / 255.0F;
         float var16 = (var14 >>> 8 & 255) / 255.0F;
         float var17 = (var14 & 255) / 255.0F;
-        float var18 = (var14 >>> (24) & 255)
+        float var18 = (var14 >>> 24 & 255)
             / 255.0F;
         float var19 = MathHelper.sin(var13);
         float var20 = MathHelper.cos(var13);
@@ -421,9 +421,9 @@ public final class WorldParticlesModule extends ModuleBase {
             var6 = Color.HSBtoRGB(var7, 0.72F, 1.0F);
         }
 
-        int var11 = var6 >>> 24 & (255);
+        int var11 = var6 >>> 24 & 255;
         int var8 = MathHelper.clamp(Math.round(var11 * var5), 0, 255);
-        int var15 = var8 << 24 | var6 & (16777215);
+        int var15 = var8 << 24 | var6 & 16777215;
         if (Cls_834.id_0661() == 0) {
             var15 ^= 65244;
         }

@@ -54,20 +54,9 @@ public class Cls_814 {
                     var4.add(
                         new Cls_640(
                             id_1775.id_4849,
-                            "POLAR-"
-                                .concat(
-                                    id_8587("坫漩id_11529\u0e6c㘒ⷊ앿", 1066250531, Integer.reverse(1043214937) ^ 554772678, -1475421218)
-                                ),
-                            id_8587("ᲱⓌ䴲ׁ㷗♍캏웱\udf5dꞯ述졚㣭ᤫॷবᨐ㩭쫌ଡ଼㭅寓", 999373737, Integer.reverse(2139475524) ^ -1404058628, -1475421218)
-                                .concat(
-                                    id_8587(
-                                        "郃ꂔ텳쇙\uf1e4\ue22c㋈ʵግ揵叾䰣듥鵄\uf52e跸附븦嚉体",
-                                        -1496907999,
-                                        52842025,
-                                        Integer.reverse(661336923) ^ 1925319994
-                                    )
-                                ),
-                            Float.intBitsToFloat(Integer.rotateLeft(-590558001, 26)),
+                            "POLAR-ORDER-A",
+                            "Pre-Rotation Attack Packet Order Violation",
+                            0.95F,
                             "Attack packet sent before movement/rotation packet in the same tick",
                             0.0,
                             0.0,
@@ -81,10 +70,10 @@ public class Cls_814 {
                         new Cls_640(
                             id_1775.id_4849,
                             "POLAR-ORDER-B",
-                            "Duplicate Attack Packets in".concat(" Single Tick"),
+                            "Duplicate Attack Packets in Single Tick",
                             0.99F,
                             String.format(
-                                id_8587("囎ẹ睔濲垛ᰭ\uf4f5쳚핦鷈뗕ꈷ勉ꍴ댌쏀큺\u0007\uf0b9\ue136턏憹繂䛡꺶蝈뿶꟎챞꓾볙䔣涋և稴嫈䭨\ueb04id_11533\ud83aꠄ袭른夛䧧깔웠\udeb1\ue750", 1531297509, Integer.rotateLeft(1003667426, 29), -1475421218),
+                                "Emitted %d interact packets in a single tick",
                                 this.id_3596
                             ),
                             this.id_3596,
@@ -362,15 +351,5 @@ public class Cls_814 {
 
         Cls_834.id_0022();
         throw null;
-    }
-
-    private static String id_8587(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1382665407 ^ var2 - var5) + id_11526, 22) ^ id_6008 + var5 * -89330777);
-        }
-
-        return new String(var4);
     }
 }

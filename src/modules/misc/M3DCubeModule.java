@@ -188,8 +188,8 @@ public class M3DCubeModule extends ModuleBase {
     }
 
     private static int id_7823(int var0, float var1) {
-        int var2 = Math.clamp((int)(var1 * 255.0F), 0, Integer.reverse(-1113307580) ^ 576857410);
-        return var2 << (24) | var0 & 16777215;
+        int var2 = Math.clamp((int)(var1 * 255.0F), 0, 255);
+        return var2 << 24 | var0 & 16777215;
     }
 
     private void id_7817(Cls_024 var1) {

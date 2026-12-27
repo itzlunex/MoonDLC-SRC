@@ -326,7 +326,7 @@ public final class Cls_746 extends Cls_493 {
         this.Cls_792[var5] = var6;
         this.id_5493[var5] = this.id_1915(this.id_5493[var5], var8) + var8 * var10;
         this.id_9482[var5] = var3;
-        long var11 = Math.max(1L, Math.round(var2.id_0215().id_0175())) * (1000000L);
+        long var11 = Math.max(1L, Math.round(var2.id_0215().id_0175())) * 1000000L;
         this.id_10775[var5] = var11;
         this.id_0483 = var1;
         this.id_6169 = var3;

@@ -98,7 +98,7 @@ public class ChestStealerModule extends ModuleBase {
             throw null;
         }
 
-        int var3 = var1.getRows() * (9);
+        int var3 = var1.getRows() * 9;
 
         for (int var4 = var3; var4 < var1.slots.size(); var4++) {
             ItemStack var5 = var1.getSlot(var4).getStack();
@@ -204,7 +204,7 @@ public class ChestStealerModule extends ModuleBase {
     }
 
     private int id_3663(GenericContainerScreenHandler var1) {
-        int var2 = var1.getRows() * (9);
+        int var2 = var1.getRows() * 9;
         if (this.id_9149.id_0328()) {
             int var8 = ThreadLocalRandom.current().nextInt(var2);
 

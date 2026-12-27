@@ -231,7 +231,7 @@ public class Cls_073 extends Cls_493 {
         Color var2 = TargetEspModule.Cls_479().id_1505();
         if (var1.hurtTime > 0) {
             Color var3 = new Color(
-                Integer.reverse(-528880116) ^ 813145848, 50, 50, 255
+                255, 50, 50, 255
             );
             float var4 = var1.hurtTime / 10.0F;
             int var5 = (int)(var3.getRed() * var4 + var2.getRed() * (1.0F - var4));

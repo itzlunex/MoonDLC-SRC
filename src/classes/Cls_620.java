@@ -33,7 +33,7 @@ public final class Cls_620 implements Cls_046 {
 
     @Override
     public final String toString() {
-        return "Cls_620[" + "id_9554=" + this.id_9554 + ", " + "id_9555=" + this.id_9555 + ", " + "id_2447=" + this.id_2447 + ", " + "id_9556=" + this.id_9556 + ", " + "id_8925=" + this.id_8925 + ", " + "id_9557=" + this.id_9557 + "]";
+        return "Cls_620[id_9554=" + this.id_9554 + ", " + "id_9555=" + this.id_9555 + ", " + "id_2447=" + this.id_2447 + ", " + "id_9556=" + this.id_9556 + ", " + "id_8925=" + this.id_8925 + ", " + "id_9557=" + this.id_9557 + "]";
     }
 
     @Override

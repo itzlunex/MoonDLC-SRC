@@ -397,7 +397,7 @@ public abstract class Cls_178 extends ModuleBase {
                 String var11 = var2.player.getName().getString().toLowerCase(Locale.ROOT);
                 if (var10.contains(var11) && (var10.contains("failed") || var10.contains("flagged")) && this.id_3440.id_0525()) {
                     long var13 = System.currentTimeMillis();
-                    if (var13 - this.id_3459 > (10000L)) {
+                    if (var13 - this.id_3459 > 10000L) {
                         this.id_3458 = 0;
                     }
 
@@ -930,7 +930,7 @@ public abstract class Cls_178 extends ModuleBase {
             return -1;
         }
 
-        for (int var3 = 0; var3 <= (8); var3++) {
+        for (int var3 = 0; var3 <= 8; var3++) {
             ItemStack var4 = var2.player.getInventory().getStack(var3);
             if (!var4.isEmpty() && var4.getItem() instanceof BlockItem var5 && var1.contains(var5.getBlock())) {
                 return var3;
@@ -968,20 +968,6 @@ public abstract class Cls_178 extends ModuleBase {
         var1.vertex(var2, (float)var9, (float)var11, (float)var13).color(var16, var17, var18, var19);
     }
 
-    private static String id_3517(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 626294671) + var5 ^ id_3463, 26) ^ var2 + id_3464);
-        }
-
-        return new String(var4);
-    }
-
     private static void id_3472(int var0) {
     }
 
@@ -998,7 +984,7 @@ public abstract class Cls_178 extends ModuleBase {
 
         if (this.id_0302.id_1907("Grim")) {
             var1 = Cls_130.id_2671;
-        } else if (this.id_0302.id_1907(id_3517("떞둹됿들뒮띹", 1606137897, Integer.rotateLeft(1429514538, 1), -634249755))) {
+        } else if (this.id_0302.id_1907("Strict")) {
             var1 = Cls_130.id_0244;
         } else if (!this.id_0302.id_1907("Vanilla")) {
             var1 = Cls_130.id_2673;

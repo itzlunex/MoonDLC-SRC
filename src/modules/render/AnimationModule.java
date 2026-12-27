@@ -192,7 +192,7 @@ public class AnimationModule extends ModuleBase {
             throw null;
         } else if (this.id_0007() && this.id_3930()) {
             float var3 = Math.min(1.0F, (float)(System.currentTimeMillis() - var1)
-                    / Math.max(Float.intBitsToFloat(Integer.rotateLeft(2132, 19)), this.id_3891.id_0175() * Float.intBitsToFloat(Integer.rotateLeft(138510336, 3))));
+                    / Math.max(80.0F, this.id_3891.id_0175() * 35.0F));
             return 0.86F + 0.14F * this.id_3925(var3);
         } else {
             return 1.0F;
@@ -205,7 +205,7 @@ public class AnimationModule extends ModuleBase {
         }
 
         float var3 = this.id_2683.getOrDefault(var1, (Float)1.0F);
-        float var4 = var2 ? Float.intBitsToFloat(Integer.reverse(1039189860) ^ 423825340) : 1.0F;
+        float var4 = var2 ? 1.25F : 1.0F;
         float var5 = var2 ? 6.5F : 5.0F;
         float var6 = mc.getRenderTickCounter() != null ? mc.getRenderTickCounter().getLastFrameDuration() : 0.05F;
         float var7 = var3 + (var4 - var3) * (1.0F - (float)Math.exp((double)(-var5 * var6)));

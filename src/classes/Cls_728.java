@@ -180,7 +180,7 @@ public final class Cls_728 implements Cls_596 {
     }
 
     public static double id_0904(double var0) {
-        int var2 = (int)(var0 * 10430.378350470453) & (65535);
+        int var2 = (int)(var0 * 10430.378350470453) & 65535;
         return id_9536[var2];
     }
 

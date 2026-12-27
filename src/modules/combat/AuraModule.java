@@ -104,7 +104,7 @@ public class AuraModule extends ModuleBase {
     public final Cls_658 id_7662 = new Cls_658(this.id_7659, "Shield Unpress");
     public final Cls_658 id_7663 = new Cls_658(this.id_7659, "Raycast").id_0577();
     public final Cls_658 id_7664 = new Cls_658(this.id_7659, "TPS Sync").id_0577();
-    public final Cls_019 id_7665 = new Cls_019(this, "SpeedModule Attack When");
+    public final Cls_019 id_7665 = new Cls_019(this, "No Attack When");
     public final Cls_658 id_7666 = new Cls_658(this.id_7665, "Eating").id_0577();
     public final Cls_658 id_7667 = new Cls_658(this.id_7665, "Breaking");
     public final Cls_658 id_7668 = new Cls_658(this.id_7665, "Placing");

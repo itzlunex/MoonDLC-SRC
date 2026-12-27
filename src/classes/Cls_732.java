@@ -13,7 +13,7 @@ public class Cls_732 {
     }
 
     public void id_3022(boolean var1) {
-        this.id_2262 = (boolean)var1;
+        this.id_2262 = var1;
     }
 
     public boolean id_3020() {

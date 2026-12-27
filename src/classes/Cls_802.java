@@ -78,7 +78,7 @@ public class Cls_802 implements Cls_412 {
         float var4 = id_0406.id_1475(var1, var2);
         float var5 = Math.abs(var4);
         if (!(var5 <= var3) && !(var3 >= 179.0F)) {
-            long var6 = mc.player != null ? mc.player.age : System.currentTimeMillis() / (50L);
+            long var6 = mc.player != null ? mc.player.age : System.currentTimeMillis() / 50L;
             float var8 = 1.0F
                 + (float)Math.sin(var6 * 1.7) * 0.08F;
             float var9 = (float)Math.sin(

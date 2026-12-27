@@ -32,14 +32,13 @@ public class Cls_610 {
         if (var1.isEmpty()) {
             id_0847.id_0848(
                 Text.of(Cls_681.id_1398(
-                        "commands.frie"
-                            .concat(id_9422("￫Ȓꄔ읾樤軟⽓䳘鉤", 531623883, Integer.reverse(-2013094828) ^ 973648005, -1865160290))
+                        "commands.friends.empty"
                     ))
             );
         } else {
             id_0847.id_0848(
                 Text.of(Cls_681.id_1398(
-                        id_9422("鼕恪쇹ꑎ\u0ad3\ue8af侴ⶬ\ueec0䲛㙾蟲穏\udcd7븬Ĥ\ue648䌙⻭轠毖", Integer.reverse(1445980648) ^ -225408373, -1774398145, -1865160290)
+                        "commands.friends.list"
                     ))
             );
 
@@ -77,15 +76,5 @@ public class Cls_610 {
 
     private static void id_9424(Cls_142 var0) {
         var0.id_0827().id_0828(Cls_714::Cls_521);
-    }
-
-    private static String id_9422(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -988749898 ^ var2 - var5) + id_9419, 26) ^ id_9418 + var5 * -617128527);
-        }
-
-        return new String(var4);
     }
 }

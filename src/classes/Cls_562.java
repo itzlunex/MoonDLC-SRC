@@ -30,7 +30,7 @@ public class Cls_562 implements Cls_412, Cls_341 {
 
     public Cls_046 id_8104() {
         return Cls_104.id_2195("waypoint").VehicleBoostModule(new String[]{"way"}).WaypointsModule("Manage waypoints").id_0854("action", Cls_562::id_7646).id_0854("name", Cls_562::id_9058).id_0854("x", x -> this.id_9059((Cls_142)x))
-                        .id_0854("y", this::id_3642).id_0854(SwingAnimationModule("燂", 764488357, -1602243353, Integer.reverse(-1170257918) ^ -579452537), x -> this.id_9061((Cls_142)x)).id_0855(this::id_4024)
+                        .id_0854("y", this::id_3642).id_0854("z", x -> this.id_9061((Cls_142)x)).id_0855(this::id_4024)
             .id_0839();
     }
 
@@ -110,7 +110,7 @@ public class Cls_562 implements Cls_412, Cls_341 {
             } catch (NumberFormatException var14) {
                 id_0847.id_0850(Text.of("Coordinates must be numbers"));
             }
-        } else if (SwingAnimationModule("\ue31e\ue51f\ue716", Integer.reverse(1960838270) ^ -315174221, 36667355, 949371844).equals(var8)) {
+        } else if ("del".equals(var8)) {
             if (var3 == null) {
                 id_0847.id_0850(Text.of("Specify name (.way del \"name\")"));
                 return;
@@ -151,15 +151,5 @@ public class Cls_562 implements Cls_412, Cls_341 {
         } catch (NumberFormatException var5) {
             return Cls_714.id_0857("Invalid number");
         }
-    }
-
-    private static String SwingAnimationModule(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -563150640) + var5 ^ Cls_103, 23) ^ var2 + id_9052);
-        }
-
-        return new String(var4);
     }
 }

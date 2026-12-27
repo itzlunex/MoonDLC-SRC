@@ -104,7 +104,7 @@ public class VisualRangeModule extends ModuleBase {
                         float var18 = this.id_8995.id_0175() + var9.getWidth() * 0.5F;
                         if (this.id_8414.id_0179()) {
                             var18 += (float)Math.sin(
-                                    (System.currentTimeMillis() + var9.getId() * (85L))
+                                    (System.currentTimeMillis() + var9.getId() * 85L)
                                         / 175.0
                                 )
                                 * 0.035F;

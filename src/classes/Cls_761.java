@@ -42,7 +42,7 @@ public final class Cls_761 {
 
     @Override
     public final String toString() {
-        return "Cls_761[" + "id_1776=" + this.id_1776 + ", " + "id_10948=" + this.id_10948 + ", " + "id_7470=" + this.id_7470 + ", " + "id_8179=" + this.id_8179 + ", " + "id_2952=" + this.id_2952 + ", " + "id_10949=" + this.id_10949 + ", " + "Cls_249=" + this.Cls_249 + "]";
+        return "Cls_761[id_1776=" + this.id_1776 + ", " + "id_10948=" + this.id_10948 + ", " + "id_7470=" + this.id_7470 + ", " + "id_8179=" + this.id_8179 + ", " + "id_2952=" + this.id_2952 + ", " + "id_10949=" + this.id_10949 + ", " + "Cls_249=" + this.Cls_249 + "]";
     }
 
     @Override

@@ -741,13 +741,13 @@ public class TargetEspModule extends ModuleBase {
                     break;
                 case 311612910:
                     if (var1.equals(
-                        id_8162("葘\u0ea4뷏\ue922ἤ縱䡛뺳", 209168207, Integer.rotateLeft(-1035186718, 29), 78607103)
+                        "Marker 4"
                     )) {
                         var2 = 2;
                     }
                     break;
                 case 311612911:
-                    if (var1.equals(id_8162("깒ᣎ珅㽀ॖ둃\ude59桘", Integer.reverse(-411538323) ^ -565720238, -1273980653, 78607103))) {
+                    if (var1.equals("Marker 5")) {
                         var2 = 3;
                     }
                     break;
@@ -777,7 +777,7 @@ public class TargetEspModule extends ModuleBase {
         Cls_493 var2 = this.id_0047();
         if (var2 != null && this.Cls_187.id_0343() != null) {
             var2.id_8172(
-                (long)this.id_8079.id_0175() * (50L),
+                (long)this.id_8079.id_0175() * 50L,
                 this.Cls_187.id_0343().getName(),
                 this.id_2551.id_0175(),
                 this.id_8082.id_0175(),
@@ -803,7 +803,7 @@ public class TargetEspModule extends ModuleBase {
         int var2 = -1;
         switch (var1.hashCode()) {
             case -1820702691:
-                if (var1.equals(id_8162("娸\ue839ꔪᆼ㞣撬㉹顢", 428304241, Integer.rotateLeft(-874516149, 24), -1336487347))) {
+                if (var1.equals("Crystals")) {
                     var2 = 4;
                 }
                 break;
@@ -813,7 +813,7 @@ public class TargetEspModule extends ModuleBase {
                 }
                 break;
             case -445513615:
-                if (var1.equals(id_8162("\ueb95坬㙦胤옞\uf5feꄟ✎", Integer.rotateLeft(-162313418, 24), 81039434, -1336487347).concat("arker"))) {
+                if (var1.equals("Legacy Marker")) {
                     var2 = 9;
                 }
                 break;
@@ -838,7 +838,7 @@ public class TargetEspModule extends ModuleBase {
                 }
                 break;
             case 311612911:
-                if (var1.equals(id_8162("뫳䡯蕤㇡ퟷ쓢ቸ硹", -1750477303, 2008727514, Integer.rotateLeft(-1838316874, 13)))) {
+                if (var1.equals("Marker 5")) {
                     var2 = 12;
                 }
                 break;
@@ -859,7 +859,7 @@ public class TargetEspModule extends ModuleBase {
                 break;
             case 1894963010:
                 if (var1.equals("Triangle Apple")) {
-                    var2 = Integer.rotateLeft(1879048192, 4);
+                    var2 = 7;
                 }
                 break;
             case 1902351178:
@@ -896,7 +896,7 @@ public class TargetEspModule extends ModuleBase {
     }
 
     private boolean id_8168() {
-        return this.id_0259.id_1907(id_8162("\udd53榲⊱遏먰\ue35f꿪ᤉ", Integer.reverse(1375216845) ^ -1042731213, 1865092155, -1840489020))
+        return this.id_0259.id_1907("Crystals")
             || this.id_0259.id_1907("Crystals v2")
             || this.id_0259.id_1907("Crystals v3");
     }
@@ -947,7 +947,7 @@ public class TargetEspModule extends ModuleBase {
     public Color id_8186(int var1, int var2) {
         Color var3 = null;
 
-        if (!this.id_8074.id_1907(id_8162("프䇢諼ᡧ\uf264쭴", 854617269, Integer.rotateLeft(1621335510, 23), -394626616))) {
+        if (!this.id_8074.id_1907("Custom")) {
             var3 = Cls_217.id_4522(var1, var2);
         } else {
             var3 = Cls_117.id_2408(Cls_117.id_1861(15, var1, new Color[]{this.id_4041(var2), this.id_8182(var2)}), var2);
@@ -1158,15 +1158,5 @@ public class TargetEspModule extends ModuleBase {
 
     public Cls_575 id_8207() {
         return this.id_8139;
-    }
-
-    private static String id_8162(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 643728000) + var2 ^ var5 * 262780055) ^ id_8159) + id_6555);
-        }
-
-        return new String(var4);
     }
 }

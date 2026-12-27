@@ -239,7 +239,7 @@ public class DashTrailModule extends ModuleBase {
                 return this.id_3102.id_0337().Cls_623();
             case 2:
                 return Color.getHSBColor(
-                        (float)(System.currentTimeMillis() % (1000L)) / 1000.0F,
+                        (float)(System.currentTimeMillis() % 1000L) / 1000.0F,
                         0.8F,
                         1.0F
                     )
@@ -301,7 +301,7 @@ public class DashTrailModule extends ModuleBase {
         this.id_0159.clear();
         this.id_11280.clear();
 
-        for (int var1 = 1; var1 <= (21); var1++) {
+        for (int var1 = 1; var1 <= 21; var1++) {
             this.id_0159.add(new Cls_383(Identifier.of("minecraft", "vegaline/modules/dashtrail/dashcubics/dashcubic" + var1 + ".png")));
         }
 
@@ -597,22 +597,22 @@ public class DashTrailModule extends ModuleBase {
         float var4 = 1.0F - var3;
         int var5 = MathHelper.clamp(
             Math.round(
-                (var1 >> (16) & (255)) * var4 + (var2 >> 16 & 255) * var3
+                (var1 >> 16 & 255) * var4 + (var2 >> 16 & 255) * var3
             ),
             0,
             255
         );
         int var6 = MathHelper.clamp(Math.round(
-                (var1 >> Integer.rotateLeft(16777216, 11) & 255) * var4 + (var2 >> (8) & (255)) * var3
+                (var1 >> 8 & 255) * var4 + (var2 >> 8 & 255) * var3
             ), 0, 255);
         int var7 = MathHelper.clamp(
             Math.round((var1 & 255) * var4 + (var2 & 255) * var3), 0, 255
         );
         int var8 = MathHelper.clamp(Math.round(
-                (var1 >> 24 & Integer.rotateLeft(-1073741761, 2)) * var4
+                (var1 >> 24 & 255) * var4
                     + (var2 >> 24 & 255) * var3
             ), 0, 255);
-        return var8 << (24) | var5 << (16) | var6 << 8 | var7;
+        return var8 << 24 | var5 << 16 | var6 << 8 | var7;
     }
 
     private void id_6230(MatrixStack var1, VertexConsumer var2, Vec3d var3, Vec3d var4, int var5) {
@@ -634,10 +634,10 @@ public class DashTrailModule extends ModuleBase {
     private int Cls_244(int var1, float var2) {
         var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
         int var3 = MathHelper.clamp(
-            Math.round((var1 >> (16) & 255) * var2), 0, 255
+            Math.round((var1 >> 16 & 255) * var2), 0, 255
         );
         int var4 = MathHelper.clamp(
-            Math.round((var1 >> (8) & 255) * var2), 0, 255
+            Math.round((var1 >> 8 & 255) * var2), 0, 255
         );
         int var5 = MathHelper.clamp(
             Math.round((var1 & 255) * var2), 0, 255

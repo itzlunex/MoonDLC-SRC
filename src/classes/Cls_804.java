@@ -26,7 +26,7 @@ public final class Cls_804 {
 
     @Override
     public final String toString() {
-        return "Cls_804[" + "Cls_648=" + this.Cls_648 + ", " + "id_11397=" + this.id_11397 + ", " + "Cls_426=" + this.Cls_426 + ", " + "id_6942=" + this.id_6942 + ", " + "id_11398=" + this.id_11398 + ", " + "id_7856=" + this.id_7856 + "]";
+        return "Cls_804[Cls_648=" + this.Cls_648 + ", " + "id_11397=" + this.id_11397 + ", " + "Cls_426=" + this.Cls_426 + ", " + "id_6942=" + this.id_6942 + ", " + "id_11398=" + this.id_11398 + ", " + "id_7856=" + this.id_7856 + "]";
     }
 
     @Override

@@ -168,11 +168,11 @@ public class NametagsModule extends ModuleBase {
     }
 
     public boolean id_6816() {
-        return this.id_6204.id_0524(id_9599("狝썞ᆧ柳", Integer.rotateLeft(-287822851, 12), 816038077, -1661213254));
+        return this.id_6204.id_0524("Name");
     }
 
     public boolean id_0476() {
-        return this.id_6204.id_0524(id_9599("巄\uec4b㺯䣯魅▪矺虔킏拺", Integer.reverse(-1419644322) ^ -195294854, 302825522, 2034045878));
+        return this.id_6204.id_0524("Absorption");
     }
 
     public boolean id_1524() {
@@ -200,7 +200,7 @@ public class NametagsModule extends ModuleBase {
     }
 
     public boolean id_6829() {
-        char var5 = this.id_6204.id_0524(id_9599("邠ℿ\uf3d5薋嘡", Integer.reverse(1382175935) ^ -614364451, -284258133, 524165088)) ? '\1' : '\0';
+        char var5 = this.id_6204.id_0524("Armor") ? '\1' : '\0';
         if (Cls_834.id_0661() == 0) {
             var5 ^= '\u813E';
         }
@@ -238,15 +238,5 @@ public class NametagsModule extends ModuleBase {
 
     public Color id_6873() {
         return new Color(this.id_10435.id_0337().Cls_623(), true);
-    }
-
-    private static String id_9599(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1076581636 ^ var2 ^ var5 * 1818962087 ^ id_10437, 18) ^ id_9855);
-        }
-
-        return new String(var4);
     }
 }

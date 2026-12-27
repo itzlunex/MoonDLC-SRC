@@ -248,7 +248,7 @@ public class Cls_216 implements Cls_412 {
         }
 
         var1 = this.id_4494();
-        return MathHelper.clamp(Float.intBitsToFloat(Integer.rotateLeft(872415240, 27)) / var1, 1.0F, 3.0F);
+        return MathHelper.clamp(20.0F / var1, 1.0F, 3.0F);
     }
 
     private int id_4467(ClientPlayerEntity var1) {
@@ -453,7 +453,7 @@ public class Cls_216 implements Cls_412 {
 
     private void id_4453(ClientPlayerEntity var1, boolean var2) {
         this.id_4430 |= var2;
-        this.id_4432 = System.currentTimeMillis() + (1200L);
+        this.id_4432 = System.currentTimeMillis() + 1200L;
         AuraModule.id_4446 = true;
         this.id_4480(var1);
     }
@@ -569,7 +569,7 @@ public class Cls_216 implements Cls_412 {
         int var2 = -1;
         int var3 = -1;
 
-        for (int var4 = 9; var4 < (36); var4++) {
+        for (int var4 = 9; var4 < 36; var4++) {
             ItemStack var5 = var1.getInventory().getStack(var4);
             if (var5.getItem() instanceof AxeItem) {
                 int var6 = this.id_4500(var5);

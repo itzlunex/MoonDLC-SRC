@@ -87,7 +87,7 @@ public class Cls_369 implements Cls_595 {
             var1 = 1.0F;
         }
 
-        this.scale = Math.max(Float.intBitsToFloat(Integer.rotateLeft(1008, 20)), Math.min(2.0F, var1));
+        this.scale = Math.max(0.5F, Math.min(2.0F, var1));
     }
 
     public float getY() {

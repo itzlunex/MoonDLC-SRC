@@ -23,16 +23,6 @@ public class ToggleSoundsModule extends ModuleBase {
         id_11229 = this;
     }
 
-    private static String id_8491(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 2079108123) + var2 ^ var5 * -28444775) ^ id_9232) + id_4318);
-        }
-
-        return new String(var4);
-    }
-
     public static ToggleSoundsModule id_9283() {
         return id_11229;
     }
@@ -63,7 +53,7 @@ public class ToggleSoundsModule extends ModuleBase {
                     }
                     break;
                 case 2602678:
-                    if (var1.equals(id_8491("趂ᱜ㚚辰", 177286141, 772265801, Integer.rotateLeft(-918786843, 2)))) {
+                    if (var1.equals("Tech")) {
                         var2 = 3;
                     }
                     break;

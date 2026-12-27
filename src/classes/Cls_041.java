@@ -20,7 +20,7 @@ public final class Cls_041 {
 
     @Override
     public final String toString() {
-        return "Cls_041[" + "id_0993=" + this.id_0993 + ", " + "id_0994=" + this.id_0994 + "]";
+        return "Cls_041[id_0993=" + this.id_0993 + ", " + "id_0994=" + this.id_0994 + "]";
     }
 
     @Override

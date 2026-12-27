@@ -39,10 +39,10 @@ public class Cls_772 implements Cls_412 {
     }
 
     public int id_5679() {
-        int var1 = Integer.rotateLeft(989855744, 8);
+        int var1 = 59;
         int var2 = 1;
-        var2 = var2 * (59) + Float.floatToIntBits(this.id_0036());
-        return var2 * (59) + Float.floatToIntBits(this.id_0029());
+        var2 = var2 * 59 + Float.floatToIntBits(this.id_0036());
+        return var2 * 59 + Float.floatToIntBits(this.id_0029());
     }
 
     public void id_10739(float var1, float var2) {

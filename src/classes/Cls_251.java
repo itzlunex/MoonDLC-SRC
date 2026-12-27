@@ -13,9 +13,9 @@ public final class Cls_251 extends Cls_207 {
     public void id_4144(int var1) {
         if (this.id_0530 != null) {
             this.id_0530.id_4152(new Cls_349(
-                    var1 >> (16) & 255,
+                    var1 >> 16 & 255,
                     var1 >> 8 & 255,
-                    var1 & (255),
+                    var1 & 255,
                     var1 >> 24 & 255
                 ));
         }

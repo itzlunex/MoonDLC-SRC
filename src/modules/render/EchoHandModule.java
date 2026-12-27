@@ -131,7 +131,7 @@ public class EchoHandModule extends ModuleBase {
 
     private SimpleFramebuffer id_3219(SimpleFramebuffer var1, int var2, int var3, boolean var4) {
         if (var1 == null) {
-            var1 = new SimpleFramebuffer(var2, var3, (boolean)var4);
+            var1 = new SimpleFramebuffer(var2, var3, var4);
             this.id_3220(var1);
         } else if (var1.textureWidth != var2 || var1.textureHeight != var3) {
             var1.resize(var2, var3);
@@ -194,7 +194,7 @@ public class EchoHandModule extends ModuleBase {
         } else if (!this.id_2271.id_0328()) {
             var4 = this.id_3190.id_0337();
         } else {
-            var1 = (float)(System.currentTimeMillis() % (4000L))
+            var1 = (float)(System.currentTimeMillis() % 4000L)
                 / 4000.0F;
             Cls_349 var22 = Cls_349.id_0686(var1, 0.72F, 1.0F);
             var4 = var22.id_0249(230.0F);
@@ -395,7 +395,7 @@ public class EchoHandModule extends ModuleBase {
         this.id_3246(var1, "TrailDecay", this.id_3178.id_0175());
         this.id_3246(var1, "Lag", this.id_3180.id_0175());
         this.id_3245(var1, "CameraShift", this.id_2141, this.id_1447);
-        this.id_3246(var1, id_3223("㑿\ud9f8窧ᱝ쇯抈", -679105925, 1589542934, Integer.reverse(-644168346) ^ -1293241353).concat(id_3223("⫝̸읪搦˩\udf66簖᪲", Integer.rotateLeft(1938421739, 19), -1742187419, -733353364)), var4);
+        this.id_3246(var1, "CompositeMode", var4);
         this.id_3246(var1, "Time", (float)System.nanoTime() / 1.0E9F);
         this.id_3254(var1, "EchoColor", this.id_3182.id_0337());
         this.id_3246(var1, "OuterOnly", this.id_3184.id_0179() ? 1.0F : 0.0F);
@@ -405,16 +405,16 @@ public class EchoHandModule extends ModuleBase {
         this.id_3245(var1, "Resolution", var2, var3);
         this.id_3246(var1, "Strength", this.id_3192.id_0175());
         this.id_3246(var1, "RiseSpeed", this.id_3194.id_0175());
-        this.id_3246(var1, id_3223("挘躋ⷛ䬼隟㗭", 904017973, Integer.reverse(461440769) ^ -740179230, -2002292769), this.id_3196.id_0175());
+        this.id_3246(var1, "Wobble", this.id_3196.id_0175());
         this.id_3246(
-            var1, id_3223("퍊㻋鶛id_3258⛕薇\ue30b仯걃ଋ盺", Integer.reverse(2051918568) ^ -762448765, 303115576, -2002292769), this.id_3198.id_0175()
+            var1, "FlameLength", this.id_3198.id_0175()
         );
         this.id_3246(var1, "Brightness", this.id_3199.id_0175());
         this.id_3246(var1, "FlameWidth", this.id_3201.id_0175());
         this.id_3246(var1, "Fire", this.id_3203.id_0175());
         this.id_3246(var1, "Turbulence", this.id_2645.id_0175());
         this.id_3245(var1, "CameraShift", this.id_2141, this.id_1447);
-        this.id_3246(var1, "Comp".concat(id_3223("䣱ꕆ\u0601惻뵇Ḕ碓핷㟓", Integer.rotateLeft(1785877624, 15), 475456118, -2002292769)), var4);
+        this.id_3246(var1, "CompositeMode", var4);
         this.id_3246(var1, "Time", (float)System.nanoTime() / 1.0E9F);
         this.id_3254(var1, "FlameColor", this.id_1032());
     }
@@ -581,15 +581,5 @@ public class EchoHandModule extends ModuleBase {
         } else {
             return !var1.isEmpty() && var1.getItem() instanceof FilledMapItem;
         }
-    }
-
-    private static String id_3223(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -84023276 ^ var2 - var5) + id_3214, 6) ^ id_3213 + var5 * 1387814235);
-        }
-
-        return new String(var4);
     }
 }

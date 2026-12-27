@@ -527,7 +527,7 @@ public class ESPModule extends ModuleBase {
         Box var9 = var1.getBoundingBox().offset(var3 - var1.getX(), var5 - var1.getY(), var7 - var1.getZ());
         float var10 = 3.4028235E38F;
         float var11 = 3.4028235E38F;
-        float var12 = Float.intBitsToFloat(Integer.reverse(-1598043779) ^ 1105986298);
+        float var12 = -3.4028235E38F;
         float var13 = -3.4028235E38F;
         boolean var14 = false;
 
@@ -583,7 +583,7 @@ public class ESPModule extends ModuleBase {
     private Cls_349 id_4621(Cls_349 var1, Entity var2) {
         if (var2 instanceof LivingEntity var3 && var3.hurtTime > 0) {
             float var4 = MathHelper.clamp(var3.hurtTime / 8.0F, 0.0F, 1.0F);
-            return Cls_349.id_2386(id_2878("啿⤺ⴺⅩ╬㥩㵬", -1268023891, 1934546228, Integer.reverse(-1094897058) ^ -154343971)).id_0249(var1.id_0326()).id_0248(var1, var4);
+            return Cls_349.id_2386("#ff5050").id_0249(var1.id_0326()).id_0248(var1, var4);
         } else {
             return var1;
         }
@@ -630,16 +630,6 @@ public class ESPModule extends ModuleBase {
         } else {
             return this.id_3399.id_0525() && (this.id_1218.id_0525() || this.id_4559.id_0525());
         }
-    }
-
-    private static String id_2878(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -881674846) + var5 ^ id_4593, 22) ^ var2 + id_4594);
-        }
-
-        return new String(var4);
     }
 
     private boolean id_4605() {

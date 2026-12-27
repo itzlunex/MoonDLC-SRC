@@ -33,11 +33,11 @@ public final class Cls_813 {
         var7 = (this.id_11522 + 1) * 6;
         if (!(var7 <= this.id_11521.length)) {
             float[] var19 = new float[Math.max(this.id_11521.length * 2, var7)];
-            System.arraycopy(this.id_11521, 0, var19, 0, this.id_11522 * (6));
+            System.arraycopy(this.id_11521, 0, var19, 0, this.id_11522 * 6);
             this.id_11521 = var19;
         }
 
-        var8 = this.id_11522 * (6);
+        var8 = this.id_11522 * 6;
         this.id_11521[var8] = var1;
         this.id_11521[var8 + 1] = var2;
         this.id_11521[var8 + 2] = var3;

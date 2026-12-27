@@ -17,22 +17,12 @@ public class Cls_022 {
         var0.id_0831("add", "off");
     }
 
-    private static String id_0832(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1722532118) + var2 ^ var5 * 291484177) ^ id_0822) + id_0823);
-        }
-
-        return new String(var4);
-    }
-
     private static void NoClipModule(Cls_142 var0) {
         var0.id_0827().id_0828(Cls_022::id_0833);
     }
 
     public Cls_046 id_0048() {
-        return Cls_104.id_0856(id_0832("顁뻮쒙", Integer.rotateLeft(-707659798, 25), -689472405, 2026634784), p -> this.id_0838((Cls_104)p))
+        return Cls_104.id_0856("gps", p -> this.id_0838((Cls_104)p))
             .id_0839();
     }
 
@@ -61,16 +51,7 @@ public class Cls_022 {
             if (var3 == 0 && var4 == 0) {
                 id_0847.id_0850(
                     Text.of(
-                        "You can't set a "
-                            .concat(
-                                id_0832(
-                                    "粨\ue23d\ue1e3\ue4da幙捔悼┯ᾫ⋙ꅂ",
-                                    Integer.rotateLeft(1111240212, 7),
-                                    609640430,
-                                    335381514
-                                )
-                            )
-                            .concat("ro coordinates.")
+                        "You can't set a route to zero coordinates."
                     )
                 );
             } else {

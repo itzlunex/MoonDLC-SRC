@@ -2640,7 +2640,7 @@ public class Cls_716 extends Screen implements Cls_525 {
             float var20 = var13 + var15 / 2.0F - 10.0F * var11;
             float var21 = id_5619.id_9596.id_10598("2", 32.0F * var11);
             var1.drawText(id_5619.id_9596.id_9674(32.0F * var11), "2", var19 - var21 / 2.0F, var20 - 25.0F * var11, new Cls_259(255, 255, 255, (int)(var10 * 255.0F)));
-            String var22 = "SpeedModule friends.";
+            String var22 = "No friends.";
             float var23 = id_5619.id_9486.id_10598(var22, 20.0F * var11);
             var1.drawText(id_5619.id_9486.id_9674(20.0F * var11), var22, var19 - var23 / 2.0F, var20 + 12.0F * var11, new Cls_259(255, 255, 255, (int)(var10 * 255.0F)));
             String var24 = "You don't have any friends right now! Click to add.";
@@ -2786,12 +2786,12 @@ public class Cls_716 extends Screen implements Cls_525 {
         var1.drawText(id_5619.id_9266.id_9674(15.0F * var9), var5.getName(), var2 + 14.0F * var9, var3 + 11.0F * var9, var15);
         String var16 = I18n.translate(var5.getInfo().description(), new Object[0]);
         if (var16.startsWith("modules.description") || var16.contains("modules.description")) {
-            var16 = "SpeedModule description available.";
+            var16 = "No description available.";
         }
 
         boolean var17 = var5 == this.id_8254 && System.currentTimeMillis() < this.id_6702;
         if (var17) {
-            var16 = "SpeedModule settings available";
+            var16 = "No settings available";
         }
 
         String var18 = this.formatBindName(var5.getKeyCode());

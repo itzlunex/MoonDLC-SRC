@@ -45,7 +45,7 @@ public class TapeMouseModule extends ModuleBase {
     }
 
     private void id_7263(float var1, Cls_447 var2, Runnable var3) {
-        if (var2.Cls_363((long)(var1 * Float.intBitsToFloat(Integer.rotateLeft(536871177, 22))))) {
+        if (var2.Cls_363((long)(var1 * 50.0F))) {
             var3.run();
             var2.id_0237();
         }

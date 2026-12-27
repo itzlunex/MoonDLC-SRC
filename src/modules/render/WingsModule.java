@@ -195,7 +195,7 @@ public class WingsModule extends ModuleBase {
                 (var6 >> 16 & 255) / 255.0F,
                 (var6 >> 8 & 255) / 255.0F,
                 (var6 & 255) / 255.0F,
-                (var6 >> (24) & (255)) / 255.0F
+                (var6 >> 24 & 255) / 255.0F
             );
     }
 
@@ -305,14 +305,14 @@ public class WingsModule extends ModuleBase {
                 var7 = new Cls_738(
                     0.0F,
                     0.0F,
-                    Float.intBitsToFloat(Integer.rotateLeft(1945831997, 4)),
+                    1.38F,
                     0.1F,
                     0.0F,
                     0.0F,
                     1.0F,
                     1.0F,
                     0.18F,
-                    Float.intBitsToFloat(Integer.reverse(-1404881392) ^ 1224524341),
+                    4.5F,
                     0.06F,
                     0.02F,
                     -11.0F,
@@ -331,13 +331,13 @@ public class WingsModule extends ModuleBase {
                 0.0F,
                 var6,
                 0.0F,
-                Float.intBitsToFloat(Integer.rotateLeft(1547649679, 8)),
+                0.76F,
                 0.92F,
                 0.1F,
                 0.58F,
                 0.05F,
                 0.06F,
-                Float.intBitsToFloat(Integer.rotateLeft(24656, 17)),
+                -5.0F,
                 -2.0F,
                 0.13F
             );
@@ -377,7 +377,7 @@ public class WingsModule extends ModuleBase {
 
         for (int var11 : var6) {
             Cls_607 var12 = id_3730[var11];
-            this.HatModule(var7, var5, 0.0F, 0.0F, 0.0F, id_3790(var4, Math.max(8, (int)((var4 >> (24) & (255)) * 0.75F))));
+            this.HatModule(var7, var5, 0.0F, 0.0F, 0.0F, id_3790(var4, Math.max(8, (int)((var4 >> 24 & 255) * 0.75F))));
             this.HatModule(var7, var5, var2 * var12.id_3754 * var3, var12.id_3755 * var3, 0.0F, this.id_3756(var4, var12.Cls_035));
         }
 
@@ -392,14 +392,14 @@ public class WingsModule extends ModuleBase {
     }
 
     private static int id_3790(int var0, int var1) {
-        return MathHelper.clamp(var1, 0, 255) << 24 | var0 & (16777215);
+        return MathHelper.clamp(var1, 0, 255) << 24 | var0 & 16777215;
     }
 
     private int id_3756(int var1, float var2) {
         if (Cls_834.id_0025()) {
             throw null;
         } else {
-            return id_3790(var1, Math.max(0, Math.min(255, (int)((var1 >> (24) & (255)) * var2))));
+            return id_3790(var1, Math.max(0, Math.min(255, (int)((var1 >> 24 & 255) * var2))));
         }
     }
 

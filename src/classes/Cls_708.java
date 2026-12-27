@@ -147,16 +147,6 @@ public class Cls_708 {
         return var2;
     }
 
-    private static String id_10482(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -1639104160) + var2 ^ var5 * -1592143579) ^ id_10227) + id_10474);
-        }
-
-        return new String(var4);
-    }
-
     public void id_10498(String var1, String var2, long var3) {
         if (var1 != null && !var1.trim().isEmpty()) {
             String[] var5 = Cls_478(var2, var1);
@@ -214,7 +204,7 @@ public class Cls_708 {
                 throw null;
             }
 
-            long var7 = var5 > 0L ? var5 / (1000L) : 0L;
+            long var7 = var5 > 0L ? var5 / 1000L : 0L;
             ArrayList<String> var9 = new ArrayList<>();
             if (!var3.isEmpty() && !var2.isEmpty()) {
                 var9.add(var3 + " " + var2);
@@ -308,7 +298,7 @@ public class Cls_708 {
             JsonObject var10 = var9.getAsJsonObject("result");
             if (!var10.has("songs")
                 || !var10.get(
-                        id_10482("থ鈼䙺磶⯄", -1097093423, Integer.rotateLeft(-432457073, 22), -793552464)
+                        "songs"
                     )
                     .isJsonArray()) {
                 return null;
@@ -337,7 +327,7 @@ public class Cls_708 {
                     String var18 = var17.get("lyric").getAsString();
                     if (var18 != null
                         && !var18.trim().isEmpty()
-                        && var18.contains(id_10482("鍔", 697634965, Integer.rotateLeft(-1366731875, 17), -793552464))) {
+                        && var18.contains("[")) {
                         return Cls_472.id_6959(var1, var2, var3, var4, var18);
                     }
                 }

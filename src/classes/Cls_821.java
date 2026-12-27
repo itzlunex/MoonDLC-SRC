@@ -19,7 +19,7 @@ public class Cls_821 implements Cls_412 {
         if (this.id_8646) {
             if (!this.id_7300) {
                 if (mc.player != null) {
-                    if (mc.player.age > (100)) {
+                    if (mc.player.age > 100) {
                         if (mc.getCurrentServerEntry() != null) {
                             if (!FabricLoader.getInstance().isModLoaded("viafabricplus")) {
                             }

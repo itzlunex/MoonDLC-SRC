@@ -426,7 +426,7 @@ public final class HitBubblesModule extends ModuleBase {
                 var3 = this.id_10353;
             }
         } else {
-            var4 = (float)(this.id_5579 % (3000L)) / 3000.0F
+            var4 = (float)(this.id_5579 % 3000L) / 3000.0F
                 + var1 / 360.0F;
             var3 = -16777216
                 | Color.HSBtoRGB(var4 - (float)Math.floor(var4), 0.72F, 1.0F)
@@ -454,11 +454,11 @@ public final class HitBubblesModule extends ModuleBase {
         int var2 = var0 >>> 24;
         int var3 = var0 >> 16 & 255;
         int var4 = var0 >> 8 & 255;
-        int var5 = var0 & (255);
+        int var5 = var0 & 255;
         var3 = Math.round(MathHelper.lerp(var1, var3, 255));
         var4 = Math.round(MathHelper.lerp(var1, var4, 255));
         var5 = Math.round(MathHelper.lerp(var1, var5, 255));
-        return var2 << 24 | var3 << 16 | var4 << (8) | var5;
+        return var2 << 24 | var3 << 16 | var4 << 8 | var5;
     }
 
     private static int Cls_252(int var0, int var1, float var2) {
@@ -470,19 +470,19 @@ public final class HitBubblesModule extends ModuleBase {
 
         if (!Cls_834.id_0025()) {
             var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
-            var3 = Math.round(MathHelper.lerp(var2, var0 >>> (24), var1 >>> (24)));
+            var3 = Math.round(MathHelper.lerp(var2, var0 >>> 24, var1 >>> 24));
             var4 = Math.round(
                 MathHelper.lerp(
                     var2,
-                    var0 >> (16) & 255,
+                    var0 >> 16 & 255,
                     var1 >> 16 & 255
                 )
             );
             var5 = Math.round(
                 MathHelper.lerp(
                     var2,
-                    var0 >> 8 & (255),
-                    var1 >> (8) & 255
+                    var0 >> 8 & 255,
+                    var1 >> 8 & 255
                 )
             );
             var6 = Math.round(
@@ -532,7 +532,7 @@ public final class HitBubblesModule extends ModuleBase {
             float var16 = MathHelper.sin(var11) * var12;
             float var17 = MathHelper.cos(var10);
             float var18 = MathHelper.sin(var10);
-            float var19 = (var7 + var10) * Float.intBitsToFloat(Integer.reverse(-661553285) ^ -503412453)
+            float var19 = (var7 + var10) * 0.5F
                 + (this.id_3372.nextFloat() - 0.5F)
                     * 0.22F;
             float var20 = MathHelper.cos(var19);

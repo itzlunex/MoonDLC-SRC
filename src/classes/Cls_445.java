@@ -3929,7 +3929,7 @@ public class Cls_445 extends Cls_002 implements Cls_412, Cls_341 {
     private boolean loadAvatarFromPath(boolean var1) {
         String var2 = this.id_7552.id_0259().trim().replace("\"", "");
         if (var2.isEmpty()) {
-            this.id_7563 = "SpeedModule path";
+            this.id_7563 = "No path";
             return false;
         }
 

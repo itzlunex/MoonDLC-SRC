@@ -26,8 +26,7 @@ public class Cls_035 {
             if (var3 == null) {
                 id_0847.id_0850(
                     Text.of(
-                        id_0953("Ꙟ這㶨콏飪櫔瑭Ƃ印㴞꺸塓\u05fc", 745665133, 292155862, Integer.rotateLeft(796566566, 7))
-                            .concat("gui bind <key>")
+                        "Usage: .clickgui bind <key>"
                     )
                 );
                 return;
@@ -68,16 +67,6 @@ public class Cls_035 {
 
     private static void id_0952(Cls_142 var0) {
         var0.id_0827().id_0828(Cls_714::Cls_521);
-    }
-
-    private static String id_0953(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 176568743 ^ var2 - var5) + id_0928, 20) ^ Cls_691 + var5 * -1818698337);
-        }
-
-        return new String(var4);
     }
 
     private static void id_0951(Cls_142 var0) {

@@ -79,7 +79,7 @@ public class AntiBotModule extends ModuleBase {
             boolean var10 = var1.getOffHandStack().isEmpty();
             boolean var11 = !var1.getMainHandStack().isEmpty();
             boolean var12 = !var3.isDamaged() && !var4.isDamaged() && !var5.isDamaged() && !var6.isDamaged();
-            boolean var13 = var1.getHungerManager().getFoodLevel() == (20);
+            boolean var13 = var1.getHungerManager().getFoodLevel() == 20;
             return var7 && var8 && var9 && var10 && var11 && var12 && var13;
         } else {
             return false;

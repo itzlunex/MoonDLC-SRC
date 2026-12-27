@@ -166,7 +166,7 @@ public class InventoryMoveModule extends ModuleBase {
                 this.Cls_778.clear();
                 Moondlc.id_0872
                     .warn(
-                        id_8995("糽昹ଘⱡ텼渚龫肃ꗥ亸珗ᔯ㸉⌝쑮\ue94b銭럀墒緼曛ࠡⴱ혂id_8992鱚膺\uaafa侅热ᗄ㻕‼씄\uee78錂둟妱䊌柧id_8993ⷋ휶\uf84a鵱虴ꭒ䳮熇᫥㿯\u20c5쨢\uef16途딶幙䎩撍ঞ㋹\ud7c9蘆\ue27e蜐ꡣ䴋皷᮳㲕⇹쫇\uec28鄴먒彨䁉教", 902592005, 838986768, Integer.rotateLeft(1653102055, 28))
+                        "Discarded delayed inventory packets"
                     );
             } else {
                 ClickSlotC2SPacket var1;
@@ -190,16 +190,6 @@ public class InventoryMoveModule extends ModuleBase {
                 Cls_768.id_4385 = var2;
             }
         }
-    }
-
-    private static String id_8995(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -656298541 ^ var2 - var5) + id_7103, 11) ^ id_0999 + var5 * -1749228263);
-        }
-
-        return new String(var4);
     }
 
     private boolean id_6405() {

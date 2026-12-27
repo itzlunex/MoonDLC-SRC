@@ -24,7 +24,7 @@ public class Cls_462 {
     }
 
     public void id_7635(boolean var1) {
-        this.id_7909 = (boolean)var1;
+        this.id_7909 = var1;
     }
 
     public void id_2737(float var1) {

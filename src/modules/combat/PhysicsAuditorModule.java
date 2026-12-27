@@ -166,7 +166,7 @@ public class PhysicsAuditorModule extends ModuleBase {
                 true
             );
             var2.fill(
-                var3 + 4, var4 + (16), var3 + var5 - 4, var4 + -801809706 + 801809723, -13813944
+                var3 + 4, var4 + 16, var3 + var5 - 4, var4 + -801809706 + 801809723, -13813944
             );
             int var7 = var4 + 556415562 + -556415541;
             int var8 = 11;
@@ -174,9 +174,9 @@ public class PhysicsAuditorModule extends ModuleBase {
             String var10 = var9 > 120.0F
                 ? "§c"
                 : (var9 > 80.0F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Angular Jerk (j):", var3 + (6), var7, 13421772, true);
+            var2.drawText(mc.textRenderer, "Angular Jerk (j):", var3 + 6, var7, 13421772, true);
             var2.drawText(
-                mc.textRenderer, String.format("%s%.1f°/t²", var10, var9), var3 + (130), var7, 16777215, true
+                mc.textRenderer, String.format("%s%.1f°/t²", var10, var9), var3 + 130, var7, 16777215, true
             );
             var7 += var8;
             float var11 = this.TracersModule.id_4380;
@@ -210,19 +210,19 @@ public class PhysicsAuditorModule extends ModuleBase {
             String var16 = var15 > 10.0F
                 ? "§c"
                 : (var15 > 5.0F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "GCD Error (%):", var3 + (6), var7, 13421772, true);
-            var2.drawText(mc.textRenderer, String.format("%s%.1f%%", var16, var15), var3 + (130), var7, 16777215, true);
+            var2.drawText(mc.textRenderer, "GCD Error (%):", var3 + 6, var7, 13421772, true);
+            var2.drawText(mc.textRenderer, String.format("%s%.1f%%", var16, var15), var3 + 130, var7, 16777215, true);
             var7 += var8;
             float var17 = this.id_0830.Cls_340;
             String var18 = var17 > 2.8F ? "§c" : (var17 > 2.5F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Noise Entropy (H):", var3 + (6), var7, 13421772, true);
-            var2.drawText(mc.textRenderer, String.format("%s%.2f", var18, var17), var3 + (130), var7, 16777215, true);
+            var2.drawText(mc.textRenderer, "Noise Entropy (H):", var3 + 6, var7, 13421772, true);
+            var2.drawText(mc.textRenderer, String.format("%s%.2f", var18, var17), var3 + 130, var7, 16777215, true);
             var7 += var8;
             float var19 = this.id_0830.id_3303;
             String var20 = var19 < 0.025F
                 ? "§c"
                 : (var19 < 0.06F ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Target Lock Var (σ²):", var3 + (6), var7, 13421772, true);
+            var2.drawText(mc.textRenderer, "Target Lock Var (σ²):", var3 + 6, var7, 13421772, true);
             var2.drawText(
                 mc.textRenderer,
                 String.format("%s%.4f", var20, var19),
@@ -239,13 +239,13 @@ public class PhysicsAuditorModule extends ModuleBase {
                 mc.textRenderer, "Kurtosis / Skew:", var3 + 590895201 + -590895195, var7, 13421772, true
             );
             var2.drawText(
-                mc.textRenderer, String.format("%s%.2f §7/ §f%.2f", var25, var21, var23), var3 + (130), var7, 16777215, true
+                mc.textRenderer, String.format("%s%.2f §7/ §f%.2f", var25, var21, var23), var3 + 130, var7, 16777215, true
             );
             var7 += var8;
             long var26 = this.id_0072.id_1226;
-            String var28 = var26 > 0L && var26 < (30L)
+            String var28 = var26 > 0L && var26 < 30L
                 ? "§c"
-                : (var26 < (55L) && var26 > 0L ? "§e" : "§a");
+                : (var26 < 55L && var26 > 0L ? "§e" : "§a");
             var2.drawText(mc.textRenderer, "Bot-8 Delay (ms):", var3 + 6, var7, 13421772, true);
             var2.drawText(mc.textRenderer, String.format("%s%dms", var28, var26), var3 + 1242248632 + -1242248502, var7, 16777215, true);
             var7 += var8;
@@ -253,11 +253,11 @@ public class PhysicsAuditorModule extends ModuleBase {
             String var31 = var29 > 45.0
                 ? "§c"
                 : (var29 > 15.0 ? "§e" : "§a");
-            var2.drawText(mc.textRenderer, "Silent Move Angle:", var3 + (6), var7, 13421772, true);
+            var2.drawText(mc.textRenderer, "Silent Move Angle:", var3 + 6, var7, 13421772, true);
             var2.drawText(
                 mc.textRenderer,
                 String.format("%s%.1f°", var31, var29),
-                var3 + (130),
+                var3 + 130,
                 var7,
                 16777215,
                 true
@@ -317,7 +317,7 @@ public class PhysicsAuditorModule extends ModuleBase {
         long var3 = System.currentTimeMillis();
         String var5 = var1.id_5363() + "_" + var1.id_2593();
         Long var6 = (Long)this.id_5338.get(var5);
-        if (var6 == null || var3 - var6 >= (1400L)) {
+        if (var6 == null || var3 - var6 >= 1400L) {
             this.id_5338.put(var5, var3);
             if (this.id_5328.id_0179() && mc.player != null) {
                 String var7 = var1.id_5373(this.id_5330.id_0179());

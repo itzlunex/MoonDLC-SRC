@@ -265,7 +265,7 @@ public class TrapEscaperModule extends ModuleBase {
         var2 = mc.player.getInventory().selectedSlot;
         var3 = 1.0F;
         var4 = 0;
-        while (var4 < (9)) {
+        while (var4 < 9) {
             var5 = mc.player.getInventory().getStack(var4).getMiningSpeedMultiplier(var1);
             if (var5 > var3) {
                 var3 = var5;
@@ -499,7 +499,7 @@ public class TrapEscaperModule extends ModuleBase {
         var1 = 0;
         loop1:
         while (true) {
-            if (var1 >= (9)) {
+            if (var1 >= 9) {
                 var2 = -1;
             } else {
                 if (!mc.player.getInventory().getStack(var1).isOf(Items.WATER_BUCKET)) {
@@ -540,7 +540,7 @@ public class TrapEscaperModule extends ModuleBase {
         var1 = 9;
         loop1:
         while (true) {
-            if (var1 < (36)) {
+            if (var1 < 36) {
                 if (!mc.player.getInventory().getStack(var1).isOf(Items.WATER_BUCKET)) {
                     var1++;
                     continue loop1;
@@ -562,7 +562,7 @@ public class TrapEscaperModule extends ModuleBase {
         var1 = 0;
         loop1:
         while (true) {
-            if (var1 < (9)) {
+            if (var1 < 9) {
                 if (!mc.player.getInventory().getStack(var1).isOf(Items.BUCKET)) {
                     var1++;
                     continue loop1;

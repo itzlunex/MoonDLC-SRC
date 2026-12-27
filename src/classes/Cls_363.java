@@ -43,7 +43,7 @@ public class Cls_363 {
             int var9 = (int)var7;
             int var10 = (int)(var7 >> 32);
             Long var11 = (Long)var6.getValue();
-            if (var3 - var11 > (3000L)) {
+            if (var3 - var11 > 3000L) {
                 id_6365.remove(var7, var11);
             } else if (var9 >= var0
                 && var9 < var0 + 8

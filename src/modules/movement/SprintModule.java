@@ -26,7 +26,7 @@ public class SprintModule extends ModuleBase {
                     && mc.player.input.movementForward > 0.0F
                     && !mc.player.isSneaking()
                     && !mc.player.hasStatusEffect(StatusEffects.BLINDNESS)
-                    && (mc.player.getAbilities().invulnerable || mc.player.getHungerManager().getFoodLevel() > (6));
+                    && (mc.player.getAbilities().invulnerable || mc.player.getHungerManager().getFoodLevel() > 6);
                 if (this.id_5377.id_0328()) {
                     var2 = var2 && !mc.player.horizontalCollision && !mc.player.isUsingItem();
                 }
@@ -59,8 +59,8 @@ public class SprintModule extends ModuleBase {
 
     public void id_5387(boolean var1) {
         if (mc.player != null) {
-            mc.options.sprintKey.setPressed((boolean)var1);
-            mc.player.setSprinting((boolean)var1);
+            mc.options.sprintKey.setPressed(var1);
+            mc.player.setSprinting(var1);
             return;
         }
     }

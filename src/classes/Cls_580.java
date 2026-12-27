@@ -78,20 +78,6 @@ public class Cls_580 {
     private static void id_9277(String var0, int var1) {
     }
 
-    private static String id_6279(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 297045749 ^ var2 - var5) + id_9262, 23) ^ Cls_309 + var5 * -1067490795);
-        }
-
-        return new String(var4);
-    }
-
     public static void id_9272(SoundEvent var0, float var1, float var2) {
         if (var0 != null) {
             float var3 = ToggleSoundsModule.id_9283() != null && ToggleSoundsModule.id_9283().id_0007() ? ToggleSoundsModule.id_9283().id_8748.id_1840() / 100.0F : 1.0F;
@@ -104,16 +90,11 @@ public class Cls_580 {
             } else if (var0 == id_9248) {
             } else if (var0 == id_9261) {
                 id_5683(
-                    id_6279(
-                        "\uf5e2巀㶾ꖰև鹹㈶噔\uf22f\ude2f",
-                        Integer.reverse(-1108466457) ^ -1527929836,
-                        -1430331736,
-                        283722383
-                    ),
+                    "target.wav",
                     var5
                 );
             } else if (var0 == id_9257) {
-                id_7638.id_9265("guicolorcl".concat("ose.wav"), var5);
+                id_7638.id_9265("guicolorclose.wav", var5);
             } else if (var0 == id_6764) {
                 id_9266("hit4.wav", var5);
             } else {

@@ -30,7 +30,7 @@ public final class Cls_488 {
     public int id_8307(int var1) {
         int var2 = MathHelper.clamp(Math.round(this.id_8297.id_8308.id_0175() * this.id_8299), 0, 255);
         if (this.id_8297.Cls_742.id_0343() == this.id_8297.id_8310) {
-            return var2 << (24) | var1 & 16777215;
+            return var2 << 24 | var1 & 16777215;
         }
 
         Cls_349 var3 = this.id_8297.id_8311() ? this.id_8297.id_6156.id_0337() : this.id_8297.id_8312(this.id_8298);

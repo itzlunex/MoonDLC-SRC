@@ -40,7 +40,7 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
         id_0057 var1 = this.getClass().getAnnotation(id_0057.class);
         if (var1 == null) {
             try {
-                throw new Exception("SpeedModule data for " + this.getClass().getName());
+                throw new Exception("No data for " + this.getClass().getName());
             } catch (Exception var3) {
                 throw new RuntimeException(var3);
             }
@@ -81,7 +81,7 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
             return;
         }
 
-        this.id_0111((boolean)(this.id_0050 ^ var1), false);
+        this.id_0111(this.id_0050 ^ var1, false);
     }
 
     protected void id_0075(Hand var1) {
@@ -164,8 +164,8 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
             return var0;
         }
 
-        int var1 = var0.charAt(1) - (57856);
-        if (var1 >= 0 && var1 <= (255)) {
+        int var1 = var0.charAt(1) - 57856;
+        if (var1 >= 0 && var1 <= 255) {
             int var2 = var0.length() - 2;
             if ((var2 & 1) != 0) {
                 return var0;
@@ -176,11 +176,11 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
 
             for (int var5 = 0; var5 < var3; var5++) {
                 int var6 = 2 + (var5 << 1);
-                int var7 = var0.charAt(var6) - (57344);
-                int var8 = var0.charAt(var6 + 1) - (57600);
-                int var9 = (var7 & (255)) << 8 | var8 & (255);
-                int var10 = (var1 * (131) ^ var5 * (17) ^ 24301)
-                    & (65535);
+                int var7 = var0.charAt(var6) - 57344;
+                int var8 = var0.charAt(var6 + 1) - 57600;
+                int var9 = (var7 & 255) << 8 | var8 & 255;
+                int var10 = (var1 * 131 ^ var5 * 17 ^ 24301)
+                    & 65535;
                 var4[var5] = (char)(var9 ^ var10);
             }
 
@@ -232,7 +232,7 @@ public abstract class Cls_005 extends Cls_427 implements Cls_595 {
 
         this.id_0050 = var1;
         boolean var3 = this.id_0049 ? this.id_0078() : var1;
-        this.id_0111(var3, (boolean)var2);
+        this.id_0111(var3, var2);
     }
 
     public void id_0112(boolean var1) {

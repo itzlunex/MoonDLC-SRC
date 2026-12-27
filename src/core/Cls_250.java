@@ -220,11 +220,11 @@ public class Cls_250 {
     private void id_5039(Cls_548 var1) {
         if (MinecraftClient.getInstance().currentScreen == null) {
             int var2 = var1.id_5076();
-            int var3 = var2 >= 0 && var2 <= 7 ? var2 - (100) : var2;
+            int var3 = var2 >= 0 && var2 <= 7 ? var2 - 100 : var2;
 
             for (IModule var5 : this.id_1400()) {
                 int var6 = var5.id_2791();
-                if ((var6 == var3 || var6 == var2 || var6 == var2 - (100)) && var6 != -1 && var6 != 0) {
+                if ((var6 == var3 || var6 == var2 || var6 == var2 - 100) && var6 != -1 && var6 != 0) {
                     if (var5.id_1408()) {
                         if (var1.id_5077() == 1) {
                             var5.Cls_368(true);

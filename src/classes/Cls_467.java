@@ -63,17 +63,17 @@ public class Cls_467 {
         float var8 = Math.abs(var3);
         float var9 = (float)Math.hypot(var2, var3);
         this.id_7597.add((Float)var2);
-        if (this.id_7597.size() > (24)) {
+        if (this.id_7597.size() > 24) {
             this.id_7597.removeFirst();
         }
 
         this.id_7942.add(var3);
-        if (this.id_7942.size() > (24)) {
+        if (this.id_7942.size() > 24) {
             this.id_7942.removeFirst();
         }
 
         this.id_4848.add(var9);
-        if (this.id_4848.size() > (24)) {
+        if (this.id_4848.size() > 24) {
             this.id_4848.removeFirst();
         }
 
@@ -81,7 +81,7 @@ public class Cls_467 {
         float var11 = Math.abs(var10 - this.id_7945);
         this.id_5355 = var11;
         this.id_6770.add(var10);
-        if (this.id_6770.size() > Integer.rotateLeft(1572864, 16)) {
+        if (this.id_6770.size() > 24) {
             this.id_6770.removeFirst();
         }
 
@@ -105,8 +105,7 @@ public class Cls_467 {
                 break;
             case 1838807491:
                 if (var14.equals(
-                    id_3285("긩篆ִ\uef69륉䍊ⳟ\uf6a3", Integer.reverse(-569899575) ^ -1959385734, Integer.rotateLeft(-1549755395, 21), 354634614)
-                        .concat("terprise")
+                    "Polar Enterprise"
                 )) {
                     var15 = 0;
                 }
@@ -123,10 +122,10 @@ public class Cls_467 {
                 new Cls_640(
                     id_1775.id_4147,
                     "POLAR-AIM-A",
-                    "Snap & Angula".concat(id_3285("笲꺰킫㩔汰阸旅⎧喴뽼\ue10dᓓ", Integer.reverse(-2103549044) ^ 544864824, 578526120, 354634614)),
+                    "Snap & Angular Jerk Spike",
                     var22,
                     String.format(
-                        "Extreme 3rd deriv".concat("ative jerk (j: %").concat(".1f°/t² > limit: %.1").concat("f°/t², Δθ: %.1f°)"), (Float)var11, var12, var9
+                        "Extreme 3rd derivative jerk (j: %.1f°/t² > limit: %.1f°/t², Δθ: %.1f°)", (Float)var11, var12, var9
                     ),
                     var11,
                     var12,
@@ -135,14 +134,14 @@ public class Cls_467 {
             );
         }
 
-        if (this.id_7597.size() >= (8)) {
+        if (this.id_7597.size() >= 8) {
             float var23 = this.id_7970(this.id_7597);
             this.id_4380 = var23;
 
             double var27;
-            if ("Polar E".concat(id_3285("늈杂ᤢ\uf3e5ꗔ徇ぬ\uea21鰇", Integer.rotateLeft(2061215573, 17), 1542865169, 354634614)).equals(var4)) {
+            if ("Polar Enterprise".equals(var4)) {
                 var27 = 0.985;
-            } else if (id_3285("䍕隢\ue8d5Ȟ吧깡", -1119842901, 1872667738, Integer.reverse(-1003130225) ^ -462559403).equals(var4)) {
+            } else if ("Strict".equals(var4)) {
                 var27 = 0.99;
             } else {
                 var27 = 0.995;
@@ -173,7 +172,7 @@ public class Cls_467 {
                 byte var33 = -1;
                 switch (var30.hashCode()) {
                     case -1808119063:
-                        if (var30.equals(id_3285("蠁巶⎁쥊齳攵", 2110319373, Integer.rotateLeft(572267969, 25), 354634614))) {
+                        if (var30.equals("Strict")) {
                             var33 = 1;
                         }
                         break;
@@ -233,7 +232,7 @@ public class Cls_467 {
             }
         }
 
-        if (this.id_7597.size() >= (10)) {
+        if (this.id_7597.size() >= 10) {
             float var25 = this.id_7480(this.id_7597, this.id_7942);
             this.id_7949 = var25;
             if (Math.abs(var25) > 0.992F && this.FallingStarsModule(this.id_7597) && this.FallingStarsModule(this.id_7942)) {
@@ -265,7 +264,7 @@ public class Cls_467 {
                 this.Cls_746 = var9;
             }
 
-            if (var9 < 1.0F || this.id_6035 > (8)) {
+            if (var9 < 1.0F || this.id_6035 > 8) {
                 boolean var26 = var4.equals("Polar Enterprise") || var4.equals("Strict");
                 if (var26 && this.id_6025 > 30.0F && this.id_6035 <= 6) {
                     boolean var29 = this.id_7966(this.id_7597, this.id_6035);
@@ -323,16 +322,6 @@ public class Cls_467 {
         }
 
         return 0.0F;
-    }
-
-    private static String id_3285(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 318035102 ^ var2 ^ var5 * 1463970043 ^ id_7950, 14) ^ id_7951);
-        }
-
-        return new String(var4);
     }
 
     private float id_7970(Deque<Float> var1) {

@@ -91,7 +91,7 @@ public final class Cls_398 implements Cls_288 {
 
             float var20 = !var10
                 ? Math.max(var13, 0.82F)
-                : (var9 ? Math.max(var13, Float.intBitsToFloat(Integer.reverse(-918175492) ^ 3928959)) : Math.max(var13, 0.6F));
+                : (var9 ? Math.max(var13, 0.72F) : Math.max(var13, 0.6F));
             float var16 = var2 * var20 * var14;
             float var17 = Math.min(var11, Math.min(var2, var16));
             return Math.copySign(var17, var1);

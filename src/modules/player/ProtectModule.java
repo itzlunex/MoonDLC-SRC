@@ -11,7 +11,7 @@ public class ProtectModule extends ModuleBase {
     private final Cls_682 Cls_202 = new Cls_682(this, "Custom Name", "Custom Name").id_1085("Protected");
     private final Cls_214 InventoryMoveModule = new Cls_214(this, "Hide Name").id_0305(true);
     private final Cls_214 id_1086 = new Cls_214(this, "Hide friends", this::id_1087).id_0305(true);
-    private final Cls_214 id_1088 = new Cls_214(this, "SpeedModule Fun Time").id_0305(true);
+    private final Cls_214 id_1088 = new Cls_214(this, "No Fun Time").id_0305(true);
     private final ConcurrentHashMap<String, Integer> id_1089 = new ConcurrentHashMap<>();
     private final AtomicInteger id_1090 = new AtomicInteger(1);
     private static ProtectModule id_1091;

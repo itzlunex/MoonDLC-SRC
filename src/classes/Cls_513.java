@@ -92,7 +92,7 @@ public class Cls_513 implements Cls_525, Comparable<Cls_513> {
         if (var0 == -1) {
             return -999;
         } else {
-            return var0 >= 0 && var0 <= 4 ? var0 - (100) : var0;
+            return var0 >= 0 && var0 <= 4 ? var0 - 100 : var0;
         }
     }
 
@@ -125,7 +125,7 @@ public class Cls_513 implements Cls_525, Comparable<Cls_513> {
             return -1;
         } else {
             return var0 >= (-100) && var0 <= -96
-                ? var0 + (100)
+                ? var0 + 100
                 : var0;
         }
     }

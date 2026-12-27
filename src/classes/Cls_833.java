@@ -111,7 +111,7 @@ public final class Cls_833 {
 
         int var2 = MathHelper.clamp(Math.round(this.id_11649.id_10072.id_0175() * this.id_6393), 0, 255);
         if (this.id_11649.id_2380.id_0343() == this.id_11649.id_9402) {
-            return var2 << 24 | var1 & (16777215);
+            return var2 << 24 | var1 & 16777215;
         }
 
         Cls_349 var3 = this.id_11649.id_10107() ? this.id_11649.id_0264.id_0337() : this.id_11649.id_10125(this.InventorySorterModule);

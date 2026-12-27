@@ -130,7 +130,7 @@ public class Cls_298 {
             }
 
             if (var22.isEmpty()) {
-                throw new RuntimeException("SpeedModule frames for animation " + var1);
+                throw new RuntimeException("No frames for animation " + var1);
             }
 
             if (((NativeImage)var22.get(0)).getWidth() == this.id_5554 && ((NativeImage)var22.get(0)).getHeight() == this.id_5555) {
@@ -156,7 +156,7 @@ public class Cls_298 {
         if (this.id_1244) {
             id_5549.warn("Atlas is already built!");
         } else if (this.id_5552.isEmpty()) {
-            id_5549.warn("SpeedModule frames to build atlas!");
+            id_5549.warn("No frames to build atlas!");
         } else {
             int var1 = this.id_5552.size();
             int var2 = (int)Math.ceil(Math.sqrt(var1));

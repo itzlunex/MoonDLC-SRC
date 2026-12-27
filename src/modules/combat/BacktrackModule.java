@@ -164,7 +164,7 @@ public class BacktrackModule extends ModuleBase {
             throw null;
         }
 
-        this.id_4315(true, (boolean)false, true);
+        this.id_4315(true, false, true);
         this.id_4316(true, false);
     }
 
@@ -634,7 +634,7 @@ public class BacktrackModule extends ModuleBase {
 
             return (var2 || var3 - this.id_4296 <= (long)this.id_4264.id_0175())
                 && this.id_4379(var1)
-                && mc.player.age > (10)
+                && mc.player.age > 10
                 && this.id_4300 < this.id_4267.id_0175()
                 && var3 >= this.Cls_671
                 && !this.id_1554()

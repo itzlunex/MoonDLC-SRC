@@ -953,7 +953,7 @@ public class ItemChamsModule extends ModuleBase {
                 this.id_8917.beginWrite(true);
                 var1.draw(var2, var3);
                 this.id_8917.copyDepthFrom(var1);
-                var1.beginWrite((boolean)true);
+                var1.beginWrite(true);
                 if (this.id_8817.id_0343() == this.id_8818) {
                     this.id_8945(var2, var3);
                 } else if (this.id_8817.id_0343() == this.id_7222) {
@@ -1085,7 +1085,7 @@ public class ItemChamsModule extends ModuleBase {
         float var13 = Math.min(1.0F, this.id_8875.id_0175() + var2.tintBoost());
         this.Cls_451(var1, "Resolution", var3, var4);
         id_8955(var1.getUniform("DistortStrength"), var6);
-        id_8927(var1.getUniform("Fresne".concat(id_8959("å‰¹ä»–æ­œß˜â€½\udcb6", Integer.reverse(454279481) ^ -1745978953, -1960384661, 1935384657))), var9);
+        id_8927(var1.getUniform("FresnelPower"), var9);
         this.id_8960(var1, "GlassBrightness", var7);
         this.id_8960(var1, "BackgroundBlur", var5);
         this.id_8960(var1, "Quality", this.id_0934.id_0175());
@@ -1467,16 +1467,6 @@ public class ItemChamsModule extends ModuleBase {
         if (var1 != null) {
             var1.delete();
         }
-    }
-
-    private static String id_8959(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -110823409 ^ var2 ^ var5 * 934973897 ^ Cls_120, 4) ^ id_8921);
-        }
-
-        return new String(var4);
     }
 
     private static void id_8955(GlUniform var0, float var1) {

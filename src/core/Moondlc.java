@@ -99,10 +99,7 @@ public enum Moondlc implements Cls_412 {
 
     public void shutdown() {
         id_0872.info(
-            lzg60jbzzqnxn(
-                    "䒽䓦䓛䔺䔚䕧䕀䖩䗎", -1883308685, -1254952470, Integer.reverse(-734648991) ^ -1357963040
-                )
-                .concat("down...")
+            "Shutting down..."
         );
         Cls_209.id_4223().id_4193();
         this.id_0061.id_9316();
@@ -124,7 +121,7 @@ public enum Moondlc implements Cls_412 {
     public void initialize() {
         id_0872.info(
             "Initializing {}...",
-            lzg60jbzzqnxn("\uf3ad\uf3ef\uf3cf\uf32e\uf304\uf36c\uf343", 1971183909, Integer.reverse(-1825016165) ^ -277207902, -1407177007)
+            "Moondlc"
         );
         this.id_0630 = new Cls_751();
         this.id_9055 = new Cls_696();
@@ -251,16 +248,6 @@ public enum Moondlc implements Cls_412 {
 
     public Cls_002 getMenuScreen() {
         return this.id_7452;
-    }
-
-    private static String lzg60jbzzqnxn(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 2075408301) + var5 ^ id_11713, 27) ^ var2 + id_11714);
-        }
-
-        return new String(var4);
     }
 
     public Cls_496 getPoshalkoHandler() {

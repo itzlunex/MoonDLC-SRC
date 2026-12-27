@@ -29,24 +29,22 @@ public final class Cls_119 {
         }
 
         if (var0.startsWith("RIGHT_")) {
-            return "R" + id_2441(var0.substring(Integer.rotateLeft(3072, 23)));
+            return "R" + id_2441(var0.substring(6));
         }
 
-        if (var0.startsWith(id_2439("⚑郐丱", -1634841475, Integer.rotateLeft(1044993096, 15), 1943923241))) {
+        if (var0.startsWith("KP_")) {
             return "Numpad" + id_2441(var0.substring(3));
         }
 
-        if (var0.equals("PRINT_S".concat(id_2439("䦛\uffd0℩嚒飿", -107053779, Integer.reverse(-133654927) ^ -2082426128, 1943923241)))) {
-            return id_2439("id_2451䯳锆\ue2baⳆ穌잦ᇐ彭ꢓ\uf63d", -774161625, 624888840, Integer.rotateLeft(347729653, 9));
+        if (var0.equals("PRINT_SCREEN")) {
+            return "PrintScreen";
         } else if (var0.equals("CAPS_LOCK")) {
             return "CapsLock";
         } else if (var0.equals("NUM_LOCK")) {
-            return id_2439(
-                "︒䡳隅\ue11f⽚移쐩", -495199325, -146670516, Integer.reverse(-806494356) ^ 1160142298
-            );
+            return "NumLock";
         } else if (var0.equals("PAGE_UP")) {
             return "PageUp";
-        } else if (var0.equals(id_2439("᭦괭珅Ѽ쨀鲶Ⅷ\uf718릫", Integer.rotateLeft(-2046032108, 1), 1132960703, 1943923241))) {
+        } else if (var0.equals("PAGE_DOWN")) {
             return "PageDown";
         } else {
             return id_2441(var0.replace("_", ""));
@@ -100,13 +98,13 @@ public final class Cls_119 {
         } else if (var0 != null && !var0.isEmpty()) {
             String var1 = var0.toLowerCase();
             var1 = var1.replace(
-                id_2439("뎷ׯ\udb01겼拑㑦", Integer.rotateLeft(-462345551, 12), -1777445882, -2131826156),
+                "accent",
                 ""
             );
             var1 = var1.replace("control", "ctrl");
             var1 = var1.replace("super", "Super");
             var1 = var1.replace("minus", "Minus");
-            var1 = var1.replace(id_2439("\uf06a䘤风\uef61ℊ瞸", 461300149, 1772926948, Integer.rotateLeft(1081570570, 1)), "Equals");
+            var1 = var1.replace("equals", "Equals");
             return Character.toUpperCase(var1.charAt(0)) + var1.substring(1);
         } else {
             return "";
@@ -118,7 +116,7 @@ public final class Cls_119 {
             MinecraftClient var1 = MinecraftClient.getInstance();
             if (var1 != null && var1.getWindow() != null) {
                 long var2 = var1.getWindow().getHandle();
-                return var0 <= -93 ? GLFW.glfwGetMouseButton(var2, (100) + var0) == 1 : GLFW.glfwGetKey(var2, var0) == 1;
+                return var0 <= -93 ? GLFW.glfwGetMouseButton(var2, 100 + var0) == 1 : GLFW.glfwGetKey(var2, var0) == 1;
             } else {
                 return false;
             }
@@ -139,7 +137,7 @@ public final class Cls_119 {
                 for (Field var4 : GLFW.class.getDeclaredFields()) {
                     if (var4.getName()
                             .startsWith(
-                                id_2439("윷煦꾂\ud828ᙆ䃿id_2476⭐旼", Integer.reverse(-1636108896) ^ 1898370274, -1515891936, -53948685)
+                                "GLFW_KEY_"
                             )
                         && var4.getType() == int.class
                         && var4.getInt(null)
@@ -152,24 +150,9 @@ public final class Cls_119 {
                 var8.printStackTrace();
             }
 
-            return id_2439("蛩を\uee7d駍", -1397304633, Integer.rotateLeft(70535574, 1), -53948685);
+            return "None";
         } else {
             return "None";
         }
-    }
-
-    private static String id_2439(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -420754572 ^ var2 ^ var5 * -1768178195 ^ id_1561, 10) ^ id_2436);
-        }
-
-        return new String(var4);
     }
 }

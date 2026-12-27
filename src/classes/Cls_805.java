@@ -240,7 +240,7 @@ public final class Cls_805 {
                 if (var4.valid()) {
                     if (var5.valid()) {
                         if (var6.valid()) {
-                            var8 = MathHelper.clamp(var7, 0, 255) << (24)
+                            var8 = MathHelper.clamp(var7, 0, 255) << 24
                                 | 16777215;
                             var1.vertex(var2, var3.x(), var3.y(), var3.z()).texture(var5.u(), var5.v()).color(var8);
                             var1.vertex(var2, var4.x(), var4.y(), var4.z()).texture(var6.u(), var6.v()).color(var8);
@@ -628,21 +628,21 @@ public final class Cls_805 {
             }
 
             if (var1.getUniform("TintStrength") != null) {
-                var1.getUniform(Cls_268("ኛໍ椗䖪ꇠ鱼", -1780644637, Integer.rotateLeft(-1923106407, 23), -1820322307).concat("rength"))
+                var1.getUniform("TintStrength")
                     .set(var3.id_11428());
             }
 
-            if (var1.getUniform(Cls_268("\ue983\uf5d5鈏뺲嫤杠Δ‹챖\ue890\uf530", Integer.rotateLeft(1018211768, 22), -2048188643, -1820322307))
+            if (var1.getUniform("TintOpacity")
                 != null) {
                 var1.getUniform("TintOpacity").set(var3.id_11430());
             }
 
             if (var3.id_11408()) {
                 if (var1.getUniform(
-                        Cls_268("岆䃐✉\u0ba6", Integer.rotateLeft(1913382855, 4), 334446625, -1820322307)
+                        "Time"
                     )
                     != null) {
-                    var1.getUniform(Cls_268("釿趩\uea70웟", -942493269, 1229899319, Integer.rotateLeft(1879228338, 27)))
+                    var1.getUniform("Time")
                         .set((float)(System.nanoTime() / 1.0E9) * var3.id_11433());
                 }
 
@@ -654,7 +654,7 @@ public final class Cls_805 {
             if (var3.id_11409()) {
                 if (var1.getUniform("Time") != null) {
                     var1.getUniform(
-                            Cls_268("헳즥깼苓", Integer.reverse(-1298117436) ^ 195549672, 1884135413, -1820322307)
+                            "Time"
                         ).set((float)(System.nanoTime() / 1.0E9));
                 }
 
@@ -663,7 +663,7 @@ public final class Cls_805 {
                 }
 
                 if (var1.getUniform(
-                        Cls_268("\u1af3id_11437慱䷂ꦼ鐅\uf0f7퍅㼦᯼", -34716651, Integer.rotateLeft(-1613719452, 28), -1820322307)
+                        "Refraction"
                     )
                     != null) {
                     var1.getUniform("Refraction").set(var3.Cls_211());
@@ -671,7 +671,7 @@ public final class Cls_805 {
 
                 if (var1.getUniform("Brightness") != null) {
                     var1.getUniform(
-                            Cls_268("id_11438᪭絫凂떠蠇\uecf8콜⌮ߴ", 1583925007, -1234200074, Integer.reverse(-1550106924) ^ -1191392200)
+                            "Brightness"
                         )
                         .set(var3.id_11440());
                 }
@@ -693,7 +693,7 @@ public final class Cls_805 {
                 }
 
                 if (var1.getUniform(
-                        Cls_268("㹧∲䗭楎购낺푸", Integer.reverse(631545353) ^ -1686477449, -284189040, -1820322307).concat("tensity")
+                        "SmokeIntensity"
                     )
                     != null) {
                     var1.getUniform("SmokeIntensity").set(var3.id_11442());
@@ -745,21 +745,7 @@ public final class Cls_805 {
     public long id_11415(MinecraftClient var1) {
         long var2 = var1.world != null ? var1.world.getTime() : 0L;
         int var4 = Math.round(var1.getRenderTickCounter().getTickDelta(false) * 10000.0F);
-        return var2 << (16) ^ var4 & (65535L);
-    }
-
-    private static String Cls_268(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1076821200 ^ var2 - var5) + id_0951, 8) ^ id_11403 + var5 * -457776219);
-        }
-
-        return new String(var4);
+        return var2 << 16 ^ var4 & 65535L;
     }
 
     private static Object id_11424(Field var0, Object var1) {

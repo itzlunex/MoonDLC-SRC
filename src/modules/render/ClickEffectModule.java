@@ -124,7 +124,7 @@ public class ClickEffectModule extends ModuleBase {
                 float var9 = (float)(var2 - var8.id_9107) / var4;
                 float var10 = var6 * (1.0F - (float)Math.pow(1.0F - var9, 3.0));
                 float var11 = (1.0F - var9) * (this.id_7774.id_0175() / 255.0F);
-                int var12 = this.id_10848((int)(var8.id_10851 + var8.id_3370) % (360));
+                int var12 = this.id_10848((int)(var8.id_10851 + var8.id_3370) % 360);
                 int var13 = var12 >> 16 & 255;
                 int var14 = var12 >> 8 & 255;
                 int var15 = var12 & 255;

@@ -135,6 +135,6 @@ public class Cls_731 extends Cls_493 {
 
     private int id_7579(int var1, float var2) {
         int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
-        return var3 << 24 | var1 & (16777215);
+        return var3 << 24 | var1 & 16777215;
     }
 }

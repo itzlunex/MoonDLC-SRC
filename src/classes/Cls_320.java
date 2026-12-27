@@ -18,7 +18,7 @@ public final class Cls_320 {
 
     @Override
     public final String toString() {
-        return "Cls_320[" + "id_5764=" + this.id_5764 + ", " + "ElytraBoosterModule=" + this.ElytraBoosterModule + "]";
+        return "Cls_320[id_5764=" + this.id_5764 + ", " + "ElytraBoosterModule=" + this.ElytraBoosterModule + "]";
     }
 
     @Override

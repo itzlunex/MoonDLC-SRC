@@ -28,7 +28,7 @@ public class ElytraSwapModule extends ModuleBase {
     @Override
     public void nt() {
         this.id_9717 = false;
-        this.id_9725((boolean)false);
+        this.id_9725(false);
     }
 
     @Override
@@ -133,7 +133,7 @@ public class ElytraSwapModule extends ModuleBase {
         var2 = 0;
         loop1:
         while (true) {
-            if (var2 < (36)) {
+            if (var2 < 36) {
                 if (!mc.player.getInventory().getStack(var2).isOf(var1)) {
                     var2++;
                     continue loop1;
@@ -149,8 +149,8 @@ public class ElytraSwapModule extends ModuleBase {
     }
 
     private void id_7226() {
-        if (this.id_9718 >= 0 && this.id_9718 < Integer.rotateLeft(9216, 24) && mc.player != null && mc.interactionManager != null) {
-            int var1 = this.id_9718 < Integer.rotateLeft(1073741826, 2) ? 36 + this.id_9718 : this.id_9718;
+        if (this.id_9718 >= 0 && this.id_9718 < 36 && mc.player != null && mc.interactionManager != null) {
+            int var1 = this.id_9718 < 9 ? 36 + this.id_9718 : this.id_9718;
             int var2 = mc.player.currentScreenHandler.syncId;
             mc.interactionManager.clickSlot(var2, var1, 0, SlotActionType.PICKUP, mc.player);
             mc.interactionManager.clickSlot(var2, 6, 0, SlotActionType.PICKUP, mc.player);
@@ -162,7 +162,7 @@ public class ElytraSwapModule extends ModuleBase {
         this.id_9726();
         if (this.id_9719 != null) {
             for (KeyBinding var4 : this.id_9719) {
-                var4.setPressed((boolean)false);
+                var4.setPressed(false);
             }
         }
     }
@@ -177,7 +177,7 @@ public class ElytraSwapModule extends ModuleBase {
             long var1 = mc.getWindow().getHandle();
 
             for (KeyBinding var6 : this.id_9719) {
-                var6.setPressed((boolean)InputUtil.isKeyPressed(var1, var6.getDefaultKey().getCode()));
+                var6.setPressed(InputUtil.isKeyPressed(var1, var6.getDefaultKey().getCode()));
             }
         }
     }

@@ -10,7 +10,7 @@ public class NoWebModule extends ModuleBase {
         .id_0155(1.2F)
         .id_0156(0.01F)
         .id_0157(0.2F);
-    private final Cls_214 id_4992 = new Cls_214(this, "SpeedModule Break").id_0305(false);
+    private final Cls_214 id_4992 = new Cls_214(this, "No Break").id_0305(false);
     private static NoWebModule id_4993;
     private final Cls_255<Cls_024> id_4994 = this::id_4995;
     private static final int id_0019 = -2117551641;

@@ -112,9 +112,9 @@ public class Cls_203 {
                     var2 = var2.replaceAll("(?i)fun", "Von").replaceAll("(?i)time", "Tam");
                 }
 
-                if (var8.contains(id_4050("璤轿쇻鉶ᳯ㙼槒荱", 78434927, Integer.rotateLeft(-2017206968, 16), -1490143304))
+                if (var8.contains("Ń„Đ°ĐąĐĽ")
                     || var8.contains(
-                            id_4050("᷾\ue621ꢡ鎟疵弦\u0088\uea2b", 1796024283, Integer.rotateLeft(-940783536, 2), -1490143304)
+                            "Ń‚Đ°ĐąĐĽ"
                         )
                         && !var8.contains("р")) {
                     var2 = var2.replaceAll("(?i)fun", "Вон").replaceAll("(?i)time", "Там");
@@ -127,21 +127,6 @@ public class Cls_203 {
 
     private static List<String> Cls_048(Cls_277 var0) {
         return var0.id_4068();
-    }
-
-    private static String id_4050(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 440786202 ^ var2 ^ var5 * 1125697005 ^ id_4045, 9) ^ Cls_127);
-        }
-
-        return new String(var4);
     }
 
     public static Text id_2889(Text var0) {

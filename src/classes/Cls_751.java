@@ -87,7 +87,7 @@ public class Cls_751 implements Cls_412 {
 
         long var1 = System.currentTimeMillis() - this.id_9815;
         long var3 = this.id_8928 + Math.min(2000L, Math.max(0L, var1));
-        long var5 = this.id_4816.getMedia().getDuration() * (1000L);
+        long var5 = this.id_4816.getMedia().getDuration() * 1000L;
         return var5 > 0L ? Math.min(var5, var3) : var3;
     }
 
@@ -114,11 +114,11 @@ public class Cls_751 implements Cls_412 {
                 String var3 = this.id_4816.getMedia().getArtist();
                 long var4 = this.id_4816.getMedia().getPosition();
                 long var6 = this.id_4816.getMedia().getDuration();
-                long var8 = var6 * (1000L);
+                long var8 = var6 * 1000L;
                 boolean var10 = this.id_4816.getMedia().isPlaying();
                 if (var4 != this.id_10855 || var10 != this.id_7872) {
                     this.id_10855 = var4;
-                    this.id_8928 = var4 * (1000L);
+                    this.id_8928 = var4 * 1000L;
                     this.id_9815 = System.currentTimeMillis();
                     this.id_7872 = var10;
                 }
@@ -210,8 +210,8 @@ public class Cls_751 implements Cls_412 {
     private static String id_10869() {
         StringBuilder var0 = new StringBuilder(32);
 
-        for (int var1 = 0; var1 < (Integer.reverse(327057981) ^ -1136558360); var1++) {
-            char var2 = (char)((97) + id_10854.nextInt(26));
+        for (int var1 = 0; var1 < (32); var1++) {
+            char var2 = (char)(97 + id_10854.nextInt(26));
             var0.append(var2);
         }
 
@@ -248,11 +248,11 @@ public class Cls_751 implements Cls_412 {
         while (var14 < var4) {
             for (int var15 = 0; var15 < var3; var15 += var2) {
                 int var16 = var1.getColorArgb(var15, var14);
-                int var17 = var16 >> (24) & (255);
+                int var17 = var16 >> 24 & 255;
                 if (var17 != 0) {
-                    var7 += var16 >> 16 & (255);
-                    var9 += var16 >> (8) & 255;
-                    var11 += var16 & (255);
+                    var7 += var16 >> 16 & 255;
+                    var9 += var16 >> 8 & 255;
+                    var11 += var16 & 255;
                     var13++;
                 }
             }
@@ -284,7 +284,7 @@ public class Cls_751 implements Cls_412 {
         var6[3] = this.id_4448;
         var6[4] = this.id_10853;
         var6[5] = this.Cls_296;
-        var6[Integer.reverse(1225970650) ^ 1540049044] = this.Cls_655;
+        var6[6] = this.Cls_655;
         return Objects.hash(var6);
     }
 

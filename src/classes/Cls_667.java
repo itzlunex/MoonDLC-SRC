@@ -58,7 +58,7 @@ public class Cls_667 {
             } catch (Exception var7) {
                 id_0847.id_0850(
                     Text.of(
-                        id_1951("뚖\ue193\u18fd돛\uea3cԘ밾흕ྫྷꛆ퇻id_10019ꌹ\uda30畁궾쒞翴障셥砂", Integer.reverse(-2005952095) ^ -534899756, 278313884, -2033796991)
+                        "Failed to set skin"
                     )
                 );
             }
@@ -100,19 +100,5 @@ public class Cls_667 {
         }
 
         return PlayerListEntryAccessor.callTexturesSupplier(var4);
-    }
-
-    private static String id_1951(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1859240593 ^ var2 ^ var5 * -65681249 ^ Cls_811, 26) ^ id_6053);
-        }
-
-        return new String(var4);
     }
 }

@@ -85,8 +85,8 @@ public final class Cls_730 {
             if (var0 != null) {
                 if (var0 != -999) {
                     if (!(var0 < -100)) {
-                        if (((int)var0) <= (Integer.reverse(1122448156) ^ -952952606)) {
-                            var1 = var0 + (100);
+                        if (((int)var0) <= (-96)) {
+                            var1 = var0 + 100;
                             break block1;
                         }
                     }
@@ -106,7 +106,7 @@ public final class Cls_730 {
         if (var0 == -1) {
             return -999;
         } else {
-            return var0 >= 0 && var0 <= 4 ? var0 - (100) : var0;
+            return var0 >= 0 && var0 <= 4 ? var0 - 100 : var0;
         }
     }
 

@@ -22,7 +22,7 @@ public final class Cls_120 {
     }
 
     public static String id_2570(String var0) {
-        Pattern var1 = Pattern.compile(id_2572("ꔀꕗꕐꕎꔁꕿꕐꔉꔙꕿꕐꔉꔂꔈꕻꕾꔂꕽꔋꔉꔃ", 1832637521, Integer.reverse(-287192530) ^ 1113682631, -633178768));
+        Pattern var1 = Pattern.compile("\"url\"\\s*:\\s*\"([^\"]+)\"");
         Matcher var2 = var1.matcher(var0);
         return var2.find() ? var2.group(1).replace("\\/", "/") : null;
     }
@@ -68,15 +68,5 @@ public final class Cls_120 {
         } catch (Exception var4) {
             System.err.println("Failed to open link: " + var0 + " - " + var4.getMessage());
         }
-    }
-
-    private static String id_2572(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 188100133) + var5 ^ id_2565, 3) ^ var2 + id_2566);
-        }
-
-        return new String(var4);
     }
 }

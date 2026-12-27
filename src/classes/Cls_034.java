@@ -20,7 +20,7 @@ public final class Cls_034 implements Cls_714 {
 
     @Override
     public final String toString() {
-        return "Cls_034[" + "id_0925=" + this.id_0925 + "]";
+        return "Cls_034[id_0925=" + this.id_0925 + "]";
     }
 
     @Override

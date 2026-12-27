@@ -197,7 +197,7 @@ public class TrailsModule extends ModuleBase {
             return Math.abs(var5) <= 1.0E-4F
                 ? 0.0
                 : Math.sin(
-                        (var3 + var1.id_0631 * (2L) + var2 * (97L))
+                        (var3 + var1.id_0631 * 2L + var2 * 97L)
                             / 145.0
                     )
                     * var5;
@@ -624,7 +624,7 @@ public class TrailsModule extends ModuleBase {
 
     private static int id_0683(int var0, float var1) {
         int var2 = Math.round(MathHelper.clamp(var1, 0.0F, 255.0F));
-        return var0 & (16777215) | var2 << 24;
+        return var0 & 16777215 | var2 << 24;
     }
 
     private static List<Cls_438> id_0691(Integer var0) {
@@ -635,7 +635,7 @@ public class TrailsModule extends ModuleBase {
         if ("Star".equals(var1)) return this.id_0612;
         if ("Spark".equals(var1)) return this.id_0613;
         if ("Bloom".equals(var1)) return this.id_0038;
-        if (id_0641("㳱릍K阒῀\ude8b兙줒䋟", 1499063495, Integer.rotateLeft(1324038316, 4), -809919811).equals(var1)) return this.id_0614;
+        if ("Snowflake".equals(var1)) return this.id_0614;
         if ("Heart".equals(var1)) return this.id_0615;
         if ("Rhombus".equals(var1)) return this.id_0616;
         return this.id_0611;
@@ -1006,9 +1006,9 @@ public class TrailsModule extends ModuleBase {
         if (var1 == Cls_240.id_0651 || var1 == Cls_240.id_0653) {
             ShaderProgram var2 = RenderSystem.getShader();
             if (var2 != null
-                && var2.getUniform(id_0641("ዙ颴⁰뜲\u31ec쮐䕰\udc20員\ue2aa穰\uf13c", 1750423427, -1262095273, Integer.reverse(2039591732) ^ 2016970928))
+                && var2.getUniform("ColorOpacity")
                     != null) {
-                var2.getUniform(id_0641("䲠웍簉\ueb4b掕駩ᄉ衙", 554946017, -1964278639, Integer.reverse(-1208229888) ^ 1425202883).concat("city")).set(this.id_0609.id_0175());
+                var2.getUniform("ColorOpacity").set(this.id_0609.id_0175());
             }
         }
     }
@@ -1085,7 +1085,7 @@ public class TrailsModule extends ModuleBase {
             var13 *= 0.74F
                 + 0.26F
                     * (float)Math.sin(
-                        (var3 + var1.getId() * (73L) + var2.id_0631)
+                        (var3 + var1.getId() * 73L + var2.id_0631)
                             / 130.0
                     );
         }
@@ -1173,7 +1173,7 @@ public class TrailsModule extends ModuleBase {
                 float var7 = 0.5F
                     + 0.5F
                         * (float)Math.sin(
-                            (var5 + var4.id_0631 + var3 * (31L))
+                            (var5 + var4.id_0631 + var3 * 31L)
                                 / 95.0
                         );
                 yield var1.id_0248(
@@ -1244,19 +1244,5 @@ public class TrailsModule extends ModuleBase {
             var0.getX(), var0.getBoundingBox().minY + 0.25, var0.getZ(), 2
         );
         return !Double.isNaN(var1) && Math.abs(var0.getBoundingBox().minY - var1) <= 0.35;
-    }
-
-    private static String id_0641(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1791644915 ^ var2 - var5) + id_0625, 25) ^ id_0624 + var5 * 877295295);
-        }
-
-        return new String(var4);
     }
 }

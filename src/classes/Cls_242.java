@@ -21,11 +21,11 @@ public class Cls_242 extends Cls_141 implements Cls_412 {
     public void id_2787() {
         JsonObject var1 = new JsonObject();
         var1.addProperty(
-            id_4941("\u1978┫懃궎\ue824㓱炃뽑", Integer.reverse(1272249002) ^ 325877587, 493918593, 166909948), mc.getSession().getUsername()
+            "username", mc.getSession().getUsername()
         );
-        var1.addProperty(id_4941("淓冚ᕩ\ud93b鲅", -795119245, 573295417, Integer.reverse(-127849595) ^ -1473883677), Moondlc.getInstance().getThemeManager().id_2364().name());
+        var1.addProperty("theme", Moondlc.getInstance().getThemeManager().id_2364().name());
         var1.addProperty(
-            id_4941("舥빲瀞㛂獻꾰", Integer.rotateLeft(-66389740, 3), 1056377874, 166909948),
+            "prefix",
             Moondlc.getInstance().getCommandManager().id_4970()
         );
         var1.add("hudElements", this.id_4969());
@@ -89,9 +89,9 @@ public class Cls_242 extends Cls_141 implements Cls_412 {
                     this.id_4959(var2.getAsJsonArray("colorPickerPresets"));
                 }
 
-                if (var2.has(id_4941("첰\uf0e8됄硙㷘\ue12eꕑ檃⸺퉮", Integer.rotateLeft(1588982511, 9), 303060025, 1054870821))) {
+                if (var2.has("lastConfig")) {
                     String var12 = var2.get(
-                            id_4941("歚圂Ꮾ\udfb3騲䛄ʻ쵩觐疄", 1641882865, -1179003893, Integer.rotateLeft(-1207744177, 26))
+                            "lastConfig"
                         )
                         .getAsString();
                     if (Cls_067.id_0873().id_1375(var12)) {
@@ -120,15 +120,5 @@ public class Cls_242 extends Cls_141 implements Cls_412 {
     }
 
     private void id_4959(JsonArray var1) {
-    }
-
-    private static String id_4941(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1598357444 ^ var2 ^ var5 * 1581990853 ^ id_4936, 4) ^ id_4937);
-        }
-
-        return new String(var4);
     }
 }

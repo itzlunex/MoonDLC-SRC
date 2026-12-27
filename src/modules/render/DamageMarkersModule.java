@@ -67,12 +67,12 @@ public class DamageMarkersModule extends ModuleBase {
         }
 
         Long var2 = (Long)this.id_1334.get(var1.getId());
-        if (var2 != null && System.currentTimeMillis() - var2 <= (2500L)) {
+        if (var2 != null && System.currentTimeMillis() - var2 <= 2500L) {
             return true;
         }
 
         Long var3 = (Long)this.id_0334.get(var1.getId());
-        if (var3 != null && System.currentTimeMillis() - var3 <= (2500L)) {
+        if (var3 != null && System.currentTimeMillis() - var3 <= 2500L) {
             return true;
         }
 
@@ -104,7 +104,7 @@ public class DamageMarkersModule extends ModuleBase {
         long var2 = System.currentTimeMillis();
 
         for (Entry<Integer, Long> var5 : this.id_9081.entrySet()) {
-            if (var2 - (Long)var5.getValue() <= (2500L)) {
+            if (var2 - (Long)var5.getValue() <= 2500L) {
                 Entity var6 = mc.world != null ? mc.world.getEntityById((int)((Integer)var5.getKey())) : null;
                 if (this.id_7206(var6) && var6.squaredDistanceTo(var1) <= 16.0) {
                     return true;
@@ -263,7 +263,7 @@ public class DamageMarkersModule extends ModuleBase {
     }
 
     private static boolean id_9100(long var0, Entry var2) {
-        int var8 = var0 - (Long)var2.getValue() > (2500L) ? 1 : 0;
+        int var8 = var0 - (Long)var2.getValue() > 2500L ? 1 : 0;
         if (Cls_834.id_0661() == 0) {
             var8 ^= 61087;
         }
@@ -284,7 +284,7 @@ public class DamageMarkersModule extends ModuleBase {
     }
 
     private static boolean id_9099(long var0, Entry var2) {
-        return var0 - (Long)var2.getValue() > (2500L);
+        return var0 - (Long)var2.getValue() > 2500L;
     }
 
     private static boolean id_8015(long var0, Cls_824 var2) {
@@ -296,6 +296,6 @@ public class DamageMarkersModule extends ModuleBase {
             Cls_834.id_0022();
         }
 
-        return var0 - (Long)var2.getValue() > (2500L);
+        return var0 - (Long)var2.getValue() > 2500L;
     }
 }

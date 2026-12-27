@@ -271,7 +271,7 @@ public class Cls_194 extends Cls_493 {
                 Color var3 = new Color(
                     255,
                     50,
-                    Integer.reverse(-1514695075) ^ -1167463017,
+                    50,
                     255
                 );
                 float var4 = var1.hurtTime / 10.0F;
@@ -286,6 +286,6 @@ public class Cls_194 extends Cls_493 {
     }
 
     private int id_3842(int var1, int var2) {
-        return Math.max(0, Math.min(255, var2)) << (24) | var1 & 16777215;
+        return Math.max(0, Math.min(255, var2)) << 24 | var1 & 16777215;
     }
 }

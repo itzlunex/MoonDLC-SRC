@@ -44,7 +44,7 @@ public class Cls_655 {
         }
 
         float var10 = (float)var8 * 0.6F + 0.2F;
-        float var11 = var10 * var10 * var10 * Float.intBitsToFloat(Integer.rotateLeft(858993791, 23)) * 0.15F;
+        float var11 = var10 * var10 * var10 * 1.2F * 0.15F;
         this.id_1400 = var11;
         float var12 = var6 % var11;
         float var13 = var7 % var11;
@@ -76,7 +76,7 @@ public class Cls_655 {
             case 2 -> 0.25;
             default -> 0.15;
         };
-        if (var16 > var17 && (var6 > Float.intBitsToFloat(Integer.reverse(-1871320991) ^ -1197171398) || var7 > 0.35F)) {
+        if (var16 > var17 && (var6 > 0.35F || var7 > 0.35F)) {
             float var26 = MathHelper.clamp(
                 (float)(var16 / (var17 * 2.0)),
                 0.6F,
@@ -89,26 +89,14 @@ public class Cls_655 {
                     "Non-GCD Quantization Residual",
                     var26,
                     String.format(
-                        "Angle deltas violate mouse"
-                            .concat(
-                                id_9936("룩駡\ud968褘࢛䧆⥘椊肬쇈ꅪ\ue1fc惗ᆧ光ㄥ\uf0b7綪봹鴫ᲇ巕ൟ䴩곞\uedb9蔇", Integer.reverse(-641154807) ^ -390578502, -697035006, -1133420503)
-                            )
-                            .concat(".1f%% > Max: %.1f%%, GCD: %.6f)"),
+                        "Angle deltas violate mouse sensitivity grid (Error: %.1f%% > Max: %.1f%%, GCD: %.6f)",
                         (Float)(var16 * 100.0F),
                         var17 * 100.0,
                         var11
                     ),
                     var16,
                     var17,
-                    "Quantize rotation deltas to exa"
-                            .concat(
-                                id_9936(
-                                    "\udb87ᰮ䱡್池\uec16걼쓥莧搠⑄哄ᎂ鐞\uf438듲목\ufb0f孍᮫䪍쯪譢\uebe3ꫫ䌡͙揘⊀ꌒ팆鏐\uf2a3㌟㼂",
-                                    Integer.rotateLeft(-1992630960, 26),
-                                    -1477760892,
-                                    -1133420503
-                                )
-                            ).concat("ixer / MouseSensitivityQuantizer.")
+                    "Quantize rotation deltas to exact sensitivity multiples using GCDFixer / MouseSensitivityQuantizer."
                 )
             );
         }
@@ -131,8 +119,7 @@ public class Cls_655 {
                 var5.add(
                     new Cls_640(
                         id_1775.Cls_512,
-                        id_9936("糔玴㒍呻ᐷ鏳\ue4deꑑ쐾ρ", Integer.reverse(288030992) ^ 198853317, -1552123812, -1133420503)
-                            .concat("D-BREAK"),
+                        "POLAR-AIM-D-BREAK",
                         "Synthetic GCD Break Noise Pattern",
                         0.84F,
                         String.format(
@@ -154,14 +141,10 @@ public class Cls_655 {
                 var5.add(
                     new Cls_640(
                         id_1775.Cls_512,
-                        id_9936("럖\uf777音횝✱朷ߠ", 901924663, 1743818429, Integer.rotateLeft(932064261, 3)).concat("IM-D-DERIV"),
+                        "POLAR-AIM-D-DERIV",
                         "Derived Sensitivity Mismatch",
                         0.76F,
-                        String.format("Empirical GCD (%.6f) does no"
-                                .concat(
-                                    id_9936("\ue52c蔆װ䒓㔝畗闃퓰鴤\udd79巧id_9949㷬ⵍ\uede4貨촅ꈣ", -1632509561, -271117501, Integer.rotateLeft(-490712200, 23))
-                                )
-                                .concat("tings GCD (%.6f)"), new Object[]{var28, var11}),
+                        String.format("Empirical GCD (%.6f) does not match client sensitivity settings GCD (%.6f)", new Object[]{var28, var11}),
                         var28,
                         var11,
                         "Synchronize rotation step math with Minecraft client mouse sensitivity settings."
@@ -216,26 +199,12 @@ public class Cls_655 {
 
         int var7 = 0;
 
-        while (Math.abs(var2) > 1.0E-4F && var7++ < (10)) {
+        while (Math.abs(var2) > 1.0E-4F && var7++ < 10) {
             float var4 = var1 % var2;
             var1 = var2;
             var2 = var4;
         }
 
         return var1;
-    }
-
-    private static String id_9936(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ -2033607276) + Cls_651 ^ Integer.reverse(var2 + var5 * 1148718593), 27) - id_2941);
-        }
-
-        return new String(var4);
     }
 }

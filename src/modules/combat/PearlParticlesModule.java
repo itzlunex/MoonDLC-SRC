@@ -239,11 +239,11 @@ public class PearlParticlesModule extends ModuleBase {
         if (this.id_1021.id_0179()) {
             var3 = Color.getHSBColor(
                 (float)(
-                        (System.currentTimeMillis() / (12L) + var1 * (16L))
-                            % (360L)
+                        (System.currentTimeMillis() / 12L + var1 * 16L)
+                            % 360L
                     )
                     / 360.0F,
-                Float.intBitsToFloat(Integer.rotateLeft(1718085222, 11)),
+                0.7F,
                 1.0F
             );
         } else {

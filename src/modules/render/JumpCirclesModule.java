@@ -130,7 +130,7 @@ public final class JumpCirclesModule extends ModuleBase {
     private int id_11065(int var1, float var2) {
         int var3;
         if (this.id_5462.id_0328()) {
-            float var4 = (float)(this.id_7228 % (3000L)) / Float.intBitsToFloat(Integer.rotateLeft(35447, 15))
+            float var4 = (float)(this.id_7228 % 3000L) / 3000.0F
                 + var1 / 360.0F;
             var3 = -16777216
                 | Color.HSBtoRGB(var4 - (float)Math.floor(var4), 0.72F, 1.0F) & 16777215;
@@ -150,7 +150,7 @@ public final class JumpCirclesModule extends ModuleBase {
 
         var3 = Cls_605(var3, -1, 0.125F);
         int var9 = MathHelper.clamp(Math.round((var3 >>> 24) * MathHelper.clamp(var2, 0.0F, 1.0F)), 0, 255);
-        int var12 = var9 << (24) | var3 & (16777215);
+        int var12 = var9 << 24 | var3 & 16777215;
         if (Cls_834.id_0661() == 0) {
             var12 ^= 51364;
         }
@@ -254,7 +254,7 @@ public final class JumpCirclesModule extends ModuleBase {
 
     private void id_11061(Cls_479 var1) {
         if (var1.id_8272() == mc.player && mc.player != null && mc.world != null) {
-            if (this.id_9268.size() >= (128)) {
+            if (this.id_9268.size() >= 128) {
                 this.id_9268.removeFirst();
             }
 
@@ -454,15 +454,15 @@ public final class JumpCirclesModule extends ModuleBase {
             throw null;
         } else if (this.id_11047.id_0328()) {
             int var7 = (int)(
-                (this.id_7228 + var1 * (30L))
-                    % (1500L)
+                (this.id_7228 + var1 * 30L)
+                    % 1500L
                     * id_10238.length
-                    / (1500L)
+                    / 1500L
             );
             return id_10238[MathHelper.clamp(var7, 0, id_10238.length - 1)];
         } else if (this.id_11048.id_0328()) {
             float var3 = (var2 + 0.6F) % 1.0F;
-            int var4 = Math.min((int)(var3 * (id_4191.length - Float.intBitsToFloat(Integer.reverse(1588212730) ^ 1624003962))), id_4191.length - 1);
+            int var4 = Math.min((int)(var3 * (id_4191.length - 0.5F)), id_4191.length - 1);
             return id_4191[Math.max(0, var4)];
         } else {
             return this.id_7806.id_0328() ? id_8865 : id_1687;
@@ -483,7 +483,7 @@ public final class JumpCirclesModule extends ModuleBase {
             if (!this.id_11047.id_0328()) {
                 var1 = 0.15F;
             } else {
-                var1 = Float.intBitsToFloat(Integer.reverse(-1436388638) ^ 2062389599);
+                var1 = 0.08F;
             }
         } else {
             var1 = 0.04F;
@@ -518,8 +518,8 @@ public final class JumpCirclesModule extends ModuleBase {
     }
 
     private static int id_11075(int var0, float var1) {
-        int var2 = MathHelper.clamp(Math.round((var0 >>> (24)) * MathHelper.clamp(var1, 0.0F, 1.0F)), 0, 255);
-        return var2 << (24) | var0 & (16777215);
+        int var2 = MathHelper.clamp(Math.round((var0 >>> 24) * MathHelper.clamp(var1, 0.0F, 1.0F)), 0, 255);
+        return var2 << 24 | var0 & 16777215;
     }
 
     private void id_11070(MatrixStack var1, Cls_455 var2, Vec3d var3) {
@@ -637,36 +637,36 @@ public final class JumpCirclesModule extends ModuleBase {
         }
 
         var2 = MathHelper.clamp(var2, 0.0F, 1.0F);
-        var3 = Math.round((float)MathHelper.lerp(var2, var0 >>> 24, var1 >>> (24)));
+        var3 = Math.round((float)MathHelper.lerp(var2, var0 >>> 24, var1 >>> 24));
         var4 = Math.round(
             MathHelper.lerp(
                 var2,
-                var0 >> (16) & (255),
+                var0 >> 16 & 255,
                 var1 >> 16 & 255
             )
         );
         var5 = Math.round(
             MathHelper.lerp(
                 var2,
-                var0 >> 8 & (255),
-                var1 >> (8) & (255)
+                var0 >> 8 & 255,
+                var1 >> 8 & 255
             )
         );
         var6 = Math.round(
-            MathHelper.lerp(var2, var0 & (255), var1 & 255)
+            MathHelper.lerp(var2, var0 & 255, var1 & 255)
         );
-        var7 = var3 << (24) | var4 << 16 | var5 << 8 | var6;
+        var7 = var3 << 24 | var4 << 16 | var5 << 8 | var6;
         return var7;
     }
 
     private static int id_6088(int var0) {
-        int var1 = var0 >>> (24);
+        int var1 = var0 >>> 24;
         int var2 = Math.round(
-            (var0 >> (16) & 255) * 0.28F
+            (var0 >> 16 & 255) * 0.28F
         );
-        int var3 = Math.round((var0 >> 8 & (255)) * 0.28F);
+        int var3 = Math.round((var0 >> 8 & 255) * 0.28F);
         int var4 = Math.round((var0 & 255) * 0.28F);
-        return var1 << 24 | var2 << (16) | var3 << (8) | var4;
+        return var1 << 24 | var2 << 16 | var3 << 8 | var4;
     }
 
     private boolean id_10196() {

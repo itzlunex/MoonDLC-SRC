@@ -236,7 +236,7 @@ public final class Cls_187 {
         }
 
         String var2 = var1.getBlock().getClass().getSimpleName();
-        if (var2.contains("SignBlock") || var2.contains(id_3635("䁓♵\uef60諅", -15450525, 1101925546, Integer.reverse(999931995) ^ -281231823))) {
+        if (var2.contains("SignBlock") || var2.contains("Sign")) {
             return false;
         }
 
@@ -250,7 +250,7 @@ public final class Cls_187 {
         }
 
         long var4 = System.currentTimeMillis() - var3;
-        if (var4 > (250L)) {
+        if (var4 > 250L) {
             if (mc.world.getBlockState(var0).isReplaceable()) {
                 id_3574.remove(var0);
             }
@@ -637,7 +637,7 @@ public final class Cls_187 {
     }
 
     private static boolean id_3595(long var0, Entry var2) {
-        if (var0 - (Long)var2.getValue() > (750L)) {
+        if (var0 - (Long)var2.getValue() > 750L) {
             return true;
         } else {
             return mc.world == null ? false : !mc.world.getBlockState((BlockPos)var2.getKey()).isReplaceable();
@@ -651,16 +651,6 @@ public final class Cls_187 {
     public static float[] id_3637(BlockPos var0, Cls_670 var1, boolean var2) {
         BlockHitResult var3 = id_3587(var0, var1, var2);
         return var3 != null ? Cls_784(var3.getPos()) : null;
-    }
-
-    private static String id_3635(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft((var1 ^ var3 ^ 1971701509) + id_3577 ^ Integer.reverse(var2 + var5 * -835656521), 25) - id_3578);
-        }
-
-        return new String(var4);
     }
 
     public static float[] id_3626(Vec3d var0) {

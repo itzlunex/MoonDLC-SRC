@@ -98,7 +98,7 @@ public class Cls_193 extends Cls_493 {
             float var7 = (float)Math.cos(Math.toRadians(var4)) * var6;
             float var8 = (float)Math.sin(Math.toRadians(var4)) * var6;
             var7 += (var1.nextFloat() - 0.5F) * 0.15F;
-            var8 += (var1.nextFloat() - Float.intBitsToFloat(Integer.rotateLeft(16128, 16))) * 0.15F;
+            var8 += (var1.nextFloat() - 0.5F) * 0.15F;
             this.Cls_446.add(new id_3807(new Vec3d(var7, var5, var8), var3));
         }
 

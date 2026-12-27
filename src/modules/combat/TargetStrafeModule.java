@@ -212,7 +212,7 @@ public class TargetStrafeModule extends ModuleBase {
 
                             var8 = var17[this.id_0746];
                         } else if (this.id_4143.id_0328()) {
-                            double var18 = System.currentTimeMillis() % (3600L)
+                            double var18 = System.currentTimeMillis() % 3600L
                                 / 3600.0
                                 * 4.0
                                 * 3.141592653589793;

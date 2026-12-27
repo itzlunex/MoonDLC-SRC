@@ -128,7 +128,7 @@ public final class Cls_681 {
                     }
                     break;
                 case -1085986244:
-                    if (var2.equals("modules.se".concat("ttings.aut").concat("o_farm.sword.rel").concat("ist_cooldown"))) {
+                    if (var2.equals("modules.settings.auto_farm.sword.relist_cooldown")) {
                         var3 = 10;
                     }
                     break;
@@ -144,16 +144,7 @@ public final class Cls_681 {
                     break;
                 case -973353055:
                     if (var2.equals(
-                        id_10100("鞕ꃟ넝䉗劇揱簮ധᶳ⻢㿊적\ud945\ue98d", 1247675417, 1921939336, Integer.reverse(1609966939) ^ 1922431376)
-                            .concat("gs.crop_farm")
-                            .concat(
-                                id_10100(
-                                    "\uee73\ud96e좲㯺⬦ᩛփ瓳搀坑䙫",
-                                    Integer.rotateLeft(-1034551882, 2),
-                                    924505710,
-                                    -1473145238
-                                )
-                            )
+                        "modules.settings.crop_farm.target_esp"
                     )) {
                         var3 = 25;
                     }
@@ -179,7 +170,7 @@ public final class Cls_681 {
                     }
                     break;
                 case -417461448:
-                    if (var2.equals("modules.settings.auto_f".concat("arm.modes.auto_sell"))) {
+                    if (var2.equals("modules.settings.auto_farm.modes.auto_sell")) {
                         var3 = 6;
                     }
                     break;
@@ -195,16 +186,7 @@ public final class Cls_681 {
                     break;
                 case -251452187:
                     if (var2.equals(
-                        "modules.setti"
-                            .concat(
-                                id_10100(
-                                    "\u1a9bⷕ㰈켎\udf88\ueee3\uf12b聫邒ꏬ닒䔊呌擀",
-                                    -800470337,
-                                    2069575274,
-                                    Integer.reverse(1137469581) ^ 422028712
-                                )
-                            )
-                            .concat("sword.craft_all")
+                        "modules.settings.auto_farm.sword.craft_all"
                     )) {
                         var3 = 11;
                     }
@@ -220,10 +202,8 @@ public final class Cls_681 {
                     }
                     break;
                 case 185970791:
-                    if (var2.equals("modules.sett"
-                            .concat(id_10100("\uedff\udabf쭿㠰⢤ᦖid_10245眈柞咶䖶뉺ꌰ", Integer.reverse(-1892400648) ^ -82604788, 2078027208, -1473145238))
-                            .concat("m.scan_radius"))) {
-                        var3 = Integer.rotateLeft(-1073741820, 2);
+                    if (var2.equals("modules.settings.crop_farm.scan_radius")) {
+                        var3 = 19;
                     }
                     break;
                 case 214945481:
@@ -268,12 +248,7 @@ public final class Cls_681 {
                     break;
                 case 1123850318:
                     if (var2.equals(
-                        id_10100(
-                            "\ue726큣송㋫∻ፍಒ綔洀幑佹뢲꧶餾詎id_10247풕쐟㕇♡ិÇ瀷態劑䏉덓걕鵽躯￩\uef7c\ud849즉㫀⨊ᭅ瑧斮囮䘠",
-                            978150803,
-                            914738303,
-                            Integer.reverse(1920497852) ^ -1792047068
-                        )
+                        "modules.settings.crop_farm.crop.beetroots"
                     )) {
                         var3 = 17;
                     }
@@ -285,19 +260,14 @@ public final class Cls_681 {
                     break;
                 case 1334923642:
                     if (var2.equals(
-                        id_10100(
-                            "ך㊞⍜퀖샆\uf1b0\uee6f齩追벬궄婏䬋篃梳ᥬ㙨⛠ힽ쒇\uf555\ue23a鋊莶끬ꄴ冮亦羝汙ᴁො㫸⭲\ud82a죬了",
-                            748776435,
-                            Integer.reverse(553376090) ^ -1792857884,
-                            -1473145238
-                        )
+                        "modules.settings.auto_farm.modes.crop"
                     )) {
                         var3 = 7;
                     }
                     break;
                 case 2072159343:
                     if (var2.equals("modules.settings.crop_farm.crop.sugar_cane")) {
-                        var3 = Integer.rotateLeft(4608, 24);
+                        var3 = 18;
                     }
             }
             return switch (var3) {
@@ -344,16 +314,6 @@ public final class Cls_681 {
         } else {
             return var1;
         }
-    }
-
-    private static String id_10100(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1479434860 ^ var2 - var5) + id_10229, 7) ^ id_9171 + var5 * 1389433031);
-        }
-
-        return new String(var4);
     }
 
     public static String id_10251(String var0) {

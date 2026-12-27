@@ -67,7 +67,7 @@ public class AnticheatDetectModule extends ModuleBase {
                     Moondlc.getInstance().getNotificationManager().id_1397(Cls_754.id_3476, var4);
                 }
 
-                if (this.id_10390.id_0179() && this.id_4750 >= (80)) {
+                if (this.id_10390.id_0179() && this.id_4750 >= 80) {
                     this.id_2790();
                 }
             }
@@ -136,11 +136,11 @@ public class AnticheatDetectModule extends ModuleBase {
             if (var1.contains("hypixel")) {
                 this.id_9208("Watchdog", 90);
             } else if (!var1.contains("grim") && !var1.contains("grimac")) {
-                if (var1.contains(id_10406("ꮄ剬竌ʬष㆓", Integer.reverse(203800196) ^ -1700087103, 1674122400, 576007226))) {
+                if (var1.contains("vulcan")) {
                     this.id_9208("Vulcan", 85);
                 } else if (var1.contains("matrix")) {
                     this.id_9208("Matrix", 85);
-                } else if (var1.contains(id_10406("䛇伳ញ翫②", -1951963743, Integer.rotateLeft(-55484776, 4), 576007226))) {
+                } else if (var1.contains("polar")) {
                     this.id_9208("Polar", 80);
                 }
             } else {
@@ -164,23 +164,18 @@ public class AnticheatDetectModule extends ModuleBase {
 
         String var2 = this.id_10404(var1);
         if (!var2.isEmpty()) {
-            if (var2.contains("grimac") || var2.contains("grim anti".concat("cheat")) || var2.contains("[grim")) {
+            if (var2.contains("grimac") || var2.contains("grim anticheat") || var2.contains("[grim")) {
                 this.id_9208("Grim", 95);
             } else if (var2.contains("vulcan")) {
                 this.id_9208("Vulcan", 95);
             } else if (var2.contains("matrix")) {
                 this.id_9208(
-                    id_10406(
-                        "ᖀే⓫㲂뜀⾺",
-                        Integer.rotateLeft(-939772623, 2),
-                        1443327276,
-                        -20913231
-                    ),
+                    "Matrix",
                     95
                 );
             } else if (var2.contains("polar")) {
                 this.id_9208(
-                    id_10406("甠賴ꑎ尬ឦ", -1509044947, 324715730, Integer.rotateLeft(-654352271, 9)),
+                    "Polar",
                     90
                 );
             } else if (var2.contains("karhu")) {
@@ -249,7 +244,7 @@ public class AnticheatDetectModule extends ModuleBase {
         if (!this.id_10392.isEmpty()) {
             if (this.id_10392.contains("paper")
                 || this.id_10392.contains("purpur")
-                || this.id_10392.contains(id_10406("뱓떻洛պừᙛ", 1229409183, Integer.reverse(1561706613) ^ -997725781, -1907945913))) {
+                || this.id_10392.contains("spigot")) {
                 this.id_9208("Server brand: " + this.id_10392, 25);
             }
 
@@ -319,15 +314,5 @@ public class AnticheatDetectModule extends ModuleBase {
         } else {
             return var1 == null ? "" : var1.toLowerCase(Locale.ROOT).replace("§", "").trim();
         }
-    }
-
-    private static String id_10406(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1132216463 ^ var2 - var5) + id_10396, 21) ^ id_10395 + var5 * 1197404055);
-        }
-
-        return new String(var4);
     }
 }

@@ -117,7 +117,7 @@ public class KillSoundModule extends ModuleBase {
             long var5 = System.currentTimeMillis();
             this.id_6685.put(var4.getId(), var5);
             this.id_6686 = var4;
-            this.id_5114 = var5 - ((12000L) - var2);
+            this.id_5114 = var5 - (12000L - var2);
         }
     }
 
@@ -160,7 +160,7 @@ public class KillSoundModule extends ModuleBase {
             Iterator var5 = this.id_6685.entrySet().iterator();
 
             while (var5.hasNext()) {
-                if (var8 - (Long)((Entry)var5.next()).getValue() > (12000L)) {
+                if (var8 - (Long)((Entry)var5.next()).getValue() > 12000L) {
                     var5.remove();
                 }
             }
@@ -182,9 +182,9 @@ public class KillSoundModule extends ModuleBase {
         if (mc.player != null && var1 != null && var1 != mc.player && var1 instanceof PlayerEntity) {
             long var3 = System.currentTimeMillis();
             Long var5 = (Long)this.id_6685.get(var1.getId());
-            if (var5 != null && var3 - var5 <= (12000L)) {
+            if (var5 != null && var3 - var5 <= 12000L) {
                 return true;
-            } else if (this.id_6686 != null && this.id_6686.getId() == var1.getId() && var3 - this.id_5114 <= (12000L)) {
+            } else if (this.id_6686 != null && this.id_6686.getId() == var1.getId() && var3 - this.id_5114 <= 12000L) {
                 return true;
             } else if (var2 != mc.player && var1.getPrimeAdversary() != mc.player) {
                 LivingEntity var6 = Cls_052.id_1118();
@@ -203,7 +203,7 @@ public class KillSoundModule extends ModuleBase {
         long var1 = 0L;
 
         var1 = System.currentTimeMillis();
-        if (var1 - this.id_6688 < (300L)) {
+        if (var1 - this.id_6688 < 300L) {
             return;
         }
 

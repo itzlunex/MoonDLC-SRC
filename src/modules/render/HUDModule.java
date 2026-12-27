@@ -92,7 +92,7 @@ public class HUDModule extends ModuleBase {
                 && this.id_4086
                     .id_0343()
                     .getName()
-                    .equals(id_4129("ꭊ\uf4f4薅\udb53쇰\uec42", Integer.rotateLeft(-472911595, 9), 1752645523, -1459949543));
+                    .equals("Modern");
         }
     }
 
@@ -164,7 +164,7 @@ public class HUDModule extends ModuleBase {
     public static boolean id_4123() {
         return id_1874() != null
             && id_1874().id_0007()
-            && id_1874().id_4103.id_1907(id_4129("榈㎺䝳ᩃ耂ⵇ톥螈\ue4fb븷쬿", Integer.reverse(-1284123980) ^ 200571928, 1748201325, -840711068));
+            && id_1874().id_4103.id_1907("Transparent");
     }
 
     public static float id_4127() {
@@ -178,15 +178,7 @@ public class HUDModule extends ModuleBase {
     public static boolean id_1884() {
         return id_1874() != null
             && id_1874().id_0007()
-            && id_1874().id_4103.id_1907("Liquid G"
-                    .concat(
-                        id_4129(
-                            "༃夢∊续",
-                            -2087712051,
-                            -1560735704,
-                            Integer.rotateLeft(1312625713, 21)
-                        )
-                    ));
+            && id_1874().id_4103.id_1907("Liquid Glass");
     }
 
     public static int Cls_777() {
@@ -211,15 +203,5 @@ public class HUDModule extends ModuleBase {
 
     public boolean id_0187() {
         return this.id_4110();
-    }
-
-    private static String id_4129(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -881670889) + var2 ^ var5 * 777662079) ^ id_4107) + EchoHandModule);
-        }
-
-        return new String(var4);
     }
 }

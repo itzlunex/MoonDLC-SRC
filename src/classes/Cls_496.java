@@ -35,9 +35,9 @@ public class Cls_496 implements Cls_412 {
     private static void id_8385(Cls_757 var0) {
         int var1 = var0.id_2836();
         int var2 = var0.id_2835();
-        if (var1 == (90)) {
+        if (var1 == 90) {
             id_6811 = var2 != 0;
-        } else if (var1 == (86)) {
+        } else if (var1 == 86) {
             id_8383 = var2 != 0;
         }
 

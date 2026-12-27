@@ -16,7 +16,7 @@ public class FreeLookModule extends ModuleBase {
         .id_0155(2.0F)
         .id_0156(0.1F)
         .id_0157(1.0F);
-    private final Cls_214 id_2472 = new Cls_214(this, "SpeedModule Pitch Limit").id_0305(false);
+    private final Cls_214 id_2472 = new Cls_214(this, "No Pitch Limit").id_0305(false);
     private float id_4198 = 0.0F;
     private float Cls_352 = 0.0F;
     private Perspective id_0643;

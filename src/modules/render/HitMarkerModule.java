@@ -170,7 +170,7 @@ public class HitMarkerModule extends ModuleBase {
 
         if (!Cls_834.id_0025()) {
             var3 = var2 * 0.017453292F;
-            var4 = -var1 * Float.intBitsToFloat(Integer.rotateLeft(1786322420, 7));
+            var4 = -var1 * 0.017453292F;
             var5 = MathHelper.cos(var4);
             var6 = MathHelper.sin(var4);
             var7 = MathHelper.cos(var3);
@@ -363,8 +363,8 @@ public class HitMarkerModule extends ModuleBase {
         Cls_349 var3;
         if (this.id_9496.id_0328()) {
             float var4 = (float)(
-                    (System.currentTimeMillis() / (12L) + var1 * (27L))
-                        % (360L)
+                    (System.currentTimeMillis() / 12L + var1 * 27L)
+                        % 360L
                 )
                 / 360.0F;
             var3 = Cls_349.id_0686(var4, 0.72F, 1.0F);

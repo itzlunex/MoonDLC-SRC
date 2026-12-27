@@ -109,9 +109,7 @@ public class CapesModule extends ModuleBase {
                 : (
                     var1.elytraTexture() != null
                         ? var1.elytraTexture()
-                        : Identifier.ofVanilla(id_6920("\u0329\ufdeb\ude83뾠顴礀寊㓫ᗚ\uf643흽뀸鋐玞沾", -1382795713, Integer.reverse(502644080) ^ 1522592074, -1729635222)
-                                .concat("/equipment/win")
-                                .concat("gs/elytra.png"))
+                        : Identifier.ofVanilla("textures/entity/equipment/wings/elytra.png")
                 );
             return new SkinTextures(var1.texture(), var1.textureUrl(), var3, var4, var1.model(), var1.secure());
         } else {
@@ -191,9 +189,7 @@ public class CapesModule extends ModuleBase {
             if (var1 == null) {
                 Moondlc.id_0872
                     .error(
-                        "Client cape".concat(id_6920("蹭烪厎㊼ᕥ\uf417훍맭飅筟婰", Integer.reverse(42809173) ^ -1071338303, -457075095, Integer.rotateLeft(2111099403, 27)))
-                            .concat(" missing from ")
-                            .concat("mod resources")
+                        "Client cape texture is missing from mod resources"
                     );
                 return null;
             } else {
@@ -203,7 +199,7 @@ public class CapesModule extends ModuleBase {
                 return id_10526;
             }
         } catch (Exception var8) {
-            Moondlc.id_0872.error("Failed to load c".concat("lient cape texture"), var8);
+            Moondlc.id_0872.error("Failed to load client cape texture", var8);
             return null;
         }
     }
@@ -218,15 +214,5 @@ public class CapesModule extends ModuleBase {
         } catch (java.io.IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    private static String id_6920(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 430731550 ^ var2 - var5) + id_9614, 11) ^ id_10535 + var5 * 392093997);
-        }
-
-        return new String(var4);
     }
 }

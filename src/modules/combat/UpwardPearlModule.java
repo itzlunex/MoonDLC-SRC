@@ -82,7 +82,7 @@ public class UpwardPearlModule extends ModuleBase {
         var2 = 9;
         loop1:
         while (true) {
-            if (var2 < (36)) {
+            if (var2 < 36) {
                 if (mc.player.getInventory().getStack(var2).isOf(var1)) {
                     var3 = var2;
                 } else {
@@ -354,7 +354,7 @@ public class UpwardPearlModule extends ModuleBase {
             }
         }
 
-        for (int var5 = 0; var5 < (9); var5++) {
+        for (int var5 = 0; var5 < 9; var5++) {
             if (!var1[var5] && var5 != mc.player.getInventory().selectedSlot && !(mc.player.getInventory().getStack(var5).getItem() instanceof SwordItem)) {
                 return var5;
             }
@@ -366,7 +366,7 @@ public class UpwardPearlModule extends ModuleBase {
             }
         }
 
-        for (int var7 = 0; var7 < (9); var7++) {
+        for (int var7 = 0; var7 < 9; var7++) {
             if (!var1[var7]) {
                 return var7;
             }

@@ -213,16 +213,6 @@ public class Cls_812 {
         return null;
     }
 
-    private static String id_4180(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -1214261895 ^ var2 ^ var5 * 1344630807 ^ id_8629, 15) ^ id_1350);
-        }
-
-        return new String(var4);
-    }
-
     public boolean id_7886(String var1) {
         if (!var1.startsWith(this.id_11326)) {
             return false;
@@ -251,7 +241,7 @@ public class Cls_812 {
             List var7 = this.id_9741(var5, var2, var6);
             if (var7 == null) {
                 StringBuilder var8 = new StringBuilder(
-                    id_4180("䁽\ue848ၧ롭怒蠀〠\ud897Âꣳ僢\uf894₵좩煖餌䅾\ue978ᄃ뤢愯觘㇁\ud9eeƆ꧉凲輦≋쩋牢騕䉙\uea7d", -1398764735, -581041081, Integer.rotateLeft(951890356, 4))
+                    "Invalid command arguments. Usage: "
                 );
                 var8.append(this.id_11326).append((String)var5.names().getFirst());
 

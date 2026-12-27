@@ -4,9 +4,9 @@ import net.minecraft.network.packet.s2c.play.PlayerPositionLookS2CPacket;
 import net.minecraft.network.packet.s2c.play.UpdateSelectedSlotS2CPacket;
 import us.movy.moondlc.mixin.accessors.PlayerPositionAccessor;
 
-@ModuleInfo(name = "SpeedModule Desync", category = ModuleCategory.id_2773, desc = "Prevents client-server desynchronization")
+@ModuleInfo(name = "No Desync", category = ModuleCategory.id_2773, desc = "Prevents client-server desynchronization")
 public class NoDesyncModule extends ModuleBase {
-    private final Cls_214 id_8109 = new Cls_214(this, "SpeedModule Rotate").id_0305(true);
+    private final Cls_214 id_8109 = new Cls_214(this, "No Rotate").id_0305(true);
     private final Cls_255<Cls_261> id_2570 = this::id_8966;
     private static final int id_6813 = -29511760;
     private static final int id_6744 = 295350290;

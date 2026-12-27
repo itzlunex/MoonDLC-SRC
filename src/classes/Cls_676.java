@@ -64,7 +64,7 @@ public class Cls_676 {
         switch (var8) {
             case 0:
                 if (var3 == null || var4 == null || var5 == null || var5.isEmpty()) {
-                    id_0847.id_0850(Text.of("Usage: .macro".concat(" add <name> <k").concat("ey> <message>")));
+                    id_0847.id_0850(Text.of("Usage: .macro add <name> <key> <message>"));
                     return;
                 }
 
@@ -76,7 +76,7 @@ public class Cls_676 {
 
                 if (var6.id_3850(var3)) {
                     id_0847.id_0850(Text.of(
-                            id_7884("防鰮駏ꂉ钯麇靂ꅁ镈鳢驢鿒鐲鷔预ꊬᚊᬑᤱ•ᓫṿម≱ᗈᲗ᪬\u1f16ፋᴚ\u181e\ue2ef홠\udbd5\uda67\ue0e9풚\udee6", Integer.reverse(695706458) ^ 1262993029, -382456356, 170679084)
+                            "A macro with this name already exists!"
                         ));
                     return;
                 }
@@ -89,7 +89,7 @@ public class Cls_676 {
                 if (var3 == null) {
                     id_0847.id_0850(
                         Text.of(
-                            id_7884("妑恮困子圾愜哞廼媝忽噦尛塎抯卉崳\ud947\ue16d횦\udb91ힵ\ue235퐉\ude7e\udafe\udf53핤", Integer.reverse(-890526371) ^ -1661735954, -1895992994, 170679084)
+                            "Usage: .macro remove <name>"
                         )
                     );
                     return;
@@ -107,20 +107,14 @@ public class Cls_676 {
                 var6.id_6114();
                 id_0847.id_0848(
                     Text.of(
-                        id_7884("絗瓗芋瞁箐疵耿穚绥獍腓祸糒", -1453976633, Integer.reverse(-902182504) ^ -1017449767, Integer.reverse(864518647) ^ -441599264)
-                            .concat("re deleted.")
+                        "All macros were deleted."
                     )
                 );
                 break;
             case 3:
                 if (var6.id_6104().isEmpty()) {
                     id_0847.id_0848(
-                        Text.of("List".concat(id_7884(
-                                    "\ue051\uda79\udbd7훆\ue2af\ud89a\udd5f팗\udf44",
-                                    Integer.reverse(2088614226) ^ 150185729,
-                                    -162144132,
-                                    170679084
-                                )))
+                        Text.of("List is empty")
                     );
                     return;
                 }
@@ -157,16 +151,6 @@ public class Cls_676 {
 
     private static void id_10148(Cls_142 var0) {
         var0.id_0827().id_0828(Cls_714::Cls_521);
-    }
-
-    private static String id_7884(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1796038968) + var2 ^ var5 * -439349031) ^ id_3807) + id_7769);
-        }
-
-        return new String(var4);
     }
 
     private static List<Cls_800> id_10162(Cls_343 var0) {

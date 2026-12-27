@@ -14,16 +14,6 @@ public final class Cls_722 {
         return id_4420(var0, var1, var2);
     }
 
-    private static String id_10644(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1261058873 ^ var2 ^ var5 * 1704185759 ^ id_0704, 15) ^ id_2704);
-        }
-
-        return new String(var4);
-    }
-
     public static String id_10646(String var0) {
         return var0;
     }
@@ -34,8 +24,8 @@ public final class Cls_722 {
 
     public static String id_5779(String var0) {
         String var1 = Objects.toString(var0, "").trim().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_")
-            .replaceAll("_+", id_10644("溩", -1845128025, Integer.reverse(53126597) ^ -1448895243, -1888668500));
-        if (var1.startsWith(id_10644("컬", 1925334611, -1437924088, Integer.rotateLeft(1294672859, 18)))) {
+            .replaceAll("_+", "_");
+        if (var1.startsWith("_")) {
             var1 = var1.substring(1);
         }
 

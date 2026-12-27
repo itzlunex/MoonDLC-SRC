@@ -17,8 +17,8 @@ public final class Cls_443 extends Cls_414 {
 
     @Override
     public void id_7058(boolean var1) {
-        this.id_6521.id_4415((boolean)((boolean)var1));
-        super.id_7058((boolean)var1);
+        this.id_6521.id_4415(var1);
+        super.id_7058(var1);
     }
 
     @Override

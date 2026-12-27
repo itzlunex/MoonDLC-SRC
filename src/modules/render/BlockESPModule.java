@@ -233,10 +233,10 @@ public class BlockESPModule extends ModuleBase {
 
                         for (int var11 = 0; var11 < 16; var11++) {
                             for (int var12 = 0; var12 < 16; var12++) {
-                                int var13 = Math.max(mc.world.getBottomY(), var1.getY() - (24));
+                                int var13 = Math.max(mc.world.getBottomY(), var1.getY() - 24);
                                 int var14 = Math.min(
                                     mc.world.getTopY(Type.WORLD_SURFACE, var9 + var11, var10 + var12),
-                                    var1.getY() + (24)
+                                    var1.getY() + 24
                                 );
 
                                 for (int var15 = var13; var15 <= var14; var15++) {
@@ -294,8 +294,8 @@ public class BlockESPModule extends ModuleBase {
                         int var13 = var12.getPos().x << 4;
                         int var14 = var12.getPos().z << 4;
 
-                        for (int var15 = 0; var15 < (16); var15++) {
-                            for (int var16 = 0; var16 < (16); var16++) {
+                        for (int var15 = 0; var15 < 16; var15++) {
+                            for (int var16 = 0; var16 < 16; var16++) {
                                 int var17 = Math.max(mc.world.getBottomY(), var1.getY() - var5);
                                 int var18 = Math.min(
                                     mc.world.getTopY(Type.WORLD_SURFACE, var13 + var15, var14 + var16), var1.getY() + var5
@@ -324,7 +324,7 @@ public class BlockESPModule extends ModuleBase {
 
                 BlockPos var15 = mc.player.getBlockPos();
                 long var16 = System.currentTimeMillis();
-                if (var16 - this.id_1143 >= (2000L) && !this.id_1145) {
+                if (var16 - this.id_1143 >= 2000L && !this.id_1145) {
                     this.id_1145 = true;
                     this.id_1143 = var16;
                     this.id_1144 = 0;
@@ -335,7 +335,7 @@ public class BlockESPModule extends ModuleBase {
                     CompletableFuture.runAsync(() -> this.id_1172(var15, var3));
                 }
 
-                if (this.id_1144 % (60) == 0) {
+                if (this.id_1144 % 60 == 0) {
                     this.id_1141.entrySet().removeIf(varE -> this.id_1173(var3, varE));
                 }
 

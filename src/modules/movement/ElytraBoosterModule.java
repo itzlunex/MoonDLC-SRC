@@ -136,7 +136,7 @@ public final class ElytraBoosterModule extends ModuleBase {
         var1 = Math.abs(MathHelper.clamp(var0, -90.0F, 90.0F));
         if (var1 <= 5.0F) {
             var2 = 1.0F;
-        } else if (var1 <= Float.intBitsToFloat(Integer.rotateLeft(-1073741563, 22))) {
+        } else if (var1 <= 15.0F) {
             var2 = 0.95F;
         } else if (!(var1 <= 25.0F)) {
             if (var1 <= 35.0F) {

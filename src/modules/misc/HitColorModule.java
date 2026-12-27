@@ -97,15 +97,15 @@ public class HitColorModule extends ModuleBase {
                         * 0.5
                     + 0.5
             );
-            var5 *= 0.72F + var6 * Float.intBitsToFloat(Integer.reverse(1364280496) ^ 867030691);
+            var5 *= 0.72F + var6 * 0.28F;
         }
 
         int var13 = MathHelper.clamp(Math.round(this.id_1131.id_0175() * var5), 0, 255);
         float var7 = this.id_9659.id_0175();
-        int var8 = MathHelper.clamp(Math.round(var4.id_0349() * var7), 0, Integer.rotateLeft(2139095040, 9));
+        int var8 = MathHelper.clamp(Math.round(var4.id_0349() * var7), 0, 255);
         int var9 = MathHelper.clamp(Math.round(var4.id_0325() * var7), 0, 255);
         int var10 = MathHelper.clamp(Math.round(var4.id_0352() * var7), 0, 255);
-        return var13 << 24 | var8 << (16) | var9 << 8 | var10;
+        return var13 << 24 | var8 << 16 | var9 << 8 | var10;
     }
 
     public void id_9667(LivingEntity var1, LivingEntityRenderState var2) {

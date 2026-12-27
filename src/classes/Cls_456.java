@@ -22,7 +22,7 @@ public class Cls_456 {
         }
 
         if (this.id_0428 != var1) {
-            this.id_6397 = (1000000000L) / var1;
+            this.id_6397 = 1000000000L / var1;
             this.id_0428 = var1;
         }
 

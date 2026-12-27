@@ -360,7 +360,7 @@ public final class ItemESPModule extends ModuleBase {
 
     private static int id_2080(Color var0, int var1) {
         return MathHelper.clamp(var1, 0, 255) << 24
-            | var0.getRGB() & (Integer.reverse(1735960640) ^ 48947481);
+            | var0.getRGB() & (16777215);
     }
 
     private void Cls_238(MatrixStack var1, int var2) {

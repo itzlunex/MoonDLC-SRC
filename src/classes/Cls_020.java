@@ -301,18 +301,8 @@ public final class Cls_020 {
         } else {
             long var2 = var1.world != null ? var1.world.getTime() : 0L;
             int var4 = Math.round(var1.getRenderTickCounter().getTickDelta(false) * 10000.0F);
-            return var2 << 16 ^ var4 & (65535L);
+            return var2 << 16 ^ var4 & 65535L;
         }
-    }
-
-    private static String id_0737(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1774696460) + var2 ^ var5 * -1976814271) ^ id_0365) + Cls_437);
-        }
-
-        return new String(var4);
     }
 
     private void id_0766(Entry var1, float var2, float var3, float var4, float var5, float var6, float var7, boolean var8, int var9, Cls_349 var10, Cls_488 var11) {
@@ -609,7 +599,7 @@ public final class Cls_020 {
 
     private void id_0783(ShaderProgram var1, Cls_349 var2, Cls_488 var3) {
         if (var1 != null) {
-            if (var1.getUniform(id_0737("\uf753\ueb5fŁ혪\uf1b8怽蛏劋糿", -908818349, Integer.reverse(-2065022975) ^ 1733085722, -875896961)) != null) {
+            if (var1.getUniform("TintColor") != null) {
                 var1.getUniform("TintColor")
                     .set(
                         var2.id_0349() / 255.0F,
@@ -618,18 +608,18 @@ public final class Cls_020 {
                     );
             }
 
-            if (var1.getUniform(id_0737("ㄒ⒞䜀ၫ㱩ꙧ삐鳀늢鼚讜凱", Integer.rotateLeft(306019914, 4), 1335966627, -875896961))
+            if (var1.getUniform("TintStrength")
                 != null) {
                 var1.getUniform("TintStrength").set(var3.id_0798());
             }
 
-            if (var1.getUniform(id_0737("셭镡뜏ꁄ찊ᖌれ⳹䊪\u0fe6id_0799", 2079762515, Integer.reverse(1744825295) ^ -1398710905, -875896961)) != null) {
+            if (var1.getUniform("TintOpacity") != null) {
                 var1.getUniform("TintOpacity").set(var3.id_0780());
             }
 
             if (var3.id_0756()) {
                 if (var1.getUniform("Time") != null) {
-                    var1.getUniform(id_0737("㣅ⲩ㻄ួ", Integer.reverse(-341657859) ^ -1246660628, 2040168179, -875896961))
+                    var1.getUniform("Time")
                         .set((float)(System.nanoTime() / 1.0E9) * var3.id_0804());
                 }
 
@@ -639,13 +629,13 @@ public final class Cls_020 {
             }
 
             if (var3.id_0748()) {
-                if (var1.getUniform(id_0737("⥷㴛ຖ䠯", Integer.reverse(-1790199926) ^ 897629126, Integer.reverse(1971839120) ^ -1610561651, -875896961))
+                if (var1.getUniform("Time")
                     != null) {
                     var1.getUniform("Time").set((float)(System.nanoTime() / 1.0E9));
                 }
 
                 if (var1.getUniform(
-                        id_0737("梹紦佖蠀摔\uee57\ud8d5ҽ", Integer.reverse(-463995754) ^ -1490875478, 257130274, -875896961)
+                        "BlurSize"
                     )
                     != null) {
                     var1.getUniform("BlurSize").set(var3.id_0812());
@@ -711,7 +701,7 @@ public final class Cls_020 {
         }
 
         if (var3.valid() && var4.valid() && var5.valid() && var6.valid()) {
-            int var8 = MathHelper.clamp(var7, 0, 255) << (24) | 16777215;
+            int var8 = MathHelper.clamp(var7, 0, 255) << 24 | 16777215;
             var1.vertex(var2, var3.x(), var3.y(), var3.z()).texture(var5.u(), var5.v()).color(var8);
             var1.vertex(var2, var4.x(), var4.y(), var4.z()).texture(var6.u(), var6.v()).color(var8);
             var1.vertex(var2, var5.x(), var5.y(), var5.z()).texture(var3.u(), var3.v()).color(var8);

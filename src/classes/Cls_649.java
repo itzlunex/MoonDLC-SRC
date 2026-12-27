@@ -106,13 +106,7 @@ public class Cls_649 {
                         "POLAR-MOVE-B",
                         "Horizontal Speed / Friction Violation",
                         var41,
-                        String.format(id_8532(
-                                    "\ue125뺏帅ﾣ鼢㳀\udc4c緄ᵦ뫶嫉福鮛㬲\ud8a7硆᧘륬囧\uf67c阁㞔휽瓼ំ뗹啮\uf2b0鈹㉉폍獅",
-                                    Integer.rotateLeft(-139515857, 15),
-                                    -164067241,
-                                    783414990
-                                )
-                                .concat("fm exceeds maximum allowed: %.4fm"), new Object[]{((Double)var20), var22}),
+                        String.format("Horizontal displacement ΔXZ: %.4fm exceeds maximum allowed: %.4fm", new Object[]{((Double)var20), var22}),
                         var20,
                         var22,
                         "Adjust movement speed / strafe modifiers to stay within Minecraft friction limits."
@@ -148,29 +142,13 @@ public class Cls_649 {
                                 "Illegal Jump Impulse",
                                 0.92F,
                                 String.format(
-                                    id_8532(
-                                        "ᆣ丝꺝༦澩챔ⳛ资\uedbf䩨ꨄઊ欚쯹⠹裗\ue94d䧸ꙹid_9879暈윛⟱葡\ue4e4䔍ꗊȲ抠싉⍛莌\ue024䂳ꅔǇ繟\udefc㽨齉ￆ山복ᵺ線",
-                                        1664030101,
-                                        Integer.rotateLeft(-1053000773, 27),
-                                        783414990
-                                    ),
+                                    "Vertical jump velocity %.4f does not match vanilla impulse %.4f",
                                     var16,
                                     var28
                                 ),
                                 var16,
                                 var28,
-                                "Ensure jump impulse e"
-                                    .concat(
-                                        id_8532("掸㰱\udcb2紂ᶏ븫廰ｵ鿍㡗\ud821碷ᤷ맅婃猪鬩㮙푋", Integer.rotateLeft(631920668, 29), -1095731982, 783414990)
-                                    )
-                                    .concat(
-                                        id_8532(
-                                            "ვ伄꿀\u0e75滤촘ⶅ谉\ueca1䬭ꭔை樯쪣⤭觍\ue86c䣷ꝺߵ枇완⛰",
-                                            749574273,
-                                            563843273,
-                                            Integer.reverse(-1560728655) ^ -1553634933
-                                        )
-                                    )
+                                "Ensure jump impulse equals vanilla 0.42m/s (+ 0.1 * JumpBoost)."
                             )
                         );
                     }
@@ -272,15 +250,5 @@ public class Cls_649 {
 
         Box var3 = var2.getBoundingBox().offset(0.0, -0.06, 0.0);
         return !var1.world.isSpaceEmpty(var2, var3);
-    }
-
-    private static String id_8532(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 879969753 ^ var2 ^ var5 * 1442370763 ^ id_9864, 20) ^ id_9039);
-        }
-
-        return new String(var4);
     }
 }

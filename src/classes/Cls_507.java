@@ -15,7 +15,7 @@ public class Cls_507 extends Random {
 
     @Override
     protected int next(int var1) {
-        this.id_5883 = this.id_5883 ^ this.id_5883 << (13);
+        this.id_5883 = this.id_5883 ^ this.id_5883 << 13;
         this.id_5883 = this.id_5883 ^ this.id_5883 >>> 17;
         this.id_5883 = this.id_5883 ^ this.id_5883 << 5;
         return (int)(this.id_5883 & (1L << var1) - 1L);

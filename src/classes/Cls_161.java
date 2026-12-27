@@ -8,7 +8,7 @@ public class Cls_161 extends Cls_627 {
     }
 
     public boolean id_3018(Cls_732 var1) {
-        var1.id_3022((boolean)false);
+        var1.id_3022(false);
         super.id_3018(var1);
         return var1.id_3020();
     }

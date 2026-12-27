@@ -67,7 +67,7 @@ public class FakePlayerModule extends ModuleBase {
                 id_4805.getInventory().setStack(36, mc.player.getInventory().getStack(36).copy());
                 id_4805.getInventory().setStack(37, mc.player.getInventory().getStack(37).copy());
                 id_4805.getInventory().setStack(38, mc.player.getInventory().getStack(38).copy());
-                id_4805.getInventory().setStack(39, mc.player.getInventory().getStack(Integer.reverse(1805172167) ^ -474146319).copy());
+                id_4805.getInventory().setStack(39, mc.player.getInventory().getStack(39).copy());
             }
 
             mc.world.addEntity(id_4805);
@@ -146,7 +146,7 @@ public class FakePlayerModule extends ModuleBase {
                 this.id_4831();
                 if (id_4805.isDead()) {
                     this.id_4808++;
-                    if (this.id_4808 > (10)) {
+                    if (this.id_4808 > 10) {
                         this.id_2790();
                     }
                 } else {
@@ -197,9 +197,9 @@ public class FakePlayerModule extends ModuleBase {
 
         if (id_4805 != null) {
             id_4805.hurtTime = 10;
-            id_4805.maxHurtTime = Integer.reverse(-669583873) ^ -5281775;
+            id_4805.maxHurtTime = 10;
             id_4805.timeUntilRegen = 10;
-            this.id_4845((boolean)var2);
+            this.id_4845(var2);
             this.id_4852();
             var3 = id_4805.getAbsorptionAmount();
             var4 = Math.min(var3, var1);
@@ -258,7 +258,7 @@ public class FakePlayerModule extends ModuleBase {
                 id_4805.clearStatusEffects();
                 id_4805.setHealth(1.0F);
                 id_4805.setAbsorptionAmount(8.0F);
-                id_4805.handleStatus((byte)(35));
+                id_4805.handleStatus((byte)35);
                 mc.world
                     .playSound(
                         mc.player,

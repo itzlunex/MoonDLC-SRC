@@ -117,7 +117,7 @@ public class AnchorTapModule extends ModuleBase {
                     this.id_11227();
                 }
             } else if (this.Cls_118) {
-                if (++this.id_11222 > (8)) {
+                if (++this.id_11222 > 8) {
                     this.id_11227();
                 } else {
                     this.id_11236();

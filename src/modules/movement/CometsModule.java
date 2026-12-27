@@ -231,7 +231,7 @@ public class CometsModule extends ModuleBase {
         var19 = var6 * var17 * var1.nextFloat(0.08F, 0.14F);
         var20 = var1.nextFloat(-0.002F, 0.002F);
         Cls_349 var21 = this.id_4866(var1.nextInt(360));
-        var22 = this.id_11348.id_1840() + var1.nextFloat(-0.5F, Float.intBitsToFloat(Integer.rotateLeft(2064384, 9)));
+        var22 = this.id_11348.id_1840() + var1.nextFloat(-0.5F, 0.5F);
         this.id_11354.add(new Cls_176(this, (float)var11, (float)var15, (float)var13, var18, var20, var19, var21, Math.max(1.0F, var22)));
     }
 
@@ -244,7 +244,7 @@ public class CometsModule extends ModuleBase {
             try {
                 this.id_11354.removeIf(Cls_176::id_3363);
                 long var2 = System.currentTimeMillis();
-                if (var2 - this.id_4351 > (150L)) {
+                if (var2 - this.id_4351 > 150L) {
                     this.id_4351 = var2;
                     int var4 = (int)this.id_0766.id_1840();
                     int var5 = Math.min(var4 - this.id_11354.size(), 2);
@@ -342,7 +342,7 @@ public class CometsModule extends ModuleBase {
             if (!(var0 > 0.75F)) {
                 var1 = 1.0F;
             } else {
-                var1 = Math.max(0.0F, (1.0F - var0) / Float.intBitsToFloat(Integer.rotateLeft(-805306361, 27)));
+                var1 = Math.max(0.0F, (1.0F - var0) / 0.25F);
             }
         } else {
             var1 = var0 / 0.1F;

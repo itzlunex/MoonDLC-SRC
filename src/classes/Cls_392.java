@@ -415,7 +415,7 @@ public class Cls_392 implements Cls_595 {
             } else {
                 var2.add(
                     new id_6817(
-                        id_3643("㨉", Integer.reverse(1362723959) ^ 784750195, -497753101, 1185953689),
+                        "[",
                         Cls_121.id_1890,
                         6.8F,
                         Cls_217.id_1872()
@@ -779,12 +779,7 @@ public class Cls_392 implements Cls_595 {
         var1.add(new id_6817(String.valueOf(Math.max(0, Math.round(var2.getHealth()))), Cls_121.id_1879, 6.8F, this.Cls_338(var2)));
         var1.add(
             new id_6817(
-                id_3643(
-                    "꽼\ue2b1㐧",
-                    2047230487,
-                    -1870499045,
-                    Integer.reverse(-834552887) ^ 1231157658
-                ),
+                " hp",
                 Cls_121.id_1890,
                 6.8F,
                 Cls_217.id_1872()
@@ -827,12 +822,12 @@ public class Cls_392 implements Cls_595 {
         String var6 = this.id_6786.id_6871(var1) ? var2.id_1100(var1.getGameProfile().getName()) : var1.getGameProfile().getName();
         StringBuilder var7 = new StringBuilder();
         if (var4 != null && !var4.isBlank()) {
-            var7.append(var4.trim()).append((char)(32));
+            var7.append(var4.trim()).append((char)32);
         }
 
         var7.append(var6);
         if (var5 != null && !var5.isBlank()) {
-            var7.append((char)(32)).append(var5.trim());
+            var7.append((char)32).append(var5.trim());
         }
 
         return this.id_6846(var7.toString());
@@ -935,20 +930,6 @@ public class Cls_392 implements Cls_595 {
 
         String var8 = Formatting.strip(var2);
         return var8 == null ? var2 : var8;
-    }
-
-    private static String id_3643(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ -2119005222 ^ var2 ^ var5 * 907521369 ^ id_6790, 14) ^ id_6791);
-        }
-
-        return new String(var4);
     }
 
     private static double id_6794(TntEntity var0) {

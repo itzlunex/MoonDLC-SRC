@@ -44,16 +44,6 @@ public class AutoMessageModule extends ModuleBase {
         this.id_6633 = 0L;
     }
 
-    private static String id_4404(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 10548373 ^ var2 ^ var5 * -1804544409 ^ id_6637, 17) ^ id_3583);
-        }
-
-        return new String(var4);
-    }
-
     private boolean id_6628() {
         return !this.id_6627.id_0179();
     }
@@ -65,7 +55,7 @@ public class AutoMessageModule extends ModuleBase {
         try {
             String var2 = Files.readString(var1, StandardCharsets.UTF_8).replace("\r", " ").replace("\n", " ").trim();
             return var2.isEmpty()
-                ? "type your spam".concat(id_4404("㨱ዘ毭䃙馷\uf651콥␄細嗔ꋩid_6647킠⥌id_6648开", 81175865, Integer.reverse(1285696287) ^ 1736120900, 877314831))
+                ? "type your spammer message here"
                 : var2;
         } catch (IOException var5) {
             return "type your spammer message here";
@@ -77,7 +67,7 @@ public class AutoMessageModule extends ModuleBase {
         Iterator var3 = this.id_6630.entrySet().iterator();
 
         while (var3.hasNext()) {
-            if (var1 - (Long)((Entry)var3.next()).getValue() > (12000L)) {
+            if (var1 - (Long)((Entry)var3.next()).getValue() > 12000L) {
                 var3.remove();
             }
         }
@@ -119,7 +109,7 @@ public class AutoMessageModule extends ModuleBase {
                     }
                 } else if (this.id_6623.id_0179()) {
                     Long var9 = (Long)this.id_6630.get(var2.getUuid());
-                    if (var9 != null && System.currentTimeMillis() - var9 <= (12000L)) {
+                    if (var9 != null && System.currentTimeMillis() - var9 <= 12000L) {
                         this.id_6651(this.id_6624.id_1111(), var2.getName().getString());
                         this.id_6630.remove(var2.getUuid());
                     }
@@ -140,14 +130,11 @@ public class AutoMessageModule extends ModuleBase {
 
         for (int var3 = 0; var3 < 4; var3++) {
             var2.append(
-                "abcdefghijk".concat("lmnopqrstuvwxy")
-                    .concat("z0123456789")
+                "abcdefghijklmnopqrstuvwxyz0123456789"
                     .charAt(
                         this.id_6631
                             .nextInt(
-                                id_4404("霈뿪웉\ueda8㒊孧扄褪퀍\uf8ec࿒嚷綐", 341798293, Integer.reverse(65016294) ^ 525334234, 355563047)
-                                    .concat("nopqrstuv")
-                                    .concat("wxyz0123456789")
+                                "abcdefghijklmnopqrstuvwxyz0123456789"
                                     .length()
                             )
                     )
@@ -160,7 +147,7 @@ public class AutoMessageModule extends ModuleBase {
     private void id_6651(String var1, String var2) {
         if (mc.player != null && mc.getNetworkHandler() != null) {
             long var3 = System.currentTimeMillis();
-            if (var3 - this.id_6632 >= (900L)) {
+            if (var3 - this.id_6632 >= 900L) {
                 String var5 = var2 == null ? "" : var2;
                 String var6 = var1.replace("%player%", var5).trim();
                 if (!var6.isEmpty()) {
@@ -185,7 +172,7 @@ public class AutoMessageModule extends ModuleBase {
             if (!Files.exists(var1)) {
                 Files.writeString(
                     var1,
-                    id_4404("仺昖Ἵ㑎\ued28芟뮫僐ৱ⅁혭轌ꑻ嶖", Integer.rotateLeft(1971053184, 6), 2053770327, 835227221).concat("mer message here"),
+                    "type your spammer message here",
                     StandardCharsets.UTF_8
                 );
             }
@@ -197,7 +184,7 @@ public class AutoMessageModule extends ModuleBase {
         return MinecraftClient.getInstance()
             .runDirectory
             .toPath()
-            .resolve(id_4404("焙姚\u20f8ட튶뵐葽", Integer.reverse(-670984590) ^ -780484400, 1777246874, 2085280825).toLowerCase())
+            .resolve("Moondlc".toLowerCase())
             .resolve("spammer.txt");
     }
 }

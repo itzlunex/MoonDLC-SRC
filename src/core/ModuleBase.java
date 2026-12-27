@@ -44,7 +44,7 @@ public abstract class ModuleBase implements IModule {
             throw null;
         }
 
-        this.id_1384((boolean)var1, true);
+        this.id_1384(var1, true);
     }
 
     @Override
@@ -53,7 +53,7 @@ public abstract class ModuleBase implements IModule {
 
     @Override
     public void id_2790() {
-        this.id_1384((boolean)false, false);
+        this.id_1384(false, false);
     }
 
     @Override
@@ -62,12 +62,12 @@ public abstract class ModuleBase implements IModule {
             Cls_834.id_0022();
         }
 
-        this.id_1384((boolean)(!this.id_5587), (boolean)false);
+        this.id_1384(!this.id_5587, false);
     }
 
     @Override
     public void Cls_149() {
-        this.id_1384(true, (boolean)false);
+        this.id_1384(true, false);
     }
 
     @Override
@@ -88,7 +88,7 @@ public abstract class ModuleBase implements IModule {
                 if (!var2) {
                     Moondlc.getInstance().getNotificationManager().id_1397(Cls_754.id_0119, this.id_5590.replace(" ", "")
                             + " "
-                            + Cls_681.id_1398(id_5613("㨎㨅㨊㨉㨇㨎㨏", Integer.rotateLeft(-408735973, 21), -1387757636, -743182911))
+                            + Cls_681.id_1398("enabled")
                             + (Cls_681.id_5606() == Cls_474.Cls_259 ? id_3556.id_5607(this.id_5590) : ""));
                 }
 
@@ -101,7 +101,7 @@ public abstract class ModuleBase implements IModule {
                             Cls_754.id_0120,
                             this.id_5590.replace(" ", "")
                                 + " "
-                                + Cls_681.id_1398(id_5613("㽼㽱㽫㽹㽺㽴㽽㽼", -596620317, Integer.rotateLeft(-2137145174, 11), -743182911))
+                                + Cls_681.id_1398("disabled")
                                 + (Cls_681.id_5606() == Cls_474.Cls_259 ? id_3556.id_5607(this.id_5590) : "")
                         );
                 }
@@ -114,21 +114,6 @@ public abstract class ModuleBase implements IModule {
     @Override
     public boolean id_0007() {
         return this.id_5587;
-    }
-
-    private static String id_5613(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -337256019) + var5 ^ id_5592, 12) ^ var2 + Cls_627);
-        }
-
-        return new String(var4);
     }
 
     private static ModuleCategory id_5595(String var0, ModuleCategory var1) {
@@ -154,7 +139,7 @@ public abstract class ModuleBase implements IModule {
 
     public String id_0573(String var1) {
         return "modules.settings."
-            + this.getName().toLowerCase().replace(id_5613("꺺", 1045365731, 277863644, Integer.rotateLeft(-333242272, 3)), "_")
+            + this.getName().toLowerCase().replace(" ", "_")
             + "."
             + var1;
     }
@@ -218,11 +203,11 @@ public abstract class ModuleBase implements IModule {
             return var0;
         }
 
-        if (var0.charAt(0) != (8291)) {
+        if (var0.charAt(0) != 8291) {
             return var0;
         }
 
-        int var1 = var0.charAt(1) - (57856);
+        int var1 = var0.charAt(1) - 57856;
         if (var1 >= 0 && var1 <= 255) {
             int var2 = var0.length() - 2;
             if ((var2 & 1) != 0) {
@@ -234,11 +219,11 @@ public abstract class ModuleBase implements IModule {
 
             for (int var5 = 0; var5 < var3; var5++) {
                 int var6 = 2 + (var5 << 1);
-                int var7 = var0.charAt(var6) - (57344);
-                int var8 = var0.charAt(var6 + 1) - (57600);
+                int var7 = var0.charAt(var6) - 57344;
+                int var8 = var0.charAt(var6 + 1) - 57600;
                 int var9 = (var7 & 255) << 8 | var8 & 255;
-                int var10 = (var1 * (131) ^ var5 * 17 ^ 24301)
-                    & (65535);
+                int var10 = (var1 * 131 ^ var5 * 17 ^ 24301)
+                    & 65535;
                 var4[var5] = (char)(var9 ^ var10);
             }
 

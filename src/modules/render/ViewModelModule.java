@@ -171,7 +171,7 @@ public final class ViewModelModule extends ModuleBase {
             Framebuffer var1 = mc.getFramebuffer();
             if (var1 != null) {
                 this.id_10907(var1.textureWidth, var1.textureHeight);
-                this.id_9908.beginWrite((boolean)true);
+                this.id_9908.beginWrite(true);
                 var1.draw(this.id_9908.textureWidth, this.id_9908.textureHeight);
                 var1.beginWrite(true);
             }
@@ -310,11 +310,11 @@ public final class ViewModelModule extends ModuleBase {
 
     private void id_10059(SimpleFramebuffer var1) {
         GlStateManager._bindTexture(var1.getColorAttachment());
-        GlStateManager._texParameter(3553, 10241, Integer.rotateLeft(155664, 28));
+        GlStateManager._texParameter(3553, 10241, 9729);
         GlStateManager._texParameter(3553, 10240, 9729);
         if (var1.getDepthAttachment() != -1) {
             GlStateManager._bindTexture(var1.getDepthAttachment());
-            GlStateManager._texParameter(3553, Integer.rotateLeft(268436096, 4), 9729);
+            GlStateManager._texParameter(3553, 10241, 9729);
             GlStateManager._texParameter(3553, 10240, 9729);
         }
 

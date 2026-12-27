@@ -39,10 +39,10 @@ public final class Cls_632 {
         Color var2 = this.id_6395.id_2915.id_0179()
             ? Color.getHSBColor((float)(
                         (
-                                System.currentTimeMillis() / (12L)
-                                    + this.id_9610 * (14L)
+                                System.currentTimeMillis() / 12L
+                                    + this.id_9610 * 14L
                             )
-                            % (360L)
+                            % 360L
                     )
                     / 360.0F, 0.7F, 1.0F)
             : new Color(this.id_6395.id_2908.id_0337().Cls_623(), true);

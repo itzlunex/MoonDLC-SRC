@@ -35,7 +35,7 @@ public class Cls_769 implements Cls_412 {
                 id_0847.id_0848(
                     Text.of(
                         Cls_681.id_3153(
-                            id_11139("雡\uf81f䬫\uda59\u2d6b벖ྪ黏\ue1bd", 1682526767, Integer.reverse(-216486437) ^ -114212446, 1085214522).concat(id_11139("Ʇ쥗空\ueb04ᰱ跉㻨꿇킣䉌\uf36b搃锺id_11140", 1754028261, -2120203731, Integer.reverse(-37161419) ^ -322954107)),
+                            "commands.friends.exists",
                             var1
                         )
                     )
@@ -47,8 +47,7 @@ public class Cls_769 implements Cls_412 {
                 Cls_277.id_0149().id_3367(var1);
                 id_0847.id_0848(
                     Text.of(Cls_681.id_3153(
-                            id_11139("싫강ἡ蹓祡\ue89c宠쫅떷✍", Integer.rotateLeft(626163737, 15), 1407806283, 1085214522)
-                                .concat("riends.added"),
+                            "commands.friends.added",
                             var1
                         ))
                 );
@@ -71,14 +70,14 @@ public class Cls_769 implements Cls_412 {
             Cls_277.id_0149().id_5898(var1);
             id_0847.id_0848(Text.of(
                     Cls_681.id_3153(
-                        id_11139("⇧伙id_11146浟驭ஐ뢬⧉嚻쐁産\ue24a፸肁ㆽ廇쾨紂\uea27᭑衡㦎ꚮퟁ", 235750813, -1186131990, Integer.rotateLeft(-1786005631, 24)), var1
+                        "commands.friends.removed", var1
                     )
                 ));
         } else {
             id_0847.id_0848(
                 Text.of(
                     Cls_681.id_3153(
-                        id_11139("ᓹ稇줳塁꽳㺎趲᳗接\uf11f䀽흔♦떟ң毙襁䠀\udf33⹖뵏ಃ鎭\ue2d2燺윋嘾", -1937612555, -936830166, Integer.rotateLeft(-1786005631, 24)),
+                        "commands.friends.not_exists",
                         var1
                     )
                 )
@@ -102,15 +101,5 @@ public class Cls_769 implements Cls_412 {
 
     public boolean id_0177(String var1) {
         return this.id_6667.contains(var1);
-    }
-
-    private static String id_11139(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 1422312831 ^ var2 ^ var5 * -1860338825 ^ id_6799, 5) ^ id_9162);
-        }
-
-        return new String(var4);
     }
 }

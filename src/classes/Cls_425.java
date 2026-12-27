@@ -1,7 +1,7 @@
 package us.m0vy.moondlc.m0vyguard;
 
 public enum Cls_425 implements Cls_290 {
-    id_7190("SpeedModule change"),
+    id_7190("No change"),
     id_3637("Sunny"),
     id_1627("Rainy"),
     id_7191("Snowy"),

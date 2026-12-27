@@ -196,7 +196,7 @@ public class KillEffectsModule extends ModuleBase {
         this.id_7107(
             var3.add(0.0, var5 - 0.18F, 0.0),
             var4 * 0.36F,
-            var6 / (7),
+            var6 / 7,
             var2,
             var7,
             var9,
@@ -230,7 +230,7 @@ public class KillEffectsModule extends ModuleBase {
             ),
             var4 * 0.18F,
             var5 * 0.32F,
-            var6 / (8),
+            var6 / 8,
             var2,
             var7,
             var9
@@ -244,7 +244,7 @@ public class KillEffectsModule extends ModuleBase {
             ),
             var4 * 0.16F,
             var5 * 0.42F,
-            var6 / (7),
+            var6 / 7,
             var2,
             var7,
             var9
@@ -262,7 +262,7 @@ public class KillEffectsModule extends ModuleBase {
         this.id_7107(
             var3.add(0.0, var5 * 0.58F, 0.0),
             var4 * 0.42F,
-            var6 / (6),
+            var6 / 6,
             var2,
             Math.round((float)var7 * 0.8F),
             false,
@@ -552,7 +552,7 @@ public class KillEffectsModule extends ModuleBase {
                 float var25 = 0.5F * var18;
                 float var31 = 0.5F * var18;
                 float var37 = 0.75F * var18;
-                float var42 = Float.intBitsToFloat(Integer.rotateLeft(-402653181, 28)) * var18;
+                float var42 = 0.25F * var18;
                 float var47 = 0.22F * var18;
                 float var52 = 0.55F * var18;
                 float var57 = 0.75F * var18;
@@ -631,14 +631,14 @@ public class KillEffectsModule extends ModuleBase {
                         0.38F,
                         var26 + var32,
                         0.1F,
-                        Float.intBitsToFloat(Integer.reverse(-1046483091) ^ -144180861)
+                        18.0F
                     )
                 );
                 var1.add(
                     new id_1523(
                         -0.38F,
                         0.35F,
-                        Float.intBitsToFloat(Integer.rotateLeft(-1716012647, 11)),
+                        -0.1F,
                         -0.25F,
                         var26 + var32,
                         0.1F,
@@ -663,7 +663,7 @@ public class KillEffectsModule extends ModuleBase {
                         -0.1F,
                         -0.04F,
                         var26,
-                        Float.intBitsToFloat(Integer.reverse(-1899887616) ^ 1038913468),
+                        0.1F,
                         15.0F
                     )
                 );
@@ -1136,7 +1136,7 @@ public class KillEffectsModule extends ModuleBase {
         if (var1 != null && var1 != mc.player) {
             long var2 = System.currentTimeMillis();
             int var4 = var1.getId();
-            if (var2 - this.id_7095.getOrDefault(var4, 0L) >= (2000L)) {
+            if (var2 - this.id_7095.getOrDefault(var4, 0L) >= 2000L) {
                 this.id_7095.put(var4, var2);
                 Cls_349 var5 = this.id_3191.id_0337();
                 Cls_349 var6 = this.id_7081.id_0337();

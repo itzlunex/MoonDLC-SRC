@@ -4,7 +4,7 @@ import net.minecraft.network.packet.s2c.common.ResourcePackSendS2CPacket;
 import net.minecraft.network.packet.c2s.common.ResourcePackStatusC2SPacket;
 import net.minecraft.network.packet.c2s.common.ResourcePackStatusC2SPacket.Status;
 
-@ModuleInfo(name = "SpeedModule Server Pack", category = ModuleCategory.id_2773, desc = "Blocks server resource pack requests")
+@ModuleInfo(name = "No Server Pack", category = ModuleCategory.id_2773, desc = "Blocks server resource pack requests")
 public class NoServerPackModule extends ModuleBase {
     private final Cls_255<Cls_261> id_5075 = NoServerPackModule::id_5576;
 

@@ -52,9 +52,9 @@ public final class Cls_297 {
 
     public int id_5540() {
         int var1 = Boolean.hashCode(this.id_5198);
-        var1 = (31) * var1 + Boolean.hashCode(this.id_4791);
-        var1 = (31) * var1 + Boolean.hashCode(this.Cls_181);
-        var1 = (31) * var1 + Boolean.hashCode(this.id_4886);
+        var1 = 31 * var1 + Boolean.hashCode(this.id_4791);
+        var1 = 31 * var1 + Boolean.hashCode(this.Cls_181);
+        var1 = 31 * var1 + Boolean.hashCode(this.id_4886);
         int var9 = var1;
         if (Cls_834.id_0661() == 0) {
             var9 = var1 ^ 8968;

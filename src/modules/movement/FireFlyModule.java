@@ -165,10 +165,10 @@ public class FireFlyModule extends ModuleBase {
     private static void id_6259(
         BufferBuilder var0, Matrix4f var1, double var2, double var4, double var6, float var8, float var9, float var10, float var11, float var12, int var13
     ) {
-        float var14 = (var13 >> 16 & 255) / Float.intBitsToFloat(Integer.reverse(-1387998202) ^ 592716469);
+        float var14 = (var13 >> 16 & 255) / 255.0F;
         float var15 = (var13 >> 8 & 255)
             / 255.0F;
-        float var16 = (var13 & (Integer.reverse(-1966101167) ^ -1967787090)) / 255.0F;
+        float var16 = (var13 & (255)) / 255.0F;
         float var17 = (var13 >> 24 & 255) / 255.0F;
         id_9700(var0, var1, var2, var4, var6, -var12, var12, var8, var9, var10, var11, 0.0F, 1.0F, var14, var15, var16, var17);
         id_9700(var0, var1, var2, var4, var6, var12, var12, var8, var9, var10, var11, 1.0F, 1.0F, var14, var15, var16, var17);
@@ -331,6 +331,6 @@ public class FireFlyModule extends ModuleBase {
 
     private int id_9706(int var1, float var2) {
         int var3 = MathHelper.clamp(Math.round(var2 * 255.0F), 0, 255);
-        return var3 << (24) | var1 & 16777215;
+        return var3 << 24 | var1 & 16777215;
     }
 }

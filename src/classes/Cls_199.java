@@ -31,7 +31,7 @@ public class Cls_199 {
         }
 
         if (var1 != null && !var1.isBlank()) {
-            var1 = var1.toUpperCase(Locale.ROOT).replace(" ", id_3955("몠", Integer.reverse(-1432187823) ^ -239270916, 1201236092, -1139976426));
+            var1 = var1.toUpperCase(Locale.ROOT).replace(" ", "_");
 
             try {
                 return (Integer)GLFW.class.getDeclaredField("GLFW_KEY_" + var1).get(null);
@@ -124,16 +124,6 @@ public class Cls_199 {
 
     private static boolean id_3964(IModule var0) {
         return var0.id_2791() != -1;
-    }
-
-    private static String id_3955(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -590173321 ^ var2 - var5) + id_3941, 5) ^ id_1482 + var5 * -46875665);
-        }
-
-        return new String(var4);
     }
 
     private static Cls_714 id_3962(String var0) {

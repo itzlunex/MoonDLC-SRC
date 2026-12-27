@@ -76,7 +76,7 @@ public final class Cls_718 implements Cls_288 {
 
     @Override
     public float id_0417() {
-        return MathHelper.clamp(this.id_10613.id_4197() * 0.55F, Float.intBitsToFloat(Integer.reverse(-1701007102) ^ 866649), 12.0F);
+        return MathHelper.clamp(this.id_10613.id_4197() * 0.55F, 4.0F, 12.0F);
     }
 
     private void id_3768(Cls_772 var1) {
@@ -191,7 +191,7 @@ public final class Cls_718 implements Cls_288 {
         }
 
         if (Math.abs(var1) < 0.05F) {
-            return MathHelper.clamp(var0, -0.35F, Float.intBitsToFloat(Integer.rotateLeft(-1288490178, 24)));
+            return MathHelper.clamp(var0, -0.35F, 0.35F);
         }
 
         float var2 = var1 - var0;

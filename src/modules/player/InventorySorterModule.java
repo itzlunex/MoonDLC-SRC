@@ -135,15 +135,7 @@ public class InventorySorterModule extends ModuleBase {
 
                                     if (var1) {
                                         id_0847.id_4240(
-                                            Text.literal("Open only normal inventory or"
-                                                    .concat(
-                                                        id_7423(
-                                                            "ᅼ皒\ude6a➴輛ᓘ籲얓ⵜ늬ᨾ揀쬣僧롏ƚ楢캏",
-                                                            1221444491,
-                                                            Integer.reverse(2041647724) ^ -803091660,
-                                                            1273150384
-                                                        )
-                                                    ))
+                                            Text.literal("Open only normal inventory or close the screen.")
                                         );
                                     }
 
@@ -163,10 +155,7 @@ public class InventorySorterModule extends ModuleBase {
                         if (var1) {
                             id_0847.id_4240(
                                 Text.literal(
-                                    "Close chests and containers be"
-                                        .concat(
-                                            id_7423("\ue67a臞⤴탾砈\ue38e譽㋕\uda00䗠\ued30钔㰮", -1647694013, -1291070068, Integer.reverse(2106705598) ^ 914436622)
-                                        )
+                                    "Close chests and containers before sorting."
                                 )
                             );
                         }
@@ -244,7 +233,7 @@ public class InventorySorterModule extends ModuleBase {
 
     private void id_10208() {
         JsonObject var1 = new JsonObject();
-        var1.addProperty(id_7423("咐㌮鯎戒쪻全㦆", Integer.reverse(1559820985) ^ 917285243, 2041858851, 1124286328), (Number)1);
+        var1.addProperty("version", (Number)1);
         var1.addProperty("savedAt", System.currentTimeMillis());
         JsonArray var2 = new JsonArray();
 
@@ -265,16 +254,6 @@ public class InventorySorterModule extends ModuleBase {
 
     private static List<Integer> id_2519(InventorySorterModule var0) {
         return var0.id_10206();
-    }
-
-    private static String id_7423(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 938596287 ^ var2 ^ var5 * 1511010511 ^ id_6939, 7) ^ id_10199);
-        }
-
-        return new String(var4);
     }
 
     private void id_2911() {
@@ -313,15 +292,14 @@ public class InventorySorterModule extends ModuleBase {
         }
 
         if (this.id_3313.isEmpty()) {
-            id_0847.id_4240(Text.literal("SpeedModule saved inventory layout."));
+            id_0847.id_4240(Text.literal("No saved inventory layout."));
         } else if (this.id_10202(true)) {
             this.id_0055 = true;
             this.id_1261 = 0;
             this.id_9219 = 0;
             id_0847.id_0848(
                 Text.literal(
-                    "Inventory resto"
-                        .concat(id_7423("埗ね食慑짥別㫙荪殨\uf454峉", 91562617, 282201998, Integer.rotateLeft(934022099, 14)))
+                    "Inventory restore started."
                 )
             );
         }
@@ -414,7 +392,7 @@ public class InventorySorterModule extends ModuleBase {
         for (int var4 : this.id_10206()) {
             if (var4 != var2) {
                 ItemStack var5 = this.Cls_482(var4);
-                if (!var5.isEmpty() && !this.id_7522(var4) && var1.id_8624(var5, (boolean)this.id_6551.id_0179())) {
+                if (!var5.isEmpty() && !this.id_7522(var4) && var1.id_8624(var5, this.id_6551.id_0179())) {
                     return var4;
                 }
             }

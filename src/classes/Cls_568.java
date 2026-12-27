@@ -246,7 +246,7 @@ public final class Cls_568 {
         float var3 = 0.0F;
 
         var2 = 0;
-        while (var2 < (17)) {
+        while (var2 < 17) {
             var3 = -var2;
             this.id_9127[var2] = 0.0F;
             this.id_9128[var2] = 0.0F;

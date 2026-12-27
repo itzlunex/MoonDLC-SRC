@@ -159,7 +159,7 @@ public class FragEffectsModule extends ModuleBase {
                         new id_6954(
                             var6.add(0.0, var9, 0.0),
                             var8 * 360.0F,
-                            Float.intBitsToFloat(Integer.rotateLeft(8064, 17)),
+                            0.5F,
                             0.5F + var10,
                             36.0F * (float)Math.random(),
                             var11,
@@ -277,9 +277,9 @@ public class FragEffectsModule extends ModuleBase {
                 var5 = 0.0F;
             } else {
                 var1 = System.currentTimeMillis() - this.id_4112;
-                if (var1 >= (260L)) {
-                    var3 = var1 - (260L);
-                    if (var3 < (620L)) {
+                if (var1 >= 260L) {
+                    var3 = var1 - 260L;
+                    if (var3 < 620L) {
                         var5 = 1.0F - this.id_9921((float)var3 / 620.0F);
                     } else {
                         var5 = 0.0F;
@@ -353,7 +353,7 @@ public class FragEffectsModule extends ModuleBase {
                 Math.toDegrees(Math.atan2(var4.z, var4.x)) - 90.0
             );
             float var8 = (float)(-Math.toDegrees(Math.atan2(var4.y, var5)));
-            if (Math.abs(MathHelper.wrapDegrees(mc.player.getYaw() - var7)) > Float.intBitsToFloat(Integer.rotateLeft(1207959568, 26))
+            if (Math.abs(MathHelper.wrapDegrees(mc.player.getYaw() - var7)) > 10.0F
                 || Math.abs(MathHelper.wrapDegrees(mc.player.getPitch() - var8)) > 5.0F) {
                 mc.player.setYaw(var7);
                 mc.player.setPitch(var8);
@@ -366,8 +366,8 @@ public class FragEffectsModule extends ModuleBase {
             (int)(255.0F * var1), 0, 255
         );
         int var4 = MathHelper.clamp((int)(255.0F * var2), 0, 255);
-        int var5 = MathHelper.clamp((int)(255.0F * var1 * var2), 0, Integer.rotateLeft(66846720, 14));
-        return var3 << (24) | var4 << 16 | var5 << (8) | var5;
+        int var5 = MathHelper.clamp((int)(255.0F * var1 * var2), 0, 255);
+        return var3 << 24 | var4 << 16 | var5 << 8 | var5;
     }
 
     private void id_9913(Cls_021 var1) {

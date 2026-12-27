@@ -212,7 +212,7 @@ public class TotemParticleModule extends ModuleBase {
 
     private void id_0735(Cls_261 var1) {
         if (var1.id_1704() instanceof EntityStatusS2CPacket var2) {
-            if (var2.getStatus() == (35)) {
+            if (var2.getStatus() == 35) {
                 mc.execute(() -> this.id_1705(var2));
             }
         }
@@ -330,12 +330,7 @@ public class TotemParticleModule extends ModuleBase {
 
         if (this.id_1664.id_0525()) {
             var1.add(
-                id_1709(
-                    "봻\uf40d⼫昩",
-                    -47952387,
-                    Integer.rotateLeft(-1055332968, 14),
-                    -1999654926
-                )
+                "Star"
             );
         }
 
@@ -360,21 +355,6 @@ public class TotemParticleModule extends ModuleBase {
         }
 
         return var1.isEmpty() ? List.of("Glow") : var1;
-    }
-
-    private static String id_1709(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateLeft(var1 ^ var3 ^ 505800071 ^ var2 ^ var5 * -316390215 ^ Cls_487, 22) ^ id_1680);
-        }
-
-        return new String(var4);
     }
 
     private void id_1705(EntityStatusS2CPacket var1) {

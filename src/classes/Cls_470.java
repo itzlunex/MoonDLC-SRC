@@ -35,7 +35,7 @@ public class Cls_470 implements Cls_595 {
                 return true;
             }
 
-            if (var1.contains(id_8018("嚠鮫椭", 1542581575, Integer.reverse(-2029573254) ^ -588623110, -1244115194))) {
+            if (var1.contains("mac")) {
                 Runtime.getRuntime().exec(new String[]{"open", var0});
                 return true;
             }
@@ -91,21 +91,21 @@ public class Cls_470 implements Cls_595 {
     }
 
     public static String id_8023() {
-        if (!System.getProperty(id_8018("寙雕聆갗죜ᶣ\uf334刹꛷桻㳒", Integer.reverse(2056103038) ^ -5960081, -502164555, 1929683553)).toLowerCase()
+        if (!System.getProperty("java.vendor").toLowerCase()
                 .contains("android")
             && !System.getProperty("java.vm.vendor").toLowerCase().contains("android")) {
             String var0 = System.getProperty("os.name").toLowerCase();
             if (var0.contains("win")) {
                 return "Windows";
-            } else if (var0.contains(id_8018("㞑\uf09a⌜", 717498303, Integer.reverse(-1081564197) ^ -1444164807, 1929683553))) {
-                return id_8018("䴩ꐂ熄뻮흶", Integer.rotateLeft(-2047690844, 10), -954456515, 1929683553);
-            } else if (var0.contains(id_8018("䂀\ue782ḁ", 2143743987, Integer.rotateLeft(-734870897, 20), Integer.reverse(-15613055) ^ -221828450))) {
+            } else if (var0.contains("mac")) {
+                return "MacOS";
+            } else if (var0.contains("lin")) {
                 return "Linux";
             } else {
                 return !var0.contains("nix")
                         && !var0.contains("nux")
                         && !var0.contains(
-                            id_8018("\u0087➈\ude1d", -908974219, 51558810, Integer.reverse(-983609389) ^ -1191814974)
+                            "aix"
                         )
                     ? "Unknown"
                     : "Linux/Unix";
@@ -113,19 +113,5 @@ public class Cls_470 implements Cls_595 {
         } else {
             return "Android";
         }
-    }
-
-    private static String id_8018(String var0, int var1, int var2, int var3) {
-        if (!Cls_834.id_0021()) {
-            Cls_834.id_0022();
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ -107649349) + var2 ^ var5 * -522564329) ^ id_8014) + id_8015);
-        }
-
-        return new String(var4);
     }
 }

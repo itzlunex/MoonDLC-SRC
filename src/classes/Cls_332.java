@@ -83,7 +83,7 @@ public class Cls_332 extends Cls_248 {
         if (var2 == null && this.Cls_412()) {
             var2 = new Cls_771();
             var2.id_6007 = "Not Playing";
-            var2.id_2834 = "SpeedModule Track Info";
+            var2.id_2834 = "No Track Info";
         }
 
         boolean var21 = var2 != null;

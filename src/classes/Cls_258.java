@@ -50,7 +50,7 @@ public final class Cls_258 {
 
     private static long id_0734(String var0, float var1, boolean var2) {
         int var3 = var0.hashCode();
-        return var3 & (4294967295L)
+        return var3 & 4294967295L
             ^ (long)Float.floatToIntBits(var1) << 32
             ^ (var2 ? -7046029254386353131L : 0L);
     }
@@ -66,7 +66,7 @@ public final class Cls_258 {
         }
 
         var1 = var1.replace("і", "i")
-            .replace("І", id_1001("弁", 1468034517, Integer.rotateLeft(577037771, 18), 380009984));
+            .replace("І", "I");
         NameProtectModule var3 = (NameProtectModule)Moondlc.getInstance().getModuleManager().id_0006(NameProtectModule.class);
         boolean var4 = var3.id_0007();
         if (var4) {
@@ -82,16 +82,6 @@ public final class Cls_258 {
         float var8 = this.id_5141(var1, var2);
         this.id_5130.put(var5, var8);
         return var8;
-    }
-
-    private static String id_1001(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ (Integer.reverse((var1 ^ var3 ^ 1191940960) + var2 ^ var5 * 971457001) ^ id_5131) + id_5132);
-        }
-
-        return new String(var4);
     }
 
     public float id_5150(Text var1, float var2) {
@@ -122,7 +112,7 @@ public final class Cls_258 {
             char var14 = var3.charAt(var13);
             if (var12) {
                 var12 = false;
-            } else if (var14 == (167)) {
+            } else if (var14 == 167) {
                 var12 = true;
             } else {
                 Cls_030 var15 = (Cls_030)this.id_4732.get(Integer.valueOf(var14));
@@ -163,7 +153,7 @@ public final class Cls_258 {
             char var9 = var1.charAt(var8);
             if (var5) {
                 var5 = false;
-            } else if (var9 == (167)) {
+            } else if (var9 == 167) {
                 var5 = true;
             } else {
                 Cls_030 var10 = (Cls_030)this.id_4732.get((Integer)((int)var9));

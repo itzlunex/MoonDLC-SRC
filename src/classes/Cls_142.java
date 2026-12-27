@@ -60,20 +60,6 @@ public class Cls_142 {
         return new Cls_647(this.id_2797, this.Cls_299, this.id_2798, var1);
     }
 
-    private static String id_2814(String var0, int var1, int var2, int var3) {
-        if (Cls_834.id_0025()) {
-            throw null;
-        }
-
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 486199553) + var5 ^ id_2803, 7) ^ var2 + id_2804);
-        }
-
-        return new String(var4);
-    }
-
     public void id_2817(String... var1) {
         this.id_2800 = List.of(var1);
     }
@@ -81,7 +67,7 @@ public class Cls_142 {
     public Cls_142 id_0831(String... var1) {
         String var2 = Arrays.stream(var1)
             .map(Cls_142::id_2813)
-            .collect(Collectors.joining(id_2814("id_2818", Integer.rotateLeft(-199666596, 12), Integer.reverse(-196416854) ^ -1218893953, 925902060)));
+            .collect(Collectors.joining(" | "));
         this.id_2799 = new Cls_547(this, var1, var2);
         this.id_2800 = List.of(var1);
         return this;

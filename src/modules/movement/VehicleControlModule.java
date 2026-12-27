@@ -35,7 +35,7 @@ public class VehicleControlModule extends ModuleBase {
         .id_0156(0.01F)
         .id_0157(-0.15F);
     public final Cls_214 id_8733 = new Cls_214(this, "Mouse Control").id_0305(false);
-    public final Cls_214 id_10628 = new Cls_214(this, "SpeedModule Glide On Sprint").id_0305(false);
+    public final Cls_214 id_10628 = new Cls_214(this, "No Glide On Sprint").id_0305(false);
     public final Cls_214 Cls_372 = new Cls_214(this, "Rehook").id_0305(false);
     public final Cls_366 Cls_676 = new Cls_366(this, "Unhook After", this::id_10629)
         .id_0154(1.0F)
@@ -64,7 +64,7 @@ public class VehicleControlModule extends ModuleBase {
     public void nt() {
         id_0847.id_0848(
             Text.of(
-                id_7631("澙\ud900请䑍㘧\ue0e1劙ཛྷ金ꯈ摗혬胤犅⽊餈䯂ш\uf67cꃞኁ콜륀毼⑾阴䃢㊇\uef1a太்쑮", Integer.rotateLeft(174481375, 10), -1087284824, Integer.rotateLeft(-2099794505, 25)).concat(" to go down, Jump Key to go up.")
+                "§e[VehicleControl] Use Shift Key to go down, Jump Key to go up."
             )
         );
         this.id_10488 = false;
@@ -230,15 +230,7 @@ public class VehicleControlModule extends ModuleBase {
                                 }
                             } else {
                                 id_0847.id_0848(
-                                    Text.of("§c[VehicleControl] Rehook failed: V"
-                                            .concat(
-                                                id_7631(
-                                                    "壷\ueea1뱩珔Ƃ흀敼㣧캥鱮厘\ue189띇䔯ᢴ꺪籵㏘솉霉",
-                                                    907963461,
-                                                    -2068725731,
-                                                    Integer.rotateLeft(1300281032, 29)
-                                                )
-                                            ))
+                                    Text.of("§c[VehicleControl] Rehook failed: Vehicle too far away.")
                                 );
                                 this.id_7953 = -1;
                             }
@@ -254,15 +246,5 @@ public class VehicleControlModule extends ModuleBase {
                 }
             }
         }
-    }
-
-    private static String id_7631(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ 1262396107 ^ var2 - var5) + id_10634, 16) ^ id_2310 + var5 * 1149153865);
-        }
-
-        return new String(var4);
     }
 }

@@ -289,7 +289,7 @@ public class FlameHandsModule extends ModuleBase {
             );
             return this.id_7988.id_0337().id_0248(this.Cls_809.id_0337(), var7);
         } else {
-            float var3 = (float)(var1 % (4000L)) / 4000.0F;
+            float var3 = (float)(var1 % 4000L) / 4000.0F;
             return Cls_349.id_0686(var3, 1.0F, 1.0F);
         }
     }

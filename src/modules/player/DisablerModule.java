@@ -161,7 +161,7 @@ public class DisablerModule extends ModuleBase {
             if (this.id_8721.id_0179()
                 && mc.player.getEquippedStack(EquipmentSlot.CHEST).isOf(Items.ELYTRA)
                 && !mc.player.isOnGround()
-                && System.currentTimeMillis() - this.id_0786 >= (250L)) {
+                && System.currentTimeMillis() - this.id_0786 >= 250L) {
                 if (mc.getNetworkHandler() != null) {
                     mc.getNetworkHandler().sendPacket(new ClientCommandC2SPacket(mc.player, Mode.START_FALL_FLYING));
                 }
@@ -169,7 +169,7 @@ public class DisablerModule extends ModuleBase {
                 this.id_0786 = System.currentTimeMillis();
             }
 
-            if (this.id_8722.id_0179() && System.currentTimeMillis() - this.id_8709 >= (200L)) {
+            if (this.id_8722.id_0179() && System.currentTimeMillis() - this.id_8709 >= 200L) {
                 if (mc.getNetworkHandler() != null) {
                     mc.getNetworkHandler()
                         .sendPacket(
@@ -186,7 +186,7 @@ public class DisablerModule extends ModuleBase {
                 this.id_8709 = System.currentTimeMillis();
             }
 
-            if (this.id_8723.id_0179() && System.currentTimeMillis() - this.id_3165 >= (450L)) {
+            if (this.id_8723.id_0179() && System.currentTimeMillis() - this.id_3165 >= 450L) {
                 if (mc.getNetworkHandler() != null) {
                     mc.getNetworkHandler()
                         .sendPacket(

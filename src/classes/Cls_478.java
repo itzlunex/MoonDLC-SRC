@@ -134,7 +134,7 @@ public final class Cls_478 implements Cls_412 {
     }
 
     public static float Cls_010(float var0, float var1) {
-        float var2 = (var0 - var1) % Float.intBitsToFloat(Integer.rotateLeft(70991872, 4));
+        float var2 = (var0 - var1) % 360.0F;
         if (var2 < -180.0F) {
             var2 += 360.0F;
         } else if (var2 > 180.0F) {

@@ -48,7 +48,7 @@ public class Cls_174 {
             }
         }
 
-        if (this.id_3300.size() >= (16)) {
+        if (this.id_3300.size() >= 16) {
             float var22 = 0.0F;
 
             for (float var12 : this.id_3300) {
@@ -63,9 +63,9 @@ public class Cls_174 {
                         id_1775.id_3316,
                         "POLAR-ML-A-JITTER",
                         "High-Frequency Alternating Jitter (Spectral Noise Flaw)",
-                        Float.intBitsToFloat(Integer.rotateLeft(-42949672, 30)),
+                        0.86F,
                         String.format(
-                            id_3312("薦薝薝薒薇薆薁薒薟藓藁藃薻薉藓薀薚薔薝藓薜薀薐薚薟薟薒薇薚薜薝藓藛薠", Integer.reverse(1084076769) ^ 1835465951, 593517849, 903367823).concat("ign-flip rate: %.1f%% > Max: 72.0%%)"),
+                            "Unnatural 20Hz sign oscillation (Sign-flip rate: %.1f%% > Max: 72.0%%)",
                             var26 * 100.0F
                         ),
                         var26,
@@ -76,26 +76,20 @@ public class Cls_174 {
             }
         }
 
-        if (this.id_3297.size() >= (20)) {
-            float var23 = this.id_2855(this.id_3297, Integer.reverse(2061603681) ^ -2033612970);
+        if (this.id_3297.size() >= 20) {
+            float var23 = this.id_2855(this.id_3297, 8);
             this.Cls_340 = var23;
             if (var23 > 2.82F && var7.equals("Polar Enterprise")) {
                 var8.add(
                     new Cls_640(
                         id_1775.id_3316,
                         "POLAR-ML-A-ENTROPY",
-                        "Synthetic High Entropy (".concat(id_3312("ꉀꉻꉼꉳꉺꉧꉸꈵꉛꉺꉼꉦꉰ", 2002993725, Integer.rotateLeft(-1119354505, 4), 903367823)).concat(id_3312("\uefbe\uefcd\ueff7\ueff9\ueff0\uefff\uefea\uefeb\uefec\ueffb\uefb7", Integer.rotateLeft(-1338670424, 29), 1735513623, 903367823)),
+                        "Synthetic High Entropy (Uniform Noise Signature)",
                         0.8F,
                         String.format("Crosshair noise distribution matches uniform RNG (Shannon Entropy: %.2f > Max: 2.82)", var23),
                         var23,
                         2.82,
-                        id_3312(
-                                    "Ⳇ⳱ⳤ\u2cf8\u2cf5\u2cf7⳱Ⲵⳡ⳺⳽Ⳳ⳻⳦⳹Ⲵⳙ\u2cf5Ⳡ⳼Ⲻ⳦\u2cf5⳺⳰⳻⳹Ⲽⲽ",
-                                    1228125789,
-                                    -404092039,
-                                    Integer.reverse(1692344452) ^ 350009257
-                                )
-                                .concat(" jitter with 1/f Pink Nois").concat("e or BiomechanicalAimModel.")
+                        "Replace uniform Math.random() jitter with 1/f Pink Noise or BiomechanicalAimModel."
                     )
                 );
             }
@@ -117,12 +111,7 @@ public class Cls_174 {
                     || var2.getVelocity().lengthSquared() > 0.005;
 
                 double var15;
-                if (id_3312(
-                    "ꘗ꘨ꘫ꘦\ua635ꙧꘂ꘩\ua633꘢\ua635\ua637\ua635\ua62e\ua634꘢",
-                    -971623867,
-                    2008457060,
-                    Integer.reverse(495656247) ^ -647979721
-                ).equals(var7)) {
+                if ("Polar Enterprise".equals(var7)) {
                     var15 = 0.04;
                 } else if ("Strict".equals(var7)) {
                     var15 = 0.025;
@@ -146,7 +135,7 @@ public class Cls_174 {
             }
         }
 
-        if (this.id_3297.size() >= 15 && this.id_3298.size() >= (Integer.reverse(1028286711) ^ -283749702)) {
+        if (this.id_3297.size() >= 15 && this.id_3298.size() >= (6)) {
             float var25 = this.id_2584(this.id_3297);
             float var28 = this.id_2584(this.id_3298);
             if (var25 > 1.5F && var28 < 0.25F) {
@@ -156,7 +145,7 @@ public class Cls_174 {
                     new Cls_640(
                         id_1775.id_3316,
                         "POLAR-ML-C-RNN",
-                        "Recurrent Seque".concat("nce Feature Co").concat("llapse [m3-rnn]"),
+                        "Recurrent Sequence Feature Collapse [m3-rnn]",
                         0.94F,
                         String.format("Crosshair noise collapsed by %.1f%% on attack ticks (Tracking Var: %.2f vs Attack Var: %.2f)", var30, var25, var28),
                         var30,
@@ -246,15 +235,5 @@ public class Cls_174 {
         }
 
         return var9 / var1.size();
-    }
-
-    private static String id_3312(String var0, int var1, int var2, int var3) {
-        char[] var4 = var0.toCharArray();
-
-        for (int var5 = 0; var5 < var4.length; var5++) {
-            var4[var5] = (char)(var4[var5] ^ Integer.rotateRight((var1 ^ var3 ^ -1370374240) + var5 ^ id_3304, 13) ^ var2 + id_3305);
-        }
-
-        return new String(var4);
     }
 }
